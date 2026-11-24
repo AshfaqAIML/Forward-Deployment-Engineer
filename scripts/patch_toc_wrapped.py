@@ -7,6 +7,7 @@ body page that contains it. Only entries longer than MINLEN characters are
 touched, so short unambiguous titles (Glossary, Answer Key) stay with
 patch_toc_pages.py, which handles them by standalone line.
 """
+import html
 import re
 import shutil
 import subprocess
@@ -51,7 +52,7 @@ for start, end, title, page_run in entries:
         continue
     if not re.fullmatch(r"\d+", page_run):
         continue
-    norm = re.sub(r"\s+", " ", title).strip()
+    norm = re.sub(r"\s+", " ", html.unescape(title)).strip()
     found = None
     for p in range(FRONT + 1, npages + 1):
         if norm in page_text[p]:
