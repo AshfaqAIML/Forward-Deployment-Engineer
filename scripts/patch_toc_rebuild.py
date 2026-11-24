@@ -5,10 +5,11 @@ Shape: pPr + begin fldChar run + instrText run + separate fldChar run
        exactly matching how the other injected entries are built.
 """
 import re
+import sys
 import shutil
 import zipfile
 
-DOCX = "/home/z/my-project/download/FDE_Academy_Master_Blueprint.docx"
+DOCX = sys.argv[1] if len(sys.argv) > 1 else "/home/z/my-project/download/FDE_Academy_Master_Blueprint.docx"
 TMP = DOCX + ".tmp"
 
 with zipfile.ZipFile(DOCX, "r") as z:

@@ -18,7 +18,10 @@ echo "== 4. TOC stray-run cleanup =="
 python3 /home/z/my-project/scripts/patch_toc_stray.py
 
 echo "== 5. TOC field paragraph rebuild =="
-python3 /home/z/my-project/scripts/patch_toc_rebuild.py
+python3 /home/z/my-project/scripts/patch_toc_rebuild.py "$DOCX"
+
+echo "== 5b. TOC dedup =="
+python3 /home/z/my-project/scripts/patch_toc_dedup.py "$DOCX"
 
 echo "== 6. postcheck =="
 python3 "$SK/postcheck.py" "$DOCX"

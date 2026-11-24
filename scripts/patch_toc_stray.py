@@ -6,10 +6,11 @@ a duplicate first TOC line. This patch deletes text runs that follow the `separa
 fldChar inside that opening paragraph, leaving the field structure intact.
 """
 import re
+import sys
 import shutil
 import zipfile
 
-DOCX = "/home/z/my-project/download/FDE_Academy_Master_Blueprint.docx"
+DOCX = sys.argv[1] if len(sys.argv) > 1 else "/home/z/my-project/download/FDE_Academy_Master_Blueprint.docx"
 TMP = DOCX + ".tmp"
 
 with zipfile.ZipFile(DOCX, "r") as z:
