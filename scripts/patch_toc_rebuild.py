@@ -10,6 +10,8 @@ import shutil
 import zipfile
 
 DOCX = sys.argv[1] if len(sys.argv) > 1 else "/home/z/my-project/download/FDE_Academy_Master_Blueprint.docx"
+ENTRY_TEXT = sys.argv[2] if len(sys.argv) > 2 else "1. Executive Summary"
+ENTRY_PAGE = sys.argv[3] if len(sys.argv) > 3 else "1"
 TMP = DOCX + ".tmp"
 
 with zipfile.ZipFile(DOCX, "r") as z:
@@ -32,9 +34,9 @@ instr_run = ('<w:r><w:instrText xml:space="preserve">'
              + instr_inner.replace("&", "&amp;") + "</w:instrText></w:r>")
 sep_run = '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
 
-entry_runs = ('<w:r><w:t>1. Executive Summary</w:t></w:r>'
+entry_runs = ('<w:r><w:t>' + ENTRY_TEXT.replace("&", "&amp;") + '</w:t></w:r>'
               '<w:r><w:tab/></w:r>'
-              '<w:r><w:t>1</w:t></w:r>')
+              '<w:r><w:t>' + ENTRY_PAGE + '</w:t></w:r>')
 
 new_para0 = "<w:p>" + ppr + begin_run + instr_run + sep_run + entry_runs + "</w:p>"
 xml = xml[:p0_start] + new_para0 + xml[p0_end:]
