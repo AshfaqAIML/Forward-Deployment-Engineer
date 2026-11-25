@@ -9,9 +9,14 @@ test("GET / serves the bundled frontend from the backend origin", async () => {
     const res = await fetch(ctx.base + "/");
     assert.equal(res.status, 200);
     assert.ok((res.headers.get("content-type") || "").includes("text/html"));
+    assert.equal(res.headers.get("cache-control"), "no-cache", "SPA shell must revalidate so deploys are picked up");
     const html = await res.text();
     assert.ok(html.length > 100000, "the full SPA should be served, not a stub");
     assert.ok(html.includes("live-platform bridge"), "bridge script present");
+    // structural guard: exactly ONE bridge, placed at the document end —
+    // an append into an inner template literal once broke the app script.
+    assert.equal(html.split("live-platform bridge").length - 1, 1, "bridge appears exactly once");
+    assert.ok(html.indexOf("live-platform bridge") > html.length * 0.8, "bridge must sit at the document end, not inside an app template");
     assert.ok(html.includes("FDE Academy"), "branded page");
   } finally {
     await ctx.close();

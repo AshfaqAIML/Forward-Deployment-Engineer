@@ -168,7 +168,7 @@
       if (!res.ok) throw new Error("quiz not found");
       return res.json();
     }).then(function (qz) {
-      var qs = qz.questions || [];
+      var qs = (qz.quiz && qz.quiz.questions) || qz.questions || [];
       qs.forEach(function (q, i) {
         var sel = picked[i];
         if (sel === undefined) return;
@@ -227,20 +227,20 @@
     }).catch(function () {});
   }
 
+  /* ---- quiz sync hook: document-level delegation (the app re-renders the
+   * quiz after every option click, which would destroy any listener bound
+   * to the submit button itself) ---- */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest("#quiz-submit") : null;
+    if (!b || b.disabled) return;
+    var m = location.hash.match(/#\/lesson\/([a-z0-9-]+)/i);
+    if (m) setTimeout(function () { syncQuiz(m[1]); }, 60);
+  }, true);
+
   /* ---- hooks: after each route render ---- */
   window.addEventListener("hashchange", function () {
     setTimeout(function () {
       injectAccountFields(); injectPdfButtons(); injectCloudCard();
-      var m = location.hash.match(/#\/lesson\/([a-z0-9-]+)/i);
-      if (m && $("#quiz-submit")) {
-        var btn = $("#quiz-submit");
-        if (!btn.dataset.fdeSync) {
-          btn.dataset.fdeSync = "1";
-          btn.addEventListener("click", function () {
-            setTimeout(function () { syncQuiz(m[1]); }, 60);
-          });
-        }
-      }
     }, 50);
   });
   setTimeout(function () { injectAccountFields(); injectPdfButtons(); injectCloudCard(); }, 80);

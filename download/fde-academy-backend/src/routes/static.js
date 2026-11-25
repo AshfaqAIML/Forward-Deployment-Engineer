@@ -23,6 +23,9 @@ export function registerStaticRoutes(router, cfg) {
   } catch {}
 
   router.get("/", async (ctx) => {
+    // The SPA shell must always revalidate so deploys are picked up
+    // immediately (the page itself never changes between deploys).
+    ctx.res.setHeader("Cache-Control", "no-cache");
     if (!bundled) {
       return {
         status: 200,
@@ -36,7 +39,10 @@ export function registerStaticRoutes(router, cfg) {
     return html;
   }, { public: true, body: false });
 
-  router.get("/index.html", async () => readIndex() ?? "", { public: true, body: false });
+  router.get("/index.html", async (ctx) => {
+    ctx.res.setHeader("Cache-Control", "no-cache");
+    return readIndex() ?? "";
+  }, { public: true, body: false });
 
   return router;
 }
