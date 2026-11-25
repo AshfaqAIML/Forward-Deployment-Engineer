@@ -52,6 +52,10 @@ export const config = {
   // CORS: the origin the static frontend is served from (empty = same-origin).
   corsOrigin: env.FDE_CORS_ORIGIN || "",
 
+  // Bundled single-page frontend served at "/" (path, resolved absolute).
+  // Empty string disables bundling; the SPA may instead be served by a CDN.
+  staticFile: path.resolve(env.FDE_STATIC_FILE || "public/index.html"),
+
   // Optional AI tutor (grounded in the curriculum). Provider: auto | sdk | cli | stub.
   aiTutorEnabled: env.FDE_AI_TUTOR !== "off",
   aiProvider: env.FDE_AI_PROVIDER || "auto",

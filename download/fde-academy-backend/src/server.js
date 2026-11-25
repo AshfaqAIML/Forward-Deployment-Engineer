@@ -20,6 +20,7 @@ import { registerAdminRoutes } from "./routes/admin.js";
 import { registerLearningRoutes } from "./routes/learning.js";
 import { registerAiTutorRoutes } from "./routes/ai.js";
 import { registerCmsRoutes } from "./routes/cms.js";
+import { registerStaticRoutes } from "./routes/static.js";
 
 export function buildRouter(cfg, logger) {
   const router = new Router({ config: cfg, logger });
@@ -37,6 +38,7 @@ export function buildRouter(cfg, logger) {
   registerLearningRoutes(router);
   registerAiTutorRoutes(router);
   registerCmsRoutes(router);
+  registerStaticRoutes(router, cfg);
   // Health/readiness for load balancers and the frontend's connectivity check.
   router.get("/api/v1/health", async () => ({
     body: { ok: true, service: "fde-academy-backend", version: "2.0.0", time: new Date().toISOString() },

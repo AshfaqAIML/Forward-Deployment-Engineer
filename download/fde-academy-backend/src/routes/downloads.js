@@ -26,14 +26,23 @@ export function registerDownloadRoutes(router) {
   // Issue a download token for the newest (or requested) edition of a book.
   router.post("/api/v1/books/:idOrSlug/downloads", async (ctx) => {
     requirePermission(ctx, "download:book");
-    const body = validate({ "editionId?": "uuid" }, ctx.body || {});
+    const body = validate({ "editionId?": "uuid", "format?": "enum:docx,doc,pdf,web" }, ctx.body || {});
     const b = await ctx.db.query(`
       SELECT b.id FROM books b WHERE (b.id::text = $1 OR b.slug = $1) AND b.status = 'published'`,
       [String(ctx.params.idOrSlug)]);
     const book = b.rows[0];
     if (!book) throw notFound("No such book");
+    // Selection order: explicit editionId → requested format (newest of that
+    // format) → newest edition of any format. The format flag is what the
+    // website's DOCX and PDF buttons send.
     const f = body.editionId
       ? await ctx.db.query(`SELECT f.* FROM files f WHERE f.edition_id = $1 AND f.kind = 'edition'`, [body.editionId])
+      : body.format
+      ? await ctx.db.query(`
+          SELECT f.* FROM files f
+          JOIN book_editions e ON e.id = f.edition_id
+          WHERE f.book_id = $1 AND f.kind = 'edition' AND e.format = $2
+          ORDER BY e.published_at DESC LIMIT 1`, [book.id, body.format])
       : await ctx.db.query(`
           SELECT f.* FROM files f
           JOIN book_editions e ON e.id = f.edition_id
