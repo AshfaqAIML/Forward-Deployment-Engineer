@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE Academy — From Zero Knowledge to Real-World Engineering</title>
+<style>
+:root{
+  --ink:#1f2933; --ink2:#52606d; --ink3:#7b8794; --line:#e4e7eb;
+  --accent:#b45309; --accent2:#92400e; --paper:#faf9f7; --card:#ffffff;
+  --hero:#323a45; --hero-ink:#f3f4f6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans SC",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+/* topbar */
+.topbar{border-bottom:1px solid var(--line);background:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.2px;color:var(--ink)}
+.logo small{display:block;font-weight:400;font-size:11.5px;color:var(--ink3);letter-spacing:.3px}
+.openapp{font-size:14px;font-weight:600;white-space:nowrap}
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink)}
+.hero .wrap{padding-top:72px;padding-bottom:64px}
+.eyebrow{display:inline-block;border:1px solid #4b5563;border-radius:20px;padding:4px 14px;font-size:13px;color:#d1d5db}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;font-weight:800;letter-spacing:-.5px;margin:20px 0 16px;color:#fff}
+.hero p{font-size:clamp(16px,2vw,19px);color:#d1d5db;max-width:640px}
+.ctarow{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:9px;padding:12px 22px;font-size:15px;font-weight:600}
+.btn.primary{background:#fbbf24;color:#3a2c05}
+.btn.primary:hover{background:#f59e0b;text-decoration:none}
+.btn.ghost{border:1px solid #6b7280;color:#e5e7eb}
+.btn.ghost:hover{border-color:#fbbf24;color:#fbbf24;text-decoration:none}
+.fineprint{margin-top:18px;font-size:12.5px;color:#9ca3af}
+/* stats */
+.stats{border-bottom:1px solid var(--line);background:#fff}
+.stats .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-top:18px;padding-bottom:18px}
+.stat{font-size:14px;color:var(--ink2)}
+.stat b{font-size:20px;color:var(--ink);margin-right:6px}
+/* sections */
+section .wrap{padding-top:56px;padding-bottom:8px}
+h2{font-size:26px;font-weight:800;letter-spacing:-.3px;margin-bottom:10px}
+.sub{color:var(--ink2);max-width:720px;margin-bottom:26px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--ink2)}
+.card .meta{margin-top:12px;font-size:12.5px;color:var(--ink3)}
+/* roadmap chips */
+.stages{display:flex;flex-wrap:wrap;gap:10px}
+.stage{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-size:13.5px;color:var(--ink2)}
+.stage b{color:var(--accent2);margin-right:4px}
+.seeall{margin-top:20px;font-size:14.5px}
+/* books */
+.g2{grid-template-columns:repeat(2,1fr)}
+.book{display:flex;gap:14px;align-items:flex-start}
+.cover{flex-shrink:0;width:54px;height:74px;border-radius:6px;background:linear-gradient(160deg,#92400e,#d97706);color:#fff;display:flex;align-items:flex-end;padding:6px;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.book h3{font-size:15.5px}
+.book p{font-size:13.5px}
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
+footer .wrap{padding-top:28px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:10px 32px;font-size:14px;color:var(--ink2)}
+footer .links a{margin-right:22px}
+@media (max-width:760px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media (max-width:480px){.hero .wrap{padding-top:48px;padding-bottom:44px}.stat b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div class="logo">FDE Academy<small>From Zero Knowledge to Real-World Engineering</small></div>
+  <a class="openapp" href="FDE_Academy_Frontend.html">Open the full academy →</a>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">For absolute beginners — no computer science background needed</span>
+  <h1>From zero knowledge<br>to real-world engineering.</h1>
+  <p>An 18-stage guided path from first arithmetic to deployed, customer-facing engineering projects. Mathematics first, everything built from zero, in plain language.</p>
+  <div class="ctarow">
+    <a class="btn primary" href="FDE_Academy_Frontend.html">Start learning free</a>
+    <a class="btn ghost" href="FDE_Academy_Frontend.html#/roadmap">Explore the 18-stage roadmap</a>
+  </div>
+  <p class="fineprint">No credit card · No placement test · The whole academy works offline in a single file</p>
+</div></div>
+
+<div class="stats"><div class="wrap">
+  <span class="stat"><b>18</b>stages</span>
+  <span class="stat"><b>8</b>courses</span>
+  <span class="stat"><b>34</b>lessons</span>
+  <span class="stat"><b>34</b>knowledge-check quizzes</span>
+  <span class="stat"><b>6</b>textbooks</span>
+  <span class="stat"><b>30</b>guided projects</span>
+</div></div>
+
+<section><div class="wrap">
+  <h2>What is a Forward Deployed Engineer?</h2>
+  <p class="sub">An engineer who works directly with customers: understands their business, models their problems, writes the code and data that solve them, and explains everything in plain language. The academy teaches exactly this — starting from zero.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Listen &amp; model</h3><p>Turn a customer's story into requirements, numbers and rules — before any code.</p></div>
+    <div class="card"><h3>Build &amp; ship</h3><p>Small programs, clean data, working APIs, deployed services — real deliverables at every stage.</p></div>
+    <div class="card"><h3>Explain &amp; hand over</h3><p>Documentation, demonstrations and honest limitations — the skills employers actually test.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Your beginner learning roadmap</h2>
+  <p class="sub">Eighteen stages, each with prerequisites, lessons, books, projects and checkpoints. Mathematics comes first — everything after builds on it.</p>
+  <div class="stages">
+    <span class="stage"><b>1</b>Start Here &amp; Study Skills</span>
+    <span class="stage"><b>2</b>Mathematical Foundations</span>
+    <span class="stage"><b>3</b>Algebra Essentials</span>
+    <span class="stage"><b>4</b>Logic &amp; Proof</span>
+    <span class="stage"><b>5</b>Graphs &amp; Networks</span>
+    <span class="stage"><b>6</b>Problem Solving</span>
+    <span class="stage"><b>7</b>Python I</span>
+    <span class="stage"><b>8</b>Files &amp; Automation</span>
+    <span class="stage"><b>9</b>Data Cleaning</span>
+    <span class="stage"><b>10</b>SQL</span>
+    <span class="stage"><b>11</b>APIs</span>
+    <span class="stage"><b>12</b>Frontends</span>
+    <span class="stage"><b>13</b>Cloud &amp; Deployment</span>
+    <span class="stage"><b>14</b>Operations &amp; Monitoring</span>
+    <span class="stage"><b>15</b>AI I: Assistants</span>
+    <span class="stage"><b>16</b>AI II: Search &amp; Evaluation</span>
+    <span class="stage"><b>17</b>Complete FDE Deployments</span>
+    <span class="stage"><b>18</b>Career Launch</span>
+  </div>
+  <p class="seeall"><a href="FDE_Academy_Frontend.html#/roadmap">See the full roadmap with prerequisites and checkpoints →</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Featured courses</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Foundation Mathematics</h3><p>Arithmetic, ratios and percentages taught through market-stall, delivery and shop contexts — every chapter ends with what you can now do.</p><div class="meta">Beginner · Mathematics</div></div>
+    <div class="card"><h3>Programming Foundations I</h3><p>First programs with variables, decisions and loops — written, run and broken on purpose, from the very first lesson.</p><div class="meta">Beginner · Programming</div></div>
+    <div class="card"><h3>AI Engineering I: Assistants</h3><p>How retrieval-grounded assistants really work: sources, grounding, reference answers and honest evaluation.</p><div class="meta">Advanced · AI</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The book collection</h2>
+  <p class="sub">Six textbooks written for this programme — readable online, downloadable as DOCX and PDF, with progress tracked per chapter.</p>
+  <div class="grid g2">
+    <div class="card book"><div class="cover">FDE</div><div><h3>Foundation Mathematics</h3><p>From the four operations to percentages, in business contexts · 8 chapters</p></div></div>
+    <div class="card book"><div class="cover">FDE</div><div><h3>Algebra: From Expressions to Quadratics</h3><p>Letters that stand for numbers: expressions, equations, straight lines, quadratics · 8 chapters</p></div></div>
+    <div class="card book"><div class="cover">FDE</div><div><h3>Logic &amp; Proof</h3><p>Statements, truth tables, implications and proof techniques · 6 chapters</p></div></div>
+    <div class="card book"><div class="cover">FDE</div><div><h3>Graphs &amp; Networks</h3><p>Nodes, edges, shortest paths and flows — modelling roads, deliveries and networks · 5 chapters</p></div></div>
+    <div class="card book"><div class="cover">FDE</div><div><h3>Problem Solving</h3><p>A repeatable method for messy questions: understand, plan, solve, check · 5 chapters</p></div></div>
+    <div class="card book"><div class="cover">FDE</div><div><h3>FDE Project Handbook</h3><p>All fifteen guided projects, Levels 1–7: briefs, requirements, checkpoints · 5 chapters</p></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="FDE_Academy_Frontend.html">Full academy</a>
+    <a href="FDE_Academy_Frontend.html#/books">Book library</a>
+    <a href="FDE_Academy_Workspace.html">Dev workspace</a>
+    <a href="fde-academy-backend.zip">Backend source (.zip)</a>
+  </div>
+  <div>FDE Academy · a self-contained learning platform · this page is the simple front door; everything behind it works offline.</div>
+</div></footer>
+
+</body>
+</html>
