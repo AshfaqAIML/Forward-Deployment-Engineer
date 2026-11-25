@@ -243,3 +243,154 @@ Not implemented in this build (single-node development posture). The router has
 request-ids and structured logs at every hop, so a reverse proxy
 (`limit_req` in nginx, API gateway quotas) is the recommended enforcement point —
 documented in docs/SECURITY.md.
+
+## Appendix A — complete route index (auto-generated from src/routes)
+
+Every registered route, grouped by module. Behaviour details for the
+public learning surface are in the sections above; admin/CMS routes follow
+the same auth rules as described in SECURITY.md (admin/author role checks,
+audit logging).
+
+
+### `admin.js`
+
+- `GET /api/v1/admin/analytics/overview`
+- `GET /api/v1/admin/analytics/content-health`
+- `GET /api/v1/admin/users`
+- `POST /api/v1/admin/glossary`
+- `DELETE /api/v1/admin/glossary/:id`
+- `POST /api/v1/author/drafts`
+- `GET /api/v1/author/drafts`
+- `POST /api/v1/author/drafts/:id/submit`
+- `POST /api/v1/admin/drafts/:id/review`
+- `POST /api/v1/admin/drafts/:id/publish`
+- `GET /api/v1/admin/revisions`
+- `GET /api/v1/admin/downloads`
+- `POST /api/v1/admin/project-submissions/:id/evaluate`
+
+### `ai.js`
+
+- `POST /api/v1/ai/tutor`
+- `POST /api/v1/ai/tutor/explain-error`
+- `POST /api/v1/ai/tutor/math-steps`
+- `POST /api/v1/ai/tutor/hints`
+- `POST /api/v1/ai/tutor/practice`
+- `GET /api/v1/ai/tutor/status`
+
+### `assessments.js`
+
+- `GET /api/v1/assessments/quizzes/:id`
+- `POST /api/v1/assessments/quizzes/:id/attempts`
+- `POST /api/v1/assessments/attempts/:id/answers`
+- `POST /api/v1/assessments/attempts/:id/submit`
+- `GET /api/v1/assessments/attempts/:id`
+- `GET /api/v1/assessments/quizzes/:id/attempts/mine`
+
+### `auth.js`
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
+- `POST /api/v1/auth/logout`
+- `GET /api/v1/auth/me`
+- `POST /api/v1/auth/password-reset/request`
+- `POST /api/v1/auth/password-reset/confirm`
+
+### `books.js`
+
+- `GET /api/v1/books`
+- `GET /api/v1/books/:idOrSlug`
+- `GET /api/v1/books/:idOrSlug/chapters/:position`
+- `POST /api/v1/books/:idOrSlug/chapters/:position/read`
+
+### `catalog.js`
+
+- `GET /api/v1/catalog/subjects`
+- `GET /api/v1/catalog/stages`
+- `GET /api/v1/catalog/stages/:id`
+- `GET /api/v1/catalog/courses`
+- `GET /api/v1/catalog/courses/:id`
+- `GET /api/v1/catalog/lessons/:id`
+
+### `cms.js`
+
+- `GET /admin`
+- `POST /api/v1/admin/cms/subjects`
+- `POST /api/v1/admin/cms/courses`
+- `POST /api/v1/admin/cms/courses/:id/modules`
+- `POST /api/v1/admin/cms/modules/:id/chapters`
+- `POST /api/v1/admin/cms/chapters/:id/lessons`
+- `POST /api/v1/admin/cms/lessons/:id/publish`
+- `POST /api/v1/admin/cms/lessons/:id/unpublish`
+- `POST /api/v1/admin/cms/lessons/:id/prerequisites`
+- `POST /api/v1/admin/cms/lessons/:id/quiz`
+- `POST /api/v1/admin/cms/exercises/coding`
+- `POST /api/v1/admin/cms/exercises/math`
+- `POST /api/v1/admin/cms/uploads`
+- `GET /api/v1/content/assets/:id`
+- `POST /api/v1/admin/cms/books`
+- `POST /api/v1/admin/cms/books/:id/editions`
+- `POST /api/v1/admin/cms/books/:id/publish`
+- `GET /api/v1/admin/cms/revisions/:entityType/:entityId`
+- `POST /api/v1/admin/cms/lessons/:id/restore/:version`
+
+### `downloads.js`
+
+- `POST /api/v1/books/:idOrSlug/downloads`
+- `GET /api/v1/downloads/:token`
+
+### `exercises.js`
+
+- `GET /api/v1/exercises`
+- `GET /api/v1/exercises/coding/:idOrCode`
+- `GET /api/v1/exercises/math/:idOrCode`
+- `GET /api/v1/exercises/coding/:idOrCode/hints`
+- `GET /api/v1/exercises/coding/:idOrCode/solution`
+- `POST /api/v1/exercises/coding/:idOrCode/submissions`
+- `GET /api/v1/exercises/coding/:idOrCode/submissions/mine`
+
+### `learning.js`
+
+- `GET /api/v1/curriculum/tree`
+- `GET /api/v1/lessons/:code/check`
+- `POST /api/v1/lessons/:code/check`
+- `GET /api/v1/assessments/attempts/:id/feedback`
+- `GET /api/v1/me/recommendation`
+- `GET /api/v1/me/mastery`
+
+### `me.js`
+
+- `GET /api/v1/me/profile`
+- `GET /api/v1/me/preferences`
+- `GET /api/v1/me/notes/:lessonId`
+- `POST /api/v1/me/bookmarks/:lessonId`
+- `DELETE /api/v1/me/bookmarks/:lessonId`
+- `POST /api/v1/me/progress/lessons/:lessonId/complete`
+- `GET /api/v1/me/progress`
+- `GET /api/v1/me/history`
+
+### `projects.js`
+
+- `GET /api/v1/projects`
+- `GET /api/v1/projects/:idOrCode`
+- `POST /api/v1/projects/:idOrCode/submissions`
+- `GET /api/v1/projects/submissions/mine`
+
+### `search.js`
+
+- `GET /api/v1/search`
+- `GET /api/v1/glossary`
+- `GET /api/v1/glossary/:key`
+
+### Book print editions (added by the book pipeline)
+
+```
+POST /api/v1/admin/cms/books/:id/editions
+```
+
+Attaches a finished print edition to an existing book. Request body:
+`{ "version": "1.0.0", "format": "docx" | "doc" | "pdf" | "web",
+"fileId": "<uuid of a previously uploaded PRIVATE book file>", "notes?": "…" }`.
+Creates the `book_editions` row, attaches the file (kind `edition`) and
+records a publish event for published books. Edition files download only
+through the existing token flow (`POST /api/v1/books/:idOrSlug/downloads`).

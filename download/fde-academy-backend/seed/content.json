@@ -528,7 +528,7 @@
    "content": [
     {
      "t": "p",
-     "x": "A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator."
+     "x": "A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem. They work out what mathematics and software can honestly deliver, build it, and explain it in plain language. The job is equal parts listener, modeller, builder and translator."
     },
     {
      "t": "p",
@@ -1483,7 +1483,7 @@
      "t": "exercise",
      "prompt": "A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets.",
      "hint": "Fixed part plus per-item part — the break-even lesson in reverse.",
-     "solution": "C = 40 + 2b; for b = 12: 40 + 24 = £68."
+     "solution": "C = 40 + 2b; for b = 12: 40 + 24 = £64."
     }
    ],
    "quiz": [
@@ -1498,7 +1498,7 @@
      ],
      "answerIdx": 1,
      "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
@@ -1510,9 +1510,9 @@
       "£64",
       "£68"
      ],
-     "answerIdx": 3,
-     "explanation": "40 + 24 = 68.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "answerIdx": 2,
+     "explanation": "40 + 24 = 64. The £68 option forgets that 2b means 2 × b.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
@@ -1526,7 +1526,7 @@
      ],
      "answerIdx": 1,
      "explanation": "Adjacent letters mean multiplication.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     }
    ],
@@ -2927,7 +2927,7 @@
     },
     {
      "t": "p",
-     "x": "Building the summary is arithmetic you already own: weekday mean excluding market days = (96 + 140 + 128 + 135) ÷ 4 = 124.75; market-day mean = (158 + 176) ÷ 2 = 167. The comparison table, not the raw list, is what answers \"do market days matter?\""
+     "x": "Building the summary is arithmetic you already own. The weekday mean, excluding market days, is (96 + 140 + 128 + 135) ÷ 4 = 124.75. The market-day mean is (158 + 176) ÷ 2 = 167. It is the comparison table, not the raw list, that answers the question \"do market days matter?\""
     },
     {
      "t": "exercise",
@@ -3710,7 +3710,7 @@
     },
     {
      "t": "p",
-     "x": "The handover document has four honest sections: what it does (grounded FAQ answers, with citations), what it does not (anything outside the corpus; paraphrase beyond keyword overlap), how it fails (refuses — visibly, with a path to a person), and what would make it production-ready (larger evaluation set, embedding-based retrieval, monitoring, owner sign-off). Writing section four is the engineering maturity test."
+     "x": "The handover document has four honest sections. What it does: grounded FAQ answers, with citations. What it does not: anything outside the corpus, or paraphrase beyond keyword overlap. How it fails: it refuses — visibly, with a path to a person. What would make it production-ready: a larger evaluation set, embedding-based retrieval, monitoring, and owner sign-off. Writing section four is the engineering maturity test."
     },
     {
      "t": "exercise",
@@ -4262,7 +4262,7 @@
      ],
      "answerIdx": 1,
      "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
@@ -4274,9 +4274,9 @@
       "£64",
       "£68"
      ],
-     "answerIdx": 3,
-     "explanation": "40 + 24 = 68.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "answerIdx": 2,
+     "explanation": "40 + 24 = 64.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
@@ -4290,7 +4290,7 @@
      ],
      "answerIdx": 1,
      "explanation": "Adjacent letters mean multiplication.",
-     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £64.",
      "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     }
    ]
@@ -5751,7 +5751,7 @@
        "t": "exercise",
        "prompt": "Van cost: £40 + £2 per basket. Expression and value at 12 baskets?",
        "hint": "C = 40 + 2b.",
-       "solution": "£68."
+       "solution": "£64."
       }
      ],
      "fullWeb": true
@@ -6832,6 +6832,18 @@
     "grounding"
    ],
    "category": "AI"
+  },
+  {
+   "key": "argument-logic",
+   "term": "Argument (logic)",
+   "simple": "A chain of reasons that ends in a conclusion",
+   "detailed": "In logic an argument is a sequence of statements — premises followed by a conclusion. It is valid when the conclusion must be true whenever the premises are true. One counterexample to a premise weakens the argument; logic is how you tell a sound argument from a persuasive-sounding one.",
+   "category": "Logic",
+   "example": "Premises: \"Every stallholder who pays the fee may trade on Saturday\" and \"Amara paid the fee\". Conclusion: \"Amara may trade on Saturday.\" The argument is valid — if the premises are true, the conclusion must be.",
+   "related": [
+    "counterexample",
+    "valid"
+   ]
   }
  ],
  "projects": [

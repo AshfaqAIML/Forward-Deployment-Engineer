@@ -19,7 +19,7 @@
    "n": 2,
    "name": "pdf-converted",
    "pass": true,
-   "detail": "520578 bytes"
+   "detail": "520640 bytes"
   },
   {
    "n": 3,
@@ -91,7 +91,7 @@
    "references",
    "answer key"
   ],
-  "textChars": 9119
+  "textChars": 9163
  },
  "missingAtoms": []
 }

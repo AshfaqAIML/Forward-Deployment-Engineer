@@ -3121,7 +3121,7 @@ route("project/:id", {
           <span style="flex:1">${esc(s)}</span></div>`).join("")}
           <div class="meta">${done}/${pr.steps.length} steps complete — tick them as you work.</div></div>
         <div class="card" style="margin-bottom:16px"><h4>${I("check")} Demonstration checklist (gates submission)</h4>
-          ${pr.demo.map((d, i) => `<div class="qrow"><button class="tick ${P.demo && P.demo[i] ? "done" : ""}" data-demo="${i}" role="checkbox" aria-checked="${!!(P.demo && P.demo[i])}" style="cursor:pointer"></button><span style="flex:1">${esc(d)}</span></div>`).join("")}
+          ${pr.demo.map((d, i) => `<div class="qrow"><button class="tick ${P.demo && P.demo[i] ? "done" : ""}" data-demo="${i}" role="checkbox" aria-checked="${!!(P.demo && P.demo[i])}" aria-label="Demo check ${i + 1}" style="cursor:pointer"></button><span style="flex:1">${esc(d)}</span></div>`).join("")}
           <p class="meta">Every box must be ticked before submission is accepted.</p></div>
         <div class="card"><h4>${I("file")} Submit</h4>
           <label class="flabel" for="proj-evidence">Evidence — describe the artefact and where it lives (paste links, notes, or the sandbox submission record)</label>
