@@ -401,6 +401,35 @@ export function registerCmsRoutes(router) {
     return { status: 201, body: book };
   });
 
+  // Attach a finished print edition (DOCX/PDF from the book pipeline) to an
+  // existing book: create the edition row, attach the uploaded file to it.
+  router.post("/api/v1/admin/cms/books/:id/editions", async (ctx) => {
+    requirePermission(ctx, "cms:write");
+    const body = validate({ version: "string:1:20", format: "enum:docx,doc,pdf,web",
+      "fileId?": "uuid", "notes?": "string:0:500" }, ctx.body);
+    const book = await ctx.db.query(`SELECT id, slug FROM books WHERE id = $1`, [ctx.params.id]);
+    if (!book.rows[0]) throw notFound("No such book");
+    const edition = (await ctx.db.query(`
+      INSERT INTO book_editions (book_id, version, format, notes) VALUES ($1,$2,$3::book_format,$4)
+      RETURNING id, version, format, notes`,
+      [ctx.params.id, body.version, body.format, body.notes ?? "print edition"])).rows[0];
+    if (body.fileId) {
+      const f = await ctx.db.query(`SELECT id, visibility, kind FROM files WHERE id = $1`, [body.fileId]);
+      if (!f.rows[0]) throw badRequest("fileId must reference an uploaded file");
+      if (f.rows[0].visibility !== "private") throw badRequest("edition files must be private");
+      await ctx.db.query(`UPDATE files SET book_id = $1, edition_id = $2, kind = 'edition' WHERE id = $3`,
+        [ctx.params.id, edition.id, body.fileId]);
+    }
+    // the audit enum has publish/unpublish/archive only: an edition that is
+    // attached to a PUBLISHED book is part of publishing it
+    const b = await ctx.db.query(`SELECT status FROM books WHERE id = $1`, [ctx.params.id]);
+    if (b.rows[0]?.status === "published") {
+      await ctx.db.query(`INSERT INTO publish_events (entity_type, entity_id, action, actor_id)
+        VALUES ('book', $1, 'publish', $2)`, [ctx.params.id, ctx.user.id]);
+    }
+    return { status: 201, body: { ...edition, fileId: body.fileId || null } };
+  });
+
   router.post("/api/v1/admin/cms/books/:id/publish", async (ctx) => {
     requirePermission(ctx, "cms:write");
     await snapshot(ctx, "book", ctx.params.id, "publish via CMS");

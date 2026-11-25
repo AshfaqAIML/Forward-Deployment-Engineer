@@ -192,6 +192,36 @@ test("diagram uploads are public assets; book uploads stay private", async () =>
   } finally { await h.close(); }
 });
 
+test("print editions (DOCX/PDF) attach to an existing book and download", async () => {
+  const h = await setup();
+  try {
+    const admin = await h.loginDemo("admin");
+    const student = await h.registerUser();
+    const detail = (await h.call("GET", "/api/v1/books/fm", { token: student.token })).json;
+    const book = detail.book;                  // {id, slug, …}
+    const before = detail.editions.length;     // editions live at the top level
+    for (const [name, format] of [["textbook.docx", "docx"], ["textbook.pdf", "pdf"]]) {
+      const up = await fetch(h.base + `/api/v1/admin/cms/uploads?kind=book&filename=${name}`, {
+        method: "POST", headers: { authorization: "Bearer " + admin.token },
+        body: Buffer.concat([Buffer.from("PK\x03\x04"), Buffer.from(name)]) });
+      const f = await up.json();
+      assert.equal(up.status, 201);
+      const ed = await h.call("POST", `/api/v1/admin/cms/books/${book.id}/editions`, {
+        token: admin.token, body: { version: "1.0.0", format, fileId: f.id, notes: "print edition" } });
+      assert.equal(ed.status, 201);
+    }
+    const after = (await h.call("GET", "/api/v1/books/fm", { token: student.token })).json;
+    assert.equal(after.editions.length, before + 2);
+    const formats = after.editions.map(e => e.format).sort();
+    assert.ok(formats.includes("docx") && formats.includes("pdf"));
+    // student downloads the print PDF through the token flow
+    const issue = await h.call("POST", "/api/v1/books/fm/downloads", { token: student.token, body: {} });
+    assert.equal(issue.status, 201);
+    const dl = await fetch(h.base + issue.json.downloadUrl, { headers: { authorization: "Bearer " + student.token } });
+    assert.equal(dl.status, 200);
+  } finally { await h.close(); }
+});
+
 test("exercises can be authored via the CMS", async () => {
   const h = await setup();
   try {
