@@ -87,8 +87,17 @@ async function main() {
           `INSERT INTO questions (quiz_id, position, prompt, explanation) VALUES ($1,$2,$3,$4) RETURNING id`,
           [quizId, qs.position, qs.prompt, qs.explanation])).id;
         for (let i = 0; i < qs.options.length; i++) {
-          await tx.query(`INSERT INTO question_options (question_id, position, text, is_correct) VALUES ($1,$2,$3,$4)`,
-            [questionId, i + 1, qs.options[i], i === qs.answerIdx]);
+          const optId = (await qt(
+            `INSERT INTO question_options (question_id, position, text, is_correct) VALUES ($1,$2,$3,$4) RETURNING id`,
+            [questionId, i + 1, qs.options[i], i === qs.answerIdx])).id;
+          if (qs.optionNotes && qs.optionNotes[i]) {
+            await tx.query(`INSERT INTO option_feedback (option_id, misconception_note) VALUES ($1,$2)`,
+              [optId, qs.optionNotes[i]]);
+          }
+        }
+        if (qs.simplerExample && qs.nextChallenge) {
+          await tx.query(`INSERT INTO question_feedback (question_id, simpler_example, next_challenge) VALUES ($1,$2,$3)`,
+            [questionId, qs.simplerExample, qs.nextChallenge]);
         }
         questionCount++;
       }

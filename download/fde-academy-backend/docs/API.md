@@ -203,6 +203,40 @@ All `/admin/*` routes require the admin role (authors are 403).
 - `POST /admin/project-submissions/:id/evaluate` — six rubric dimensions 0–4;
   pass at 16/24 with no dimension below 2.
 
+## Learning engine (v2)
+
+- `GET /curriculum/tree` — public (state when authenticated). Stages → courses
+  → modules → chapters → lessons with quiz links, per-stage books/projects.
+- `GET /lessons/:code/check` — the lesson's knowledge check questions (no answers).
+- `POST /lessons/:code/check` — practice mode: `{answers:[{questionId, optionId}]}` →
+  per-question full feedback (why incorrect, why correct, simpler example, lesson
+  link / why correct + next challenge), score, and NO attempt record.
+- `GET /assessments/attempts/:id/feedback` — the same structure for a graded
+  attempt (owner or admin).
+- `GET /me/recommendation` — the adaptive engine: lesson + reasons[] +
+  warnings[] (unmet prerequisites) + struggles + rollup.
+- `GET /me/mastery` — subject/course mastery with struggle flags.
+
+## AI tutor (v2, optional)
+
+- `GET /ai/tutor/status` — public: enabled, provider, modes, disclaimer.
+- `POST /ai/tutor` — `{message, lessonCode?, mode?}` (modes: explain,
+  vocabulary, examples, practice, hint, error, math) → `{answer, sources,
+  grounded, disclaimer}`. Grounded in the approved curriculum only.
+- `POST /ai/tutor/explain-error` — `{error, code?, exerciseCode?}`.
+- `POST /ai/tutor/math-steps` — `{problem, lessonCode?}`.
+- `POST /ai/tutor/hints` — `{exerciseCode, hintIndex}` — authored hints first.
+- `POST /ai/tutor/practice` — `{lessonCode, count?}` — labelled practice,
+  never recorded.
+
+## Content management (v2, admin)
+
+See docs/CMS.md for the full CRUD/upload surface under `/admin/cms/*`, and
+`GET /admin` for the console page. Highlights: hierarchy + lesson + quiz
+authoring with feedback data, diagram uploads (public assets with MIME
+sniffing and SVG CSP), DOCX/PDF book uploads with the token download flow,
+publish/unpublish, revision history and restore.
+
 ## Rate limits
 
 Not implemented in this build (single-node development posture). The router has

@@ -581,7 +581,9 @@
       "Manages the company's social media"
      ],
      "answerIdx": 1,
-     "explanation": "The defining feature is working at the customer's edge: listening, modelling, building and explaining."
+     "explanation": "The defining feature is working at the customer's edge: listening, modelling, building and explaining.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     },
     {
      "position": 2,
@@ -593,7 +595,9 @@
       "Interview technique"
      ],
      "answerIdx": 1,
-     "explanation": "Stages 1–6 are the foundations: mathematics first, then logic and problem solving."
+     "explanation": "Stages 1–6 are the foundations: mathematics first, then logic and problem solving.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     },
     {
      "position": 3,
@@ -605,7 +609,9 @@
       "Skipping quizzes to save time"
      ],
      "answerIdx": 1,
-     "explanation": "Verification is the habit of checking work — recomputing, testing, ticking checklists — before trusting it."
+     "explanation": "Verification is the habit of checking work — recomputing, testing, ticking checklists — before trusting it.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     }
    ],
    "position": 1
@@ -658,7 +664,9 @@
       "Whatever is left of the weekend"
      ],
      "answerIdx": 1,
-     "explanation": "Short and regular beats rare and long — the default is three 30-minute sessions."
+     "explanation": "Short and regular beats rare and long — the default is three 30-minute sessions.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     },
     {
      "position": 2,
@@ -670,7 +678,9 @@
       "Store links only"
      ],
      "answerIdx": 1,
-     "explanation": "Explaining in your own words forces understanding — that is what makes notes work."
+     "explanation": "Explaining in your own words forces understanding — that is what makes notes work.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     },
     {
      "position": 3,
@@ -682,7 +692,9 @@
       "After paying"
      ],
      "answerIdx": 1,
-     "explanation": "Hints follow attempts — the academy protects the productive struggle that builds skill."
+     "explanation": "Hints follow attempts — the academy protects the productive struggle that builds skill.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     }
    ],
    "position": 2
@@ -762,7 +774,9 @@
       "Your email"
      ],
      "answerIdx": 1,
-     "explanation": "The dashboard shows current stage and the single recommended next activity."
+     "explanation": "The dashboard shows current stage and the single recommended next activity.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     },
     {
      "position": 2,
@@ -774,7 +788,9 @@
       "When you bookmark it"
      ],
      "answerIdx": 1,
-     "explanation": "Completion is verified by the knowledge check — progress means proof."
+     "explanation": "Completion is verified by the knowledge check — progress means proof.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     },
     {
      "position": 3,
@@ -786,7 +802,9 @@
       "One, always"
      ],
      "answerIdx": 1,
-     "explanation": "The navigation and footer mirror the whole sitemap — about two clicks to anything."
+     "explanation": "The navigation and footer mirror the whole sitemap — about two clicks to anything.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     }
    ],
    "position": 3
@@ -880,7 +898,15 @@
       "Subtraction"
      ],
      "answerIdx": 2,
-     "explanation": "'Shared equally' signals division — splitting into equal groups."
+     "explanation": "'Shared equally' signals division — splitting into equal groups.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "You subtracted the rolls instead of the money. Track money in, money out — 6 rolls × £0.80 is money IN.",
+      "You multiplied the two prices together. Quantities and prices live on different sides: 6 × £0.80 is income, 8 × £1.50 is cost.",
+      null,
+      "£9.00 treats the purchase as one lump sum. Work per item first — only then add."
+     ]
     },
     {
      "position": 2,
@@ -892,7 +918,15 @@
       "91"
      ],
      "answerIdx": 1,
-     "explanation": "144 − 57: 144 − 50 = 94, then 94 − 7 = 87."
+     "explanation": "144 − 57: 144 − 50 = 94, then 94 − 7 = 87.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "80 p is the price of one roll, not the profit. The answer must combine both money flows.",
+      null,
+      "10 × 1.20 changes the scenario instead of answering it. Keep the original numbers; recompute the difference.",
+      "−£5.20 keeps the sign the wrong way round. When income is larger, the shop is up, not down."
+     ]
     },
     {
      "position": 3,
@@ -904,7 +938,15 @@
       "r = 0 — it divides exactly"
      ],
      "answerIdx": 1,
-     "explanation": "14 × 6 = 84, so 3 remain. In this story those are real rolls, not noise."
+     "explanation": "14 × 6 = 84, so 3 remain. In this story those are real rolls, not noise.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "£4.20 is the price of the extra rolls alone. The question asks for the NEW total — add it to the previous total.",
+      null,
+      "£12.60 triples the extra rolls as if 9 more were sold. Only 3 extra rolls were sold.",
+      "£10.00 is the cost of the extra rolls (3 × £1.50). Profit uses the selling price minus the cost."
+     ]
     }
    ],
    "position": 1
@@ -959,7 +1001,9 @@
       "Five people are sharing"
      ],
      "answerIdx": 1,
-     "explanation": "The denominator counts the equal parts of the whole."
+     "explanation": "The denominator counts the equal parts of the whole.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     },
     {
      "position": 2,
@@ -971,7 +1015,9 @@
       "Cannot compare"
      ],
      "answerIdx": 1,
-     "explanation": "Cut into twelfths: {8}/{12} vs {9}/{12} — three quarters wins."
+     "explanation": "Cut into twelfths: {8}/{12} vs {9}/{12} — three quarters wins.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     },
     {
      "position": 3,
@@ -983,7 +1029,9 @@
       "{1}/{2}"
      ],
      "answerIdx": 1,
-     "explanation": "Same denominator: add the tops, keep the bottom — five sevenths."
+     "explanation": "Same denominator: add the tops, keep the bottom — five sevenths.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     }
    ],
    "position": 2
@@ -1048,7 +1096,9 @@
       "{2}/{5}"
      ],
      "answerIdx": 1,
-     "explanation": "0.5 = five tenths = one half."
+     "explanation": "0.5 = five tenths = one half.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     },
     {
      "position": 2,
@@ -1060,7 +1110,9 @@
       "Estimate"
      ],
      "answerIdx": 1,
-     "explanation": "Aligning decimal points keeps place values in the right columns."
+     "explanation": "Aligning decimal points keeps place values in the right columns.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     },
     {
      "position": 3,
@@ -1072,7 +1124,9 @@
       "4.0"
      ],
      "answerIdx": 1,
-     "explanation": "4.49 is one hundredth below 4.5 — nearest tenth wins."
+     "explanation": "4.49 is one hundredth below 4.5 — nearest tenth wins.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     }
    ],
    "position": 3
@@ -1140,7 +1194,9 @@
       "5"
      ],
      "answerIdx": 1,
-     "explanation": "The factor is ×2, so the second quantity scales to 6."
+     "explanation": "The factor is ×2, so the second quantity scales to 6.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     },
     {
      "position": 2,
@@ -1152,7 +1208,9 @@
       "Whichever is on offer"
      ],
      "answerIdx": 1,
-     "explanation": "Unit price makes different sizes comparable."
+     "explanation": "Unit price makes different sizes comparable.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     },
     {
      "position": 3,
@@ -1164,7 +1222,9 @@
       "24p"
      ],
      "answerIdx": 1,
-     "explanation": "120p ÷ 3 = 40p per 100 g."
+     "explanation": "120p ÷ 3 = 40p per 100 g.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     }
    ],
    "position": 1
@@ -1233,7 +1293,9 @@
       "35"
      ],
      "answerIdx": 1,
-     "explanation": "0.35 × 60 = 21."
+     "explanation": "0.35 × 60 = 21.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     },
     {
      "position": 2,
@@ -1245,7 +1307,9 @@
       "12.5%"
      ],
      "answerIdx": 1,
-     "explanation": "60 ÷ 240 = 0.25 → 25%, divided by the OLD value."
+     "explanation": "60 ÷ 240 = 0.25 → 25%, divided by the OLD value.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     },
     {
      "position": 3,
@@ -1257,7 +1321,9 @@
       "It does return it"
      ],
      "answerIdx": 1,
-     "explanation": "100 → 80 → 96: the markup is 20% of 80, not 20% of 100."
+     "explanation": "100 → 80 → 96: the markup is 20% of 80, not 20% of 100.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     }
    ],
    "position": 2
@@ -1356,7 +1422,9 @@
       "Revenue"
      ],
      "answerIdx": 1,
-     "explanation": "Contribution is price minus variable cost — it contributes toward covering fixed costs."
+     "explanation": "Contribution is price minus variable cost — it contributes toward covering fixed costs.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     },
     {
      "position": 2,
@@ -1368,7 +1436,9 @@
       "22 rolls"
      ],
      "answerIdx": 1,
-     "explanation": "20 ÷ 2.5 = 8 exactly."
+     "explanation": "20 ÷ 2.5 = 8 exactly.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     },
     {
      "position": 3,
@@ -1380,7 +1450,9 @@
       "The calculator says so"
      ],
      "answerIdx": 1,
-     "explanation": "A fractional roll cannot be sold — the first whole number at or above break-even is the honest answer."
+     "explanation": "A fractional roll cannot be sold — the first whole number at or above break-even is the honest answer.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     }
    ],
    "position": 3
@@ -1425,7 +1497,9 @@
       "A variable — no"
      ],
      "answerIdx": 1,
-     "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge."
+     "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
      "position": 2,
@@ -1437,7 +1511,9 @@
       "£68"
      ],
      "answerIdx": 3,
-     "explanation": "40 + 24 = 68."
+     "explanation": "40 + 24 = 68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
      "position": 3,
@@ -1449,7 +1525,9 @@
       "4^30"
      ],
      "answerIdx": 1,
-     "explanation": "Adjacent letters mean multiplication."
+     "explanation": "Adjacent letters mean multiplication.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     }
    ],
    "position": 1
@@ -1512,7 +1590,9 @@
       "2n + 12"
      ],
      "answerIdx": 1,
-     "explanation": "Multiply both terms: 6n + 12."
+     "explanation": "Multiply both terms: 6n + 12.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     },
     {
      "position": 2,
@@ -1524,7 +1604,9 @@
       "6(n + 12)"
      ],
      "answerIdx": 0,
-     "explanation": "Both terms share 6; 12 ÷ 6 = 2."
+     "explanation": "Both terms share 6; 12 ÷ 6 = 2.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     },
     {
      "position": 3,
@@ -1536,7 +1618,9 @@
       "Rounding"
      ],
      "answerIdx": 1,
-     "explanation": "Factored form shows the per-unit structure."
+     "explanation": "Factored form shows the per-unit structure.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     }
    ],
    "position": 2
@@ -1599,7 +1683,9 @@
       "Multiply by 3"
      ],
      "answerIdx": 1,
-     "explanation": "Undo addition first to isolate the term with n."
+     "explanation": "Undo addition first to isolate the term with n.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     },
     {
      "position": 2,
@@ -1611,7 +1697,9 @@
       "n = 50"
      ],
      "answerIdx": 1,
-     "explanation": "2.5n = 50, so n = 20."
+     "explanation": "2.5n = 50, so n = 20.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     },
     {
      "position": 3,
@@ -1623,7 +1711,9 @@
       "To round it"
      ],
      "answerIdx": 1,
-     "explanation": "The check is the verification habit — it catches slips."
+     "explanation": "The check is the verification habit — it catches slips.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     }
    ],
    "position": 1
@@ -1687,7 +1777,9 @@
       "The price"
      ],
      "answerIdx": 1,
-     "explanation": "It is the line's value at n = 0 — the fixed cost."
+     "explanation": "It is the line's value at n = 0 — the fixed cost.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     },
     {
      "position": 2,
@@ -1699,7 +1791,9 @@
       "Loss"
      ],
      "answerIdx": 1,
-     "explanation": "Gradient is the rate: profit added per extra unit."
+     "explanation": "Gradient is the rate: profit added per extra unit.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     },
     {
      "position": 3,
@@ -1711,7 +1805,9 @@
       "d = 9.6"
      ],
      "answerIdx": 1,
-     "explanation": "90 ÷ 6 = 15."
+     "explanation": "90 ÷ 6 = 15.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     }
    ],
    "position": 2
@@ -1797,7 +1893,9 @@
       "Maybe it shipped"
      ],
      "answerIdx": 2,
-     "explanation": "It has a definite truth value; questions, commands and vagueness are not statements."
+     "explanation": "It has a definite truth value; questions, commands and vagueness are not statements.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     },
     {
      "position": 2,
@@ -1809,7 +1907,9 @@
       "Everyone"
      ],
      "answerIdx": 1,
-     "explanation": "Inclusive OR: one true part suffices."
+     "explanation": "Inclusive OR: one true part suffices.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     },
     {
      "position": 3,
@@ -1821,7 +1921,9 @@
       "maybe"
      ],
      "answerIdx": 1,
-     "explanation": "Negation flips the truth value."
+     "explanation": "Negation flips the truth value.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     }
    ],
    "position": 1
@@ -1870,7 +1972,9 @@
       "The conclusion is surprising"
      ],
      "answerIdx": 1,
-     "explanation": "That is the single broken-promise case."
+     "explanation": "That is the single broken-promise case.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     },
     {
      "position": 2,
@@ -1882,7 +1986,9 @@
       "P or Q"
      ],
      "answerIdx": 0,
-     "explanation": "The converse swaps hypothesis and conclusion."
+     "explanation": "The converse swaps hypothesis and conclusion.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     },
     {
      "position": 3,
@@ -1894,7 +2000,9 @@
       "No parcels exist"
      ],
      "answerIdx": 1,
-     "explanation": "It satisfies 'heavy' but breaks the pricing conclusion."
+     "explanation": "It satisfies 'heavy' but breaks the pricing conclusion.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     }
    ],
    "position": 2
@@ -1944,7 +2052,9 @@
       "Be written in symbols only"
      ],
      "answerIdx": 1,
-     "explanation": "Examples support; the proof is the derivation."
+     "explanation": "Examples support; the proof is the derivation.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     },
     {
      "position": 2,
@@ -1956,7 +2066,9 @@
       "A diagram is drawn"
      ],
      "answerIdx": 1,
-     "explanation": "Exhaustiveness is the licence."
+     "explanation": "Exhaustiveness is the licence.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     },
     {
      "position": 3,
@@ -1968,7 +2080,9 @@
       "n = k²"
      ],
      "answerIdx": 1,
-     "explanation": "2k is the definition of even in usable form."
+     "explanation": "2k is the definition of even in usable form.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     }
    ],
    "position": 1
@@ -2039,7 +2153,9 @@
       "'nothing holds'"
      ],
      "answerIdx": 1,
-     "explanation": "Breaking a universal needs just one counterexample."
+     "explanation": "Breaking a universal needs just one counterexample.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     },
     {
      "position": 2,
@@ -2051,7 +2167,9 @@
       "None"
      ],
      "answerIdx": 1,
-     "explanation": "∃ = at least one exists."
+     "explanation": "∃ = at least one exists.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     },
     {
      "position": 3,
@@ -2063,7 +2181,9 @@
       "It does not"
      ],
      "answerIdx": 1,
-     "explanation": "A single failure is a witness to the negated universal."
+     "explanation": "A single failure is a witness to the negated universal.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     }
    ],
    "position": 2
@@ -2142,7 +2262,9 @@
       "Weight 1 edges"
      ],
      "answerIdx": 0,
-     "explanation": "Degree counts incident edges; one edge means one neighbour."
+     "explanation": "Degree counts incident edges; one edge means one neighbour.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     },
     {
      "position": 2,
@@ -2154,7 +2276,9 @@
       "Unchanged"
      ],
      "answerIdx": 1,
-     "explanation": "Its only connection is gone — reachability fails by definition."
+     "explanation": "Its only connection is gone — reachability fails by definition.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     },
     {
      "position": 3,
@@ -2166,7 +2290,9 @@
       "Nothing"
      ],
      "answerIdx": 1,
-     "explanation": "Weights quantify the relationship the edge models."
+     "explanation": "Weights quantify the relationship the edge models.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     }
    ],
    "position": 1
@@ -2229,7 +2355,9 @@
       "7"
      ],
      "answerIdx": 1,
-     "explanation": "Weights add along the path: 5 + 7 = 12."
+     "explanation": "Weights add along the path: 5 + 7 = 12.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     },
     {
      "position": 2,
@@ -2241,7 +2369,9 @@
       "At the end"
      ],
      "answerIdx": 1,
-     "explanation": "Improvement requires strictly better."
+     "explanation": "Improvement requires strictly better.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     },
     {
      "position": 3,
@@ -2253,7 +2383,9 @@
       "Time always"
      ],
      "answerIdx": 1,
-     "explanation": "You get the minimisation of the weight you chose."
+     "explanation": "You get the minimisation of the weight you chose.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     }
    ],
    "position": 2
@@ -2338,7 +2470,9 @@
       "Its edge is heavy"
      ],
      "answerIdx": 1,
-     "explanation": "Reachability is purely about connected chains of edges."
+     "explanation": "Reachability is purely about connected chains of edges.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     },
     {
      "position": 2,
@@ -2350,7 +2484,9 @@
       "Fewer edges"
      ],
      "answerIdx": 1,
-     "explanation": "A second route turns failures into detours."
+     "explanation": "A second route turns failures into detours.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     },
     {
      "position": 3,
@@ -2362,7 +2498,9 @@
       "All equal"
      ],
      "answerIdx": 1,
-     "explanation": "One edge — one thread."
+     "explanation": "One edge — one thread.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     }
    ],
    "position": 1
@@ -2438,7 +2576,9 @@
       "40"
      ],
      "answerIdx": 2,
-     "explanation": "The bottleneck edge caps the chain."
+     "explanation": "The bottleneck edge caps the chain.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     },
     {
      "position": 2,
@@ -2450,7 +2590,9 @@
       "60"
      ],
      "answerIdx": 2,
-     "explanation": "Flows on separate routes add: 20 + 30 = 50."
+     "explanation": "Flows on separate routes add: 20 + 30 = 50.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     },
     {
      "position": 3,
@@ -2462,7 +2604,9 @@
       "All edges equally"
      ],
      "answerIdx": 1,
-     "explanation": "Only bottleneck improvements move the maximum."
+     "explanation": "Only bottleneck improvements move the maximum.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     }
    ],
    "position": 2
@@ -2511,7 +2655,9 @@
       "Plan — leads to mess"
      ],
      "answerIdx": 2,
-     "explanation": "Without a check, wrong answers ship. (Understand is also vital — but the skipped-with-cost answer per the lesson is Check.)"
+     "explanation": "Without a check, wrong answers ship. (Understand is also vital — but the skipped-with-cost answer per the lesson is Check.)",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     },
     {
      "position": 2,
@@ -2523,7 +2669,9 @@
       "Check"
      ],
      "answerIdx": 0,
-     "explanation": "Understanding starts with a faithful restatement."
+     "explanation": "Understanding starts with a faithful restatement.",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     },
     {
      "position": 3,
@@ -2535,7 +2683,9 @@
       "Did the calculator show it?"
      ],
      "answerIdx": 1,
-     "explanation": "Plausibility means sane ranges in context."
+     "explanation": "Plausibility means sane ranges in context.",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     }
    ],
    "position": 1
@@ -2602,7 +2752,9 @@
       "It is safe"
      ],
      "answerIdx": 1,
-     "explanation": "Sources make assumptions checkable — and therefore professional."
+     "explanation": "Sources make assumptions checkable — and therefore professional.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     },
     {
      "position": 2,
@@ -2614,7 +2766,9 @@
       "A disclaimer only"
      ],
      "answerIdx": 1,
-     "explanation": "Sensitivity shows the answer's honesty range."
+     "explanation": "Sensitivity shows the answer's honesty range.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     },
     {
      "position": 3,
@@ -2626,7 +2780,9 @@
       "demand²"
      ],
      "answerIdx": 1,
-     "explanation": "Dividing by the surviving fraction recovers the pre-waste quantity."
+     "explanation": "Dividing by the surviving fraction recovers the pre-waste quantity.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     }
    ],
    "position": 2
@@ -2671,7 +2827,9 @@
       "A simulation"
      ],
      "answerIdx": 1,
-     "explanation": "Rough in precision, rigorous in reasoning."
+     "explanation": "Rough in precision, rigorous in reasoning.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     },
     {
      "position": 2,
@@ -2683,7 +2841,9 @@
       "The wish"
      ],
      "answerIdx": 1,
-     "explanation": "Cross-checking against real data catches broken factors."
+     "explanation": "Cross-checking against real data catches broken factors.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     },
     {
      "position": 3,
@@ -2695,7 +2855,9 @@
       "33"
      ],
      "answerIdx": 1,
-     "explanation": "27.5 — but planning should round down conservatively."
+     "explanation": "27.5 — but planning should round down conservatively.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     }
    ],
    "position": 1
@@ -2785,7 +2947,9 @@
       "Scatter"
      ],
      "answerIdx": 1,
-     "explanation": "Trend over ordered time → line."
+     "explanation": "Trend over ordered time → line.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     },
     {
      "position": 2,
@@ -2797,7 +2961,9 @@
       "A chart choice"
      ],
      "answerIdx": 1,
-     "explanation": "Missing rows change means and claims."
+     "explanation": "Missing rows change means and claims.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     },
     {
      "position": 3,
@@ -2809,7 +2975,9 @@
       "Means lie"
      ],
      "answerIdx": 1,
-     "explanation": "Correlation without a designed comparison does not establish cause."
+     "explanation": "Correlation without a designed comparison does not establish cause.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     }
    ],
    "position": 2
@@ -2863,7 +3031,9 @@
       "Declares price"
      ],
      "answerIdx": 1,
-     "explanation": "Assignment computes the right side and stores it."
+     "explanation": "Assignment computes the right side and stores it.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     },
     {
      "position": 2,
@@ -2875,7 +3045,9 @@
       "It does not"
      ],
      "answerIdx": 1,
-     "explanation": "Isolation is the trust boundary; the worker can only print."
+     "explanation": "Isolation is the trust boundary; the worker can only print.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     },
     {
      "position": 3,
@@ -2887,7 +3059,9 @@
       "Running twice"
      ],
      "answerIdx": 1,
-     "explanation": "The gap between prediction and reality is the learning."
+     "explanation": "The gap between prediction and reality is the learning.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     }
    ],
    "position": 1
@@ -2937,7 +3111,9 @@
       "equals"
      ],
      "answerIdx": 1,
-     "explanation": "=== compares; = assigns."
+     "explanation": "=== compares; = assigns.",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     },
     {
      "position": 2,
@@ -2949,7 +3125,9 @@
       "undefined"
      ],
      "answerIdx": 1,
-     "explanation": "100 is not greater than 100 — boundary!"
+     "explanation": "100 is not greater than 100 — boundary!",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     },
     {
      "position": 3,
@@ -2961,7 +3139,9 @@
       "In parallel"
      ],
      "answerIdx": 1,
-     "explanation": "Branching picks one path."
+     "explanation": "Branching picks one path.",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     }
    ],
    "position": 2
@@ -3011,7 +3191,9 @@
       "Forever"
      ],
      "answerIdx": 1,
-     "explanation": "i takes 1,2,3,4,5,6 — inclusive because of <=."
+     "explanation": "i takes 1,2,3,4,5,6 — inclusive because of <=.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     },
     {
      "position": 2,
@@ -3023,7 +3205,9 @@
       "The first item"
      ],
      "answerIdx": 1,
-     "explanation": "Zero is the identity for addition."
+     "explanation": "Zero is the identity for addition.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     },
     {
      "position": 3,
@@ -3035,7 +3219,9 @@
       "Nothing"
      ],
      "answerIdx": 1,
-     "explanation": "The classic boundary bug — test at the edges."
+     "explanation": "The classic boundary bug — test at the edges.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     }
    ],
    "position": 3
@@ -3085,7 +3271,9 @@
       "Saves to disk"
      ],
      "answerIdx": 1,
-     "explanation": "Return feeds the program; print feeds the user."
+     "explanation": "Return feeds the program; print feeds the user.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     },
     {
      "position": 2,
@@ -3097,7 +3285,9 @@
       "It should return 0"
      ],
      "answerIdx": 1,
-     "explanation": "The guard encodes the business truth."
+     "explanation": "The guard encodes the business truth.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     },
     {
      "position": 3,
@@ -3109,7 +3299,9 @@
       "The file name"
      ],
      "answerIdx": 1,
-     "explanation": "Parameters are the function's inputs."
+     "explanation": "Parameters are the function's inputs.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     }
    ],
    "position": 1
@@ -3159,7 +3351,9 @@
       "Fixes the code"
      ],
      "answerIdx": 1,
-     "explanation": "Asserts report failures; they do not halt."
+     "explanation": "Asserts report failures; they do not halt.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     },
     {
      "position": 2,
@@ -3171,7 +3365,9 @@
       "The design is good"
      ],
      "answerIdx": 1,
-     "explanation": "Tests sample behaviour; honesty about limits is part of the craft."
+     "explanation": "Tests sample behaviour; honesty about limits is part of the craft.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     },
     {
      "position": 3,
@@ -3183,7 +3379,9 @@
       "Delete the tests"
      ],
      "answerIdx": 1,
-     "explanation": "Re-run — that is what makes refactoring safe."
+     "explanation": "Re-run — that is what makes refactoring safe.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     }
    ],
    "position": 2
@@ -3254,7 +3452,9 @@
       "A refusal"
      ],
      "answerIdx": 1,
-     "explanation": "Invention, not refusal, is the failure."
+     "explanation": "Invention, not refusal, is the failure.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     },
     {
      "position": 2,
@@ -3266,7 +3466,9 @@
       "Avoid numbers"
      ],
      "answerIdx": 1,
-     "explanation": "Sources + citation + honest refusal is the rule."
+     "explanation": "Sources + citation + honest refusal is the rule.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     },
     {
      "position": 3,
@@ -3278,7 +3480,9 @@
       "A spell-checker"
      ],
      "answerIdx": 1,
-     "explanation": "Retrieval finds the passages; grounding uses only them."
+     "explanation": "Retrieval finds the passages; grounding uses only them.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     }
    ],
    "position": 1
@@ -3345,7 +3549,9 @@
       "Citations"
      ],
      "answerIdx": 1,
-     "explanation": "Same meaning, different vocabulary — overlap misses it."
+     "explanation": "Same meaning, different vocabulary — overlap misses it.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     },
     {
      "position": 2,
@@ -3357,7 +3563,9 @@
       "A random FAQ"
      ],
      "answerIdx": 1,
-     "explanation": "That is the grounding contract."
+     "explanation": "That is the grounding contract.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     },
     {
      "position": 3,
@@ -3369,7 +3577,9 @@
       "Logs are bigger"
      ],
      "answerIdx": 1,
-     "explanation": "Checkability is the point of grounding."
+     "explanation": "Checkability is the point of grounding.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     }
    ],
    "position": 2
@@ -3445,7 +3655,9 @@
       "Never"
      ],
      "answerIdx": 1,
-     "explanation": "Pre-written expectations prevent grading your own homework."
+     "explanation": "Pre-written expectations prevent grading your own homework.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     },
     {
      "position": 2,
@@ -3457,7 +3669,9 @@
       "It passed QA forever"
      ],
      "answerIdx": 1,
-     "explanation": "Scope the claim to the set."
+     "explanation": "Scope the claim to the set.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     },
     {
      "position": 3,
@@ -3469,7 +3683,9 @@
       "Refusals are illegal"
      ],
      "answerIdx": 1,
-     "explanation": "Multi-source questions stress retrieval completeness."
+     "explanation": "Multi-source questions stress retrieval completeness.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     }
    ],
    "position": 1
@@ -3514,7 +3730,9 @@
       "Successes"
      ],
      "answerIdx": 1,
-     "explanation": "Handover is the designed safety valve."
+     "explanation": "Handover is the designed safety valve.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     },
     {
      "position": 2,
@@ -3526,7 +3744,9 @@
       "More parameters"
      ],
      "answerIdx": 1,
-     "explanation": "Earned = checkable criteria met."
+     "explanation": "Earned = checkable criteria met.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     },
     {
      "position": 3,
@@ -3538,7 +3758,9 @@
       "In the code comments only"
      ],
      "answerIdx": 1,
-     "explanation": "Limits written down are limits that can be trusted around."
+     "explanation": "Limits written down are limits that can be trusted around.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     }
    ],
    "position": 2
@@ -3562,7 +3784,9 @@
       "Manages the company's social media"
      ],
      "answerIdx": 1,
-     "explanation": "The defining feature is working at the customer's edge: listening, modelling, building and explaining."
+     "explanation": "The defining feature is working at the customer's edge: listening, modelling, building and explaining.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     },
     {
      "position": 2,
@@ -3574,7 +3798,9 @@
       "Interview technique"
      ],
      "answerIdx": 1,
-     "explanation": "Stages 1–6 are the foundations: mathematics first, then logic and problem solving."
+     "explanation": "Stages 1–6 are the foundations: mathematics first, then logic and problem solving.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     },
     {
      "position": 3,
@@ -3586,7 +3812,9 @@
       "Skipping quizzes to save time"
      ],
      "answerIdx": 1,
-     "explanation": "Verification is the habit of checking work — recomputing, testing, ticking checklists — before trusting it."
+     "explanation": "Verification is the habit of checking work — recomputing, testing, ticking checklists — before trusting it.",
+     "simplerExample": "Reread the core idea (from “What is a Forward Deployed Engineer?”): A Forward Deployed Engineer works directly with customers. When a bakery cannot trust its sales numbers, or a retailer wants an assistant that answers only from its own FAQ, an FDE sits with the people who understand the problem, works out what mathematics and software can honestly deliver, builds it, and explains it in plain language. The job is equal parts listener, modeller, builder and translator.",
+     "nextChallenge": "Next challenge: start “How to study here (and actually finish)” (st-2) — Set up a weekly study routine that survives a busy life."
     }
    ]
   },
@@ -3607,7 +3835,9 @@
       "Whatever is left of the weekend"
      ],
      "answerIdx": 1,
-     "explanation": "Short and regular beats rare and long — the default is three 30-minute sessions."
+     "explanation": "Short and regular beats rare and long — the default is three 30-minute sessions.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     },
     {
      "position": 2,
@@ -3619,7 +3849,9 @@
       "Store links only"
      ],
      "answerIdx": 1,
-     "explanation": "Explaining in your own words forces understanding — that is what makes notes work."
+     "explanation": "Explaining in your own words forces understanding — that is what makes notes work.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     },
     {
      "position": 3,
@@ -3631,7 +3863,9 @@
       "After paying"
      ],
      "answerIdx": 1,
-     "explanation": "Hints follow attempts — the academy protects the productive struggle that builds skill."
+     "explanation": "Hints follow attempts — the academy protects the productive struggle that builds skill.",
+     "simplerExample": "Reread the core idea (from “How to study here (and actually finish)”): The default plan is three sessions of about 30 minutes per week. That sounds small — deliberately. A routine you can keep beats an ambitious plan you abandon in week two. Set your goal on the dashboard; the recommendation engine adapts to what you actually finish, not to what you promise.",
+     "nextChallenge": "Next challenge: start “A tour of the platform” (st-3) — Find anything in the academy within two clicks."
     }
    ]
   },
@@ -3652,7 +3886,9 @@
       "Your email"
      ],
      "answerIdx": 1,
-     "explanation": "The dashboard shows current stage and the single recommended next activity."
+     "explanation": "The dashboard shows current stage and the single recommended next activity.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     },
     {
      "position": 2,
@@ -3664,7 +3900,9 @@
       "When you bookmark it"
      ],
      "answerIdx": 1,
-     "explanation": "Completion is verified by the knowledge check — progress means proof."
+     "explanation": "Completion is verified by the knowledge check — progress means proof.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     },
     {
      "position": 3,
@@ -3676,7 +3914,9 @@
       "One, always"
      ],
      "answerIdx": 1,
-     "explanation": "The navigation and footer mirror the whole sitemap — about two clicks to anything."
+     "explanation": "The navigation and footer mirror the whole sitemap — about two clicks to anything.",
+     "simplerExample": "Reread the core idea (from “A tour of the platform”): Everything is reachable from the top navigation and the footer, and the dashboard always tells you where you are and what is next. Here is the map:",
+     "nextChallenge": "Next challenge: start “The four operations, in real shops” (fm-1) — Choose the right operation for a business question."
     }
    ]
   },
@@ -3697,7 +3937,15 @@
       "Subtraction"
      ],
      "answerIdx": 2,
-     "explanation": "'Shared equally' signals division — splitting into equal groups."
+     "explanation": "'Shared equally' signals division — splitting into equal groups.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "You subtracted the rolls instead of the money. Track money in, money out — 6 rolls × £0.80 is money IN.",
+      "You multiplied the two prices together. Quantities and prices live on different sides: 6 × £0.80 is income, 8 × £1.50 is cost.",
+      null,
+      "£9.00 treats the purchase as one lump sum. Work per item first — only then add."
+     ]
     },
     {
      "position": 2,
@@ -3709,7 +3957,15 @@
       "91"
      ],
      "answerIdx": 1,
-     "explanation": "144 − 57: 144 − 50 = 94, then 94 − 7 = 87."
+     "explanation": "144 − 57: 144 − 50 = 94, then 94 − 7 = 87.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "80 p is the price of one roll, not the profit. The answer must combine both money flows.",
+      null,
+      "10 × 1.20 changes the scenario instead of answering it. Keep the original numbers; recompute the difference.",
+      "−£5.20 keeps the sign the wrong way round. When income is larger, the shop is up, not down."
+     ]
     },
     {
      "position": 3,
@@ -3721,7 +3977,15 @@
       "r = 0 — it divides exactly"
      ],
      "answerIdx": 1,
-     "explanation": "14 × 6 = 84, so 3 remain. In this story those are real rolls, not noise."
+     "explanation": "14 × 6 = 84, so 3 remain. In this story those are real rolls, not noise.",
+     "simplerExample": "Simpler example (from “The four operations, in real shops”): A courier carries 250 flyers and delivers them in bundles of 8 to each shop. How many complete bundles can be delivered, and how many flyers stay in the bag? — 250 ÷ 8 = 31 remainder 2 → 31 complete bundles (248 flyers), 2 flyers left in the bag.",
+     "nextChallenge": "Next challenge: start “Fractions you can see” (fm-2) — Read a fraction as parts of a whole, not two separate numbers.",
+     "optionNotes": [
+      "£4.20 is the price of the extra rolls alone. The question asks for the NEW total — add it to the previous total.",
+      null,
+      "£12.60 triples the extra rolls as if 9 more were sold. Only 3 extra rolls were sold.",
+      "£10.00 is the cost of the extra rolls (3 × £1.50). Profit uses the selling price minus the cost."
+     ]
     }
    ]
   },
@@ -3742,7 +4006,9 @@
       "Five people are sharing"
      ],
      "answerIdx": 1,
-     "explanation": "The denominator counts the equal parts of the whole."
+     "explanation": "The denominator counts the equal parts of the whole.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     },
     {
      "position": 2,
@@ -3754,7 +4020,9 @@
       "Cannot compare"
      ],
      "answerIdx": 1,
-     "explanation": "Cut into twelfths: {8}/{12} vs {9}/{12} — three quarters wins."
+     "explanation": "Cut into twelfths: {8}/{12} vs {9}/{12} — three quarters wins.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     },
     {
      "position": 3,
@@ -3766,7 +4034,9 @@
       "{1}/{2}"
      ],
      "answerIdx": 1,
-     "explanation": "Same denominator: add the tops, keep the bottom — five sevenths."
+     "explanation": "Same denominator: add the tops, keep the bottom — five sevenths.",
+     "simplerExample": "Simpler example (from “Fractions you can see”): Amara bakes one big tray. By 10am she has sold {1}/{4} of it, by noon another {2}/{4}. What fraction is left, and is that more or less than half? — {1}/{4} + {2}/{4} = {3}/{4} sold, so {1}/{4} remains. A quarter is less than a half.",
+     "nextChallenge": "Next challenge: start “Decimals and money” (fm-3) — Read decimals as fractions with power-of-ten denominators."
     }
    ]
   },
@@ -3787,7 +4057,9 @@
       "{2}/{5}"
      ],
      "answerIdx": 1,
-     "explanation": "0.5 = five tenths = one half."
+     "explanation": "0.5 = five tenths = one half.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     },
     {
      "position": 2,
@@ -3799,7 +4071,9 @@
       "Estimate"
      ],
      "answerIdx": 1,
-     "explanation": "Aligning decimal points keeps place values in the right columns."
+     "explanation": "Aligning decimal points keeps place values in the right columns.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     },
     {
      "position": 3,
@@ -3811,7 +4085,9 @@
       "4.0"
      ],
      "answerIdx": 1,
-     "explanation": "4.49 is one hundredth below 4.5 — nearest tenth wins."
+     "explanation": "4.49 is one hundredth below 4.5 — nearest tenth wins.",
+     "simplerExample": "Simpler example (from “Decimals and money”): The till shows 12.4 + 3.85 + 0.05 for one customer's basket. What is the total, and which alignment mistake would a careless script make? — 12.40 + 3.85 + 0.05 = 16.30. The classic mistake is adding digits column-by-column without aligning points (12.4 + 3.85 misread as 12.40 + 38.5).",
+     "nextChallenge": "Next challenge: start “Ratios and best buys” (fm-4) — Use ratio language and scale recipes or orders."
     }
    ]
   },
@@ -3832,7 +4108,9 @@
       "5"
      ],
      "answerIdx": 1,
-     "explanation": "The factor is ×2, so the second quantity scales to 6."
+     "explanation": "The factor is ×2, so the second quantity scales to 6.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     },
     {
      "position": 2,
@@ -3844,7 +4122,9 @@
       "Whichever is on offer"
      ],
      "answerIdx": 1,
-     "explanation": "Unit price makes different sizes comparable."
+     "explanation": "Unit price makes different sizes comparable.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     },
     {
      "position": 3,
@@ -3856,7 +4136,9 @@
       "24p"
      ],
      "answerIdx": 1,
-     "explanation": "120p ÷ 3 = 40p per 100 g."
+     "explanation": "120p ÷ 3 = 40p per 100 g.",
+     "simplerExample": "Simpler example (from “Ratios and best buys”): Tea comes as 250 g for £3.10 or 400 g for £4.60. Which has the lower unit price, and by how much per 100 g? — 310 ÷ 2.5 = 124p/100 g vs 460 ÷ 4 = 115p/100 g. The 400 g pack is 9p per 100 g cheaper.",
+     "nextChallenge": "Next challenge: start “Percentages that mean something” (fm-5) — Compute percentage of an amount, and percentage change, correctly."
     }
    ]
   },
@@ -3877,7 +4159,9 @@
       "35"
      ],
      "answerIdx": 1,
-     "explanation": "0.35 × 60 = 21."
+     "explanation": "0.35 × 60 = 21.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     },
     {
      "position": 2,
@@ -3889,7 +4173,9 @@
       "12.5%"
      ],
      "answerIdx": 1,
-     "explanation": "60 ÷ 240 = 0.25 → 25%, divided by the OLD value."
+     "explanation": "60 ÷ 240 = 0.25 → 25%, divided by the OLD value.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     },
     {
      "position": 3,
@@ -3901,7 +4187,9 @@
       "It does return it"
      ],
      "answerIdx": 1,
-     "explanation": "100 → 80 → 96: the markup is 20% of 80, not 20% of 100."
+     "explanation": "100 → 80 → 96: the markup is 20% of 80, not 20% of 100.",
+     "simplerExample": "Simpler example (from “Percentages that mean something”): A supplier raises flour from £9.60 to £10.80 per 5 kg. What is the percentage increase, and what does a careless calculation get wrong here? — 1.20 ÷ 9.60 = 0.125 → 12.5% increase. Dividing by 10.80 would give ≈11.1% — the wrong base.",
+     "nextChallenge": "Next challenge: start “Break-even: the first business model” (fm-6) — Build the break-even equation from a customer's costs."
     }
    ]
   },
@@ -3922,7 +4210,9 @@
       "Revenue"
      ],
      "answerIdx": 1,
-     "explanation": "Contribution is price minus variable cost — it contributes toward covering fixed costs."
+     "explanation": "Contribution is price minus variable cost — it contributes toward covering fixed costs.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     },
     {
      "position": 2,
@@ -3934,7 +4224,9 @@
       "22 rolls"
      ],
      "answerIdx": 1,
-     "explanation": "20 ÷ 2.5 = 8 exactly."
+     "explanation": "20 ÷ 2.5 = 8 exactly.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     },
     {
      "position": 3,
@@ -3946,7 +4238,9 @@
       "The calculator says so"
      ],
      "answerIdx": 1,
-     "explanation": "A fractional roll cannot be sold — the first whole number at or above break-even is the honest answer."
+     "explanation": "A fractional roll cannot be sold — the first whole number at or above break-even is the honest answer.",
+     "simplerExample": "Simpler example (from “Break-even: the first business model”): A coffee cart pays £45 per day for its pitch. Each cup sells at £2.80 and costs £1.05 to make. Compute the break-even number of cups and the profit on the 60th cup. — Contribution = 2.80 − 1.05 = £1.75. Break-even = 45 ÷ 1.75 ≈ 25.7 → 26 cups (25 cups = £43.75, still £1.25 short). Cup 60: profit = (60 − 26) × 1.75 = £59.50.",
+     "nextChallenge": "Next challenge: start “Letters that stand for numbers” (al-1) — Translate a word rule into an expression."
     }
    ]
   },
@@ -3967,7 +4261,9 @@
       "A variable — no"
      ],
      "answerIdx": 1,
-     "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge."
+     "explanation": "3 is a constant; 5x is five unknowns. Different species do not merge.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
      "position": 2,
@@ -3979,7 +4275,9 @@
       "£68"
      ],
      "answerIdx": 3,
-     "explanation": "40 + 24 = 68."
+     "explanation": "40 + 24 = 68.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     },
     {
      "position": 3,
@@ -3991,7 +4289,9 @@
       "4^30"
      ],
      "answerIdx": 1,
-     "explanation": "Adjacent letters mean multiplication."
+     "explanation": "Adjacent letters mean multiplication.",
+     "simplerExample": "Simpler example (from “Letters that stand for numbers”): A delivery van charges £40 for the trip plus £2 per basket. Write the expression for the cost of b baskets, then evaluate for 12 baskets. — C = 40 + 2b; for b = 12: 40 + 24 = £68.",
+     "nextChallenge": "Next challenge: start “Expanding and factorising” (al-2) — Expand brackets with the distributive rule."
     }
    ]
   },
@@ -4012,7 +4312,9 @@
       "2n + 12"
      ],
      "answerIdx": 1,
-     "explanation": "Multiply both terms: 6n + 12."
+     "explanation": "Multiply both terms: 6n + 12.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     },
     {
      "position": 2,
@@ -4024,7 +4326,9 @@
       "6(n + 12)"
      ],
      "answerIdx": 0,
-     "explanation": "Both terms share 6; 12 ÷ 6 = 2."
+     "explanation": "Both terms share 6; 12 ÷ 6 = 2.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     },
     {
      "position": 3,
@@ -4036,7 +4340,9 @@
       "Rounding"
      ],
      "answerIdx": 1,
-     "explanation": "Factored form shows the per-unit structure."
+     "explanation": "Factored form shows the per-unit structure.",
+     "simplerExample": "Simpler example (from “Expanding and factorising”): Expand and simplify 2(3x + 5) + 3(x − 2). — 6x + 10 + 3x − 6 = 9x + 4.",
+     "nextChallenge": "Next challenge: start “Solving linear equations” (al-3) — Solve one- and two-step equations with balance reasoning."
     }
    ]
   },
@@ -4057,7 +4363,9 @@
       "Multiply by 3"
      ],
      "answerIdx": 1,
-     "explanation": "Undo addition first to isolate the term with n."
+     "explanation": "Undo addition first to isolate the term with n.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     },
     {
      "position": 2,
@@ -4069,7 +4377,9 @@
       "n = 50"
      ],
      "answerIdx": 1,
-     "explanation": "2.5n = 50, so n = 20."
+     "explanation": "2.5n = 50, so n = 20.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     },
     {
      "position": 3,
@@ -4081,7 +4391,9 @@
       "To round it"
      ],
      "answerIdx": 1,
-     "explanation": "The check is the verification habit — it catches slips."
+     "explanation": "The check is the verification habit — it catches slips.",
+     "simplerExample": "Simpler example (from “Solving linear equations”): A vendor's daily profit is 2.5n − 20 (contribution £2.50, stall £20). Solve 2.5n − 20 = 30 for n and check. — 2.5n = 50 → n = 20. Check: 2.5 × 20 − 20 = 50 − 20 = 30 ✓",
+     "nextChallenge": "Next challenge: start “Straight-line graphs and what they mean” (al-4) — Match y = mx + c to a story's rate and start value."
     }
    ]
   },
@@ -4102,7 +4414,9 @@
       "The price"
      ],
      "answerIdx": 1,
-     "explanation": "It is the line's value at n = 0 — the fixed cost."
+     "explanation": "It is the line's value at n = 0 — the fixed cost.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     },
     {
      "position": 2,
@@ -4114,7 +4428,9 @@
       "Loss"
      ],
      "answerIdx": 1,
-     "explanation": "Gradient is the rate: profit added per extra unit."
+     "explanation": "Gradient is the rate: profit added per extra unit.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     },
     {
      "position": 3,
@@ -4126,7 +4442,9 @@
       "d = 9.6"
      ],
      "answerIdx": 1,
-     "explanation": "90 ÷ 6 = 15."
+     "explanation": "90 ÷ 6 = 15.",
+     "simplerExample": "Simpler example (from “Straight-line graphs and what they mean”): A van courier's profit is y = 6d − 90 per day with d deliveries. Where does the line cross zero, and what does a steeper gradient (6 vs Amara's 2.5) buy him? — 0 = 6d − 90 → d = 15 deliveries to break even. Gradient 6 means £6 profit per extra delivery — faster growth once past the crossing.",
+     "nextChallenge": "Next challenge: start “Statements, and, or, not” (lo-1) — Recognise what makes a sentence a statement."
     }
    ]
   },
@@ -4147,7 +4465,9 @@
       "Maybe it shipped"
      ],
      "answerIdx": 2,
-     "explanation": "It has a definite truth value; questions, commands and vagueness are not statements."
+     "explanation": "It has a definite truth value; questions, commands and vagueness are not statements.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     },
     {
      "position": 2,
@@ -4159,7 +4479,9 @@
       "Everyone"
      ],
      "answerIdx": 1,
-     "explanation": "Inclusive OR: one true part suffices."
+     "explanation": "Inclusive OR: one true part suffices.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     },
     {
      "position": 3,
@@ -4171,7 +4493,9 @@
       "maybe"
      ],
      "answerIdx": 1,
-     "explanation": "Negation flips the truth value."
+     "explanation": "Negation flips the truth value.",
+     "simplerExample": "Simpler example (from “Statements, and, or, not”): A refund rule: refund is given when (receipt shown AND within 30 days) OR VIP customer. Is a VIP customer without a receipt, outside 30 days, refunded? Why? — Left side: false (both conditions fail). Right side: true (VIP). false OR true = true → refunded. The rule as written makes VIPs unconditionally refundable — logic exposes that.",
+     "nextChallenge": "Next challenge: start “If-then and the converse trap” (lo-2) — Read if-then statements and spot when they are true."
     }
    ]
   },
@@ -4192,7 +4516,9 @@
       "The conclusion is surprising"
      ],
      "answerIdx": 1,
-     "explanation": "That is the single broken-promise case."
+     "explanation": "That is the single broken-promise case.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     },
     {
      "position": 2,
@@ -4204,7 +4530,9 @@
       "P or Q"
      ],
      "answerIdx": 0,
-     "explanation": "The converse swaps hypothesis and conclusion."
+     "explanation": "The converse swaps hypothesis and conclusion.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     },
     {
      "position": 3,
@@ -4216,7 +4544,9 @@
       "No parcels exist"
      ],
      "answerIdx": 1,
-     "explanation": "It satisfies 'heavy' but breaks the pricing conclusion."
+     "explanation": "It satisfies 'heavy' but breaks the pricing conclusion.",
+     "simplerExample": "Simpler example (from “If-then and the converse trap”): Rule: 'If a stall pays the weekly fee THEN it may trade on Saturday.' A trader trades on Saturday without paying. Does this break the rule? What would break it? — No — the rule restricts nothing about non-payers. Only a payer who is forbidden to trade (hypothesis true, conclusion false) breaks it.",
+     "nextChallenge": "Next challenge: start “Direct proof and proof by cases” (lo-3) — Structure a direct proof: assumptions to conclusion."
     }
    ]
   },
@@ -4237,7 +4567,9 @@
       "Be written in symbols only"
      ],
      "answerIdx": 1,
-     "explanation": "Examples support; the proof is the derivation."
+     "explanation": "Examples support; the proof is the derivation.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     },
     {
      "position": 2,
@@ -4249,7 +4581,9 @@
       "A diagram is drawn"
      ],
      "answerIdx": 1,
-     "explanation": "Exhaustiveness is the licence."
+     "explanation": "Exhaustiveness is the licence.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     },
     {
      "position": 3,
@@ -4261,7 +4595,9 @@
       "n = k²"
      ],
      "answerIdx": 1,
-     "explanation": "2k is the definition of even in usable form."
+     "explanation": "2k is the definition of even in usable form.",
+     "simplerExample": "Simpler example (from “Direct proof and proof by cases”): Prove by cases: the sum of two consecutive whole numbers, n + (n+1), is always odd. Write the two cases explicitly. — Case n = 2k (even): sum = 2k + 2k + 1 = 4k + 1 = 2(2k) + 1 → odd. Case n = 2k + 1 (odd): sum = 2k + 1 + 2k + 2 = 4k + 3 = 2(2k + 1) + 1 → odd. Both cases give odd; cases are exhaustive; claim proved.",
+     "nextChallenge": "Next challenge: start “Sets, all and some” (lo-4) — Read 'for all' and 'there exists' claims correctly."
     }
    ]
   },
@@ -4282,7 +4618,9 @@
       "'nothing holds'"
      ],
      "answerIdx": 1,
-     "explanation": "Breaking a universal needs just one counterexample."
+     "explanation": "Breaking a universal needs just one counterexample.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     },
     {
      "position": 2,
@@ -4294,7 +4632,9 @@
       "None"
      ],
      "answerIdx": 1,
-     "explanation": "∃ = at least one exists."
+     "explanation": "∃ = at least one exists.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     },
     {
      "position": 3,
@@ -4306,7 +4646,9 @@
       "It does not"
      ],
      "answerIdx": 1,
-     "explanation": "A single failure is a witness to the negated universal."
+     "explanation": "A single failure is a witness to the negated universal.",
+     "simplerExample": "Simpler example (from “Sets, all and some”): Negate precisely: 'Every stallholder paid the weekly fee.' Then say how many examples would verify your negation. — 'There exists a stallholder who did not pay the fee.' One such stallholder verifies it — quantifier negation is what makes single counterexamples decisive.",
+     "nextChallenge": "Next challenge: start “Modelling with nodes and edges” (gr-1) — Decide what the nodes and edges should be."
     }
    ]
   },
@@ -4327,7 +4669,9 @@
       "Weight 1 edges"
      ],
      "answerIdx": 0,
-     "explanation": "Degree counts incident edges; one edge means one neighbour."
+     "explanation": "Degree counts incident edges; one edge means one neighbour.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     },
     {
      "position": 2,
@@ -4339,7 +4683,9 @@
       "Unchanged"
      ],
      "answerIdx": 1,
-     "explanation": "Its only connection is gone — reachability fails by definition."
+     "explanation": "Its only connection is gone — reachability fails by definition.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     },
     {
      "position": 3,
@@ -4351,7 +4697,9 @@
       "Nothing"
      ],
      "answerIdx": 1,
-     "explanation": "Weights quantify the relationship the edge models."
+     "explanation": "Weights quantify the relationship the edge models.",
+     "simplerExample": "Simpler example (from “Modelling with nodes and edges”): The Café has exactly one road (to the Depot, 4 minutes). What is its degree, and what happens to deliveries if that road closes? Which vertex would you check next? — Degree 1. Closing the road makes the Café unreachable from anywhere else — no search needed. Check the Depot next: it still has degree 3 and stays connected.",
+     "nextChallenge": "Next challenge: start “Shortest paths, step by step” (gr-2) — Trace Dijkstra's idea on a small graph by hand."
     }
    ]
   },
@@ -4372,7 +4720,9 @@
       "7"
      ],
      "answerIdx": 1,
-     "explanation": "Weights add along the path: 5 + 7 = 12."
+     "explanation": "Weights add along the path: 5 + 7 = 12.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     },
     {
      "position": 2,
@@ -4384,7 +4734,9 @@
       "At the end"
      ],
      "answerIdx": 1,
-     "explanation": "Improvement requires strictly better."
+     "explanation": "Improvement requires strictly better.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     },
     {
      "position": 3,
@@ -4396,7 +4748,9 @@
       "Time always"
      ],
      "answerIdx": 1,
-     "explanation": "You get the minimisation of the weight you chose."
+     "explanation": "You get the minimisation of the weight you chose.",
+     "simplerExample": "Simpler example (from “Shortest paths, step by step”): A new road opens: Stall ↔ Café direct at 6 minutes. Recompute the best Stall→Café route and compare with the old one (Stall→Depot→Café = 16). — New best = 6 minutes (direct), beating 16. This is exactly the 'improve when cheaper' step of the method.",
+     "nextChallenge": "Next challenge: start “Connected, or not? Reachability without hope” (gr-3) — Decide reachability by tracing connections."
     }
    ]
   },
@@ -4417,7 +4771,9 @@
       "Its edge is heavy"
      ],
      "answerIdx": 1,
-     "explanation": "Reachability is purely about connected chains of edges."
+     "explanation": "Reachability is purely about connected chains of edges.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     },
     {
      "position": 2,
@@ -4429,7 +4785,9 @@
       "Fewer edges"
      ],
      "answerIdx": 1,
-     "explanation": "A second route turns failures into detours."
+     "explanation": "A second route turns failures into detours.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     },
     {
      "position": 3,
@@ -4441,7 +4799,9 @@
       "All equal"
      ],
      "answerIdx": 1,
-     "explanation": "One edge — one thread."
+     "explanation": "One edge — one thread.",
+     "simplerExample": "Simpler example (from “Connected, or not? Reachability without hope”): The Depot is the only link between the Stall side and the Café. Name the single point of failure and the cheapest fix. — The Depot. Cheapest fix: one extra edge bypassing it (e.g. Market–Café), creating a second route.",
+     "nextChallenge": "Next challenge: start “Flows and bottlenecks” (gr-4) — Read a flow network's capacity constraint per edge."
     }
    ]
   },
@@ -4462,7 +4822,9 @@
       "40"
      ],
      "answerIdx": 2,
-     "explanation": "The bottleneck edge caps the chain."
+     "explanation": "The bottleneck edge caps the chain.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     },
     {
      "position": 2,
@@ -4474,7 +4836,9 @@
       "60"
      ],
      "answerIdx": 2,
-     "explanation": "Flows on separate routes add: 20 + 30 = 50."
+     "explanation": "Flows on separate routes add: 20 + 30 = 50.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     },
     {
      "position": 3,
@@ -4486,7 +4850,9 @@
       "All edges equally"
      ],
      "answerIdx": 1,
-     "explanation": "Only bottleneck improvements move the maximum."
+     "explanation": "Only bottleneck improvements move the maximum.",
+     "simplerExample": "Simpler example (from “Flows and bottlenecks”): The Market→Bakery road is widened to 35. Compute the new maximum flow and identify the next bottleneck. — Now 35 via Market + 30 via Depot = 65. Next bottleneck: Stall→Depot at 40 (and Depot→Bakery at 30). Widening Stall→Market or Market→Bakery further does nothing.",
+     "nextChallenge": "Next challenge: start “Understand, plan, solve, check” (ps-1) — Apply the four-step method to an unfamiliar problem."
     }
    ]
   },
@@ -4507,7 +4873,9 @@
       "Plan — leads to mess"
      ],
      "answerIdx": 2,
-     "explanation": "Without a check, wrong answers ship. (Understand is also vital — but the skipped-with-cost answer per the lesson is Check.)"
+     "explanation": "Without a check, wrong answers ship. (Understand is also vital — but the skipped-with-cost answer per the lesson is Check.)",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     },
     {
      "position": 2,
@@ -4519,7 +4887,9 @@
       "Check"
      ],
      "answerIdx": 0,
-     "explanation": "Understanding starts with a faithful restatement."
+     "explanation": "Understanding starts with a faithful restatement.",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     },
     {
      "position": 3,
@@ -4531,7 +4901,9 @@
       "Did the calculator show it?"
      ],
      "answerIdx": 1,
-     "explanation": "Plausibility means sane ranges in context."
+     "explanation": "Plausibility means sane ranges in context.",
+     "simplerExample": "Simpler example (from “Understand, plan, solve, check”): Use all four steps: A bakery's flour order costs £12 per 5 kg bag plus £8 delivery. It orders 15 kg. What does it pay? — 15 kg = 3 bags. 3 × 12 = 36 + 8 = £44. Check: 3 bags at 12 each is 36, delivery once ✓.",
+     "nextChallenge": "Next challenge: start “When the problem is underspecified” (ps-2) — List the missing information a realistic problem hides."
     }
    ]
   },
@@ -4552,7 +4924,9 @@
       "It is safe"
      ],
      "answerIdx": 1,
-     "explanation": "Sources make assumptions checkable — and therefore professional."
+     "explanation": "Sources make assumptions checkable — and therefore professional.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     },
     {
      "position": 2,
@@ -4564,7 +4938,9 @@
       "A disclaimer only"
      ],
      "answerIdx": 1,
-     "explanation": "Sensitivity shows the answer's honesty range."
+     "explanation": "Sensitivity shows the answer's honesty range.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     },
     {
      "position": 3,
@@ -4576,7 +4952,9 @@
       "demand²"
      ],
      "answerIdx": 1,
-     "explanation": "Dividing by the surviving fraction recovers the pre-waste quantity."
+     "explanation": "Dividing by the surviving fraction recovers the pre-waste quantity.",
+     "simplerExample": "Simpler example (from “When the problem is underspecified”): A client asks: 'How long will the delivery take?' You know the route is 45 km and the van averages 40–60 km/h in traffic. Give a defensible range with stated assumptions. — 45 ÷ 60 = 0.75 h (best case) to 45 ÷ 40 = 1.125 h (worst). Answer: 45–68 minutes, assuming steady speeds in the observed 40–60 km/h band; traffic incidents excluded.",
+     "nextChallenge": "Next challenge: start “Fermi estimates: sized right, quickly” (ps-3) — Build a quick estimate from breakable factors."
     }
    ]
   },
@@ -4597,7 +4975,9 @@
       "A simulation"
      ],
      "answerIdx": 1,
-     "explanation": "Rough in precision, rigorous in reasoning."
+     "explanation": "Rough in precision, rigorous in reasoning.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     },
     {
      "position": 2,
@@ -4609,7 +4989,9 @@
       "The wish"
      ],
      "answerIdx": 1,
-     "explanation": "Cross-checking against real data catches broken factors."
+     "explanation": "Cross-checking against real data catches broken factors.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     },
     {
      "position": 3,
@@ -4621,7 +5003,9 @@
       "33"
      ],
      "answerIdx": 1,
-     "explanation": "27.5 — but planning should round down conservatively."
+     "explanation": "27.5 — but planning should round down conservatively.",
+     "simplerExample": "Simpler example (from “Fermi estimates: sized right, quickly”): Estimate: how many deliveries can one van make in a 6-hour shift, given 12 minutes average per stop including driving and 30 minutes total for loading? — 6 h − 0.5 h = 5.5 h = 330 min; 330 ÷ 12 ≈ 27 stops. Sanity: ~1 stop every 13 minutes across a whole shift is aggressive; a planning figure of 20–25 is safer.",
+     "nextChallenge": "Next challenge: start “Tables and charts that answer questions” (ps-4) — Choose the right chart for the question."
     }
    ]
   },
@@ -4642,7 +5026,9 @@
       "Scatter"
      ],
      "answerIdx": 1,
-     "explanation": "Trend over ordered time → line."
+     "explanation": "Trend over ordered time → line.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     },
     {
      "position": 2,
@@ -4654,7 +5040,9 @@
       "A chart choice"
      ],
      "answerIdx": 1,
-     "explanation": "Missing rows change means and claims."
+     "explanation": "Missing rows change means and claims.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     },
     {
      "position": 3,
@@ -4666,7 +5054,9 @@
       "Means lie"
      ],
      "answerIdx": 1,
-     "explanation": "Correlation without a designed comparison does not establish cause."
+     "explanation": "Correlation without a designed comparison does not establish cause.",
+     "simplerExample": "Simpler example (from “Tables and charts that answer questions”): From the table above, compute the mean of dry non-market days only (Tue–Thu), and compare it with the rainy Monday. — (140 + 128 + 135) ÷ 3 = 134.3 vs 96 → Monday sold about 38 fewer rolls, but Monday is also a non-market day AND rainy; the table cannot separate the two causes.",
+     "nextChallenge": "Next challenge: start “Values, variables and your first program” (pg-1) — Store values in variables and read them back."
     }
    ]
   },
@@ -4687,7 +5077,9 @@
       "Declares price"
      ],
      "answerIdx": 1,
-     "explanation": "Assignment computes the right side and stores it."
+     "explanation": "Assignment computes the right side and stores it.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     },
     {
      "position": 2,
@@ -4699,7 +5091,9 @@
       "It does not"
      ],
      "answerIdx": 1,
-     "explanation": "Isolation is the trust boundary; the worker can only print."
+     "explanation": "Isolation is the trust boundary; the worker can only print.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     },
     {
      "position": 3,
@@ -4711,7 +5105,9 @@
       "Running twice"
      ],
      "answerIdx": 1,
-     "explanation": "The gap between prediction and reality is the learning."
+     "explanation": "The gap between prediction and reality is the learning.",
+     "simplerExample": "Simpler example (from “Values, variables and your first program”): In the lab, write a program that computes the cost of 6 crates of 24 rolls at £4 per roll. Predict the output first. — let crates = 6, per = 24, price = 4; console.log(crates * per * price); → 576",
+     "nextChallenge": "Next challenge: start “Decisions: if, else and comparison” (pg-2) — Write branching logic with if/else."
     }
    ]
   },
@@ -4732,7 +5128,9 @@
       "equals"
      ],
      "answerIdx": 1,
-     "explanation": "=== compares; = assigns."
+     "explanation": "=== compares; = assigns.",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     },
     {
      "position": 2,
@@ -4744,7 +5142,9 @@
       "undefined"
      ],
      "answerIdx": 1,
-     "explanation": "100 is not greater than 100 — boundary!"
+     "explanation": "100 is not greater than 100 — boundary!",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     },
     {
      "position": 3,
@@ -4756,7 +5156,9 @@
       "In parallel"
      ],
      "answerIdx": 1,
-     "explanation": "Branching picks one path."
+     "explanation": "Branching picks one path.",
+     "simplerExample": "Simpler example (from “Decisions: if, else and comparison”): Write a branch that prints 'sell out' when fewer than 10 rolls remain (rolls < 10), 'fine' otherwise. Trace it for rolls = 10. — if (rolls < 10) { console.log('sell out'); } else { console.log('fine'); } — at rolls = 10 it prints 'fine'.",
+     "nextChallenge": "Next challenge: start “Loops that do the boring work” (pg-3) — Write a for loop with correct start, condition and step."
     }
    ]
   },
@@ -4777,7 +5179,9 @@
       "Forever"
      ],
      "answerIdx": 1,
-     "explanation": "i takes 1,2,3,4,5,6 — inclusive because of <=."
+     "explanation": "i takes 1,2,3,4,5,6 — inclusive because of <=.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     },
     {
      "position": 2,
@@ -4789,7 +5193,9 @@
       "The first item"
      ],
      "answerIdx": 1,
-     "explanation": "Zero is the identity for addition."
+     "explanation": "Zero is the identity for addition.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     },
     {
      "position": 3,
@@ -4801,7 +5207,9 @@
       "Nothing"
      ],
      "answerIdx": 1,
-     "explanation": "The classic boundary bug — test at the edges."
+     "explanation": "The classic boundary bug — test at the edges.",
+     "simplerExample": "Simpler example (from “Loops that do the boring work”): Modify the loop to total £ takings: each crate sells for £96. Predict, then run in the lab. — 6 × 96 = 576 — the loop must print 576. If it prints 480 you wrote i < 6.",
+     "nextChallenge": "Next challenge: start “Functions: naming a computation” (pg-4) — Define a function with parameters and return."
     }
    ]
   },
@@ -4822,7 +5230,9 @@
       "Saves to disk"
      ],
      "answerIdx": 1,
-     "explanation": "Return feeds the program; print feeds the user."
+     "explanation": "Return feeds the program; print feeds the user.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     },
     {
      "position": 2,
@@ -4834,7 +5244,9 @@
       "It should return 0"
      ],
      "answerIdx": 1,
-     "explanation": "The guard encodes the business truth."
+     "explanation": "The guard encodes the business truth.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     },
     {
      "position": 3,
@@ -4846,7 +5258,9 @@
       "The file name"
      ],
      "answerIdx": 1,
-     "explanation": "Parameters are the function's inputs."
+     "explanation": "Parameters are the function's inputs.",
+     "simplerExample": "Simpler example (from “Functions: naming a computation”): Write profit(n) for Amara (price 4, cost 1.5, fixed 20) and print profit at 8, 9 and 30 rolls. Predict the sign change. — profit(8) = 0 (break-even), profit(9) = 2.5, profit(30) = 55. The sign flips exactly at break-even.",
+     "nextChallenge": "Next challenge: start “Testing: prove it works, then say so” (pg-5) — Write assertions that compare expected with actual."
     }
    ]
   },
@@ -4867,7 +5281,9 @@
       "Fixes the code"
      ],
      "answerIdx": 1,
-     "explanation": "Asserts report failures; they do not halt."
+     "explanation": "Asserts report failures; they do not halt.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     },
     {
      "position": 2,
@@ -4879,7 +5295,9 @@
       "The design is good"
      ],
      "answerIdx": 1,
-     "explanation": "Tests sample behaviour; honesty about limits is part of the craft."
+     "explanation": "Tests sample behaviour; honesty about limits is part of the craft.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     },
     {
      "position": 3,
@@ -4891,7 +5309,9 @@
       "Delete the tests"
      ],
      "answerIdx": 1,
-     "explanation": "Re-run — that is what makes refactoring safe."
+     "explanation": "Re-run — that is what makes refactoring safe.",
+     "simplerExample": "Simpler example (from “Testing: prove it works, then say so”): Add a test for a negative-sales case of your own choosing, predict its result, and verify. — console.assert(profit(-4) === -30, 'extrapolation check') — passes, revealing that the model is linear everywhere, a fact worth stating in a handover.",
+     "nextChallenge": "Next challenge: start “Why assistants hallucinate — and the grounding rule” (ai-1) — Explain in plain language why language models invent facts."
     }
    ]
   },
@@ -4912,7 +5332,9 @@
       "A refusal"
      ],
      "answerIdx": 1,
-     "explanation": "Invention, not refusal, is the failure."
+     "explanation": "Invention, not refusal, is the failure.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     },
     {
      "position": 2,
@@ -4924,7 +5346,9 @@
       "Avoid numbers"
      ],
      "answerIdx": 1,
-     "explanation": "Sources + citation + honest refusal is the rule."
+     "explanation": "Sources + citation + honest refusal is the rule.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     },
     {
      "position": 3,
@@ -4936,7 +5360,9 @@
       "A spell-checker"
      ],
      "answerIdx": 1,
-     "explanation": "Retrieval finds the passages; grounding uses only them."
+     "explanation": "Retrieval finds the passages; grounding uses only them.",
+     "simplerExample": "Simpler example (from “Why assistants hallucinate — and the grounding rule”): A shop's FAQ says: 'Collect-by orders are held for 7 days.' A customer asks: 'Can I collect next Thursday if I ordered Monday?' Should the assistant answer 'yes'? What should it do instead? — The sources answer 'held for 7 days' but not the Thursday question directly. A grounded assistant restates the policy ('orders are held 7 days [FAQ]') and offers the calculation transparently or hands over — it does not silently invent a yes.",
+     "nextChallenge": "Next challenge: start “Build a tiny FAQ assistant (in the AI lab)” (ai-2) — Explain keyword-overlap retrieval and its limits."
     }
    ]
   },
@@ -4957,7 +5383,9 @@
       "Citations"
      ],
      "answerIdx": 1,
-     "explanation": "Same meaning, different vocabulary — overlap misses it."
+     "explanation": "Same meaning, different vocabulary — overlap misses it.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     },
     {
      "position": 2,
@@ -4969,7 +5397,9 @@
       "A random FAQ"
      ],
      "answerIdx": 1,
-     "explanation": "That is the grounding contract."
+     "explanation": "That is the grounding contract.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     },
     {
      "position": 3,
@@ -4981,7 +5411,9 @@
       "Logs are bigger"
      ],
      "answerIdx": 1,
-     "explanation": "Checkability is the point of grounding."
+     "explanation": "Checkability is the point of grounding.",
+     "simplerExample": "Simpler example (from “Build a tiny FAQ assistant (in the AI lab)”): In the AI lab, ask the assistant something its FAQ cannot answer (try 'do you deliver to the moon?'). Record the exact refusal wording and why it is the correct behaviour. — The lab replies that it can only answer from the FAQ and offers handover — refusing outside its sources is the designed, honest behaviour.",
+     "nextChallenge": "Next challenge: start “Evaluation sets: scoring an assistant honestly” (ai-3) — Build a small evaluation set with expected behaviours."
     }
    ]
   },
@@ -5002,7 +5434,9 @@
       "Never"
      ],
      "answerIdx": 1,
-     "explanation": "Pre-written expectations prevent grading your own homework."
+     "explanation": "Pre-written expectations prevent grading your own homework.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     },
     {
      "position": 2,
@@ -5014,7 +5448,9 @@
       "It passed QA forever"
      ],
      "answerIdx": 1,
-     "explanation": "Scope the claim to the set."
+     "explanation": "Scope the claim to the set.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     },
     {
      "position": 3,
@@ -5026,7 +5462,9 @@
       "Refusals are illegal"
      ],
      "answerIdx": 1,
-     "explanation": "Multi-source questions stress retrieval completeness."
+     "explanation": "Multi-source questions stress retrieval completeness.",
+     "simplerExample": "Simpler example (from “Evaluation sets: scoring an assistant honestly”): Add one evaluation case of your own to the three above: a question answerable only by COMBINING two FAQ sections. Why is it harder? — Example: 'Can I get a refund on a collect-by order?' needs the refund section AND the collect-by section. Retrieval may return only one — the answer must either cite both or refuse to combine beyond its sources.",
+     "nextChallenge": "Next challenge: start “Handover: the human path is a feature” (ai-4) — Design the handover path for an assistant demo."
     }
    ]
   },
@@ -5047,7 +5485,9 @@
       "Successes"
      ],
      "answerIdx": 1,
-     "explanation": "Handover is the designed safety valve."
+     "explanation": "Handover is the designed safety valve.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     },
     {
      "position": 2,
@@ -5059,7 +5499,9 @@
       "More parameters"
      ],
      "answerIdx": 1,
-     "explanation": "Earned = checkable criteria met."
+     "explanation": "Earned = checkable criteria met.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     },
     {
      "position": 3,
@@ -5071,7 +5513,9 @@
       "In the code comments only"
      ],
      "answerIdx": 1,
-     "explanation": "Limits written down are limits that can be trusted around."
+     "explanation": "Limits written down are limits that can be trusted around.",
+     "simplerExample": "Simpler example (from “Handover: the human path is a feature”): Draft the 'what would make it production-ready' bullet list for the lab's FAQ assistant. Three bullets minimum, each checkable. — Example: (1) evaluation set ≥ 50 questions with ≥ 90% grounded rate, re-run weekly; (2) replace keyword overlap with embedding retrieval, validated on paraphrase cases; (3) live monitoring of refusal rate with an owner paged when it spikes. Each bullet is checkable — that is what makes them engineering, not vibes.",
+     "nextChallenge": "You have cleared this check — take the course topic test to consolidate."
     }
    ]
   }

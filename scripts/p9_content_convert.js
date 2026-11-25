@@ -132,6 +132,46 @@ const mathExercises = LABS.filter(l => l.kind === "Maths").map(l => ({
   solution: l.checkNote || null, linkedLessonCode: l.linked || null,
 }));
 
+/* ---- knowledge-check feedback (PROMPT 10) ---- */
+function extractExample(blocks, title) {
+  const exercise = (blocks || []).find(b => b && b.t === "exercise" && b.prompt);
+  if (exercise) return `Simpler example (from “${title}”): ${exercise.prompt}${exercise.solution ? ` — ${exercise.solution}` : ""}`;
+  const steps = (blocks || []).find(b => b && b.t === "steps" && Array.isArray(b.steps) && b.steps.length);
+  if (steps && steps.steps[0]) {
+    const s = steps.steps[0];
+    return `Simpler walkthrough (from “${title}”): ${s.expr || ""}${s.note ? ` — ${s.note}` : ""}`;
+  }
+  const para = (blocks || []).find(b => b && b.t === "p" && typeof b.x === "string" && b.x.length > 40);
+  return para ? `Reread the core idea (from “${title}”): ${para.x}` : `Reread “${title}” and redo its worked example before trying again.`;
+}
+// next lesson in the global curriculum order (stage, course sort, position)
+const orderedCodes = lessons.map(l => l.code);
+for (const l of lessons) {
+  const idx = orderedCodes.indexOf(l.code);
+  const nextL = lessons[idx + 1];
+  for (const q of l.quiz) {
+    q.simplerExample = extractExample(l.content, l.title);
+    q.nextChallenge = nextL
+      ? `Next challenge: start “${nextL.title}” (${nextL.code})${nextL.objectives && nextL.objectives[0] ? ` — ${nextL.objectives[0]}` : ""}.`
+      : "You have cleared this check — take the course topic test to consolidate.";
+  }
+}
+// hand-authored per-option misconception notes (demonstration set: fm-1)
+const fm1Notes = {
+  "0-0": "You subtracted the rolls instead of the money. Track money in, money out — 6 rolls × £0.80 is money IN.",
+  "0-1": "You multiplied the two prices together. Quantities and prices live on different sides: 6 × £0.80 is income, 8 × £1.50 is cost.",
+  "0-3": "£9.00 treats the purchase as one lump sum. Work per item first — only then add.",
+  "1-0": "80 p is the price of one roll, not the profit. The answer must combine both money flows.",
+  "1-2": "10 × 1.20 changes the scenario instead of answering it. Keep the original numbers; recompute the difference.",
+  "1-3": "−£5.20 keeps the sign the wrong way round. When income is larger, the shop is up, not down.",
+  "2-0": "£4.20 is the price of the extra rolls alone. The question asks for the NEW total — add it to the previous total.",
+  "2-2": "£12.60 triples the extra rolls as if 9 more were sold. Only 3 extra rolls were sold.",
+  "2-3": "£10.00 is the cost of the extra rolls (3 × £1.50). Profit uses the selling price minus the cost.",
+};
+for (const l of lessons.filter(x => x.code === "fm-1")) {
+  l.quiz.forEach((q, qi) => { q.optionNotes = q.options.map((_, oi) => fm1Notes[`${qi}-${oi}`] || null); });
+}
+
 const out = { subjects, stages, courses, coursePrereqs, moduleChapters: Object.fromEntries(
     Object.entries(moduleChapters).map(([code, mods]) => [code, mods.map(m => ({ title: m.title, position: m.position, chapters: m.chapters.map(c => ({ title: c.title, position: c.position, lessonCodes: c.lessons.map(l => l.code) })) }))])),
   lessons, quizzes, books, glossary, projects, tests, mock, codingExercises, mathExercises };

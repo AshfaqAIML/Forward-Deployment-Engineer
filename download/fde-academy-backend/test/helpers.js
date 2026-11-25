@@ -7,6 +7,7 @@ process.env.FDE_LOG_LEVEL = "error";
 process.env.FDE_SEED_DEMO_USERS = "1";
 process.env.FDE_EXPOSE_RESET_TOKENS = "1";
 process.env.FDE_DEMO_PASSWORD = "DemoPass-2026";
+process.env.FDE_AI_PROVIDER = "stub";
 
 const { buildApp } = await import("../src/server.js");
 const { seed } = await import("../src/db/seed.js");
@@ -43,6 +44,32 @@ export async function setup() {
     if (r.status !== 200) throw new Error("demo login failed: " + JSON.stringify(r.json));
     return { token: r.json.accessToken, refresh: r.json.refreshToken, id: r.json.user.id };
   }
+  // DB-derived answer sets (ground truth from question_options.is_correct):
+  // tests never hardcode which option is right.
+  async function optionIds(quizCode, wantCorrect) {
+    const r = await app.db.query(`
+      SELECT o.id FROM questions qs
+      JOIN quizzes qz ON qz.id = qs.quiz_id
+      JOIN question_options o ON o.question_id = qs.id AND o.is_correct = $2
+      WHERE qz.code = $1 ORDER BY qs.position`, [quizCode, wantCorrect]);
+    return r.rows.map(x => x.id);
+  }
+  async function passQuiz(quizCode, token) {
+    const correct = await optionIds(quizCode, true);
+    const qq = await call("GET", `/api/v1/assessments/quizzes/${quizCode}`, { token });
+    const attempt = await call("POST", `/api/v1/assessments/quizzes/${qq.json.quiz.id}/attempts`, { token, body: {} });
+    const answers = qq.json.questions.map((question, i) => ({ questionId: question.id, optionId: correct[i] }));
+    await call("POST", `/api/v1/assessments/attempts/${attempt.json.attemptId}/answers`, { token, body: { answers } });
+    return call("POST", `/api/v1/assessments/attempts/${attempt.json.attemptId}/submit`, { token, body: {} });
+  }
+  async function failQuiz(quizCode, token) {
+    const wrong = await optionIds(quizCode, false);
+    const qq = await call("GET", `/api/v1/assessments/quizzes/${quizCode}`, { token });
+    const attempt = await call("POST", `/api/v1/assessments/quizzes/${qq.json.quiz.id}/attempts`, { token, body: {} });
+    const answers = qq.json.questions.map((question, i) => ({ questionId: question.id, optionId: wrong[i] }));
+    await call("POST", `/api/v1/assessments/attempts/${attempt.json.attemptId}/answers`, { token, body: { answers } });
+    return call("POST", `/api/v1/assessments/attempts/${attempt.json.attemptId}/submit`, { token, body: {} });
+  }
   // Take a quiz and submit given answers (array of option indices per question).
   async function takeQuiz(quizCode, token, answerIndices) {
     const qq = await call("GET", `/api/v1/assessments/quizzes/${quizCode}`, { token });
@@ -57,5 +84,5 @@ export async function setup() {
     app.server.close();
     await app.db.close();
   }
-  return { app, base, call, registerUser, loginDemo, takeQuiz, db: app.db, close };
+  return { app, base, call, registerUser, loginDemo, takeQuiz, passQuiz, failQuiz, db: app.db, close };
 }

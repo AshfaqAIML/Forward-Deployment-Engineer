@@ -60,7 +60,7 @@
 <body>
 <div id="root">
   <div class="flow-title">FDE Academy — PostgreSQL Entity-Relationship Model</div>
-  <div class="flow-subtitle">39 tables · 3 views · 7 domains · UUID keys throughout · arrows show the ownership flow between domains</div>
+  <div class="flow-subtitle">41 tables · 5 views · 7 domains · UUID keys throughout · v2 adds the knowledge-check feedback tables (Domain 4) and mastery views</div>
 
   <div class="core-strip">
     <div class="cs-title">Core relationships</div>
@@ -75,6 +75,7 @@
     <span class="rel-chip mono"><b>projects</b> 1─1 <b>project_submissions</b> 1─1 <b>evaluation_results</b></span>
     <span class="rel-chip mono"><b>users</b> N─M <b>lessons</b> <span class="card">via lesson_completions</span></span>
     <span class="rel-chip mono"><b>content_drafts</b> N─1 <b>users</b> <span class="card">author</span> · 1─N <b>content_reviews</b></span>
+    <span class="rel-chip mono"><b>questions</b> 1─1 <b>question_feedback</b> · <b>question_options</b> 1─1 <b>option_feedback</b> <span class="card">v2</span></span>
   </div>
 
   <div class="phase-group phase-1">
@@ -226,9 +227,17 @@
         <div class="field"><span></span><span class="fname">score · passed</span><span class="note">written by submit only</span></div>
         <div class="field"><span></span><span class="fname">status</span><span class="note">in_progress→submitted</span></div>
       </div>
-      <div class="entity wide"><div class="entity-name mono">attempt_answers</div>
+      <div class="entity"><div class="entity-name mono">attempt_answers</div>
         <div class="field"><span class="tag fk-t">FK</span><span class="fname">attempt_id · question_id · option_id</span></div>
-        <div class="field"><span class="tag uq-t">UQ</span><span class="fname">(attempt, question)</span><span class="note">upsert while in progress</span></div>
+        <div class="field"><span class="tag uq-t">UQ</span><span class="fname">(attempt, question)</span></div>
+      </div>
+      <div class="entity"><div class="entity-name mono">question_feedback<span class="card-badge">v2</span></div>
+        <div class="field"><span class="tag pk-t">PK·FK</span><span class="fname pk">question_id</span></div>
+        <div class="field"><span></span><span class="fname">simpler_example · next_challenge</span></div>
+      </div>
+      <div class="entity"><div class="entity-name mono">option_feedback</div>
+        <div class="field"><span class="tag pk-t">PK·FK</span><span class="fname pk">option_id</span></div>
+        <div class="field"><span></span><span class="fname">misconception_note</span></div>
       </div>
     </div>
   </div>
@@ -339,7 +348,7 @@
     <div class="legend-item"><span class="tag fk-t">FK</span>foreign key → target table</div>
     <div class="legend-item"><span class="tag uq-t">UQ</span>unique constraint</div>
     <div class="legend-item"><span class="mono" style="font-size:11.5px;color:#374151">1─N / 1─1 / N─M</span>cardinality</div>
-    <div class="legend-item">Views: v_content_health · v_book_progress · v_download_log</div>
+    <div class="legend-item">Views: v_content_health · v_book_progress · v_download_log · v_subject_mastery · v_course_mastery</div>
   </div>
 </div>
 </body>

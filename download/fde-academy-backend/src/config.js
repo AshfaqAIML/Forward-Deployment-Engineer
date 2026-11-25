@@ -52,6 +52,10 @@ export const config = {
   // CORS: the origin the static frontend is served from (empty = same-origin).
   corsOrigin: env.FDE_CORS_ORIGIN || "",
 
+  // Optional AI tutor (grounded in the curriculum). Provider: auto | sdk | cli | stub.
+  aiTutorEnabled: env.FDE_AI_TUTOR !== "off",
+  aiProvider: env.FDE_AI_PROVIDER || "auto",
+
   // Dev/test conveniences that are HARD-OFF in production:
   exposeResetTokens: !isProd && bool(env.FDE_EXPOSE_RESET_TOKENS, false),
   seedDemoUsers: !isProd && bool(env.FDE_SEED_DEMO_USERS, false),

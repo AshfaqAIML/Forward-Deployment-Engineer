@@ -27,7 +27,7 @@ test("migrations apply, are idempotent, and create the full schema", async () =>
   pgl = new PGlite();
   const db = makeDb();
   const up = await migrate(db, "up");
-  assert.equal(up.applied.length, 9);
+  assert.equal(up.applied.length, 11);
   const again = await migrate(db, "up");
   assert.equal(again.applied.length, 0, "already-applied migrations must be skipped");
   const t = await db.query(
@@ -35,7 +35,7 @@ test("migrations apply, are idempotent, and create the full schema", async () =>
   assert.ok(t.rows[0].n >= 39, "full schema present");
   const v = await db.query(
     `SELECT count(*)::int AS n FROM information_schema.tables WHERE table_schema='public' AND table_type='VIEW'`);
-  assert.equal(v.rows[0].n, 3);
+  assert.equal(v.rows[0].n, 5);   // book progress, content health, download log, subject mastery, course mastery
 });
 
 test("migrations revert cleanly and can be re-applied", async () => {
@@ -46,9 +46,9 @@ test("migrations revert cleanly and can be re-applied", async () => {
   assert.equal(up.applied.length, 2);
   // revert EVERYTHING then re-apply everything:
   const downAll = await migrate(db, "down", 99);
-  assert.equal(downAll.reverted.length, 9);
+  assert.equal(downAll.reverted.length, 11);
   const upAll = await migrate(db, "up");
-  assert.equal(upAll.applied.length, 9);
+  assert.equal(upAll.applied.length, 11);
 });
 
 test("tampering with an applied migration is detected", async () => {
@@ -72,7 +72,7 @@ test("status lists applied and pending migrations", async () => {
   await migrate(db, "up", 3);
   const mid = await migrate(db, "status");
   assert.equal(mid.filter(r => r.applied).length, 3);
-  assert.equal(mid.filter(r => !r.applied).length, 6);
+  assert.equal(mid.filter(r => !r.applied).length, 8);
 });
 
 test("driver resolution: DATABASE_URL selects pg, otherwise pglite", () => {

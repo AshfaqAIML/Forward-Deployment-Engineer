@@ -1,14 +1,31 @@
 # FDE Academy Backend
 
-The backend for FDE Academy (From Zero Knowledge to Real-World Engineering):
-a standalone **Node.js + PostgreSQL** service providing authentication, role-based
-access control, the published curriculum, the book library with secure downloads,
-server-scored assessments, verified student progress, an authoring/publishing
-pipeline, admin operations and analytics.
+**v2.0 — the Learning Engine release.** The backend for FDE Academy (From Zero
+Knowledge to Real-World Engineering): a standalone **Node.js + PostgreSQL**
+service providing authentication, role-based access control, the published
+curriculum, the book library with secure downloads, server-scored assessments,
+verified student progress, an authoring/publishing pipeline, admin operations
+and analytics — plus, since v2, the full learning engine:
 
-- **65 integration tests, all passing** (`npm test`) — including a dedicated
+- **Adaptive recommendations** (`docs/LEARNING_ENGINE.md`) — mathematics-first
+  for new learners, curriculum-order cursor, struggle-driven review, and
+  explicit prerequisite-skip warnings.
+- **Knowledge-check feedback engine** — wrong answers get why-incorrect,
+  why-correct, a simpler example from the lesson's own content, and a lesson
+  link; correct answers get why-correct and the next challenge. Practice mode
+  is ungraded and never pollutes attempts.
+- **Optional AI tutor** (`docs/AI_TUTOR.md`) — retrieval over the approved
+  curriculum with hard grounding rules, inline citations, a refusal path, and
+  a fixed disclaimer; modes for simpler words, vocabulary, examples, practice
+  generation, progressive hints, programming errors and math steps.
+- **CMS + admin console** (`docs/CMS.md`) — full hierarchy/lesson/quiz/
+  exercise authoring with feedback data, diagram and DOCX/PDF uploads,
+  publish/unpublish, revision history with restore, served at `/admin`.
+
+- **92 integration tests, all passing** (`npm test`) — including a dedicated
   quiz-integrity suite proving students cannot change their own or anyone's
-  results through client-side requests.
+  results through client-side requests, and 27 learning-engine tests
+  (adaptive, feedback, practice, AI tutor, CMS, uploads, curriculum).
 - **Zero runtime dependencies**: routing, scrypt password hashing and HS256
   tokens use the Node standard library. The only production dependency is the
   optional `pg` driver for PostgreSQL (auto-installed via optionalDependencies).
@@ -84,6 +101,11 @@ npm test          # 65 tests: each file gets a pristine in-memory PostgreSQL
 | `passwordReset` | Enumeration-resistant responses; hashed tokens; single use; session revocation. |
 | `progress` | Dashboard/streaks from recorded activity; book progress; timed-exam enforcement. |
 | `contentPublish` | Drafts invisible to students → review → publish → live; revision snapshots. |
+| `adaptive` | Math-first for new learners; cursor order; struggle-driven review; prerequisite warnings. |
+| `feedback` | Practice feedback structure; authored overrides; graded-attempt feedback; no attempt pollution. |
+| `aiTutor` | Grounding/citation/refusal contract with a deterministic provider; privacy logging. |
+| `cms` | Full authoring flow, uploads, versions + restore, permission walls. |
+| `curriculum` | The unified tree, mathematics-first ordering, per-user state. |
 | `searchGlossary` | Cross-entity search; live admin glossary CRUD. |
 | `analytics` | Overview/health figures reconcile with the database. |
 | `migrations` | Up/down/status idempotency; tamper detection. |
@@ -105,14 +127,19 @@ src/
   db/seed.js           loads seed/content.json, generates book files
   auth/                passwords (scrypt), tokens (JWT+refresh), session guards
   http/router.js       routing, body limits, CORS, request ids, error JSON
+  learning/            feedback engine + adaptive recommender (v2)
+  ai/                  retriever, tutor prompts, provider adapter (v2)
   routes/              auth, catalog, assessments, me, books, downloads,
-                       exercises, projects, search+glossary, admin
+                       exercises, projects, search+glossary, admin,
+                       learning, ai, cms (v2)
+public/admin.html      the admin CMS console (served at /admin)
 storage/books/         PRIVATE file storage (never exposed; streamed via tokens)
 seed/content.json      the real curriculum (34 lessons, 40 quizzes/139 questions,
                        6 books, 55 glossary terms, 15 projects, 9 exercises)
 test/                  node:test suites + helpers (fresh DB per file)
 docs/                  API.md, SCHEMA.md, SECURITY.md, ARCHITECTURE.md,
-                       FRONTEND_INTEGRATION.md, ER.png
+                       FRONTEND_INTEGRATION.md, LEARNING_ENGINE.md,
+                       AI_TUTOR.md, CMS.md, ER.png
 client/fde-api.js      browser-safe fetch client for the frontend
 ```
 
