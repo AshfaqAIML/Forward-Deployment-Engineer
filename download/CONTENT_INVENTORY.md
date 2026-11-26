@@ -14,7 +14,7 @@ in §7.
 | Content copy | Location | Notes |
 |---|---|---|
 | Canonical payload | `fde-academy-backend/seed/content.json` | What `npm run seed` loads into PostgreSQL |
-| Live database | PostgreSQL tables (52 total) via `src/db/seed.js` + 11 migrations | Production/PGlite; the served truth |
+| Live database | PostgreSQL (50 tables, 5 views) via `src/db/seed.js` + 11 migrations | Production/PGlite; the served truth |
 | SPA offline copy | `scripts/web/data1.js` … `data5.js` (`STAGES`, `COURSES`, `LESSONS`, `BOOKS`, …) | Lets the single-file app work offline; must mirror the seed |
 | Print-edition books | `fde-book-pipeline/` (built editions in `dist/`) | Published to the platform via `publish.py`; not part of the seed payload |
 
