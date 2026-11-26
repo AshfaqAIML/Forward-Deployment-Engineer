@@ -3,7 +3,7 @@
   "step": 1,
   "name": "website opens (single process serves SPA + API)",
   "pass": true,
-  "detail": "(200, 384367)"
+  "detail": "(200, 348413)"
  },
  {
   "step": 2,

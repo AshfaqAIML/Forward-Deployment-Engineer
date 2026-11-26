@@ -170,6 +170,47 @@ the app itself binds `127.0.0.1` by default. Rate limiting is deliberately
 **not** in the app (zero runtime dependencies) — enforce it at the proxy
 (see SECURITY.md).
 
+## 9b. Hosted platform quickstart (Render / Railway / Fly.io / any Node host)
+
+The app is a single Node.js process with **no build step** (the SPA ships
+committed at `public/index.html`), so any host that runs Node 20+ works.
+Create one **Web Service** (Node) + one **PostgreSQL** instance (13+) with a
+persistent disk for `storage/`. No credentials belong in the repository —
+set everything as host environment variables:
+
+| Variable | Value on the host |
+|---|---|
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | the managed PostgreSQL connection string |
+| `FDE_JWT_SECRET` | `openssl rand -hex 48` (generate once, keep stable) |
+| `FDE_HOST` / `FDE_PORT` | `0.0.0.0` / the port the host routes (leave unset if the host injects `PORT`) |
+| `FDE_STORAGE_DIR` | absolute path on the **persistent disk** (e.g. `/var/data/fde-storage`) |
+| `FDE_SEED_DEMO_USERS` | **unset** (the config refuses to boot if it is set to 1) |
+
+```bash
+# Build command (nothing to compile — install the optional pg driver):
+npm ci --omit=dev
+# Release command (first deploy):
+node src/db/migrate.js up && node src/db/seed.js
+# Start command:
+node src/server.js
+```
+
+Create the first admin after registering your own account:
+
+```bash
+psql "$DATABASE_URL" -c "UPDATE users SET role='admin' WHERE email='you@example.com';"
+```
+
+Publish the print editions from a machine with the repo (see section 5):
+`FDE_DEMO_PASSWORD` is not needed — publish.py accepts `--email/--password`
+for any admin account.
+
+Split deployment alternative: serve `public/index.html` from a CDN/static
+host and run the backend API-only by setting `FDE_STATIC_FILE=` (empty) and
+`FDE_CORS_ORIGIN=https://your-frontend-host`. Signed book downloads keep
+working because they are API routes, not static files.
+
 ## 10. Post-deploy verification (5 minutes)
 
 ```bash

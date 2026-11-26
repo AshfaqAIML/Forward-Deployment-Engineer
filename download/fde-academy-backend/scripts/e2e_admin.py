@@ -13,6 +13,7 @@
 Writes results to /home/z/my-project/audit/e2e_admin.json.
 """
 import json
+import os
 import sys
 import urllib.request
 import urllib.error
@@ -51,8 +52,9 @@ def call(method, path, token=None, body=None, raw=None):
 
 
 def main():
-    # 1 — admin sign-in
-    st, tok = call("POST", "/api/v1/auth/login", body={"email": "admin@fde.local", "password": "DemoPass-2026"})
+    # 1 — admin sign-in (demo password from env: deploy.sh generates a random one)
+    demo_pw = os.environ.get("FDE_DEMO_PASSWORD", "DemoPass-2026")
+    st, tok = call("POST", "/api/v1/auth/login", body={"email": "admin@fde.local", "password": demo_pw})
     A = tok.get("accessToken", "")
     step(1, "administrator signs in", st == 200 and A, st)
 

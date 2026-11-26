@@ -63,6 +63,14 @@ export const config = {
   // Dev/test conveniences that are HARD-OFF in production:
   exposeResetTokens: !isProd && bool(env.FDE_EXPOSE_RESET_TOKENS, false),
   seedDemoUsers: !isProd && bool(env.FDE_SEED_DEMO_USERS, false),
+
+  // Explicitly setting a hard-off flag in production is an operator error:
+  // fail fast instead of silently ignoring the instruction (docs promise
+  // "config refuses to boot"). Unset flags are simply off — no problem.
+  productionUnsafeFlags: isProd ? [
+    ...(bool(env.FDE_SEED_DEMO_USERS, false) ? ["FDE_SEED_DEMO_USERS"] : []),
+    ...(bool(env.FDE_EXPOSE_RESET_TOKENS, false) ? ["FDE_EXPOSE_RESET_TOKENS"] : []),
+  ] : [],
 };
 
 export function validateConfigForProduction() {
@@ -71,5 +79,9 @@ export function validateConfigForProduction() {
   if (!config.databaseUrl) problems.push("DATABASE_URL must point at your PostgreSQL server in production");
   if (config.seedDemoUsers) problems.push("demo users must not be seeded in production");
   if (config.exposeResetTokens) problems.push("reset-token exposure must be disabled in production");
+  if (config.productionUnsafeFlags.length) {
+    problems.push("these dev/test flags are hard-off in production but were explicitly set (unset them): "
+      + config.productionUnsafeFlags.join(", "));
+  }
   return problems;
 }
