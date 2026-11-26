@@ -15,7 +15,7 @@ database adapter with **PostgreSQL for production** and **embedded PGlite**
 
 | Path | Contents |
 |---|---|
-| `download/fde-academy-backend/` | The deployable backend: `src/`, 11 migrations (50 tables + 5 views), `seed/content.json` (the canonical curriculum payload), `test/` (96 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), `README.md` |
+| `download/fde-academy-backend/` | The deployable backend: `src/`, 11 migrations (50 tables + 5 views), `seed/content.json` (the canonical curriculum payload), `test/` (109 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), `README.md`, plus the Vercel serverless entry (`api/` + `vercel.json`) |
 | `download/fde-book-pipeline/` | Book production pipeline: turns the curriculum into the print editions (`build.py`, `publish.py`, `pipeline/`, output in `dist/`) |
 | `download/fde_projects/` | Project Handbook companion: datasets and per-level project source code (levels 1–7) |
 | `download/fde_design/` | Website design sources: wireframes, diagrams, embed assets |
@@ -32,12 +32,14 @@ database adapter with **PostgreSQL for production** and **embedded PGlite**
 ```bash
 cd download/fde-academy-backend
 npm ci            # installs dev dependencies (PGlite etc.)
-npm test          # 96 tests, each file gets a pristine in-memory PostgreSQL
+npm test          # 109 tests, each file gets a pristine in-memory PostgreSQL
 bash ops/deploy.sh  # local reference deployment: PGlite + migrate + seed + publish books
 ```
 
-Then open the served `public/index.html` (the SPA) — see `docs/DEPLOYMENT.md`
-for the hosted-PostgreSQL production path and every flag.
+Then open the served `public/index.html` (the SPA). Production deploy
+targets: any Node host (Render/Railway/Fly.io) or **Vercel directly from
+GitHub** — `docs/DEPLOYMENT.md` §9b (hosted) and §9c (Vercel serverless)
+have the exact runbooks.
 
 Frontend workflow (canonical sources are in `scripts/web/`, never edit the
 built HTML):

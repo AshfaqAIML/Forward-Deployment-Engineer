@@ -84,10 +84,15 @@ On boot in production the configuration validates itself and fails fast:
 `FDE_JWT_SECRET` ≥ 32 bytes, `DATABASE_URL` set, demo-user seeding and
 reset-token exposure off.
 
+Deploy targets: any Node host (`docs/DEPLOYMENT.md` §9b — Render/Railway/
+Fly.io) or **Vercel** straight from GitHub with zero application changes
+(`docs/DEPLOYMENT.md` §9c — serverless entry in `api/index.js`, routing and
+storage bundling in `vercel.json`).
+
 ## Tests
 
 ```bash
-npm test          # 65 tests: each file gets a pristine in-memory PostgreSQL
+npm test          # 109 tests: each file gets a pristine in-memory PostgreSQL
 ```
 
 | Suite | What it proves |
@@ -109,6 +114,7 @@ npm test          # 65 tests: each file gets a pristine in-memory PostgreSQL
 | `searchGlossary` | Cross-entity search; live admin glossary CRUD. |
 | `analytics` | Overview/health figures reconcile with the database. |
 | `migrations` | Up/down/status idempotency; tamper detection. |
+| `vercel` | The serverless adapter: env defaults before config load, read-only-bundle storage bootstrap, path forwarding, and a black-box run of the real `api/index.js` (register → signed book download with checksum → single-use replay → misconfigured-production JSON 500). |
 
 ## Repository layout
 
@@ -132,6 +138,10 @@ src/
   routes/              auth, catalog, assessments, me, books, downloads,
                        exercises, projects, search+glossary, admin,
                        learning, ai, cms (v2)
+api/                   Vercel serverless entry (index.js + env/storage
+                       helpers); see docs/DEPLOYMENT.md §9c
+vercel.json            Vercel routing (/api/v1 -> function, original path
+                       preserved) + storage bundling + maxDuration
 public/admin.html      the admin CMS console (served at /admin)
 storage/books/         PRIVATE file storage (never exposed; streamed via tokens)
 seed/content.json      the real curriculum (34 lessons, 40 quizzes/139 questions,
