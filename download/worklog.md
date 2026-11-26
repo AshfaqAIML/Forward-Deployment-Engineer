@@ -15,7 +15,8 @@ same commit as the round's changes.
 | 2 | 2026-11-26 | `7227ef6` | Recovery: `#/home` route + active nav after chrome rebuild; landing rebuilt to the 11-section spec with shared design tokens; PGlite dependency restored (96/96) |
 | 3 | 2026-11-26 | `20bf5a2` | Audit & Recovery Report (root causes, repairs, verification matrix) |
 | 4 | 2026-11-26 | `8a4b62f` | Production readiness: fail-fast on explicitly-set hard-off prod flags; `e2e_admin` reads `FDE_DEMO_PASSWORD` from env; canonical frontend build (`bridge.js` extracted, `build.py` writes both copies) + `sync.py` drift checker; DEPLOYMENT.md §9b hosted quickstart; fresh-install proof (`npm ci`, 96/96); deploy rehearsal (E2E 10/10 + 8/8, books 6/6 published); Production Readiness Report (docx+pdf) |
-| 5 | 2026-11-26 | `3bd425e` + this file | **Maintainability docs**: CONTENT_INVENTORY.md + COMPONENT_INVENTORY.md (all counts verified from three sources) + this worklog; no code changes |
+| 5 | 2026-11-26 | `3bd425e` + `8286513` | **Maintainability docs**: CONTENT_INVENTORY.md + COMPONENT_INVENTORY.md (all counts verified from three sources) + this worklog; no code changes |
+| 6 | 2026-11-26 | see `git log -1` after this entry | **GitHub packaging**: root `README.md` (repo map + quickstart); `.gitignore` hardened (`.env`, `pgdata/`, root `storage/`, `*.log`); root `.env` **untracked** (it holds a `DATABASE_URL` connection string — never publish it); project zip built for GitHub upload |
 
 ---
 
@@ -66,4 +67,51 @@ python3 /home/z/my-project/scripts/web/sync.py      # 4 drift checks — must be
 node /home/z/my-project/scripts/counts_db.mjs       # content truth from a pristine seed
 node /home/z/my-project/scripts/counts_spa.mjs      # SPA offline copy counts
 bash ops/deploy.sh                          # local reference deployment (see docs/DEPLOYMENT.md)
+```
+
+---
+
+## Entry — Round 6: GitHub packaging (2026-11-26)
+
+**Date:** 2026-11-26 · **Stage:** production-ready, packaging for handover · **Latest commit at round start:** `8286513`.
+
+### Work completed
+- Wrote the root `README.md` (GitHub-facing: what the project is, repository map, quickstart, requirements, status).
+- Hardened the root `.gitignore` (`.env`, `pgdata/`, root `storage/`, `*.log` on top of `skills/`, `node_modules/`).
+- **Untracked the root `.env`** — it contains a `DATABASE_URL` connection string and must never be published. The file stays on local disk but is out of version control and future commits.
+- Packaged the repository as `download/FDE_Academy_Project_2026-11-26.zip` for direct upload to GitHub (see below for exactly what is in it and what was deliberately left out).
+- Untracked 10 stale `__pycache__`/`.pyc` build artifacts in `fde-book-pipeline/` (regenerated automatically; never belong on GitHub).
+- Secrets sweep before packaging: zero occurrences of the demo-password string and zero JWT-shaped strings in any tracked file; the audit E2E JSONs contain no token/password fields.
+
+### Files changed
+- New: `README.md` (root), `download/FDE_Academy_Project_2026-11-26.zip` (deliverable, untracked-by-design: an archive of `HEAD`, never committed into itself).
+- Modified: `.gitignore`, `download/worklog.md` (this entry).
+- Untracked (not deleted from disk): `.env`, the 10 pipeline `.pyc` files.
+
+### Tests executed (actual results)
+- No code or content changed in this round, so the suite was not re-run; the last full run (this same day, Round 5 verification) was **96 pass / 0 fail** on a fresh `npm ci` install, and `sync.py` was **4/4 green** with a byte-identical frontend artifact.
+- Zip verification (this round's check): `unzip -l` — 582 files, 39.4 MB zipped / 52.5 MB unzipped (details below), contains the backend repo, the book pipeline, the handbook companion, the design sources, `scripts/web/` sources, all deliverables, the three round-5 documents and the new root README; **no** `.env`, `node_modules`, `pgdata/`, `.git`, `upload/`, `skills/`, `__pycache__`/`.pyc`, or the nested `fde-academy-backend.zip` / `fde-book-pipeline.zip`.
+
+### Architectural decisions
+- The zip is `git archive HEAD` (tracked content only) with pathspec exclusions: `upload/` (the project owner's own screenshots — privacy), the two nested archives `download/fde-academy-backend.zip` and `download/fde-book-pipeline.zip` (zip-inside-zip redundancy; the live folders are included instead), and `__pycache__`/`.pyc`. `skills/` and `.env` are excluded automatically (untracked).
+- Git history (auto-commit UUID messages included) is not part of the zip: the GitHub repository starts fresh; the worklog's round-history table is the durable narrative.
+
+### Known issues and limitations
+1. Unchanged from Round 5: glossary 56-vs-55 drift; README "65 tests" / ARCHITECTURE "39 tables" stale counts; counts scripts not wired into CI.
+2. `node_modules` does not survive sandbox recycles — run `npm ci` before `npm test` after any environment reset.
+3. Uploading to GitHub is manual (no hosting/GitHub credentials exist in this sandbox).
+
+### Exact next task
+Unchanged from Round 5: add the missing glossary term `argument-logic` to `scripts/web/data2.js`, rebuild (`build.py` + `sync.py`), re-run `counts_spa.mjs` (expect 56 = 56), commit sources + both artifacts, and add the worklog entry.
+
+### Commands to continue
+```bash
+# Publish this zip to GitHub (after downloading it):
+unzip FDE_Academy_Project_2026-11-26.zip -d fde-academy && cd fde-academy
+git init && git add . && git commit -m "FDE Academy — initial import (see download/worklog.md)"
+# create the repo on github.com, then: git remote add origin <url> && git push -u origin main
+
+# Local development (unchanged):
+cd download/fde-academy-backend && npm ci && npm test
+python3 scripts/web/build.py && python3 scripts/web/sync.py
 ```
