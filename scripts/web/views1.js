@@ -112,6 +112,8 @@ route("", {
   },
   mount() { mountMath(); },
 });
+/* "home" alias — logo, nav and footer buttons navigate to #/home */
+route("home", ROUTES[0].view);
 
 /* ---------------- ROADMAP + STAGE DETAIL ---------------- */
 route("roadmap", {

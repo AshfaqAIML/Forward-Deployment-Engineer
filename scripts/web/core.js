@@ -233,6 +233,10 @@ function renderChrome(path) {
   });
   const gs = $("#global-search");
   gs.addEventListener("keydown", e => { if (e.key === "Enter" && gs.value.trim()) { location.hash = "#/search/" + encodeURIComponent(gs.value.trim()); gs.value = ""; } });
+  /* active nav state must be applied AFTER the chrome rebuild, not in renderRoute before it */
+  const cur = path || "home";
+  $$("#topnav-inner button").forEach(b => b.setAttribute("aria-current", b.dataset.r === cur ? "page" : "false"));
+  $$("#mobilemenu button").forEach(b => b.setAttribute("aria-current", b.dataset.r === cur ? "page" : "false"));
 }
 /* delegated navigation + glossary popovers + accordions */
 document.addEventListener("click", e => {
