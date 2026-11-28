@@ -4,7 +4,7 @@
   "description": "FDE Academy backend v2 — standalone Node.js + PostgreSQL service: auth, RBAC, catalog, secure book downloads, server-scored assessments, adaptive learning engine, knowledge-check feedback, grounded AI tutor, CMS + admin console, analytics.",
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=20" },
+  "engines": { "node": "22.x" },
   "scripts": {
     "migrate": "node src/db/migrate.js up",
     "migrate:down": "node src/db/migrate.js down",

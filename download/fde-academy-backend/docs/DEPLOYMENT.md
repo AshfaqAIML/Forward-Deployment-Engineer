@@ -283,6 +283,16 @@ How the pieces fit (all committed in the repo):
   concurrent instances.
 - Request bodies stay capped at 1 MB (the platform's own limit) and
   function duration at 60 s; API calls here are single fast queries.
+- **AI tutor**: the build log's `UNRESOLVED_IMPORT: z-ai-web-dev-sdk`
+  warning is expected — the SDK is an optional, lazily imported provider
+  and is not on the public npm registry. In auto mode the backend probes
+  for the `z-ai` CLI and, finding neither SDK nor CLI, answers the tutor
+  routes with a clean 503 (`ai_unavailable`) and reports
+  `provider: "unavailable"` on `/api/v1/ai/tutor/status`. Set
+  `FDE_AI_TUTOR=off` to hard-disable (403 + status `enabled: false`); the
+  bundled SPA never calls the tutor, so nothing user-facing changes either
+  way. Real AI answers need an installable provider package plus
+  credentials.
 
 The adapter is covered by the test suite (`test/vercel.test.js`, 13 tests):
 a black-box child process runs the real `api/index.js` with `VERCEL=1` and

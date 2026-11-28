@@ -1,22 +1,43 @@
-// src/ai/provider.js — the LLM provider adapter. Three implementations:
+// src/ai/provider.js — the LLM provider adapter. Four implementations:
 //   * sdk   — z-ai-web-dev-sdk, imported lazily (backend-only package)
 //   * cli   — the `z-ai chat` CLI as a subprocess (works without the package)
 //   * stub  — deterministic fake for the test suite (FDE_AI_PROVIDER=stub)
-// Auto mode tries the SDK, then the CLI, then reports unavailable.
+//   * unavailable — explicit "no provider here"; complete() throws a clean
+//     503 so serverless hosts (no SDK package, no CLI binary) answer the
+//     tutor routes with ai_unavailable instead of an internal error.
+// Auto mode tries the SDK, then the CLI (only if the binary actually exists),
+// then reports unavailable.
 import { spawn } from "node:child_process";
 import { writeFile, readFile, rm } from "node:fs/promises";
 import crypto from "node:crypto";
 import os from "node:os";
 import path from "node:path";
+import { aiUnavailable } from "../errors.js";
 
-export async function resolveProvider(preference) {
+// Existence probe for the CLI binary: any exit at all means the command was
+// found; spawn ENOENT means it was not (fast on serverless images).
+function probeCli(command = "z-ai") {
+  return new Promise((resolve) => {
+    const child = spawn(command, ["--help"], { stdio: "ignore" });
+    child.on("error", () => resolve(false));
+    child.on("close", () => resolve(true));
+  });
+}
+
+export async function resolveProvider(preference, { cliProbe = probeCli } = {}) {
   if (preference === "stub") return stubProvider;
   if (preference === "cli") return cliProvider;
   if (preference === "sdk") return sdkProvider;
   // auto: prefer the SDK when the package is resolvable
   try { await import("z-ai-web-dev-sdk"); return sdkProvider; }
-  catch { return cliProvider; }
+  catch { /* SDK not installed on this host */ }
+  return (await cliProbe()) ? cliProvider : unavailableProvider;
 }
+
+export const unavailableProvider = {
+  name: "unavailable",
+  async complete() { throw aiUnavailable(); },
+};
 
 export const sdkProvider = {
   name: "sdk",

@@ -18,6 +18,7 @@ same commit as the round's changes.
 | 5 | 2026-11-26 | `3bd425e` + `8286513` | **Maintainability docs**: CONTENT_INVENTORY.md + COMPONENT_INVENTORY.md (all counts verified from three sources) + this worklog; no code changes |
 | 6 | 2026-11-26 | see `git log -1` after this entry | **GitHub packaging**: root `README.md` (repo map + quickstart); `.gitignore` hardened (`.env`, `pgdata/`, root `storage/`, `*.log`); root `.env` **untracked** (it holds a `DATABASE_URL` connection string — never publish it); project zip built for GitHub upload |
 | 7 | 2026-11-26 | see `git log -1` after this entry | **Vercel serverless deploy**: `api/` adapter + `vercel.json` (routing, storage bundling); 13 new tests (suite 109/109); DEPLOYMENT.md §9c runbook; zero application changes |
+| 8 | 2026-11-26 | see `git log -1` after this entry | **First real Vercel build triaged**: provider auto-mode hardened (CLI probe + clean 503 `ai_unavailable`); `engines` pinned to `22.x`; +2 tests (suite 111/111); §9c AI-tutor note |
 
 ---
 
@@ -227,3 +228,64 @@ the worklog entry.
 cd download/fde-academy-backend && npm ci && npm test   # 109/109
 python3 scripts/web/build.py && python3 scripts/web/sync.py
 ```
+
+---
+
+## Entry — Round 8: first live Vercel build triage (2026-11-26)
+
+**Date:** 2026-11-26 · **Stage:** the adapter met a real deployment · **Context:** the operator pushed to
+`github.com/AshfaqAIML/Forward-Deployment-Engineer` (commit `4e20693`) and shared the Vercel build log
+(iad1, Root Directory resolving `download/fde-academy-backend` — confirmed by esbuild tracing
+`src/**` through `api/index.js`).
+
+### Build-log triage (every line benign or fixed)
+- `engines { node: ">=20" } will auto-upgrade…` — informational; pinned to `"22.x"` (Node 20 is EOL
+  since 2026-04; a floating range lets Vercel jump majors silently). Local node v24 prints a benign
+  EBADENGINE warning; npm does not enforce without `engine-strict`.
+- `npm warn Unknown env config "cache-dir"` — Vercel build-image noise, nothing to act on.
+- `added 15 packages` — exactly the `pg` optional-dependency tree; the production driver is in.
+- `UNRESOLVED_IMPORT: 'z-ai-web-dev-sdk' … treating it as an external dependency` — expected (the
+  SDK is a lazily imported, optional provider and is not on the public npm registry), but triage
+  exposed a real latent flaw: `resolveProvider("auto")` returned `cliProvider` blind whenever the
+  SDK import failed, and on a serverless host the `z-ai` binary does not exist → every tutor call
+  became a 500. Fixed this round (below).
+
+### Work completed
+- `src/ai/provider.js` — auto mode now probes for the CLI binary (`spawn` ENOENT probe, injectable
+  for tests) and resolves to an explicit `unavailableProvider` when neither SDK nor CLI exists;
+  `complete()` throws `aiUnavailable` (new `errors.js` factory, 503 / `ai_unavailable`) so the HTTP
+  layer answers cleanly instead of a generic 500; `/api/v1/ai/tutor/status` now honestly reports
+  `provider: "unavailable"`. The module's own doc comment ("tries the SDK, then the CLI, then
+  reports unavailable") is now TRUE. `package.json` engines pinned to `22.x`.
+- Tests: +2 (`auto` with no probe hit → unavailable/503; probe hit → cli). Suite **111 pass /
+  0 fail**, exit 0 (192 s). aiTutor+vercel files: 24/24 standalone.
+- `docs/DEPLOYMENT.md` §9c — new "AI tutor" constraint bullet (warning expected, both postures,
+  what real AI answers would require).
+- Verified the bundled SPA contains zero `ai/tutor` references — the tutor is a backend-only
+  surface, so the pre-fix 500 was invisible to SPA users; the fix matters for direct API callers.
+
+### Files changed
+`src/ai/provider.js`, `src/errors.js` (one factory line), `package.json` (engines),
+`test/aiTutor.test.js` (+2), `docs/DEPLOYMENT.md` (§9c bullet), this worklog.
+
+### Tests executed (actual results)
+- `node --test test/aiTutor.test.js test/vercel.test.js`: 24 pass / 0 fail (after `npm ci` — the
+  sandbox recycled again and `node_modules` was gone; known-issue #3 applies every session).
+- Full suite `npm test`: **111 pass / 0 fail**, exit code 0, 192 s.
+
+### Operator notes for the live deployment
+- The running deployment (commit `4e20693`) predates this round and is fine as-is: all four log
+  lines are warnings; the build completes; the tutor 500 is unreachable from the SPA. This round
+  lands on the next push.
+- Optional env var: `FDE_AI_TUTOR=off` hard-disables the tutor surface (403 + `enabled: false`);
+  with the new code, leaving auto is also clean (503 `ai_unavailable`).
+
+### Known issues and limitations
+Unchanged: glossary 56-vs-55 drift; ARCHITECTURE "39 tables" stale count; counts scripts not wired
+into CI; node_modules does not survive sandbox recycles. The Vercel deployment itself is the
+operator's live system — health check: `https://<project>.vercel.app/api/v1/health`.
+
+### Exact next task
+Unchanged from Round 5: add the missing glossary term `argument-logic` to `scripts/web/data2.js`,
+rebuild (`build.py` + `sync.py`), re-run `counts_spa.mjs` (expect 56 = 56), commit sources + both
+artifacts, and add the worklog entry.

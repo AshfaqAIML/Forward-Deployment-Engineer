@@ -133,3 +133,24 @@ test("input validation applies to tutor endpoints", async () => {
     assert.equal(r2.status, 422);
   } finally { await h.close(); }
 });
+
+// Provider resolution in auto mode must never hand back a provider that can
+// only fail at call time (the pre-4e20693 behaviour on serverless: SDK
+// missing -> CLI chosen -> spawn ENOENT -> 500). Vercel hosts have neither
+// the SDK package nor the z-ai binary, so the probe decides.
+test("auto mode: no SDK and no CLI binary resolves to the explicit unavailable provider (clean 503)", async () => {
+  const { resolveProvider } = await import("../src/ai/provider.js");
+  const p = await resolveProvider("auto", { cliProbe: async () => false });
+  assert.equal(p.name, "unavailable");
+  await assert.rejects(() => p.complete("system", "user"), (err) => {
+    assert.equal(err.status, 503);
+    assert.equal(err.code, "ai_unavailable");
+    return true;
+  });
+});
+
+test("auto mode: CLI binary present still resolves to the cli provider", async () => {
+  const { resolveProvider } = await import("../src/ai/provider.js");
+  const p = await resolveProvider("auto", { cliProbe: async () => true });
+  assert.equal(p.name, "cli");
+});
