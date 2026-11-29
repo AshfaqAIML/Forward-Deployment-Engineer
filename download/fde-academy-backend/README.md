@@ -22,7 +22,7 @@ and analytics — plus, since v2, the full learning engine:
   exercise authoring with feedback data, diagram and DOCX/PDF uploads,
   publish/unpublish, revision history with restore, served at `/admin`.
 
-- **92 integration tests, all passing** (`npm test`) — including a dedicated
+- **111 tests, all passing** (`npm test`) — including a dedicated
   quiz-integrity suite proving students cannot change their own or anyone's
   results through client-side requests, and 27 learning-engine tests
   (adaptive, feedback, practice, AI tutor, CMS, uploads, curriculum).
@@ -43,7 +43,7 @@ this work started, so this repository establishes a **standalone backend**:
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Shape | Separate Node.js service, JSON REST over `/api/v1` | Matches the approved architecture (SSR frontend + backing services); deployable and scalable independently. |
-| Language | Node.js 20+ (ESM) | Same language as the frontend toolchain; one runtime to operate. |
+| Language | Node.js 22.x (ESM, engines-pinned) | Same language as the frontend toolchain; one runtime to operate. |
 | Framework | None (node:http + ~200-line router) | Tiny audit surface, no supply-chain exposure; the router provides path params, body limits, CORS, request ids and uniform error JSON. |
 | Database | PostgreSQL 13+ | Relational integrity for the curriculum and assessment model; JSONB for content blocks; trigram search. |
 | DB access | Thin adapter (`src/db/index.js`) with two drivers | `pg` (production pool) and PGlite (dev/tests) behind one interface (`query/exec/transaction`) — the data-access layer is isolated and swappable. |
@@ -92,7 +92,7 @@ storage bundling in `vercel.json`).
 ## Tests
 
 ```bash
-npm test          # 109 tests: each file gets a pristine in-memory PostgreSQL
+npm test          # 111 tests: each file gets a pristine in-memory PostgreSQL
 ```
 
 | Suite | What it proves |

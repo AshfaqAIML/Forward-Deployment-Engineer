@@ -15,7 +15,7 @@ database adapter with **PostgreSQL for production** and **embedded PGlite**
 
 | Path | Contents |
 |---|---|
-| `download/fde-academy-backend/` | The deployable backend: `src/`, 11 migrations (50 tables + 5 views), `seed/content.json` (the canonical curriculum payload), `test/` (109 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), `README.md`, plus the Vercel serverless entry (`api/` + `vercel.json`) |
+| `download/fde-academy-backend/` | The deployable backend: `src/`, 11 migrations (50 tables + 5 views), `seed/content.json` (the canonical curriculum payload), `test/` (111 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), `README.md`, plus the Vercel serverless entry (`api/` + `vercel.json`) |
 | `download/fde-book-pipeline/` | Book production pipeline: turns the curriculum into the print editions (`build.py`, `publish.py`, `pipeline/`, output in `dist/`) |
 | `download/fde_projects/` | Project Handbook companion: datasets and per-level project source code (levels 1–7) |
 | `download/fde_design/` | Website design sources: wireframes, diagrams, embed assets |
@@ -32,7 +32,7 @@ database adapter with **PostgreSQL for production** and **embedded PGlite**
 ```bash
 cd download/fde-academy-backend
 npm ci            # installs dev dependencies (PGlite etc.)
-npm test          # 109 tests, each file gets a pristine in-memory PostgreSQL
+npm test          # 111 tests, each file gets a pristine in-memory PostgreSQL
 bash ops/deploy.sh  # local reference deployment: PGlite + migrate + seed + publish books
 ```
 
@@ -51,14 +51,16 @@ python3 scripts/web/sync.py     # 4 integrity checks — must stay green
 
 ## Requirements
 
-- Node.js ≥ 20 (verified on 24); npm.
+- Node.js 22.x (engines-pinned in the backend `package.json`; the suite also passes on 24); npm.
 - PostgreSQL 13+ only for production mode — development and tests use
   embedded PGlite, no server needed.
 - Python 3 only for the two frontend workflow scripts.
 
 ## Status
 
-Recovered, audited and production-ready as of 2026-11-26 (commit history in
-`git log`; narrative in `download/worklog.md`). Known open items are listed
+Recovered, audited and production-ready as of 2026-11-26; 2026-11-30 the
+tested Vercel adapter and provider-fallback rounds (7-8) landed on GitHub,
+suite re-verified 111/111 before the push (commit history in `git log`;
+narrative in `download/worklog.md`). Known open items are listed
 in the worklog's latest entry — currently one content drift (glossary 56 vs
 55) and two stale counts in older docs.

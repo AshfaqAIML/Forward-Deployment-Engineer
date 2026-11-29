@@ -1,6 +1,12 @@
 .env
 pgdata/
-storage/
 backups/
 node_modules/
 __pycache__/
+# Runtime private storage: CMS uploads land here on a live deployment and
+# never belong in the repo. The seeded book editions (*_v1.doc, written by
+# src/db/seed.js with deterministic names) ARE tracked — vercel.json ships
+# storage/** into the function bundle via includeFiles (DEPLOYMENT.md 9c).
+storage/assets/
+storage/books/*
+!storage/books/*_v1.doc
