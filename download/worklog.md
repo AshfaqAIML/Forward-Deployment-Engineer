@@ -407,3 +407,36 @@ the one-time `migrate + seed` against the hosted database, then verify
 `{"ok":true,...}`. Until the env vars are set the API will answer with the
 self-diagnosing JSON 500 instead of the platform page — that is the
 designed behavior and the diagnosis itself.
+
+## Entry — Round 10b: the platform 500 root cause — top-level await (2026-11-30)
+
+**Context:** Round 10's fixes went live (`/` served the SPA, config deferred
+its throw) but `/api/v1/*` still answered the platform's bare
+`FUNCTION_INVOCATION_FAILED` even though the built artifact imported cleanly
+and answered the designed JSON 500 locally under Node 22.
+
+**Root cause (proven):** `src/server.js`'s direct-run block had a
+module-scope `await buildApp(...)`. That single statement made the ENTIRE
+import graph — `api/index.js` statically imports `server.js` — a
+top-level-await module. The Vercel launcher loads the built handler with
+`require()`, and `require()` of a TLA graph throws `ERR_REQUIRE_ASYNC_MODULE`
+(reproduced by requiring the built artifact: failed before the fix, passes
+after, under Node 22 and 24). The smoke tests never caught it because they
+load the graph via `import()`, which tolerates TLA; only the launcher's
+`require()` path fails — a textbook launcher-parity gap.
+
+**Fix:** the direct-run block is now an async `main()` IIFE with a `.catch`
+that prints `fatal: server failed to start: <diagnosis>` (verified:
+production without `FDE_JWT_SECRET` now prints the named-variable message
+and exits instead of poisoning the graph for every consumer). A regression
+test now `require()`s `api/index.js` in a child process exactly the
+launcher's way and fails on `ERR_REQUIRE_ASYNC_MODULE`. Suite: 113/113.
+
+**Commits:** `44c3964` (Round 10), `9864441` (Round 10b).
+
+### Next
+If the live API still shows the platform 500 after `9864441` deploys, the
+remaining diagnosis needs the Vercel dashboard's runtime logs (Project →
+Deployments → latest → Functions/Logs) — the platform page carries no error
+detail. And the §9c env vars (`DATABASE_URL`, `FDE_JWT_SECRET`) must still
+be set for the API to answer anything but the self-diagnosing JSON 500.
