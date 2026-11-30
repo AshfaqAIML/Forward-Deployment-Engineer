@@ -60,8 +60,20 @@ export async function buildApp(cfg = config, logger = createLogger({ level: cfg.
   return { server, handler, db, router, config: cfg, logger };
 }
 
-// Direct-run entry point.
+// Direct-run entry point. Wrapped in an async IIFE: a module-eval top-level
+// await here would make the ENTIRE import graph (including the Vercel
+// function entry api/index.js, which statically imports this file) a
+// top-level-await module — and require() of such a graph throws
+// ERR_REQUIRE_ASYNC_MODULE, which surfaces on Vercel as a bare
+// 500 FUNCTION_INVOCATION_FAILED on every request. No code path may add
+// module-scope await below this point.
 if (process.argv[1] && process.argv[1].endsWith("server.js")) {
+  main().catch((err) => {
+    console.error("fatal: server failed to start:", err?.stack || err);
+    process.exitCode = 1;
+  });
+}
+async function main() {
   const logger = createLogger({ level: config.logLevel, base: { component: "server" } });
   const { server, db } = await buildApp(config, logger);
   server.listen(config.port, config.host, () => {

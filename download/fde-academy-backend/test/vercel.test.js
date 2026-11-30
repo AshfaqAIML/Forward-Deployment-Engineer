@@ -106,6 +106,31 @@ test("forwardOriginalPath is a no-op without the parameter", () => {
   assert.equal(req.url, "/api/v1/health?x=1");
 });
 
+test("the api entry's module graph is require()-able (no top-level await)", async () => {
+  // The Vercel serverless launcher loads the built handler with require().
+  // require() of an ESM graph containing ANY module-scope await throws
+  // ERR_REQUIRE_ASYNC_MODULE, which surfaces as a bare
+  // 500 FUNCTION_INVOCATION_FAILED on every request — no JSON body, no
+  // diagnosis. The smoke-server child loads the graph via import(), which
+  // tolerates TLA, so this regression needs the launcher's own load path:
+  // spawn plain `node -e "require(...)'"` and require() the entry from a
+  // CommonJS wrapper in a child process.
+  const probe = spawn(process.execPath, [
+    "--input-type=commonjs", "-e",
+    `require(${JSON.stringify(path.resolve(HERE, "../api/index.js"))}).catch?.(() => {});`
+ + "\nprocess.stdout.write('REQUIRED_OK');",
+  ], { env: { ...process.env, NODE_OPTIONS: "" }, stdio: ["ignore", "pipe", "inherit"] });
+  let stdout = "";
+  probe.stdout.on("data", (c) => { stdout += c; });
+  const code = await new Promise((resolve) => {
+    probe.on("error", resolve);
+    probe.on("exit", (c) => resolve(c));
+  });
+  // ERR_REQUIRE_ASYNC_MODULE fails the process before REQUIRED_OK prints.
+  assert.equal(stdout.includes("REQUIRED_OK"), true,
+    `require() of api/index.js failed (exit ${code}) — module graph has top-level await`);
+});
+
 /* ---------- black-box: the real function entry with VERCEL=1 ---------- */
 
 const VERCEL_STORAGE = "/tmp/fde-storage";
