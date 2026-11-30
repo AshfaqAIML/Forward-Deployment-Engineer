@@ -17,13 +17,12 @@ const isProd = (env.NODE_ENV || "development") === "production";
 
 // JWT secret: required in production; in development/tests a random ephemeral
 // secret is generated (tokens die with the process — safe for local use).
-let jwtSecret = env.FDE_JWT_SECRET || "";
-if (!jwtSecret) {
-  if (isProd) {
-    throw new Error("FDE_JWT_SECRET must be set in production (generate with: openssl rand -hex 48)");
-  }
-  jwtSecret = crypto.randomBytes(32).toString("hex");
-}
+// Production does NOT throw here: config loads at module-eval time, and a
+// throw at import would kill the process before a serverless handler (see
+// api/index.js) can answer with its designed JSON 500 naming the variable.
+// validateConfigForProduction() below reports the missing secret instead;
+// buildApp() still refuses to boot without it.
+const jwtSecret = env.FDE_JWT_SECRET || (isProd ? "" : crypto.randomBytes(32).toString("hex"));
 
 export const config = {
   env: env.NODE_ENV || "development",
@@ -75,7 +74,8 @@ export const config = {
 
 export function validateConfigForProduction() {
   const problems = [];
-  if (config.jwtSecret.length < 32) problems.push("FDE_JWT_SECRET too short (use >= 32 bytes of entropy)");
+  if (!config.jwtSecret) problems.push("FDE_JWT_SECRET must be set in production (generate with: openssl rand -hex 48)");
+  else if (config.jwtSecret.length < 32) problems.push("FDE_JWT_SECRET too short (use >= 32 bytes of entropy)");
   if (!config.databaseUrl) problems.push("DATABASE_URL must point at your PostgreSQL server in production");
   if (config.seedDemoUsers) problems.push("demo users must not be seeded in production");
   if (config.exposeResetTokens) problems.push("reset-token exposure must be disabled in production");

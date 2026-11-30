@@ -358,3 +358,52 @@ Redeploy, run the one-time `migrate + seed` against the hosted database,
 then verify `https://<project>.vercel.app/api/v1/health` returns
 `{"ok":true,...}`. After that, the Round-5 glossary fix
 (`argument-logic` into `scripts/web/data2.js`) remains the next content task.
+
+## Entry — Round 10: Vercel runtime 500 triage and fix (2026-11-30)
+
+**Date:** 2026-11-30 · **Stage:** live-deployment debugging · **Context:**
+after Round 9 landed, Vercel builds succeeded but every request to
+`/api/v1/*` — and to `/` itself — answered `500 FUNCTION_INVOCATION_FAILED`
+(the platform's generic page, not the app's JSON error). Two distinct
+defects were found and fixed with evidence:
+
+1. **Module-load crash hid the real diagnosis.** `src/config.js` threw at
+   import time when `NODE_ENV=production` had no `FDE_JWT_SECRET`. A
+   module-eval throw kills the function process before `api/index.js`'s
+   handler can answer with its designed JSON 500 — so Vercel served the
+   generic page with no clue about which variable was missing. The throw is
+   now deferred into `validateConfigForProduction()`: the module loads,
+   `buildApp()` still refuses to boot, and the JSON 500 names the variable.
+   Reproduced exactly (dev load OK / prod+no-secret was a crash / prod with
+   secret loads and reports via JSON); covered by a new regression test in
+   `test/vercel.test.js` (suite now 112/112).
+2. **`/` never served the SPA.** In legacy-`routes` mode the filesystem
+   phase matches literal file paths only: `/index.html` and `/admin.html`
+   served statically, but `/` fell through to the function (observed live:
+   200 for exact files, 500 via the function for everything else). Added
+   the explicit `"/" -> "/index.html"` route; verified in the compiled
+   routing table produced by a local `vercel build` (`^/$` now precedes
+   the `filesystem` handle).
+
+### Files changed
+- `src/config.js` — production JWT-secret failure moved from module-eval
+  throw to `validateConfigForProduction()` (buildApp still fail-fast).
+- `vercel.json` — added the `/` → `/index.html` route (SPA root).
+- `test/vercel.test.js` — new test: missing `FDE_JWT_SECRET` in production
+  surfaces as `vercel_boot_failed` JSON naming the variable.
+- `docs/DEPLOYMENT.md` §9c — routing note + JSON-500 behavior documented.
+- `download/worklog.md` — this entry.
+
+### Verification
+- Full suite: 112/112 (`DATABASE_URL= npm test`).
+- Local `vercel build` compiled-routing check: `^/$ → /index.html` present
+  before the `filesystem` phase.
+
+### Next
+Run the §9c runbook against the live deployment: set `DATABASE_URL` and
+`FDE_JWT_SECRET` in Vercel (BOTH Production and Preview), Redeploy, run
+the one-time `migrate + seed` against the hosted database, then verify
+`https://forward-deployment-engineer.vercel.app/api/v1/health` returns
+`{"ok":true,...}`. Until the env vars are set the API will answer with the
+self-diagnosing JSON 500 instead of the platform page — that is the
+designed behavior and the diagnosis itself.

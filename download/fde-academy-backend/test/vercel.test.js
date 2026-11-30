@@ -234,3 +234,27 @@ test("production misconfiguration surfaces as a JSON 500, not a hang", async () 
     fs.rmSync(VERCEL_STORAGE, { recursive: true, force: true });
   }
 });
+
+test("missing FDE_JWT_SECRET is reported by the JSON 500, not a module-load crash", async () => {
+  // The exact Vercel condition that used to kill the function process at
+  // import time (500 FUNCTION_INVOCATION_FAILED with no diagnosable body):
+  // NODE_ENV=production and an empty secret. config must still load, and
+  // buildApp must refuse to boot with the variable named in the JSON body.
+  const { child, port } = startChild({
+    VERCEL: "1",
+    NODE_ENV: "production",
+    FDE_JWT_SECRET: "",
+    DATABASE_URL: "postgresql://placeholder-not-contacted",
+    SMOKE_SEED: "",
+  });
+  try {
+    const base = `http://127.0.0.1:${await port}`;
+    const res = await call(base, "GET", "/api/v1/health");
+    assert.equal(res.status, 500);
+    assert.equal(res.json.error.code, "vercel_boot_failed");
+    assert.match(res.json.error.message, /FDE_JWT_SECRET/);
+  } finally {
+    await stopChild(child);
+    fs.rmSync(VERCEL_STORAGE, { recursive: true, force: true });
+  }
+});

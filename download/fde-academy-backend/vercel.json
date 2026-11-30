@@ -17,6 +17,10 @@
           "args": "/api/v1$1"
         }
       ]
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
     }
   ]
 }

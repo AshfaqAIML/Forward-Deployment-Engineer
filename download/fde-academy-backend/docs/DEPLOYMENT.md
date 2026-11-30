@@ -222,8 +222,8 @@ How the pieces fit (all committed in the repo):
 
 | File | Role |
 |---|---|
-| `vercel.json` | Routes `/api/v1/*` to the function. The `request.path` transform makes the function observe the ORIGINAL path in `req.url` (so the router works unchanged); `includeFiles: "storage/**"` ships the private book files into the function bundle; `maxDuration: 60`. |
-| `api/index.js` | The function entry: lazy boot (storage bootstrap → `buildApp`), fallback path forwarding, JSON 500 (`vercel_boot_failed`) when production config is incomplete. |
+| `vercel.json` | Routes `/api/v1/*` to the function. The `request.path` transform makes the function observe the ORIGINAL path in `req.url` (so the router works unchanged); `includeFiles: "storage/**"` ships the private book files into the function bundle; `maxDuration: 60`. The explicit `/` → `/index.html` route serves the SPA root: in legacy-`routes` mode the filesystem phase matches literal file paths only, so without it `/` fell through to the function. |
+| `api/index.js` | The function entry: lazy boot (storage bootstrap → `buildApp`), fallback path forwarding, JSON 500 (`vercel_boot_failed`) when production config is incomplete — the message names the missing variable (`FDE_JWT_SECRET`, `DATABASE_URL`). |
 | `api/vercel-env.js` | Sets `FDE_STORAGE_DIR=/tmp/fde-storage` on Vercel before `src/config.js` loads. |
 | `api/vercel-storage.js` | Copies the read-only bundled `storage/` to the writable `/tmp` dir once per instance. |
 
