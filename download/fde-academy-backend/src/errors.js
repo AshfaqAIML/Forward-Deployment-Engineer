@@ -18,3 +18,4 @@ export const conflict = (msg) => new AppError(409, "conflict", msg);
 export const payloadTooLarge = (msg = "Request body too large") => new AppError(413, "payload_too_large", msg);
 export const unprocessable = (msg, details) => new AppError(422, "validation_failed", msg, details);
 export const tooManyRequests = (msg = "Too many requests") => new AppError(429, "rate_limited", msg);
+export const aiUnavailable = (msg = "The AI tutor has no working provider on this deployment") => new AppError(503, "ai_unavailable", msg);

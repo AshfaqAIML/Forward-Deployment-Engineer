@@ -55,7 +55,9 @@ export async function buildApp(cfg = config, logger = createLogger({ level: cfg.
   const handler = router.handle(db, auth);
   const server = http.createServer(handler);
   server.on("clientError", (err, socket) => { try { socket.destroy(); } catch {} });
-  return { server, db, router, config: cfg, logger };
+  // `handler` is exported for adapters that drive the app without a listener
+  // (e.g. the Vercel function entry in api/index.js).
+  return { server, handler, db, router, config: cfg, logger };
 }
 
 // Direct-run entry point.

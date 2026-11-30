@@ -17,6 +17,9 @@ same commit as the round's changes.
 | 4 | 2026-11-26 | `8a4b62f` | Production readiness: fail-fast on explicitly-set hard-off prod flags; `e2e_admin` reads `FDE_DEMO_PASSWORD` from env; canonical frontend build (`bridge.js` extracted, `build.py` writes both copies) + `sync.py` drift checker; DEPLOYMENT.md §9b hosted quickstart; fresh-install proof (`npm ci`, 96/96); deploy rehearsal (E2E 10/10 + 8/8, books 6/6 published); Production Readiness Report (docx+pdf) |
 | 5 | 2026-11-26 | `3bd425e` + `8286513` | **Maintainability docs**: CONTENT_INVENTORY.md + COMPONENT_INVENTORY.md (all counts verified from three sources) + this worklog; no code changes |
 | 6 | 2026-11-26 | see `git log -1` after this entry | **GitHub packaging**: root `README.md` (repo map + quickstart); `.gitignore` hardened (`.env`, `pgdata/`, root `storage/`, `*.log`); root `.env` **untracked** (it holds a `DATABASE_URL` connection string — never publish it); project zip built for GitHub upload |
+| 7 | 2026-11-26 | see `git log -1` after this entry | **Vercel serverless deploy**: `api/` adapter + `vercel.json` (routing, storage bundling); 13 new tests (suite 109/109); DEPLOYMENT.md §9c runbook; zero application changes |
+| 8 | 2026-11-26 | see `git log -1` after this entry | **First real Vercel build triaged**: provider auto-mode hardened (CLI probe + clean 503 `ai_unavailable`); `engines` pinned to `22.x`; +2 tests (suite 111/111); §9c AI-tutor note |
+| 9 | 2026-11-30 | see `git log -1` after this entry | **GitHub sync**: Rounds 7-8 landed on the repo (`api/`, `vercel.json`, `storage/books/`, provider 503, engines 22.x, handler export, §9c); backend `.gitignore` `storage/` rule dropped (it was why the bundle files never reached GitHub); superseded `src/server.mjs` + junk `-remote origin` removed; suite re-verified 111/111 |
 
 ---
 
@@ -115,3 +118,243 @@ git init && git add . && git commit -m "FDE Academy — initial import (see down
 cd download/fde-academy-backend && npm ci && npm test
 python3 scripts/web/build.py && python3 scripts/web/sync.py
 ```
+
+---
+
+## Entry — Round 7: Vercel serverless deployment (2026-11-26)
+
+**Date:** 2026-11-26 · **Stage:** production-ready, Vercel adapter · **Latest commit at round start:** `b143320`.
+
+### Work completed
+- The platform now deploys to Vercel straight from GitHub with **zero
+  application changes**: `public/` is served statically, one Node function
+  (`api/index.js`) serves every `/api/v1/*` request, and the function
+  assembles the exact same app as `node src/server.js` minus the listener.
+  - `vercel.json` — route `/api/v1(/.*)?` to the function with a
+    `request.path` transform so the function observes the ORIGINAL path in
+    `req.url` (mechanism verified against Vercel's project-configuration
+    docs); `includeFiles: "storage/**"` ships the private book files into
+    the read-only function bundle; `maxDuration: 60`.
+  - `api/index.js` — lazy one-boot-per-instance handler (storage bootstrap →
+    `buildApp`); incomplete production config returns a JSON
+    `vercel_boot_failed` 500 instead of a hung request; boot failures are
+    retried by the next request.
+  - `api/vercel-env.js` — sets `FDE_STORAGE_DIR=/tmp/fde-storage` on Vercel
+    BEFORE `src/config.js` loads (env-preset module imported first; config
+    reads process.env at import time — injected cfg would not work because
+    routes import the config singleton directly).
+  - `api/vercel-storage.js` — copies the bundled read-only `storage/` to the
+    writable `/tmp` dir once per instance (`force: false`, so warm instances
+    and CMS uploads are never clobbered); warns and continues if the bundle
+    is missing.
+  - `src/server.js` — `buildApp()` now also returns the assembled `handler`
+    (additive; lets adapters drive the app without a listener).
+- `scripts/vercel-smoke-server.mjs` + `test/vercel.test.js` (13 tests):
+  unit coverage (env defaults, storage bootstrap, path forwarding) plus two
+  black-box child processes running the REAL `api/index.js` with `VERCEL=1`:
+  the full flow (health → forwarded path → register → signed book download
+  with DB-checksum equality → single-use replay 403) and the
+  production-misconfiguration JSON 500.
+- Docs: `docs/DEPLOYMENT.md` §9c (Vercel runbook: Root Directory, env vars,
+  one-time migrate+seed from the operator's machine, post-seed
+  `git add storage/`, serverless constraints); backend README (deploy
+  targets, 109 tests, suite table row, layout entries); root README
+  (quickstart + repo-map row).
+- Debugged a full-suite hang introduced by the harness: `node --test`
+  executes EVERY file under `test/` as a test file, so the never-exiting
+  smoke listener deadlocked a runner worker slot. Fix: the harness lives in
+  `scripts/`. Child shutdown also hardened (NODE_OPTIONS blanked in spawned
+  children, SIGTERM → SIGKILL escalation, explicit SIGTERM handler) because
+  instrumented environments can swallow the default signal behavior.
+
+### Files changed
+- New: `api/index.js`, `api/vercel-env.js`, `api/vercel-storage.js`,
+  `vercel.json`, `scripts/vercel-smoke-server.mjs`, `test/vercel.test.js`.
+- Modified: `src/server.js` (handler export only), `docs/DEPLOYMENT.md`,
+  backend `README.md`, root `README.md`, this worklog.
+- No route, database, or content changes; the SPA artifact is untouched.
+
+### Tests executed (actual results)
+- `node --test test/vercel.test.js`: **13 pass / 0 fail** (standalone, 3.0 s).
+- Full suite `npm test`: **109 pass / 0 fail**, exit code 0, 195 s
+  (96/96 at round start). Two earlier full-suite attempts hung (root cause
+  and fix above); the final run completed cleanly.
+- Frontend not rebuilt (no frontend change this round); `sync.py` was last
+  verified 4/4 green in Round 5 with a byte-identical artifact.
+
+### Architectural decisions
+- Migrations + seed run ONCE from the operator's machine against the hosted
+  database — not inside the Vercel build. Builds stay independent of
+  database availability; migrations are idempotent and the seed refuses to
+  double-seed. After seeding, commit `storage/books/*` and push so the
+  function bundle matches the database checksums exactly.
+- Routing relies on the documented `request.path` transform rather than
+  query-parameter path forwarding; the adapter keeps a tested `__fde_path`
+  fallback in case the route is ever swapped for a plain rewrite.
+- CMS uploads on Vercel are per-instance ephemeral (`/tmp`) — documented in
+  §9c; persistent uploads remain a §9b (disk-backed host) or blob-store
+  concern. Seeded book downloads are unaffected (bundled per deployment).
+- PGlite cannot serve serverless (per-instance in-memory database), so
+  `DATABASE_URL` is mandatory; the existing production validation fail-fasts.
+
+### Known issues and limitations
+1. Unchanged from Round 5: glossary 56-vs-55 drift; ARCHITECTURE "39 tables"
+   stale count; counts scripts not wired into CI. (The README "65 tests"
+   staleness was fixed this round → 109.)
+2. The Vercel path is verified locally end-to-end (real handler, `VERCEL=1`,
+   real HTTP through the function entry) but NOT against a live Vercel
+   deployment — no Vercel credentials exist in this sandbox. §9c is the
+   runbook for the first live deploy.
+3. `node_modules` does not survive sandbox recycles — run `npm ci` before
+   `npm test` after any environment reset.
+
+### Exact next task
+Unchanged from Round 5: add the missing glossary term `argument-logic` to
+`scripts/web/data2.js`, rebuild (`build.py` + `sync.py`), re-run
+`counts_spa.mjs` (expect 56 = 56), commit sources + both artifacts, and add
+the worklog entry.
+
+### Commands to continue
+```bash
+# Vercel deploy (full runbook: docs/DEPLOYMENT.md §9c):
+#   1. GitHub repo -> Vercel project; Root Directory = download/fde-academy-backend
+#   2. env: DATABASE_URL (sslmode=require) + FDE_JWT_SECRET (openssl rand -hex 48)
+#   3. once from a machine with the repo:
+#        DATABASE_URL=... node src/db/migrate.js up
+#        DATABASE_URL=... node src/db/seed.js
+#        git add storage/ && git commit -m "storage: seeded editions" && git push
+#   4. verify: https://<project>.vercel.app/api/v1/health
+
+# Local development (unchanged):
+cd download/fde-academy-backend && npm ci && npm test   # 109/109
+python3 scripts/web/build.py && python3 scripts/web/sync.py
+```
+
+---
+
+## Entry — Round 8: first live Vercel build triage (2026-11-26)
+
+**Date:** 2026-11-26 · **Stage:** the adapter met a real deployment · **Context:** the operator pushed to
+`github.com/AshfaqAIML/Forward-Deployment-Engineer` (commit `4e20693`) and shared the Vercel build log
+(iad1, Root Directory resolving `download/fde-academy-backend` — confirmed by esbuild tracing
+`src/**` through `api/index.js`).
+
+### Build-log triage (every line benign or fixed)
+- `engines { node: ">=20" } will auto-upgrade…` — informational; pinned to `"22.x"` (Node 20 is EOL
+  since 2026-04; a floating range lets Vercel jump majors silently). Local node v24 prints a benign
+  EBADENGINE warning; npm does not enforce without `engine-strict`.
+- `npm warn Unknown env config "cache-dir"` — Vercel build-image noise, nothing to act on.
+- `added 15 packages` — exactly the `pg` optional-dependency tree; the production driver is in.
+- `UNRESOLVED_IMPORT: 'z-ai-web-dev-sdk' … treating it as an external dependency` — expected (the
+  SDK is a lazily imported, optional provider and is not on the public npm registry), but triage
+  exposed a real latent flaw: `resolveProvider("auto")` returned `cliProvider` blind whenever the
+  SDK import failed, and on a serverless host the `z-ai` binary does not exist → every tutor call
+  became a 500. Fixed this round (below).
+
+### Work completed
+- `src/ai/provider.js` — auto mode now probes for the CLI binary (`spawn` ENOENT probe, injectable
+  for tests) and resolves to an explicit `unavailableProvider` when neither SDK nor CLI exists;
+  `complete()` throws `aiUnavailable` (new `errors.js` factory, 503 / `ai_unavailable`) so the HTTP
+  layer answers cleanly instead of a generic 500; `/api/v1/ai/tutor/status` now honestly reports
+  `provider: "unavailable"`. The module's own doc comment ("tries the SDK, then the CLI, then
+  reports unavailable") is now TRUE. `package.json` engines pinned to `22.x`.
+- Tests: +2 (`auto` with no probe hit → unavailable/503; probe hit → cli). Suite **111 pass /
+  0 fail**, exit 0 (192 s). aiTutor+vercel files: 24/24 standalone.
+- `docs/DEPLOYMENT.md` §9c — new "AI tutor" constraint bullet (warning expected, both postures,
+  what real AI answers would require).
+- Verified the bundled SPA contains zero `ai/tutor` references — the tutor is a backend-only
+  surface, so the pre-fix 500 was invisible to SPA users; the fix matters for direct API callers.
+
+### Files changed
+`src/ai/provider.js`, `src/errors.js` (one factory line), `package.json` (engines),
+`test/aiTutor.test.js` (+2), `docs/DEPLOYMENT.md` (§9c bullet), this worklog.
+
+### Tests executed (actual results)
+- `node --test test/aiTutor.test.js test/vercel.test.js`: 24 pass / 0 fail (after `npm ci` — the
+  sandbox recycled again and `node_modules` was gone; known-issue #3 applies every session).
+- Full suite `npm test`: **111 pass / 0 fail**, exit code 0, 192 s.
+
+### Operator notes for the live deployment
+- The running deployment (commit `4e20693`) predates this round and is fine as-is: all four log
+  lines are warnings; the build completes; the tutor 500 is unreachable from the SPA. This round
+  lands on the next push.
+- Optional env var: `FDE_AI_TUTOR=off` hard-disables the tutor surface (403 + `enabled: false`);
+  with the new code, leaving auto is also clean (503 `ai_unavailable`).
+
+### Known issues and limitations
+Unchanged: glossary 56-vs-55 drift; ARCHITECTURE "39 tables" stale count; counts scripts not wired
+into CI; node_modules does not survive sandbox recycles. The Vercel deployment itself is the
+operator's live system — health check: `https://<project>.vercel.app/api/v1/health`.
+
+### Exact next task
+Unchanged from Round 5: add the missing glossary term `argument-logic` to `scripts/web/data2.js`,
+rebuild (`build.py` + `sync.py`), re-run `counts_spa.mjs` (expect 56 = 56), commit sources + both
+artifacts, and add the worklog entry.
+
+---
+
+## Entry — Round 9: land the tested lineage on GitHub (2026-11-30)
+
+**Date:** 2026-11-30 · **Stage:** repository sync · **Context:** the GitHub
+repo (`AshfaqAIML/Forward-Deployment-Engineer`) held the Nov-26 push
+(`4e20693`) plus Nov-28 web-UI edits (`src/server.mjs`, a stub-fallback
+`provider.js`), but Rounds 7-8 - the tested Vercel adapter and provider
+hardening - had never landed: `api/`, `vercel.json` and `test/vercel.test.js`
+were missing entirely, and the backend `.gitignore` still ignored `storage/`,
+so the function-bundle book files could not be committed.
+
+### Work completed
+- Full diff of the workspace against the repo tarball before touching
+  anything (505 repo files, 525 local, 484 identical; plus root `README.md`,
+  `.gitignore`, `audit/` checks).
+- Landed the complete Round 7+8 backend set: `api/` (index, vercel-env,
+  vercel-storage), `vercel.json`, `scripts/vercel-smoke-server.mjs`,
+  `test/vercel.test.js`, `storage/books/*.doc` (6 seeded editions),
+  `src/server.js` (handler export), `src/ai/provider.js` (CLI probe +
+  `unavailableProvider` 503), `src/errors.js` (`aiUnavailable`),
+  `package.json` (engines `22.x`), `test/aiTutor.test.js` (+2), backend
+  `README.md` + `docs/DEPLOYMENT.md` (§9c).
+- Fixed the backend `.gitignore`: dropped the `storage/` ignore line - it was
+  the reason the bundle files never reached the repo (`vercel.json` ships
+  `storage/**` via `includeFiles`, and §9c step 4 runs `git add storage/`).
+- Removed the superseded `src/server.mjs` (Nov-28 web edit duplicating the
+  tested `api/index.js` entry) and the accidental root file `-remote origin`
+  (stray `git branch -vv` output).
+- README counts corrected to the verified figure (111): root README and
+  backend README (which still said 92/109); Node requirement stated as 22.x
+  engines-pinned.
+
+### Deliberately NOT pushed (with reasons)
+- `download/preview/full-app-tour/*.png` (12 screenshots): binary files
+  cannot be committed through the GitHub text API used for this sync; push
+  them from a machine with git if they are wanted on GitHub.
+- `download/fde-academy-backend.zip`, `download/fde-book-pipeline.zip`:
+  build artifacts of directories that are already in the repo.
+- `download/FDE-Academy-interactive-preview.html`: byte-identical copy of
+  `download/FDE_Academy_Frontend.html`.
+- `audit/e2e_*.json`, `download/fde_projects/datasets/*.csv`: the repo
+  versions are the later runs (the repo `audit/` already matches this
+  workspace's `audit/` exactly; `download/audit-evidence/` is an older
+  duplicate kept only on the workspace side) - repo kept.
+
+### Tests executed (actual results)
+- Full suite before the push: **111 pass / 0 fail**, exit 0 (~188 s) on the
+  exact tree committed. NOTE for this sandbox: run
+  `env -u DATABASE_URL npm test` - the sandbox exports a system-level
+  `DATABASE_URL=file:...` which the black-box vercel child inherits (auto
+  driver sees a non-empty URL -> `pg` -> ECONNREFUSED 127.0.0.1:5432). On a
+  clean machine plain `npm test` is correct.
+
+### Known issues and limitations
+- Unchanged from Round 8: glossary 56-vs-55 drift; ARCHITECTURE "39 tables"
+  stale count; counts scripts not wired into CI.
+- The live Vercel deployment still needs the operator's §9c steps (env vars
+  + one-time migrate/seed + Redeploy) - see "Exact next task".
+
+### Exact next task
+Run the §9c runbook against the live deployment: set `DATABASE_URL` and
+`FDE_JWT_SECRET` in Vercel (check BOTH Production and Preview environments),
+Redeploy, run the one-time `migrate + seed` against the hosted database,
+then verify `https://<project>.vercel.app/api/v1/health` returns
+`{"ok":true,...}`. After that, the Round-5 glossary fix
+(`argument-logic` into `scripts/web/data2.js`) remains the next content task.

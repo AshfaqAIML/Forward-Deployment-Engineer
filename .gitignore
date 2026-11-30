@@ -6,3 +6,4 @@ pgdata/
 *.log
 __pycache__/
 *.pyc
+/download/FDE_Academy_Project_*.zip

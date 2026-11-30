@@ -211,6 +211,95 @@ host and run the backend API-only by setting `FDE_STATIC_FILE=` (empty) and
 `FDE_CORS_ORIGIN=https://your-frontend-host`. Signed book downloads keep
 working because they are API routes, not static files.
 
+## 9c. Vercel (serverless) — deploy from GitHub
+
+Vercel runs this repo with **zero application changes**: `public/` is served
+statically (the SPA and the CMS admin page), and every `/api/v1/*` request
+invokes one Node function, `api/index.js`, which assembles the exact same
+app as `node src/server.js` minus the listener.
+
+How the pieces fit (all committed in the repo):
+
+| File | Role |
+|---|---|
+| `vercel.json` | Routes `/api/v1/*` to the function. The `request.path` transform makes the function observe the ORIGINAL path in `req.url` (so the router works unchanged); `includeFiles: "storage/**"` ships the private book files into the function bundle; `maxDuration: 60`. |
+| `api/index.js` | The function entry: lazy boot (storage bootstrap → `buildApp`), fallback path forwarding, JSON 500 (`vercel_boot_failed`) when production config is incomplete. |
+| `api/vercel-env.js` | Sets `FDE_STORAGE_DIR=/tmp/fde-storage` on Vercel before `src/config.js` loads. |
+| `api/vercel-storage.js` | Copies the read-only bundled `storage/` to the writable `/tmp` dir once per instance. |
+
+### Steps
+
+1. **Push the repo to GitHub** and create a Vercel project from it. In
+   Project Settings → Git, set the **Root Directory** to
+   `download/fde-academy-backend` (that is where `vercel.json`, `api/` and
+   `public/` live).
+2. **Create the database**: any managed PostgreSQL reachable from Vercel
+   functions (Neon, Supabase, RDS…). Copy its connection string.
+3. **Set two environment variables** in Vercel (Production):
+
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | the connection string, with `?sslmode=require` appended for TLS-requiring hosts like Neon |
+   | `FDE_JWT_SECRET` | `openssl rand -hex 48` (generate once, keep stable) |
+
+   `NODE_ENV=production` is set by Vercel itself; do NOT set
+   `FDE_SEED_DEMO_USERS` or `FDE_EXPOSE_RESET_TOKENS` (the config refuses to
+   boot if they are on). `FDE_HOST`/`FDE_PORT`/`FDE_STORAGE_DIR` are all
+   handled automatically.
+4. **One-time DB setup** (migrations + seed) from a machine with the repo —
+   Vercel has no release hook, and running it from your laptop keeps builds
+   independent of database hiccups:
+
+   ```bash
+   cd download/fde-academy-backend
+   npm ci --omit=dev
+   DATABASE_URL='postgres://…?sslmode=require' node src/db/migrate.js up
+   DATABASE_URL='postgres://…?sslmode=require' node src/db/seed.js
+   # The seed just wrote fresh edition files — commit them so the function
+   # bundle matches the database checksums exactly:
+   git add storage/ && git commit -m "storage: seeded editions" && git push
+   ```
+
+   Deployments after this one need nothing: migrations are idempotent and
+   the seed refuses to double-seed.
+5. **Verify**: open `https://<project>.vercel.app/api/v1/health` —
+   `{"ok":true,…}`. Register your account on the SPA, then promote it:
+
+   ```bash
+   psql "$DATABASE_URL" -c "UPDATE users SET role='admin' WHERE email='you@example.com';"
+   ```
+
+### Serverless constraints (read before relying on them)
+
+- **CMS uploads are ephemeral**: the admin CMS writes files to `/tmp`
+  per function instance; they vanish on instance recycle. Seeded book
+  downloads are unaffected (bundled with each deployment). For persistent
+  CMS uploads use §9b (Render/Railway/Fly with a disk) or a blob store.
+- **No PGlite**: an embedded in-memory database cannot survive serverless
+  instances, so `DATABASE_URL` is mandatory — the config fails fast
+  (JSON `vercel_boot_failed`) if it is missing.
+- **One `pg` pool per instance** (max 10 connections) — fine for managed
+  Postgres; size your provider's `max_connections` if you run many
+  concurrent instances.
+- Request bodies stay capped at 1 MB (the platform's own limit) and
+  function duration at 60 s; API calls here are single fast queries.
+- **AI tutor**: the build log's `UNRESOLVED_IMPORT: z-ai-web-dev-sdk`
+  warning is expected — the SDK is an optional, lazily imported provider
+  and is not on the public npm registry. In auto mode the backend probes
+  for the `z-ai` CLI and, finding neither SDK nor CLI, answers the tutor
+  routes with a clean 503 (`ai_unavailable`) and reports
+  `provider: "unavailable"` on `/api/v1/ai/tutor/status`. Set
+  `FDE_AI_TUTOR=off` to hard-disable (403 + status `enabled: false`); the
+  bundled SPA never calls the tutor, so nothing user-facing changes either
+  way. Real AI answers need an installable provider package plus
+  credentials.
+
+The adapter is covered by the test suite (`test/vercel.test.js`, 13 tests):
+a black-box child process runs the real `api/index.js` with `VERCEL=1` and
+exercises health, path forwarding, registration, a full signed book
+download (checksum verified) and single-use token replay; a second child
+proves the misconfigured-production case returns JSON, not a hang.
+
 ## 10. Post-deploy verification (5 minutes)
 
 ```bash

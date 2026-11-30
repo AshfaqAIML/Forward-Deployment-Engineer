@@ -22,7 +22,7 @@ and analytics — plus, since v2, the full learning engine:
   exercise authoring with feedback data, diagram and DOCX/PDF uploads,
   publish/unpublish, revision history with restore, served at `/admin`.
 
-- **92 integration tests, all passing** (`npm test`) — including a dedicated
+- **111 tests, all passing** (`npm test`) — including a dedicated
   quiz-integrity suite proving students cannot change their own or anyone's
   results through client-side requests, and 27 learning-engine tests
   (adaptive, feedback, practice, AI tutor, CMS, uploads, curriculum).
@@ -43,7 +43,7 @@ this work started, so this repository establishes a **standalone backend**:
 | Decision | Choice | Why |
 | --- | --- | --- |
 | Shape | Separate Node.js service, JSON REST over `/api/v1` | Matches the approved architecture (SSR frontend + backing services); deployable and scalable independently. |
-| Language | Node.js 20+ (ESM) | Same language as the frontend toolchain; one runtime to operate. |
+| Language | Node.js 22.x (ESM, engines-pinned) | Same language as the frontend toolchain; one runtime to operate. |
 | Framework | None (node:http + ~200-line router) | Tiny audit surface, no supply-chain exposure; the router provides path params, body limits, CORS, request ids and uniform error JSON. |
 | Database | PostgreSQL 13+ | Relational integrity for the curriculum and assessment model; JSONB for content blocks; trigram search. |
 | DB access | Thin adapter (`src/db/index.js`) with two drivers | `pg` (production pool) and PGlite (dev/tests) behind one interface (`query/exec/transaction`) — the data-access layer is isolated and swappable. |
@@ -84,10 +84,15 @@ On boot in production the configuration validates itself and fails fast:
 `FDE_JWT_SECRET` ≥ 32 bytes, `DATABASE_URL` set, demo-user seeding and
 reset-token exposure off.
 
+Deploy targets: any Node host (`docs/DEPLOYMENT.md` §9b — Render/Railway/
+Fly.io) or **Vercel** straight from GitHub with zero application changes
+(`docs/DEPLOYMENT.md` §9c — serverless entry in `api/index.js`, routing and
+storage bundling in `vercel.json`).
+
 ## Tests
 
 ```bash
-npm test          # 65 tests: each file gets a pristine in-memory PostgreSQL
+npm test          # 111 tests: each file gets a pristine in-memory PostgreSQL
 ```
 
 | Suite | What it proves |
@@ -109,6 +114,7 @@ npm test          # 65 tests: each file gets a pristine in-memory PostgreSQL
 | `searchGlossary` | Cross-entity search; live admin glossary CRUD. |
 | `analytics` | Overview/health figures reconcile with the database. |
 | `migrations` | Up/down/status idempotency; tamper detection. |
+| `vercel` | The serverless adapter: env defaults before config load, read-only-bundle storage bootstrap, path forwarding, and a black-box run of the real `api/index.js` (register → signed book download with checksum → single-use replay → misconfigured-production JSON 500). |
 
 ## Repository layout
 
@@ -132,6 +138,10 @@ src/
   routes/              auth, catalog, assessments, me, books, downloads,
                        exercises, projects, search+glossary, admin,
                        learning, ai, cms (v2)
+api/                   Vercel serverless entry (index.js + env/storage
+                       helpers); see docs/DEPLOYMENT.md §9c
+vercel.json            Vercel routing (/api/v1 -> function, original path
+                       preserved) + storage bundling + maxDuration
 public/admin.html      the admin CMS console (served at /admin)
 storage/books/         PRIVATE file storage (never exposed; streamed via tokens)
 seed/content.json      the real curriculum (34 lessons, 40 quizzes/139 questions,
