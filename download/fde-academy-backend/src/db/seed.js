@@ -39,11 +39,16 @@ async function main() {
   /* courses */
   for (const c of content.courses) {
     const diff = ["Beginner", "Intermediate", "Advanced"].includes(c.difficulty) ? c.difficulty : "Beginner";
+    // Registry status: 'live' courses are published (visible to students);
+    // 'planned' courses seed as draft — their syllabus exists but no lesson
+    // content yet, and the catalog shows published rows only. This keeps the
+    // live catalogue honest: nothing appears as complete before it is.
+    const status = c.status === "live" ? "published" : "draft";
     ids["course:" + c.code] = (await q(
       `INSERT INTO courses (code, title, subject_id, stage_id, difficulty, blurb, objectives, prereq_note, sort_order, status, published_at)
-       VALUES ($1,$2,$3,$4,$5::difficulty_level,$6,$7,$8,$9,'published', now()) RETURNING id`,
+       VALUES ($1,$2,$3,$4,$5::difficulty_level,$6,$7,$8,$9,$10::content_status, CASE WHEN $10::text = 'published' THEN now() ELSE NULL END) RETURNING id`,
       [c.code, c.title, ids["subject:" + c.subjectKey], ids["stage:" + c.stageNumber], diff,
-       c.blurb, JSON.stringify(c.objectives), c.prereqNote, c.sortOrder])).id;
+       c.blurb, JSON.stringify(c.objectives), c.prereqNote, c.sortOrder, status])).id;
   }
   for (const [code, pre] of content.coursePrereqs) {
     await db.query(`INSERT INTO course_prerequisites (course_id, prerequisite_course_id) VALUES ($1,$2)`,

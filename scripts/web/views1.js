@@ -36,7 +36,7 @@ route("", {
       <div class="wrap">
         <span class="chip">For absolute beginners — no computer science background needed</span>
         <h1 style="margin:14px 0 10px">FDE Academy</h1>
-        <p>From Zero Knowledge to Real-World Engineering. An 18-stage guided path from first arithmetic to deployed, customer-facing engineering projects.</p>
+        <p>From Zero Knowledge to Real-World Engineering. An 18-stage, seven-school guided path from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
         <div class="row" style="margin-top:22px;flex-wrap:wrap">
           <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "signin"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
           <button class="btn" style="background:transparent;color:#E9EDF2;border-color:#8B95A1" data-nav="roadmap">Explore the 18-stage roadmap</button>
@@ -46,12 +46,16 @@ route("", {
     </section>
     <div class="wrap">
       <section class="section">
-        <div class="h2">What is a Forward Deployed Engineer?</div>
-        <p class="sub">An engineer who works directly with customers: understands their business, models their problems, writes the code and data that solve them, and explains everything in plain language. The academy teaches exactly this — starting from zero.</p>
+        <div class="row spread"><div class="h2">Seven schools, one journey</div><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div>
+        <p class="sub">The curriculum is organised into seven schools that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself.</p>
         <div class="grid g3">
-          <div class="card"><h4>${I("msg")} Listen &amp; model</h4><p>Turn a customer's story into requirements, numbers and rules — before any code.</p></div>
-          <div class="card"><h4>${I("code")} Build &amp; ship</h4><p>Small programs, clean data, working APIs, deployed services — real deliverables at every stage.</p></div>
-          <div class="card"><h4>${I("file")} Explain &amp; hand over</h4><p>Documentation, demonstrations and honest limitations — the skills employers actually test.</p></div>
+          ${SCHOOLS.map(sk => {
+            const cs = COURSES.filter(c => c.school === sk.key);
+            const live = cs.filter(c => c.status === "live").length;
+            return `<div class="card click" data-nav="courses" role="link" tabindex="0">
+            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.blurb)}</p>
+            <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span><span class="chip ${live ? "teal" : ""}">${live} live</span></div>
+          </div>`; }).join("")}
         </div>
       </section>
       <section class="section">
@@ -65,7 +69,7 @@ route("", {
       </section>
       <section class="section">
         <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 18 stages</button></div>
-        <p class="sub">Eighteen stages, each with prerequisites, lessons, books, projects and checkpoints. Mathematics is the first learning stage — everything after builds on it.</p>
+        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${COURSES.filter(c => c.status === "live").length} of ${COURSES.length} courses are live today; the rest publish their complete syllabi while authoring proceeds.</p>
         <div class="row" style="flex-wrap:wrap">
           ${STAGES.slice(0, 9).map(st => `<button class="chip${st.n <= stageN ? " on" : ""}" data-nav="stage/${st.id}">Stage ${st.n} · ${st.title.split(":")[0].split("—")[0]}</button>`).join("")}
           <button class="chip" data-nav="roadmap">+ 9 more</button>
@@ -74,7 +78,7 @@ route("", {
       <section class="section">
         <div class="h2">Featured courses</div>
         <div class="grid g3">
-          ${[COURSES[1], COURSES[6], COURSES[7]].map(c => `
+          ${["fm", "prog1", "ai1"].map(id => DATA.courseById(id)).filter(Boolean).map(c => `
           <div class="card click" data-nav="course/${c.id}" role="link" tabindex="0">
             <h4>${esc(c.title)}</h4><p>${esc(c.blurb)}</p>
             <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>
@@ -99,7 +103,7 @@ route("", {
         <div class="h2">Why learners stay</div>
         <div class="grid g4">
           <div class="kpi"><div class="v">${store.totalLessons()}</div><div class="l">real lessons with verified knowledge checks</div></div>
-          <div class="kpi"><div class="v">18</div><div class="l">stages — always know what is next</div></div>
+          <div class="kpi"><div class="v">${COURSES.filter(c => c.status === "live").length}/${COURSES.length}</div><div class="l">courses live, syllabi complete — honest status, no padding</div></div>
           <div class="kpi"><div class="v">${PROJECTS.length}</div><div class="l">portfolio projects with rubrics</div></div>
           <div class="kpi"><div class="v">Honest</div><div class="l">demos are never called production-ready</div></div>
         </div>
@@ -120,19 +124,28 @@ route("roadmap", {
   title: () => "Learning roadmap",
   render() {
     const cur = store.currentStageId();
+    const liveC = COURSES.filter(c => c.status === "live").length;
     return `<div class="wrap">
     <div class="page-head"><h1>Your learning roadmap</h1>
-    <p class="lede">Eighteen stages across seven phases — mathematics first, programming after the foundations, deployments and career launch last. Completed stages are marked from your real progress; the current stage is where your next unfinished lesson lives.</p></div>
+    <p class="lede">Eighteen stages grouped into seven schools — computer comfort and mathematics first, Python early, then databases, APIs and the web, production engineering, data, AI, and finally the forward-deployed craft itself. ${liveC} of ${COURSES.length} courses are live with full lessons today; the rest publish their complete syllabi now and open as authoring proceeds in stage order.</p></div>
     <div class="split-r" style="margin:16px 0 40px">
       <div class="card" style="padding:6px 20px">
-        ${STAGES.map(st => {
-          const state = store.stageState(st.id), prog = store.stageProgress(st.id);
-          const cls = state === "done" ? "done" : st.id === cur ? "current" : "locked";
-          const chipTxt = state === "done" ? `<span class="chip teal">Completed</span>` : st.id === cur ? `<span class="chip amber">Current</span>` : `<span class="chip">Upcoming</span>`;
-          return `<div class="stage ${cls}"><div class="num">${st.n}</div>
-          <div class="st-body"><div class="st-name"><button style="background:none;border:none;padding:0;font:inherit;cursor:pointer;color:inherit" data-nav="stage/${st.id}">${esc(st.title)}</button></div>
-          <div class="st-meta">${esc(st.meta)}${prog.total ? ` · ${prog.done}/${prog.total} lessons (${prog.pct}%)` : ""}</div></div>
-          ${chipTxt}</div>`;
+        ${SCHOOLS.map(sk => {
+          const stages = STAGES.filter(s => s.phase === sk.key);
+          const courses = COURSES.filter(c => c.school === sk.key);
+          const live = courses.filter(c => c.status === "live").length;
+          return `<div style="margin:14px 0 6px;font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${live}/${courses.length} LIVE</div>
+          ${stages.map(st => {
+            const state = store.stageState(st.id), prog = store.stageProgress(st.id);
+            const cls = state === "done" ? "done" : st.id === cur ? "current" : "locked";
+            const stageCourses = COURSES.filter(c => c.stage === st.id);
+            const stageLive = stageCourses.filter(c => c.status === "live").length;
+            const chipTxt = state === "done" ? `<span class="chip teal">Completed</span>` : st.id === cur ? `<span class="chip amber">Current</span>` : `<span class="chip">Upcoming</span>`;
+            return `<div class="stage ${cls}"><div class="num">${st.n}</div>
+            <div class="st-body"><div class="st-name"><button style="background:none;border:none;padding:0;font:inherit;cursor:pointer;color:inherit" data-nav="stage/${st.id}">${esc(st.title)}</button></div>
+            <div class="st-meta">${esc(st.meta)}${stageCourses.length ? ` · ${stageLive}/${stageCourses.length} courses live` : ""}${prog.total ? ` · ${prog.done}/${prog.total} lessons (${prog.pct}%)` : ""}</div></div>
+            ${chipTxt}</div>`;
+          }).join("")}`;
         }).join("")}
       </div>
       <div>
@@ -141,11 +154,15 @@ route("roadmap", {
           const rec = store.recommended();
           const books = BOOKS.filter(b => b.stage === st.id);
           const projects = PROJECTS.filter(p => p.stage === st.id);
+          const stageCourses = COURSES.filter(c => c.stage === st.id);
           return `<div class="card" style="margin-bottom:16px">
             <h4>${I("target")} Stage ${st.n} in progress — ${esc(st.title)}</h4>
             <p>Prerequisites: ${st.n === 1 ? "none — this is the front door" : "Stages " + STAGES.filter(x => x.n < st.n).slice(-2).map(x => x.n).join(" and ") + " (checked from your real completions)"}.</p>
-            ${prog.total ? `<div class="meta">Stage progress: ${prog.done}/${prog.total} lessons<div class="bar" style="margin-top:6px"><i style="width:${prog.pct}%"></i></div></div>` : `<div class="meta">This stage is assessed through its books, labs and projects — no separate lessons.</div>`}
+            ${prog.total ? `<div class="meta">Stage progress: ${prog.done}/${prog.total} lessons<div class="bar" style="margin-top:6px"><i style="width:${prog.pct}%"></i></div></div>` : `<div class="meta">${stageCourses.length} course${stageCourses.length === 1 ? "" : "s"} at this stage — see the stage page for the full list and each course's syllabus.</div>`}
             ${rec && rec.stage.id === st.id ? `<div class="statebox info" style="margin-top:10px"><b>Recommended next:</b> ${esc(rec.lesson.title)}<div style="margin-top:8px"><button class="btn small primary" data-nav="lesson/${rec.lesson.id}">Open lesson</button></div></div>` : ""}
+          </div>
+          <div class="card" style="margin-bottom:16px"><h4>${I("grad")} Courses at this stage</h4>
+            ${stageCourses.length ? stageCourses.map(c => `<div class="qrow"><b>${esc(c.title)}</b>${c.status === "live" ? '<span class="chip teal" style="margin-left:8px">Live</span>' : '<span class="chip" style="margin-left:8px">Planned</span>'}<button class="btn small" style="margin-left:auto" data-nav="course/${c.id}">Open</button></div>`).join("") : "<p>No courses mapped yet.</p>"}
           </div>
           <div class="card" style="margin-bottom:16px"><h4>${I("book")} Related books</h4>
             ${books.length ? books.map(b => `<div class="row" style="margin-bottom:8px"><div class="cover" style="width:42px;min-width:42px;height:56px;font-size:9px">${esc(b.title.split(" ")[0])}</div><div style="font-size:12.5px"><b>${esc(b.title)}</b><br>${plural(b.chapters.length, "chapter")} · ${b.pages} pages<br><button class="btn small" style="margin-top:4px" data-nav="book/${b.id}">Open book</button></div></div>`).join("") : `<p>No dedicated textbook — this stage's material lives in its lessons, labs and projects.</p>`}
@@ -164,13 +181,22 @@ route("stage/:id", {
   render(p) {
     const st = stageById(p.id); if (!st) return `<div class="wrap"><div class="empty">No such stage.</div></div>`;
     const ls = DATA_lessonsOf_courseLessons(st.id);
+    const stageCourses = COURSES.filter(c => c.stage === st.id);
+    const liveCourses = stageCourses.filter(c => c.status === "live");
+    const school = schoolOfStage(st);
     return `<div class="wrap"><div class="breadcrumb"><button data-nav="roadmap">Roadmap</button> › Stage ${st.n}</div>
-    <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. Phase ${st.phase}: ${esc(PHASES[st.phase])}.</p></div>
+    <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. ${esc(school.name)} (School ${st.phase}).</p></div>
     <div class="split-r" style="margin-bottom:40px"><div>
       ${ls.length ? ls.map(l => { const L = store.lesson(l.id);
         return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span><div><b>${esc(l.title)}</b><br><span style="font-size:12px;color:var(--slate-500)">${esc(l.module)} · ${l.minutes} min · knowledge check ${plural(l.quiz.length, "question")}</span></div>
         <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")
-      : `<div class="empty"><b>No separate lessons at this stage.</b><br>Its material is assessed through labs, projects and the stage tests. See the related books and projects.</div>`}
+      : `<div class="empty"><b>Live lessons at this stage: coming with the stage's authoring round.</b><br>Every course below publishes its complete syllabus now — see what each course will teach and how it is assessed.</div>`}
+      ${stageCourses.length ? `<div class="h3" style="margin-top:20px">Courses at this stage (${liveCourses.length}/${stageCourses.length} live)</div>
+      ${stageCourses.map(c => `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+        <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${c.status === "live" ? "teal" : ""}">${c.status === "live" ? "Live now" : "Planned"}</span></div>
+        <p>${esc(c.blurb)}</p>
+        <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>${c.status === "live" ? `<span class="chip">${plural(DATA.lessonsOf(c.id).length, "lesson")}</span>` : `<span class="chip">≈ ${DATA.syllabusOf(c.id).hours} h planned</span>`}</div>
+      </div>`).join("")}` : ""}
     </div><div>
       <div class="card" style="margin-bottom:16px"><h4>${I("book")} Books</h4>${BOOKS.filter(b => b.stage === st.id).map(b => `<div class="qrow">${esc(b.title)}<button class="btn small" style="margin-left:auto" data-nav="book/${b.id}">Open</button></div>`).join("") || "<p>—</p>"}</div>
       <div class="card" style="margin-bottom:16px"><h4>${I("briefcase")} Projects</h4>${PROJECTS.filter(x => x.stage === st.id).map(x => `<div class="qrow">Level ${x.level} · ${esc(x.title)}<button class="btn small" style="margin-left:auto" data-nav="project/${x.id}">Open</button></div>`).join("") || "<p>—</p>"}</div>
@@ -184,84 +210,124 @@ function DATA_lessonsOf_courseLessons(stageId) { return LESSONS.filter(l => l.st
 const _ = 0;
 
 /* ---------------- COURSE LIBRARY ---------------- */
-let courseFilter = { subject: "All", difficulty: "All" };
+let courseFilter = { subject: "All", difficulty: "All", status: "All" };
 route("courses", {
   title: () => "Course library",
   render() {
-    const subjects = ["All", ...new Set(COURSES.map(c => c.subject))];
+    const subjects = ["All", ...SUBJECTS.map(s => s.name)];
     const diffs = ["All", ...new Set(COURSES.map(c => c.difficulty))];
+    const statuses = ["All", "Live now", "Planned"];
+    const statusOf = c => c.status === "live" ? "Live now" : "Planned";
     const list = COURSES.filter(c => (courseFilter.subject === "All" || c.subject === courseFilter.subject)
-      && (courseFilter.difficulty === "All" || c.difficulty === courseFilter.difficulty));
+      && (courseFilter.difficulty === "All" || c.difficulty === courseFilter.difficulty)
+      && (courseFilter.status === "All" || statusOf(c) === courseFilter.status));
+    const live = COURSES.filter(c => c.status === "live").length;
     return `<div class="wrap">
     <div class="page-head"><h1>Course library</h1>
-    <p class="lede">Every course, organised by subject and difficulty. Each course page shows objectives, prerequisites, and its full module → chapter → lesson structure with completion status from your real progress.</p></div>
+    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses. ${live} are live today with full lessons, quizzes and progress tracking; the rest are published as complete syllabi and are being authored in stage order. Nothing is shown as finished before it is.</p></div>
     <div class="split" style="margin-bottom:40px">
       <div class="card">
         <h4>${I("settings")} Filters</h4>
         <div class="flabel">Subject</div><div>${subjects.map(s => `<button class="chip${courseFilter.subject === s ? " on" : ""}" data-cf-subject="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="flabel">Difficulty</div><div>${diffs.map(s => `<button class="chip${courseFilter.difficulty === s ? " on" : ""}" data-cf-diff="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+        <div class="flabel">Status</div><div>${statuses.map(s => `<button class="chip${courseFilter.status === s ? " on" : ""}" data-cf-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="meta">Filters apply instantly; the count below reflects them.</div>
       </div>
       <div>
-        <p class="sub" id="course-count">${plural(list.length, "course")} shown</p>
-        ${list.length ? list.map(c => {
-          const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
-          const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
-          return `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
-          <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span></div>
-          <p>${esc(c.blurb)}</p>
-          <div class="meta"><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">${plural(ls.length, "lesson")}</span></div>
-          <div class="meta">Completed ${pct}% ${ls.length ? `<span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span>` : ""}</div>
+        <p class="sub" id="course-count">${plural(list.length, "course")} shown · ${live} live · ${COURSES.length - live} planned</p>
+        ${SCHOOLS.filter(sk => list.some(c => c.school === sk.key)).map(sk => {
+          const cs = list.filter(c => c.school === sk.key);
+          return `<div style="margin-bottom:28px">
+          <div class="row spread" style="margin-bottom:10px"><h4 style="margin:0">School ${sk.key} — ${esc(sk.name)}</h4><span class="meta">${esc(sk.range)} · ${cs.length} ${cs.length === 1 ? "course" : "courses"}</span></div>
+          <p class="sub" style="margin:0 0 10px">${esc(sk.blurb)}</p>
+          ${cs.map(c => {
+            const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
+            const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
+            const isLive = c.status === "live";
+            return `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+            <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned"}</span></div>
+            <p>${esc(c.blurb)}</p>
+            <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${isLive ? `<span class="chip">${plural(ls.length, "lesson")}</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
+            ${isLive && ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
+          </div>`; }).join("")}
         </div>`; }).join("")
-        : `<div class="empty"><b>No courses match those filters.</b><br>Try a different subject or difficulty combination.</div>`}
+        || `<div class="empty"><b>No courses match those filters.</b><br>Try a different subject, difficulty or status combination.</div>`}
       </div>
     </div></div>`;
   },
   mount() {
     $$("[data-cf-subject]").forEach(b => b.onclick = () => { courseFilter.subject = b.dataset.cfSubject; renderRoute(); });
     $$("[data-cf-diff]").forEach(b => b.onclick = () => { courseFilter.difficulty = b.dataset.cfDiff; renderRoute(); });
+    $$("[data-cf-status]").forEach(b => b.onclick = () => { courseFilter.status = b.dataset.cfStatus; renderRoute(); });
   },
 });
 route("course/:id", {
   title: p => DATA.courseById(p.id)?.title || "Course",
   render(p) {
     const c = DATA.courseById(p.id); if (!c) return `<div class="wrap"><div class="empty">No such course.</div></div>`;
+    const isLive = c.status === "live";
     const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
     const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
     const book = BOOKS.find(b => b.course === c.id);
+    const syl = DATA.syllabusOf(c.id);
     const projects = PROJECTS.filter(x => x.stage === c.stage);
     const test = TOPIC_TESTS.find(t => t.course === c.id);
-    const modules = [...new Set(ls.map(l => l.module))];
+    const school = SCHOOLS.find(s => s.key === c.school);
+    const prereqCourses = (DATA.coursePrereqs || []).filter(([, pre]) => pre === c.id).map(([cc]) => DATA.courseById(cc)).filter(Boolean);
+    const unlocks = (DATA.unlocksOf ? DATA.unlocksOf(c.id) : []).map(u => DATA.courseById(u)).filter(Boolean);
+    /* live courses list their real lessons; planned courses list the syllabus */
+    const moduleGroups = isLive
+      ? [...new Set(ls.map(l => l.module))].map(mn => ({ title: mn, chapters: null, lessons: ls.filter(l => l.module === mn) }))
+      : syl.modules.map(m => ({ title: m.title, chapters: m.chapters, lessons: [] }));
+    const listedLessons = isLive ? ls.length : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
+    const plannedMin = isLive ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.reduce((s, l) => s + l.m, 0), 0), 0);
     return `<div class="wrap">
     <div class="breadcrumb"><button data-nav="courses">Courses</button> › ${esc(c.title)}</div>
     <div class="page-head"><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p>
-      <div style="margin-top:10px"><span class="chip on">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">${plural(ls.length, "lesson")}</span></div></div>
+      <div style="margin-top:10px"><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned — full syllabus published"}</span><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span>${c.track !== "core" ? `<span class="chip">${c.track === "advanced" ? "Advanced track" : "Elective"}</span>` : ""}</div></div>
+    ${isLive ? "" : `<div class="statebox info" style="margin-bottom:16px"><b>Authoring status: not yet live.</b> The syllabus below is the complete, approved plan — modules, chapters, lesson topics, exercises and assessment. Courses are authored in stage order; this one opens when its stage's authoring round completes. The ${plural(listedLessons, "planned lesson")} total ≈ ${Math.round(plannedMin / 60 * 10) / 10} hours of core material.</div>`}
     <div class="split-r" style="margin-bottom:40px">
       <div>
         <div class="card" style="margin-bottom:16px"><h4>${I("star")} Learning objectives</h4>
           <ul style="margin-left:18px;font-size:14px">${c.objectives.map(o => `<li style="margin-bottom:5px">${esc(o)}</li>`).join("")}</ul></div>
-        <div class="card" style="margin-bottom:16px"><h4>${I("lock")} Prerequisites</h4><p style="font-size:14px">${c.prereq}</p></div>
+        <div class="card" style="margin-bottom:16px"><h4>${I("target")} Who this is for</h4><p style="font-size:14px">${esc(syl.audience)}</p></div>
+        <div class="card" style="margin-bottom:16px"><h4>${I("lock")} Prerequisites</h4>
+          ${prereqCourses.length ? `<div class="row" style="flex-wrap:wrap">${prereqCourses.map(pc => `<button class="chip" data-nav="course/${pc.id}">${esc(pc.title)}${pc.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>` : `<p style="font-size:14px">${esc(c.prereq)}</p>`}
+          <p style="font-size:12px;color:var(--slate-500);margin-top:8px">${esc(c.prereq)}</p></div>
+        ${unlocks.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("right")} Unlocks</h4>
+          <div class="row" style="flex-wrap:wrap">${unlocks.map(u => `<button class="chip" data-nav="course/${u.id}">${esc(u.title)}${u.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>
+          <p style="font-size:12px;color:var(--slate-500);margin-top:8px">Courses that list this one as a prerequisite.</p></div>` : ""}
         <div class="h3">Modules and chapters</div>
-        ${modules.map(mn => {
-          const mls = ls.filter(l => l.module === mn);
-          return `<div class="card" style="margin-bottom:14px"><h4>${esc(mn)}</h4>
-          ${mls.map(l => { const L = store.lesson(l.id);
+        ${moduleGroups.map(g => isLive ? `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+          ${g.lessons.map(l => { const L = store.lesson(l.id);
             return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span>
             <div style="min-width:0"><b>${esc(l.title)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${esc(l.chapter)} · ${l.minutes} min · ${L.done ? "completed" : L.quizBest ? "attempted — best " + L.quizBest + "%" : "not started"}</span></div>
             <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")}
-          </div>`; }).join("")}
+          </div>` : `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+          ${g.chapters.map(ch => `<div style="margin-bottom:12px"><div style="font-size:12.5px;font-weight:700;color:var(--slate-600)">${esc(ch.title)}</div>
+          ${ch.lessons.map(pl => `<div class="qrow"><span class="tick"></span><div style="min-width:0"><b>${esc(pl.t)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${pl.m} min · planned</span></div></div>`).join("")}</div>`).join("")}
+          </div>`).join("")}
       </div>
       <div>
-        <div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
+        ${isLive ? `<div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
           <div class="bar"><i style="width:${pct}%"></i></div>
           <div class="meta">${done} of ${ls.length} lessons · verified by knowledge checks</div>
-          ${test ? `<div class="meta" style="margin-top:10px"><button class="btn small primary" data-nav="assessments">Take the topic test</button></div>` : ""}</div>
+          ${test ? `<div class="meta" style="margin-top:10px"><button class="btn small primary" data-nav="assessments">Take the topic test</button></div>` : ""}</div>` : ""}
+        <div class="card" style="margin-bottom:16px"><h4>${I("calc")} Syllabus at a glance</h4>
+          <div class="qrow"><b>Effort</b><span style="margin-left:auto">${isLive ? plural(ls.reduce((s, l) => s + l.minutes, 0), "minute") + " of lessons (+ exercises)" : `≈ ${syl.hours} guided hours`}</span></div>
+          <div class="qrow"><b>Modules</b><span style="margin-left:auto">${syl.modules.length}</span></div>
+          <div class="qrow"><b>Lessons</b><span style="margin-left:auto">${isLive ? ls.length : listedLessons + " planned"}</span></div>
+          <div class="qrow"><b>Assessment</b></div>
+          <p style="font-size:12.5px">${esc(syl.assessment)}</p>
+          <div class="qrow" style="margin-top:6px"><b>Tools</b></div>
+          <p style="font-size:12.5px">${syl.tools.map(t => esc(t)).join(" · ")}</p></div>
         ${book ? `<div class="card" style="margin-bottom:16px"><h4>${I("book")} Companion book</h4>
           <div class="bookcard"><div class="cover">${esc(book.title.split(" ").slice(0, 2).join(" "))}<small>FDE</small></div>
           <div style="font-size:12.5px"><b>${esc(book.title)}</b><br>${plural(book.chapters.length, "chapter")} · ${book.pages} pages<br>DOCX · PDF · online</div></div>
           <button class="btn small" style="margin-top:10px" data-nav="book/${book.id}">Open book page</button></div>` : ""}
-        ${projects.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("briefcase")} Course project</h4>
-          ${projects.map(x => `<div class="qrow">Level ${x.level} · ${esc(x.title)}<button class="btn small primary" style="margin-left:auto" data-nav="project/${x.id}">Open</button></div>`).join("")}</div>` : ""}
+        ${(projects.length || (syl.projects && syl.projects.length)) ? `<div class="card" style="margin-bottom:16px"><h4>${I("briefcase")} Course projects</h4>
+          ${projects.map(x => `<div class="qrow">Level ${x.level} · ${esc(x.title)}<button class="btn small primary" style="margin-left:auto" data-nav="project/${x.id}">Open</button></div>`).join("")}
+          ${(syl.projects || []).filter(pid => !projects.some(x => x.id === pid.split(" ")[0].toLowerCase())).length ? `<p style="font-size:12px;color:var(--slate-500);margin-top:6px">Planned: ${(syl.projects || []).join(", ")}</p>` : ""}</div>` : ""}
         <div class="card"><h4>${I("flask")} Practical exercises</h4>
           <p style="font-size:12.5px">The ${c.subject === "Programming" ? "coding" : c.subject === "AI" ? "AI" : "maths"} labs update alongside these lessons.</p>
           <button class="btn small" style="margin-top:8px" data-nav="labs">Open labs</button></div>

@@ -7,11 +7,14 @@ OUT = "/tmp/fde_shots"
 import os; os.makedirs(OUT, exist_ok=True)
 
 ROUTES = [
-    ("#/", "What is a Forward Deployed Engineer"),
+    ("#/", "Seven schools, one journey"),
     ("#/roadmap", "Your learning roadmap"),
     ("#/stage/s2", "Stage 2"),
     ("#/courses", "Course library"),
     ("#/course/fm", "Foundation Mathematics"),
+    ("#/course/py1", "Python I: First Programs"),
+    ("#/course/cap1", "Capstone: End-to-End FDE Deployment"),
+    ("#/stage/s9", "Databases & SQL"),
     ("#/lesson/fm-1", "The four operations"),
     ("#/books", "Digital book library"),
     ("#/book/fm", "Table of contents"),

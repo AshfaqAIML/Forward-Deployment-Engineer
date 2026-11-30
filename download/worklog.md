@@ -440,3 +440,46 @@ remaining diagnosis needs the Vercel dashboard's runtime logs (Project →
 Deployments → latest → Functions/Logs) — the platform page carries no error
 detail. And the §9c env vars (`DATABASE_URL`, `FDE_JWT_SECRET`) must still
 be set for the API to answer anything but the self-diagnosing JSON 500.
+
+## Entry — Round 11: master curriculum expansion — seven schools, 48 courses (2026-11-30)
+
+**Context:** the user's master curriculum expansion brief: the visible six
+courses are only a foundation; transform FDE Academy into a complete
+beginner-to-FDE curriculum across seven schools, starting from the 48-course
+architecture in the project brief.
+
+**What was built (Phases 1-7, all verified):**
+- **Phase 1 audit:** 8 courses / 34 lessons existed (start, fm, algebra,
+  logic, graphs, ps, prog1, ai1), not 6; stages 8-14 and 16-18 had zero
+  courses; the 18-stage schema is hard-capped (CHECK 1-18) with phases A-G.
+- **Phase 2-3 architecture:** 7 schools mapped onto the phase letters
+  (A Mathematics & Digital Foundations, B Programming & CS, C Full-Stack,
+  D Networks/Cloud/Production, E Data Engineering, F AI, G FDE Practice);
+  48 courses with complete syllabi (audience, outcomes, effort, tools,
+  assessment, projects, prereq codes, module→chapter→lesson breakdown);
+  63-edge prerequisite DAG, cycle-checked at load. The 8 live courses'
+  syllabi mirror their real published content exactly (lesson counts and
+  minutes verified programmatically).
+- **Phase 4-5 sequence & pathway:** Python moved early (Stage 6-7);
+  data engineering before advanced AI; 3 new projects (pe-1 Sales Insights
+  Dashboard, pf-1 Churn Prediction Sprint, p7-4 End-to-End FDE Capstone
+  with the brief's 10 checkpoints) → 18 projects total.
+- **Phase 6 website:** home (seven-schools section, honest 8/48 live KPI),
+  roadmap (school groups with live counts), stage pages (course lists with
+  status), course library (school-grouped, status filter), course pages
+  (full syllabus renderer, prereq/unlock links, honest "Planned" banner);
+  landing page updated; sync.py A-D all green.
+- **Phase 6b registry sync:** seed/content.json regenerated (11 subjects,
+  48 courses, 63 prereq edges, 18 projects); seed.js now seeds planned
+  courses as draft (published-only catalog keeps student-facing counts
+  honest); full backend suite 113/113; browser smoke 41/41 routes + flows.
+
+**Sources of truth:** scripts/web/data1.js (STAGES/SCHOOLS/SUBJECTS/COURSES),
+data6-8.js (SYLLABI), data9.js (DAG + load-time validation),
+data4.js (PROJECTS), apply_to_seed.mjs (seed regeneration),
+validate_curriculum.mjs (registry audit).
+
+### Next (Phase 8+)
+Author course content in stage order: lit1 (Stage 1) first, then per the
+roadmap; flip each course to status:"live" in data1.js + its real lessons,
+re-run build.py + sync.py + apply_to_seed.mjs + npm test.
