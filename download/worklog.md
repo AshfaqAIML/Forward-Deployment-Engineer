@@ -605,3 +605,49 @@ empty headers; no placeholders.
 
 **Next:** C2 Foundation Mathematics syllabus (same process), then C3–C10 in
 catalogue order; authoring begins only after syllabuses are approved.
+
+## Entry — Round 15: C1 Chapter 1 textbook content (2026-12-01)
+
+**Context:** PROMPT 4 — write complete textbook content for Course 1
+(Computer Literacy and Digital Fundamentals). Module/Chapter placeholders
+were left unfilled, so authoring began at the natural start: Module 1,
+Chapter 1 "What a computer is" (lessons 1-3 of the approved Round-14
+syllabus). One chapter at a time, per the prompt.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_Ch1_What_a_Computer_Is.docx / .pdf — 28 pages, 10,401
+  words of complete teaching content in easy English (avg sentence 15.6
+  words). All 16 PROMPT-4 sections: chapter introduction, learning
+  objectives, familiar example (the shop), 3 lessons each with 5-aspect
+  concept blocks (What/Why/How/Where/Connects — 14 blocks total),
+  terminology table (17 terms), 3 worked examples (step-numbered,
+  verified), visual learning (3 embedded matplotlib figures, WM-1 house
+  style, each with a "reading the picture" explanation), practical
+  application, common mistakes table (5), guided practice (3 activities
+  + completed 4-stage trace table), independent exercises (3 beginner +
+  3 intermediate + 3 challenging, each with hint), revision summary,
+  engineering connection (programming/data/AI/FDE), and the answer key
+  as a separate final section.
+
+**Process:** data files (lit1_ch1_content_{a,b,c,d}.js) → figures
+(scripts/lit1_ch1_figures.py, PIL-verified non-blank, manifest JSON) →
+generator (scripts/lit1_ch1_textbook_docx.mjs, R1 cover, WM-1 palette)
+→ TOC placeholders → postcheck → PDF → programmatic batteries.
+
+**Incidents:** Lesson 2's guided exercise initially reused the syllabus's
+worked-example items; replaced with fresh items before build. Image-based
+visual check unavailable again this session (provider omitted media);
+compensated with programmatic layout battery (cover fields exact-case
+squash match, TOC completeness, pdfimages placement/resolution, per-page
+density, python-docx structure audit).
+
+**Verification:** postcheck 0 errors (only the intentional table-vs-body
+276/312 spacing warning, consistent with Rounds 12-14); PDF 28 pp, no
+near-blank pages; all 16 sections + 14 concept blocks + 9 exercises +
+9 answers confirmed present; answers verified separate (final section);
+no placeholders, no markdown residue, no curly quotes; figures on pp. 9,
+13, 16 at 263 ppi with captions and reading text.
+
+**Next:** Chapter 2 "Files, folders and drives" (same process), then
+Ch. 3; the chapter's own revision notes point learners to Ch. 2 as the
+direct continuation.
