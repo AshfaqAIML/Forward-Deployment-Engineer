@@ -718,3 +718,32 @@ labels, 14 terms, 9 exercises + 9 answers, answer key last, 2 figures
 + smasks at 263 ppi, no placeholders/markdown residue, cover fields).
 
 **Next:** Chapter 4 "Input, Processing, Output and Storage", Round 18.
+
+## Entry — Round 18: C1 Chapter 4 textbook content (2026-12-01)
+
+**Context:** PROMPT 4 continuation — Module 1 chapter 4 of 5: "Input,
+Processing, Output and Storage".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_Ch4_Input_Processing_Output_Storage.docx / .pdf — 24
+  pages, 9,647 words, easy English (avg sentence 18.3). 16 PROMPT-4
+  sections; 3 lessons (input+processing with bench/storeroom pictures;
+  output+storage with the units ladder; one journey and its limits —
+  memory, storage, network) with 12 five-aspect concept blocks; 12-term
+  terminology table; 3 worked examples (2,500 bytes = 2.5 KB with round
+  trip; 16 GB = 64,000 photos at 250 KB; 5 GB plan survival); 2 embedded
+  figures (photo journey, units ladder) with reading passages; 5-mistake
+  table; 3 guided activities incl. stage-sorting worksheet + personal
+  storage budget; 9 exercises (B/I/C) with hints; separate answer key.
+  Storage units 1000-based throughout, with the 1,024 twist noted
+  honestly in Lesson 2.
+
+**Incidents:** answer I1's round-trip check sentence was confusing on
+first build; rewritten for clarity and rebuilt before commit.
+
+**Verification:** postcheck 0 errors (line-spacing warning only);
+PDF battery ALL PASS (16/16 sections, 12x5 aspects, 8 terms spot-checked,
+9 exercises + 9 answers, answer key last, 2 figures + smasks, no
+placeholders); all arithmetic in scripts/lit1_m1_math_check.py.
+
+**Next:** Chapter 5 "Different Types of Computers", Round 19.
