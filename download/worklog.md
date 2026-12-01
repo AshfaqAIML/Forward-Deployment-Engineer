@@ -962,3 +962,45 @@ placeholders).
 
 **Next:** M2 Ch6 "Ports, Cables and Other Computer Parts" (Round 26) —
 module closing chapter.
+
+## Entry — Round 26: C1 M2 Chapter 6 — Module 2 complete (2026-12-01)
+
+**Context:** Module 2 chapter 6 of 6 (module closing): "Ports, Cables
+and Other Computer Parts".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch6_Ports_Cables_and_Other_Parts.docx / .pdf — 29
+  pages, 12,721 words, easy English (avg sentence 26.6 — the closing
+  narration sections run longer by design). 16 PROMPT-4 sections; 3
+  lessons (the wall: five port families, recognition habit; the
+  corridors: cables by job, wireless three-line trade, router as hub,
+  quiet services — power supply, cooling, case; the whole machine:
+  module close with one-picture assembly, one-breath story, honest
+  inventory) with 11 five-aspect concept blocks; 13-term terminology
+  table; 3 worked examples (ports-line translation for two buyers;
+  cabling a desk from a mixed box, test-at-each-step; the capstone —
+  one keypress narrated from wall electricity to lit pixel); 2 embedded
+  figures (corridor map, the whole machine — six chapters in one
+  picture) with reading passages; 6-mistake table incl. power-supply
+  safety; 3 guided activities incl. household port inventory, cable
+  drawer sort, redraw-and-telling; 9 exercises (B/I/C) with hints;
+  separate answer key incl. dead-machine phone diagnosis and capstone
+  narration. No real-world connector specs invented; shapes and
+  families only.
+
+**Incidents:** content_d mistakes array — one object's closing brace
+dropped by the output limiter mid-write (SyntaxError at load; found by
+node --check, fixed by one-character Edit); content_a objectives array
+omitted entirely (TypeError; written and inserted). Both caught by the
+build pipeline before any deliverable was produced.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 11x5 aspects, 10 terms, 9+9
+exercises/answers, answer key last, 2 figures + smasks, no
+placeholders).
+
+**MODULE 2 COMPLETE: 6 chapters, ~161 pages, ~67k words, all verified.**
+Course total: 2 modules, 11 chapters, ~300 pages, ~116k words.
+Next: Module 3 (awaiting user's chapter list — the syllabus's next
+module is the practical crafts: files and folders, apps, everyday
+software, safety as reflexes).
