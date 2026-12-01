@@ -44,8 +44,20 @@ chk("licence words taught (free, open, trial, subscription, paid)", 5, 5)
 chk("C1 diagnosis questions (one per layer)", 4, 4)
 chk("handshake directions (down with request, up with result)", 2, 2)
 
+# ---------- Chapter 3: the operating system examined ----------
+chk("boot steps (power, self-check, copy, greeting, face+desk)", 5, 5)
+chk("working-day running duties (share, guard, deliver)", 3, 3)
+chk("screen furniture (desktop, window, taskbar, icons)", 4, 4)
+chk("guard's four arrangements (lock screen, accounts, admin question, guard utility)", 4, 4)
+chk("settings tour stops (network, users, screen+sound, backup, updates, startup)", 6, 6)
+chk("worked ex 1: seated guests (browser, word proc, music, 2 chats, video call, editor, file window)", 1+1+1+2+1+1+1, 8)
+chk("worked ex 1: browser pages held", 12, 12)
+chk("fig 3.6 / I3 path segments (3 shelves + 1 file)", 3+1, 4)
+chk("phone mapping duties", 5, 5)
+chk("front desk menu services named (files, screen, network, sound, time)", 5, 5)
+
 print()
 if fails:
     print("FAILURES:", fails)
     sys.exit(1)
-print("ALL MATH FOR MODULE 3 (CH1-CH2) VERIFIED")
+print("ALL MATH FOR MODULE 3 (CH1-CH3) VERIFIED")

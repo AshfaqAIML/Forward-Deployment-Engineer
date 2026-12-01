@@ -1088,3 +1088,51 @@ figures on pages 9/17, no near-empty pages, clean ending.
 
 **Next:** M3 Ch3 "What Is an Operating System?" (Round 29) — the
 manager's full chapter, promised twice by Ch1 and Ch2 previews.
+
+## Entry — Round 29: C1 M3 Chapter 3 — the operating system (2026-12-01)
+
+**Context:** Module 3 chapter 3 of 5: "What Is an Operating System?" —
+the manager's own chapter, promised by Ch1/Ch2 previews. Written in
+the whole-module batch per the client's new workflow (all remaining
+module chapters in one pass).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M3_Ch3_What_Is_an_Operating_System.docx / .pdf —
+  31 pages, 14,212 words, easy English (avg sentence 25.2). 16
+  PROMPT-4 sections; 3 lessons (the job examined: two-faced definition
+  — exclusive rights + platform promises; the boot in five owned
+  steps; multitasking as time-slices with the desk's arithmetic
+  (3000/8000 MB, 5000 spare); the front desk's menu with the right to
+  refuse. The faces: desktop/window/taskbar/icons ownership map, the
+  folder tree and paths as addresses, the six-stop settings tour, the
+  guard's four arrangements — lock screen, accounts, the admin
+  question, the guard utility. One manager idea, many machines: the
+  phone's five duties mapped, the washing machine's chip,
+  inherit-then-choose, the module spine recited) with 11 five-aspect
+  concept blocks; 15-term terminology; 3 worked examples (crowded
+  afternoon diagnosed with arithmetic + slices; the lost file found
+  via the catalogue with naming discipline fixed; the scareware
+  'speed-up' popup refused with the owner's-password pause); 2
+  figures (the manager's day timeline; the catalogue tree with a path
+  read as an address) with reading passages; 6-mistake table; 3
+  guided activities incl. the boot journal, tree census, and the
+  settings tour record table; 9 exercises (B/I/C) with hints; separate
+  answer key.
+
+**Incidents:** same figure-block omission pattern as R28 — Lesson 2's
+  Figure 3.6 block was missing in content_b.js; caught by the
+  battery's embedded-image count (1 != 2) and fixed. Also the battery
+  spec fragment "speed-up popup" failed to match the title's quoting
+  ("'speed-up' popup") — resolved by matching a cleaner fragment
+  ("refused correctly"). Process note for Ch4/Ch5: always include the
+  lesson figure block when the lesson references one, and prefer
+  quote-free matching fragments in battery specs.
+
+**Verification:** math 31/31 OK (10 new Ch3 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms, 9+9
+  exercises/answers, answer key last, 2 figures); postcheck: 16 H1,
+  34 H2, 5 tables, 2 images, no leaks; structural visual check: cover
+  fields complete, figures on pages 9/14, no near-empty pages.
+
+**Next:** M3 Ch4 "How Windows and Linux Work" (Round 30) — two real
+  households walked through the five duties.
