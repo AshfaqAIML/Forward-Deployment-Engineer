@@ -775,3 +775,39 @@ battery ALL PASS (16/16 sections, 12x5 aspects, 9 terms, 9 exercises +
 **Next:** Round 20 — Ch1 consistency pass (retitle to the user's exact
 chapter list, module name 'Getting to Know Computers', cross-reference
 fixes, rebuild + re-verify).
+
+## Entry — Round 20: C1 Ch1 consistency pass — Module 1 complete (2026-12-01)
+
+**Context:** user supplied the Module 1 chapter list (5 chapters) and the
+Module 2 list (6 chapters). Ch1 (written in Round 15 against the older
+8-chapter syllabus) needed retitling and cross-reference alignment.
+
+**Changes:**
+- Ch1 retitled "What a computer is" -> "What Is a Computer?"; module
+  renamed "The machine in front of you" -> "Getting to Know Computers";
+  cover meta now reads Chapter 1 of 5; intro rewritten as course-opening
+  (uses new intro.open key). File renamed to
+  FDE_Academy_C1_Ch1_What_Is_a_Computer.docx/pdf (old-named files
+  removed from repo).
+- 8 stale forward references fixed (old Chapter 2/3/8 pointers ->
+  "a later module", correct new-structure Chapter 4/5 references kept
+  and verified).
+- Builder: old-schema aliases (introduction/visualLearning/
+  practicalApplication/commonMistakes/engineeringConnection/
+  guidedPractice/exampleRow) so the generalized builder reads Round-15
+  Ch1 data unchanged; module-number support (moduleNo in meta) for M2+.
+- TOC note moved above the field + tightened spacing: Ch1's TOC no
+  longer spills a near-blank page 4 (27 -> 26 pages).
+- Battery fix: answer-key position check now matches the exact heading
+  (was vacuously true for M1; also caught "6." vs "16." substring bug).
+
+**Verification:** postcheck 0 errors; PDF battery ALL PASS (16/16
+sections, 14x5 aspect labels, 3 figures, 9 exercises + answers, cover
+fields incl. new title + module name); page-density scan: no blank
+pages; cover layout text-verified. Note: image-Read visual check not
+available in this environment; used programmatic density + layout
+checks instead (documented here honestly).
+
+**Module 1 complete: 5 chapters, ~139 pages, ~49k words, all verified.**
+Next: Module 2 — Understanding Computer Hardware (6 chapters, Rounds
+21-26).

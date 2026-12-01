@@ -16,15 +16,29 @@ const require = createRequire(import.meta.url);
 
 const chNo = process.argv[2];
 const OUT = process.argv[process.argv.length - 1];
-const FIGS = JSON.parse(fs.readFileSync(`/home/z/my-project/scripts/assets/lit1_ch${chNo}_figs.json`, "utf8"));
-// data files: argv[3 .. n-1], merged in order (lessons/answers concatenate)
 const ROOT = "/home/z/my-project";
+// data files: argv[3 .. n-1], merged in order (lessons/answers concatenate)
 const DATA = process.argv.slice(3, -1).map(f => require(f.startsWith("/") ? f : `${ROOT}/${f}`)).reduce((acc, d) => ({
   ...acc, ...d,
   worked: [...(acc.worked || []), ...(d.workedExamples || d.worked || [])],
   lessons: [...(acc.lessons || []), ...(d.lessons || [])],
   answers: [...(acc.answers || []), ...(d.answers || [])],
 }), {});
+const MOD = DATA.meta.moduleNo || 1; // course module number (M1 legacy files omit it)
+const FIGS = JSON.parse(fs.readFileSync(
+  `${ROOT}/scripts/assets/${MOD === 1 ? `lit1_ch${chNo}_figs.json` : `lit1_m${MOD}_ch${chNo}_figs.json`}`, "utf8"));
+// --- old-schema (Round 15 Ch1) aliases so the generalized builder reads it ---
+if (DATA.introduction && !DATA.intro) {
+  DATA.intro = { para: DATA.introduction[0], para2: DATA.introduction[1], para3: DATA.introduction[2] };
+}
+if (DATA.practicalApplication && !DATA.practical) DATA.practical = DATA.practicalApplication;
+if (DATA.commonMistakes && !DATA.mistakes) DATA.mistakes = DATA.commonMistakes;
+if (DATA.visualLearning && !DATA.visual) DATA.visual = DATA.visualLearning;
+if (DATA.engineeringConnection && !DATA.engineering) DATA.engineering = DATA.engineeringConnection;
+if (DATA.guidedPractice && !DATA.guided) DATA.guided = DATA.guidedPractice;
+for (const g of (DATA.guided || [])) {
+  if (!g.rows && g.exampleRow) g.rows = [g.exampleRow]; // old one-pattern-row tables
+}
 const ASSETS = "/home/z/my-project/scripts/assets";
 
 // ---------- palette (WM-1 Warm Teal — education) ----------
@@ -264,7 +278,7 @@ function figure(file, displayWidth, captionText) {
 const B = [];
 const M = DATA.meta;
 B.push(h1("1. Chapter Introduction"));
-B.push(body(M.intro.open || `You are continuing ${M.course}, ${M.courseId}. This is Chapter ${chNo} of Module 1, with the title ${M.chapter}. ${M.intro.para}`));
+B.push(body(M.intro.open || `You are continuing ${M.course}, ${M.courseId}. This is Chapter ${chNo} of Module ${MOD}, with the title ${M.chapter}. ${M.intro.para}`));
 [M.intro.para2, M.intro.para3].filter(Boolean).forEach(p => B.push(body(p)));
 
 B.push(h1("2. Learning Objectives"));
@@ -399,7 +413,7 @@ const doc = new Document({
     { properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, bottom: 0, left: 0, right: 0 } } },
       children: buildCoverR1({
         title: M.coverTitle,
-        subtitle: `Course 1 · Computer Literacy and Digital Fundamentals — Chapter ${chNo} of Module 1 · Complete textbook content`,
+        subtitle: `Course 1 · Computer Literacy and Digital Fundamentals — Chapter ${chNo} of Module ${MOD} · Complete textbook content`,
         englishLabel: "FDE ACADEMY · TEXTBOOK",
         metaLines: M.coverMeta,
         footerLeft: "FDE Academy — Internal curriculum document",
@@ -412,14 +426,14 @@ const doc = new Document({
           pageNumbers: { start: 1, formatType: NumberFormat.UPPER_ROMAN } } },
       footers: { default: footer() },
       children: [
-        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 480, after: 360 },
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 120 },
           children: [new TextRun({ text: "Table of Contents", bold: true, size: 32,
             font: { eastAsia: "SimHei", ascii: "Times New Roman" } })] }),
-        new TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-2" }),
-        new Paragraph({ spacing: { before: 200 },
+        new Paragraph({ spacing: { after: 120 }, alignment: AlignmentType.CENTER,
           children: [new TextRun({
             text: "Note: This Table of Contents is generated via field codes. To ensure page number accuracy after editing, please right-click the TOC and select \"Update Field.\"",
             italics: true, size: 18, color: "888888", font: EN })] }),
+        new TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-2" }),
       ] },
     { properties: {
         type: SectionType.NEXT_PAGE,

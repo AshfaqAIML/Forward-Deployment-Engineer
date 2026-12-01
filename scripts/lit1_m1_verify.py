@@ -20,7 +20,7 @@ ex_refs = parts.get("exerciseRefs", "B1,B2,B3,I1,I2,I3,C1,C2,C3").split(",")
 ans_refs = parts.get("answerRefs", "B1,C3").split(",")
 concept_count = int(parts.get("conceptCount", "10"))
 worked = [w for w in parts.get("workedTitles", "").split(",") if w]
-n_sec = 4 + nLessons  # intro/objectives/familiar + lessons + 10 chapter sections
+n_sec = 13 + nLessons  # 3 fixed + nLessons + 10 tail sections; answer key is last
 issues = []
 
 n = int(subprocess.run(["pdfinfo", PDF], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])
@@ -67,8 +67,9 @@ for a in ans_refs:
 if norm.count("Hint:") < len(ex_refs):
     issues.append(f"hint count {norm.count('Hint:')} < {len(ex_refs)}")
 
-# answer key separate (last numbered section)
-key_pos = norm.find(f"{n_sec-1}. Answer Key")
+# answer key separate (last numbered section; exact heading avoids
+# substring collisions like "6. Answer Key" matching "16. Answer Key")
+key_pos = norm.find("Answer Key — Independent Exercises")
 ex_pos = norm.find("Independent Exercises")
 if not (0 < ex_pos < key_pos):
     issues.append("answer key not after exercises")
