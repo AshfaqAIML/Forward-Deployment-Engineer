@@ -565,3 +565,43 @@ all clean; coverage map machine-verified both directions.
 **Next:** Round 14+ = implementation phase, in audit-recommended order:
 registry migration (2 new courses, 1 edge swap) → lit1 authoring → fm gap
 lessons → algebra quadratics → remaining courses in stage order.
+
+## Entry — Round 14: Course 1 detailed syllabus (2026-12-01)
+
+**Context:** PROMPT 3 — create detailed course syllabuses for School A, one
+course at a time. Course name placeholder was left unfilled, so Course 1
+(Computer Literacy and Digital Fundamentals, lit1) was chosen as the first in
+the approved sequence; C2–C10 repeat this process.
+
+**Deliverables (download/):**
+- FDE_Academy_School_A_C1_Computer_Literacy_Syllabus.docx / .pdf — 37 pages,
+  8 sections per the required structure: course introduction (about/matters/
+  where used/why engineer), learning information (target learner, prereqs,
+  objectives, outcomes, tools, 40h effort table), complete module structure
+  (4 modules with intro/objectives/chapters/skills), detailed chapter
+  syllabus (8 chapters × 11 elements: purpose, topics, subtopics, terminology,
+  special attention, everyday examples, worked examples, practical activities,
+  exercises guided+independent, revision), lesson breakdown (21 lessons with
+  purpose + assumes), practical and assessment structure (guided practice →
+  independent exercises → chapter/module assessments → 5 practical tasks →
+  final assessment → final project "The Organised Machine" with 0–4 rubric),
+  prerequisite checking (8 readiness gates + revision-from-earlier list),
+  quality compliance (5 PROMPT-3 rules answered with mechanisms).
+- scripts/curriculum_data/school_a_lit1_syllabus.js — verified data spine
+  (+ school_a_verify_lit1_syllabus.js; 21 lesson titles verbatim vs the
+  Round-13 master curriculum, 8×11 chapter elements, effort = 40h).
+
+**Incidents:** a scripted subtopic-key rename corrupted the data file's
+chapter headers; recovered deterministically (salvage JSON + rebuild script
+scripts/rebuild_lit1_syllabus.py) with full content restored and re-verified.
+Image-based visual check unavailable this session (provider omitted media);
+compensated with a deeper programmatic battery (per-page words, python-docx
+structure, whitespace-normalized content match, cover-field verification).
+
+**Verification:** postcheck 0 errors (only the intentional 276/312 table-vs-
+body spacing warning, as Rounds 12–13); PDF 37 pp, no blank pages; all 8
+sections, 8 chapters, 21 lessons, 63 terms confirmed present; 21 tables, no
+empty headers; no placeholders.
+
+**Next:** C2 Foundation Mathematics syllabus (same process), then C3–C10 in
+catalogue order; authoring begins only after syllabuses are approved.
