@@ -1004,3 +1004,44 @@ Course total: 2 modules, 11 chapters, ~300 pages, ~116k words.
 Next: Module 3 (awaiting user's chapter list — the syllabus's next
 module is the practical crafts: files and folders, apps, everyday
 software, safety as reflexes).
+
+## Entry — Round 27: C1 M3 Chapter 1 — module opening (2026-12-01)
+
+**Context:** Module 3 (Understanding Software) chapter 1 of 5: "What Is
+Software?" — the module opening chapter. User supplied the 5-chapter
+list; gating discipline continues: one chapter per round.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M3_Ch1_What_Is_Software.docx / .pdf — 30 pages,
+  13,385 words, easy English (avg sentence 21.6). All 16 PROMPT-4
+  sections; 3 lessons (the invisible half: definition, touch test as
+  sorting discipline, instructions vs data, two families preview; the
+  journey: click-to-app through keeper-desk-worker-screen with the
+  manager beneath, many-apps crowd; the honest character: copied
+  perfectly / updated / broken, crash procedure) with 11 five-aspect
+  concept blocks; 14-term terminology table; 3 worked examples (mixed
+  basket sort, spec-sheet software line with trial evaluation, journey
+  narrated with three follow-ups); 2 embedded figures (two halves with
+  touch test at the join; click-to-app journey) with reading passages;
+  6-mistake table; 3 guided activities incl. two-halves census,
+  icon walk, vocabulary drill; 9 exercises (B/I/C) with hints;
+  separate answer key. Module 2 map reused throughout (worker, desk,
+  keeper, manager, gate); no invented statistics.
+
+**Incidents:** npm ci unavailable (no package-lock.json in sandbox
+root — node_modules wiped by recycle); docx module found at
+/home/z/node_modules and loads correctly via parent-directory
+resolution. Verify battery initially run with conceptCount=13 (my
+miscount of 4+4+3); corrected to 11 — document was right, spec was
+wrong. Image viewing unavailable this session (model without image
+input); visual check performed structurally (cover squash, TOC,
+figure pages, last-page ending, battery density) — all clean.
+
+**Verification:** math check 13/13 OK; node --check all 5 content
+files; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms,
+9+9 exercises/answers, answer key last, 2 figures + smasks, no
+placeholders); python-docx postcheck: 16 H1, 34 H2, 5 tables
+(cover + 4 body), 2 inline images, answer key last, no leaks.
+
+**Next:** M3 Ch2 "System Software and Application Software" (Round
+28) — the two families' full lesson, promised in preview by Ch1.
