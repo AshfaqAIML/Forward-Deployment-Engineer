@@ -651,3 +651,46 @@ no placeholders, no markdown residue, no curly quotes; figures on pp. 9,
 **Next:** Chapter 2 "Files, folders and drives" (same process), then
 Ch. 3; the chapter's own revision notes point learners to Ch. 2 as the
 direct continuation.
+
+## Entry — Round 16: C1 Chapter 2 textbook content (2026-12-01)
+
+**Context:** PROMPT 4 continuation — user supplied the Module 1 chapter
+list ("Getting to Know Computers", 5 chapters). Ch1 was already delivered
+as "What a computer is" (Round 15); this round wrote Chapter 2 "Why Do
+We Use Computers?" Ch1 will be retitled to "What Is a Computer?" in a
+final consistency pass (Round 20).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_Ch2_Why_Do_We_Use_Computers.docx / .pdf — 24 pages,
+  9,177 words, easy English (avg sentence 16.6). All 16 PROMPT-4
+  sections; 3 lessons (four big reasons / the partnership / costs,
+  dependence and safety) with 10 five-aspect concept blocks; 12-term
+  terminology table; 3 worked examples (essay time-saver with two-way
+  arithmetic check, survey percentages, grandmother tablet decision);
+  2 embedded figures (writing race, partnership cards) each with a
+  "reading the picture" passage; 5-mistake table; 3 guided activities
+  incl. benefits-and-costs worksheet; 9 independent exercises (B/I/C)
+  with hints; answer key as separate final section.
+
+**Shared infrastructure built this round (reused for Ch3-5):**
+- scripts/lit1_ch_textbook_docx.mjs — generalized chapter builder
+  (multi-file data merge, R1 cover, WM-1 palette). Survived a corrupted
+  first write (12 patch sites fixed in place); accepts both worked/workedExamples keys.
+- scripts/lit1_m1_verify.py — reusable PDF verification battery
+  (sections, aspects, terms, exercises, answers-last, cover squash,
+  TOC, density, placeholders, smask-aware image count).
+- scripts/lit1_m1_math_check.py — all arithmetic for Ch2-5 verified
+  (writing speeds, survey %, receipts ratio, binary, storage units).
+
+**Incidents:** builder initially written with corruption artifacts from
+an output-limit hit; fixed by targeted Edits (12 sites), not rewrite.
+Data key mismatch (workedExamples vs worked) fixed in builder merge.
+Battery image-count bug (smask rows counted) fixed; conceptCount spec
+corrected to 10.
+
+**Verification:** postcheck 0 errors (line-spacing warning only, same
+as R12-15); PDF battery ALL PASS; python-docx audit clean (16 H1,
+answer key last, 5 tables, 2 figures, no empty header cells, ASCII only).
+
+**Next:** Chapter 3 "How Does a Computer Work?" (switches, binary,
+instructions), Round 17.
