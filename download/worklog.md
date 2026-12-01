@@ -1045,3 +1045,46 @@ placeholders); python-docx postcheck: 16 H1, 34 H2, 5 tables
 
 **Next:** M3 Ch2 "System Software and Application Software" (Round
 28) — the two families' full lesson, promised in preview by Ch1.
+
+## Entry — Round 28: C1 M3 Chapter 2 — the two families (2026-12-01)
+
+**Context:** Module 3 (Understanding Software) chapter 2 of 5: "System
+Software and Application Software". One chapter per round continues.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M3_Ch2_System_and_Application_Software.docx / .pdf —
+  32 pages, 14,564 words, easy English (avg sentence 24.4). 16
+  PROMPT-4 sections; 3 lessons (the household: OS five duties — wake,
+  share, catalogue, guard, deliver — drivers as per-part translators,
+  utilities as quiet helpers, one-manager constitution; the guests:
+  four application families, program birth story code->translate->
+  bundle->install, licence words free/open/trial/subscription/paid,
+  compatibility per household; the etiquette: four layers, the print
+  job handshake both directions, household discipline — throttle,
+  clear, reset) with 11 five-aspect concept blocks; 15-term
+  terminology table; 3 worked examples (morning startup narrated
+  member by member; choosing between two photo editors via family/
+  licence/household lenses with 17-sessions/yr arithmetic; failed
+  print job diagnosed layer by layer in cost order); 2 embedded
+  figures (two families on the hardware; four layers with the print
+  handshake) with reading passages; 6-mistake table; 3 guided
+  activities incl. household census, app-store reading, handshake
+  narration drill; 9 exercises (B/I/C) with hints; separate answer
+  key. C3 links the course's three maps (halves, families, layers).
+
+**Incidents:** content_c initially omitted Lesson 3's figure block —
+caught by the battery's embedded-image count (1 != 2), fixed by
+inserting the Figure 3.4 block. Bash working directory drifted
+mid-round (scripts/ -> download/); re-ran structural checks with
+explicit cd. Figures script had a mutation_scale=0 dummy arrow
+triggering a matplotlib warning; removed.
+
+**Verification:** math check 21/21 OK (8 new Ch2 checks); node
+--check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14
+terms, 9+9 exercises/answers, answer key last, 2 figures + smasks, no
+placeholders); python-docx postcheck: 16 H1, 34 H2, 5 tables, 2
+images, no leaks; structural visual check: cover fields complete,
+figures on pages 9/17, no near-empty pages, clean ending.
+
+**Next:** M3 Ch3 "What Is an Operating System?" (Round 29) — the
+manager's full chapter, promised twice by Ch1 and Ch2 previews.

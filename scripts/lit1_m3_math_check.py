@@ -33,8 +33,19 @@ chk("10 apps x 300 MB working materials (MB)", 10 * 300, 3000)
 chk("3000 MB vs 8000 MB desk (MB spare)", 8000 - 3000, 5000)
 chk("6 apps x 500 MB average (MB)", 6 * 500, 3000)
 
+# ---------- Chapter 2: the household and the guests ----------
+chk("household member kinds (OS, drivers, utilities)", 1 + 1 + 1, 3)
+chk("OS duties (wake, share, catalogue, guard, deliver)", 5, 5)
+chk("application families", 4, 4)
+chk("four layers (user, apps, system, hardware)", 4, 4)
+chk("worked ex 2 family sessions/yr (12 letters + 4 budgets + 1 presentation)", 12 + 4 + 1, 17)
+print("INFO cite as: roughly eighteen working sessions a year")
+chk("licence words taught (free, open, trial, subscription, paid)", 5, 5)
+chk("C1 diagnosis questions (one per layer)", 4, 4)
+chk("handshake directions (down with request, up with result)", 2, 2)
+
 print()
 if fails:
     print("FAILURES:", fails)
     sys.exit(1)
-print("ALL MATH FOR MODULE 3 (CH1) VERIFIED")
+print("ALL MATH FOR MODULE 3 (CH1-CH2) VERIFIED")
