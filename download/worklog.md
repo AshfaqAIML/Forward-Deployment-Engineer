@@ -842,3 +842,31 @@ exercises/answers, answer key last, 2 figures + smasks, no
 placeholders).
 
 **Next:** M2 Ch2 "The CPU: The Brain of the Computer" (Round 22).
+
+## Entry — Round 22: C1 M2 Chapter 2 textbook content (2026-12-01)
+
+**Context:** Module 2 chapter 2 of 6: "The CPU: The Brain of the
+Computer".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch2_The_CPU.docx / .pdf — 25 pages, 10,598 words,
+  easy English (avg sentence 19.7). 16 PROMPT-4 sections; 3 lessons
+  (the chip and its neighbourhood — socket, cooler, helpers' distances;
+  speed — GHz honestly: cycle contents, three blind spots, boost/turbo;
+  cores — the in-tray picture and choosing) with 10 five-aspect concept
+  blocks; 10-term terminology table; 3 worked examples (8 tasks on 4
+  workers = 2 rounds with honesty notes; new-vs-old GHz trap across
+  generations; full spec-sheet translation); 2 embedded figures (CPU on
+  motherboard, cores/in-tray comparison) with reading passages; 5-mistake
+  table; 3 guided activities incl. spec-translation worksheet, hear-the-
+  sprint, count-your-in-tray; 9 exercises (B/I/C) with hints; separate
+  answer key. No real-world chip benchmarks invented; generic spec
+  lines and qualitative comparisons only.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 10x5 aspects, 10 terms, 9+9
+exercises/answers, answer key last, 2 figures + smasks, no
+placeholders). Arithmetic verified in lit1_m2_math_check.py
+(2.5e9 x 60 cycles/min, 8/4 tasks, ratios).
+
+**Next:** M2 Ch3 "Understanding RAM and Memory" (Round 23).
