@@ -811,3 +811,34 @@ checks instead (documented here honestly).
 **Module 1 complete: 5 chapters, ~139 pages, ~49k words, all verified.**
 Next: Module 2 — Understanding Computer Hardware (6 chapters, Rounds
 21-26).
+
+## Entry — Round 21: C1 M2 Chapter 1 textbook content (2026-12-01)
+
+**Context:** Module 2 begins — user-supplied chapter list: What Is
+Computer Hardware? / The CPU / RAM and Memory / Drives and Storage /
+Input and Output Devices / Ports, Cables and Other Parts (6 chapters).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch1_What_Is_Computer_Hardware.docx / .pdf — 26
+  pages, 10,201 words, easy English (avg sentence 19.0). 16 PROMPT-4
+  sections; 3 lessons (sorting hardware by the four stages; inside vs
+  outside — internals and peripherals; the connectors' corridor —
+  first look at ports/cables/wireless) with 11 five-aspect concept
+  blocks; 14-term terminology table; 3 worked examples (describing a
+  fault to a repair shop, reading a spec sheet, upgrade-vs-replace
+  analysis); 2 embedded figures (hardware map with 4 stage drawers,
+  inside-outside case picture) with reading passages; 5-mistake table;
+  3 guided activities incl. double-sort worksheet (8 own parts, stage
+  + place); 9 exercises (B/I/C) with hints; separate answer key.
+
+**Infra:** scripts/lit1_m2_math_check.py — all M2 arithmetic verified
+(4x3 sorting, cores/tasks, RAM budgets, TB conversions, pixel counts,
+port/cable sums). Builder moduleNo support used for the first time
+(figs manifest lit1_m2_ch1_figs.json); battery reusable as-is.
+
+**Verification:** postcheck 0 errors (line-spacing warning only);
+PDF battery ALL PASS (16/16 sections, 11x5 aspects, 8 terms, 9+9
+exercises/answers, answer key last, 2 figures + smasks, no
+placeholders).
+
+**Next:** M2 Ch2 "The CPU: The Brain of the Computer" (Round 22).
