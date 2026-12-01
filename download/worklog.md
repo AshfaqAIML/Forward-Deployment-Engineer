@@ -483,3 +483,43 @@ validate_curriculum.mjs (registry audit).
 Author course content in stage order: lit1 (Stage 1) first, then per the
 roadmap; flip each course to status:"live" in data1.js + its real lessons,
 re-run build.py + sync.py + apply_to_seed.mjs + npm test.
+
+## Entry — Round 12: School A content audit (2026-12-01)
+
+**Context:** the user's School A audit brief (10 proposed courses, beginner
+learner profile, strict read-only restrictions, audit-first instruction).
+
+**What was done (READ-ONLY — no content modified anywhere):**
+- Inspection scripts (persisted, reusable): scripts/school_a_audit_stats.mjs
+  (registry/lessons/exercises/quizzes/books/labs/tests + readability over
+  every live lesson's prose), scripts/school_a_audit_docx.py (companion docx
+  heading trees + keyword counts), scripts/school_a_audit_charts.py (two
+  evidence figures), scripts/school_a_audit_report.mjs (the report itself).
+- Evidence: 11 School A course records (6 live with 25 lessons/932 min, 5
+  planned with 69 syllabus lessons), 6 books, 2 projects, 5 topic tests +
+  mock, 3 maths labs; every live exercise has hint+solution; every quiz
+  question has an explained answer.
+- Key findings: lesson prose averages 124 words (target 2,000-3,000 for the
+  stated minutes) — the school is structurally complete but pedagogically
+  shallow; probability absent everywhere in School A; quadratics +
+  simultaneous equations + inequalities are book-only (not in lessons);
+  order of operations / negative numbers / rounding are silent prerequisites
+  assumed by ~6 live lessons but taught by none; Linear Algebra for AI and
+  Calculus for AI not in the registry; FDE Project Handbook predates the
+  Round-11 projects (PE-1, PF-1, P7-4 missing from it).
+- Classification: start = Complete (narrow scope); fm/algebra/logic/graphs/
+  ps = Requires revision (depth + gaps); lit1/dlit1/spr1/ct1/stat1 = Not yet
+  created (approved syllabi exist); linalg + calculus = Not created (no
+  registry entry); handbook = Requires revision (3 missing projects).
+- Deliverable: download/FDE_Academy_School_A_Content_Audit_Report.docx
+  (13 pp, 8 sections per the brief, 13 tables, 2 figures, TOC) + PDF
+  companion. docx skill followed end-to-end (R1 cover, WM-1 palette,
+  3-section architecture, add_toc_placeholders, postcheck 9/9).
+- Visual check: PDF rendered; per-page text-density audit — no blank pages,
+  no placeholder markers, all 8 required sections + 6 tables + 2 figures
+  confirmed present (image Read unavailable in this session; the programmatic
+  page-by-page audit stood in for it).
+
+**Next:** Round 13 should execute recommendation A1 (registry fixes:
+register Probability/Calculus/Linear Algebra as planned courses with full
+syllabi; add PE-1/PF-1/P7-4 to the handbook), then A2 (author lit1).
