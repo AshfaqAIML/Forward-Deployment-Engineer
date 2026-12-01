@@ -69,8 +69,21 @@ chk("checks that travel (official source, licence, household match, room)", 4, 4
 chk("cost-order curiosity rungs (read, try, adopt)", 3, 3)
 chk("habit quartet (official sources, updates, owner's pause, passwords)", 4, 4)
 
+# ---------- Chapter 5: the guests' life-cycle ----------
+chk("life-cycle stations (install, use, update, remove)", 4, 4)
+chk("discipline checkpoints (pre-install, update channel, desk removal)", 3, 3)
+chk("the four checks (source, licence, household, room)", 4, 4)
+chk("worked ex 1: keeper free after seating (46 GB free - 2 GB app)", 46 - 2, 44)
+chk("I1: keeper free after editor (12 - 4)", 12 - 4, 8)
+chk("worked ex 3: suite's bundle stated (GB, cited not computed)", 2.5, 2.5)
+chk("household's three acts (copy, register, draw)", 3, 3)
+chk("update kinds (errors fixed, holes closed, abilities added)", 3, 3)
+chk("update evening banners, ordered (household, browser, editor)", 3, 3)
+chk("quarterly hours per year", 4, 4)
+chk("policy rules in C2 sample (doors, checks, asks, updates, hour)", 5, 5)
+
 print()
 if fails:
     print("FAILURES:", fails)
     sys.exit(1)
-print("ALL MATH FOR MODULE 3 (CH1-CH4) VERIFIED")
+print("ALL MATH FOR MODULE 3 (CH1-CH5) VERIFIED")

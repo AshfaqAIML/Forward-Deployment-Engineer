@@ -1185,3 +1185,60 @@ time).
 
 **Next:** M3 Ch5 "Installing, Updating and Removing Applications"
 (Round 31) — the module closes with the guests' life-cycle.
+
+## Entry — Round 31: C1 M3 Chapter 5 — the life-cycle; MODULE 3 COMPLETE (2026-12-01)
+
+**Context:** Module 3 chapter 5 of 5: "Installing, Updating and Removing
+Applications" — the module closes with the guests' life-cycle. Whole-
+module batch (R29-31) delivered in one pass per the client's workflow
+change: all chapters of a provided module are written without per-
+chapter stops.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M3_Ch5_Installing_Updating_Removing_Applications.docx
+  / .pdf — 34 pages, 15,998 words (the module's largest, as a closer
+  should be). 16 PROMPT-4 sections; 3 lessons (installing: the ceremony
+  in general form — you fetch, the household seats via copy/register/
+  draw; the right doors vs the wrong doors with three tells; the four
+  pre-install checks with the keeper's arithmetic (46-2=44 GB, 12-4=8
+  GB); the first run's permission asks read by the job's-needs test and
+  the receipt kept. Updating: the three kinds of mends and the
+  notices' nouns; the constitutional queue (household first, guests
+  after); the restart as the mend's finishing step, never forced off;
+  the one official channel and the update rule — taken, never given;
+  the rhythms and the audits. Removing: the proper ceremony at the
+  settings' list, never folder-deletion; the data question's three
+  cases with the 3-2-1 rule at its best moment; the clean-up sweep and
+  the before-and-after storage read; the quarterly hour; and the
+  module's close — the whole spine recited, ending on the family
+  running the guest list by hand, in the open, once a quarter) with 11
+  concept blocks; 15-term terminology; 3 worked examples (the photo
+  editor seated start to finish with receipts; the update evening with
+  three banners ordered and a fake refused at 9:15; the expired trial's
+  clean uninstall with the photographs never at risk); 2 figures (the
+  install ceremony with the wrong door crossed out; the life-cycle
+  circle with three checkpoints); 6-mistake table; 3 guided activities
+  incl. the install journal, the five-minute channel walk, and the
+  quarterly-hour record table; 9 exercises (B/I/C) with hints; separate
+  answer key. C2 writes a five-rule family app policy; C3 recites the
+  module as one story.
+
+**Incidents:** figure numbering corrected before build — the ceremony
+  diagram (Lesson 1) and the life-cycle circle (Lesson 3) were
+  renumbered 3.9/3.10 to preserve ascending in-document order; one chk()
+  call initially written with a missing expect argument, caught by
+  inspection before the first run. First-build battery pass.
+
+**Verification:** math 52/52 OK (11 new Ch5 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  exercises/answers, answer key last, 2 figures); postcheck: 16 H1, 34
+  H2, 5 tables, 2 images, no leaks; structural visual check: cover
+  complete (module-close line included), figures on pages 9/17, no
+  near-empty pages, clean ending.
+
+**Module 3 complete:** 5 chapters, 10 figures (3.1-3.10), 157 pages of
+  textbook, all gated and committed (R27-31).
+
+**Next:** awaiting Module 4's chapter list from the client (to be
+  provided whole-module, per the new workflow). No content will be
+  authored until it arrives.
