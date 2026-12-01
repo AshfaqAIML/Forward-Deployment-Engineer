@@ -870,3 +870,30 @@ placeholders). Arithmetic verified in lit1_m2_math_check.py
 (2.5e9 x 60 cycles/min, 8/4 tasks, ratios).
 
 **Next:** M2 Ch3 "Understanding RAM and Memory" (Round 23).
+
+## Entry — Round 23: C1 M2 Chapter 3 textbook content (2026-12-01)
+
+**Context:** Module 2 chapter 3 of 6: "Understanding RAM and Memory".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch3_Understanding_RAM_and_Memory.docx / .pdf — 26
+  pages, 10,621 words, easy English (avg sentence 22.9 — kitchen/cook
+  framing runs slightly longer). 16 PROMPT-4 sections; 3 lessons (RAM
+  defined: letters, random access, four properties, program's day;
+  the overflow: desk arithmetic, juggling/swapping mechanism, two
+  remedies; how much desk a life needs: tiers, three-helpers frame,
+  living habits) with 9 five-aspect concept blocks; 10-term
+  terminology table; 3 worked examples (teacher's 8 GB day = 4,300 MB
+  fits; what closing programs recovers ~4,000 MB; memory-vs-processor
+  on an old desktop — helpers first); 2 embedded figures (desk vs
+  cabinet with save/open arrows, crowded-desk 4 vs 8 GB with juggling)
+  with reading passages; 5-mistake table; 3 guided activities incl.
+  desk-budget worksheet; 9 exercises (B/I/C) with hints; separate
+  answer key. All sums verified in lit1_m2_math_check.py.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 9x5 aspects, 8 terms, 9+9
+exercises/answers, answer key last, 2 figures + smasks, no
+placeholders).
+
+**Next:** M2 Ch4 "Hard Drives, SSDs and Storage" (Round 24).
