@@ -46,11 +46,17 @@ for s in sections:
     if s not in norm:
         issues.append("MISSING section: " + s)
 
-# concept 5-aspect labels
+# concept 5-aspect labels (per-aspect overrides: "What it means:12,...")
+overrides = {}
+for kv in parts.get("aspectOverrides", "").split(","):
+    if ":" in kv:
+        lbl, cnt = kv.split(":", 1)
+        overrides[lbl.strip()] = int(cnt)
 for lbl in ["What it means", "Why it is needed", "How it works", "Where it is used", "How it connects"]:
     cnt = norm.count(lbl)
-    if cnt != concept_count:
-        issues.append(f"aspect '{lbl}' x{cnt} (expected {concept_count})")
+    expect = overrides.get(lbl, concept_count)
+    if cnt != expect:
+        issues.append(f"aspect '{lbl}' x{cnt} (expected {expect})")
 
 # terminology spot terms
 for t in terms:

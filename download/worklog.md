@@ -929,3 +929,36 @@ exercises/answers, answer key last, 2 figures + smasks, no
 placeholders).
 
 **Next:** M2 Ch5 "Input Devices and Output Devices" (Round 25).
+
+## Entry — Round 25: C1 M2 Chapter 5 textbook content (2026-12-01)
+
+**Context:** Module 2 chapter 5 of 6: "Input Devices and Output Devices".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch5_Input_Devices_and_Output_Devices.docx / .pdf —
+  28 pages, 11,580 words, easy English (avg sentence 24.0). 16 PROMPT-4
+  sections; 3 lessons (the gate: six input translators; the delivery:
+  screen grid centrepiece, speakers/headphones, printer economics; the
+  merger: touchscreen two-layer stack, choosing by hands/work/place,
+  care habits) with 11 five-aspect concept blocks; 14-term terminology
+  table; 3 worked examples (screen advert translated for two buyers;
+  smudged-screen two-layer diagnosis; call-quality cost-order queue); 2
+  embedded figures (gate/delivery columns, pixel grid + touchscreen
+  stack) with reading passages; 5-mistake table; 3 guided activities
+  incl. device census with connection column (Ch6 bridge); 9 exercises
+  (B/I/C) with hints; separate answer key. Pixel arithmetic verified
+  (2,073,600 grid; 4x 4K; 124M pixel-updates/s at 60 Hz).
+
+**Incidents:** grid figure generated but unreferenced in content —
+caught by battery (images 1 != 2), figure block added to Lesson 2;
+battery extended with aspectOverrides (legitimate prose uses of
+aspect-label phrases inflate counts) — per-aspect expected counts now
+supported.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 11x5 aspects + 2 prose uses, 12
+terms, 9+9 exercises/answers, answer key last, 2 figures + smasks, no
+placeholders).
+
+**Next:** M2 Ch6 "Ports, Cables and Other Computer Parts" (Round 26) —
+module closing chapter.
