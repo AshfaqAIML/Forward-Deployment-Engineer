@@ -897,3 +897,35 @@ exercises/answers, answer key last, 2 figures + smasks, no
 placeholders).
 
 **Next:** M2 Ch4 "Hard Drives, SSDs and Storage" (Round 24).
+
+## Entry — Round 24: C1 M2 Chapter 4 textbook content (2026-12-01)
+
+**Context:** Module 2 chapter 4 of 6: "Hard Drives, SSDs and Storage".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M2_Ch4_Hard_Drives_SSDs_and_Storage.docx / .pdf — 26
+  pages, 11,020 words, easy English (avg sentence 22.0). 16 PROMPT-4
+  sections; 3 lessons (the cabinet and its two designs — HDD cellar vs
+  SSD kitchen cupboards, honest trade; the numbers — TB arithmetic,
+  the census, full and the right order of acts; backup as a system —
+  one-failure question, 3-2-1 rule, rhythm and restore test) with 10
+  five-aspect concept blocks; 12-term terminology table; 3 worked
+  examples (1 TB library = 134 GB fits; freeing a full phone in the
+  right order; real family 3-2-1 plan with 83 GB of precious data); 2
+  embedded figures (HDD/SSD mechanisms, 3-2-1 rule) with reading
+  passages; 5-mistake table; 3 guided activities incl. storage census
+  worksheet, one-failure inventory, dated restore test; 9 exercises
+  (B/I/C) with hints; separate answer key. All arithmetic verified in
+  lit1_m2_math_check.py (333,000 photos/TB, ~660 films/TB, 216 GB/72,000
+  photos, 72-GB library, 3.9x ratio).
+
+**Incidents:** one confusing round-trip check sentence in exercise
+solution (4) rewritten for clarity before build; stray key removed
+from a mistake entry.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 10x5 aspects, 11 terms, 9+9
+exercises/answers, answer key last, 2 figures + smasks, no
+placeholders).
+
+**Next:** M2 Ch5 "Input Devices and Output Devices" (Round 25).
