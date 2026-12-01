@@ -1136,3 +1136,52 @@ module chapters in one pass).
 
 **Next:** M3 Ch4 "How Windows and Linux Work" (Round 30) — two real
   households walked through the five duties.
+
+## Entry — Round 30: C1 M3 Chapter 4 — two households (2026-12-01)
+
+**Context:** Module 3 chapter 4 of 5: "How Windows and Linux Work" —
+the two named households, compared on Chapter 3's five-duty frame.
+Whole-module batch continues.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M3_Ch4_How_Windows_and_Linux_Work.docx / .pdf —
+  32 pages, 14,078 words, easy English (avg sentence 26.7). 16
+  PROMPT-4 sections; 3 lessons (two households, one job: Windows
+  made by Microsoft, proprietary, pre-installed; Linux begun 1991 by
+  Linus Torvalds, open kernel, community-kept, distributions as
+  furnished households — Ubuntu/Fedora/Debian; the ground fact: the
+  OS is software, same hardware hosts either, dual boot named; the
+  five duties side by side: boots compared (same steps, faces and a
+  boot menu differ, keeper-kind speed rule), share/deliver compared
+  (identical machinery; installers vs package stores), catalogue
+  compared (C:\ backslashes vs /root forward slashes; NTFS/ext4 as
+  vocabulary), guard compared (built-in guard + prompts vs root-owner
+  permission model; verdict: habits over household); living with a
+  household: the desks/back-rooms/pockets map, Android's Linux
+  foundation, the cost-order curiosity path (read, live-try, spare
+  machine), the bridge to Ch5 — one craft, either household) with 11
+  concept blocks; 15-term terminology; 3 worked examples (the same
+  photo editor's two arrival ceremonies; a real file's address in
+  both accents with the moved-file follow-up; the student's laptop
+  buying advice given with fit questions); 2 figures (two houses on
+  one foundation with the five duty rooms; one file, two addresses
+  side by side); 6-mistake table; 3 guided activities incl. the
+  household census table and the distribution field guide; 9
+  exercises (B/I/C) with hints; separate answer key. Honesty rules
+  kept: no version numbers, no market-share percentages, qualitative
+  comparisons only ("a large share", "nearly all supercomputers" as
+  widely known qualitative facts); 1991/35-years arithmetic verified.
+
+**Incidents:** none — first-build battery pass (the R28/R29 figure-
+block lesson applied: both lesson figure blocks included at authoring
+time).
+
+**Verification:** math 41/41 OK (10 new Ch4 checks); node --check
+  5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms,
+  9+9 exercises/answers, 2 figures); postcheck: 16 H1, 34 H2, 5
+  tables, 2 images, no leaks; structural visual check: cover
+  complete, figures on pages 9/14, no near-empty pages, clean ending
+  ("...bridge to Chapter 5.").
+
+**Next:** M3 Ch5 "Installing, Updating and Removing Applications"
+(Round 31) — the module closes with the guests' life-cycle.

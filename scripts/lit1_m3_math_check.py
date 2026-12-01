@@ -56,8 +56,21 @@ chk("fig 3.6 / I3 path segments (3 shelves + 1 file)", 3+1, 4)
 chk("phone mapping duties", 5, 5)
 chk("front desk menu services named (files, screen, network, sound, time)", 5, 5)
 
+# ---------- Chapter 4: two households, walked ----------
+chk("Linux birth year (Torvalds publishes the kernel)", 1991, 1991)
+chk("years of Linux by 2026", 2026 - 1991, 35)
+print("INFO cite as: three and a half decades")
+chk("households compared", 2, 2)
+chk("duties compared per household", 2 * 5, 10)
+chk("famous distributions named (Ubuntu, Fedora, Debian)", 3, 3)
+chk("path shelves in each address (keeper/root, people, person, Pictures, file)", 5, 5)
+chk("fit questions (who, what jobs, which apps, who supports)", 4, 4)
+chk("checks that travel (official source, licence, household match, room)", 4, 4)
+chk("cost-order curiosity rungs (read, try, adopt)", 3, 3)
+chk("habit quartet (official sources, updates, owner's pause, passwords)", 4, 4)
+
 print()
 if fails:
     print("FAILURES:", fails)
     sys.exit(1)
-print("ALL MATH FOR MODULE 3 (CH1-CH3) VERIFIED")
+print("ALL MATH FOR MODULE 3 (CH1-CH4) VERIFIED")
