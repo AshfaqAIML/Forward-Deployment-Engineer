@@ -747,3 +747,31 @@ PDF battery ALL PASS (16/16 sections, 12x5 aspects, 8 terms spot-checked,
 placeholders); all arithmetic in scripts/lit1_m1_math_check.py.
 
 **Next:** Chapter 5 "Different Types of Computers", Round 19.
+
+## Entry — Round 19: C1 Chapter 5 textbook content (2026-12-01)
+
+**Context:** PROMPT 4 continuation — Module 1 chapter 5 of 5 (module
+closing): "Different Types of Computers".
+
+**Deliverables (download/):**
+- FDE_Academy_C1_Ch5_Different_Types_of_Computers.docx / .pdf — 27
+  pages, 10,578 words, easy English (avg sentence 21.4 — slightly
+  higher due to the module-story retelling sections). 16 PROMPT-4
+  sections; 3 lessons (four personal shapes + the choosing skill;
+  servers/embedded/cloud/supercomputers; the module's close) with 12
+  five-aspect concept blocks; 12-term terminology table; 3 worked
+  examples (first computer for a family, second-machine shape choice,
+  one message across four types of computer); 2 embedded figures (four
+  shapes with same stage line, size spectrum) with reading passages;
+  5-mistake table; 3 guided activities incl. 10-machine spectrum
+  sorting worksheet; 9 exercises (B/I/C) with hints; separate answer
+  key incl. module exit-ticket paragraph. No invented hardware stats:
+  categories, roles and trade-offs only.
+
+**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+battery ALL PASS (16/16 sections, 12x5 aspects, 9 terms, 9 exercises +
+9 answers, answer key last, 2 figures + smasks, no placeholders).
+
+**Next:** Round 20 — Ch1 consistency pass (retitle to the user's exact
+chapter list, module name 'Getting to Know Computers', cross-reference
+fixes, rebuild + re-verify).

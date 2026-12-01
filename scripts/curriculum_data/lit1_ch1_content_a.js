@@ -1,8 +1,9 @@
 // Course 1 (lit1) — Chapter 1 textbook content, part A.
 // PROMPT 4 deliverable: complete teaching content (not a syllabus).
-// Chapter: "What a computer is" (Module 1, lessons 1-3 per the approved
-// Round-14 syllabus). House style: extremely easy English, short sentences,
-// every term explained, every exercise carries a hint and a full solution.
+// Chapter: "What Is a Computer?" (Module 1 — Getting to Know Computers,
+// per the user-supplied 5-chapter module list). House style: extremely
+// easy English, short sentences, every term explained, every exercise
+// carries a hint and a full solution.
 // Plain ASCII apostrophes only (no curly quotes) for JS safety.
 
 module.exports = {
@@ -10,11 +11,22 @@ module.exports = {
   meta: {
     course: "Computer Literacy and Digital Fundamentals",
     courseId: "Course 1 of 10 · School A — Mathematics and Digital Foundations",
-    module: "Module 1 — The machine in front of you",
-    chapter: "Chapter 1 — What a computer is",
+    module: "Module 1 — Getting to Know Computers",
+    chapter: "Chapter 1 — What Is a Computer?",
+    coverTitle: "What Is a Computer?",
+    coverMeta: [
+      "Module 1 — Getting to Know Computers · Chapter 1 of 5",
+      "Learner: absolute beginner — very easy English throughout",
+      "The first chapter of the course: no prior knowledge assumed",
+      "Date: 1 December 2026 · Version 1.1 · Content authoring phase",
+    ],
+    headerLine: "Course 1 · Computer Literacy and Digital Fundamentals — Chapter 1: What is a computer? · FDE Academy",
     lessons: ["Lesson 1 — What a computer really does", "Lesson 2 — Hardware and software: the two halves", "Lesson 3 — The operating system: your computer's manager"],
-    version: "Textbook content v1.0 · 1 December 2026",
-    basis: "Approved Course 1 syllabus (Round 14)",
+    version: "Textbook content v1.1 · 1 December 2026",
+    basis: "Module 1 chapter list (user-supplied, Rounds 15-20 structure)",
+    intro: {
+      open: "You are beginning Computer Literacy and Digital Fundamentals, Course 1 of 10 in School A — Mathematics and Digital Foundations. This is Chapter 1 of Module 1 — Getting to Know Computers, with the title What Is a Computer? It contains three lessons: Lesson 1 — What a computer really does; Lesson 2 — Hardware and software: the two halves; Lesson 3 — The operating system: your computer's manager.",
+    },
   },
 
   introduction: [
@@ -80,7 +92,7 @@ module.exports = {
           term: "Storage — keeping information for later",
           what: "Storage means keeping information in a way that survives after the power goes off. Saved photos, documents, songs, and games are all kept in storage.",
           why: "Without storage, everything would vanish the moment the machine sleeps or loses power. Storage is the difference between a machine that helps you for one session and a machine that remembers your whole life's work.",
-          how: "The main storage place is the drive. Think of it as a filing cabinet: slow to walk to, but safe and permanent. Information kept there is organised into files — named containers, one per document, photo, or song. Files are the drawers and folders of the cabinet. Chapter 2 is entirely about that cabinet, because it is the single most useful thing a beginner can master.",
+          how: "The main storage place is the drive. Think of it as a filing cabinet: slow to walk to, but safe and permanent. Information kept there is organised into files — named containers, one per document, photo, or song. Files are the drawers and folders of the cabinet. A later module of this course is entirely about that cabinet, because it is the single most useful thing a beginner can master.",
           where: "Your photos from two years ago. The report you saved yesterday. The game that resumes exactly where you left it.",
           connects: "Storage is stage four, and it loops back: information taken out of storage (a photo you open) becomes input for new processing. The four stages are not a straight road; they are a circle that runs all day.",
         },
@@ -90,7 +102,7 @@ module.exports = {
           why: "These two words explain almost every surprising computer behaviour. The machine is not moody and it is not out to get you. It is fast, so things happen before you can watch them. It is literal, so it follows the exact instruction, even when the instruction is wrong or unwelcome.",
           how: "Go back to the clerk. The clerk reads the note and does it, precisely, with no guessing. If a form's instructions say clear the box when the back button is pressed, the box is cleared — even if you pressed back by accident and even if you will be upset about it. The clerk cannot read your mind, because there is no mind to read: there is only the instruction.",
           where: "Autocorrect changing a word you actually wanted. A page forgetting what you typed when you press the wrong button. A search finding exactly the word you typed, not the word you misspelled.",
-          connects: "This idea is planted here on purpose. In Chapter 8 you will type commands into a terminal, and the machine will obey them exactly — one wrong letter and the command fails. In programming (later schools), the same idea is called a bug: the program did what the code said, not what the programmer meant. One idea, whole career.",
+          connects: "This idea is planted here on purpose. In a later module you will type commands into a terminal, and the machine will obey them exactly — one wrong letter and the command fails. In programming (later schools), the same idea is called a bug: the program did what the code said, not what the programmer meant. One idea, whole career.",
         },
         {
           term: "Computers hiding everywhere",

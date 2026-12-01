@@ -264,7 +264,7 @@ function figure(file, displayWidth, captionText) {
 const B = [];
 const M = DATA.meta;
 B.push(h1("1. Chapter Introduction"));
-B.push(body(`You are continuing ${M.course}, ${M.courseId}. This is Chapter ${chNo} of Module 1, with the title ${M.chapter}. ${M.intro.para}`));
+B.push(body(M.intro.open || `You are continuing ${M.course}, ${M.courseId}. This is Chapter ${chNo} of Module 1, with the title ${M.chapter}. ${M.intro.para}`));
 [M.intro.para2, M.intro.para3].filter(Boolean).forEach(p => B.push(body(p)));
 
 B.push(h1("2. Learning Objectives"));

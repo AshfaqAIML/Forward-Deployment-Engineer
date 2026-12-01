@@ -30,8 +30,8 @@ module.exports = {
       ref: "I1",
       answer: [
         "Most likely the work was on the desk and never reached the cabinet. Memory (the desk, RAM) is temporary: it is cleared when the program closes or the power goes off. Storage (the drive, the filing cabinet) is permanent: whatever is saved there survives.",
-        "So the sentence your friend needs is: the homework lived in memory, and memory is wiped. If it was never saved, it is not forgotten — it was never kept. The fix is the habit from Lesson 1's stage four: save early, save again, and let autosave work (Chapter 3 makes this a reflex).",
-        "A second possibility worth naming: the file was saved but is now lost in a messy folder — that is a storage problem of a different kind, and it is exactly what Chapter 2 (files, folders, and finding things) exists to solve.",
+        "So the sentence your friend needs is: the homework lived in memory, and memory is wiped. If it was never saved, it is not forgotten — it was never kept. The fix is the habit from Lesson 1's stage four: save early, save again, and let autosave work (the practical module makes this a reflex).",
+        "A second possibility worth naming: the file was saved but is now lost in a messy folder — that is a storage problem of a different kind, and it is exactly what the practical module's lessons on files and folders exist to solve.",
       ],
     },
     {
