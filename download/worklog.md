@@ -694,3 +694,27 @@ answer key last, 5 tables, 2 figures, no empty header cells, ASCII only).
 
 **Next:** Chapter 3 "How Does a Computer Work?" (switches, binary,
 instructions), Round 17.
+
+## Entry — Round 17: C1 Chapter 3 textbook content (2026-12-01)
+
+**Context:** PROMPT 4 continuation — Module 1 chapter 3 of 5: "How Does a
+Computer Work?"
+
+**Deliverables (download/):**
+- FDE_Academy_C1_Ch3_How_Does_a_Computer_Work.docx / .pdf — 24 pages,
+  9,676 words, easy English (avg sentence 17.1). 16 PROMPT-4 sections;
+  3 lessons (instruction cycle / switches and binary / from list to
+  app) with 13 five-aspect concept blocks; 14-term terminology table;
+  3 worked examples (binary 1011 conversion with two-way check, 8
+  switches = 256 patterns, one billion seconds = ~31.7 years); 2
+  embedded figures (instruction cycle loop, two-switches-four-patterns)
+  each with a reading passage; 5-mistake table; 3 guided activities
+  incl. binary conversion practice table with answers; 9 independent
+  exercises (B/I/C) with hints; separate answer key.
+
+**Verification:** postcheck 0 errors (line-spacing warning only, as
+previous rounds); PDF battery ALL PASS (16/16 sections, 13x5 aspect
+labels, 14 terms, 9 exercises + 9 answers, answer key last, 2 figures
++ smasks at 263 ppi, no placeholders/markdown residue, cover fields).
+
+**Next:** Chapter 4 "Input, Processing, Output and Storage", Round 18.
