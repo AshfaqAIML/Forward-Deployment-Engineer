@@ -523,3 +523,45 @@ learner profile, strict read-only restrictions, audit-first instruction).
 **Next:** Round 13 should execute recommendation A1 (registry fixes:
 register Probability/Calculus/Linear Algebra as planned courses with full
 syllabi; add PE-1/PF-1/P7-4 to the handbook), then A2 (author lit1).
+
+## Entry — Round 13: School A Master Curriculum (architecture phase, 2026-12-01)
+
+**Context:** the user's master-curriculum brief (10 courses with explicit
+topic lists, 14 design points per course, 5 progression rules, preserve-
+existing restrictions, "finish architecture before detailed syllabuses").
+
+**Deliverables (all in download/):**
+- FDE_Academy_School_A_Master_Curriculum.docx / .pdf — 45 pages: purpose
+  and principles, school at a glance, dependency map, learning progression,
+  the ten courses at all 14 design points, catalogue, preservation-and-change
+  register, brief-coverage appendix (116 topics), verification appendix.
+- FDE_Academy_School_A_Course_Catalogue.xlsx — 4 sheets (Courses 14 rows,
+  Lessons 116, Coverage 116, Edges 17); xlsx QA pipeline all green.
+- FDE_Academy_School_A_Dependency_Map.png + Learning_Progression.png.
+
+**Design decisions worth remembering:**
+- Verified data spine: scripts/curriculum_data/school_a_master.js (courses,
+  14 points each) + school_a_topic_coverage.js (brief→lesson map) +
+  school_a_verify_coverage.js (machine check). All 24 live lesson titles
+  preserved verbatim; counts verified (116 lessons in the ten courses:
+  22 live + 11 planned + 5 carried + 78 new; 223 h).
+- One deliberate registry change, flagged everywhere: prog1's prerequisite
+  moves from ps to algebra (brief rule 2: programming without all advanced
+  maths). stat1 → ml1 (rule 3) preserved exactly. New: linalg1 (13 lessons)
+  and calc1 (10, optional); advisory edges linalg1 → dl1/rag1.
+- stat1 redesigned from 8 planned lessons to 18 (probability half added);
+  lit1 expanded 11 → 21 lessons; fm/algebra/logic/graphs/ps expanded with
+  the audit's gap lessons (order of operations, negatives, rounding, units,
+  quadratics, simultaneous equations, inequalities, truth tables, sets
+  depth, contradiction, trees/MST, Euler, adjacency representations).
+- Handbook stays a companion resource; 3 chapters to add (PE-1, PF-1, P7-4)
+  in the implementation phase.
+
+**Verification:** docx postcheck 0 errors (153 headings, 2 figures
+embedded); PDF 45 pp, all sections + figures present, no blanks/placeholders;
+14-point structure confirmed 10/10 courses; xlsx recalc/audit/scan/validate
+all clean; coverage map machine-verified both directions.
+
+**Next:** Round 14+ = implementation phase, in audit-recommended order:
+registry migration (2 new courses, 1 edge swap) → lit1 authoring → fm gap
+lessons → algebra quadratics → remaining courses in stage order.
