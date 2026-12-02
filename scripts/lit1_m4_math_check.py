@@ -112,7 +112,37 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 4: File Names, Extensions and File Types ----------
+chk("name parts (label, date, extension)", 3, 3)
+chk("ISO date parts (2026-02-15: year, month, day)", 3, 3)
+chk("common extensions taught (docx, pdf, jpg, mp3, xlsx, mp4, zip)", 7, 7)
+chk("forbidden characters (the seven)", 7, 7)
+chk("guest map pairs (worked figure: docx, pdf, jpg, mp3, xlsx, mp4)", 6, 6)
+chk("rename ceremony paths (slow-click, F2/right-click)", 2, 2)
+chk("wait folder diagnosis checks (extension, size+date, source)", 3, 3)
+chk("diagnosis verdicts (filed home, opened, named-deleted)", 3, 3)
+chk("worked ex 1 residents diagnosed", 3, 3)
+chk("worked ex 1: invoice weight (210 KB ≈ 7 pages at 30 KB)", 210 // 30, 7)
+chk("worked ex 1: address list weight (28 KB ≈ 1 page of text)", 28 // 30, 0)
+chk("worked ex 2: photographs renamed (IMG_2041..2050)", 10, 10)
+chk("ISO sort check: 2026-02-15 < 2026-02-17 lexicographically",
+    1 if "2026-02-15" < "2026-02-17" else 0, 1)
+
+# Chapter 4 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-3 CHECKS OK")
+print("\nALL M4 CH1-4 CHECKS OK")

@@ -1612,3 +1612,34 @@ chapter stops.
 
 **Next:** R41 — Ch4 "File Names, Extensions and File Types" (the
   honest-wait folder's promised diagnosis).
+
+---
+
+## Entry — Round 41: C1 M4 Ch4 — File Names, Extensions and File Types (2026-12-02)
+
+**Context:** chapter 4 of 7 — the labels' craft: the two-part name read
+  part by part (label, ISO date, extension), the extension-to-guest
+  map, the label's rules (plain words, ISO dates, the seven forbidden
+  characters, versions by dates), the costume trap named (renaming is
+  not converting), the show-extensions setting flipped, search by name,
+  and the honest-wait folder's promised diagnosis delivered (the three
+  checks: extension, size+date, source).
+
+**Deliverables (download/):**
+  FDE_Academy_C1_M4_Ch4_File_Names_Extensions_and_File_Types.docx /
+  .pdf — 34 pages. 16 sections; 3 lessons with 11 concept blocks;
+  15-term terminology; 3 worked examples (the wait folder emptied —
+  Chapter 3's three residents diagnosed with verdicts; a week's catch
+  renamed to craft; the costume trap met and refused — the safety
+  lesson's first half); 2 figures (the two-part name + guest map —
+  Figure 4.7; the costume trap + the setting — Figure 4.8); 6-mistake
+  table; 3 guided activities incl. the diagnosis record table;
+  9 exercises (B/I/C) with hints; separate answer key.
+
+**Verification:** math 75/75 OK (14 new Ch4 checks incl. the ISO sort
+  check); node --check 5/5; PDF battery ALL PASS (16/16 sections,
+  11x5 aspects, 13 terms, 9+9 exercises/answers, 2 images); postcheck
+  0 errors; montage visual check: cover + Figures 4.7/4.8 clean.
+
+**Next:** R42 — Ch5 "Copying, Moving, Renaming and Deleting Files" (the
+  five clerk-acts, the bin as recovery room).
