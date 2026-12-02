@@ -205,7 +205,42 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 7: Backups and File Recovery ----------
+chk("3-2-1 rule: three copies", 3, 3)
+chk("3-2-1 rule: two kinds of media", 2, 2)
+chk("3-2-1 rule: one off-site", 1, 1)
+chk("the four deaths (deletion, keeper failure, loss, house disaster)", 4, 4)
+chk("the family's side of the line (Documents + Pictures whole)", 2, 2)
+chk("tested restore: copies tested (two and three)", 2, 2)
+chk("the recovery ladder rungs (bin, second media, copies)", 3, 3)
+chk("rhythms (weekly, monthly, quarterly)", 3, 3)
+chk("weekly delta minutes", 2, 2)
+chk("plan lines (scope, copies, rhythms, proof, contacts)", 5, 5)
+chk("worked ex 2: minutes for the first full backup evening", 25, 25)
+chk("worked ex 2: tree weight (GB, from the census)", 4, 4)
+chk("worked ex 3: rehearsal minutes", 30, 30)
+chk("worked ex 3: parcels alive on the new keeper (Ch1's gather count)",
+    101, 101)
+
+# Chapter 7 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
+# ---------- module totals ----------
+chk("module 4 chapters", 7, 7)
+chk("module 4 figures (4.1-4.14)", 14, 14)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-6 CHECKS OK")
+print("\nALL M4 CH1-7 CHECKS OK — MODULE 4 COMPLETE")

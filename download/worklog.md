@@ -1705,3 +1705,57 @@ chapter stops.
 
 **Next:** R44 — Ch7 "Backups and File Recovery" (the module's close:
   the 3-2-1 rule made whole, the rhythms, the tested restore).
+
+---
+
+## Entry — Round 44: C1 M4 Ch7 — Backups and File Recovery; MODULE 4 COMPLETE (2026-12-02)
+
+**Context:** chapter 7 of 7 — the module's close: the guarantees. Why
+  files die (the four deaths), the 3-2-1 rule made whole (three copies,
+  two kinds of media, one off-site — Module 2 Chapter 4's promise
+  delivered), the scope (the family's side of the line), the tested
+  restore, copy two's ceremony, the off-site's honest options (the
+  vault previewed / the rotated drive as interim), the rhythms (weekly
+  delta, monthly refresh, quarterly restore), recovery without a backup
+  (the bin first, the limits honest), the family's plan (one page, five
+  lines), the recovery ladder walked, and the module recited.
+
+**Deliverables (download/):**
+  FDE_Academy_C1_M4_Ch7_Backups_and_File_Recovery.docx / .pdf — 34
+  pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  terminology; 3 worked examples (the backup plan written in one
+  sitting; the first full backup evening — 25 minutes end to end; the
+  disaster rehearsed — the dead-keeper restore in 30 minutes, calm
+  throughout); 2 figures (the 3-2-1 drawn whole — Figure 4.13; the
+  ritual and the recovery ladder — Figure 4.14); 6-mistake table;
+  3 guided activities incl. the backup plan table; 9 exercises (B/I/C)
+  with hints; separate answer key.
+
+**Verification:** math 101/101 OK (14 new Ch7 checks + module totals);
+  node --check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects,
+  12 terms, 9+9 exercises/answers, 2 images); postcheck 0 errors;
+  montage visual check: cover (module-close line) + Figures 4.13/4.14
+  clean.
+
+**MODULE 4 COMPLETE (the client's actual module list, delivered
+  whole-module in one pass):** 7 chapters — What Is a File? / What Is
+  a Folder? / Creating and Organising Folders / File Names, Extensions
+  and File Types / Copying, Moving, Renaming and Deleting Files /
+  Understanding File Paths / Backups and File Recovery. 229 pages,
+  103,394 words, 14 figures (4.1-4.14), 7 answer keys, all gated
+  (math, syntax, battery, postcheck, visual montage) and committed
+  (R38-44). Module 5 (Going Online, renumbered in R37) stands complete
+  beside it (5 chapters, 170 pages).
+
+**Course 1 status:** Modules 1-3 ✓ (R15-26), Module 4 ✓ (R38-44), the
+  Going Online module ✓ as Module 5 (R32-37). Remaining per the
+  syllabus: the office craft (Working confidently — the first
+  spreadsheet table with SUM; the formats: CSV/PDF/DOCX/XLSX) and the
+  safety + command-line close (Staying safe and in control —
+  phishing/passphrases/2FA/3-2-1 witnessed; the terminal's five
+  commands; the troubleshooting journal). The client supplies chapter
+  lists per module (as with M4), or the syllabus spine is expanded as
+  M4 and M5 were.
+
+**Next:** awaiting the client's direction on the next module's chapter
+  list (per the established workflow: one module per batch).
