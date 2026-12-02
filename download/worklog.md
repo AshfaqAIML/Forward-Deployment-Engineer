@@ -1424,3 +1424,63 @@ chapter stops.
   — the syllabus's Lessons 13-14: the cloud honestly named, sync's
   sharp edge, the permission doors, version history — and the module's
   close.
+
+---
+
+## Entry — Round 36: C1 M4 Chapter 5 — Cloud Storage and Working Together Online; MODULE 4 COMPLETE (2026-12-02)
+
+**Context:** Module 4 chapter 5 of 5 — the module closes with the
+  keeping and the sharing (syllabus chapter 5 "Your files, everywhere",
+  Lessons 13-14; the syllabus's three special-attention notes used as
+  design constraints: sync deletes as well as saves, 'anyone with the
+  link' is a door with no lock, the cloud is someone else's computer
+  taught as a fact to act on). Whole-module batch (R32-36) delivered
+  in one pass per the client's workflow.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M4_Ch5_Cloud_Storage_and_Working_Together_Online
+  .docx / .pdf — 34 pages, ~15,700 words. 16 sections; 3 lessons (L1
+  the vault: the cloud honestly named, upload/download as copying,
+  sync with the sharp edge drilled safely, the trade and the 3-2-1
+  rule unretired, Figure 4.9; L2 the doors: view/comment/edit walked
+  with a real document, share links and the unlocked gate, the privacy
+  of the shelf, Figure 4.10; L3 working together — comments,
+  suggestion mode, version history, two people in one document — and
+  the module's close: the five chapters recited as one story) with 11
+  concept blocks; 15-term terminology; 3 worked examples (the
+  two-machine walk in six steps — the syllabus's activity performed;
+  the permission doors walked and checked from the other side; break
+  it then restore it — the time-machine drill); 6-mistake table;
+  3 guided activities incl. the two-machine journal, the sharing
+  record table, and the collaboration round; 9 exercises (B/I/C) with
+  hints; separate answer key.
+
+**Incidents:** first battery run failed on aspect counts (12 concept
+  blocks — Lesson 3 had 4; the house pattern is 4+4+3=11): Comments and
+  Suggestion mode merged into one block ("improving the work without
+  destroying it"), rebuilt, battery re-run — second-build pass. No
+  figure incidents (the R33/R34 lessons held: figure blocks written in
+  from the start, pre-run overlap checks).
+
+**Verification:** math 94/94 OK (15 new Ch5 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  (line-spacing warning only); structural visual check: cover complete
+  (module-close line), Figures 4.9/4.10 clean.
+
+**Module 4 complete:** 5 chapters, 10 figures (4.1-4.10), 170 pages of
+  textbook (~79,000 words), all gated and committed (R32-36). Module
+  structure derived from the approved Round-14 syllabus (Module 2
+  "Going online", lessons 10-14) per the client's continue instruction;
+  chapter titles: What Is the Internet? / Browsers, Websites, and
+  Search Engines / Reading Web Addresses and Judging Trust / Email That
+  Gets Read / Cloud Storage and Working Together Online.
+
+**Next:** per the approved syllabus, the remaining Course 1 content is
+  the office craft (syllabus module 3 "Working confidently" — the first
+  spreadsheet table with SUM, and the formats: CSV/PDF/DOCX/XLSX) and
+  the safety + command-line close (syllabus module 4 "Staying safe and
+  in control" — phishing/passphrases/2FA/3-2-1 practised; the terminal's
+  five commands; the troubleshooting journal). The client may supply
+  their own chapter lists for these (as with M1-M3), or the syllabus
+  spine can be expanded as M4 was. Awaiting the client's direction.
