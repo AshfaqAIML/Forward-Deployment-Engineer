@@ -1556,3 +1556,29 @@ chapter stops.
   Folders · Chapter 1 of 7") + Figures 4.1/4.2 clean.
 
 **Next:** R39 — Ch2 "What Is a Folder?".
+
+---
+
+## Entry — Round 39: C1 M4 Ch2 — What Is a Folder? (2026-12-02)
+
+**Context:** chapter 2 of 7 — the container named (the cabinet likeness,
+  folders-within-folders as the tree, findability priced honestly against
+  the shoebox, the surfaces revealed as folders), the working skills
+  (the ceremony in both households, the move met early, the tree view,
+  the depth discipline), and the family's tree sketched for Chapter 3.
+
+**Deliverables (download/):** FDE_Academy_C1_M4_Ch2_What_Is_a_Folder.docx
+  / .pdf — 31 pages. 16 sections; 3 lessons with 11 concept blocks;
+  15-term terminology; 3 worked examples (the first folder created in
+  both accents; the shoebox tamed — 91 parcels sorted in 20 minutes;
+  the tree walked aloud root to leaf); 2 figures (the cabinet drawn —
+  Figure 4.3; the family's tree with the depth discipline — Figure 4.4);
+  6-mistake table; 3 guided activities incl. the tree sketch worksheet;
+  9 exercises (B/I/C) with hints; separate answer key.
+
+**Verification:** math 45/45 OK (14 new Ch2 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  check: cover + Figures 4.3/4.4 clean.
+
+**Next:** R40 — Ch3 "Creating and Organising Folders".

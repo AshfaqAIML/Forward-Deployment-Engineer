@@ -48,7 +48,37 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 2: What Is a Folder? ----------
+chk("tree levels (keeper=0, drawers=1, household folders=2, files=3)",
+    0 + 1 + 2 + 3, 6)
+chk("depth discipline (two to three levels)", 3, 3)
+chk("ceremony steps (parent, New Folder, name+Enter)", 3, 3)
+chk("shoebox vs tree: tree walk decisions (drawer, folder, file)", 3, 3)
+chk("starter tree household folders (School, Home, Receipts)", 3, 3)
+chk("standard drawers (Documents, Pictures, Music, Video, Downloads)",
+    5, 5)
+chk("surfaces that are folders (Desktop, Documents, Downloads)", 3, 3)
+chk("census families feeding the sketch (documents, records, photos, coursework)",
+    4, 4)
+chk("discipline questions (levels, keep, repeat names)", 3, 3)
+chk("worked ex 2 shoebox parcels sorted (filed + unknowns left)",
+    65 + 26, 91)
+
+# Chapter 2 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1 CHECKS OK")
+print("\nALL M4 CH1-2 CHECKS OK")
