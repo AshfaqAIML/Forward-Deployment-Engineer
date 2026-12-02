@@ -1296,3 +1296,45 @@ chapter stops.
 **Next:** M4 Ch2 "Browsers, Websites, and Search Engines" (Round 33) —
   the syllabus's Lesson 11 first half: the window/shop/city trio
   separated three times, browser furniture, address bar vs search box.
+
+---
+
+## Entry — Round 33: C1 M4 Chapter 2 — Browsers, Websites, and Search Engines (2026-12-02)
+
+**Context:** Module 4 chapter 2 of 5 — the window on the town (syllabus
+  Lesson 11 first half + the browser/search-engine/internet separation
+  taught three times, per the syllabus's special-attention note).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M4_Ch2_Browsers_Websites_and_Search_Engines.docx /
+  .pdf — 33 pages, 15,169 words. 16 sections; 3 lessons (L1 the window:
+  the browser as a program/guest, the trio separated three times —
+  diagnosis, typing, trust — and the furniture named (tabs, history,
+  bookmarks), Figure 4.3; L2 finding: the two bars (the most confused
+  pair), the results page read honestly (sponsored = rent), the
+  search-word recipe, the walked search, Figure 4.4; L3 making the
+  browser yours: the FDE shelf, tab and history rules, and the
+  comparison habit begun) with 11 concept blocks; 15-term terminology;
+  3 worked examples (one website reached three ways; the results page
+  read honestly; the lost page rescued and shelved); 6-mistake table;
+  3 guided activities incl. the three-doors walk, the results-page
+  audit, and the browser census table; 9 exercises (B/I/C) with hints;
+  separate answer key.
+
+**Incidents:** first build was 47 KB — the lesson figure blocks had
+  been omitted (the exact R29 incident pattern); added figure blocks to
+  lessons 1-2 and rebuilt (453 KB). Visual check then found overlapping
+  text in Figure 4.3 (the box() helper's title drawn under custom text)
+  and a dashed box crossing its caption lines in Figure 4.4; both fixed
+  in the figures script, figures regenerated, docx rebuilt, battery
+  re-run — second-build pass on every gate.
+
+**Verification:** math 45/45 OK (17 new Ch2 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 10 terms checked,
+  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  (line-spacing warning only); structural visual check: cover complete,
+  Figures 4.3/4.4 clean after fix, comparison/audit text verified.
+
+**Next:** M4 Ch3 "Reading Web Addresses and Judging Trust" (Round 34) —
+  the syllabus's Lesson 11 second half: URLs part by part, the padlock's
+  honest meaning, lookalike domains, and the trust checklist.
