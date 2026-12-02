@@ -1484,3 +1484,48 @@ chapter stops.
   five commands; the troubleshooting journal). The client may supply
   their own chapter lists for these (as with M1-M3), or the syllabus
   spine can be expanded as M4 was. Awaiting the client's direction.
+
+---
+
+## Entry — Round 37: RENUMBERING — the Going Online module becomes Module 5; the client's actual Module 4 is "Working with Files and Folders" (2026-12-02)
+
+**Context:** the client supplied the actual module list: Module 4 —
+  Working with Files and Folders, 7 chapters (What Is a File? / What Is
+  a Folder? / Creating and Organising Folders / File Names, Extensions
+  and File Types / Copying, Moving, Renaming and Deleting Files /
+  Understanding File Paths / Backups and File Recovery), and directed
+  that the previously written Going Online module be renumbered to
+  Module 5. R37 executes the rename; R38-44 write the new Module 4
+  (whole-module batch, per the established workflow).
+
+**Rename (mechanical, verified):**
+- scripts/rename_m4_to_m5.sh — data files lit1_m4_ch{1-5}_content_*.js
+  → lit1_m5_*; figure scripts and assets (PNGs + manifests) m4 → m5;
+  math check → scripts/lit1_m5_math_check.py; deliverables renamed to
+  FDE_Academy_C1_M5_Ch*.docx/.pdf.
+- In-content: moduleNo 4→5; "Module 4 — Going Online" → "Module 5 —
+  Going Online" (module field, cover meta, header line); figure numbers
+  Figure 4.1-4.10 → Figure 5.1-5.10 (captions, visual intros, figure
+  blocks); figure file refs lit1_m4_ch → lit1_m5_ch (caught by the
+  build's manifest lookup when first missed); Ch1's cover builds-on
+  now "Modules 1-4 — the machine, its parts, its software, and its
+  files"; the FDE bookmark now "Academy — Module 5 lessons"; downloads
+  folder and files/extensions cross-refs now point to Module 4 (the
+  new files module); all forward references to the office-craft module
+  made numberless ("the office-craft module that follows") since the
+  client's numbering beyond Module 5 is not yet known.
+- Protected references verified intact: "Module 2 Chapter 4's 3-2-1
+  rule" unchanged; Module 1's memory-model and cabinet-metaphor refs
+  unchanged.
+
+**Verification:** all 5 chapters rebuilt (generator reads lit1_m5
+  manifests via moduleNo=5), TOC placeholders re-inserted (50 headings
+  each), postcheck 0 errors each (line-spacing warning only), PDF
+  batteries ALL PASS ×5 (16/16 sections, 11x5 aspects, Figure 5.x
+  refs found, cover fields "Module 5 — Going Online"), math check
+  renamed and passing, cover montage visually verified (one sheet, all
+  five covers correct).
+
+**Next:** R38-44 — the client's actual Module 4 "Working with Files
+  and Folders": 7 chapters, whole-module batch. Figures 4.1-4.14
+  (the m4 namespace is free again), new scripts/lit1_m4_math_check.py.

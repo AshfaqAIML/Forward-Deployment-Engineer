@@ -1,0 +1,59 @@
+// Course 1 (lit1) — Module 5 Chapter 1 content, part D: visual learning,
+// practical application, common mistakes, guided practice.
+
+module.exports = {
+
+  visual: {
+    intro: "Two pictures carry the chapter, and together they are the module's map. The first is the town itself — many complete computers joined by roads, sorting offices passing numbered letters, shops answering requests, and the ownership line drawn honestly under everything: nobody owns the whole. The second is one page's journey, station by station — the request out, the answer back in numbered pieces, the assembly in order — with the half-load moment drawn as the honest gap it is. Every incident this module will ever diagnose lives somewhere on these two drawings.",
+    figures: [
+      { number: "Figure 5.1", ref: "Lesson 1", note: "The internet, drawn: houses (complete machines), shops (servers, orange), sorting offices (routers reading only addresses), roads (cables and radios), and one page cut into numbered pieces taking different routes — with the three facts beneath: many keepers, one shared language, one paid driveway. The picture is the module's map-cover; every later chapter sits somewhere on it." },
+      { number: "Figure 5.2", ref: "Lesson 2", note: "A page's journey: the five stations (you ask, it travels, the shop answers, the pieces return, the window assembles), the illustrative arithmetic of the cutting (3,000 KB into 100 pieces of about 30 KB), and the half-load moment — pieces 87-100 still travelling, the window showing what it has, the machine not broken. The diagnosis card for every 'the page looks broken' moment." },
+    ],
+    tables: [
+      "One table supports this chapter: the isolation table in Guided practice (what I saw / the test I ran / what the test told me / what I did next) — the four-places diagnosis as a standing worksheet, kept beside the household's notebook the way the quarterly-hour table was kept beside the receipts.",
+    ],
+  },
+
+  practical: [
+    "Narrate one real page load this week, with the book closed and the five stations named: the ask (with the address-book translation said aloud), the travel, the shop's answer, the pieces' return, the assembly. The narration is the model's proof; a family member who can narrate the journey owns it for life.",
+    "Run the half-load procedure on the next real one: breathe, refresh once, then — only if it recurs — the isolation test (another page, another device). Refuse the dozen-refresh panic by name: each refresh sends fresh letters down a busy road. One calm procedure, and the symptom stops costing evenings.",
+    "Write the driveway record on the family's support card, as its last lines: the ISP's name, the box's location, and the box ritual's four steps (lights, thirty seconds unplugged, two minutes' wait, the useful sentence on the call). The record turns the next dead-road evening from a mystery into a checklist.",
+    "Sort one evening's traffic by service, aloud: the film (a wide, steady lane), the messages (brief lanes), the backup (patient heavy cargo), the pages (brief lanes waiting on shops). When one service suffers while another works, say why — different needs, same roads — before anyone says 'the internet is broken'.",
+    "Practise the sentence that keeps the model honest, on every slowdown: 'slow where?' Four places — machine, driveway, roads, shop — and one test for each, in cost order. The family that asks 'slow where?' never buys the wrong remedy: not the unneeded wider plan, not the third machine restart, not the blame aimed at a busy shop's counter.",
+  ],
+
+  mistakes: [
+    { mistake: "Believing the internet is one big computer somewhere — a place, a cloud-mist, a company's machine.", why: "The private picture matters because it fails silently at every real question: where does a page come from? (a mist cannot say; a giant machine says wrongly). It also makes outages personal — 'the internet is down' sounds like one thing broke somewhere — and it makes trust vague, because if the internet is one thing, maybe someone checks it. The town picture answers all three: pages come from shops, outages are stretches, and nobody checks anything for you.", fix: "Say the honest sentence until it is reflex: the internet is many separate computers, connected by cables and radios, agreeing to one shared language. Then place any confusion on the town map — house, shop, road, sorting office, driveway — and the vague becomes local, checkable, and small." },
+    { mistake: "Calling the browser 'the internet' — the window mistaken for the city.", why: "The app is what the family sees, so the app collects the name: 'the internet is slow', 'the internet crashed' — when the window closed, or the page's shop was busy. The conflation has real costs: it hides the services (email and the cloud are not 'the browser'), it mislocates every fault (a crashed window is not a broken road), and it makes Chapter 2's browser skills feel like 'learning the internet' rather than learning one window onto it.", fix: "Keep the trio separate from today: the internet is the roads; the browser is a program — the family's correspondent — that writes letters and shows pages; the search engine (Chapter 2) is a service that helps you find shops. Three words, three things; the module's next chapter makes the separation permanent." },
+    { mistake: "Reading a half-loaded page as a broken machine — and acting on the reading.", why: "The panic response costs real evenings: a dozen refreshes (each one adding letters to a busy road), a machine restart for a page that was one second from finishing, sometimes a call to the family expert about 'the computer breaking'. The honest reading — pieces still travelling, window showing what it has — costs nothing and is usually true.", fix: "The procedure, as reflex: breathe (one to three seconds — most gaps fill themselves), refresh once (a polite re-ask), then test only if it recurs (another page, another device). And write the notebook line: the month's half-loads cluster at dinnertime, which is traffic, not decline." },
+    { mistake: "Treating more signal bars as faster roads.", why: "The bars measure the radio's link to the box — the last few metres, not the roads. Full bars on a driveway the whole family is sharing at dinnertime still means a slow page; one bar beside the box can still beat four bars through two walls. The beginner who optimises bars optimises the shortest, least-often-guilty stretch of the journey.", fix: "Read the bars as what they are (radio link to the box — distance and walls), and diagnose speed with the four-places test instead: machine (census), shop (another site), driveway (pause the heavy users), roads beyond (every device, everywhere slow). The test finds the guilty stretch; the bars only find the walls." },
+    { mistake: "Calling the wifi 'the internet' — the last few metres mistaken for the roads.", why: "The confusion reverses the diagnosis: 'the wifi is bad' gets the blame for a busy shop's counter, and 'the internet is down' gets blamed on a radio that is working fine. It also hides the real near-failure — the box — which is neither the wifi's nor the internet's fault, and which the family never restarts because it is inside neither category.", fix: "Name the three parts of your side: the device's radio (the last few metres), the box (the house's sorting office), and the driveway's road beyond (the ISP's stretch). 'Slow' gets the four-places test; 'dead' gets the box ritual — lights, thirty seconds, two minutes, the useful sentence. Wifi is one suspect, never the whole case." },
+    { mistake: "Refreshing a stalled page a dozen times in a row.", why: "Each refresh is a fresh request letter with a fresh delivery of pieces — so the twelfth refresh is twelve catalogues ordered because the first was late: every one competing for the same busy road, making the congestion that caused the stall measurably worse. The habit also trains the wrong reflex: more panic, faster clicking, and the belief that persistence-with-force is a computer skill.", fix: "The chapter's rule, kept as a family rule: breathe, refresh once, then test. One polite re-ask is a request; twelve is a jam. If one refresh does not clear it, the isolation test names the guilty place — and the remedy (wait, pause the film, restart the box) is chosen by evidence, not by clicking harder." },
+  ],
+
+  guided: [
+    {
+      title: "Activity 1 — The page-journey journal (20 minutes)",
+      text: "Pick one real page you will open tonight anyway. Before clicking, say aloud what is about to happen, station by station (the ask — including the address-book translation; the travel; the shop's answer; the pieces' return; the assembly). Then click, and watch with the narration in mind: does the page appear in stages (pieces assembling)? did anything half-load? how long did the whole journey take — one second, three? Afterwards, write the journal entry as the notebook keeps it: the page, the time, the journey's five stations as you experienced them, and one sentence on what the narration changed about how the load felt. The exercise is done when the narration matches the experience — the moment the model stops being a drawing and becomes what you see.",
+    },
+    {
+      title: "Activity 2 — The driveway record and the box ritual, rehearsed (15 minutes)",
+      text: "Build the family's driveway record: find the box (photograph it if that helps the record), note its lights' normal state (which are steady, which flicker), and write the ISP's name on the support card's last lines. Then rehearse the ritual without pulling the plug: say the four steps in order (read the lights; unplug; count thirty; wait two to three minutes) and the useful sentence ('the box has power, the lights are steady, and the road is still not answering'). Finish with the isolation test's first move, rehearsed on a live page: load a known-fast site and observe it fly — the reference point the next slow evening will be measured against. The activity is done when the record is on the card and every family member can say the ritual's first three steps unprompted.",
+    },
+    {
+      title: "Activity 3 — The isolation table, filled from a real evening (25 minutes, at the next slowdown)",
+      text: "At the next real slowdown — there will be one within the week — run the four-places test and record it as you go. The table below is the worksheet: fill each row in order, cheapest test first, and stop at the row that finds the guilty place (later rows honestly marked 'not needed — verdict found'). Keep the finished table beside the household's notebook; it is the chapter's standing form, the way the quarterly-hour table was the last module's.",
+      tableNote: "Table 1 — My isolation table (filled at the next slowdown)",
+      headers: ["What I saw", "The test I ran", "What the test told me", "What I did next"],
+      widths: [24, 26, 26, 24],
+      rows: [
+        ["(the symptom, plainly)", "machine census: is the desk crowded?", "(innocent / guilty)", "(census result's remedy)"],
+        ["", "another site: does a known-fast site fly?", "(shop busy / roads fine or crowded)", "(wait, or come back)"],
+        ["", "pause the film/backup: does the page recover?", "(driveway was crowded / not the driveway)", "(sequence the heavy users)"],
+        ["", "every device, everywhere slow?", "(outside the walls)", "(box ritual, then the ISP call)"],
+      ],
+      tableAfter: "Read the finished table as the evening's receipt: the four places checked in cost order, the guilty one named, the remedy chosen by evidence. The bottom line, written after the table: 'what was actually slow' in one sentence — shop, driveway, roads, or machine — because the sentence, said a few times, becomes the family's new reflex: 'slow where?' before anyone touches a restart button.",
+    },
+  ],
+
+};
