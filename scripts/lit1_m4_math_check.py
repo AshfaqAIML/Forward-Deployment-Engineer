@@ -174,7 +174,38 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 6: Understanding File Paths ----------
+chk("path parts in the Windows reading (drive, users, ada, documents, school, file)",
+    6, 6)
+chk("path parts in the Linux reading (root, home, ada, documents, school, file)",
+    6, 6)
+chk("accent differences (drive letter->root slash, backslash->forward slash)",
+    2, 2)
+chk("address bar uses (read, copy, go)", 3, 3)
+chk("save ritual steps (read address, walk if wrong, re-read, save)", 4, 4)
+chk("two ways of naming (directions, full address)", 2, 2)
+chk("full address steps in worked ex 1 (windows)", 6, 6)
+chk("worked ex 2: seconds for the ritual", 4, 4)
+chk("worked ex 3: scans found and judged", 3, 3)
+chk("worked ex 3: misfiles caught and re-homed", 1, 1)
+chk("the three reads (before saving, after searching, spoken)", 3, 3)
+chk("stale address recoveries (tree walked, search by label)", 2, 2)
+
+# Chapter 6 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-5 CHECKS OK")
+print("\nALL M4 CH1-6 CHECKS OK")

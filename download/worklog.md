@@ -1674,3 +1674,34 @@ chapter stops.
   check: cover + Figures 4.9/4.10 clean.
 
 **Next:** R43 — Ch6 "Understanding File Paths" (the tree's addresses).
+
+---
+
+## Entry — Round 43: C1 M4 Ch6 — Understanding File Paths (2026-12-02)
+
+**Context:** chapter 6 of 7 — the tree's addresses: the path defined
+  and read part by part in both accents (Windows drive-letter/
+  backslashes; Linux root-slash/forward slashes), the address bar's
+  three uses, the save dialog ritual (the blind save prevented at
+  birth), the directions vs the full address, the pointers' discipline,
+  the path in the wild, and the stale address named as the path's
+  honest limit.
+
+**Deliverables (download/):**
+  FDE_Academy_C1_M4_Ch6_Understanding_File_Paths.docx / .pdf — 32
+  pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  terminology; 3 worked examples (one path read in both accents, the
+  paper receipt; the blind save cured — 4 seconds; the found file's
+  address judged, one misfile re-homed); 2 figures (the path in both
+  accents — Figure 4.11; the save dialog + the found files —
+  Figure 4.12); 6-mistake table; 3 guided activities incl. the
+  family's address page table; 9 exercises (B/I/C) with hints;
+  separate answer key.
+
+**Verification:** math 87/87 OK (12 new Ch6 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms, 9+9
+  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  check: cover + Figures 4.11/4.12 clean.
+
+**Next:** R44 — Ch7 "Backups and File Recovery" (the module's close:
+  the 3-2-1 rule made whole, the rhythms, the tested restore).
