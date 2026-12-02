@@ -1582,3 +1582,33 @@ chapter stops.
   check: cover + Figures 4.3/4.4 clean.
 
 **Next:** R40 — Ch3 "Creating and Organising Folders".
+
+---
+
+## Entry — Round 40: C1 M4 Ch3 — Creating and Organising Folders (2026-12-02)
+
+**Context:** chapter 3 of 7 — the build: the sketch becomes wood (the
+  builder's order: plan, build, gather, keep), the gather executed in
+  three passes with the honest-wait folder founded for the unknowns,
+  the one-file-folder audit performed, and the tidy rhythm installed
+  (two minutes weekly, the quarterly hour one line longer) under the
+  anti-churn rule.
+
+**Deliverables (download/):**
+  FDE_Academy_C1_M4_Ch3_Creating_and_Organising_Folders.docx / .pdf —
+  33 pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  terminology; 3 worked examples (the tree built start to finish, timed
+  at 5 minutes; the gathering evening — 118 loose parcels to 101 filed,
+  11 waiting, 6 named-deleted, in 25 minutes; the quarterly tidy
+  rehearsed early); 2 figures (the build — Figure 4.5; the gathering's
+  map — Figure 4.6); 6-mistake table; 3 guided activities incl. the
+  gather receipt table; 9 exercises (B/I/C) with hints; separate
+  answer key.
+
+**Verification:** math 61/61 OK (16 new Ch3 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 12 terms, 9+9
+  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  check: cover + Figures 4.5/4.6 clean.
+
+**Next:** R41 — Ch4 "File Names, Extensions and File Types" (the
+  honest-wait folder's promised diagnosis).

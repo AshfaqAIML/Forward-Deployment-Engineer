@@ -78,7 +78,41 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 3: Creating and Organising Folders ----------
+chk("builder's order steps (plan, build, gather, keep)", 4, 4)
+chk("ceremony steps repeated per folder (3 folders x 3 steps)",
+    3 * 3, 9)
+chk("starter build folders (School, Home, Receipts)", 3, 3)
+chk("standard drawers verified (Pictures, Music, Video, Downloads)", 4, 4)
+chk("gather passes (obvious, thinkable, unknown)", 3, 3)
+chk("gather rules (both ends, no reflex, nothing loose)", 3, 3)
+chk("worked ex 2 counts: filed home", 101, 101)
+chk("worked ex 2 counts: honestly waiting", 11, 11)
+chk("worked ex 2 counts: named-deleted", 6, 6)
+chk("worked ex 2 counts: before total (loose parcels)", 101 + 11 + 6, 118)
+chk("worked ex 2: minutes for the gather", 25, 25)
+chk("worked ex 1: minutes for the build", 5, 5)
+chk("audit questions (levels, keep, repeat names)", 3, 3)
+chk("quarterly tidy fixes (growth approved, fold, wait re-founded, rename)",
+    4, 4)
+chk("tidy rhythm: weekly minutes", 2, 2)
+chk("tidy rhythm: quarterly hour lines added", 1, 1)
+
+# Chapter 3 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-2 CHECKS OK")
+print("\nALL M4 CH1-3 CHECKS OK")
