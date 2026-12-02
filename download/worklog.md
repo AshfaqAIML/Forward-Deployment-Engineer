@@ -1381,3 +1381,46 @@ chapter stops.
 **Next:** M4 Ch4 "Email That Gets Read" (Round 35) — the syllabus's
   Lesson 12: subjects that earn their opening, bodies with one job,
   attachments sent deliberately, and the rules of tone.
+
+---
+
+## Entry — Round 35: C1 M4 Chapter 4 — Email That Gets Read (2026-12-02)
+
+**Context:** Module 4 chapter 4 of 5 — the writing half of the family's
+  online voice (syllabus Lesson 12: meaningful subjects, clear bodies,
+  correct attachments, the rules of tone; receiving-side refusal in
+  working clothes, full anatomy explicitly left to the safety module).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M4_Ch4_Email_That_Gets_Read.docx / .pdf — 33 pages,
+  ~15,600 words. 16 sections; 3 lessons (L1 the anatomy: the subject as
+  the envelope's label, the corridor rule (To/Cc/reply-all), the
+  one-job body with the ask in its first two lines, the greet-and-sign,
+  the tone rules and the hot-letter law, Figure 4.7; L2 the parcel
+  discipline both directions: what an attachment honestly is, the
+  sender's three checks, the receiver's regard procedure, and the
+  big-file rule (attach documents, share links for heavies — pointing
+  at Chapter 5's vault), Figure 4.8; L3 the inbox in the wild: the
+  five-minute desk routine, the uninvited piles sorted, and the
+  module's road — the voice whole, one skill left) with 11 concept
+  blocks; 15-term terminology; 3 worked examples (one email written
+  deliberately, old-vs-new side by side; the attachment round trip
+  verified including the sent-folder check; the suspicious email
+  refused at the door with Chapter 3's checklist); 6-mistake table;
+  3 guided activities incl. the letter written by the book, the parcel
+  round trip, and the inbox census table; 9 exercises (B/I/C) with
+  hints; separate answer key.
+
+**Incidents:** none — first-build pass on every gate (the R33/R34
+  patterns applied throughout).
+
+**Verification:** math 79/79 OK (16 new Ch4 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  (line-spacing warning only); structural visual check: cover complete,
+  Figures 4.7/4.8 clean (no overlaps), exercise pages verified.
+
+**Next:** M4 Ch5 "Cloud Storage and Working Together Online" (Round 36)
+  — the syllabus's Lessons 13-14: the cloud honestly named, sync's
+  sharp edge, the permission doors, version history — and the module's
+  close.
