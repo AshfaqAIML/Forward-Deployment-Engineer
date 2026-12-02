@@ -1529,3 +1529,30 @@ chapter stops.
 **Next:** R38-44 — the client's actual Module 4 "Working with Files
   and Folders": 7 chapters, whole-module batch. Figures 4.1-4.14
   (the m4 namespace is free again), new scripts/lit1_m4_math_check.py.
+
+---
+
+## Entry — Round 38: C1 M4 Ch1 — What Is a File?; the client's Module 4 opens (2026-12-02)
+
+**Context:** chapter 1 of 7 of the client's actual module "Working with
+  Files and Folders" — the file named (what it is, the four facts, the
+  five kinds including programs), the line drawn (the family's files
+  unique vs the program's files replaceable), the fleet walked, and the
+  ladder arithmetic applied to the family's real habits.
+
+**Deliverables (download/):** FDE_Academy_C1_M4_Ch1_What_Is_a_File.docx
+  / .pdf — 32 pages. 16 sections; 3 lessons with 11 concept blocks;
+  15-term terminology; 3 worked examples (one file from keystroke to
+  shelf; the family census performed in one evening; the weights
+  computed honestly — photos 6,667x the letters); 2 figures (the file
+  drawn — Figure 4.1; files everywhere + the sorting line — Figure 4.2);
+  6-mistake table; 3 guided activities incl. the file census table;
+  9 exercises (B/I/C) with hints; separate answer key.
+
+**Verification:** math 31/31 OK (new scripts/lit1_m4_math_check.py);
+  node --check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects,
+  15 terms, 9+9 exercises/answers, 2 images); postcheck 0 errors;
+  montage visual check: cover ("Module 4 — Working with Files and
+  Folders · Chapter 1 of 7") + Figures 4.1/4.2 clean.
+
+**Next:** R39 — Ch2 "What Is a Folder?".

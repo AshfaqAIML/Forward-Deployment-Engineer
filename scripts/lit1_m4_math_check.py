@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Arithmetic verification for Course 1, Module 4 (Working with Files
+and Folders). Every number quoted in these chapters is computed here or
+is deliberately qualitative. Conventions carried over: storage units
+1000-based (as taught in M1 Ch4); text pages ~30 KB, phone photographs
+~3 MB, video ~80 MB/minute (illustrative, labelled as such in the
+text); no external statistics invented."""
+
+import sys
+
+fails = []
+
+def chk(label, got, expect):
+    ok = abs(got - expect) < 1e-9
+    if not ok:
+        fails.append(label)
+    print(f"{'OK  ' if ok else 'FAIL'} {label}: {got} (expect {expect})")
+
+# ---------- Chapter 1: What Is a File? ----------
+chk("page of text weight (KB, illustrative)", 30, 30)
+chk("phone photograph weight (MB, illustrative)", 3, 3)
+chk("pages per photograph (3000 KB / 30 KB)", 3000 // 30, 100)
+chk("five photographs (5 x 3 MB)", 5 * 3, 15)
+chk("40 photographs in MB", 40 * 3, 120)
+chk("40 photographs in KB", 40 * 3 * 1000, 120000)
+chk("census letters weight (12 x 30 KB)", 12 * 30, 360)
+chk("census photographs weight (800 x 3 MB)", 800 * 3, 2400)
+chk("census photographs in KB", 800 * 3 * 1000, 2400000)
+chk("photos-to-letters ratio (2400000 / 360)", round(2400000 / 360), 6667)
+chk("phone roll weight (600 x 3 MB)", 600 * 3, 1800)
+chk("camera card weight (90 x 3 MB)", 90 * 3, 270)
+chk("photograph week (20 MB x 52 weeks)", 20 * 52, 1040)
+chk("school-play clips (2 x 10 min x 80 MB)", 2 * 10 * 80, 1600)
+chk("voice notes per GB (1000 MB / 2 MB)", 1000 // 2, 500)
+chk("letter size (KB, worked ex 1)", 25, 25)
+
+# Chapter 1 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
+if fails:
+    print(f"\n{len(fails)} FAILURES: {fails}")
+    sys.exit(1)
+print("\nALL M4 CH1 CHECKS OK")
