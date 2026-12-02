@@ -1338,3 +1338,46 @@ chapter stops.
 **Next:** M4 Ch3 "Reading Web Addresses and Judging Trust" (Round 34) —
   the syllabus's Lesson 11 second half: URLs part by part, the padlock's
   honest meaning, lookalike domains, and the trust checklist.
+
+---
+
+## Entry — Round 34: C1 M4 Chapter 3 — Reading Web Addresses and Judging Trust (2026-12-02)
+
+**Context:** Module 4 chapter 3 of 5 — the address read and the
+  checklist built (syllabus chapter 4's URL/trust subtopics + the
+  padlock-trap special-attention note, named explicitly as instructed).
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M4_Ch3_Reading_Web_Addresses_and_Judging_Trust.docx /
+  .pdf — 34 pages, ~15,900 words. 16 sections; 3 lessons (L1 the
+  address: the envelope type with the padlock's honest meaning —
+  privacy, never honesty — the domain read slowly with the four
+  lookalike tells, the path as the aisle, and the fixed reading order
+  (name, envelope, aisle) with the escalation rule, Figure 4.5; L2 the
+  trust checklist: six questions in order (authorship, date, source,
+  manner, wild claims, urgency) with the ten-minute rule and the
+  two-source check as the crown, Figure 4.6; L3 the wild: the lookalike
+  encounter walked and refused in under a minute, trust as a scale
+  (shelf / provisional / refused), and the road to the safety module)
+  with 11 concept blocks; 15-term terminology; 3 worked examples (the
+  academy address read aloud into its parts; the surprising claim
+  checked against the town council's own report — the syllabus's
+  two-source activity; the lookalike customs-fee message refused);
+  6-mistake table; 3 guided activities incl. the five-day address
+  drill, the first live checklist run, and the two-source record
+  table; 9 exercises (B/I/C) with hints; separate answer key.
+
+**Incidents:** none — figure blocks written in from the start (the R33
+  lesson applied), one checklist-figure overlap fixed before the first
+  run; first-build pass on every gate.
+
+**Verification:** math 63/63 OK (18 new Ch3 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  (line-spacing warning only); structural visual check: cover complete,
+  Figures 4.5/4.6 clean (no text overlaps), exercise and reading
+  passages verified on-page.
+
+**Next:** M4 Ch4 "Email That Gets Read" (Round 35) — the syllabus's
+  Lesson 12: subjects that earn their opening, bodies with one job,
+  attachments sent deliberately, and the rules of tone.

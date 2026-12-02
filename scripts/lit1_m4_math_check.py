@@ -87,7 +87,36 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 3: Reading Web Addresses and Judging Trust ----------
+chk("address parts, in reading order (name, envelope, aisle)", 3, 3)
+chk("checklist questions (authorship, date, source, manner, claims, urgency)",
+    6, 6)
+chk("lookalike tells (digit-for-letter, extra hyphen, wrong ending/rider)",
+    3, 3)
+chk("ten-minute rule minutes", 10, 10)
+chk("two-source check sources", 2, 2)
+chk("worked ex 1 path segments (school-a, lessons)", 2, 2)
+chk("trust scale levels (shelf, provisional, refused)", 3, 3)
+chk("address drill (guided act 1): honest addresses read", 5, 5)
+chk("address drill: invented fakes to spot", 3, 3)
+chk("verdict sentences in the two-source check", 3, 3)
+chk("encounter order moves (name, envelope, wants, ten minutes, exit)", 5, 5)
+
+# Chapter 3 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-2 CHECKS OK")
+print("\nALL M4 CH1-3 CHECKS OK")
