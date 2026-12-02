@@ -1242,3 +1242,57 @@ chapter stops.
 **Next:** awaiting Module 4's chapter list from the client (to be
   provided whole-module, per the new workflow). No content will be
   authored until it arrives.
+
+---
+
+## Entry — Round 32: C1 M4 Chapter 1 — What Is the Internet?; MODULE 4 OPENS (2026-12-02)
+
+**Context:** Module 4 began without a client chapter list, per the client's
+  "continue, don't stop" instruction — but not by invention: the module is
+  derived from the approved Round-14 syllabus data spine
+  (scripts/curriculum_data/school_a_lit1_syllabus.js), whose Module 2
+  "Going online" (chapters 4-5, lessons 10-14) is the next content in the
+  course's dependency order (the safety module's lessons explicitly depend
+  on Lesson 11's address-reading). Textbook Module 4 "Going Online" = 5
+  chapters expanding lessons 10-14 (Lesson 11 split across two chapters);
+  syllabus topics, special-attention warnings, worked examples, and
+  terminology used as the authoritative source. Whole-module batch per the
+  client's workflow: all 5 chapters without per-chapter stops, quality and
+  quantity held at the M3 standard.
+
+**Deliverables (download/):**
+- FDE_Academy_C1_M4_Ch1_What_Is_the_Internet.docx / .pdf — 36 pages,
+  16,755 words. 16 PROMPT-4 sections; 3 lessons (L1 the town: the
+  one-honest-sentence definition, addresses and the internet's address
+  book, the agreed language, no single owner — with Figure 4.1, the
+  module's map-cover; L2 the page's journey: the customer and the shop,
+  packets with the 3,000 KB / 100 = 30 KB illustration, the half-load
+  diagnosed, the four places slowness lives — Figure 4.2; L3 one medium
+  many services, the driveway's three parts and the box ritual, and the
+  module's map) with 11 concept blocks; 15-term terminology; 3 worked
+  examples (the journey narrated end to end; the half-load diagnosed
+  calmly; the 'everything is slow' evening taken apart in cost order);
+  6-mistake table; 3 guided activities incl. the page-journey journal,
+  the driveway record, and the isolation table (Table 1, four rows);
+  9 exercises (B/I/C) with hints; separate answer key.
+
+**Process:** figures (scripts/lit1_m4_ch1_figures.py, PIL-verified
+  non-blank, manifest) → content parts a-e (same 16-section flow) →
+  math check (scripts/lit1_m4_math_check.py, new module file) →
+  generator (lit1_ch_textbook_docx.mjs, args: chNo + 5 data files) →
+  add_toc_placeholders (50 headings) → postcheck → PDF → battery.
+
+**Incidents:** one broken string in the figures script caught before
+  first run; no other incidents — first-build pass on every gate.
+
+**Verification:** math 28/28 OK; node --check 5/5; PDF battery ALL PASS
+  (16/16 sections, 11x5 aspects, 12 terms checked, 9+9 exercises/
+  answers, answer key last, 2 figures); postcheck 0 errors (line-spacing
+  warning only, same as R15-31); structural visual check: cover fields
+  complete (Module 4 — Going Online · Chapter 1 of 5), figures on
+  pages 9/15, figures table + isolation table clean, short tail page
+  (the M3 ending pattern).
+
+**Next:** M4 Ch2 "Browsers, Websites, and Search Engines" (Round 33) —
+  the syllabus's Lesson 11 first half: the window/shop/city trio
+  separated three times, browser furniture, address bar vs search box.
