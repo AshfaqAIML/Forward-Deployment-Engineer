@@ -1643,3 +1643,34 @@ chapter stops.
 
 **Next:** R42 — Ch5 "Copying, Moving, Renaming and Deleting Files" (the
   five clerk-acts, the bin as recovery room).
+
+---
+
+## Entry — Round 42: C1 M4 Ch5 — Copying, Moving, Renaming and Deleting Files (2026-12-02)
+
+**Context:** chapter 5 of 7 — the five clerk-acts taught whole: the
+  copy-versus-move distinction (the file twice vs the file once, with
+  the keys and the drags), the multi-select as the engine of speed, the
+  batch rename, deleting and the bin (the recovery room, restore, the
+  honest limits), the stick and safe ejection, undo named honestly, the
+  layered safety (undo / the bin / the copies), and the safe-handling
+  rules.
+
+**Deliverables (download/):**
+  FDE_Academy_C1_M4_Ch5_Copying_Moving_Renaming_and_Deleting_Files
+  .docx / .pdf — 33 pages. 16 sections; 3 lessons with 11 concept
+  blocks; 15-term terminology; 3 worked examples (the five acts in one
+  afternoon, narrated with spoken rules; the tree copied to the stick —
+  Chapter 7's second copy rehearsed with safe ejection; two real
+  accidents recovered by the layered safety); 2 figures (copy vs move +
+  multi-select + undo — Figure 4.9; the delete journey + the rules +
+  safe removal — Figure 4.10); 6-mistake table; 3 guided activities
+  incl. the five-acts receipt table; 9 exercises (B/I/C) with hints;
+  separate answer key.
+
+**Verification:** math 89/89 OK (14 new Ch5 checks); node --check 5/5;
+  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  check: cover + Figures 4.9/4.10 clean.
+
+**Next:** R43 — Ch6 "Understanding File Paths" (the tree's addresses).

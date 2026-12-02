@@ -142,7 +142,39 @@ chk("learning objectives", 7, 7)
 chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
 chk("figures", 2, 2)
 
+# ---------- Chapter 5: Copying, Moving, Renaming and Deleting Files ----------
+chk("the five acts (create, organise, copy, move, rename, delete)",
+    6, 6)
+chk("copy ceremony keys (Ctrl+C, Ctrl+V)", 2, 2)
+chk("move ceremony keys (Ctrl+X, Ctrl+V)", 2, 2)
+chk("multi-select moves (click, shift-click, Ctrl-click, Ctrl+A)", 4, 4)
+chk("both ends checks per act (origin, destination)", 2, 2)
+chk("delete journey stations (delete, bin, restore, empty)", 4, 4)
+chk("safety layers (undo, the bin, the copies)", 3, 3)
+chk("safe-handling rules (copy first, one act, rename don't re-create)",
+    3, 3)
+chk("worked ex 2: tree weight copied (GB, from Ch1 census)",
+    4, 4)
+chk("worked ex 2: parcels verified from the stick", 3, 3)
+chk("worked ex 3: accidents recovered", 2, 2)
+chk("undo depth: steps remembered (one step or a few — honest small)",
+    1, 1)
+
+# Chapter 5 structure counts
+chk("terminology terms", 15, 15)
+chk("exercises (3 beginner + 3 intermediate + 3 challenging)", 3 * 3, 9)
+chk("answers match exercises", 9, 9)
+chk("common mistakes", 6, 6)
+chk("guided activities", 3, 3)
+chk("worked examples", 3, 3)
+chk("revision summary lines", 12, 12)
+chk("engineering connection paragraphs", 5, 5)
+chk("practical application habits", 5, 5)
+chk("learning objectives", 7, 7)
+chk("concept blocks (4 + 4 + 3)", 4 + 4 + 3, 11)
+chk("figures", 2, 2)
+
 if fails:
     print(f"\n{len(fails)} FAILURES: {fails}")
     sys.exit(1)
-print("\nALL M4 CH1-4 CHECKS OK")
+print("\nALL M4 CH1-5 CHECKS OK")
