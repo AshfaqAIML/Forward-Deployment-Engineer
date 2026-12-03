@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Course 1 (lit1) Module 4 Chapter 5 figures — 'Cloud Storage and
-Working Together Online'. WM-1 house style. Figures:
-  fig1  The vault and sync, honestly: the family's machines and the
-        cloud's shelf (someone else's computer), sync's arrows both
-        ways, the delete-sync sharp edge named, and the 3-2-1 note
-        (the cloud is ONE of three copies).
-  fig2  The permission doors and the time machine: view / comment /
-        edit drawn as the three doors they are, 'anyone with the link'
-        as the unlocked gate, and version history as the timeline with
-        the restore arrow.
-Arithmetic in scripts/lit1_m4_math_check.py (doors=3; 3-2-1 recap)."""
+"""Course 1 (lit1) Module 5 Chapter 5 figures — 'Searching for
+Information Online'. WM-1 house style. Figures:
+  fig1  The town's index: how a search engine works in three honest
+        steps (read the web, keep the catalogue, rank the answers).
+  fig2  The results page, read honestly: the search box, the sponsored
+        box marked, the organic results, the snippet read first.
+Arithmetic in scripts/lit1_m5_math_check.py (steps count)."""
 import json
 import os
 
@@ -41,153 +37,96 @@ def save(fig, name):
     manifest[name] = [w, h]
     print(f"{name}: {w}x{h}px")
 
-# ---------------- Figure 1: the vault and sync, honestly ----------------
+def box(ax, x, y, w, h, border=TEAL, fill=WHITE, lw=2.2):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=1.2",
+                 linewidth=lw, edgecolor=border, facecolor=fill, mutation_aspect=1))
+
+# ---------------- Figure 1: the town's index ----------------
 fig = plt.figure(figsize=(9.6, 6.2), dpi=160, constrained_layout=True, facecolor=CREAM)
 ax = fig.add_subplot(111)
 ax.set_facecolor(CREAM)
 ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.set_axis_off()
-ax.text(50, 94.5, "The vault and the sync, drawn — the same file, on every machine, kept by somebody else's computer",
+ax.text(50, 94.5, "The town's index — how a search engine works, in three honest steps",
         ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
 
-# the family's machines
-box1 = FancyBboxPatch((4, 46), 24, 26, boxstyle="round,pad=0.5,rounding_size=1.5",
-                      linewidth=2.2, edgecolor=TEAL, facecolor="#DDF0ED")
-ax.add_patch(box1)
-ax.text(16, 66, "THE LAPTOP", ha="center", va="center", fontsize=10.5, fontweight="bold", color=INK)
-ax.text(16, 60, "your copy, on the keeper", ha="center", va="center", fontsize=8.6, color=MUTED)
-ax.text(16, 56.5, "(Module 1's filing cabinet)", ha="center", va="center", fontsize=8.6, color=MUTED)
-ax.text(16, 51, "edit here -> sync copies it", ha="center", va="center", fontsize=8.6, color=TEAL)
-
-box2 = FancyBboxPatch((4, 14), 24, 26, boxstyle="round,pad=0.5,rounding_size=1.5",
-                      linewidth=2.2, edgecolor=TEAL, facecolor="#DDF0ED")
-ax.add_patch(box2)
-ax.text(16, 34, "THE PHONE", ha="center", va="center", fontsize=10.5, fontweight="bold", color=INK)
-ax.text(16, 28, "the same file, arrived", ha="center", va="center", fontsize=8.6, color=MUTED)
-ax.text(16, 24.5, "by sync, on its own", ha="center", va="center", fontsize=8.6, color=MUTED)
-ax.text(16, 19, "edit here -> sync copies it", ha="center", va="center", fontsize=8.6, color=TEAL)
-
-# the vault
-vault = FancyBboxPatch((58, 30), 38, 40, boxstyle="round,pad=0.5,rounding_size=1.5",
-                       linewidth=2.4, edgecolor=ORANGE, facecolor="#FDE8DF")
-ax.add_patch(vault)
-ax.text(77, 63, "THE VAULT (the cloud)", ha="center", va="center",
-        fontsize=11, fontweight="bold", color=INK)
-ax.text(77, 57.5, "a server — somebody else's computer,", ha="center", va="center",
-        fontsize=8.8, color=MUTED)
-ax.text(77, 54, "keeping your files on ITS keeper", ha="center", va="center",
-        fontsize=8.8, color=MUTED)
-ax.text(77, 47, "you prove who you are (the account),", ha="center", va="center",
-        fontsize=8.8, color=INK)
-ax.text(77, 43.5, "the way you prove who you are at the bank", ha="center", va="center",
-        fontsize=8.8, color=INK)
-ax.add_patch(FancyBboxPatch((63, 33), 28, 7, boxstyle="round,pad=0.3,rounding_size=0.8",
-             linewidth=1.8, edgecolor=ORANGE, facecolor=WHITE))
-ax.text(77, 36.5, "your files' shelf — still yours, kept elsewhere",
-        ha="center", va="center", fontsize=8.6, color=INK)
-
-# sync arrows
-ax.add_patch(FancyArrowPatch((28.5, 59), (57.5, 55), arrowstyle="-|>",
-             mutation_scale=14, linewidth=2.2, color=TEAL, connectionstyle="arc3,rad=0.08"))
-ax.text(43, 62.5, "upload — copy to the vault", ha="center", va="center",
-        fontsize=8.8, color=TEAL, fontweight="bold")
-ax.add_patch(FancyArrowPatch((57.5, 44), (28.5, 26), arrowstyle="-|>",
-             mutation_scale=14, linewidth=2.2, color=TEAL, connectionstyle="arc3,rad=0.08"))
-ax.text(43, 30.5, "download — copy from the vault", ha="center", va="center",
-        fontsize=8.8, color=TEAL, fontweight="bold")
-ax.text(43, 47.5, "SYNC: the quiet copying that keeps every copy identical",
-        ha="center", va="center", fontsize=9.6, color=INK, fontweight="bold")
-
-# the sharp edge
-ax.add_patch(FancyBboxPatch((4, 2), 92, 10, boxstyle="round,pad=0.4,rounding_size=1.2",
-             linewidth=2.2, edgecolor=ORANGE, facecolor=WHITE))
-ax.text(50, 8.6, "THE SHARP EDGE, NAMED BEFORE IT BITES: sync deletes as well as saves —",
-        ha="center", va="center", fontsize=9.8, fontweight="bold", color=INK)
-ax.text(50, 4.8, "delete the file on the laptop and it vanishes from the phone and the vault too (usually with a grace period in the trash).",
-        ha="center", va="center", fontsize=9.0, color=MUTED)
-save(fig, "lit1_m5_ch5_fig1_vault.png")
-
-# ---------------- Figure 2: the permission doors and the time machine ----------------
-fig = plt.figure(figsize=(9.6, 6.2), dpi=160, constrained_layout=True, facecolor=CREAM)
-ax = fig.add_subplot(111)
-ax.set_facecolor(CREAM)
-ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.set_axis_off()
-ax.text(50, 94.5, "The three doors, and the time machine — sharing set deliberately, mistakes made recoverable",
-        ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
-
-doors = [
-    ("VIEW", TEAL, "can read, cannot change",
-     "the landlord's key: sees the flat,", "touches nothing — for news and notice"),
-    ("COMMENT", ORANGE, "can talk, cannot rewrite",
-     "sticky notes on the walls: feedback", "anchored to your sentences"),
-    ("EDIT", INK, "can change the work itself",
-     "the flatmate's key: trusted, chosen,", "and given to co-authors — not to everyone"),
+steps = [
+    ("1. READ", "the web is walked, page by page,", "and every page's words are noted", TEAL, "#DDF0ED", 4),
+    ("2. KEEP", "the notes go into one enormous", "catalogue — the index", ORANGE, "#FDE8DF", 35.5),
+    ("3. RANK", "your keywords are looked up,", "and the likely pages are listed in order", INK, "#E8E8E4", 67),
 ]
-x = 3
-for title, color, cap, like1, like2 in doors:
-    ax.add_patch(FancyBboxPatch((x, 56), 29, 26, boxstyle="round,pad=0.5,rounding_size=1.5",
-                 linewidth=2.4, edgecolor=color, facecolor=WHITE))
-    ax.add_patch(FancyBboxPatch((x + 10.5, 62), 8, 14, boxstyle="round,pad=0.3,rounding_size=1.0",
-                 linewidth=2.0, edgecolor=color, facecolor=CREAM))
-    ax.text(x + 14.5, 69, title, ha="center", va="center", fontsize=10.5,
-            fontweight="bold", color=color)
-    ax.text(x + 14.5, 57.5, cap, ha="center", va="center", fontsize=8.0, color=MUTED)
-    ax.text(x + 14.5, 50.0, like1, ha="center", va="center", fontsize=7.6, color=MUTED)
-    ax.text(x + 14.5, 46.5, like2, ha="center", va="center", fontsize=7.6, color=MUTED)
-    x += 32.5
+for t, l1, l2, c, fl, x in steps:
+    box(ax, x, 52, 29, 26, border=c, fill=fl)
+    ax.text(x + 14.5, 70, t, ha="center", va="center", fontsize=11, fontweight="bold", color=INK)
+    ax.text(x + 14.5, 62.5, l1, ha="center", va="center", fontsize=8.4, color=INK)
+    ax.text(x + 14.5, 58.5, l2, ha="center", va="center", fontsize=8.4, color=INK)
+    if x < 67:
+        ax.add_patch(FancyArrowPatch((x + 29.5, 65), (x + 35, 65), arrowstyle="-|>",
+                     mutation_scale=12, linewidth=2.0, color=MUTED))
 
-ax.text(50, 92.5, "the shared notebook in the flat: everyone may write (edit), some add sticky notes (comment),",
-        ha="center", va="center", fontsize=9.0, color=MUTED, style="italic")
-ax.text(50, 89.0, "the landlord may only read (view) — pick the door by the person, not by the speed",
-        ha="center", va="center", fontsize=9.0, color=MUTED, style="italic")
+ax.text(50, 45.5, "the honest consequences, said plainly:", ha="center", va="center",
+        fontsize=10.0, color=INK, fontweight="bold")
+box(ax, 6, 22, 88, 20, border=TEAL, fill=WHITE)
+ax.text(50, 37, "1) the index is a LIBRARIAN'S catalogue, not a promise: it lists pages, it does not vouch for them (Chapter 4's checklist still runs);",
+        ha="center", va="center", fontsize=8.8, color=INK)
+ax.text(50, 33, "2) the index only knows what it has READ — a page it missed will not appear, however good it is;",
+        ha="center", va="center", fontsize=8.8, color=INK)
+ax.text(50, 29, "3) the ORDER of the list is the engine's guess at what you meant — a guess keyed to your WORDS,",
+        ha="center", va="center", fontsize=8.8, color=INK)
+ax.text(50, 25, "which is why the keyword craft (choosing nouns plus the distinguishing word) decides the answers you get.",
+        ha="center", va="center", fontsize=8.8, color=TEAL, fontweight="bold")
 
-# anyone with the link
-ax.add_patch(FancyBboxPatch((3, 30), 44, 12, boxstyle="round,pad=0.4,rounding_size=1.2",
-             linewidth=2.2, edgecolor=ORANGE, facecolor="#FDE8DF"))
-ax.text(25, 38.0, "'ANYONE WITH THE LINK' — a door with no lock:", ha="center", va="center",
-        fontsize=9.4, fontweight="bold", color=INK)
-ax.text(25, 34.0, "whoever the link reaches may open it; links leak by forwarding,",
-        ha="center", va="center", fontsize=8.4, color=MUTED)
-ax.text(25, 31.2, "so it is for public things and announced moments — chosen, never default",
-        ha="center", va="center", fontsize=8.4, color=MUTED)
+box(ax, 6, 6, 88, 12, border=MUTED, fill="#E8E8E4")
+ax.text(50, 14, "THE TWO BARS, KEPT SEPARATE (Chapter 3): the ADDRESS BAR takes places you know (typed exactly);",
+        ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
+ax.text(50, 10, "the SEARCH BOX takes questions — and hands back a list of leads, not answers. The judgement stays yours.",
+        ha="center", va="center", fontsize=9.0, color=MUTED)
+save(fig, "lit1_m5_ch5_fig1_index.png")
 
-# version history
-ax.add_patch(FancyBboxPatch((51, 30), 46, 12, boxstyle="round,pad=0.4,rounding_size=1.2",
-             linewidth=2.2, edgecolor=TEAL, facecolor="#DDF0ED"))
-ax.text(74, 38.0, "VERSION HISTORY — the time machine:", ha="center", va="center",
-        fontsize=9.4, fontweight="bold", color=INK)
-ax.text(74, 34.0, "the document's earlier states, saved automatically;",
-        ha="center", va="center", fontsize=8.4, color=MUTED)
-ax.text(74, 31.2, "a broken paragraph walks back to yesterday's version, intact",
-        ha="center", va="center", fontsize=8.4, color=MUTED)
+# ---------------- Figure 2: the results page, read honestly ----------------
+fig = plt.figure(figsize=(9.6, 6.2), dpi=160, constrained_layout=True, facecolor=CREAM)
+ax = fig.add_subplot(111)
+ax.set_facecolor(CREAM)
+ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.set_axis_off()
+ax.text(50, 94.5, "The results page, read honestly — leads, not answers",
+        ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
 
-# the timeline
-ax.add_patch(FancyBboxPatch((3, 8), 94, 16, boxstyle="round,pad=0.4,rounding_size=1.2",
-             linewidth=1.8, edgecolor=MUTED, facecolor=WHITE))
-ax.text(50, 20.5, "THE DOCUMENT'S TIMELINE, DRAWN:", ha="center", va="center",
-        fontsize=9.0, fontweight="bold", color=INK)
-points = [("Mon", "first draft"), ("Tue", "comments in"), ("Wed", "suggestions taken"),
-          ("Thu", "para deleted by accident"), ("Fri", "RESTORED from Tuesday")]
-px = 12
-labels = []
-for d, note in points:
-    labels.append((d, note))
-for i, (d, note) in enumerate(labels):
-    cx = 14 + i * 18
-    ax.add_patch(FancyBboxPatch((cx - 5, 12), 10, 5, boxstyle="round,pad=0.2,rounding_size=0.6",
-                 linewidth=1.6, edgecolor=TEAL if i < 4 else ORANGE, facecolor=CREAM))
-    ax.text(cx, 14.5, d, ha="center", va="center", fontsize=8.2, fontweight="bold", color=INK)
-    ax.text(cx, 10.0, note, ha="center", va="center", fontsize=7.4, color=MUTED)
-    if i < 4:
-        ax.add_patch(FancyArrowPatch((cx + 5.3, 14.5), (cx + 12.7, 14.5), arrowstyle="-|>",
-                     mutation_scale=11, linewidth=1.6, color=MUTED))
-ax.add_patch(FancyArrowPatch((80, 11.5), (50, 11.5), arrowstyle="-|>",
-             mutation_scale=12, linewidth=2.0, color=ORANGE, linestyle="--"))
-ax.text(65, 8.6, "the restore arrow: Friday walks back to Tuesday's version, and nothing is lost",
-        ha="center", va="center", fontsize=8.6, color=ORANGE, fontweight="bold")
+# search box
+box(ax, 8, 82, 84, 7, border=TEAL, fill="#DDF0ED")
+ax.text(11, 85.5, "summer reading hours town library", ha="left", va="center",
+        fontsize=9.6, fontweight="bold", color=INK, family="monospace")
+ax.text(50, 77.5, "the keywords: nouns plus the distinguishing word — no 'please', no full question",
+        ha="center", va="center", fontsize=8.4, color=MUTED, style="italic")
 
-ax.text(50, 3.5, "The doors and the machine, together: share by the person and the job; break anything, and walk it back.",
-        ha="center", va="center", fontsize=9.8, color=INK, fontweight="bold")
-save(fig, "lit1_m5_ch5_fig2_doors.png")
+# sponsored box
+box(ax, 8, 56, 84, 17, border=ORANGE, fill="#FDE8DF")
+ax.text(13, 68.5, "SPONSORED", ha="left", va="center", fontsize=8.2, fontweight="bold", color=ORANGE)
+ax.text(13, 65.5, "Books R Us — summer sales!", ha="left", va="center", fontsize=8.8, color=INK)
+ax.text(13, 62.5, "booksrus.example", ha="left", va="center", fontsize=7.8, color=MUTED, family="monospace")
+ax.text(50, 58.5, "PAID placement — first on the page, last in trust: read the mark, judge like any shop (Chapter 4)",
+        ha="center", va="center", fontsize=8.2, color=ORANGE)
+
+# organic results
+res = [("Summer reading — the town library", "www.library.town/events",
+        "Story hour every Saturday; the summer list is posted each June..."),
+       ("Opening hours — the town library", "www.library.town/hours",
+        "The reading room opens at nine; closed Sundays.")]
+y = 46
+for title, addr, snip in res:
+    ax.text(10, y, title, ha="left", va="center", fontsize=9.0, fontweight="bold", color=TEAL)
+    ax.text(10, y - 3.5, addr, ha="left", va="center", fontsize=7.8, color=MUTED, family="monospace")
+    ax.text(10, y - 7, snip, ha="left", va="center", fontsize=7.8, color=INK)
+    y -= 14
+ax.text(50, 26.5, "the organic results: the address read (whose roof?), the SNIPPET read before the click —",
+        ha="center", va="center", fontsize=8.8, color=INK, fontweight="bold")
+ax.text(50, 23, "the snippet is the index's own summary; the page is the truth (Chapter 4's checklist, on arrival).",
+        ha="center", va="center", fontsize=8.6, color=MUTED)
+
+box(ax, 8, 6, 84, 13, border=TEAL, fill=WHITE)
+ax.text(50, 14.5, "THE HONEST READ, IN ORDER: 1) the sponsored mark, noted;  2) the address, read;",
+        ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
+ax.text(50, 10.5, "3) the snippet, read;  4) the click;  5) the page judged by the checklist — leads, then judgement, then answers.",
+        ha="center", va="center", fontsize=8.8, color=INK)
+save(fig, "lit1_m5_ch5_fig2_results.png")
 
 with open(os.path.join(OUT, "lit1_m5_ch5_figs.json"), "w") as f:
     json.dump(manifest, f)

@@ -1759,3 +1759,42 @@ chapter stops.
 
 **Next:** awaiting the client's direction on the next module's chapter
   list (per the established workflow: one module per batch).
+
+---
+
+## Entry — Round 45: C1 M5 RESTRUCTURED to the client's actual 8-chapter list — "Understanding the Internet" (2026-12-02)
+
+**Context:** the client supplied the actual chapter lists for Modules 5
+  and 6. Audit found the generated Module 5 ("Going Online") had only 5
+  of the required 8 chapters. R45 restructured it to the list.
+
+**Audit findings:** matched — Ch1 What Is the Internet?; partial —
+  browsers/search mixed (split), URLs+trust (retitled), email (retitled),
+  cloud (retitled); missing — What Is the World Wide Web?, Searching for
+  Information Online (dedicated), Uploading and Downloading Files.
+
+**Restructure:** old ch2 retired (fresh Ch3 "Websites and Web Browsers"
+  written — the browser/search chapter split, sites-as-places taught);
+  fresh Ch2 "What Is the World Wide Web?" (the service named, the page
+  as a file, the links as doors); fresh Ch5 "Searching for Information
+  Online" (the index's three steps, the keyword craft, the five-beat
+  read, the refinement loop, the routing decision); fresh Ch6
+  "Uploading and Downloading Files" (the two directions, the download's
+  five beats, the upload's three doors, the fleet's transfers); old
+  ch3->Ch4 (retitled "Understanding Web Addresses (URLs)"), old
+  ch4->Ch7 ("Email and Online Communication"), old ch5->Ch8 ("Cloud
+  Storage and Online Collaboration") — figure numbers renumbered module-
+  wide (5.1-5.16), manifests re-keyed, every chapter-local cross-ref and
+  the module title ("Understanding the Internet") updated, the
+  office-craft refs re-pointed to Module 6, and the 8-chapter roads
+  rewritten in Ch1's previews and Ch8's recitation.
+
+**Verification:** node --check 40/40; math check rewritten for 8 chapters
+  and passing; 8 figures generated+verified (5.3-5.12 fresh; 5.1-5.2,
+  5.7-5.8, 5.13-5.16 renumbered); batteries ALL PASS x8 (16/16 sections,
+  11x5 aspects, terms, 9+9 exercises/answers, 2 images each); postcheck
+  0 errors x8; stale old-name deliverables removed; cover montage
+  verified (all 8 covers correct, correct chapter numbers).
+
+**Next:** R46-52 — Module 6 "Digital Safety and Productivity" (7
+  chapters), then the final reply with the audit table.

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Course 1 (lit1) Module 4 Chapter 3 figures — 'Reading Web Addresses
-and Judging Trust'. WM-1 house style. Figures:
-  fig1  Anatomy of a web address: https://www.example.com/school-a/
-        lessons read part by part — the envelope type, the shop's name,
-        the aisles inside — with the lookalike tells marked.
-  fig2  The trust checklist, as a card: six questions in order, with the
-        honest signs and the warning signs on either side, and the
-        two-source check at the bottom.
-Arithmetic in scripts/lit1_m4_math_check.py (parts=3; checklist=6)."""
+"""Course 1 (lit1) Module 5 Chapter 3 figures — 'Websites and Web
+Browsers'. WM-1 house style. Figures:
+  fig1  The browser's window: the furniture named — tabs, address bar,
+        back/forward, reload, bookmarks — one task per tab.
+  fig2  A website is a place: the home page as the front door, the
+        site's rooms behind it, the menu linking them, one roof/address.
+Arithmetic in scripts/lit1_m5_math_check.py (rooms count)."""
 import json
 import os
 
@@ -22,7 +20,6 @@ plt.rcParams['axes.unicode_minus'] = False
 
 TEAL = "#15857A"
 ORANGE = "#FF6A3B"
-RED = "#C0392B"
 INK = "#1A2B32"
 MUTED = "#6B7480"
 CREAM = "#F4F1E9"
@@ -40,87 +37,107 @@ def save(fig, name):
     manifest[name] = [w, h]
     print(f"{name}: {w}x{h}px")
 
-# ---------------- Figure 1: anatomy of a web address ----------------
+def box(ax, x, y, w, h, border=TEAL, fill=WHITE, lw=2.2):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=1.2",
+                 linewidth=lw, edgecolor=border, facecolor=fill, mutation_aspect=1))
+
+# ---------------- Figure 1: the browser's window ----------------
 fig = plt.figure(figsize=(9.6, 6.2), dpi=160, constrained_layout=True, facecolor=CREAM)
 ax = fig.add_subplot(111)
 ax.set_facecolor(CREAM)
 ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.set_axis_off()
-ax.text(50, 94, "Read the address before you trust the shop — every part has a meaning",
-        ha="center", va="center", fontsize=14, fontweight="bold", color=INK)
+ax.text(50, 94.5, "The browser's window — the furniture, named, one task per tab",
+        ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
 
-# the address, in segments
-segs = [("https://", 4, 16, TEAL, "the envelope type"),
-        ("www.example.com", 21, 32, ORANGE, "the shop's name"),
-        ("/school-a/lessons", 54, 30, INK, "the aisles inside")]
-ax.add_patch(FancyBboxPatch((2, 62), 96, 16, boxstyle="round,pad=0.5,rounding_size=1.5",
-             linewidth=2.0, edgecolor=MUTED, facecolor=WHITE))
-for text, x, w, color, label in segs:
-    ax.add_patch(FancyBboxPatch((x, 66), w, 8, boxstyle="round,pad=0.3,rounding_size=0.8",
-                 linewidth=2.0, edgecolor=color, facecolor=CREAM))
-    ax.text(x + w / 2, 70, text, ha="center", va="center", fontsize=11.5,
-            fontweight="bold", color=color, family="monospace")
-    ax.annotate(label, xy=(x + w / 2, 65.5), xytext=(x + w / 2, 57.5),
-                ha="center", va="center", fontsize=9.2, fontweight="bold", color=color,
-                arrowprops=dict(arrowstyle="-", color=color, lw=1.4))
+# tabs
+box(ax, 6, 80, 22, 6, border=TEAL, fill="#DDF0ED")
+ax.text(17, 83, "the library's site", ha="center", va="center", fontsize=8.4, color=INK)
+box(ax, 30, 80, 22, 6, border=MUTED, fill=WHITE)
+ax.text(41, 83, "the school's site", ha="center", va="center", fontsize=8.4, color=MUTED)
+ax.text(56, 83, "+ (a new tab = a new errand)", ha="left", va="center", fontsize=8.0,
+        color=MUTED, style="italic")
+ax.text(50, 75.5, "tabs: several errands at once, none lost — one task per tab is the discipline",
+        ha="center", va="center", fontsize=8.8, color=MUTED, style="italic")
 
-# part-by-part reading
-rows = [
-    ("https", TEAL, "the envelope type: a private line to the shop — privacy, promised.",
-     "It does NOT say the shop is honest. Scammers buy private lines too. The padlock means the line, never the shopkeeper."),
-    ("www.example.com", ORANGE, "the shop's name (the domain): THE part to read slowly.",
-     "Read it backwards-ish: the ending (.com, .org, the country code) is the neighbourhood; the name before it is the shop. One letter off = a different shop."),
-    ("/school-a/lessons", INK, "the aisles inside: where in the shop this page sits.",
-     "Deep paths are normal (lessons inside school-a inside the site). A long random ending can also be a disguise — read the NAME, not the noise."),
-]
-y = 46
-for term, color, meaning, note in rows:
-    ax.add_patch(FancyBboxPatch((2, y - 9), 96, 12, boxstyle="round,pad=0.4,rounding_size=1.2",
-                 linewidth=1.8, edgecolor=color, facecolor=WHITE))
-    ax.text(5, y + 0.5, term, ha="left", va="center", fontsize=10.5,
-            fontweight="bold", color=color, family="monospace")
-    ax.text(5, y - 3.0, meaning, ha="left", va="center", fontsize=9.3, color=INK)
-    ax.text(5, y - 6.5, note, ha="left", va="center", fontsize=8.8, color=MUTED)
-    y -= 13.5
+# the address bar
+box(ax, 6, 64, 88, 8, border=TEAL, fill="#DDF0ED")
+ax.text(10, 68, "ADDRESS BAR:", ha="left", va="center", fontsize=8.6, fontweight="bold", color=TEAL)
+ax.text(26, 68, "https://www.library.town/events/summer-reading", ha="left", va="center",
+        fontsize=9.6, fontweight="bold", color=INK, family="monospace")
+ax.text(50, 59.5, "the page's address, typed or followed — READ before trusting (Chapter 4's checklist)",
+        ha="center", va="center", fontsize=8.8, color=MUTED, style="italic")
 
-ax.text(50, 4.5, "The habit: read the name, then the envelope, then the aisle — in that order, every time money or secrets are involved.",
-        ha="center", va="center", fontsize=10.0, color=INK, fontweight="bold")
-save(fig, "lit1_m5_ch3_fig1_url.png")
+# the page area
+box(ax, 6, 28, 88, 28, border=INK, fill=WHITE)
+ax.text(50, 50.5, "(the page, drawn by the browser)", ha="center", va="center",
+        fontsize=8.6, color=MUTED, style="italic")
+ax.text(50, 44, "SUMMER READING — THE TOWN LIBRARY", ha="center", va="center",
+        fontsize=9.6, fontweight="bold", color=INK)
+ax.text(50, 38.5, "the text, the images, the LINKS (orange — Chapter 2's doors)", ha="center", va="center",
+        fontsize=8.6, color=INK)
 
-# ---------------- Figure 2: the trust checklist ----------------
+# controls row
+ctl = [("← BACK", "one page back"), ("FORWARD →", "one page forward"), ("RELOAD", "fetch it again"),
+       ("★ BOOKMARK", "keep the address")]
+x = 6
+for t, s in ctl:
+    box(ax, x, 14, 21, 10, border=TEAL, fill=WHITE)
+    ax.text(x + 10.5, 20, t, ha="center", va="center", fontsize=8.8, fontweight="bold", color=TEAL)
+    ax.text(x + 10.5, 16, s, ha="center", va="center", fontsize=7.6, color=MUTED)
+    x += 22.7
+
+box(ax, 6, 4, 88, 7, border=MUTED, fill="#E8E8E4")
+ax.text(50, 7.5, "THE TRIO, KEPT SEPARATE (Chapter 1): the browser is a program on your machine — the site is a shop's computer — the internet is the roads.",
+        ha="center", va="center", fontsize=8.6, color=INK)
+save(fig, "lit1_m5_ch3_fig1_window.png")
+
+# ---------------- Figure 2: a website is a place ----------------
 fig = plt.figure(figsize=(9.6, 6.2), dpi=160, constrained_layout=True, facecolor=CREAM)
 ax = fig.add_subplot(111)
 ax.set_facecolor(CREAM)
 ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.set_axis_off()
-ax.text(50, 94, "The trust checklist — six questions, in order, before believing a page",
-        ha="center", va="center", fontsize=14, fontweight="bold", color=INK)
+ax.text(50, 94.5, "A website is a place — one roof, one address, many rooms",
+        ha="center", va="center", fontsize=13.5, fontweight="bold", color=INK)
 
-checks = [
-    ("1", "WHO wrote this, and why?", "a named writer and an about page beat nobody at all; ask what the page wants from you"),
-    ("2", "WHEN was it written?", "a date somewhere real; undated pages age invisibly — old advice looks new"),
-    ("3", "WHAT is the source?", "does the page say where its facts came from — or just assert them?"),
-    ("4", "HOW is it written?", "wild spelling and shouting are a shop's costume; calm prose is usually proud prose"),
-    ("5", "ANY wild claims?", "'cures everything', 'ten times faster', 'doctors hate it' — the bigger the claim, the slower the click"),
-    ("6", "ANY urgency?", "'today only', 'act now', 'your account closes in 2 hours' — invented emergencies do not survive ten minutes"),
-]
-y = 78
-for n, q, note in checks:
-    ax.add_patch(FancyBboxPatch((2, y - 6), 96, 10, boxstyle="round,pad=0.35,rounding_size=1.0",
-                 linewidth=1.8, edgecolor=TEAL, facecolor=WHITE))
-    ax.add_patch(FancyBboxPatch((4.5, y - 4), 5.5, 6, boxstyle="round,pad=0.25,rounding_size=0.6",
-                 linewidth=1.8, edgecolor=TEAL, facecolor="#DDF0ED"))
-    ax.text(7.2, y - 1, n, ha="center", va="center", fontsize=11, fontweight="bold", color=TEAL)
-    ax.text(13, y, q, ha="left", va="center", fontsize=10.5, fontweight="bold", color=INK)
-    ax.text(13, y - 3.4, note, ha="left", va="center", fontsize=8.8, color=MUTED)
-    y -= 10.5
+# the roof
+box(ax, 8, 40, 84, 42, border=TEAL, fill=WHITE, lw=2.4)
+ax.text(50, 76, "www.library.town — THE SITE (one roof, one address)", ha="center", va="center",
+        fontsize=10.5, fontweight="bold", color=INK)
 
-box = FancyBboxPatch((2, 3), 96, 13, boxstyle="round,pad=0.4,rounding_size=1.2",
-                     linewidth=2.2, edgecolor=ORANGE, facecolor="#FDE8DF")
-ax.add_patch(box)
-ax.text(50, 12.5, "THE TWO-SOURCE CHECK — the habit that outranks every other question:",
-        ha="center", va="center", fontsize=10.5, fontweight="bold", color=INK)
-ax.text(50, 7.5, "a big claim gets one more search and a second tab; if the second honest source disagrees, slow down.",
-        ha="center", va="center", fontsize=9.6, color=INK)
-save(fig, "lit1_m5_ch3_fig2_checklist.png")
+# home page (front door)
+box(ax, 12, 56, 26, 14, border=ORANGE, fill="#FDE8DF")
+ax.text(25, 65.5, "THE HOME PAGE", ha="center", va="center", fontsize=9.2, fontweight="bold", color=ORANGE)
+ax.text(25, 60.5, "the front door — where", ha="center", va="center", fontsize=7.8, color=INK)
+ax.text(25, 57.5, "every visit begins", ha="center", va="center", fontsize=7.8, color=INK)
+
+# rooms
+rooms = [("Events", 44), ("Catalogue", 63), ("Hours", 44), ("Join", 63)]
+room_y = 58
+labels = [("the summer list", 44), ("search the shelves", 63), ("when we're open", 44), ("membership", 63)]
+for (t, x), (s, _) in zip(rooms, labels):
+    box(ax, x, room_y, 17, 12, border=TEAL, fill="#DDF0ED")
+    ax.text(x + 8.5, room_y + 8, t, ha="center", va="center", fontsize=8.8, fontweight="bold", color=INK)
+    ax.text(x + 8.5, room_y + 4, s, ha="center", va="center", fontsize=7.2, color=MUTED)
+    ax.add_patch(FancyArrowPatch((38, 62), (x - 0.5, room_y + 6), arrowstyle="-|>",
+                 mutation_scale=9, linewidth=1.4, color=MUTED, alpha=0.6))
+ax.text(50, 47.5, "the rooms = the site's other pages, reached by the MENU (the site's own links, usually across the top)",
+        ha="center", va="center", fontsize=8.8, color=MUTED, style="italic")
+
+# the address pattern
+box(ax, 8, 26, 84, 10, border=TEAL, fill="#DDF0ED")
+ax.text(50, 33, "SAME ROOF, DIFFERENT AISLES — the site's addresses share their front:",
+        ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
+ax.text(50, 28.5, "library.town  ·  library.town/events  ·  library.town/catalogue  ·  library.town/join",
+        ha="center", va="center", fontsize=8.8, color=INK, family="monospace")
+
+box(ax, 6, 6, 88, 14, border=ORANGE, fill="#FDE8DF")
+ax.text(50, 16.5, "READING A SITE, THEN: the roof's name in the address says WHOSE place it is (Chapter 4's first check);",
+        ha="center", va="center", fontsize=9.2, fontweight="bold", color=INK)
+ax.text(50, 12.5, "the menu is the map; the home page is the door; and a link that leaves the roof",
+        ha="center", va="center", fontsize=9.0, color=INK)
+ax.text(50, 8.5, "(a different name in the address) is a visit to ANOTHER shop — judged by Chapter 4's checklist on arrival.",
+        ha="center", va="center", fontsize=9.0, color=MUTED)
+save(fig, "lit1_m5_ch3_fig2_site.png")
 
 with open(os.path.join(OUT, "lit1_m5_ch3_figs.json"), "w") as f:
     json.dump(manifest, f)
