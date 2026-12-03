@@ -8,6 +8,7 @@ OUT = "/home/z/my-project/download/FDE_Academy_Frontend.html"
 
 head = open(f"{WEB}/head.html").read()
 parts = ["core.js", "data1.js", "data2.js", "data3.js", "data4.js", "data5.js",
+         "data6.js", "data7.js", "data8.js", "data9.js",
          "views1.js", "views2.js", "views3.js"]
 
 # syntax-check every part first

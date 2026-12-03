@@ -3,7 +3,7 @@
 
 /* ---------------- Course: Problem Solving (Stage 6) ---------------- */
 lesson({
-  id: "ps-1", course: "ps", stage: "s6", module: "Problem-solving method", chapter: "9. The method", minutes: 30,
+  id: "ps-1", course: "ps", stage: "s5", module: "Problem-solving method", chapter: "9. The method", minutes: 30,
   title: "Understand, plan, solve, check",
   objectives: ["Apply the four-step method to an unfamiliar problem", "Restate a problem in your own words before solving", "Check an answer against the original question"],
   blocks: [
@@ -24,7 +24,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ps-2", course: "ps", stage: "s6", module: "Problem-solving method", chapter: "9. The method", minutes: 25,
+  id: "ps-2", course: "ps", stage: "s5", module: "Problem-solving method", chapter: "9. The method", minutes: 25,
   title: "When the problem is underspecified",
   objectives: ["List the missing information a realistic problem hides", "State assumptions explicitly and defensibly", "Solve under assumptions and mark the dependence"],
   blocks: [
@@ -49,7 +49,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ps-3", course: "ps", stage: "s6", module: "Modelling and estimation", chapter: "10. Estimation", minutes: 30,
+  id: "ps-3", course: "ps", stage: "s5", module: "Modelling and estimation", chapter: "10. Estimation", minutes: 30,
   title: "Fermi estimates: sized right, quickly",
   objectives: ["Build a quick estimate from breakable factors", "State each factor's basis", "Judge whether the estimate answers the question at hand"],
   blocks: [
@@ -69,7 +69,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ps-4", course: "ps", stage: "s6", module: "Modelling and estimation", chapter: "10. Estimation", minutes: 30,
+  id: "ps-4", course: "ps", stage: "s5", module: "Modelling and estimation", chapter: "10. Estimation", minutes: 30,
   title: "Tables and charts that answer questions",
   objectives: ["Choose the right chart for the question", "Read a table critically (units, totals, missing rows)", "Build a small comparison table from raw notes"],
   blocks: [
@@ -94,7 +94,7 @@ lesson({
 
 /* ---------------- Course: Programming Foundations I (Stage 7) ---------------- */
 lesson({
-  id: "pg-1", course: "prog1", stage: "s7", module: "First programs", chapter: "11. First programs", minutes: 30,
+  id: "pg-1", course: "prog1", stage: "s6", module: "First programs", chapter: "11. First programs", minutes: 30,
   title: "Values, variables and your first program",
   objectives: ["Store values in variables and read them back", "Compute with numbers and text in the sandbox", "Predict output before running — then verify"],
   blocks: [
@@ -121,7 +121,7 @@ console.log("Takings: GBP " + takings);
   ],
 });
 lesson({
-  id: "pg-2", course: "prog1", stage: "s7", module: "First programs", chapter: "11. First programs", minutes: 30,
+  id: "pg-2", course: "prog1", stage: "s6", module: "First programs", chapter: "11. First programs", minutes: 30,
   title: "Decisions: if, else and comparison",
   objectives: ["Write branching logic with if/else", "Choose the right comparison (>, ===, >=)", "Trace a branch by hand for boundary values"],
   blocks: [
@@ -150,7 +150,7 @@ if (rolls > 100) {
   ],
 });
 lesson({
-  id: "pg-3", course: "prog1", stage: "s7", module: "First programs", chapter: "11. First programs", minutes: 30,
+  id: "pg-3", course: "prog1", stage: "s6", module: "First programs", chapter: "11. First programs", minutes: 30,
   title: "Loops that do the boring work",
   objectives: ["Write a for loop with correct start, condition and step", "Accumulate a total inside a loop", "Explain why off-by-one errors happen and test for them"],
   blocks: [
@@ -175,7 +175,7 @@ console.log(total);  // predict: what and why?` },
   ],
 });
 lesson({
-  id: "pg-4", course: "prog1", stage: "s7", module: "Loops and functions", chapter: "12. Functions", minutes: 30,
+  id: "pg-4", course: "prog1", stage: "s6", module: "Loops and functions", chapter: "12. Functions", minutes: 30,
   title: "Functions: naming a computation",
   objectives: ["Define a function with parameters and return", "Call it for several inputs and compare with predictions", "Explain what 'return' does that 'print' does not"],
   blocks: [
@@ -202,7 +202,7 @@ console.log(breakEven(45, 2.8, 3.0));   // and this one?` },
   ],
 });
 lesson({
-  id: "pg-5", course: "prog1", stage: "s7", module: "Loops and functions", chapter: "12. Functions", minutes: 30,
+  id: "pg-5", course: "prog1", stage: "s6", module: "Loops and functions", chapter: "12. Functions", minutes: 30,
   title: "Testing: prove it works, then say so",
   objectives: ["Write assertions that compare expected with actual", "Make a test fail on purpose and read the message", "Explain what a passing test does and does not prove"],
   blocks: [
@@ -229,7 +229,7 @@ console.log("tests finished");` },
 
 /* ---------------- Course: AI Engineering I (Stage 15) ---------------- */
 lesson({
-  id: "ai-1", course: "ai1", stage: "s15", module: "Grounded assistants", chapter: "15. Grounding", minutes: 35,
+  id: "ai-1", course: "ai1", stage: "s16", module: "Grounded assistants", chapter: "15. Grounding", minutes: 35,
   title: "Why assistants hallucinate — and the grounding rule",
   objectives: ["Explain in plain language why language models invent facts", "State the grounding rule this academy enforces on itself", "Trace one grounded and one ungrounded answer"],
   blocks: [
@@ -253,7 +253,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ai-2", course: "ai1", stage: "s15", module: "Grounded assistants", chapter: "15. Grounding", minutes: 35,
+  id: "ai-2", course: "ai1", stage: "s16", module: "Grounded assistants", chapter: "15. Grounding", minutes: 35,
   title: "Build a tiny FAQ assistant (in the AI lab)",
   objectives: ["Explain keyword-overlap retrieval and its limits", "Use the academy's AI lab against a real mini-FAQ", "Recognise when to hand over to a human"],
   blocks: [
@@ -278,7 +278,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ai-3", course: "ai1", stage: "s15", module: "Evaluation", chapter: "16. Evaluation", minutes: 35,
+  id: "ai-3", course: "ai1", stage: "s16", module: "Evaluation", chapter: "16. Evaluation", minutes: 35,
   title: "Evaluation sets: scoring an assistant honestly",
   objectives: ["Build a small evaluation set with expected behaviours", "Score answers on groundedness and helpfulness", "Report results without overselling"],
   blocks: [
@@ -303,7 +303,7 @@ lesson({
   ],
 });
 lesson({
-  id: "ai-4", course: "ai1", stage: "s15", module: "Evaluation", chapter: "16. Evaluation", minutes: 30,
+  id: "ai-4", course: "ai1", stage: "s16", module: "Evaluation", chapter: "16. Evaluation", minutes: 30,
   title: "Handover: the human path is a feature",
   objectives: ["Design the handover path for an assistant demo", "Write the honest-limits section for a handover document", "Explain why 'production-ready' is earned, not declared"],
   blocks: [

@@ -29,7 +29,9 @@ async function main() {
   const ids = {};   // code -> uuid lookups
   const q = async (sql, params) => (await db.query(sql, params)).rows[0];
 
-  /* subjects + stages */
+  /* schools + subjects + stages */
+  for (const s of content.schools || []) ids["school:" + s.key] = (await q(
+    `INSERT INTO schools (key, name, purpose, position) VALUES ($1,$2,$3,$4) RETURNING key`, [s.key, s.name, s.purpose, s.position])).key;
   for (const s of content.subjects) ids["subject:" + s.key] = (await q(
     `INSERT INTO subjects (key, name, position) VALUES ($1,$2,$3) RETURNING id`, [s.key, s.name, s.position])).id;
   for (const s of content.stages) ids["stage:" + s.number] = (await q(
@@ -39,11 +41,21 @@ async function main() {
   /* courses */
   for (const c of content.courses) {
     const diff = ["Beginner", "Intermediate", "Advanced"].includes(c.difficulty) ? c.difficulty : "Beginner";
+    // Registry status: published and in-progress courses are visible
+    // (published rows in content_status terms — they carry real lesson
+    // content); 'planned' courses seed as draft — the catalogue shows them
+    // via the honest availability field, but no lesson content exists yet.
+    const status = (c.status === "published" || c.status === "in_progress") ? "published" : "draft";
+    const availability = ["published", "in_progress", "planned"].includes(c.availability) ? c.availability : "planned";
     ids["course:" + c.code] = (await q(
-      `INSERT INTO courses (code, title, subject_id, stage_id, difficulty, blurb, objectives, prereq_note, sort_order, status, published_at)
-       VALUES ($1,$2,$3,$4,$5::difficulty_level,$6,$7,$8,$9,'published', now()) RETURNING id`,
+      `INSERT INTO courses (code, title, subject_id, stage_id, difficulty, blurb, objectives, prereq_note, sort_order, status, published_at,
+                            catalogue_code, availability, optional, school_key)
+       VALUES ($1,$2,$3,$4,$5::difficulty_level,$6,$7,$8,$9,$10::content_status, CASE WHEN $10::text = 'published' THEN now() ELSE NULL END,
+               $11,$12::text,$13,$14)
+       RETURNING id`,
       [c.code, c.title, ids["subject:" + c.subjectKey], ids["stage:" + c.stageNumber], diff,
-       c.blurb, JSON.stringify(c.objectives), c.prereqNote, c.sortOrder])).id;
+       c.blurb, JSON.stringify(c.objectives), c.prereqNote, c.sortOrder, status,
+       c.catalogueCode || null, availability, !!c.optional, c.schoolKey || null])).id;
   }
   for (const [code, pre] of content.coursePrereqs) {
     await db.query(`INSERT INTO course_prerequisites (course_id, prerequisite_course_id) VALUES ($1,$2)`,
@@ -229,6 +241,7 @@ async function main() {
   }
 
   const summary = {
+    schools: (content.schools || []).length,
     subjects: content.subjects.length, stages: content.stages.length, courses: content.courses.length,
     lessons: content.lessons.length, quizzes: content.quizzes.length + allQuizzes.length,
     questions: questionCount, books: content.books.length, glossary: content.glossary.length,

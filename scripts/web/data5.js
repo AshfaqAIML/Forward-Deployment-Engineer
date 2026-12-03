@@ -170,7 +170,7 @@ const TOPIC_TESTS = [
     { q: "return differs from print because it…", options: ["shows humans text", "gives the caller a value", "stops JS", "logs"], answer: 1, why: "Return feeds programs." },
     { q: "console.assert(x===8, 'm') reports when…", options: ["x===8", "x!==8", "always", "never"], answer: 1, why: "Failure condition." } ] },
 ];
-const MOCK_EXAM = { id: "mock-a", title: "Mock exam A — Foundations (Stages 1–6)", pass: 60, minutes: 25, questions: [
+const MOCK_EXAM = { id: "mock-a", title: "Mock exam A — Foundations (Stages 1–5)", pass: 60, minutes: 25, questions: [
   { q: "An FDE's three skill layers are…", options: ["code, deploy, sleep", "listen & model, build & ship, explain & hand over", "sell, bill, support", "design, test, deploy"], answer: 1, why: "The academy's spine." },
   { q: "250 ÷ 8 = 31 r 2. The 2 means…", options: ["rounding", "2 flyers left", "2 more bundles", "error"], answer: 1, why: "Real remainder." },
   { q: "{3}/{4} compared with {2}/{3}: ", options: ["{3}/{4} bigger", "{2}/{3} bigger", "equal", "uncomparable"], answer: 0, why: "9/12 vs 8/12." },
@@ -245,7 +245,16 @@ const DATA = {
   stages: STAGES, phases: PHASES, courses: COURSES, lessons: LESSONS,
   books: BOOKS, projects: PROJECTS, labs: LABS, tests: TOPIC_TESTS, mock: MOCK_EXAM,
   career: CAREER, homeFaq: HOME_FAQ,
+  schools: SCHOOLS, subjects: SUBJECTS, syllabi: SYLLABI,
+  subjectByKey, schoolOfStage,
   courseById: id => COURSES.find(c => c.id === id),
+  coursesOfSchool: k => COURSES.filter(c => c.school === k),
+  publishedCourses: () => COURSES.filter(c => c.status === "published"),
+  inProgressCourses: () => COURSES.filter(c => c.status === "in_progress"),
+  plannedCourses: () => COURSES.filter(c => c.status === "planned"),
+  optionalCourses: () => COURSES.filter(c => c.optional),
+  availableCourses: () => COURSES.filter(c => c.status === "published" || c.status === "in_progress"),
+  syllabusOf: id => SYLLABI[id] || null,
   lessonsOf: cid => LESSONS.filter(l => l.course === cid),
   lessonById: id => LESSONS.find(l => l.id === id),
   bookById: id => BOOKS.find(b => b.id === id),
