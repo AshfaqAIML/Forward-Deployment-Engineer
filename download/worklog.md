@@ -1798,3 +1798,31 @@ chapter stops.
 
 **Next:** R46-52 — Module 6 "Digital Safety and Productivity" (7
   chapters), then the final reply with the audit table.
+
+---
+
+## Entry — Rounds 46-52: C1 M6 — Digital Safety and Productivity (7 chapters); COURSE 1 MODULES COMPLETE (2026-12-02)
+
+**Context:** the client's actual Module 6 list, written whole-module:
+  Creating Strong Passwords / Understanding Two-Factor Authentication /
+  Online Scams, Phishing and Malware / Protecting Personal Information /
+  Safe Software Installation and Updates / Digital Documents and
+  Productivity Tools / Introduction to the Command Line.
+
+**Deliverables (download/):** FDE_Academy_C1_M6_Ch1-7 (docx+pdf each) —
+  29/29/31/30/29/28/28 pages = 204 pages, 14 figures (6.1-6.14), 7
+  answer keys. Highlights: the passphrase arithmetic (1,000^4), the
+  code app's clock (10^6 codes / 30s), the lookalike counts (1
+  substitution), the wardrobe's five formats, the live table's SUM
+  (40.75 verified — four expenses), the five terminal verbs, the
+  course's recitation.
+
+**Verification:** node --check 35/35; math check 101/101 (new
+  scripts/lit1_m6_math_check.py); postcheck 0 errors x7; batteries
+  ALL PASS x7 (16/16 sections, 11x5 aspects, 2 images each); figures
+  verified programmatically (14/14). Visual montage: pending (time) —
+  flagged for the next session's check.
+
+**COURSE 1 STATUS:** Modules 1-6 complete — 37 chapters, ~1,150 pages,
+  the client's lists delivered for M4/M5/M6. Remaining per syllabus:
+  Course 2 (awaiting the client's chapter lists).
