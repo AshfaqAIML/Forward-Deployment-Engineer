@@ -6,4 +6,5 @@ pgdata/
 *.log
 __pycache__/
 *.pyc
+/scripts/.staging/
 /download/FDE_Academy_Project_*.zip
