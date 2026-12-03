@@ -16,6 +16,31 @@ function contentVisibility(ctx) {
 
 export function registerCatalogRoutes(router) {
 
+  // The seven schools of the approved catalogue, each with its courses and
+  // their honest availability (published / in_progress / planned / optional).
+  // This is a CATALOGUE endpoint: like the public website, it lists every
+  // course card — including planned ones — because a course being in the
+  // approved curriculum is public knowledge. Lesson CONTENT stays governed by
+  // the content endpoints (drafts invisible there).
+  router.get("/api/v1/catalog/schools", async (ctx) => {
+    const schools = await ctx.db.query(`
+      SELECT key, name, purpose, position FROM schools ORDER BY position`);
+    const courses = await ctx.db.query(`
+      SELECT c.id, c.code, c.title, c.blurb, c.difficulty, c.sort_order AS "sortOrder",
+             c.status, c.published_at AS "publishedAt",
+             c.catalogue_code AS "catalogueCode", c.availability, c.optional, c.school_key AS "schoolKey",
+             sub.key AS subject, s.stage_number AS "stageNumber",
+             (SELECT count(*)::int FROM lessons l WHERE l.course_id = c.id AND l.status = 'published') AS lessons
+      FROM courses c
+      JOIN subjects sub ON sub.id = c.subject_id
+      JOIN learning_stages s ON s.id = c.stage_id
+      ORDER BY s.stage_number, c.sort_order`);
+    return { body: { schools: schools.rows.map(sk => ({
+      ...sk,
+      courses: courses.rows.filter(c => c.schoolKey === sk.key),
+    })) } };
+  }, { public: true });
+
   router.get("/api/v1/catalog/subjects", async (ctx) => {
     const r = await ctx.db.query(`SELECT id, key, name FROM subjects ORDER BY position`);
     return { body: { subjects: r.rows } };
@@ -54,13 +79,14 @@ export function registerCatalogRoutes(router) {
     const r = await ctx.db.query(`
       SELECT c.id, c.code, c.title, c.blurb, c.difficulty, c.sort_order AS "sortOrder",
              c.status, c.published_at AS "publishedAt",
-             sub.key AS subject, s.stage_number AS "stageNumber",
+             c.catalogue_code AS "catalogueCode", c.availability, c.optional, c.school_key AS "schoolKey",
+             sub.key AS subject, s.stage_number AS "stageNumber", s.phase AS "school",
              (SELECT count(*)::int FROM lessons l WHERE l.course_id = c.id AND l.status = 'published') AS lessons
       FROM courses c
       JOIN subjects sub ON sub.id = c.subject_id
       JOIN learning_stages s ON s.id = c.stage_id
       WHERE ($1::text IS NULL OR sub.key = $1) AND ($2::text IS NULL OR c.difficulty = $2::difficulty_level)
-        ${draftsVisible ? "" : "AND c.status = 'published'"}
+        ${draftsVisible ? "" : "AND (c.status = 'published' OR c.availability <> 'planned')"}
       ORDER BY s.stage_number, c.sort_order`, [subject, difficulty]);
     let progress = {};
     if (ctx.user) {
@@ -72,10 +98,10 @@ export function registerCatalogRoutes(router) {
 
   router.get("/api/v1/catalog/courses/:id", async (ctx) => {
     const r = await ctx.db.query(`
-      SELECT c.*, sub.key AS subject, s.stage_number AS "stageNumber", s.title AS "stageTitle"
+      SELECT c.*, sub.key AS subject, s.stage_number AS "stageNumber", s.title AS "stageTitle", s.phase AS "school"
       FROM courses c JOIN subjects sub ON sub.id = c.subject_id
       JOIN learning_stages s ON s.id = c.stage_id
-      WHERE c.id::text = $1 OR c.code = $1`, [ctx.params.id]);
+      WHERE c.id::text = $1 OR c.code = $1 OR c.catalogue_code = $1`, [ctx.params.id]);
     const course = r.rows[0];
     if (!course) throw notFound("No such course");
     if (course.status !== "published" && !(ctx.user && ["author", "admin"].includes(ctx.user.role))) {

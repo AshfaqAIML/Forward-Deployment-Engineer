@@ -12,7 +12,7 @@ test("the tree exposes the full structure with mathematics ordered first", async
     const tree = r.json.tree;
     assert.equal(tree.length, 18);
     // stage 1 = Start here, stage 2 begins the mathematics curriculum
-    assert.equal(tree[0].courses.length, 1);            // the start-here course
+    assert.equal(tree[0].courses.length, 2);            // start-here + lit1 (in progress -> visible)
     const stage2 = tree[1];
     assert.ok(stage2.courses.length >= 1);
     assert.equal(stage2.courses[0].code, "fm");         // mathematics pinned first

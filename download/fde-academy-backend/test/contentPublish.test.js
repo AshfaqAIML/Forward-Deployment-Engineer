@@ -44,7 +44,8 @@ test("draft course is invisible to students until an admin publishes it", async 
     assert.equal(after.status, 200);
     assert.equal(after.json.course.title, "Statistics for Business");
     const list = await h.call("GET", "/api/v1/catalog/courses");
-    assert.equal(list.json.courses.length, 9);
+    // 9 seeded available courses (6 published + 3 in progress) + the newly published "Statistics for Business" draft
+    assert.equal(list.json.courses.length, 10);
 
     // the publish event and review trail exist:
     const events = await h.db.query(`SELECT action FROM publish_events WHERE entity_id = $1`, [publish.json.entityId]);

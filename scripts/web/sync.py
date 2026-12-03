@@ -22,6 +22,7 @@ BACKEND = "/home/z/my-project/download/fde-academy-backend/public/index.html"
 LANDING = "/home/z/my-project/download/FDE_Academy_Landing.html"
 
 PARTS = ["core.js", "data1.js", "data2.js", "data3.js", "data4.js", "data5.js",
+         "data6.js", "data7.js", "data8.js", "data9.js",
          "views1.js", "views2.js", "views3.js"]
 
 

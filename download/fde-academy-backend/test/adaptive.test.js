@@ -76,7 +76,7 @@ test("struggling course jumps the queue with a course-prerequisite warning", asy
     const rec = await h.call("GET", "/api/v1/me/recommendation", { token: u.token });
     // the struggle path: algebra's first incomplete lesson, with a warning
     // that its foundation (Foundation Mathematics) is untouched
-    assert.equal(rec.json.lesson.course.title, "Algebra Essentials");
+    assert.equal(rec.json.lesson.course.title, "Algebra: From Expressions to Quadratics");
     assert.ok(rec.json.reasons.some(r => r.factor === "struggle"));
     const warning = rec.json.warnings.find(w => w.type === "course-prerequisite");
     assert.ok(warning, "course prerequisite warning expected");
