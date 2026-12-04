@@ -1,0 +1,854 @@
+# **Forward Deployed Engineer — Entry-Level to Job-Ready Programme**
+
+
+
+Master curriculum proposal
+
+Beginner to job-ready
+
+
+
+The programme should be structured as a complete technical education system, not simply a collection of programming courses.
+
+**Recommended hierarchy:**
+
+**PROGRAMME**
+
+Forward Deployed Engineer — Entry-Level to Job-Ready Programme
+
+**SCHOOL**
+
+A major learning domain, such as Programming Foundations.
+
+**COURSE**
+
+A complete subject, such as Python Programming.
+
+**MODULE**
+
+A major topic within a course, such as Python Functions.
+
+**CHAPTER**
+
+A focused learning unit, such as Defining and Calling Functions.
+
+**LESSON**
+
+An individual teaching unit, such as Function Parameters and Arguments.
+
+The curriculum below follows a progression from computing fundamentals to software engineering, AI application development, production deployment, and customer-facing engineering.
+
+It is based on the actual responsibilities appearing in contemporary FDE roles: understanding customer workflows, translating ambiguous requirements, writing software, integrating enterprise systems, evaluating AI solutions, deploying to production, and driving adoption.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openai.com\&sz=32)
+
+OpenAI+2
+
+
+
+**Important career distinction:** This is an entry-level learning programme, not a guarantee of qualifying for every FDE vacancy. Some current FDE positions require several years of engineering experience. The programme should therefore build the foundations first and progressively develop production-level capabilities.
+
+# **Part I — Foundations and Core Engineering**
+
+## **School A — Introduction to Forward Deployed Engineering**
+
+Stage 1 · Orientation
+
+**School objective:** Understand the FDE profession, its responsibilities, its relationship with software engineering and AI engineering, and the complete customer-to-production delivery process.
+
+**Course A1: Foundations of Forward Deployed Engineering**
+
+| Module                            | Chapter titles                                                         | Lesson titles / syllabus                                                                                                                                               |
+| --------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1-M01: Understanding FDE         | A1-C01: Introduction to FDE; A1-C02: Evolution of FDE                  | What Is a Forward Deployed Engineer?; History and Evolution of FDE; FDE vs Software Engineer; FDE vs AI Engineer; FDE vs Solutions Architect; The Modern FDE Landscape |
+| A1-M02: FDE Responsibilities      | A1-C03: Core Responsibilities; A1-C04: The FDE Working Environment     | Customer Discovery; Requirements Gathering; Technical Implementation; System Integration; Deployment and Maintenance; Collaboration with Product and Research Teams    |
+| A1-M03: The Engineering Lifecycle | A1-C05: From Problem to Solution; A1-C06: From Prototype to Production | Understanding Business Problems; Technical Feasibility; Proof of Concept; Minimum Viable Product; Production Readiness; Customer Adoption and Handover                 |
+| A1-M04: FDE Career Foundations    | A1-C07: Skills and Competencies; A1-C08: Career Development            | Technical Skills; Problem-Solving Skills; Communication Skills; FDE Career Paths; Entry-Level Expectations; Building an FDE Learning Roadmap                           |
+
+**Course A2: Computational Thinking and Engineering Problem-Solving**
+
+- **A2-M01: Logical Thinking:** C01 Logical Reasoning; C02 Breaking Down Problems.
+  - Lessons: Statements and Conclusions; Patterns and Relationships; Decomposition; Abstraction; Step-by-Step Reasoning.
+- **A2-M02: Computational Thinking:** C03 Algorithms; C04 Representing Solutions.
+  - Lessons: What Is an Algorithm?; Inputs and Outputs; Pseudocode; Flowcharts; Decision Trees; Designing a Simple Solution.
+- **A2-M03: Practical Problem-Solving:** C05 Debugging Logic; C06 Engineering Decisions.
+  - Lessons: Identifying Problems; Root Cause Analysis; Constraints; Trade-offs; Testing Assumptions.
+
+**Final School A project:** Analyze a fictional retail business, identify one operational problem, propose a technical solution, and prepare a basic solution design.
+
+## **School B — Computer Science and Computing Foundations**
+
+**School objective:** Develop the computing knowledge required to understand how software, operating systems, networks, and applications work.
+
+**Course B1: Computer Systems and Operating System Fundamentals**
+
+| Module                         | Chapters                                                         | Lesson titles / syllabus                                                                                                             |
+| ------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| B1-M01: Computer Fundamentals  | B1-C01: Computer Architecture; B1-C02: Data Representation       | CPU and Processing; RAM and Storage; Input and Output Devices; Binary Numbers; Bits and Bytes; File Sizes and Data Units             |
+| B1-M02: Operating Systems      | B1-C03: Introduction to Operating Systems; B1-C04: OS Components | What Is an Operating System?; Processes and Threads; Memory Management; File Systems; Users and Permissions; System Resources        |
+| B1-M03: Files and Applications | B1-C05: File Management; B1-C06: Software Installation           | Files and Directories; File Extensions; Environment Variables; Applications and Dependencies; Package Installation; Software Updates |
+
+**Course B2: Networking and Internet Fundamentals**
+
+| Module                          | Chapters                                                     | Lesson titles / syllabus                                                                      |
+| ------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| B2-M01: Networking Foundations  | B2-C01: Network Concepts; B2-C02: Network Architecture       | What Is a Computer Network?; LAN and WAN; Client and Server; IP Addresses; MAC Addresses; DNS |
+| B2-M02: Internet Communication  | B2-C03: Internet Protocols; B2-C04: Web Communication        | TCP and UDP; HTTP and HTTPS; Ports; Requests and Responses; Cookies and Sessions; TLS Basics  |
+| B2-M03: Network Troubleshooting | B2-C05: Network Diagnostics; B2-C06: Network Security Basics | Ping; Traceroute; nslookup; Network Failures; Firewalls; Basic Network Troubleshooting        |
+
+**Final School B project:** Explain how a browser communicates with a web server and diagnose a simulated connectivity problem.
+
+## **School C — Programming Foundations and Python Engineering**
+
+**School objective:** Develop strong programming fundamentals before introducing complex frameworks and AI technologies.
+
+**Course C1: Programming Fundamentals**
+
+| Module                       | Chapters                                                       | Lesson titles / syllabus                                                                                       |
+| ---------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| C1-M01: Programming Concepts | C1-C01: Introduction to Programming; C1-C02: Program Structure | What Is Programming?; Source Code; Compilers and Interpreters; Syntax and Semantics; Program Execution; Errors |
+| C1-M02: Programming Logic    | C1-C03: Variables and Data Types; C1-C04: Control Flow         | Variables; Constants; Integers; Floats; Strings; Boolean Values; Operators; Conditional Statements; Loops      |
+| C1-M03: Reusable Programming | C1-C05: Functions; C1-C06: Data Collections                    | Functions; Parameters; Arguments; Return Values; Lists; Tuples; Dictionaries; Sets                             |
+| C1-M04: Problem Solving      | C1-C07: Algorithms; C1-C08: Error Handling                     | Searching; Sorting; Debugging; Exceptions; Input Validation; Writing Modular Code                              |
+
+**Course C2: Python Programming from Beginner to Intermediate**
+
+| Module                         | Chapters                                                             | Lesson titles / syllabus                                                                            |
+| ------------------------------ | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| C2-M01: Python Foundations     | C2-C01: Python Environment; C2-C02: Python Syntax                    | Installing Python; VS Code; Python Interpreter; Variables; Data Types; Operators; Input and Output  |
+| C2-M02: Python Programming     | C2-C03: Control Structures; C2-C04: Functions and Modules            | Conditions; Loops; Functions; Scope; Lambda Functions; Importing Modules; Packages                  |
+| C2-M03: Python Data Structures | C2-C05: Collections; C2-C06: Strings and Files                       | Lists; Tuples; Sets; Dictionaries; String Operations; File Handling; JSON and CSV                   |
+| C2-M04: Practical Python       | C2-C07: Object-Oriented Programming; C2-C08: Advanced Foundations    | Classes; Objects; Inheritance; Encapsulation; Iterators; Generators; Decorators; Exception Handling |
+| C2-M05: Python Engineering     | C2-C09: Python Project Development; C2-C10: Testing and Dependencies | Virtual Environments; pip; requirements.txt; Logging; Unit Testing; Debugging; Project Structure    |
+
+**Practical projects:** Student record manager, expense tracker, file processing application, customer management application, and automated report generator.
+
+## **School D — Developer Tools, Linux and Software Engineering**
+
+**School objective:** Teach learners to work in professional development environments and collaborate on software projects.
+
+**Course D1: Linux and Command-Line Engineering**
+
+- D1-M01: Command-Line Foundations
+  - Chapters: Introduction to the Terminal; Navigating the File System.
+  - Lessons: Shell and Terminal; pwd; ls; cd; mkdir; touch; cp; mv; rm.
+- D1-M02: File and Process Management
+  - Chapters: File Operations; Process Management.
+  - Lessons: cat; less; grep; find; Pipes; Redirection; ps; top; kill.
+- D1-M03: Linux Administration
+  - Chapters: Permissions and Users; Environment Configuration.
+  - Lessons: chmod; chown; sudo; Users and Groups; Environment Variables; Shell Scripts.
+- D1-M04: Practical Linux
+  - Chapters: Automation; Troubleshooting.
+  - Lessons: Bash Basics; System Logs; Disk Usage; Process Troubleshooting; Shell Automation.
+
+**Course D2: Git, GitHub and Collaborative Development**
+
+- D2-M01: Version Control Foundations
+  - Chapters: Version Control Concepts; Git Fundamentals.
+  - Lessons: Why Version Control Matters; Repositories; git init; git add; git commit; git status.
+- D2-M02: Working with GitHub
+  - Chapters: Remote Repositories; Branching and Merging.
+  - Lessons: GitHub Repositories; git push; git pull; Branches; Merge Conflicts; Pull Requests.
+- D2-M03: Professional Collaboration
+  - Chapters: Team Workflows; Repository Management.
+  - Lessons: Code Reviews; Issues; README Files; .gitignore; Commit Messages; Release Tags.
+
+**Course D3: Software Engineering Fundamentals**
+
+- D3-M01: Software Development Lifecycle: Requirements, planning, design, development, testing, release.
+- D3-M02: Software Quality: Readability, modularity, maintainability, refactoring, code reviews.
+- D3-M03: Testing Foundations: Unit testing, integration testing, end-to-end testing, test cases, debugging.
+- D3-M04: Engineering Practices: Documentation, dependency management, configuration, error handling.
+
+**School project:** Build a Python application, manage its source code on GitHub, write tests, document it, and collaborate using branches and pull requests.
+
+## **School E — Data Management, SQL and Data Engineering**
+
+**School objective:** Teach learners to work with structured data, relational databases, enterprise information, and data pipelines.
+
+**Course E1: Database Fundamentals and SQL**
+
+- E1-M01: Database Foundations
+  - Chapters: Introduction to Databases; Relational Database Concepts.
+  - Lessons: What Is a Database?; DBMS; Tables; Rows; Columns; Primary Keys; Foreign Keys.
+- E1-M02: SQL Fundamentals
+  - Chapters: Querying Data; Filtering and Sorting.
+  - Lessons: SELECT; FROM; WHERE; DISTINCT; ORDER BY; LIMIT; Comparison Operators; Logical Operators.
+- E1-M03: SQL Operations
+  - Chapters: Data Manipulation; Aggregation.
+  - Lessons: INSERT; UPDATE; DELETE; COUNT; SUM; AVG; GROUP BY; HAVING.
+- E1-M04: Advanced SQL
+  - Chapters: Joining Tables; Subqueries and CTEs.
+  - Lessons: INNER JOIN; LEFT JOIN; RIGHT JOIN; UNION; Subqueries; Common Table Expressions; Window Functions.
+- E1-M05: Database Engineering
+  - Chapters: Database Design; Performance and Transactions.
+  - Lessons: ER Diagrams; Normalization; Indexes; Transactions; ACID; Constraints; Query Optimization.
+
+**Course E2: PostgreSQL and Database Application Development**
+
+- E2-M01: PostgreSQL Setup and Architecture.
+- E2-M02: Database Design and Schema Management.
+- E2-M03: PostgreSQL Queries and Advanced Features.
+- E2-M04: Connecting Python Applications to PostgreSQL.
+- E2-M05: Database Security, Backups, Migrations and Performance.
+
+**Course E3: Data Engineering Fundamentals**
+
+- E3-M01: Data Formats: CSV, JSON, XML, Parquet.
+- E3-M02: Data Ingestion: Files, APIs, databases and batch imports.
+- E3-M03: Data Cleaning and Transformation: Missing values, duplicates, validation and transformations.
+- E3-M04: Data Pipelines: ETL, ELT, scheduling, orchestration and pipeline failures.
+- E3-M05: Enterprise Data Fundamentals: Data warehouses, lakes, metadata, data quality and governance.
+
+**School project:** Build a customer and order management database, import sample data, create SQL reports, and connect it to a Python application.
+
+## **School F — Web Development and Full-Stack Engineering**
+
+**School objective:** Develop the ability to build usable applications with frontend interfaces and backend services.
+
+**Course F1: HTML, CSS and Web Fundamentals**
+
+- F1-M01: Web Architecture: How websites work, browsers, servers, domains, hosting.
+- F1-M02: HTML: Elements, document structure, forms, semantic HTML and accessibility.
+- F1-M03: CSS: Selectors, box model, layouts, Flexbox, Grid and responsive design.
+- F1-M04: Interface Engineering: Components, navigation, forms, validation and user experience.
+
+**Course F2: JavaScript and TypeScript**
+
+- F2-M01: JavaScript Foundations: Variables, types, operators, conditions and loops.
+- F2-M02: Functions and Objects: Functions, arrays, objects, methods and scope.
+- F2-M03: Modern JavaScript: ES modules, promises, async/await and error handling.
+- F2-M04: Browser Programming: DOM, events, forms, fetch and browser storage.
+- F2-M05: TypeScript: Types, interfaces, generics, unions and type-safe application design.
+
+**Course F3: Frontend Development with React**
+
+- F3-M01: React Foundations: Components, JSX, props and state.
+- F3-M02: React Application Development: Hooks, events, forms and conditional rendering.
+- F3-M03: Routing and Data: Routing, API requests, loading and error states.
+- F3-M04: Frontend Engineering: Reusable components, state management, accessibility and testing.
+
+**Course F4: Backend Development with FastAPI**
+
+- F4-M01: Backend Foundations: Client-server architecture, HTTP and backend responsibilities.
+- F4-M02: FastAPI Foundations: Routes, request parameters, responses and schemas.
+- F4-M03: Application Architecture: Routers, services, models, validation and error handling.
+- F4-M04: Authentication and Authorization: Sessions, JWT, roles, permissions and protected endpoints.
+- F4-M05: Database Integration: SQLAlchemy, PostgreSQL, migrations and transactions.
+
+**School project:** Develop a full-stack customer management system with user authentication, CRUD operations, database connectivity, and a responsive interface.
+
+## **School G — APIs, Integrations and Enterprise Systems**
+
+**School objective:** Develop the skills required to connect applications, services, data sources, and enterprise platforms.
+
+**Course G1: API Engineering**
+
+- G1-M01: API Fundamentals: API concepts, HTTP methods, endpoints, requests and responses.
+- G1-M02: REST API Design: Resources, status codes, headers, pagination and filtering.
+- G1-M03: Authentication: API keys, OAuth 2.0, access tokens and refresh tokens.
+- G1-M04: API Documentation and Testing: OpenAPI, Swagger, Postman and automated tests.
+- G1-M05: API Reliability: Rate limits, retries, timeouts, idempotency and error handling.
+
+**Course G2: Third-Party and Enterprise Integration**
+
+- G2-M01: Integration Fundamentals: Integration patterns, data exchange and service dependencies.
+- G2-M02: Webhooks and Events: Event-driven communication, webhook verification and retries.
+- G2-M03: External Services: Email, messaging, payment and storage integrations.
+- G2-M04: Enterprise Integration: CRM, ERP, HRMS, ticketing and identity systems.
+- G2-M05: Integration Reliability: Synchronization, reconciliation, duplicate prevention and failure recovery.
+
+**Course G3: Data and Application Interoperability**
+
+- G3-M01: Data Mapping and Transformation.
+- G3-M02: JSON Schema and Data Validation.
+- G3-M03: File-Based and Database Integrations.
+- G3-M04: Batch and Real-Time Synchronization.
+- G3-M05: Integration Testing and Documentation.
+
+**School project:** Build a system that connects a customer database, external business API, notification service, and reporting interface.
+
+## **School H — Mathematics, Statistics and Machine Learning Foundations**
+
+**School objective:** Build enough mathematical and statistical knowledge to understand, implement, and evaluate AI systems.
+
+**Course H1: Mathematics for AI and Machine Learning**
+
+- H1-M01: Arithmetic and Algebra: Expressions, equations, functions and exponents.
+- H1-M02: Linear Algebra: Vectors, matrices, multiplication, dot products and transformations.
+- H1-M03: Calculus Foundations: Functions, derivatives, gradients and optimization intuition.
+- H1-M04: Probability: Events, conditional probability, Bayes' theorem and probability distributions.
+
+**Course H2: Statistics and Data Analysis**
+
+- H2-M01: Descriptive Statistics: Mean, median, mode, variance and standard deviation.
+- H2-M02: Data Distributions: Histograms, percentiles, skewness and outliers.
+- H2-M03: Inferential Statistics: Sampling, confidence intervals and hypothesis testing.
+- H2-M04: Correlation and Regression: Relationships, correlation, linear regression and limitations.
+- H2-M05: Data Visualization: Charts, distributions and analytical interpretation.
+
+**Course H3: Machine Learning Fundamentals**
+
+- H3-M01: Introduction to ML: Learning paradigms, applications and ML lifecycle.
+- H3-M02: Data Preparation: Features, labels, encoding, scaling and train/test splitting.
+- H3-M03: Supervised Learning: Regression, classification, decision trees and ensemble methods.
+- H3-M04: Unsupervised Learning: Clustering, dimensionality reduction and anomaly detection.
+- H3-M05: Model Evaluation: Accuracy, precision, recall, F1, ROC-AUC and confusion matrices.
+- H3-M06: Model Improvement: Cross-validation, hyperparameters, overfitting and regularization.
+
+**Course H4: Practical ML with Python**
+
+- H4-M01: NumPy, Pandas and Data Preparation.
+- H4-M02: Matplotlib, Seaborn and Data Exploration.
+- H4-M03: Scikit-learn Pipelines.
+- H4-M04: Building and Evaluating ML Projects.
+- H4-M05: Model Saving, Loading and Serving through APIs.
+
+**School project:** Build a customer churn prediction or sales forecasting application, evaluate its model, and expose predictions through an API.
+
+# **Part II — AI Engineering and Production Systems**
+
+## **School I — Deep Learning and AI Engineering Foundations**
+
+**School objective:** Understand neural networks and the major AI techniques that underpin modern intelligent applications.
+
+**Course I1: Deep Learning Fundamentals**
+
+- I1-M01: Neural Network Foundations — Artificial neurons, perceptrons, weights, biases and activation functions.
+- I1-M02: Neural Network Training — Forward propagation, loss functions, backpropagation and gradient descent.
+- I1-M03: Deep Learning Architectures — Fully connected networks, CNNs, RNNs and transformers.
+- I1-M04: Model Training — Datasets, batching, epochs, optimizers, regularization and GPU computation.
+- I1-M05: Model Evaluation — Validation, generalization, overfitting, underfitting and performance analysis.
+
+**Course I2: PyTorch and Practical Deep Learning**
+
+- I2-M01: PyTorch Fundamentals — Tensors, tensor operations and automatic differentiation.
+- I2-M02: Neural Network Development — Layers, models, loss functions and optimizers.
+- I2-M03: Training Workflows — DataLoaders, training loops, validation and checkpoints.
+- I2-M04: Transfer Learning — Pretrained models, fine-tuning and feature extraction.
+- I2-M05: Deep Learning Projects — Image classification, text classification and model inference.
+
+**Course I3: Computer Vision and Natural Language Processing Foundations**
+
+- I3-M01: Computer Vision — Images, pixels, image processing, classification and object detection.
+- I3-M02: NLP Foundations — Text processing, tokenization, stemming and embeddings.
+- I3-M03: Transformer Fundamentals — Attention, positional encoding and transformer architecture.
+- I3-M04: Pretrained Models — Model hubs, inference pipelines and transfer learning.
+
+**School project:** Develop an image classification application and a text classification application, then integrate one model into a web application.
+
+## **School J — Generative AI and Large Language Model Engineering**
+
+Core specialization
+
+**School objective:** Teach learners how to develop useful applications using generative AI and foundation models.
+
+**Course J1: Generative AI Foundations**
+
+| Module                                | Chapters                                                  | Lesson titles / syllabus                                                                                        |
+| ------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| J1-M01: Introduction to Generative AI | J1-C01: Generative AI Concepts; J1-C02: Foundation Models | What Is Generative AI?; Discriminative vs Generative Models; Foundation Models; Modalities; Common Applications |
+| J1-M02: Large Language Models         | J1-C03: LLM Architecture; J1-C04: LLM Capabilities        | What Is an LLM?; Tokens; Context Windows; Transformer-Based Models; Inference; Model Limitations                |
+| J1-M03: Model Selection               | J1-C05: Model Providers; J1-C06: Model Evaluation         | Open and Hosted Models; Model APIs; Quality; Latency; Cost; Privacy; Choosing the Right Model                   |
+
+**Course J2: Prompt Engineering and Structured AI Outputs**
+
+- J2-M01: Prompt Fundamentals — Instructions, context, role, examples and prompt structure.
+- J2-M02: Advanced Prompting — Few-shot prompting, decomposition, reasoning strategies and reusable templates.
+- J2-M03: Structured Outputs — JSON outputs, schemas, validation and constrained generation.
+- J2-M04: Prompt Evaluation — Test cases, consistency, hallucinations and prompt iteration.
+- J2-M05: Prompt Security — Prompt injection, untrusted input and data leakage.
+
+**Course J3: Building Applications with LLM APIs**
+
+- J3-M01: LLM API Foundations — API credentials, requests, responses and model parameters.
+- J3-M02: Application Integration — Python SDKs, backend endpoints and frontend connections.
+- J3-M03: Conversation Management — Message history, conversation state and context management.
+- J3-M04: Tool Calling — Function definitions, tool selection and result handling.
+- J3-M05: Multimodal Applications — Image understanding, audio input/output and document processing.
+- J3-M06: Cost and Performance — Token usage, caching, streaming, batching and model selection.
+
+**Course J4: LLM Application Development**
+
+- J4-M01: AI Application Architecture.
+- J4-M02: Building AI Assistants and Chatbots.
+- J4-M03: Document Understanding and Extraction.
+- J4-M04: AI-Powered Search and Information Processing.
+- J4-M05: Integrating LLM Applications with Business Workflows.
+
+**Practical projects:**
+
+1. AI customer-support assistant.
+2. Document summarization application.
+3. Intelligent email and message generator.
+4. Business report analysis assistant.
+5. AI-powered customer query classification system.
+
+## **School K — Embeddings, Retrieval-Augmented Generation and Vector Databases**
+
+**School objective:** Teach learners to build AI applications that retrieve relevant information from private documents, knowledge bases, and enterprise data.
+
+**Course K1: Embeddings and Semantic Search**
+
+- K1-M01: Embedding Foundations — Vectors, embedding models and semantic representations.
+- K1-M02: Similarity and Distance — Cosine similarity, dot product and distance metrics.
+- K1-M03: Semantic Search — Query embeddings, document embeddings and nearest-neighbor retrieval.
+- K1-M04: Embedding Applications — Search, recommendation and clustering.
+
+**Course K2: Vector Database Engineering**
+
+- K2-M01: Vector Database Fundamentals — Vector storage, indexing and retrieval.
+- K2-M02: Vector Database Technologies — FAISS, Chroma, Qdrant, Weaviate and Pinecone.
+- K2-M03: PostgreSQL and pgvector — Vector columns, similarity search and filtering.
+- K2-M04: Indexing and Optimization — Index structures, metadata filtering and search performance.
+- K2-M05: Vector Database Management — Updating, deleting, reindexing and evaluating stored embeddings.
+
+**Course K3: Retrieval-Augmented Generation (RAG)**
+
+- K3-M01: RAG Fundamentals — Limitations of standalone LLMs, retrieval and grounded generation.
+- K3-M02: Document Ingestion — PDF, DOCX, HTML, text extraction and metadata.
+- K3-M03: Chunking Strategies — Fixed-size, recursive, semantic and structure-aware chunking.
+- K3-M04: Retrieval Strategies — Dense, sparse, hybrid and metadata-based retrieval.
+- K3-M05: RAG Generation — Context construction, prompt design and answer generation.
+- K3-M06: Advanced RAG — Reranking, query rewriting, multi-query retrieval and contextual retrieval.
+- K3-M07: RAG Evaluation — Retrieval quality, answer relevance, faithfulness and citation accuracy.
+- K3-M08: RAG Production Engineering — Access control, source updates, monitoring and failure handling.
+
+**Course K4: Enterprise Knowledge Systems**
+
+- K4-M01: Enterprise Document Processing.
+- K4-M02: Knowledge Base Architecture.
+- K4-M03: Retrieval from Multiple Data Sources.
+- K4-M04: Role-Based Document Access.
+- K4-M05: Enterprise Knowledge Assistant Deployment.
+
+**School project:** Build an enterprise knowledge assistant that answers questions from uploaded documents and provides references to the source material.
+
+## **School L — AI Agents and Intelligent Workflow Automation**
+
+**School objective:** Develop the ability to build AI systems that interact with tools, execute controlled workflows, and solve multi-step tasks.
+
+**Course L1: AI Agent Foundations**
+
+- L1-M01: Agent Concepts — Agents, tools, goals, environments and autonomy.
+- L1-M02: Agent Architecture — Model, instructions, tools, state and execution loop.
+- L1-M03: Agent Decision-Making — Planning, task decomposition and action selection.
+- L1-M04: Agent Memory — Conversation memory, short-term memory and persistent memory.
+
+**Course L2: Tool Calling and Function Integration**
+
+- L2-M01: Function Calling Fundamentals.
+- L2-M02: Connecting APIs and Databases.
+- L2-M03: Tool Validation and Permissions.
+- L2-M04: Handling Tool Failures and Retries.
+- L2-M05: Human Approval and Controlled Execution.
+
+**Course L3: Agent Frameworks and Orchestration**
+
+- L3-M01: LangChain Foundations.
+- L3-M02: LangGraph and Stateful Workflows.
+- L3-M03: Multi-Step Agent Workflows.
+- L3-M04: Multi-Agent Concepts and Coordination.
+- L3-M05: Agent Framework Selection and Architecture.
+
+**Course L4: Production Agent Engineering**
+
+- L4-M01: Agent Evaluation and Testing.
+- L4-M02: Agent Safety and Permissions.
+- L4-M03: Execution Limits and Cost Management.
+- L4-M04: Monitoring Agent Behaviour.
+- L4-M05: Human-in-the-Loop Workflows.
+- L4-M06: Production Deployment and Maintenance.
+
+**School project:** Develop a business operations assistant that can retrieve customer information, create support tickets, prepare reports, and request human approval before executing sensitive actions.
+
+## **School M — Cloud Computing, Docker and Deployment Engineering**
+
+**School objective:** Teach learners to deploy applications outside their local computers and operate them in real environments.
+
+**Course M1: Cloud Computing Fundamentals**
+
+- M1-M01: Cloud Concepts — Cloud computing, service models and deployment models.
+- M1-M02: Cloud Infrastructure — Compute, storage, networking and virtual machines.
+- M1-M03: Cloud Services — Managed databases, object storage, serverless computing and application hosting.
+- M1-M04: Cloud Architecture — Regions, availability zones, scalability and resilience.
+- M1-M05: Cloud Cost Management — Resource usage, pricing and budgeting.
+
+**Course M2: Docker and Containerization**
+
+- M2-M01: Container Foundations — Virtual machines vs containers, images and containers.
+- M2-M02: Docker Fundamentals — Docker installation, CLI, images and containers.
+- M2-M03: Dockerfiles — Building custom application images and managing dependencies.
+- M2-M04: Docker Compose — Multi-container applications and service communication.
+- M2-M05: Container Engineering — Volumes, networking, environment variables and image optimization.
+
+**Course M3: Application Deployment**
+
+- M3-M01: Deployment Foundations — Development, staging and production environments.
+- M3-M02: Deploying Backend Applications — Hosting FastAPI and managing application processes.
+- M3-M03: Deploying Frontend Applications — Static hosting and frontend deployment.
+- M3-M04: Database Deployment — Managed PostgreSQL, migrations and connection management.
+- M3-M05: Domain and HTTPS Configuration — DNS, reverse proxies, certificates and TLS.
+- M3-M06: Production Configuration — Environment variables, secrets and deployment settings.
+
+**Course M4: DevOps and CI/CD**
+
+- M4-M01: DevOps Foundations — Development and operations collaboration.
+- M4-M02: CI/CD Fundamentals — Build, test and deployment pipelines.
+- M4-M03: GitHub Actions — Automated workflows and application testing.
+- M4-M04: Infrastructure as Code — Terraform concepts and infrastructure automation.
+- M4-M05: Release Engineering — Versioning, rollbacks and release management.
+
+**Optional advanced extension:** Kubernetes, cloud networking, multi-region architecture and advanced infrastructure automation.
+
+**School project:** Containerize and deploy a full-stack application with PostgreSQL, automated testing, HTTPS, and a CI/CD pipeline.
+
+## **School N — Production Engineering, Security and Observability**
+
+**School objective:** Ensure learners can build dependable, secure, maintainable applications rather than applications that only work during demonstrations.
+
+**Course N1: Software Testing and Quality Assurance**
+
+- N1-M01: Testing Fundamentals — Testing principles and test planning.
+- N1-M02: Unit and Integration Testing — Test frameworks, mocks, fixtures and database tests.
+- N1-M03: End-to-End Testing — User workflows, browser automation and acceptance tests.
+- N1-M04: Performance Testing — Load, stress and response-time testing.
+- N1-M05: AI Testing — LLM test datasets, expected behaviour and evaluation harnesses.
+
+**Course N2: Security Engineering**
+
+- N2-M01: Security Foundations — Threats, vulnerabilities, risk and attack surfaces.
+- N2-M02: Application Security — Input validation, injection attacks, authentication and authorization.
+- N2-M03: Data Security — Encryption, secrets, access policies and data classification.
+- N2-M04: API and Cloud Security — API protection, identity, permissions and secure configurations.
+- N2-M05: AI Security — Prompt injection, sensitive data exposure, unsafe tool use and AI-specific risks.
+
+**Course N3: Monitoring and Observability**
+
+- N3-M01: Observability Foundations — Logs, metrics and traces.
+- N3-M02: Application Monitoring — Error tracking, performance monitoring and health checks.
+- N3-M03: Distributed Tracing — Requests across services and dependency analysis.
+- N3-M04: Incident Management — Detection, investigation, root cause and recovery.
+- N3-M05: AI Observability — Model latency, token costs, retrieval quality and agent execution traces.
+
+**Course N4: Reliability and Production Operations**
+
+- N4-M01: Reliability Fundamentals — Availability, reliability and resilience.
+- N4-M02: Error Handling — Timeouts, retries, circuit breakers and graceful degradation.
+- N4-M03: Data Recovery — Backups, restoration and disaster recovery.
+- N4-M04: Operational Readiness — Runbooks, alerts, service-level indicators and objectives.
+- N4-M05: Incident Response — Escalation, postmortems and continuous improvement.
+
+**School project:** Audit an existing deployed application, identify security and reliability issues, implement improvements, and produce an operational readiness report.
+
+# **Part III — Customer Engineering and Professional Delivery**
+
+## **School O — Customer Discovery, Business Analysis and Solution Engineering**
+
+Essential FDE competency
+
+**School objective:** Teach learners how to understand customers, investigate business problems, collect requirements, and translate those requirements into engineering solutions.
+
+This School is particularly important because an FDE does not simply receive a coding task. They must understand the business workflow and determine what should actually be built.
+
+**Course O1: Customer Discovery and Business Analysis**
+
+- O1-M01: Understanding Business Environments
+  - Chapters: Business Models and Operations; Business Processes.
+  - Lessons: What Is a Business Model?; Business Departments; Operational Workflows; Stakeholders; Customers and Users; Business Objectives.
+- O1-M02: Customer Discovery
+  - Chapters: Discovery Fundamentals; Interview Techniques.
+  - Lessons: Understanding Customer Needs; Asking Effective Questions; Stakeholder Interviews; Identifying Pain Points; Observing Existing Workflows; Discovery Documentation.
+- O1-M03: Problem Definition
+  - Chapters: Problem Identification; Root Cause Analysis.
+  - Lessons: Symptoms vs Root Causes; Five Whys; Fishbone Diagrams; Problem Statements; Constraints and Assumptions.
+- O1-M04: Business Process Analysis
+  - Chapters: Workflow Mapping; Process Improvement.
+  - Lessons: Process Mapping; Flowcharts; BPMN Fundamentals; Bottleneck Identification; Automation Opportunities; Measuring Process Efficiency.
+
+**Course O2: Requirements Engineering**
+
+- O2-M01: Functional Requirements — User needs, features, use cases and acceptance criteria.
+- O2-M02: Non-Functional Requirements — Security, performance, availability, scalability and usability.
+- O2-M03: Requirements Documentation — BRD, PRD, SRS, user stories and requirement traceability.
+- O2-M04: Requirements Validation — Stakeholder reviews, ambiguity, prioritization and change management.
+- O2-M05: Technical Feasibility — Technical constraints, data availability, dependencies and integration feasibility.
+
+**Course O3: Solution Design and Technical Architecture**
+
+- O3-M01: Translating Requirements into Solutions.
+- O3-M02: Architecture Diagrams and Technical Documentation.
+- O3-M03: Choosing Frameworks, Databases and Infrastructure.
+- O3-M04: Build vs Buy Decisions.
+- O3-M05: Proof of Concept and Prototype Design.
+- O3-M06: Solution Validation and Architecture Review.
+
+**Course O4: Technical Communication and Customer Collaboration**
+
+- O4-M01: Explaining Technical Concepts to Non-Technical People.
+- O4-M02: Technical Meetings and Demonstrations.
+- O4-M03: Writing Technical Proposals and Reports.
+- O4-M04: Managing Feedback and Expectations.
+- O4-M05: Communicating Risks, Blockers and Trade-offs.
+- O4-M06: Knowledge Transfer and Customer Handover.
+
+**School project:** Work through a simulated customer engagement. Interview a fictional business owner, document the existing workflow, identify problems, prepare a requirements document, and present a proposed software solution.
+
+## **School P — System Design, Architecture and Integration Strategy**
+
+**School objective:** Develop the ability to design complete systems instead of treating every feature as an isolated programming task.
+
+**Course P1: Software Architecture Fundamentals**
+
+- P1-M01: Architecture Foundations — Components, services, boundaries and responsibilities.
+- P1-M02: Application Architecture — Monolithic, modular and microservices architecture.
+- P1-M03: Application Communication — Synchronous and asynchronous communication.
+- P1-M04: Architecture Patterns — Layered architecture, event-driven architecture and clean architecture.
+
+**Course P2: System Design Fundamentals**
+
+- P2-M01: Requirements and Design Constraints.
+- P2-M02: Designing APIs and Application Components.
+- P2-M03: Database and Data Architecture.
+- P2-M04: Caching, Queues and Background Processing.
+- P2-M05: Scalability and Reliability.
+- P2-M06: System Design Documentation and Trade-offs.
+
+**Course P3: Enterprise Solution Architecture**
+
+- P3-M01: Understanding Enterprise Technology Environments.
+- P3-M02: Identity and Access Management.
+- P3-M03: Integrating Enterprise Applications.
+- P3-M04: Data Governance and System Boundaries.
+- P3-M05: Enterprise AI Architecture.
+- P3-M06: Designing Secure and Maintainable Enterprise Solutions.
+
+**Course P4: AI System Architecture**
+
+- P4-M01: AI Application Architecture.
+- P4-M02: Model Selection and Routing.
+- P4-M03: RAG System Architecture.
+- P4-M04: Agentic Workflow Architecture.
+- P4-M05: AI Evaluation and Feedback Architecture.
+- P4-M06: AI Security, Reliability and Cost Trade-offs.
+
+**School project:** Design a complete architecture for an AI-powered enterprise customer-support system. Include component diagrams, database schema, API specifications, authentication, integrations, and deployment architecture.
+
+## **School Q — Industry Applications and Enterprise AI Solutions**
+
+**School objective:** Help learners understand how engineering capabilities are applied to real business environments.
+
+**Course Q1: Enterprise Business Systems**
+
+- Q1-M01: Customer Relationship Management (CRM).
+- Q1-M02: Enterprise Resource Planning (ERP).
+- Q1-M03: Human Resource Management Systems.
+- Q1-M04: Customer Support and Ticketing Platforms.
+- Q1-M05: Enterprise Data and Reporting Systems.
+- Q1-M06: Integrating Multiple Enterprise Applications.
+
+**Course Q2: Industry-Specific AI Applications**
+
+- Q2-M01: Healthcare — Medical workflows, administrative automation, document processing and responsible AI.
+- Q2-M02: Finance — Financial data, document processing, risk workflows and compliance considerations.
+- Q2-M03: Retail and E-commerce — Customer analytics, inventory management and recommendation systems.
+- Q2-M04: Education — Learning assistants, student management and educational automation.
+- Q2-M05: Manufacturing and Logistics — Supply chains, operational analytics and predictive maintenance.
+- Q2-M06: Cross-Industry AI Solutions — Identifying reusable patterns across different businesses.
+
+**Course Q3: Enterprise AI Implementation**
+
+- Q3-M01: Identifying AI Opportunities.
+- Q3-M02: Assessing Data and Infrastructure Readiness.
+- Q3-M03: Selecting AI Models and Platforms.
+- Q3-M04: Integrating AI into Existing Workflows.
+- Q3-M05: Evaluating Business Impact and ROI.
+- Q3-M06: AI Adoption, Governance and Scaling.
+
+**School project:** Select an industry, identify a real operational problem, design an AI-enabled solution, and prepare a technical implementation proposal.
+
+*Note:* Industry-specific lessons should teach domain workflows and engineering constraints, not pretend that a general FDE curriculum qualifies someone to provide regulated professional services.
+
+## **School R — FDE Capstone Projects, Portfolio and Career Preparation**
+
+Final programme stage
+
+**School objective:** Combine all previous knowledge into realistic, end-to-end engineering engagements and prepare learners to demonstrate their capabilities.
+
+### **Course R1: Practical FDE Engineering Projects**
+
+| Module                                   | Chapters                                                            | Lesson titles / syllabus                                                                                                   |
+| ---------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| R1-M01: Business Application Development | R1-C01: Customer Management System; R1-C02: Order Management System | Requirement Gathering; Database Design; Backend Development; Frontend Development; API Integration; Testing and Deployment |
+| R1-M02: Enterprise Integration           | R1-C03: Multi-System Integration; R1-C04: Workflow Automation       | Connecting External Services; Data Synchronization; Authentication; Error Handling; Integration Monitoring                 |
+| R1-M03: AI Application Development       | R1-C05: Enterprise RAG Assistant; R1-C06: AI Business Automation    | Document Ingestion; Embeddings; Vector Search; LLM Integration; Retrieval Evaluation; AI Workflow Deployment               |
+| R1-M04: Production Engineering           | R1-C07: Production Readiness; R1-C08: Monitoring and Optimization   | Security Review; Testing; Docker; CI/CD; Monitoring; Logging; Performance; Cost Optimization                               |
+
+### **Course R2: End-to-End FDE Capstone Engagements**
+
+**Module R2-M01: Customer Discovery and Project Scoping**
+
+- Chapter R2-C01: Customer Problem Investigation.
+- Chapter R2-C02: Requirements and Project Planning.
+
+Lessons: Stakeholder Interviews; Workflow Analysis; Problem Definition; Requirements Documentation; Project Scope; Success Metrics.
+
+**Module R2-M02: Solution Architecture and Design**
+
+- Chapter R2-C03: Technical Architecture.
+- Chapter R2-C04: Data and Integration Design.
+
+Lessons: Architecture Diagrams; Technology Selection; Database Design; API Contracts; Security Design; Deployment Planning.
+
+**Module R2-M03: Development and Implementation**
+
+- Chapter R2-C05: Application Development.
+- Chapter R2-C06: AI and Enterprise Integration.
+
+Lessons: Frontend Development; Backend Development; Database Integration; External APIs; AI Integration; Error Handling.
+
+**Module R2-M04: Testing and Deployment**
+
+- Chapter R2-C07: Quality Assurance.
+- Chapter R2-C08: Production Deployment.
+
+Lessons: Unit Testing; Integration Testing; AI Evaluation; Docker; CI/CD; Cloud Deployment; Security Validation.
+
+**Module R2-M05: Customer Delivery and Handover**
+
+- Chapter R2-C09: Customer Acceptance.
+- Chapter R2-C10: Production Operations.
+
+Lessons: User Acceptance Testing; Customer Demonstration; Documentation; Monitoring; Incident Handling; Knowledge Transfer; Measuring Business Outcomes.
+
+### **Course R3: Portfolio and Professional Documentation**
+
+- R3-M01: GitHub Portfolio Development.
+  - Chapters: Repository Organization; Professional README and Documentation.
+  - Lessons: Project Repositories; README Writing; Architecture Diagrams; Demo Videos; Code Quality.
+- R3-M02: Technical Case Studies.
+  - Chapters: Project Case Study Writing; Communicating Engineering Impact.
+  - Lessons: Problem; Approach; Architecture; Implementation; Results; Limitations.
+- R3-M03: Professional Profile.
+  - Chapters: FDE Resume Development; LinkedIn and GitHub Presentation.
+  - Lessons: Technical Skills; Project Descriptions; Evidence of Impact; Role-Specific Applications.
+- R3-M04: Technical Interview Preparation.
+  - Chapters: Programming and System Design Interviews; AI Engineering Interviews.
+  - Lessons: Python Problems; SQL Questions; API Design; Debugging; RAG Architecture; Production Scenarios.
+- R3-M05: FDE Customer and Behavioural Interviews.
+  - Chapters: Customer Scenarios; Engineering Communication.
+  - Lessons: Ambiguous Problems; Technical Trade-offs; Stakeholder Communication; Project Ownership; Conflict Resolution.
+
+### **Course R4: FDE Job Readiness Assessment**
+
+- R4-M01: Programming Competency Assessment.
+- R4-M02: Database and API Assessment.
+- R4-M03: Full-Stack Application Assessment.
+- R4-M04: AI Application and RAG Assessment.
+- R4-M05: Deployment and Production Assessment.
+- R4-M06: Customer Discovery and Solution Design Assessment.
+- R4-M07: Final Technical and Project Defence.
+
+**Final deliverable:** A complete customer-facing engineering project, a public portfolio repository, technical documentation, a live or recorded demonstration, and an explanation of the engineering decisions made.
+
+# **Programme structure and naming convention**
+
+Use this master index on your learning platform.
+
+| School ID | School title                                                   | Stage         |
+| --------- | -------------------------------------------------------------- | ------------- |
+| A         | Introduction to Forward Deployed Engineering                   | Orientation   |
+| B         | Computer Science and Computing Foundations                     | Beginner      |
+| C         | Programming Foundations and Python Engineering                 | Beginner      |
+| D         | Developer Tools, Linux and Software Engineering                | Beginner      |
+| E         | Data Management, SQL and Data Engineering                      | Core          |
+| F         | Web Development and Full-Stack Engineering                     | Core          |
+| G         | APIs, Integrations and Enterprise Systems                      | Core          |
+| H         | Mathematics, Statistics and Machine Learning Foundations       | Core          |
+| I         | Deep Learning and AI Engineering Foundations                   | Intermediate  |
+| J         | Generative AI and Large Language Model Engineering             | Intermediate  |
+| K         | Embeddings, RAG and Vector Databases                           | Intermediate  |
+| L         | AI Agents and Intelligent Workflow Automation                  | Intermediate  |
+| M         | Cloud Computing, Docker and Deployment Engineering             | Advanced      |
+| N         | Production Engineering, Security and Observability             | Advanced      |
+| O         | Customer Discovery, Business Analysis and Solution Engineering | Advanced      |
+| P         | System Design, Architecture and Integration Strategy           | Advanced      |
+| Q         | Industry Applications and Enterprise AI Solutions              | Advanced      |
+| R         | FDE Capstone Projects, Portfolio and Career Preparation        | Job readiness |
+
+## **How to populate your course-creation fields**
+
+Here is an actual example using the first course.
+
+PROGRAMME
+
+**Forward Deployed Engineer — Entry-Level to Job-Ready Programme**
+
+SCHOOL
+
+**School A — Introduction to Forward Deployed Engineering**
+
+COURSE
+
+**Course A1 — Foundations of Forward Deployed Engineering**
+
+MODULE
+
+**A1-M01 — Understanding Forward Deployed Engineering**
+
+CHAPTER
+
+**A1-C01 — Introduction to Forward Deployed Engineering**
+
+LESSON
+
+**A1-C01-L01 — What Is a Forward Deployed Engineer?**
+
+### **Example lesson syllabus**
+
+**A1-C01-L01 — What Is a Forward Deployed Engineer?**
+
+1. Definition and meaning of Forward Deployed Engineering.
+2. Why the FDE role emerged.
+3. The difference between traditional software development and FDE.
+4. How FDEs work directly with customer teams.
+5. Understanding business problems before writing code.
+6. Translating customer requirements into software solutions.
+7. The relationship between software engineering, AI engineering and FDE.
+8. A typical day in the life of an FDE.
+9. Real-world FDE scenarios.
+10. Skills required to become an FDE.
+11. Common misconceptions about the profession.
+12. Practical exercise: Identify a business problem and propose an engineering solution.
+
+This is the level of detail I recommend for every lesson.
+
+## **Recommended content production rules**
+
+For consistency across all 18 Schools, use these rules:
+
+| Level       | Recommended structure                                     |
+| ----------- | --------------------------------------------------------- |
+| Programme   | 1 complete learning programme                             |
+| Schools     | 18 major learning domains                                 |
+| Courses     | Multiple complete subjects per School                     |
+| Modules     | 4–6 modules per course, depending on scope                |
+| Chapters    | 4–8 chapters per module, depending on complexity          |
+| Lessons     | 2–6 lessons per chapter, depending on concept depth       |
+| Assessments | Module and course assessments                             |
+| Projects    | Practical projects at course, School and programme levels |
+
+These are planning ranges, not quotas. Do not split a simple topic into unnecessary lessons just to increase the content count.
+
+**One important curriculum recommendation:** Keep Python, SQL, APIs, Git, full-stack development, and basic deployment as compulsory foundations. Treat advanced Kubernetes, multi-agent orchestration, advanced ML, and specific enterprise platforms as later or optional specializations.
+
+The programme should ultimately demonstrate the complete FDE lifecycle: discovery → requirements → architecture → development → integration → evaluation → production deployment → adoption. This aligns with the responsibilities described in current OpenAI FDE roles and other enterprise FDE descriptions.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openai.com\&sz=32)
+
+OpenAI+3
+
+
+
+You can now use this master structure as the source of truth when generating your individual courses and lessons.

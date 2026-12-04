@@ -1,0 +1,998 @@
+{
+  "file_lines": 854,
+  "schools": 18,
+  "courses_total": 61,
+  "modules_total": 299,
+  "chapters_with_ids": 62,
+  "lesson_ids_in_doc": 1,
+  "lesson_id_examples": [
+    "A1-C01-L01"
+  ],
+  "detail_counts": {
+    "full-id": 8,
+    "full-noid": 6,
+    "module-level": 47
+  },
+  "courses_with_chapter_lesson_detail": 14,
+  "courses_module_level_only": 47,
+  "school_list": [
+    {
+      "letter": "A",
+      "title": "Introduction to Forward Deployed Engineering",
+      "courses": 2,
+      "modules": 7,
+      "courses_full": 2,
+      "courses_full_id": 1,
+      "courses_module_only": 0,
+      "course_codes": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "letter": "B",
+      "title": "Computer Science and Computing Foundations",
+      "courses": 2,
+      "modules": 6,
+      "courses_full": 2,
+      "courses_full_id": 2,
+      "courses_module_only": 0,
+      "course_codes": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "letter": "C",
+      "title": "Programming Foundations and Python Engineering",
+      "courses": 2,
+      "modules": 9,
+      "courses_full": 2,
+      "courses_full_id": 2,
+      "courses_module_only": 0,
+      "course_codes": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "letter": "D",
+      "title": "Developer Tools, Linux and Software Engineering",
+      "courses": 3,
+      "modules": 11,
+      "courses_full": 2,
+      "courses_full_id": 0,
+      "courses_module_only": 1,
+      "course_codes": [
+        "D1",
+        "D2",
+        "D3"
+      ]
+    },
+    {
+      "letter": "E",
+      "title": "Data Management, SQL and Data Engineering",
+      "courses": 3,
+      "modules": 15,
+      "courses_full": 1,
+      "courses_full_id": 0,
+      "courses_module_only": 2,
+      "course_codes": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "letter": "F",
+      "title": "Web Development and Full-Stack Engineering",
+      "courses": 4,
+      "modules": 18,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "letter": "G",
+      "title": "APIs, Integrations and Enterprise Systems",
+      "courses": 3,
+      "modules": 15,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 3,
+      "course_codes": [
+        "G1",
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "letter": "H",
+      "title": "Mathematics, Statistics and Machine Learning Foundations",
+      "courses": 4,
+      "modules": 20,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "letter": "I",
+      "title": "Deep Learning and AI Engineering Foundations",
+      "courses": 3,
+      "modules": 14,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 3,
+      "course_codes": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "letter": "J",
+      "title": "Generative AI and Large Language Model Engineering",
+      "courses": 4,
+      "modules": 19,
+      "courses_full": 1,
+      "courses_full_id": 1,
+      "courses_module_only": 3,
+      "course_codes": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ]
+    },
+    {
+      "letter": "K",
+      "title": "Embeddings, Retrieval-Augmented Generation and Vector Databases",
+      "courses": 4,
+      "modules": 22,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ]
+    },
+    {
+      "letter": "L",
+      "title": "AI Agents and Intelligent Workflow Automation",
+      "courses": 4,
+      "modules": 20,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    {
+      "letter": "M",
+      "title": "Cloud Computing, Docker and Deployment Engineering",
+      "courses": 4,
+      "modules": 21,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ]
+    },
+    {
+      "letter": "N",
+      "title": "Production Engineering, Security and Observability",
+      "courses": 4,
+      "modules": 20,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ]
+    },
+    {
+      "letter": "O",
+      "title": "Customer Discovery, Business Analysis and Solution Engineering",
+      "courses": 4,
+      "modules": 21,
+      "courses_full": 1,
+      "courses_full_id": 0,
+      "courses_module_only": 3,
+      "course_codes": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ]
+    },
+    {
+      "letter": "P",
+      "title": "System Design, Architecture and Integration Strategy",
+      "courses": 4,
+      "modules": 22,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 4,
+      "course_codes": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ]
+    },
+    {
+      "letter": "Q",
+      "title": "Industry Applications and Enterprise AI Solutions",
+      "courses": 3,
+      "modules": 18,
+      "courses_full": 0,
+      "courses_full_id": 0,
+      "courses_module_only": 3,
+      "course_codes": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ]
+    },
+    {
+      "letter": "R",
+      "title": "FDE Capstone Projects, Portfolio and Career Preparation",
+      "courses": 4,
+      "modules": 21,
+      "courses_full": 3,
+      "courses_full_id": 2,
+      "courses_module_only": 1,
+      "course_codes": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ]
+    }
+  ],
+  "course_list": [
+    {
+      "code": "A1",
+      "title": "Foundations of Forward Deployed Engineering",
+      "school": "A",
+      "line": 59,
+      "modules": 4,
+      "chapters_id": 8,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "A2",
+      "title": "Computational Thinking and Engineering Problem-Solving",
+      "school": "A",
+      "line": 68,
+      "modules": 3,
+      "chapters_id": 0,
+      "chapters_uncoded": 6,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "B1",
+      "title": "Computer Systems and Operating System Fundamentals",
+      "school": "B",
+      "line": 83,
+      "modules": 3,
+      "chapters_id": 6,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "B2",
+      "title": "Networking and Internet Fundamentals",
+      "school": "B",
+      "line": 91,
+      "modules": 3,
+      "chapters_id": 6,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "C1",
+      "title": "Programming Fundamentals",
+      "school": "C",
+      "line": 105,
+      "modules": 4,
+      "chapters_id": 8,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "C2",
+      "title": "Python Programming from Beginner to Intermediate",
+      "school": "C",
+      "line": 114,
+      "modules": 5,
+      "chapters_id": 10,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "D1",
+      "title": "Linux and Command-Line Engineering",
+      "school": "D",
+      "line": 130,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 8,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "D2",
+      "title": "Git, GitHub and Collaborative Development",
+      "school": "D",
+      "line": 145,
+      "modules": 3,
+      "chapters_id": 0,
+      "chapters_uncoded": 6,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "D3",
+      "title": "Software Engineering Fundamentals",
+      "school": "D",
+      "line": 157,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "E1",
+      "title": "Database Fundamentals and SQL",
+      "school": "E",
+      "line": 170,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 10,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "E2",
+      "title": "PostgreSQL and Database Application Development",
+      "school": "E",
+      "line": 188,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "E3",
+      "title": "Data Engineering Fundamentals",
+      "school": "E",
+      "line": 196,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "F1",
+      "title": "HTML, CSS and Web Fundamentals",
+      "school": "F",
+      "line": 210,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "F2",
+      "title": "JavaScript and TypeScript",
+      "school": "F",
+      "line": 217,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "F3",
+      "title": "Frontend Development with React",
+      "school": "F",
+      "line": 225,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "F4",
+      "title": "Backend Development with FastAPI",
+      "school": "F",
+      "line": 232,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "G1",
+      "title": "API Engineering",
+      "school": "G",
+      "line": 246,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "G2",
+      "title": "Third-Party and Enterprise Integration",
+      "school": "G",
+      "line": 254,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "G3",
+      "title": "Data and Application Interoperability",
+      "school": "G",
+      "line": 262,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "H1",
+      "title": "Mathematics for AI and Machine Learning",
+      "school": "H",
+      "line": 276,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "H2",
+      "title": "Statistics and Data Analysis",
+      "school": "H",
+      "line": 283,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "H3",
+      "title": "Machine Learning Fundamentals",
+      "school": "H",
+      "line": 291,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "H4",
+      "title": "Practical ML with Python",
+      "school": "H",
+      "line": 300,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "I1",
+      "title": "Deep Learning Fundamentals",
+      "school": "I",
+      "line": 316,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "I2",
+      "title": "PyTorch and Practical Deep Learning",
+      "school": "I",
+      "line": 324,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "I3",
+      "title": "Computer Vision and Natural Language Processing Foundations",
+      "school": "I",
+      "line": 332,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "J1",
+      "title": "Generative AI Foundations",
+      "school": "J",
+      "line": 347,
+      "modules": 3,
+      "chapters_id": 6,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "J2",
+      "title": "Prompt Engineering and Structured AI Outputs",
+      "school": "J",
+      "line": 355,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "J3",
+      "title": "Building Applications with LLM APIs",
+      "school": "J",
+      "line": 363,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "J4",
+      "title": "LLM Application Development",
+      "school": "J",
+      "line": 372,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "K1",
+      "title": "Embeddings and Semantic Search",
+      "school": "K",
+      "line": 392,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "K2",
+      "title": "Vector Database Engineering",
+      "school": "K",
+      "line": 399,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "K3",
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "school": "K",
+      "line": 407,
+      "modules": 8,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "K4",
+      "title": "Enterprise Knowledge Systems",
+      "school": "K",
+      "line": 418,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "L1",
+      "title": "AI Agent Foundations",
+      "school": "L",
+      "line": 432,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "L2",
+      "title": "Tool Calling and Function Integration",
+      "school": "L",
+      "line": 439,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "L3",
+      "title": "Agent Frameworks and Orchestration",
+      "school": "L",
+      "line": 447,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "L4",
+      "title": "Production Agent Engineering",
+      "school": "L",
+      "line": 455,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "M1",
+      "title": "Cloud Computing Fundamentals",
+      "school": "M",
+      "line": 470,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "M2",
+      "title": "Docker and Containerization",
+      "school": "M",
+      "line": 478,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "M3",
+      "title": "Application Deployment",
+      "school": "M",
+      "line": 486,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "M4",
+      "title": "DevOps and CI/CD",
+      "school": "M",
+      "line": 495,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "N1",
+      "title": "Software Testing and Quality Assurance",
+      "school": "N",
+      "line": 511,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "N2",
+      "title": "Security Engineering",
+      "school": "N",
+      "line": 519,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "N3",
+      "title": "Monitoring and Observability",
+      "school": "N",
+      "line": 527,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "N4",
+      "title": "Reliability and Production Operations",
+      "school": "N",
+      "line": 535,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "O1",
+      "title": "Customer Discovery and Business Analysis",
+      "school": "O",
+      "line": 555,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 8,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "O2",
+      "title": "Requirements Engineering",
+      "school": "O",
+      "line": 570,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "O3",
+      "title": "Solution Design and Technical Architecture",
+      "school": "O",
+      "line": 578,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "O4",
+      "title": "Technical Communication and Customer Collaboration",
+      "school": "O",
+      "line": 587,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "P1",
+      "title": "Software Architecture Fundamentals",
+      "school": "P",
+      "line": 602,
+      "modules": 4,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "P2",
+      "title": "System Design Fundamentals",
+      "school": "P",
+      "line": 609,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "P3",
+      "title": "Enterprise Solution Architecture",
+      "school": "P",
+      "line": 618,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "P4",
+      "title": "AI System Architecture",
+      "school": "P",
+      "line": 627,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "Q1",
+      "title": "Enterprise Business Systems",
+      "school": "Q",
+      "line": 642,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "Q2",
+      "title": "Industry-Specific AI Applications",
+      "school": "Q",
+      "line": 651,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "Q3",
+      "title": "Enterprise AI Implementation",
+      "school": "Q",
+      "line": 660,
+      "modules": 6,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    },
+    {
+      "code": "R1",
+      "title": "Practical FDE Engineering Projects",
+      "school": "R",
+      "line": 679,
+      "modules": 4,
+      "chapters_id": 8,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "R2",
+      "title": "End-to-End FDE Capstone Engagements",
+      "school": "R",
+      "line": 688,
+      "modules": 5,
+      "chapters_id": 10,
+      "chapters_uncoded": 0,
+      "lessons_listed": true,
+      "detail": "full-id"
+    },
+    {
+      "code": "R3",
+      "title": "Portfolio and Professional Documentation",
+      "school": "R",
+      "line": 725,
+      "modules": 5,
+      "chapters_id": 0,
+      "chapters_uncoded": 10,
+      "lessons_listed": true,
+      "detail": "full-noid"
+    },
+    {
+      "code": "R4",
+      "title": "FDE Job Readiness Assessment",
+      "school": "R",
+      "line": 743,
+      "modules": 7,
+      "chapters_id": 0,
+      "chapters_uncoded": 0,
+      "lessons_listed": false,
+      "detail": "module-level"
+    }
+  ],
+  "index_title_mismatches": [
+    {
+      "letter": "K",
+      "index_title": "Embeddings, RAG and Vector Databases",
+      "body_title": "Embeddings, Retrieval-Augmented Generation and Vector Databases",
+      "index_line": 771
+    }
+  ],
+  "artifacts": [
+    {
+      "line": 43,
+      "type": "leftover favicon image link"
+    },
+    {
+      "line": 45,
+      "type": "leftover citation marker 'OpenAI+2'"
+    },
+    {
+      "line": 848,
+      "type": "leftover favicon image link"
+    },
+    {
+      "line": 850,
+      "type": "leftover citation marker 'OpenAI+3'"
+    }
+  ],
+  "stage_labels": [
+    "Orientation",
+    "Beginner",
+    "Beginner",
+    "Beginner",
+    "Core",
+    "Core",
+    "Core",
+    "Core",
+    "Intermediate",
+    "Intermediate",
+    "Intermediate",
+    "Intermediate",
+    "Advanced",
+    "Advanced",
+    "Advanced",
+    "Advanced",
+    "Advanced",
+    "Job readiness"
+  ]
+}
