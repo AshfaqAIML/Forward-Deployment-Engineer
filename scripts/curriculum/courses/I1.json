@@ -1,0 +1,1413 @@
+{
+  "code": "I1",
+  "school": "I",
+  "title": "Deep Learning Foundations with PyTorch",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course builds deep learning competence from intuition upward: neurons as functions, backpropagation as credit assignment and gradient descent as a landscape walk, all without heavy calculus. Learners then live in the PyTorch toolchain, writing training loops, data pipelines and debugging playbooks by hand. The course closes with architecture selection, transfer learning and simple model serving, always asking when deep learning is actually worth its cost.",
+  "studies": [
+    "Why deep learning exists and what it costs compared with classical ML",
+    "Neurons, layers, activations and backpropagation by intuition",
+    "Tensors, the PyTorch toolchain and a first network",
+    "Datasets, DataLoaders, transforms and leakage-free splits",
+    "Training loop anatomy: losses, optimisers, learning rates and GPUs",
+    "Debugging runs, architectures, transfer learning and simple serving"
+  ],
+  "why_fde": "Customers ask for AI features by name, and the FDE is the engineer on site who must prototype, debug and demo them. This course supplies the PyTorch fluency and the debugging discipline that separates a credible demo from an embarrassing one.",
+  "prerequisites": "Learners should have completed H1 and H2 (School H), including NumPy fluency, scikit-learn pipelines and overfitting diagnostics. No calculus beyond School H intuition is assumed.",
+  "technologies": [
+    "PyTorch",
+    "torch.nn and autograd",
+    "torchvision transforms and datasets",
+    "NumPy",
+    "Matplotlib",
+    "Google Colab and CUDA GPUs",
+    "tqdm",
+    "FastAPI"
+  ],
+  "outcomes": [
+    "Learners can explain how neural networks learn using the credit-assignment picture, without calculus",
+    "Learners can build and train models with PyTorch tensors, modules and autograd",
+    "Learners can write training loops with datasets, dataloaders, losses and optimisers",
+    "Learners can debug runs that will not converge using loss curves and a fixed sanity playbook",
+    "Learners can apply the freeze, rehead and fine-tune transfer learning workflow",
+    "Learners can choose between deep learning and classical ML on cost and evidence",
+    "Learners can save complete model bundles and serve them from a minimal API endpoint"
+  ],
+  "assignments": [
+    "First Network Notebook — implement, train and document a small MLP on tabular data, from blank notebook to converged run",
+    "Debugging Casebook — diagnose and repair three deliberately broken training runs, recording evidence and fixes",
+    "Transfer Learning Upgrade — take a small dataset from a classical baseline to a fine-tuned network with a comparison report",
+    "Served Model Endpoint — package a trained model as a reloadable bundle and serve predictions from a tested FastAPI route"
+  ],
+  "final_assessment": "A timed practical in which learners debug a broken training run, complete a transfer-learning task on an unseen dataset, and defend their deep-versus-classical recommendation in writing.",
+  "modules": [
+    {
+      "code": "I1-M01",
+      "title": "Neural Network Concepts and the PyTorch Toolchain",
+      "hours": 9,
+      "description": "This module builds the intuition the whole school rests on: neurons are small functions, layers compose them, and backpropagation assigns each weight its share of the blame for error. Calculus is replaced throughout with pictures and hand-computed numbers. Learners then set up the PyTorch toolchain, translate NumPy skills into tensor skills, and run a forward pass through their first complete network.",
+      "purpose": "To give learners a correct mental model of deep learning before any framework complexity appears, and the working toolchain to explore it.",
+      "concepts_skills": [
+        "Explaining why deep learning wins on unstructured data",
+        "Computing neuron outputs as weighted sums with activations",
+        "Reading network diagrams, depths and widths",
+        "Retelling backpropagation as credit assignment without equations",
+        "Describing gradient descent with the landscape picture",
+        "Creating and manipulating PyTorch tensors",
+        "Building an nn.Module and running a forward pass",
+        "Choosing between local and Colab training environments"
+      ],
+      "why_important": "A wrong mental model here poisons every debugging decision later in the school.",
+      "prerequisites": "None within this course; learners arrive from School H with NumPy, pandas and scikit-learn experience.",
+      "objectives": [
+        "Explain what deep learning is for and what it costs",
+        "Compute a neuron and a layer by hand and in NumPy",
+        "Describe backpropagation and gradient descent in plain language",
+        "Create tensors and move them between devices",
+        "Implement a first network as an nn.Module"
+      ],
+      "activities": [
+        "Hand-computing neurons, layers and a small backward pass, then verifying each in NumPy",
+        "Plotting activation functions and annotating their failure ranges",
+        "Setting up and verifying a local or Colab training environment",
+        "Building and running a first forward pass on a real dataset"
+      ],
+      "competencies": [
+        "Can explain neural network mechanics without equations",
+        "Can work fluently with tensors, shapes and devices",
+        "Can write and run a basic nn.Module",
+        "Can choose sensibly between local and hosted training environments"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Why Deep Learning Now: Neurons, Layers and Activations",
+          "hours": 4.5,
+          "description": "This chapter replaces mystique with mechanics: learners see why feature engineering stops scaling on images, text and audio, then meet the neuron as a weighted sum plus a squashing function. Neurons stack into layers, layers compose into networks, and the activation functions that appear in real code are chosen deliberately rather than by folklore.",
+          "understanding": "Learners understand a neural network as composed functions whose weights are learned from data, and can compute any single piece by hand.",
+          "why_important": "Every later chapter, from debugging to transfer learning, speaks this vocabulary without repeating it.",
+          "terms": [
+            "representation learning",
+            "artificial neuron",
+            "weight and bias",
+            "activation function",
+            "hidden layer",
+            "fully connected layer",
+            "softmax"
+          ],
+          "examples": [
+            "A single neuron scoring a support ticket as urgent, computed on paper then in NumPy",
+            "A three-layer network diagram matched to a printed PyTorch model summary",
+            "Plotting ReLU, sigmoid and softmax and annotating their failure ranges"
+          ],
+          "applications": [
+            "Deciding whether a customer's unstructured-data problem warrants deep learning",
+            "Reading architecture diagrams in technical blog posts without panic"
+          ],
+          "exercises": [
+            "Hand-compute neuron outputs for several weight settings and verify in NumPy",
+            "Draw the diagram for a specified three-layer network with tensor shapes",
+            "Choose output activations for binary, multi-class and regression tasks with reasons"
+          ],
+          "prereq_concepts": "Basic functions and matrix multiplication from School H; no prior neural network knowledge is assumed.",
+          "outcomes": [
+            "Explain why deep learning wins on unstructured data and what it costs",
+            "Compute a neuron and a layer by hand and in NumPy",
+            "Read network diagrams, widths and depths correctly",
+            "Select hidden and output activations deliberately"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "When Feature Engineering Stops Scaling: Why Deep Learning Exists",
+              "description": "Learners revisit classical models from H2 and see where hand-crafted features break down: images, audio and unstructured text. The lesson frames deep learning as learning representations directly from raw data, and sets honest expectations about cost and data requirements.",
+              "concepts": [
+                "Learned representations versus hand-crafted features",
+                "When deep learning beats classical ML",
+                "The data and compute cost of depth"
+              ],
+              "topics": [
+                "Limits of feature engineering on unstructured data",
+                "Representation learning in one picture",
+                "Typical deep learning use cases in industry",
+                "Hardware, data and cost expectations"
+              ],
+              "terms": [
+                "representation learning",
+                "feature hierarchy",
+                "compute budget",
+                "unstructured data"
+              ],
+              "example": "Demo: side-by-side attempt to classify product photos with scikit-learn on raw pixels versus a pretrained network, showing the accuracy gap.",
+              "hands_on": "Learners sketch a feature pipeline for a photo moderation task, mark where it breaks, and annotate what a network would learn instead.",
+              "objective": "Learners will be able to explain what problems deep learning is for and what it costs compared with classical ML.",
+              "outcome": "Learners list three problem types where deep learning wins and two situations where it is the wrong tool.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "A Neuron Is Just a Weighted Sum: Computing One by Hand",
+              "description": "The lesson strips the mystique from neurons by treating each one as a weighted sum plus a bias passed through a squashing function. Learners compute a tiny neuron by hand, then vectorise the same computation in NumPy, bridging directly from School H mathematics.",
+              "concepts": [
+                "Neuron as weighted sum",
+                "Weights and bias as knobs",
+                "Activation as non-linearity"
+              ],
+              "topics": [
+                "The neuron formula in plain words",
+                "Computing one neuron by hand",
+                "A layer of neurons as matrix multiplication",
+                "Why activations must be non-linear"
+              ],
+              "terms": [
+                "artificial neuron",
+                "weight",
+                "bias",
+                "activation function"
+              ],
+              "example": "Demo: a single neuron scoring a support ticket as urgent, computed first on paper then as a NumPy dot product.",
+              "hands_on": "Learners hand-compute a two-input neuron for several weight settings, then implement the same neuron in NumPy and verify outputs match.",
+              "objective": "Learners will be able to compute a neuron's output by hand and in code, and explain what weights and bias do.",
+              "outcome": "Learners correctly compute neuron outputs for given weights and explain why removing non-linearity collapses a network.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Stacking Neurons into Layers and Reading a Network Diagram",
+              "description": "Learners compose single neurons into layers and layers into networks, learning the vocabulary of hidden layers, depth and width. The lesson tours a real architecture diagram from a paper and a PyTorch model summary so both stop being intimidating.",
+              "concepts": [
+                "Layers as composition",
+                "Depth versus width",
+                "Hidden representations"
+              ],
+              "topics": [
+                "From one neuron to a fully connected layer",
+                "What hidden layers compute between input and output",
+                "Reading architecture diagrams and model summaries",
+                "Depth versus width trade-offs"
+              ],
+              "terms": [
+                "hidden layer",
+                "depth",
+                "width",
+                "model summary"
+              ],
+              "example": "Demo: a model summary printed next to a hand-drawn diagram of the same three-layer network, matched box by box.",
+              "hands_on": "Learners draw the diagram for a specified three-layer network including shapes, then verify tensor shapes flow through it in code.",
+              "objective": "Learners will be able to translate between network diagrams, shape tables and PyTorch model summaries.",
+              "outcome": "Learners annotate a diagram of a multilayer perceptron with correct tensor shapes at every stage.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Activation Functions You Will Actually Meet: ReLU, Sigmoid and Softmax",
+              "description": "This lesson compares the activation functions that appear in real code: ReLU in hidden layers, sigmoid for binary outputs and softmax for multi-class outputs. Learners plot each function, watch saturation and dead-ReLU effects, and learn which to reach for by default.",
+              "concepts": [
+                "ReLU and its dead-neuron risk",
+                "Sigmoid for binary outputs",
+                "Softmax over classes"
+              ],
+              "topics": [
+                "Plotting and reading activation functions",
+                "Saturation and vanishing gradients intuition",
+                "Choosing an output activation per task",
+                "Common defaults in modern practice"
+              ],
+              "terms": [
+                "ReLU",
+                "sigmoid",
+                "softmax",
+                "saturation"
+              ],
+              "example": "Demo: plotting ReLU, sigmoid and tanh side by side, then saturating a sigmoid neuron by hand to see its gradient vanish.",
+              "hands_on": "Learners implement all three activations in NumPy, plot them, and record the input ranges where each behaves badly.",
+              "objective": "Learners will be able to choose appropriate activation functions for hidden and output layers and justify the choice.",
+              "outcome": "Learners pick the correct output activation for binary, multi-class and regression tasks without hesitation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Backpropagation Without Heavy Calculus: Learning as Credit Assignment",
+          "hours": 2.5,
+          "description": "Learning is introduced as a bookkeeping story rather than a calculus exercise. A loss function turns wrongness into one number, gradient descent walks that number downhill, and backpropagation assigns every weight its share of the blame for the error. Learners trace one error backwards through a two-layer network by hand, then connect the story to what autograd does automatically.",
+          "understanding": "Learners understand that training is the loss being made smaller by nudging each weight along its share of the blame, computed automatically by autograd.",
+          "why_important": "This one picture explains learning rates, divergence and every loss curve learners will ever debug.",
+          "terms": [
+            "loss function",
+            "gradient descent",
+            "learning rate",
+            "backpropagation",
+            "credit assignment",
+            "automatic differentiation"
+          ],
+          "examples": [
+            "A two-neuron network traced backwards with real numbers on paper",
+            "A one-weight network descended with three different learning rates live"
+          ],
+          "applications": [
+            "Explaining to a colleague what loss.backward() and optimizer.step() actually do",
+            "Predicting which weights change most after an error"
+          ],
+          "exercises": [
+            "Trace blame through a two-layer network on paper",
+            "Implement MSE in NumPy and observe how perturbations move it",
+            "Match autograd calls to their bookkeeping roles in a quiz"
+          ],
+          "prereq_concepts": "Neurons and layers from chapter one, plus the idea of a function's slope from School H.",
+          "outcomes": [
+            "Retell backpropagation as credit assignment without equations",
+            "Describe gradient descent with the landscape picture",
+            "Explain what autograd computes and when zero_grad matters"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Scoring Wrongness: What a Loss Number Actually Means",
+              "description": "Before blame can be assigned, error must become a single number. The lesson shows how a loss function turns a batch of predictions into one score, why a smaller score means a better network, and how the score becomes the target that weights move to reduce.",
+              "concepts": [
+                "Loss as a single score",
+                "Comparing predictions to targets",
+                "Loss as the target of learning"
+              ],
+              "topics": [
+                "From wrong answers to one number",
+                "Mean squared error intuition",
+                "Why the loss must be differentiable",
+                "Reading a loss value aloud to a customer"
+              ],
+              "terms": [
+                "loss function",
+                "mean squared error",
+                "prediction error",
+                "objective"
+              ],
+              "example": "Demo: computing MSE by hand for three house-price predictions, then watching the number shrink as guesses improve.",
+              "hands_on": "Learners implement MSE in NumPy, perturb one prediction, and record how the loss responds.",
+              "objective": "Learners will be able to explain what a loss value measures and why learning means making it smaller.",
+              "outcome": "Learners compute a small MSE by hand and describe in one sentence what the number means.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Nudging Weights Downhill: Gradient Descent as a Picture",
+              "description": "Learners meet the one picture that carries the whole course: loss as a landscape and training as walking downhill. The lesson builds gradient descent from that picture, introduces the learning rate as step size, and shows what happens when steps are too big or too small.",
+              "concepts": [
+                "Loss landscape",
+                "Gradient as slope",
+                "Learning rate as step size"
+              ],
+              "topics": [
+                "Imagining the loss landscape",
+                "Following the steepest downhill direction",
+                "Too large a rate diverges, too small crawls",
+                "Many steps make an epoch"
+              ],
+              "terms": [
+                "gradient descent",
+                "loss landscape",
+                "learning rate",
+                "step size"
+              ],
+              "example": "Demo: a one-weight network whose loss curve is drawn, then descended with three different learning rates live.",
+              "hands_on": "Learners run a provided gradient-descent script, adjust only the learning rate, and record converged, slow and diverging behaviour.",
+              "objective": "Learners will be able to describe gradient descent with the landscape picture and predict learning-rate symptoms.",
+              "outcome": "Learners sketch the loss curve of a one-weight model and mark good, too-large and too-small step sizes.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Autograd and Credit Assignment: What loss.backward() Does",
+              "description": "The chapter's story lands in code: PyTorch's autograd records every operation and hands each weight its share of the blame automatically. Learners inspect gradients on a toy network and connect each tensor to the credit-assignment story.",
+              "concepts": [
+                "Automatic differentiation",
+                "Gradients attached to tensors",
+                "Backward as blame bookkeeping"
+              ],
+              "topics": [
+                "What autograd records during the forward pass",
+                "Reading .grad after loss.backward()",
+                "Why optimizer.zero_grad() must come first",
+                "Autograd versus manual derivation"
+              ],
+              "terms": [
+                "autograd",
+                "computational graph",
+                "gradient tensor",
+                "zero_grad"
+              ],
+              "example": "Demo: printing .grad for every weight of a two-layer network after one backward call, then hand-verifying one value.",
+              "hands_on": "Learners build a two-layer network, run one forward and backward pass, and annotate printed gradients with expected signs.",
+              "objective": "Learners will be able to explain what autograd does and inspect gradients on a small network.",
+              "outcome": "Learners run a backward pass and correctly state the sign and rough magnitude of one inspected gradient.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Tensors, the PyTorch Toolchain and Your First Network",
+          "hours": 2.0,
+          "description": "Learners stand up the environment the whole school uses, whether a local PyTorch install or a Colab GPU runtime, and verify it works. NumPy knowledge maps onto tensors, with shape, dtype and device called out as the three facts behind most beginner errors. The chapter ends with a complete multi-layer network written as an nn.Module and run on a real batch of data.",
+          "understanding": "Learners understand a tensor as a gradient-tracking array that lives on a device, and an nn.Module as a container of layers whose forward method defines the computation.",
+          "why_important": "This chapter converts the mental model into the daily toolchain every remaining lesson assumes.",
+          "terms": [
+            "tensor",
+            "dtype",
+            "device",
+            "nn.Module",
+            "forward pass",
+            "parameter",
+            "Colab runtime"
+          ],
+          "examples": [
+            "Translating a NumPy preprocessing snippet into tensor operations",
+            "A first 784-128-64-10 network built, printed and counted",
+            "The classic CPU-versus-GPU device error reproduced and fixed"
+          ],
+          "applications": [
+            "Choosing between local training and Colab for a project",
+            "Verifying a customer environment before a training session"
+          ],
+          "exercises": [
+            "Convert a NumPy pipeline to tensors with identical outputs",
+            "Build and call a three-layer nn.Module on random data",
+            "Fix two deliberately planted device and dtype errors"
+          ],
+          "prereq_concepts": "NumPy arrays and matrix multiplication from School H, plus the neuron and loss pictures from chapters one and two.",
+          "outcomes": [
+            "Create, reshape and move tensors confidently",
+            "Explain what nn.Module and forward define",
+            "Run a forward pass and verify output shapes",
+            "Set up and verify a working PyTorch environment"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "From NumPy Arrays to Tensors: Shapes, Devices and dtypes",
+              "description": "Tensors are introduced as NumPy arrays learners already know, extended with two superpowers: gradient tracking and placement on CPU or GPU. The lesson drills shape, dtype and device, the three facts that cause most beginner errors.",
+              "concepts": [
+                "Tensor as extended array",
+                "Device placement",
+                "dtype pitfalls"
+              ],
+              "topics": [
+                "Creating, reshaping and slicing tensors",
+                "Moving tensors between CPU and GPU",
+                "dtype mismatches that break training",
+                "Converting between NumPy and tensors"
+              ],
+              "terms": [
+                "tensor",
+                "device",
+                "dtype",
+                "shape"
+              ],
+              "example": "Demo: reproducing the classic device-mismatch crash, then fixing it line by line.",
+              "hands_on": "Learners convert a NumPy preprocessing pipeline to tensor operations and fix two deliberately planted device and dtype errors.",
+              "objective": "Learners will be able to create tensors, move them between devices and fix common shape and dtype errors.",
+              "outcome": "Learners convert a NumPy snippet to tensors and get identical outputs in both versions.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Installing PyTorch and Picking Your Training Environment",
+              "description": "This lesson sets up the toolchain once, correctly: installing PyTorch locally with CPU or CUDA builds, or opening a GPU runtime on Google Colab. Learners verify each environment, check versions and learn the etiquette of shared GPU resources.",
+              "concepts": [
+                "CPU versus CUDA builds",
+                "Colab runtimes",
+                "Environment verification"
+              ],
+              "topics": [
+                "Checking library versions and CUDA availability",
+                "Installing PyTorch for local CPU and GPU machines",
+                "Requesting and keeping a Colab GPU runtime",
+                "Etiquette and cost of shared accelerators"
+              ],
+              "terms": [
+                "CUDA",
+                "runtime",
+                "wheel",
+                "GPU memory"
+              ],
+              "example": "Demo: a five-line verification cell that prints library versions, CUDA availability and device names on both laptop and Colab.",
+              "hands_on": "Learners run the verification cell in both a local environment and a Colab notebook and record the differences.",
+              "objective": "Learners will be able to install PyTorch, obtain GPU access and verify the environment works.",
+              "outcome": "Learners produce a verification notebook that reports working PyTorch plus a named GPU device.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Your First Network: Writing an nn.Module and Running the Forward Pass",
+              "description": "Learners write a complete multi-layer perceptron as an nn.Module, define its forward pass, and push a batch of real data through it. The lesson closes the loop from pictures to code: every box in the chapter-one diagram becomes a line of PyTorch.",
+              "concepts": [
+                "nn.Module structure",
+                "Defining layers and forward",
+                "Inspecting parameters"
+              ],
+              "topics": [
+                "Declaring layers in __init__",
+                "Writing the forward method",
+                "named_parameters and parameter counting",
+                "Feeding a batch and reading output shapes"
+              ],
+              "terms": [
+                "nn.Linear",
+                "forward method",
+                "parameter",
+                "batch dimension"
+              ],
+              "example": "Demo: building a 784-128-64-10 network for a tabular task, printing its structure and counting its parameters.",
+              "hands_on": "Learners code the network from the chapter-one diagram themselves, run a forward pass on a 32-row batch, and verify the output shape.",
+              "objective": "Learners will be able to implement an MLP as an nn.Module and execute a forward pass on real data.",
+              "outcome": "Learners deliver a notebook containing a working nn.Module whose output shape matches the task.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "I1-M02",
+      "title": "Training Loops, Data Pipelines and Debugging Runs",
+      "hours": 12,
+      "description": "This module turns mental models into working practice, centred on the training loop. Learners construct data pipelines with Datasets, DataLoaders and leakage-free splits, then write the loop itself statement by statement, choosing losses and optimisers deliberately. They rehearse the debugging discipline failed runs demand: reading curves, measuring overfitting, checkpointing and a fixed order of sanity checks.",
+      "purpose": "To make learners self-sufficient builders and debuggers of training runs, able to diagnose failure from evidence rather than guesswork.",
+      "concepts_skills": [
+        "Building Datasets and DataLoaders including custom classes",
+        "Designing leakage-free train, validation and test splits",
+        "Writing the five-statement training loop from scratch",
+        "Matching loss functions to task types",
+        "Comparing SGD, momentum and Adam at intuition level",
+        "Bracketing and refining the learning rate",
+        "Reading loss curves and diagnosing failure modes",
+        "Checkpointing, resuming and debugging broken runs"
+      ],
+      "why_important": "Most real deep learning effort is data pipelines and debugging; frameworks hide exactly the parts an FDE must understand.",
+      "prerequisites": "Learners must have completed module I1-M01, including tensors, nn.Module and the backpropagation picture.",
+      "objectives": [
+        "Implement custom Datasets and correct splits",
+        "Write a complete training loop without a template",
+        "Select loss functions and optimisers with reasons",
+        "Find a workable learning rate with a disciplined search",
+        "Diagnose and repair the four canonical run failures",
+        "Move runs onto GPU hardware and measure the gain"
+      ],
+      "activities": [
+        "Building and auditing data pipelines, including a leaky one to repair",
+        "Writing training loops from blank notebooks, then breaking them deliberately",
+        "An optimiser and learning-rate comparison lab with plotted evidence",
+        "A debugging lab on three planted-bug runs"
+      ],
+      "competencies": [
+        "Can build correct, leakage-free data pipelines",
+        "Can write and explain a full training loop",
+        "Can diagnose failed runs from curves and evidence",
+        "Can checkpoint, resume and version training runs"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Datasets, DataLoaders and Splitting Without Leaking",
+          "hours": 3.5,
+          "description": "Real training fails on the data path more often than on the model, so this chapter makes PyTorch's data machinery explicit. Learners build Dataset and DataLoader objects, write a custom Dataset for messy file-based data, decide where preprocessing belongs, and construct splits whose validation numbers can actually be trusted. The chapter treats leakage as a credibility bug, not a technicality.",
+          "understanding": "Learners understand the Dataset and DataLoader division of labour, where transforms belong, and why leakage-free splits decide whether metrics mean anything.",
+          "why_important": "Every credible deep learning deliverable rests on a data pipeline nobody suspects of leakage.",
+          "terms": [
+            "Dataset",
+            "DataLoader",
+            "batch",
+            "shuffle",
+            "num_workers",
+            "transform",
+            "data leakage"
+          ],
+          "examples": [
+            "A TensorDataset wrapped in a DataLoader and dissected batch by batch",
+            "A custom Dataset streaming images lazily from a folder",
+            "A leaked pipeline where one repeated customer inflates validation"
+          ],
+          "applications": [
+            "Feeding a customer's CSV export to a network",
+            "Preparing a file dump of images for training"
+          ],
+          "exercises": [
+            "Write and test a custom Dataset class",
+            "Time DataLoader variants with different batch sizes",
+            "Audit a provided pipeline for leakage and repair it"
+          ],
+          "prereq_concepts": "Tensors and shapes from chapter three, plus the train-test discipline learned in School H.",
+          "outcomes": [
+            "Explain the division of labour between Dataset and DataLoader",
+            "Implement a custom Dataset for file-based data",
+            "Place preprocessing where training and serving share it",
+            "Construct leakage-free train, validation and test splits"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Dataset and DataLoader: The Conveyor Belt into a Network",
+              "description": "The lesson separates two jobs PyTorch splits deliberately: the Dataset knows how to fetch one labelled item, and the DataLoader turns many items into shuffled batches. Learners watch both work on a small tensor dataset and read every argument of the DataLoader call.",
+              "concepts": [
+                "Dataset fetches one item",
+                "DataLoader batches and shuffles",
+                "num_workers and prefetching"
+              ],
+              "topics": [
+                "The one-item contract of __getitem__",
+                "Batch size, shuffle and drop_last",
+                "Parallel loading with num_workers",
+                "Inspecting one produced batch"
+              ],
+              "terms": [
+                "__getitem__",
+                "batch size",
+                "shuffle",
+                "num_workers"
+              ],
+              "example": "Demo: wrapping a TensorDataset, asking the DataLoader for one batch, and dissecting its shapes and dtypes on screen.",
+              "hands_on": "Learners build a Dataset and DataLoader for a provided table, print three batches, and log their shapes and label orderings.",
+              "objective": "Learners will be able to assemble a Dataset and DataLoader and explain what each contributes.",
+              "outcome": "Learners produce a working DataLoader and correctly describe the role of four of its arguments.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing a Custom Dataset for Messy Customer Files",
+              "description": "Off-the-shelf datasets never survive contact with customer data, so learners write a custom Dataset class that reads images or rows from disk lazily, applies transforms on the fly, and fails loudly on corrupt files.",
+              "concepts": [
+                "Lazy loading",
+                "Transform on access",
+                "Defensive data code"
+              ],
+              "topics": [
+                "__init__ that scans a directory or CSV",
+                "Returning input and target pairs",
+                "Lazy versus eager loading trade-offs",
+                "Failing loudly on corrupt or missing files"
+              ],
+              "terms": [
+                "lazy loading",
+                "custom Dataset",
+                "transform",
+                "corrupt file handling"
+              ],
+              "example": "Demo: a FileDataset that streams ten thousand images from a folder, loading each only when the DataLoader asks for it.",
+              "hands_on": "Learners implement a custom Dataset for a folder of mixed-quality files, including explicit error handling for unreadable items.",
+              "objective": "Learners will be able to write a custom Dataset class that lazily loads and transforms file-based data.",
+              "outcome": "Learners deliver a Dataset class that passes a provided test harness including two corrupt files.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Where Preprocessing Happens: Transforms, Scalers and Serving Parity",
+              "description": "The lesson settles a question every new practitioner gets wrong: what belongs in preprocessing, what belongs in a transform inside the Dataset, and what the network expects on arrival. Learners standardize features inside the pipeline so that serving later matches training exactly.",
+              "concepts": [
+                "Pipeline placement of cleaning",
+                "Standardization inside transforms",
+                "Training-serving consistency"
+              ],
+              "topics": [
+                "Upfront cleaning versus on-access transforms",
+                "Reusing fitted scalers at serving time",
+                "Composing transforms into pipelines",
+                "Catching silent dtype conversions"
+              ],
+              "terms": [
+                "transform",
+                "standardization",
+                "pipeline",
+                "serving skew"
+              ],
+              "example": "Demo: fitting a scaler once, saving its parameters, and reusing the identical standardization in a later serving notebook.",
+              "hands_on": "Learners move a preprocessing routine from an eager cell into a composable transform and verify outputs are identical.",
+              "objective": "Learners will be able to place preprocessing correctly in the pipeline and keep training and serving consistent.",
+              "outcome": "Learners refactor a notebook so all preprocessing lives in reusable transforms with saved parameters.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Splits That Do Not Leak: Train, Validation and Test Discipline",
+              "description": "The chapter closes with the discipline School H established for scikit-learn, restated for deep learning: split before you look, validate on held-out data every epoch, and touch the test set once. Learners audit a pipeline that leaks and repair it.",
+              "concepts": [
+                "Split before you look",
+                "Validation as the dashboard",
+                "One-touch test sets"
+              ],
+              "topics": [
+                "Stratified and random splits for deep learning",
+                "Where to split a file pipeline",
+                "Why validation metrics guide every choice",
+                "Group leakage with repeated customers"
+              ],
+              "terms": [
+                "holdout set",
+                "validation split",
+                "group leakage",
+                "test set discipline"
+              ],
+              "example": "Demo: a leaked pipeline where the same customer appears in train and validation, inflating the metric before the fix.",
+              "hands_on": "Learners audit a provided notebook, find the leak, rebuild the split, and record the honest score change.",
+              "objective": "Learners will be able to design leakage-free splits and explain what each split is allowed to influence.",
+              "outcome": "Learners repair a leaking pipeline and state the before-and-after validation scores in writing.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Anatomy of the Training Loop: Loss, Optimisers and Steps",
+          "hours": 4.5,
+          "description": "This chapter dissects the loop that libraries later hide: forward, loss, backward, step and zero. Learners write it from scratch, match loss functions to tasks, compare SGD, momentum and Adam as downhill strategies, and rehearse finding a learning rate with a bracket-and-refine search. The loop then moves onto GPU hardware, with honest measurements of what the hardware actually buys.",
+          "understanding": "Learners understand each statement of the training loop well enough to write it unaided, reorder it safely and debug it when it misbehaves.",
+          "why_important": "The hand-written loop is the map learners navigate by when a run misbehaves in the next chapter.",
+          "terms": [
+            "training loop",
+            "epoch",
+            "cross-entropy loss",
+            "optimiser",
+            "momentum",
+            "Adam",
+            "learning rate"
+          ],
+          "examples": [
+            "A five-statement loop trained on a tabular dataset, including a deliberate zero_grad omission",
+            "Three identical runs differing only in optimiser, plotted together",
+            "A learning-rate sweep across a decade of values"
+          ],
+          "applications": [
+            "Training a churn model on a customer table",
+            "Estimating a job's run time before committing to it"
+          ],
+          "exercises": [
+            "Write the full loop from a blank notebook",
+            "Diagnose and fix three mismatched-loss notebooks",
+            "Run the three-optimiser comparison and recommend one",
+            "Time CPU versus GPU on the same job"
+          ],
+          "prereq_concepts": "Autograd and gradient descent from chapter two, plus DataLoaders and batches from chapter four.",
+          "outcomes": [
+            "Write a complete training loop from scratch",
+            "Select loss functions by task type",
+            "Explain SGD, momentum and Adam at intuition level",
+            "Find a workable learning rate with a disciplined search",
+            "Move a run onto GPU hardware and measure the gain"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Five Statements Every Training Loop Shares",
+              "description": "Learners write the canonical loop line by line: forward, loss, backward, step and zero_grad, then see the same statements inside every framework's fit method. The lesson explains why forgetting zero_grad silently ruins runs.",
+              "concepts": [
+                "The five-statement loop",
+                "Epochs and batches",
+                "Why zero_grad precedes backward"
+              ],
+              "topics": [
+                "Forward, loss, backward, step, zero in order",
+                "Why gradients accumulate by default",
+                "Logging loss per epoch",
+                "Recognising the loop inside library fit calls"
+              ],
+              "terms": [
+                "epoch",
+                "iteration",
+                "zero_grad",
+                "training step"
+              ],
+              "example": "Demo: training a small network on a tabular dataset with the loop written large on screen, including a deliberate zero_grad omission.",
+              "hands_on": "Learners type the full loop from a blank notebook, train to convergence, then break it three ways on purpose and observe symptoms.",
+              "objective": "Learners will be able to write and explain every statement of a PyTorch training loop from scratch.",
+              "outcome": "Learners produce a converged training run from a blank notebook without referencing a template.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Choosing the Loss Function: CrossEntropy, MSE and Task Fit",
+              "description": "The loss function encodes what the network is punished for, so learners match losses to tasks: cross-entropy for classes, MSE for numbers, and binary losses for yes-or-no outcomes. The lesson shows the wrong-loss failure mode and how to spot it from output ranges.",
+              "concepts": [
+                "Loss follows task type",
+                "Cross-entropy for classification",
+                "MSE for regression"
+              ],
+              "topics": [
+                "Matching output activations to losses",
+                "What the wrong loss looks like in practice",
+                "Reading loss values for sanity",
+                "Custom losses as future reading"
+              ],
+              "terms": [
+                "cross-entropy loss",
+                "mean squared error",
+                "binary cross-entropy",
+                "logit"
+              ],
+              "example": "Demo: the same network trained once with the right loss and once with MSE on classes, comparing the wreckage in metrics.",
+              "hands_on": "Learners diagnose three provided notebooks whose only fault is a mismatched loss, fix them, and record the recovery.",
+              "objective": "Learners will be able to select the correct loss function for classification and regression tasks and recognise mismatch symptoms.",
+              "outcome": "Learners repair all three mismatched-loss notebooks and justify each fix in one written sentence.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Optimisers Without the Maths: SGD, Momentum and Adam",
+              "description": "Three optimiser families are compared as downhill strategies: plain SGD takes naive steps, momentum remembers its direction, and Adam adapts each weight's step size. Learners train identical networks with each and read the resulting curves.",
+              "concepts": [
+                "SGD as naive descent",
+                "Momentum as memory",
+                "Adam as adaptive steps"
+              ],
+              "topics": [
+                "What an optimiser actually changes",
+                "When each family tends to win",
+                "Default settings and safe starting points",
+                "Switching optimisers mid-run"
+              ],
+              "terms": [
+                "stochastic gradient descent",
+                "momentum",
+                "Adam",
+                "adaptive learning rate"
+              ],
+              "example": "Demo: three identical training runs differing only in optimiser, plotted on one axis for direct comparison.",
+              "hands_on": "Learners run the three-optimiser comparison themselves on a dataset and write two sentences on which curve they prefer and why.",
+              "objective": "Learners will be able to choose among SGD, momentum and Adam and explain the trade-off in plain language.",
+              "outcome": "Learners deliver a comparison plot with a written recommendation for a stated task.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "The Learning Rate: Tuning the One Knob That Ruins Runs",
+              "description": "More runs die from the learning rate than any other setting, so learners rehearse the symptoms: divergence when too high, glacial progress when too low. The lesson practises a bracket-and-refine procedure for finding a workable rate quickly.",
+              "concepts": [
+                "Learning rate symptoms",
+                "Bracket-and-refine search",
+                "Schedules as relief valves"
+              ],
+              "topics": [
+                "Recognising divergence and stagnation in curves",
+                "A ten-minute procedure to bracket the rate",
+                "Warm-up and decay schedules at intuition level",
+                "Documenting rate choices for reproducibility"
+              ],
+              "terms": [
+                "learning rate",
+                "divergence",
+                "learning rate schedule",
+                "warm-up"
+              ],
+              "example": "Demo: sweeping a decade of learning rates with short runs and plotting every resulting loss curve on shared axes.",
+              "hands_on": "Learners apply the bracket-and-refine procedure to a stubborn dataset and record the chosen rate with evidence.",
+              "objective": "Learners will be able to diagnose learning-rate failures and run a disciplined search for a workable value.",
+              "outcome": "Learners present a sweep plot and a justified learning rate choice for the given dataset.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Moving to GPU and Colab: .to(device) and Shared-Hardware Etiquette",
+              "description": "The final lesson moves the whole training loop onto accelerated hardware with .to(device), measures the actual speed-up, and covers the etiquette of shared GPUs: keeping sessions short, freeing memory and estimating cost.",
+              "concepts": [
+                "Device placement of model and data",
+                "Measuring throughput",
+                "Shared resource etiquette"
+              ],
+              "topics": [
+                "Moving model, batches or both to device",
+                "Timing epochs on CPU versus GPU",
+                "Freeing memory and clearing sessions",
+                "Estimating what a run costs"
+              ],
+              "terms": [
+                "device transfer",
+                "throughput",
+                "GPU memory",
+                "session timeout"
+              ],
+              "example": "Demo: the same loop timed on CPU, then GPU, with a printed table of seconds per epoch and the honest break-even point.",
+              "hands_on": "Learners port their chapter-four pipeline to a Colab GPU, time ten epochs, and record the speed-up in a short table.",
+              "objective": "Learners will be able to move a training loop onto GPU hardware, measure throughput and use shared resources politely.",
+              "outcome": "Learners run the same job on both devices and report the measured speed-up and memory use.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Debugging Runs: Overfitting, Checkpoints and the Sanity Playbook",
+          "hours": 4.0,
+          "description": "Training rarely works first try, so this chapter teaches debugging as a repeatable discipline rather than folklore. Learners read loss curves for the canonical shapes, measure the train-validation gap that betrays overfitting, add checkpointing that survives Colab disconnects, and rehearse a fixed sanity playbook on deliberately broken runs. The chapter ends with learners fixing a planted bug using evidence alone.",
+          "understanding": "Learners understand that failed runs follow recognisable patterns and that a fixed diagnostic order finds causes faster than random changes.",
+          "why_important": "On a customer site, the FDE is the person who explains and fixes the run that would not converge.",
+          "terms": [
+            "loss curve",
+            "train-validation gap",
+            "overfitting",
+            "early stopping",
+            "checkpoint",
+            "sanity check",
+            "overfit one batch"
+          ],
+          "examples": [
+            "Four real loss curves, healthy, diverging, stuck and overfit, diagnosed as a class",
+            "A run killed mid-training and resumed seamlessly from checkpoint",
+            "A planted-bug notebook fixed live by walking the playbook"
+          ],
+          "applications": [
+            "Resuming interrupted training without starting over",
+            "Deciding whether to gather data or change the model"
+          ],
+          "exercises": [
+            "Diagnose five mystery runs from curves alone",
+            "Apply two overfitting treatments and compare",
+            "Add checkpoint-and-resume logic to a loop",
+            "Fix a planted-bug notebook and name the catching step"
+          ],
+          "prereq_concepts": "Training loop anatomy and learning-rate symptoms from chapter five, plus overfitting diagnostics from School H.",
+          "outcomes": [
+            "Classify a run's health from its loss curves",
+            "Measure overfitting and apply standard treatments",
+            "Implement checkpointing and resume logic",
+            "Apply the sanity playbook to a broken run in order"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading Loss Curves: Healthy, Diverging, Stuck and Overfit",
+              "description": "Learners learn to read the two curves that tell the truth about a run, training loss and validation loss, and to name four canonical shapes: falling together, diverging upward, stuck flat and falling apart. Each shape is mapped to its usual causes.",
+              "concepts": [
+                "Train and validation curves",
+                "Four canonical shapes",
+                "Shape-to-cause mapping"
+              ],
+              "topics": [
+                "Plotting both losses per epoch",
+                "Divergence: learning rate too high",
+                "Flat lines: dead units, bugs or bad data",
+                "The gap that signals overfitting"
+              ],
+              "terms": [
+                "training loss",
+                "validation loss",
+                "divergence",
+                "plateau"
+              ],
+              "example": "Demo: four real training runs projected as curves, with the class voting on the diagnosis before each cause is revealed.",
+              "hands_on": "Learners receive five mystery curves, write a diagnosis for each, then check against the run logs that produced them.",
+              "objective": "Learners will be able to classify a run's health from its loss curves and name likely causes.",
+              "outcome": "Learners correctly diagnose at least four of five mystery runs and justify each with curve evidence.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "The Train-Validation Gap: Diagnosing and Treating Overfitting",
+              "description": "Overfitting in deep learning appears as a widening gap: training loss keeps falling while validation loss turns upward. Learners measure the gap, distinguish noise from trend, and apply the standard treatments in order of cheapness.",
+              "concepts": [
+                "The widening gap",
+                "Noise versus trend",
+                "Cheapest-first treatments"
+              ],
+              "topics": [
+                "Quantifying the gap with numbers",
+                "Early stopping at the validation minimum",
+                "Weight decay and smaller models as treatments",
+                "When the real cure is more data"
+              ],
+              "terms": [
+                "overfitting",
+                "early stopping",
+                "weight decay",
+                "validation minimum"
+              ],
+              "example": "Demo: an overfit run annotated with the epoch where early stopping should have fired, then re-run with it enabled.",
+              "hands_on": "Learners take a provided overfitting run, apply two treatments, and produce a before-and-after comparison table.",
+              "objective": "Learners will be able to measure overfitting, apply standard treatments and know when to ask for data instead.",
+              "outcome": "Learners deliver a treated run whose validation curve improves, with the applied treatments documented.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Checkpoints: Saving, Resuming and Versioning Training Runs",
+              "description": "Long runs die for mundane reasons, from Colab disconnects to laptop lids, so learners checkpoint every epoch and resume exactly where a run stopped. The lesson also versions checkpoints so results can be reproduced and defended later.",
+              "concepts": [
+                "Checkpoint contents",
+                "Resume logic",
+                "Run versioning"
+              ],
+              "topics": [
+                "What belongs in a checkpoint: weights, optimiser state, epoch",
+                "Loading and resuming mid-training",
+                "Naming and versioning runs",
+                "Reproducing a reported result from a checkpoint"
+              ],
+              "terms": [
+                "checkpoint",
+                "state_dict",
+                "optimiser state",
+                "run versioning"
+              ],
+              "example": "Demo: killing a training process mid-run, then resuming from the last checkpoint with identical curves continuing.",
+              "hands_on": "Learners add periodic checkpointing and resume logic to their training loop, then prove resumption works by interrupting it.",
+              "objective": "Learners will be able to checkpoint runs and resume them exactly, with versioned artefacts.",
+              "outcome": "Learners demonstrate an interrupted run resumed with loss curves that continue seamlessly.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "The Sanity Playbook: Debugging a Run That Will Not Learn",
+              "description": "The chapter ends with a fixed playbook applied in order: overfit one batch, check shapes and labels, watch a forward pass, verify gradients, then suspect data. Learners rehearse it on a deliberately broken run and fix it without hints.",
+              "concepts": [
+                "The one-batch overfit test",
+                "Fixed order of checks",
+                "Data as final suspect"
+              ],
+              "topics": [
+                "Why the playbook has a fixed order",
+                "Overfitting a single batch as proof of capacity",
+                "Checking labels, shapes and dtypes",
+                "Logging gradients and parameter updates"
+              ],
+              "terms": [
+                "sanity check",
+                "overfit one batch",
+                "gradient inspection",
+                "label bug"
+              ],
+              "example": "Demo: a broken run fixed live by walking the playbook steps, with each check announced before it runs.",
+              "hands_on": "Learners receive a notebook with exactly one planted bug, apply the playbook, and write up which step caught it.",
+              "objective": "Learners will be able to apply the sanity playbook in order to a run that will not learn.",
+              "outcome": "Learners fix a planted-bug notebook and name the playbook step that located the fault.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "I1-M03",
+      "title": "Architectures, Transfer Learning and Serving Models",
+      "hours": 9,
+      "description": "This module zooms out to the decisions around the model. Learners survey MLPs, CNNs and transformers at selection level, practise freezing and fine-tuning pretrained backbones, and save complete model bundles. They serve predictions from a minimal API and close with the deep-versus-classical cost decision that frames the whole course.",
+      "purpose": "To turn trained models into deliverables and to give learners the architecture and cost judgement that scoping conversations demand.",
+      "concepts_skills": [
+        "Routing problems to MLP, CNN or transformer families",
+        "Explaining weight sharing and attention at survey level",
+        "Freezing backbones and replacing classifier heads",
+        "Staged fine-tuning with measurements between stages",
+        "Recognising domain mismatch and transfer limits",
+        "Saving complete, reloadable model bundles",
+        "Serving predictions from a minimal API endpoint",
+        "Deciding between deep learning and classical ML on cost and value"
+      ],
+      "why_important": "FDEs are paid for judgement: right architecture, borrowed weights and a demo the customer can actually call.",
+      "prerequisites": "Learners must have completed I1-M02, including training loops and debugging discipline; FastAPI exposure from earlier schools helps but is not required.",
+      "objectives": [
+        "Choose an architecture family for a stated problem",
+        "Perform the freeze, rehead, train, fine-tune workflow",
+        "Save and reload a complete model bundle",
+        "Serve a model behind a minimal tested endpoint",
+        "Argue the deep-versus-classical decision with a cost matrix"
+      ],
+      "activities": [
+        "A routing exercise mapping ten problem statements to architecture families",
+        "A transfer-learning lab from frozen head to staged fine-tuning",
+        "Saving, reloading and re-serving a trained model bundle",
+        "A cost-and-value debate arguing deep versus classical for a real case"
+      ],
+      "competencies": [
+        "Can select architectures and pretrained starting points",
+        "Can execute the transfer-learning workflow unaided",
+        "Can package and serve a model simply and reliably",
+        "Can justify model choices on cost, data and value grounds"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "MLP, CNN and Transformer: Picking the Architecture Family",
+          "hours": 3.0,
+          "description": "Before any specialist course, learners survey the three families they will meet everywhere: MLPs for tabular data, CNNs for images and transformers for sequences and sets. The chapter stays at selection level, explaining what each family assumes about data shape, what weight sharing and attention each contribute, and why the scikit-learn baseline still beats an MLP on many tables. No family is built here; all are chosen from.",
+          "understanding": "Learners understand that architecture follows the shape of data, and can name each family's assumption, strength and typical use.",
+          "why_important": "Routing a problem to the right family is a five-minute decision that saves weeks of wrong-model effort.",
+          "terms": [
+            "multilayer perceptron",
+            "inductive bias",
+            "weight sharing",
+            "attention",
+            "transformer",
+            "pretrained backbone"
+          ],
+          "examples": [
+            "A churn table routed to an MLP and compared against gradient boosting",
+            "An edge-detection kernel reused across a whole photo",
+            "An off-the-shelf vision-language model answering questions about an image"
+          ],
+          "applications": [
+            "Scoping a customer's AI request in minutes",
+            "Reading vendor architecture claims critically"
+          ],
+          "exercises": [
+            "Route ten problem statements to families with reasons",
+            "Sketch each family's input assumptions",
+            "Defend one routing decision in writing"
+          ],
+          "prereq_concepts": "Layers and activations from module one; no image or sequence processing is assumed yet.",
+          "outcomes": [
+            "Name the three families and their data assumptions",
+            "Route a stated problem to a sensible family",
+            "Explain weight sharing and attention at survey level"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "MLPs for Tables: The Default That Is Hard to Beat",
+              "description": "Learners start with the family they already built: fully connected networks that treat every input as a flat feature vector. The lesson establishes when an MLP is the right answer for tabular data and why it often still loses to gradient boosting from School H.",
+              "concepts": [
+                "Flat feature vectors",
+                "MLP assumptions",
+                "MLP versus gradient boosting"
+              ],
+              "topics": [
+                "What an MLP assumes about its input",
+                "Where MLPs win and lose on tables",
+                "Comparing against the scikit-learn baseline",
+                "Honest reporting when classical wins"
+              ],
+              "terms": [
+                "multilayer perceptron",
+                "feature vector",
+                "baseline comparison",
+                "gradient boosting"
+              ],
+              "example": "Demo: a churn dataset trained with both an MLP and a scikit-learn gradient boosting baseline, with honest metrics side by side.",
+              "hands_on": "Learners train both an MLP and a classical baseline on a provided table and write a two-sentence recommendation as if to a customer.",
+              "objective": "Learners will be able to state when an MLP suits tabular data and defend the comparison against classical baselines.",
+              "outcome": "Learners deliver a comparison table with a written recommendation that names the winner and the margin.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "CNNs at Survey Level: Why Vision Likes Weight Sharing",
+              "description": "Without yet building convolutions, learners grasp the idea that makes them work: the same small pattern detector slides across every position of an image. The lesson explains weight sharing, translation tolerance and why CNNs need less data than an MLP on pixels.",
+              "concepts": [
+                "Sliding pattern detection",
+                "Weight sharing",
+                "Translation tolerance"
+              ],
+              "topics": [
+                "Why fully connected layers fail on pixels",
+                "One detector reused at every position",
+                "What convolution will mean in the vision course",
+                "When images deserve a CNN"
+              ],
+              "terms": [
+                "weight sharing",
+                "local pattern",
+                "translation invariance",
+                "kernel"
+              ],
+              "example": "Demo: an edge-detection kernel applied by hand to a small photo, then reused unchanged across the whole image.",
+              "hands_on": "Learners predict which patterns a small sliding detector can find, then run it on three photos and check their predictions.",
+              "objective": "Learners will be able to explain weight sharing and why image data suits convolutional networks.",
+              "outcome": "Learners explain in three sentences why a CNN beats an MLP on images at survey level.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Transformers at Survey Level: Attention as Looking Things Up",
+              "description": "The transformer is introduced with one sentence: every element looks at every other element and decides what is relevant. Learners connect that idea to customer-facing patterns they will meet later, including vision-language models, and learn what the pretrained ecosystem offers.",
+              "concepts": [
+                "Attention as relevance lookup",
+                "Sequence and set inputs",
+                "The pretrained ecosystem"
+              ],
+              "topics": [
+                "Attention in one picture",
+                "Why order and context matter for text",
+                "Foundation models and transfer learning preview",
+                "What transformers cost in compute"
+              ],
+              "terms": [
+                "attention",
+                "token",
+                "foundation model",
+                "pretraining"
+              ],
+              "example": "Demo: an off-the-shelf vision-language model answering questions about a product photo in one line of code.",
+              "hands_on": "Learners run a pretrained model on three inputs, note where it succeeds and fails, and relate results to the attention picture.",
+              "objective": "Learners will be able to describe attention at survey level and name tasks suited to transformers.",
+              "outcome": "Learners state what attention computes in their own words and list two model families it powers.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Transfer Learning: Standing on Pretrained Shoulders",
+          "hours": 3.5,
+          "description": "Almost no FDE project trains from scratch, because pretrained backbones make small datasets viable. This chapter practises the transfer workflow end to end: choose a pretrained model with licence and domain fit in mind, freeze its backbone, replace the head, train only the head, then fine-tune selectively and measure what each stage buys. It closes with the honest cases where transfer fails and what to do instead.",
+          "understanding": "Learners understand a pretrained backbone as a reusable feature extractor, and freezing, head replacement and staged unfreezing as the controls over how much the new task reshapes it.",
+          "why_important": "Transfer learning is the single technique that most often turns an impossible customer dataset into a working model.",
+          "terms": [
+            "pretrained model",
+            "backbone",
+            "requires_grad",
+            "classifier head",
+            "fine-tuning",
+            "domain gap"
+          ],
+          "examples": [
+            "A 25-million-parameter network whose new 8,000-parameter head trains in minutes",
+            "Head-only versus partial-fine-tune runs with the accuracy delta printed",
+            "A transfer attempt on a distant domain that stalls, shown as an honest negative result"
+          ],
+          "applications": [
+            "Adapting a public model to a niche customer domain",
+            "Delivering a working classifier in days rather than months"
+          ],
+          "exercises": [
+            "Freeze a backbone, attach a head and print trainable parameter counts",
+            "Execute a two-stage training run with metrics per stage",
+            "Triage three failed transfer scenarios with recommendations"
+          ],
+          "prereq_concepts": "Training loops and debugging discipline from module two, plus the architecture survey from chapter seven.",
+          "outcomes": [
+            "Freeze and unfreeze the right layers deliberately",
+            "Replace a classifier head for a new task",
+            "Fine-tune in stages with measurements between",
+            "Recognise when a domain is too far from pretraining to transfer"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Pretrained Models Usually Win on Small Data",
+              "description": "Learners see the arithmetic that makes transfer learning the default: a backbone pretrained on millions of examples already knows general features, so a small customer dataset only needs to teach the final decision. The lesson sets expectations for what transfers and what does not.",
+              "concepts": [
+                "Pretraining as feature learning",
+                "Small-data arithmetic",
+                "Domain closeness"
+              ],
+              "topics": [
+                "What a backbone has already learned",
+                "Why small datasets fail from scratch",
+                "Domain gap: photos versus scans versus sketches",
+                "Licence and cost awareness for pretrained weights"
+              ],
+              "terms": [
+                "pretraining",
+                "backbone",
+                "domain gap",
+                "model licence"
+              ],
+              "example": "Demo: the same thousand-image task trained from scratch and from a pretrained backbone, with accuracy and time compared.",
+              "hands_on": "Learners pick a pretrained model for a stated customer domain, note its licence, and defend the choice against two alternatives.",
+              "objective": "Learners will be able to explain why pretrained models win on small data and assess domain fit.",
+              "outcome": "Learners argue in writing which pretrained backbone fits a scenario and what licence constraints apply.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Freezing Layers and Replacing the Classifier Head",
+              "description": "The core transfer operation is performed step by step: load a pretrained model, set requires_grad to false on the backbone, swap in a new head sized for the task, and train only the new parameters. Learners verify with parameter counts that only the head updates.",
+              "concepts": [
+                "requires_grad as the freeze switch",
+                "Head replacement",
+                "Training a subset of weights"
+              ],
+              "topics": [
+                "Loading pretrained weights and cutting the head",
+                "Freezing with requires_grad set to false",
+                "Matching a new head to class counts",
+                "Counting trainable versus frozen parameters"
+              ],
+              "terms": [
+                "requires_grad",
+                "classifier head",
+                "frozen layer",
+                "trainable parameters"
+              ],
+              "example": "Demo: a 25-million-parameter network whose new 8,000-parameter head trains on a laptop in minutes.",
+              "hands_on": "Learners freeze a provided backbone, attach their own head, and print trainable parameter counts before and after.",
+              "objective": "Learners will be able to freeze a backbone, attach a task-specific head and train only that head.",
+              "outcome": "Learners show a run where trainable parameters match the head exactly and validation accuracy climbs.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Fine-Tuning in Stages: Unfreezing the Last Blocks",
+              "description": "With the head trained, learners selectively unfreeze the last backbone blocks and continue training at a lower learning rate. The lesson measures what fine-tuning adds, when it is worth the risk, and how to stop before it destroys pretrained features.",
+              "concepts": [
+                "Staged unfreezing",
+                "Lower learning rate for old weights",
+                "Catastrophic forgetting risk"
+              ],
+              "topics": [
+                "Unfreezing the final blocks only",
+                "Why fine-tuning uses a smaller rate",
+                "When head-only training is enough",
+                "Spotting when fine-tuning starts to hurt"
+              ],
+              "terms": [
+                "fine-tuning",
+                "unfreezing",
+                "discriminative learning rate",
+                "catastrophic forgetting"
+              ],
+              "example": "Demo: head-only versus partial-fine-tune runs on the same task, with the accuracy delta printed and discussed.",
+              "hands_on": "Learners execute a two-stage training run, log metrics after each stage, and decide whether stage two was worth it.",
+              "objective": "Learners will be able to fine-tune pretrained layers in stages and evaluate the benefit honestly.",
+              "outcome": "Learners report a staged run with metrics proving whether fine-tuning improved the result.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "When Transfer Learning Fails: Domain Mismatch and Tiny Data",
+              "description": "Transfer learning has hard limits, and learners rehearse recognising them: pretraining data unlike the customer's, labels that contradict pretrained features, and datasets too small even for head training. The lesson ends with honest escalation options.",
+              "concepts": [
+                "Domain mismatch symptoms",
+                "Too-small-data failure",
+                "Escalation options"
+              ],
+              "topics": [
+                "Diagnosing a transfer run that plateaus low",
+                "Contradictory labels versus pretrained features",
+                "Options: more data, labelling, or a different backbone",
+                "Saying so in the customer report"
+              ],
+              "terms": [
+                "domain mismatch",
+                "plateau",
+                "labelling effort",
+                "escalation"
+              ],
+              "example": "Demo: a transfer attempt on a medical-style dataset where head-only training stalls, showing the honest negative result.",
+              "hands_on": "Learners triage three failed transfer scenarios and write one-sentence recommendations for each.",
+              "objective": "Learners will be able to recognise when transfer learning is failing and propose honest next steps.",
+              "outcome": "Learners produce triage notes matching each failing scenario to a recommended action.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Serving a Model Simply: Save, Load and Wrap in an API",
+          "hours": 2.5,
+          "description": "A trained model only matters when someone else can call it, so this chapter covers the last mile. Learners save the complete bundle a consumer needs, weights, preprocessing parameters, labels and a version note, reload it in a fresh environment, and wrap it in a minimal FastAPI endpoint. The chapter closes with the judgement call the school exists for: when deep learning is worth its cost at all.",
+          "understanding": "Learners understand a servable model as weights plus preprocessing plus an interface, and that a small reliable endpoint beats a platform nobody needs yet.",
+          "why_important": "The FDE's deliverable is a demo the customer can call, not a notebook only its author can run.",
+          "terms": [
+            "state_dict",
+            "serialization",
+            "TorchScript",
+            "inference mode",
+            "endpoint",
+            "inference cost"
+          ],
+          "examples": [
+            "A model bundle saved, the notebook deleted, and the model reloaded in a fresh script",
+            "A decision matrix scoring deep learning against gradient boosting for a ticket-routing case",
+            "A working endpoint returning predictions on posted data with graceful errors"
+          ],
+          "applications": [
+            "A demo endpoint a customer tries from a browser",
+            "Batch inference over a folder of files"
+          ],
+          "exercises": [
+            "Package a model as a reloadable bundle and prove it from a clean directory",
+            "Build a decision matrix for a supplied scenario with cost figures",
+            "Serve and test a minimal prediction endpoint"
+          ],
+          "prereq_concepts": "Checkpointing from chapter six and transfer learning from chapter eight; FastAPI exposure from earlier schools helps but is not required.",
+          "outcomes": [
+            "Save and reload a complete model bundle",
+            "Serve predictions from a minimal tested endpoint",
+            "Choose between deep learning and classical ML with cost and evidence"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Saving Everything the Model Needs: Weights, Preprocessing, Labels",
+              "description": "A checkpoint is not a deliverable; learners save weights together with preprocessing parameters, class labels and a version note so a future colleague can reload the exact model. The lesson defines the minimal bundle a served model requires.",
+              "concepts": [
+                "The servable bundle",
+                "Serialization formats",
+                "Version notes"
+              ],
+              "topics": [
+                "state_dict with torch.save and torch.load",
+                "Bundling scalers and label mappings",
+                "TorchScript and ONNX as awareness topics",
+                "What a consumer needs to reload"
+              ],
+              "terms": [
+                "state_dict",
+                "serialization",
+                "TorchScript",
+                "ONNX"
+              ],
+              "example": "Demo: saving the chapter-eight classifier as a bundle, deleting the notebook, and reloading it in a fresh script.",
+              "hands_on": "Learners package their transfer-learned model as a reloadable bundle and prove it works from a clean directory.",
+              "objective": "Learners will be able to save a complete, reloadable model bundle with weights, preprocessing and labels.",
+              "outcome": "Learners reload their model in a fresh environment and reproduce a prediction exactly.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Deep Learning or Classical ML? The Cost-and-Value Decision",
+              "description": "The lesson turns architecture knowledge into a customer-facing decision framework: data size, accuracy needs, latency, infrastructure cost and explainability. Learners argue a real case both ways and commit to a recommendation with numbers attached.",
+              "concepts": [
+                "Decision dimensions",
+                "Cost of GPUs and inference",
+                "Explainability pressure"
+              ],
+              "topics": [
+                "Data volume and type as first filter",
+                "Latency and hosting cost estimates",
+                "When explainability rules out deep nets",
+                "Presenting the trade-off to a customer"
+              ],
+              "terms": [
+                "inference cost",
+                "latency budget",
+                "explainability",
+                "total cost of ownership"
+              ],
+              "example": "Demo: a one-page decision matrix scoring deep learning against gradient boosting for a ticket-routing case.",
+              "hands_on": "Learners build the decision matrix for a supplied scenario, attach rough monthly cost figures, and present for two minutes.",
+              "objective": "Learners will be able to choose between deep learning and classical ML using cost, data and latency criteria.",
+              "outcome": "Learners present a defensible recommendation backed by a completed decision matrix.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Serving Predictions from a Minimal FastAPI Endpoint",
+              "description": "Learners wrap the saved bundle in a small FastAPI application that accepts input, applies the same preprocessing as training, and returns predictions with confidence scores. The lesson keeps the scope deliberately simple: one route, one model, honest error handling.",
+              "concepts": [
+                "Inference in a request",
+                "Training-serving consistency",
+                "Honest error handling"
+              ],
+              "topics": [
+                "A POST route that calls model.eval and inference",
+                "Reusing training preprocessing in the endpoint",
+                "Returning predictions and confidences as JSON",
+                "Simple input validation and failure messages"
+              ],
+              "terms": [
+                "inference mode",
+                "endpoint",
+                "request payload",
+                "confidence score"
+              ],
+              "example": "Demo: a working endpoint that predicts on posted customer data, including a graceful error for malformed input.",
+              "hands_on": "Learners build and test their own endpoint, sending five valid and three invalid requests and recording responses.",
+              "objective": "Learners will be able to serve a trained model behind a minimal, tested API endpoint.",
+              "outcome": "Learners deliver a running endpoint that returns correct predictions and handles bad input gracefully.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "code": "I",
+  "title": "School I — Deep Learning and Computer Vision",
+  "description": "School I takes the mathematics and classical machine learning of School H into deep learning with PyTorch, taught intuition first and free of heavy calculus. The first course builds the core mental models: neurons as functions, backpropagation as credit assignment, training loops written by hand, and the debugging discipline that failed runs demand. It finishes with architecture selection, transfer learning and serving a model behind a simple API. The second course is a specialisation in computer vision, where images become tensors, convolutions build features, and learners ship a complete vision demo covering detection, OCR and multimodal patterns. Across both courses, learners practise the judgement an FDE needs: when deep learning beats a classical baseline, what a run costs, and how to demo responsibly.",
+  "purpose": "Deep learning powers the AI features customers ask for by name, yet it fails in ways classical models never showed learners: diverging losses, silent overfitting and opaque costs. This school builds the PyTorch fluency, debugging discipline and vision-systems awareness needed to prototype, diagnose and demo deep learning credibly on a customer site.",
+  "skills": [
+    "Explaining neural networks, layers and activations in plain engineering language",
+    "Building and training neural networks with PyTorch tensors, modules and autograd",
+    "Writing clean training loops with datasets, dataloaders, losses and optimisers",
+    "Debugging training runs that will not converge using loss curves and sanity checks",
+    "Diagnosing and counteracting overfitting with validation splits and checkpoints",
+    "Applying the freeze, rehead and fine-tune transfer learning workflow",
+    "Choosing between deep learning and classical ML with cost and data in mind",
+    "Training and evaluating image classifiers built from convolutional networks",
+    "Assembling vision pipelines for detection, OCR and multimodal applications",
+    "Serving trained models behind simple APIs with privacy and cost awareness"
+  ],
+  "prerequisites": "Learners should have completed School H, particularly H1 (Mathematics and Statistics for Machine Learning) and H2 (Machine Learning Foundations with scikit-learn). NumPy fluency, scikit-learn pipelines and overfitting diagnostics are assumed on arrival.",
+  "outcomes": [
+    "Explain how neural networks learn using the credit-assignment picture of backpropagation",
+    "Implement, train and debug PyTorch models on local or Colab GPU hardware",
+    "Build data pipelines with Dataset, DataLoader, transforms and leakage-free splits",
+    "Diagnose overfitting, divergence and stuck runs from loss curves and metrics",
+    "Apply transfer learning to deliver accurate models on small customer datasets",
+    "Train and error-analyse image classifiers built from convolutional networks",
+    "Assemble detection, OCR and vision-language prototypes for customer demos",
+    "Serve a trained model through a simple API and reason about its cost and privacy"
+  ],
+  "deliverables": [
+    "A first PyTorch network notebook that trains on tabular data with a documented training loop",
+    "A debugging casebook with annotated loss curves, diagnosis and fix for three deliberately broken runs",
+    "A transfer-learned image classifier with augmentation, confusion matrix and error analysis",
+    "A FastAPI-served vision demo endpoint that accepts an image upload and returns predictions",
+    "An OCR-plus-LLM extraction notebook that turns scanned documents into validated structured JSON"
+  ],
+  "fde_relationship": "Forward Deployed Engineers are usually the first engineers to touch a customer's AI ambition, which today means a neural network, an image pipeline or a vision-language prototype. This school trains them to build those prototypes in PyTorch, to debug the failure modes classical ML never taught them, and to demo responsibly. It also builds cost and architecture judgement, so an FDE can tell a customer honestly when a scikit-learn baseline will beat a GPU cluster."
+}

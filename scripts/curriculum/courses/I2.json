@@ -1,0 +1,1039 @@
+{
+  "code": "I2",
+  "school": "I",
+  "title": "Computer Vision and Applied Deep Learning",
+  "hours": 25,
+  "tag": "specialisation",
+  "description": "This specialisation course applies deep learning to computer vision, the domain customers request most. Learners build image pipelines, construct and tour convolutional networks, and train classifiers with rigorous evaluation and error analysis. The course then widens to applied systems: pretrained detection and segmentation, OCR on real documents, and vision-language patterns such as captioning, visual question answering and text-based image search. It culminates in a capstone: a fine-tuned, privacy-reviewed vision demo served behind an API.",
+  "studies": [
+    "Images as tensors: shapes, preprocessing, normalization and augmentation",
+    "Convolution intuition, feature maps and classic CNN architectures",
+    "Training, evaluating and repairing image classifiers",
+    "Detection, segmentation and OCR with pretrained tools",
+    "Vision-language patterns: captioning, VQA and CLIP-style search",
+    "Fine-tuning in depth, demo APIs, and vision ethics and privacy"
+  ],
+  "why_fde": "Vision demos are the most persuasive artefacts an FDE can ship, and document-heavy customers buy reading systems first. This course trains learners to build them responsibly, with privacy and bias handled as design inputs rather than afterthoughts.",
+  "prerequisites": "Learners must have completed I1 (Deep Learning Foundations with PyTorch). Training loops, transfer learning and serving discipline from I1 are used throughout.",
+  "technologies": [
+    "torchvision",
+    "Pillow",
+    "OpenCV",
+    "pytesseract",
+    "Pretrained YOLO detectors",
+    "Hugging Face transformers",
+    "CLIP-style embedding models",
+    "FastAPI"
+  ],
+  "outcomes": [
+    "Learners can build image pipelines with correct shapes, preprocessing and augmentation",
+    "Learners can explain convolution mechanics and assemble CNNs in PyTorch",
+    "Learners can train, evaluate and repair image classifiers with per-class evidence",
+    "Learners can run pretrained detection, segmentation and OCR systems",
+    "Learners can apply captioning, VQA and CLIP-style text-image search patterns",
+    "Learners can chain OCR output into LLM structured extraction",
+    "Learners can fine-tune vision models for custom domains with staged plans",
+    "Learners can ship a vision demo API with privacy and bias review documented"
+  ],
+  "assignments": [
+    "Image Classifier Two Ways — train the same classifier from scratch and from a pretrained backbone, with confusion matrices, error analysis and a fix plan",
+    "Document Reader — build an OCR pipeline over a folder of messy scans with a per-file quality table and one LLM-structured extraction",
+    "Text-to-Image Search — build a CLIP-style searchable photo library and grade its retrieval quality",
+    "Capstone Vision Demo — fine-tune a model for a chosen domain, serve it behind a tested API with privacy review, and present it customer-style"
+  ],
+  "final_assessment": "Learners deliver and defend the capstone vision demo: a live endpoint, a metrics report with error analysis, a privacy and bias note, and a five-minute customer-style presentation.",
+  "modules": [
+    {
+      "code": "I2-M01",
+      "title": "Image Processing and Convolutional Networks",
+      "hours": 13,
+      "description": "This module takes learners from image files to a trained, diagnosed classifier. Images become tensors under a strict shape contract, preprocessing and augmentation become standard transforms, and convolution is built by hand before a tour of the classic CNN families. The module closes with an end-to-end classifier trained two ways, evaluated beyond accuracy and repaired with a cost-ordered fix plan.",
+      "purpose": "To give learners complete command of the image classification lifecycle, the foundation every applied vision system builds on.",
+      "concepts_skills": [
+        "Loading images as channel-first tensors with verified shapes",
+        "Applying resize, crop and normalization consistently",
+        "Designing task-appropriate augmentation stacks",
+        "Building ImageFolder pipelines from raw directories",
+        "Explaining convolutions, feature maps and receptive fields",
+        "Comparing classic CNN architectures and choosing backbones",
+        "Assembling a small CNN in PyTorch",
+        "Evaluating classifiers with confusion matrices and error analysis"
+      ],
+      "why_important": "Image classification is the template engagement for vision work, and preprocessing mismatches cause most of its real-world failures.",
+      "prerequisites": "Learners must have completed I1, especially training loops, debugging and transfer learning; no prior image experience is assumed.",
+      "objectives": [
+        "Build complete image data pipelines from raw directories",
+        "Compute convolutions and pooled outputs by hand and in code",
+        "Assemble a small CNN with verified shapes",
+        "Train classifiers from scratch and from pretrained backbones",
+        "Evaluate with per-class metrics and perform error analysis",
+        "Apply cost-ordered fixes to ailing classes"
+      ],
+      "activities": [
+        "An image-loading and preprocessing lab with a saved parameter bundle",
+        "An augmentation montage lab and an overfit run that it repairs",
+        "Hand-convolution exercises verified against code",
+        "A paired-training and error-analysis lab on a real dataset"
+      ],
+      "competencies": [
+        "Can build correct image pipelines with serving parity",
+        "Can explain and apply convolution mechanics",
+        "Can train and evaluate image classifiers rigorously",
+        "Can perform structured error analysis and plan fixes"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Images as Tensors: Loading, Preprocessing and Augmenting",
+          "hours": 4.0,
+          "description": "Vision work begins with pixels, and this chapter makes images computable. Learners load images as channel-first tensors with a strict shape contract, apply the standard resize-crop-normalize preprocessing, design augmentation stacks that teach invariance instead of memorization, and assemble an ImageFolder pipeline that turns an untidy directory into training batches.",
+          "understanding": "Learners understand an image as a tensor whose size, scale and statistics the network depends on, and augmentation as free data that must be chosen per task.",
+          "why_important": "Most classifier failures in the field trace to preprocessing mismatches, not to architecture choices.",
+          "terms": [
+            "pixel",
+            "channel",
+            "channel-first",
+            "normalization",
+            "data augmentation",
+            "ImageFolder"
+          ],
+          "examples": [
+            "One photo decoded, plotted per channel and converted to a batch-ready tensor",
+            "A twelve-tile augmentation montage from a single image",
+            "An ImageFolder pointed at a messy directory with class counts verified"
+          ],
+          "applications": [
+            "Preparing a customer's unsorted photo archive for training",
+            "Guaranteeing preprocessing consistency between training and serving"
+          ],
+          "exercises": [
+            "Load and inspect five varied images with shapes and ranges",
+            "Build an augmentation montage and apply it to an overfitting run",
+            "Assemble a full ImageFolder pipeline with separate train and validation transforms"
+          ],
+          "prereq_concepts": "Tensors, DataLoaders and transforms from I1; no prior image experience is assumed.",
+          "outcomes": [
+            "Load images as tensors with correct shapes and dtypes",
+            "Apply resize, crop and normalization consistently",
+            "Design task-appropriate augmentation stacks",
+            "Build complete ImageFolder pipelines from raw directories"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Pixels, Channels and the Shape Contract of Image Tensors",
+              "description": "Learners decode what an image is to a network: a height-by-width grid of numbers per colour channel, usually arranged channel-first in PyTorch. The lesson drills the shape contract, from file on disk to batch in the loader, until transposition errors stop surprising anyone.",
+              "concepts": [
+                "Image as numeric grid",
+                "Channels and channel-first order",
+                "The shape contract from file to batch"
+              ],
+              "topics": [
+                "RGB channels and pixel value ranges",
+                "PIL images versus tensors",
+                "Channel-first versus channel-last conventions",
+                "Reading a batch's shape aloud correctly"
+              ],
+              "terms": [
+                "pixel",
+                "channel",
+                "channel-first",
+                "image tensor"
+              ],
+              "example": "Demo: loading one photo, printing its tensor shape and value range, and plotting each colour channel separately.",
+              "hands_on": "Learners load five varied images, print shapes and ranges, and convert each to channel-first tensors.",
+              "objective": "Learners will be able to load images as tensors and explain every dimension of the resulting shape.",
+              "outcome": "Learners correctly state and produce the shape of any image batch they build.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Resize, Crop and Normalize: The Preprocessing Standard",
+              "description": "Networks expect inputs of known size and scale, so learners apply the standard preprocessing trio: resize to a fixed resolution, crop if needed, and normalize with dataset statistics. The lesson emphasizes recording these parameters so serving time repeats them exactly.",
+              "concepts": [
+                "Fixed input resolution",
+                "Normalization statistics",
+                "Reproducible preprocessing"
+              ],
+              "topics": [
+                "Resizing and its distortion trade-offs",
+                "Center versus random crops",
+                "Mean and std normalization",
+                "Recording preprocessing parameters for serving"
+              ],
+              "terms": [
+                "resize",
+                "crop",
+                "normalization mean and std",
+                "preprocessing contract"
+              ],
+              "example": "Demo: the same photo normalized two ways, one with training statistics and one with wrong values, showing the accuracy damage.",
+              "hands_on": "Learners build a preprocessing transform, apply it to a folder of images, and save the parameters to a JSON file for later serving.",
+              "objective": "Learners will be able to construct standard image preprocessing and record it for later reuse.",
+              "outcome": "Learners deliver a transform whose parameters are saved and reloadable, verified on ten images.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Data Augmentation: Free Data That Fights Overfitting",
+              "description": "Augmentation shows the network many plausible variants of each image, teaching invariance instead of memorization. Learners apply flips, crops, colour jitter and rotation, learn what must never be augmented for some tasks, and watch augmentation close the train-validation gap.",
+              "concepts": [
+                "Invariance through variation",
+                "Augmentation as regularizer",
+                "Task-dependent limits"
+              ],
+              "topics": [
+                "Flips, rotations and crops as standard tools",
+                "Colour jitter and when it corrupts labels",
+                "Augmentations that break tasks like digit orientation",
+                "Train-time only: why serving never augments"
+              ],
+              "terms": [
+                "data augmentation",
+                "colour jitter",
+                "random crop",
+                "invariance"
+              ],
+              "example": "Demo: a twelve-tile montage of one image under the augmentation stack, followed by a run with and without augmentation.",
+              "hands_on": "Learners build an augmentation stack, generate a montage, and add it to a training pipeline that previously overfit.",
+              "objective": "Learners will be able to design task-appropriate augmentation and apply it only where it belongs.",
+              "outcome": "Learners show a montage of augmentations and a measured validation improvement in a once-overfit run.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "ImageFolder Pipelines: From an Untidy Directory to Batches",
+              "description": "Learners assemble the full pipeline that a customer engagement actually starts with: an unsorted or roughly sorted directory of images, a folder-per-class layout, and a DataLoader producing normalized, augmented batches ready for training.",
+              "concepts": [
+                "Folder-per-class convention",
+                "Train and validation transforms kept apart",
+                "Pipeline assembly"
+              ],
+              "topics": [
+                "ImageFolder's directory convention",
+                "Separate transforms for training and validation",
+                "Inspecting class balance and batch statistics",
+                "Sanity-checking batches before training"
+              ],
+              "terms": [
+                "ImageFolder",
+                "class index",
+                "train transform",
+                "batch statistics"
+              ],
+              "example": "Demo: pointing ImageFolder at a messy downloaded dataset, verifying class counts, and pulling one batch for inspection.",
+              "hands_on": "Learners organize a mixed image dump into classes, build separate train and validation loaders, and print batch shapes and label balance.",
+              "objective": "Learners will be able to build complete, correct ImageFolder pipelines from raw directories.",
+              "outcome": "Learners deliver working loaders with documented class counts and inspected batches.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Convolutions by Hand and a Tour of Classic CNNs",
+          "hours": 5.0,
+          "description": "This chapter builds the convolution intuition that I1 only surveyed. Kernels slide across images producing feature maps; stacked layers grow receptive fields from edges to objects; pooling shrinks while keeping signal. Learners then tour the classic architectures from LeNet to ResNet, keeping the one idea each contributed, and finish by assembling a small CNN of their own with every shape verified.",
+          "understanding": "Learners understand how stacked convolutions turn pixels into features, why each classic architecture was invented, and how a modern CNN is assembled layer by layer.",
+          "why_important": "The CNN remains the workhorse of applied vision, and architecture literacy underpins every backbone and debugging decision that follows.",
+          "terms": [
+            "kernel",
+            "feature map",
+            "receptive field",
+            "max pooling",
+            "stride",
+            "residual connection"
+          ],
+          "examples": [
+            "Sharpen and edge kernels computed by hand then verified in code",
+            "First-layer edge detectors and deeper activations plotted from a pretrained network",
+            "ResNet18 and a MobileNet compared by parameters and throughput"
+          ],
+          "applications": [
+            "Choosing a backbone for a customer vision task",
+            "Explaining why a CNN misreads a blurred or small object"
+          ],
+          "exercises": [
+            "Compute convolutions by hand and verify against code",
+            "Trace shapes through a CNN layer by layer",
+            "Complete a five-architecture comparison table",
+            "Build a small CNN and count its parameters"
+          ],
+          "prereq_concepts": "Image tensors and preprocessing from chapter one, plus the CNN survey from I1 chapter seven.",
+          "outcomes": [
+            "Explain convolution, feature maps and receptive fields in plain language",
+            "Apply kernels and predict their effects on images",
+            "Summarise what each classic CNN contributed",
+            "Assemble a small CNN with verified shapes and counts"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Sliding a Kernel: Convolutions by Hand on a Photo",
+              "description": "Convolution becomes concrete when done by hand: a three-by-three kernel slides across an image, multiplying and summing at each position. Learners compute outputs for sharpening and edge kernels, then verify against code and learn how kernel size changes the output.",
+              "concepts": [
+                "Kernel as pattern detector",
+                "Slide, multiply, sum",
+                "Output size arithmetic"
+              ],
+              "topics": [
+                "Computing one output cell by hand",
+                "Kernels for edges, blur and sharpen",
+                "Padding and stride effects on size",
+                "Why the same kernel reuses everywhere"
+              ],
+              "terms": [
+                "kernel",
+                "convolution",
+                "padding",
+                "stride"
+              ],
+              "example": "Demo: computing an edge-kernel output for a small patch on the whiteboard, then matching it in code.",
+              "hands_on": "Learners hand-compute a convolution output for a small patch, then confirm the result with a PyTorch convolution.",
+              "objective": "Learners will be able to compute a simple convolution by hand and explain padding and stride.",
+              "outcome": "Learners produce a hand-computed output that matches code, with padding and stride stated correctly.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Feature Maps and Receptive Fields: What Each Layer Sees",
+              "description": "Stacked convolutions build a hierarchy: early layers see edges and colours, middle layers see textures and parts, and late layers see objects. Learners visualize real feature maps from a pretrained network and learn the receptive-field arithmetic that explains this growth.",
+              "concepts": [
+                "Feature hierarchy",
+                "Receptive field growth",
+                "Visualizing learned filters"
+              ],
+              "topics": [
+                "What early, middle and late layers detect",
+                "Receptive fields and object scale",
+                "Plotting feature maps of a pretrained model",
+                "Why small objects need deep stacks"
+              ],
+              "terms": [
+                "feature map",
+                "receptive field",
+                "filter",
+                "feature hierarchy"
+              ],
+              "example": "Demo: feeding a photo through a pretrained CNN and plotting its first-layer edge detectors and deeper-layer activations.",
+              "hands_on": "Learners hook a pretrained model, extract activations at three depths, and caption each grid with what it appears to detect.",
+              "objective": "Learners will be able to explain and visualize the feature hierarchy inside a trained CNN.",
+              "outcome": "Learners present annotated activation grids from three depths of a real network.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Pooling and Downsampling: Shrinking While Keeping Signal",
+              "description": "Between convolutions, pooling layers shrink feature maps while keeping the strongest signals, making networks cheaper and more tolerant of small shifts. Learners compare max and average pooling, compute output sizes, and meet stride-in-convolution as pooling's modern rival.",
+              "concepts": [
+                "Max and average pooling",
+                "Downsampling arithmetic",
+                "Shift tolerance"
+              ],
+              "topics": [
+                "Max pooling versus average pooling",
+                "Output size arithmetic with pooling",
+                "Strided convolutions as learned downsampling",
+                "Global average pooling at the network's end"
+              ],
+              "terms": [
+                "max pooling",
+                "downsampling",
+                "global average pooling",
+                "shift tolerance"
+              ],
+              "example": "Demo: applying max pooling to a noisy feature map, showing signal kept while size halves.",
+              "hands_on": "Learners apply both pooling kinds to provided feature maps, compute output shapes by hand, and verify in code.",
+              "objective": "Learners will be able to apply pooling, compute resulting shapes and explain its purpose.",
+              "outcome": "Learners correctly predict pooled output shapes for five configurations and explain signal preservation.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "LeNet to ResNet: What Each Classic CNN Contributed",
+              "description": "Learners tour five classic architectures in one sitting and keep the one idea each contributed: LeNet proved the pattern, VGG stacked depth uniformly, GoogLeNet branched, ResNet added skip connections to train deep, and MobileNet made CNNs phone-friendly. The tour ends with a comparison table for backbone selection.",
+              "concepts": [
+                "One idea per architecture",
+                "Skip connections",
+                "Backbone selection criteria"
+              ],
+              "topics": [
+                "LeNet and the original pattern",
+                "VGG depth and uniform blocks",
+                "ResNet residual connections and why depth stopped hurting",
+                "Efficiency families for edge deployment"
+              ],
+              "terms": [
+                "skip connection",
+                "residual block",
+                "depth",
+                "efficiency"
+              ],
+              "example": "Demo: torchvision loading ResNet18 and a MobileNet, printing parameter counts and image throughputs side by side.",
+              "hands_on": "Learners fill a comparison table of five architectures across parameters, depth, year and key idea, then recommend a backbone for a phone-deployed case.",
+              "objective": "Learners will be able to summarize each classic CNN's contribution and select backbones by criteria.",
+              "outcome": "Learners deliver a completed architecture table with a justified backbone recommendation.",
+              "hours": 1.5
+            },
+            {
+              "n": 5,
+              "title": "Assembling a Small CNN in PyTorch, Layer by Layer",
+              "description": "The chapter closes by building a compact CNN from scratch in PyTorch: convolution blocks, activation, pooling, and a final classifier, with every tensor shape verified as it is declared. Learners count parameters and compare against a pretrained backbone's millions.",
+              "concepts": [
+                "Convolution block pattern",
+                "Shape verification",
+                "Parameter counting"
+              ],
+              "topics": [
+                "The conv-activation-pool block",
+                "Flattening into a classifier head",
+                "Printing shapes after every layer",
+                "Parameter counts versus pretrained backbones"
+              ],
+              "terms": [
+                "convolution block",
+                "flatten",
+                "parameter count",
+                "model summary"
+              ],
+              "example": "Demo: building a four-block CNN for 64-by-64 images, printing a shape table and a parameter count.",
+              "hands_on": "Learners code the same small CNN themselves, run a forward pass on a dummy batch, and confirm every shape in their table.",
+              "objective": "Learners will be able to assemble a small CNN in PyTorch with verified shapes and counted parameters.",
+              "outcome": "Learners deliver a shape-verified CNN that runs a forward pass on a batch of images.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Training and Diagnosing an Image Classifier",
+          "hours": 4.0,
+          "description": "Everything converges in this chapter: learners train an image classifier end to end, once with a from-scratch CNN and once with a transfer-learned backbone. They evaluate beyond accuracy using confusion matrices and per-class metrics, face the worst predictions in structured error analysis, and finish with a cost-ordered fix plan for the sickest class.",
+          "understanding": "Learners understand the full classifier lifecycle, from raw directory to evaluated model with a prioritized fix list, and can defend every step with evidence.",
+          "why_important": "The classifier lifecycle is the template for nearly every vision engagement a junior FDE will be handed.",
+          "terms": [
+            "confusion matrix",
+            "precision and recall",
+            "F1 score",
+            "error analysis",
+            "label error",
+            "class imbalance"
+          ],
+          "examples": [
+            "Paired runs, scratch versus transfer, with results tables",
+            "A 94 percent classifier whose confusion matrix exposes one unusable class",
+            "A grid of the most confident mistakes revealing mislabelled training data"
+          ],
+          "applications": [
+            "Sorting a customer's product photos automatically",
+            "Deciding whether a failing class needs data, labels or tolerance"
+          ],
+          "exercises": [
+            "Train the classifier both ways and compare fairly",
+            "Build and interpret a confusion matrix with per-class metrics",
+            "Perform error analysis on the worst twenty predictions",
+            "Apply one cost-ordered fix and measure recovery"
+          ],
+          "prereq_concepts": "Training loops and debugging from I1, image pipelines from chapter one and CNN construction from chapter two.",
+          "outcomes": [
+            "Train image classifiers from scratch and from pretrained backbones",
+            "Evaluate classifiers with confusion matrices and per-class metrics",
+            "Perform structured error analysis with bucketed causes",
+            "Recommend and apply the right fix for identified failures"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Training the Classifier End to End, Two Ways",
+              "description": "Learners train the same image dataset twice: once with the chapter-two CNN from random initialization and once with a frozen pretrained backbone plus a new head. The lesson compares curves, accuracy and training time, and explains why the transfer result usually wins.",
+              "concepts": [
+                "Scratch versus transfer training",
+                "Fair comparison discipline",
+                "Reading paired runs"
+              ],
+              "topics": [
+                "Running both trainings on the same splits",
+                "Comparing loss curves and validation accuracy",
+                "Training-time cost versus accuracy gain",
+                "When from-scratch is a defensible choice"
+              ],
+              "terms": [
+                "random initialization",
+                "frozen backbone",
+                "fair comparison",
+                "training time"
+              ],
+              "example": "Demo: paired training runs on a 3,000-image dataset, finishing with a results table showing transfer ahead on every metric.",
+              "hands_on": "Learners execute both runs themselves on the provided dataset, log curves, and complete the comparison table with their numbers.",
+              "objective": "Learners will be able to train image classifiers both ways and compare the results fairly.",
+              "outcome": "Learners deliver paired runs with curves and a table declaring the winner and margin.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Beyond Accuracy: Confusion Matrices and Per-Class Metrics",
+              "description": "Overall accuracy hides class-level disasters, so learners build confusion matrices and compute per-class precision and recall. The lesson shows how a 94 percent classifier can still be unusable when one class fails, and how business costs map onto cells.",
+              "concepts": [
+                "Class-level evaluation",
+                "Precision versus recall per class",
+                "Cost-weighted reading"
+              ],
+              "topics": [
+                "Building and reading a confusion matrix",
+                "Computing per-class precision, recall and F1",
+                "Mapping business costs to matrix cells",
+                "Class imbalance and its metrics traps"
+              ],
+              "terms": [
+                "confusion matrix",
+                "precision",
+                "recall",
+                "F1 score"
+              ],
+              "example": "Demo: a high-accuracy defect detector whose confusion matrix reveals it misses the one defect class that matters.",
+              "hands_on": "Learners evaluate their trained classifier, produce a confusion matrix, and compute per-class metrics from scratch in pandas.",
+              "objective": "Learners will be able to evaluate classifiers with per-class metrics and map them to business costs.",
+              "outcome": "Learners deliver a metric report that names the worst class and its business consequence.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Error Analysis: Facing the Worst Predictions",
+              "description": "Error analysis means looking: learners inspect the highest-confidence mistakes, sort misclassifications into causes, and discover whether the problem is data, labels, augmentation or the model. The lesson runs the analysis on a real failing class from the chapter's dataset.",
+              "concepts": [
+                "Inspecting worst mistakes",
+                "Cause taxonomy",
+                "Evidence-driven fixes"
+              ],
+              "topics": [
+                "Finding the top twenty worst predictions",
+                "Sorting errors into labelled buckets",
+                "Label errors, ambiguous images and domain gaps",
+                "Writing the one-page error report"
+              ],
+              "terms": [
+                "error bucket",
+                "label error",
+                "ambiguous example",
+                "error report"
+              ],
+              "example": "Demo: a grid of the classifier's most confident mistakes, revealing mislabelled training images as the true culprit.",
+              "hands_on": "Learners analyse their own classifier's worst twenty predictions, bucket the causes, and write a one-page error report.",
+              "objective": "Learners will be able to perform structured error analysis and attribute failures to causes with evidence.",
+              "outcome": "Learners deliver an error report with buckets, counts, and a most-likely root cause.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Fixing a Sick Classifier: Data, Labels, Augmentation or Model?",
+              "description": "The chapter closes the loop: each diagnosed cause has a matching fix, and learners choose them in cost order, more or better data first, relabelling next, augmentation after, model changes last. They apply one fix and measure whether the failing class recovers.",
+              "concepts": [
+                "Fix-to-cause matching",
+                "Cost-ordered fixes",
+                "Measuring recovery"
+              ],
+              "topics": [
+                "Matching fixes to diagnosed buckets",
+                "The cheapness ordering of fixes",
+                "Deciding when to stop improving",
+                "Reporting the fix and its measured impact"
+              ],
+              "terms": [
+                "relabelling",
+                "class weighting",
+                "fix plan",
+                "measured impact"
+              ],
+              "example": "Demo: applying targeted augmentation plus fifty new images to the failing class and re-measuring its recall.",
+              "hands_on": "Learners pick the cheapest fix for their own diagnosed failure, apply it, and report before-and-after per-class metrics.",
+              "objective": "Learners will be able to select and apply fixes in cost order and measure their effect.",
+              "outcome": "Learners present a fix applied with before-and-after evidence for the previously failing class.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "I2-M02",
+      "title": "Applied Vision Systems: Detection, OCR and Multimodal Patterns",
+      "hours": 12,
+      "description": "This module turns classification skill into applied vision systems. Learners gain working awareness of detection and segmentation, build OCR pipelines that read real documents, and apply vision-language patterns for captioning, question answering and search. They fine-tune in depth for a custom domain, ship a demo API with privacy and bias review, and present the capstone vision demo.",
+      "purpose": "To complete the specialisation with the detection, OCR and multimodal patterns customers request most, shipped responsibly.",
+      "concepts_skills": [
+        "Explaining detection outputs, IoU and mAP",
+        "Running pretrained detectors and segmentation models",
+        "Building OCR pipelines with preprocessing and confidences",
+        "Applying captioning, VQA and CLIP-style search patterns",
+        "Chaining OCR output into LLM structured extraction",
+        "Planning and executing staged fine-tuning",
+        "Building a demo API with upload and preprocessing parity",
+        "Applying privacy, consent and bias practices in vision"
+      ],
+      "why_important": "Reading documents, locating objects and describing images are the paying use cases; doing them with privacy built in is what makes deployments viable.",
+      "prerequisites": "Learners must have completed I2-M01, including image pipelines and classifier training; I1's transfer learning and serving modules are essential background.",
+      "objectives": [
+        "Scope customer requests across detection, segmentation and OCR",
+        "Run pretrained detection, segmentation and OCR tools",
+        "Build multimodal search and extraction patterns",
+        "Execute staged fine-tuning on a custom domain",
+        "Ship and present a demo API with privacy review"
+      ],
+      "activities": [
+        "Detection and segmentation labs running pretrained models",
+        "A document OCR lab with a per-file quality table",
+        "A CLIP search and captioning lab with a hallucination log",
+        "The capstone build: fine-tune, serve, review privacy, present"
+      ],
+      "competencies": [
+        "Can run and tune pretrained vision systems",
+        "Can build OCR and multimodal prototypes",
+        "Can fine-tune vision models for custom domains",
+        "Can ship demos with privacy and bias considerations documented"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Object Detection and Segmentation: Knowing What Is Possible",
+          "hours": 3.0,
+          "description": "Classifiers answer what; customer problems usually ask where and how many. This chapter builds working awareness of detection and segmentation: bounding boxes and the IoU measure, how one-stage and two-stage detectors divide the work, and what pixel-level segmentation adds and costs. Learners run pretrained models rather than training them, with honest notes on latency and annotation budgets.",
+          "understanding": "Learners understand what detection and segmentation outputs look like, what each costs to run and annotate, and which customer requests they can honestly promise.",
+          "why_important": "Scoping vision work honestly, promising detection where classification fails and refusing unfunded annotation, is core FDE value.",
+          "terms": [
+            "bounding box",
+            "IoU",
+            "mAP",
+            "one-stage detector",
+            "instance segmentation",
+            "annotation cost"
+          ],
+          "examples": [
+            "IoU computed by hand for predicted versus true boxes",
+            "A pretrained detector counting items on a shop-shelf photo",
+            "A segmentation model outlining products with mask overlays"
+          ],
+          "applications": [
+            "Counting stock on shelves from a photo",
+            "Locating defects on a manufactured part image"
+          ],
+          "exercises": [
+            "Compute IoU for five box pairs and set a confidence threshold",
+            "Run a pretrained detector on your own photos and hand-check counts",
+            "Annotate one image for detection to feel the per-box cost"
+          ],
+          "prereq_concepts": "CNN intuition from chapter two and classifier training from chapter three.",
+          "outcomes": [
+            "Explain detection and segmentation outputs and their costs",
+            "Run pretrained detectors with tuned thresholds",
+            "Scope customer requests by task type honestly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "From Classification to Detection: Boxes, IoU and mAP",
+              "description": "Detection adds location to prediction: every object gets a bounding box, a label and a confidence. Learners learn IoU as the overlap measure that decides whether a predicted box counts as correct, and mAP as the metric that summarizes detector quality.",
+              "concepts": [
+                "Box plus label plus confidence",
+                "IoU as overlap",
+                "mAP as summary metric"
+              ],
+              "topics": [
+                "Anatomy of a detection output",
+                "Computing IoU for two boxes by hand",
+                "How mAP aggregates across classes and thresholds",
+                "Confidence thresholds and their business meaning"
+              ],
+              "terms": [
+                "bounding box",
+                "IoU",
+                "mAP",
+                "confidence threshold"
+              ],
+              "example": "Demo: computing IoU by hand for a predicted versus true box, then reading a detector's mAP from its output file.",
+              "hands_on": "Learners compute IoU for five box pairs, mark which detections count as hits, and set a confidence threshold to remove noise.",
+              "objective": "Learners will be able to explain detection outputs and compute IoU and read mAP correctly.",
+              "outcome": "Learners correctly compute five IoU values and justify one chosen confidence threshold.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Running YOLO-Style Detectors Without Training One",
+              "description": "Learners run a pretrained one-stage detector end to end, from photo to annotated output, and tune thresholds for a customer scenario. The lesson explains at awareness level how YOLO-style and two-stage detectors divide the work, and what each costs in speed and accuracy.",
+              "concepts": [
+                "Pretrained detection inference",
+                "Threshold tuning",
+                "Speed-accuracy trade-off"
+              ],
+              "topics": [
+                "Loading a pretrained YOLO model",
+                "Predicting on photos and drawing boxes",
+                "One-stage versus two-stage families",
+                "Real-time feasibility on CPU versus GPU"
+              ],
+              "terms": [
+                "YOLO",
+                "one-stage detector",
+                "two-stage detector",
+                "inference latency"
+              ],
+              "example": "Demo: a pretrained detector counting items on a shop-shelf photo, with boxes and counts rendered in one cell.",
+              "hands_on": "Learners run the pretrained detector on their own photos, tune the confidence threshold, and record precision behaviour against a hand count.",
+              "objective": "Learners will be able to run pretrained detectors, tune thresholds and state speed-accuracy trade-offs.",
+              "outcome": "Learners produce annotated outputs with a tuned threshold and a written note on feasibility.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Segmentation Awareness: Pixel Masks and What They Cost",
+              "description": "Segmentation answers where, exactly, labelling every pixel. Learners see semantic versus instance segmentation, run a pretrained mask model once, and learn the annotation arithmetic that makes segmentation expensive to train, so they can scope honestly.",
+              "concepts": [
+                "Pixel-wise masks",
+                "Semantic versus instance",
+                "Annotation arithmetic"
+              ],
+              "topics": [
+                "Mask outputs versus bounding boxes",
+                "Where segmentation pays: medical, industrial, background removal",
+                "Annotation cost per image",
+                "Scoping a realistic first milestone for a customer"
+              ],
+              "terms": [
+                "semantic segmentation",
+                "instance segmentation",
+                "mask",
+                "annotation cost"
+              ],
+              "example": "Demo: a pretrained segmentation model outlining products in a photo, with mask overlays rendered inline.",
+              "hands_on": "Learners run the mask model on three images, then annotate one image by hand to feel per-pixel cost directly.",
+              "objective": "Learners will be able to explain segmentation types, run pretrained masks and scope annotation budgets.",
+              "outcome": "Learners deliver a scoping note recommending boxes or masks for two stated scenarios, with cost reasoning.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "OCR and Vision-Language Patterns: Images Meet Text",
+          "hours": 4.5,
+          "description": "Text in images is data waiting to be read, and pretrained vision-language models add description, question answering and search to any pipeline. Learners build an OCR pipeline from image cleanup through recognition with confidences, meet captioning and VQA patterns with their hallucination risks, run CLIP-style text-to-image search, and chain OCR output into an LLM for validated structured extraction.",
+          "understanding": "Learners understand how OCR and vision-language models turn images into text and structured data, and which pattern fits which customer request.",
+          "why_important": "Document-heavy customers, from logistics to finance, buy systems that read and structure their paperwork first.",
+          "terms": [
+            "OCR",
+            "text detection",
+            "image captioning",
+            "visual question answering",
+            "CLIP embedding",
+            "structured extraction"
+          ],
+          "examples": [
+            "An invoice photo OCR'd raw, then again after deskewing, with error counts compared",
+            "A captioning model hallucinating a detail the class catches",
+            "A text query retrieving matching photos from a 500-image library"
+          ],
+          "applications": [
+            "Extracting totals and vendors from invoice photos into a database",
+            "Searching a photo library with natural-language queries"
+          ],
+          "exercises": [
+            "Apply the OCR preprocessing checklist to five difficult scans",
+            "Caption ten images and log every hallucination found",
+            "Build and grade a text-to-image search",
+            "Chain OCR into an LLM with schema validation"
+          ],
+          "prereq_concepts": "Image preprocessing from chapter one and detector awareness from chapter four; prompting from School J helps but is recapped as needed.",
+          "outcomes": [
+            "Build OCR pipelines with cleanup, recognition and confidence tracking",
+            "Apply captioning and VQA patterns with known limits",
+            "Build text-to-image search with CLIP-style embeddings",
+            "Chain OCR and an LLM into validated structured extraction"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "OCR Anatomy: Detection Finds Words, Recognition Reads Them",
+              "description": "Modern OCR splits the job in two: a detection step finds where text lives on the page and a recognition step reads it. Learners see both stages, learn what makes images hard for OCR, and get a checklist of preprocessing fixes for skew, blur and contrast.",
+              "concepts": [
+                "Two-stage OCR",
+                "Image difficulty factors",
+                "Preprocessing fixes"
+              ],
+              "topics": [
+                "Text detection then recognition",
+                "What hurts accuracy: skew, blur, low contrast, handwriting",
+                "Preprocessing checklist before OCR",
+                "Confidence and fallback strategies"
+              ],
+              "terms": [
+                "text detection",
+                "text recognition",
+                "skew correction",
+                "OCR confidence"
+              ],
+              "example": "Demo: the same invoice photo OCR'd raw, then again after deskewing and contrast stretching, with error counts compared.",
+              "hands_on": "Learners apply the preprocessing checklist to five difficult scans and measure word-error improvement after each fix.",
+              "objective": "Learners will be able to explain the two OCR stages and improve results with targeted preprocessing.",
+              "outcome": "Learners show before-and-after OCR accuracy for their five scans with fixes listed.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Running Tesseract and Pretrained OCR on Real Documents",
+              "description": "Learners wire Tesseract and a pretrained OCR library into a pipeline that takes a folder of scans and returns text with confidences. The lesson compares engine behaviour on clean versus messy documents and records honest accuracy per document type.",
+              "concepts": [
+                "OCR engine options",
+                "Confidence tracking",
+                "Document-type awareness"
+              ],
+              "topics": [
+                "Calling Tesseract from Python with pytesseract",
+                "Page segmentation modes and language settings",
+                "Batch processing a folder of scans",
+                "Logging confidences for later review"
+              ],
+              "terms": [
+                "Tesseract",
+                "page segmentation mode",
+                "OCR confidence",
+                "batch processing"
+              ],
+              "example": "Demo: a folder of ten mixed-quality scans processed in one loop, with per-file word counts and confidence logged to a table.",
+              "hands_on": "Learners build the same batch pipeline on a provided set of scans and produce a results table ranked by confidence.",
+              "objective": "Learners will be able to run OCR at batch scale and report quality per document.",
+              "outcome": "Learners deliver a processed folder with a quality table flagging the worst three documents.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Image Captioning and Visual Question Answering Patterns",
+              "description": "Vision-language models describe and answer questions about images, which learners run as black-box patterns: captioning for accessibility and search, VQA for targeted questions. The lesson stresses the failure modes, hallucinated details and confident wrong answers, that an FDE must anticipate.",
+              "concepts": [
+                "Captioning as a service pattern",
+                "VQA as query pattern",
+                "Hallucination risk"
+              ],
+              "topics": [
+                "Running a captioning model on photo sets",
+                "Asking targeted VQA questions with structured prompts",
+                "Detecting hallucination with spot checks",
+                "Fitting captioning into a customer demo"
+              ],
+              "terms": [
+                "image captioning",
+                "visual question answering",
+                "hallucination",
+                "model limits"
+              ],
+              "example": "Demo: a captioning model describing warehouse photos, including one confidently hallucinated detail the class catches.",
+              "hands_on": "Learners caption ten images and verify five claims per caption against the images, logging every hallucination found.",
+              "objective": "Learners will be able to apply captioning and VQA patterns and test their outputs for hallucination.",
+              "outcome": "Learners present a hallucination log with severity ratings for the captioned set.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "CLIP-Style Embeddings: Searching Images with Text",
+              "description": "CLIP-style models embed images and text in the same vector space, so a sentence can retrieve matching photos. Learners encode a photo library and a set of text queries, rank images by similarity, and learn where text search beats and loses to labelled classification.",
+              "concepts": [
+                "Shared embedding space",
+                "Text-to-image retrieval",
+                "Zero-shot classification"
+              ],
+              "topics": [
+                "Encoding images and queries to vectors",
+                "Cosine similarity ranking",
+                "Zero-shot classification with class-name prompts",
+                "When labelled classifiers still win"
+              ],
+              "terms": [
+                "CLIP embedding",
+                "cosine similarity",
+                "zero-shot classification",
+                "retrieval"
+              ],
+              "example": "Demo: typing a warehouse query and retrieving the matching photos from a 500-image library in one cell.",
+              "hands_on": "Learners build a small searchable photo library, run five text queries, and grade the top three results per query.",
+              "objective": "Learners will be able to build text-to-image search with CLIP-style embeddings and assess its quality.",
+              "outcome": "Learners deliver a working search with graded results and a written note on its limits.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Chaining OCR into an LLM for Structured Extraction",
+              "description": "The chapter's patterns chain into a deliverable pattern: OCR reads the image, an LLM turns raw text into structured JSON, and validation rejects malformed output. Learners assemble the chain once and observe where it breaks on messy input.",
+              "concepts": [
+                "Vision-to-structured-data pipeline",
+                "LLM as parser",
+                "Validation gates"
+              ],
+              "topics": [
+                "Feeding OCR text into a prompted LLM call",
+                "Requesting strict JSON with a schema",
+                "Validating and retrying on malformed output",
+                "End-to-end failure log"
+              ],
+              "terms": [
+                "structured extraction",
+                "schema validation",
+                "retry strategy",
+                "pipeline failure"
+              ],
+              "example": "Demo: an invoice photo becoming JSON with vendor, total and date, including one deliberate retry after a malformed response.",
+              "hands_on": "Learners build the OCR-plus-LLM chain on three documents, add validation, and log every retry or failure.",
+              "objective": "Learners will be able to chain OCR and an LLM into validated structured extraction.",
+              "outcome": "Learners deliver three correctly extracted JSON records with a failure log for any rejected outputs.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Shipping a Vision Demo: Fine-Tuning, an API and Ethics",
+          "hours": 4.5,
+          "description": "The specialisation closes by shipping. Learners plan and execute staged fine-tuning for a genuinely custom domain, build the upload-preprocess-predict endpoint customers actually touch, and confront the privacy, consent and bias duties that vision systems carry. The chapter ends with the capstone build: a fine-tuned, privacy-reviewed demo presented as if to a customer.",
+          "understanding": "Learners understand the full path from customer image problem to running demo: adapted model, working API and documented privacy and bias review.",
+          "why_important": "Vision demos are the most requested and most sensitive AI artefacts an FDE ships; doing them responsibly is the job.",
+          "terms": [
+            "discriminative learning rate",
+            "staged plan",
+            "upload endpoint",
+            "preprocessing parity",
+            "data minimization",
+            "bias audit"
+          ],
+          "examples": [
+            "A three-stage fine-tuning plan with metrics reported per stage",
+            "A demo endpoint classifying an upload in under a second",
+            "A people-counting prototype that blurs faces before storage"
+          ],
+          "applications": [
+            "A customer-facing quality-inspection demo",
+            "A privacy-safe people-counting prototype"
+          ],
+          "exercises": [
+            "Write and execute a staged fine-tuning plan with a metrics table",
+            "Build and harden an upload-and-predict endpoint",
+            "Run a privacy and bias review on your own demo"
+          ],
+          "prereq_concepts": "Transfer learning from I1, classifier training from chapter three and endpoint serving from I1 chapter nine.",
+          "outcomes": [
+            "Plan and execute staged fine-tuning on a custom domain",
+            "Serve a vision model through a customer-callable API",
+            "Apply privacy techniques and audit for bias",
+            "Present a complete demo with evidence and honest limits"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Fine-Tuning in Depth: Staged Plans for Custom Domains",
+              "description": "Moving beyond I1's basic recipe, learners plan staged fine-tuning for a genuinely different domain: unfreeze progressively, use discriminative learning rates, and measure each stage. The lesson provides a planning template that turns fine-tuning from folklore into procedure.",
+              "concepts": [
+                "Staged unfreezing plans",
+                "Discriminative learning rates",
+                "Per-stage measurement"
+              ],
+              "topics": [
+                "Writing the fine-tuning plan before starting",
+                "Layer groups and per-group rates",
+                "Measuring head-only, partial and full stages",
+                "Deciding the stopping point with evidence"
+              ],
+              "terms": [
+                "layer group",
+                "discriminative learning rate",
+                "staged plan",
+                "stopping criterion"
+              ],
+              "example": "Demo: a three-stage fine-tuning plan on a niche product-photo domain, with metrics reported after every stage.",
+              "hands_on": "Learners write and execute a staged plan for the capstone domain, logging metrics after each stage in a table.",
+              "objective": "Learners will be able to plan, execute and measure staged fine-tuning for a custom domain.",
+              "outcome": "Learners deliver a stage-by-stage metrics table and a justified final stopping point.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Building the Vision Demo API: Upload, Preprocess, Predict",
+              "description": "Learners build the demo endpoint that customers actually touch: an image upload route that applies training-time preprocessing, runs inference, and returns predictions with confidence and latency. The lesson covers file validation, size limits and the demo-day reliability checklist.",
+              "concepts": [
+                "Upload to inference route",
+                "Preprocessing parity",
+                "Demo reliability"
+              ],
+              "topics": [
+                "Accepting image uploads safely",
+                "Reusing the saved preprocessing bundle",
+                "Returning predictions, confidences and timing",
+                "Testing the endpoint before demo day"
+              ],
+              "terms": [
+                "upload endpoint",
+                "preprocessing parity",
+                "inference latency",
+                "reliability checklist"
+              ],
+              "example": "Demo: the finished endpoint classifying an uploaded photo in under a second, including a graceful rejection of a too-large file.",
+              "hands_on": "Learners build and test their own upload-and-predict endpoint, including edge cases: wrong file type, oversized image and corrupted upload.",
+              "objective": "Learners will be able to build and harden a vision inference endpoint for customer demonstrations.",
+              "outcome": "Learners deliver a tested endpoint with documented edge-case behaviour and measured latency.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Privacy, Consent and Bias in Vision Systems",
+              "description": "Vision systems see people, and that carries duties: learners apply data minimization, face blurring and consent-aware collection to their demo, and run a short bias audit across appearance groups. The lesson frames privacy as design input, not paperwork afterthought.",
+              "concepts": [
+                "Data minimization",
+                "Anonymization techniques",
+                "Bias auditing"
+              ],
+              "topics": [
+                "Collecting images with consent and purpose limits",
+                "Blurring faces and plates before storage",
+                "Testing performance across appearance groups",
+                "Documenting limits honestly in the demo"
+              ],
+              "terms": [
+                "data minimization",
+                "face blurring",
+                "consent",
+                "bias audit"
+              ],
+              "example": "Demo: a people-counting prototype that blurs every face in the frame before any image is stored.",
+              "hands_on": "Learners add anonymization to their demo pipeline and run a short bias check on their classifier's per-group metrics.",
+              "objective": "Learners will be able to apply privacy techniques and audit vision systems for bias.",
+              "outcome": "Learners deliver a demo with anonymization enabled and a short written privacy and bias note.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "The Capstone Vision Demo: Plan, Build and Present",
+              "description": "The course converges on a shipped demo: learners choose a domain, fine-tune a model, wrap it in the API, add the privacy review, and present it as if to a customer. The lesson provides the presentation structure: problem, demo, evidence, limits and next steps.",
+              "concepts": [
+                "Capstone assembly",
+                "Evidence-based presentation",
+                "Honest limits"
+              ],
+              "topics": [
+                "Choosing a domain and success metric",
+                "Assembling pipeline, API and privacy review",
+                "The five-part presentation structure",
+                "Rehearsing the live demo and the failure plan"
+              ],
+              "terms": [
+                "capstone",
+                "success metric",
+                "live demo",
+                "failure plan"
+              ],
+              "example": "Demo: the instructor's model capstone presented live, then dissected against the five-part structure it follows.",
+              "hands_on": "Learners assemble their own capstone demo end to end and deliver a five-minute presentation with a live endpoint.",
+              "objective": "Learners will be able to assemble and present a complete, evidence-backed vision demo.",
+              "outcome": "Learners present the capstone with a live demo, metrics, stated limits and next steps.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
