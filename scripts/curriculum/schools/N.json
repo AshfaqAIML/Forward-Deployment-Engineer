@@ -1,0 +1,37 @@
+{
+  "code": "N",
+  "title": "School N — Testing, Security and Production Operations",
+  "description": "School N turns working software into trustworthy, production-grade systems. Learners build rigorous automated test suites with pytest, extend quality practice across API, integration and end-to-end layers, and learn to evaluate non-deterministic AI systems with golden sets, LLM judges and red-teaming. The school then addresses the security, privacy and compliance duties that come with customer deployments, from OWASP risks and secrets management to PII protection and responsible AI guardrails. Finally, learners operate what they ship: structured logging, metrics, dashboards, alerting, incident response and blameless postmortems. The school runs as a continuous cycle of building, breaking, fixing and observing.",
+  "purpose": "This school exists because customers judge an FDE by whether the delivered system works reliably, safely and observably in production. It converts coding skill into operational trust: tested releases, defensible security and privacy posture, and calm, competent incident handling when things go wrong.",
+  "skills": [
+    "Writing layered test suites with pytest, fixtures and parametrized tests",
+    "Automating API, integration and Playwright end-to-end tests in CI",
+    "Evaluating LLM and RAG systems with golden sets, semantic metrics and judge models",
+    "Red-teaming AI features and maintaining prompt regression suites",
+    "Identifying and mitigating OWASP application and API security risks",
+    "Managing secrets, scanning dependencies and defending against prompt injection",
+    "Detecting, masking and governing personal data with privacy awareness",
+    "Checking AI outputs for bias and documenting systems for transparency",
+    "Instrumenting services with structured logs, RED metrics and actionable alerts",
+    "Debugging production failures and running incidents, postmortems and runbooks"
+  ],
+  "prerequisites": "Learners should have completed the Python programming stream (C1, C2), backend engineering (F2), the AI application courses (J2, K2) and deployment fundamentals (M2, M3). School N assumes learners can already build and deploy a working API-backed application.",
+  "outcomes": [
+    "Design layered test suites that balance unit, integration and end-to-end effort",
+    "Build automated evaluation harnesses for AI systems using golden sets and LLM judges",
+    "Attack their own applications with adversary-style testing and fix what they find",
+    "Protect customer data through secrets management, PII masking and compliance-aware design",
+    "Instrument deployed services with structured logs, RED metrics and actionable alerts",
+    "Diagnose production failures methodically using telemetry, profiling and query plans",
+    "Run incident response and write blameless postmortems with tracked follow-up actions"
+  ],
+  "deliverables": [
+    "A layered pytest suite for a FastAPI application, wired into a CI quality gate",
+    "An AI evaluation harness with a golden set, judge rubric and regression report",
+    "A red-team dossier documenting discovered vulnerabilities and their fixes",
+    "A PII masking pipeline with a privacy and compliance checklist applied to a sample dataset",
+    "An observability dashboard with tuned alerts, uptime checks and a status page for a deployed service",
+    "A service runbook and blameless postmortem produced from a simulated production incident"
+  ],
+  "fde_relationship": "Forward Deployed Engineers ship directly into customer environments they do not control, where a broken release or leaked secret damages both the customer and the firm. This school builds the habits that make on-site delivery credible: proving systems work before handover, handling sensitive data responsibly, and debugging calmly in front of the customer. Testing, evaluation, security and operations are what separate a convincing demo from a dependable product."
+}

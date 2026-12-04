@@ -1,0 +1,35 @@
+{
+  "code": "H",
+  "title": "School H — Mathematics, Statistics and Machine Learning Foundations",
+  "description": "School H turns the mathematics that machine learning rests on into working intuition for engineers, then puts that intuition straight to work. The first course covers just-enough algebra, linear algebra, probability and statistics, taught intuition-first with minimal notation and a constant NumPy bridge. The second course applies the foundation to build, evaluate and tune classical machine learning models with scikit-learn. Every abstract idea is anchored in engineering framing: vectors become customer feature lists, distributions become ticket and delivery data, and metrics become dollars and error rates that customers care about.",
+  "purpose": "Learners cannot debug what they cannot reason about: a loss that will not fall, a model that scores 99 percent and fails in production, or a customer asking why the model is confident. This school supplies the mathematical vocabulary and the modeling discipline that the later AI schools assume, without requiring a university mathematics background.",
+  "skills": [
+    "Reading the mathematical notation used in machine learning documentation",
+    "Reasoning about vectors, matrices, distances and dimensions with NumPy",
+    "Applying probability, expectation and distributions to uncertain business data",
+    "Running an exploratory data analysis and summarizing distributions honestly",
+    "Distinguishing correlation from causation when explaining results to customers",
+    "Building supervised regression and classification models with scikit-learn",
+    "Selecting evaluation metrics that match the business cost of errors",
+    "Diagnosing overfitting, underfitting and data leakage",
+    "Documenting models in model cards for customer handover"
+  ],
+  "prerequisites": "Learners should have completed School C (Python Programming and Software Engineering), particularly course C1. NumPy is introduced from first principles in this school; no university mathematics background is assumed.",
+  "outcomes": [
+    "Explain the mathematics behind vectors, distances, probabilities and distributions in plain engineering language",
+    "Compute with vectors and matrices in NumPy and interpret the results",
+    "Summarize a dataset with descriptive statistics and honest visualizations",
+    "Reason about uncertainty with expectation, distributions and confidence intervals",
+    "Build, evaluate and tune supervised models with scikit-learn pipelines",
+    "Choose metrics that reflect business costs and detect failure modes such as overfitting and data leakage",
+    "Hand over a model with a model card stating its limits and intended use"
+  ],
+  "deliverables": [
+    "A NumPy vector-operations notebook applying dot products and distances to customer feature data",
+    "A Monte Carlo simulation notebook estimating a business outcome under uncertainty",
+    "An exploratory data analysis report on a messy customer dataset",
+    "A leakage-safe, tuned scikit-learn classifier delivered as a documented pipeline",
+    "A model card and evaluation report comparing the final model against a baseline"
+  ],
+  "fde_relationship": "Forward Deployed Engineers sit closest to the customer when machine learning misbehaves, so they need mathematical fluency without being mathematicians. This school gives them the vocabulary to explain why a model errs, the numeracy to sanity-check vendor claims and demos, and the discipline to build trustworthy baselines on site. Every later school in the AI stage, from deep learning to RAG evaluation, assumes the intuitions built here."
+}

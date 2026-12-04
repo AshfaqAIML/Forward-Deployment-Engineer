@@ -1,0 +1,1479 @@
+{
+  "code": "H1",
+  "school": "H",
+  "title": "Mathematics and Statistics for Machine Learning",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course delivers the just-enough mathematics that machine learning actually uses: functions and graphs, linear equations, exponentials and logarithms, vectors and matrices, probability, distributions and statistics. Every topic is taught intuition-first with minimal notation, then bridged directly into NumPy so that symbols become runnable code. Learners finish able to read the mathematics in machine learning documentation, reason about data as geometry, and summarize uncertain business data honestly.",
+  "studies": [
+    "Functions, graphs, linear equations and exponential and logarithmic relationships",
+    "Vectors, dot products, matrices, distances and the geometry of high-dimensional data in NumPy",
+    "Probability, conditional reasoning, Bayes' rule, binomial and normal distributions",
+    "Descriptive statistics, correlation, hypothesis testing intuition and confidence intervals",
+    "Exploratory data analysis workflow, misleading statistics and communicating numbers"
+  ],
+  "why_fde": "An FDE must explain model behavior, challenge shaky numbers and sanity-check demos in front of customers. This course supplies that numeracy: enough mathematics to read documentation, ask sharp questions and never be bluffed by a metric or a chart.",
+  "prerequisites": "Learners should have completed C1 (Python Programming from Beginner to Intermediate); comfort with lists, loops, functions and pip-installed packages is assumed. No university mathematics background is required.",
+  "technologies": [
+    "NumPy",
+    "Matplotlib",
+    "pandas",
+    "Jupyter Notebook",
+    "Python math, random and statistics modules"
+  ],
+  "outcomes": [
+    "Learners can read and interpret the mathematical notation used in machine learning documentation",
+    "Learners can reason about functions, slopes and exponential and logarithmic growth in business data",
+    "Learners can compute dot products, matrix products and distances in NumPy and explain what they mean",
+    "Learners can describe data as points in high-dimensional space and reason about similarity",
+    "Learners can apply probability, Bayes' rule and distributions to uncertain business scenarios",
+    "Learners can run an exploratory data analysis and summarize distributions, correlations and outliers honestly",
+    "Learners can simulate random outcomes and interpret confidence intervals correctly"
+  ],
+  "assignments": [
+    "Vector Geometry with NumPy — build a small library of vector operations and use distances to find a company's most similar customers",
+    "Monte Carlo Delivery Simulator — simulate a delivery operation under randomness to estimate the probability of missing service levels",
+    "EDA Report on a Support Ticket Dataset — profile, plot and summarize a messy dataset and flag three statistics that could mislead a customer"
+  ],
+  "final_assessment": "A timed practical in which learners analyze an unseen dataset, answer probability and statistics questions, and defend their numerical conclusions in writing.",
+  "modules": [
+    {
+      "code": "H1-M01",
+      "title": "Algebra, Functions and Mathematical Thinking",
+      "hours": 7,
+      "description": "This module rebuilds the algebra that machine learning actually uses, taught from intuition rather than drills. Learners cover what functions are and how graphs encode behavior, how linear equations balance and rearrange, why exponential growth and logarithms appear everywhere from loss curves to log transforms, and how to read the sigma-and-subscript notation that documentation assumes.",
+      "purpose": "To give learners the algebraic fluency to read machine learning material without panic, and to treat mathematical notation as executable reasoning.",
+      "concepts_skills": [
+        "Functions as input-output mappings",
+        "Graph reading: slope, intercept and curvature",
+        "Solving and rearranging linear equations",
+        "Exponential growth and decay",
+        "Logarithms as inverse growth",
+        "Reading summation, subscript and Greek-letter notation",
+        "Connecting equations to NumPy expressions"
+      ],
+      "why_important": "Every later machine learning topic, from loss functions to logits, is written in exactly this notation.",
+      "prerequisites": "None within this course; learners arrive from School C with Python fluency but no assumed mathematics background.",
+      "objectives": [
+        "Explain what a function computes and evaluate it at points",
+        "Rearrange and solve linear equations",
+        "Interpret slope, intercept and curvature on graphs",
+        "Predict exponential growth and apply logarithms to compress scales",
+        "Translate common mathematical notation into Python expressions"
+      ],
+      "activities": [
+        "Plotting functions and business data with Matplotlib to connect equations to pictures",
+        "A notation translation drill that turns real equations into NumPy code",
+        "A growth-estimation exercise on realistic business numbers"
+      ],
+      "competencies": [
+        "Can decode unfamiliar mathematical notation on sight",
+        "Can reason about growth rates, scales and doubling times",
+        "Can connect algebraic expressions to runnable Python"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Functions, Graphs and the Numbers Behind Machine Learning",
+          "hours": 3.0,
+          "description": "This chapter treats mathematics as a language for describing relationships: numbers live on scales, functions turn inputs into outputs, and graphs show behavior at a glance. Learners connect each idea to concrete business quantities such as prices, response times and ticket counts before any later abstraction appears.",
+          "understanding": "Learners understand that machine learning models are functions fitted to data, and that a graph describes how outputs respond to inputs.",
+          "why_important": "Functions and graphs are the working vocabulary of every model the programme later teaches.",
+          "terms": [
+            "function",
+            "domain and range",
+            "slope",
+            "intercept",
+            "variable",
+            "continuous quantity",
+            "discrete quantity"
+          ],
+          "examples": [
+            "Pricing as a function from quantity to revenue",
+            "A response-time distribution drawn as a curve",
+            "Step functions for support-tier thresholds"
+          ],
+          "applications": [
+            "Describing a pricing rule precisely before coding it",
+            "Reading a latency curve on an operations dashboard"
+          ],
+          "exercises": [
+            "Evaluate and sketch functions by hand, then verify with Matplotlib",
+            "Classify business quantities as discrete or continuous",
+            "Match written descriptions of behavior to their graphs"
+          ],
+          "prereq_concepts": "Arithmetic, percentages and basic coordinate plotting; no prior algebra course is assumed.",
+          "outcomes": [
+            "Explain a function in input-output terms",
+            "Sketch and interpret linear and curved graphs",
+            "Classify variables as discrete or continuous",
+            "Translate a business rule into a function"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Machine Learning Needs Mathematics: An Engineer's View",
+              "description": "Learners see exactly which mathematics machine learning uses and, just as importantly, which it does not. The lesson maps the course ahead onto a realistic customer project, showing where functions, vectors and probabilities earn their keep in practice.",
+              "concepts": [
+                "The mathematical core of machine learning",
+                "Intuition-first learning strategy",
+                "Mapping mathematics onto an FDE project"
+              ],
+              "topics": [
+                "Where mathematics appears in a machine learning project",
+                "What this course deliberately leaves out",
+                "How an FDE uses mathematics in front of customers",
+                "A guided tour of the course roadmap"
+              ],
+              "terms": [
+                "model",
+                "feature",
+                "loss",
+                "intuition-first learning"
+              ],
+              "example": "Demo: predicting monthly support ticket volume with a tiny linear model sketched on a whiteboard, then reproduced in three lines of Python.",
+              "hands_on": "Learners sketch by hand the relationship between price and demand for a fictional customer, then label inputs, outputs and unknowns.",
+              "objective": "Learners will be able to describe which mathematical ideas machine learning relies on and why each appears in this course.",
+              "outcome": "Learners name the four mathematical pillars of the course and give one business example of each.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "How Numbers Behave: Scales, Ranges and Precision",
+              "description": "Numbers carry meaning only in context, and machine learning multiplies the ways numbers can mislead. This lesson works through number lines, ranges, units and precision, and shows why a model's floating-point output must be rounded and interpreted with care.",
+              "concepts": [
+                "Number lines and ranges",
+                "Discrete versus continuous quantities",
+                "Floating-point precision and rounding"
+              ],
+              "topics": [
+                "Reading number lines and intervals",
+                "Units, magnitudes and order-of-magnitude sense",
+                "Where floats lose precision in Python",
+                "Rounding and presenting numeric results honestly"
+              ],
+              "terms": [
+                "number line",
+                "range",
+                "magnitude",
+                "floating-point precision"
+              ],
+              "example": "Demo: a Python snippet where adding 0.1 three times does not equal 0.3, plus a rounding bug that overcharged a customer by one cent.",
+              "hands_on": "Learners sort a sheet of messy business quantities into discrete, continuous and categorical, then flag the floating-point traps in a provided snippet.",
+              "objective": "Learners will be able to classify numbers by type and scale and predict where floating-point arithmetic will surprise them.",
+              "outcome": "Learners deliver a corrected, properly rounded numeric report from a deliberately buggy draft.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Functions as Input-Output Machines and Reading Their Graphs",
+              "description": "A function is a machine that turns inputs into outputs, and its graph tells you its behavior before you read a single equation. Learners practice reading slopes, intercepts and shapes, then implement functions in Python to see descriptions become code.",
+              "concepts": [
+                "Functions as mappings",
+                "Domain and range",
+                "Reading slopes and shapes from graphs"
+              ],
+              "topics": [
+                "Function notation without fear: f(x) and y",
+                "Domain, range and impossible inputs",
+                "Slope as rate of change",
+                "Sketching behavior from a verbal description"
+              ],
+              "terms": [
+                "function",
+                "input",
+                "domain and range",
+                "slope"
+              ],
+              "example": "Demo: plotting a support-tier pricing function and reading off where each tier begins from the graph alone.",
+              "hands_on": "Learners implement three described business rules as Python functions and plot each with Matplotlib to verify the shape.",
+              "objective": "Learners will be able to translate between verbal descriptions, graphs and function definitions.",
+              "outcome": "Learners hand in a one-page graph dictionary with matching equations and plain-English descriptions.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Linear Equations, Exponential Growth, Logarithms and Reading Notation",
+          "hours": 4.0,
+          "description": "Linear relationships are the workhorses of machine learning, exponential growth is the shape of its errors, and logarithms compress both. This chapter makes learners fluent in solving linear equations, estimating growth, applying logarithms to skewed data, and decoding the sigma-and-subscript notation that machine learning texts assume.",
+          "understanding": "Learners understand why linear models are the first tool to try, why exponential and logarithmic curves dominate machine learning mathematics, and how to read formal notation as easily as Python.",
+          "why_important": "Loss surfaces, learning rates and probability ratios are all exponentials and logarithms in disguise.",
+          "terms": [
+            "linear equation",
+            "slope-intercept form",
+            "exponential growth",
+            "logarithm",
+            "log scale",
+            "summation notation",
+            "subscript indexing"
+          ],
+          "examples": [
+            "Predicting revenue from lead count with a linear equation",
+            "Doubling times for a viral support backlog",
+            "Reading a log-scaled error chart"
+          ],
+          "applications": [
+            "Estimating cost curves for customer capacity planning",
+            "Interpreting log-transformed skewed data such as transaction amounts"
+          ],
+          "exercises": [
+            "Rearranging linear equations with balance-scale reasoning",
+            "Estimating doubling times without a calculator",
+            "A notation decoding worksheet using real ML equations"
+          ],
+          "prereq_concepts": "Functions, graphs and number scales from the previous chapter of this module.",
+          "outcomes": [
+            "Solve and rearrange linear equations confidently",
+            "Estimate exponential growth and doubling times",
+            "Apply logarithms to compress skewed scales",
+            "Decode summation, subscript and Greek-letter notation"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Solving Linear Equations with Balance-Scale Reasoning",
+              "description": "Linear equations state that two sides balance, and solving them is bookkeeping that keeps the balance intact. Learners rearrange realistic formulas such as break-even calculations and prepare for the slope-intercept form that every regression model uses.",
+              "concepts": [
+                "Equations as balances",
+                "Rearranging terms",
+                "Slope-intercept form"
+              ],
+              "topics": [
+                "The balance metaphor for equations",
+                "Solving for an unknown step by step",
+                "Rearranging formulas for the quantity you need",
+                "Systems of two linear equations by substitution"
+              ],
+              "terms": [
+                "equation",
+                "unknown",
+                "slope-intercept form",
+                "system of equations"
+              ],
+              "example": "Demo: computing the break-even number of support seats for a customer deployment, then validating the algebra in Python.",
+              "hands_on": "Learners solve a worksheet of business formulas with a Python check cell after each solution.",
+              "objective": "Learners will be able to rearrange and solve linear equations and verify the solutions computationally.",
+              "outcome": "Learners correctly solve eight of ten mixed linear equations and verify each with Python.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Exponential Growth and Decay: Doubling, Halving and e",
+              "description": "Exponential change feels unintuitive: small percentages compound into shockingly large numbers. This lesson builds the doubling-time intuition engineers need for growth, decay and, later, the exponential curves inside loss functions and sigmoids.",
+              "concepts": [
+                "Exponential growth and decay",
+                "Doubling time",
+                "The number e"
+              ],
+              "topics": [
+                "Growth proportional to current size",
+                "Rule-of-72 doubling estimates",
+                "The number e and continuous compounding",
+                "Where exponentials appear in machine learning"
+              ],
+              "terms": [
+                "exponential growth",
+                "doubling time",
+                "decay rate",
+                "Euler's number"
+              ],
+              "example": "Demo: plotting a ticket backlog that doubles weekly against a linear recovery plan and finding the crossover day.",
+              "hands_on": "Learners use Python to project three growth scenarios and mark the doubling times on the plot.",
+              "objective": "Learners will be able to estimate exponential growth with rules of thumb and verify the estimate in code.",
+              "outcome": "Learners produce a one-slide growth briefing with correctly marked doubling times.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Logarithms as Inverse Growth and Honest Compression",
+              "description": "Logarithms undo exponentials and, along the way, turn enormous ranges into readable scales. Learners convert between exponential and logarithmic statements, read log-scale charts correctly, and learn when a log transform rescues skewed data such as transaction amounts.",
+              "concepts": [
+                "Logarithms as inverse exponentials",
+                "Log scales",
+                "Log transforms for skewed data"
+              ],
+              "topics": [
+                "Converting between exponential and log statements",
+                "Reading log-scale axes without being fooled",
+                "Compressing skewed distributions with log transforms",
+                "Orders of magnitude and quick magnitude sense"
+              ],
+              "terms": [
+                "logarithm",
+                "log scale",
+                "order of magnitude",
+                "log transform"
+              ],
+              "example": "Demo: a payment-amount histogram that is unreadable until a log transform reveals its structure.",
+              "hands_on": "Learners apply NumPy log transforms to a skewed revenue dataset and re-plot it before and after.",
+              "objective": "Learners will be able to convert logarithmic statements, read log axes and apply log transforms appropriately.",
+              "outcome": "Learners deliver a before-and-after plot pair with a written note on what the transform revealed.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Reading Mathematical Notation Like a Programmer",
+              "description": "Machine learning documentation writes sums as sigmas and rows as subscripts, which looks foreign until mapped to Python loops and indices. This lesson builds a translation habit: every symbol becomes a loop, an index or an array operation the learner already knows.",
+              "concepts": [
+                "Summation and product notation",
+                "Subscripts and indices",
+                "Greek letters in machine learning"
+              ],
+              "topics": [
+                "Sigma notation as a for loop",
+                "Subscripts as list indices",
+                "Greek letters cheat sheet: theta, mu, sigma",
+                "Decoding a real equation from scikit-learn documentation"
+              ],
+              "terms": [
+                "summation notation",
+                "subscript",
+                "theta",
+                "vector notation"
+              ],
+              "example": "Demo: translating the mean formula from sigma notation into a NumPy one-liner and checking it matches numpy.mean.",
+              "hands_on": "Learners decode five real equations from documentation into Python and confirm both versions agree.",
+              "objective": "Learners will be able to translate standard mathematical notation into equivalent Python or NumPy expressions.",
+              "outcome": "Learners complete a notation translation sheet with five equations rendered correctly in code.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "H1-M02",
+      "title": "Linear Algebra Essentials: Vectors and Matrices",
+      "hours": 8,
+      "description": "This module teaches linear algebra as the geometry of data: customers become points in feature space, similarity becomes distance and dot products, and models become matrix operations. Learners build each idea numerically first, picture it geometrically second, and express it in NumPy third, finishing with the array fluency that the whole AI stage depends on.",
+      "purpose": "To make vectors and matrices feel like concrete tools for data rather than abstract objects, and to make NumPy array reasoning automatic.",
+      "concepts_skills": [
+        "Vectors as feature lists",
+        "Vector addition and scaling",
+        "Dot products and similarity",
+        "Matrices as data tables and transformations",
+        "Matrix multiplication intuition",
+        "Norms and distance metrics",
+        "High-dimensional thinking",
+        "NumPy arrays, broadcasting and vectorization"
+      ],
+      "why_important": "Nearly every model in this programme, from k-nearest neighbors to neural networks, computes distances and matrix products under the hood.",
+      "prerequisites": "H1-M01 provides helpful notation habits; no separate mathematics prerequisite is required.",
+      "objectives": [
+        "Represent data rows and features as vectors",
+        "Compute and interpret dot products",
+        "Multiply matrices with correct shape reasoning",
+        "Choose and compute distance metrics",
+        "Reason about high-dimensional spaces without pictures",
+        "Perform vector and matrix computation in NumPy"
+      ],
+      "activities": [
+        "A NumPy warm-up lab covering array creation, shapes and element-wise operations",
+        "A similarity lab that finds the closest customers to a target profile",
+        "A shape-diagnostics exercise predicting and fixing matrix-multiplication errors"
+      ],
+      "competencies": [
+        "Fluent NumPy array reasoning",
+        "Can explain similarity with dot products and distances",
+        "Can debug shape errors in matrix code"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Vectors and Dot Products: Data Points in Space",
+          "hours": 3.0,
+          "description": "This chapter introduces the vector as the single most useful object in applied machine learning: an ordered list of numbers describing one customer, one ticket or one image. Learners add and scale vectors geometrically, then use the dot product to measure agreement, alignment and similarity between records.",
+          "understanding": "Learners understand that a data row is a point in space, that vector arithmetic moves positions and directions, and that the dot product measures alignment between two records.",
+          "why_important": "Similarity search, recommendations and nearest-neighbor models are all dot products and distances at heart.",
+          "terms": [
+            "vector",
+            "magnitude",
+            "dot product",
+            "cosine similarity",
+            "feature space",
+            "scalar"
+          ],
+          "examples": [
+            "A customer profile as a vector of spend, tickets and tenure",
+            "Comparing two support tickets with a dot product",
+            "Scaling a feature vector so two profiles compare fairly"
+          ],
+          "applications": [
+            "Finding similar customers for a recommendation email",
+            "Measuring alignment between product usage patterns"
+          ],
+          "exercises": [
+            "Computing dot products by hand for two-dimensional vectors, then in NumPy",
+            "Predicting the sign of a dot product from direction sketches",
+            "Ranking five customers by similarity to a target profile"
+          ],
+          "prereq_concepts": "Number scales and basic graph reading from the first module of this course.",
+          "outcomes": [
+            "Represent records as vectors in NumPy",
+            "Add and scale vectors and explain the geometry",
+            "Compute and interpret dot products and cosine similarity"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "A Customer Is a Vector: From Data Rows to Points in Space",
+              "description": "Every record in a dataset can be read as a list of numbers, and that list is a point in space. Learners build this bridge explicitly, drawing small vectors by hand and locating their own datasets inside coordinate systems.",
+              "concepts": [
+                "Vectors as ordered lists",
+                "Feature space",
+                "Points and arrows"
+              ],
+              "topics": [
+                "From spreadsheet row to vector",
+                "Two- and three-dimensional intuition",
+                "What high dimensions feel like",
+                "Features as axes in space"
+              ],
+              "terms": [
+                "vector",
+                "feature space",
+                "dimension",
+                "component"
+              ],
+              "example": "Demo: converting three customer rows from a pandas DataFrame into NumPy arrays and plotting two chosen features.",
+              "hands_on": "Learners represent themselves as a five-feature vector and plot the cohort as points on shared axes.",
+              "objective": "Learners will be able to translate data rows into vectors and describe where those vectors live in space.",
+              "outcome": "Learners sketch and label a correct feature-space plot for a small five-column dataset.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Adding and Scaling Vectors: Movement in Feature Space",
+              "description": "Vector addition walks from one point to another; scaling stretches or shrinks a direction. This lesson makes both operations physical with walks and arrows, then maps them onto the NumPy arithmetic that behaves element by element.",
+              "concepts": [
+                "Vector addition",
+                "Scalar multiplication",
+                "Element-wise NumPy operations"
+              ],
+              "topics": [
+                "Head-to-tail addition pictures",
+                "Scaling as stretching and flipping",
+                "Addition and scaling in NumPy",
+                "Why mean-centering is vector subtraction"
+              ],
+              "terms": [
+                "vector addition",
+                "scalar multiplication",
+                "element-wise operation",
+                "centering"
+              ],
+              "example": "Demo: computing an average customer by adding ten profile vectors and dividing by ten in NumPy.",
+              "hands_on": "Learners compute average and difference vectors for two customer segments and interpret the direction between them.",
+              "objective": "Learners will be able to add, subtract and scale vectors in NumPy and describe the geometric effect.",
+              "outcome": "Learners produce a segment-comparison plot showing two averages and the difference vector between them.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "The Dot Product: Measuring Agreement Between Two Records",
+              "description": "The dot product multiplies two vectors into one number that grows when the vectors point the same way. Learners compute it by hand and with NumPy, meet cosine similarity as its scale-free cousin, and use both to rank similar records.",
+              "concepts": [
+                "Dot product",
+                "Cosine similarity",
+                "Similarity ranking"
+              ],
+              "topics": [
+                "Computing the dot product step by step",
+                "Direction versus magnitude",
+                "Cosine similarity for fair comparison",
+                "Ranking records by similarity"
+              ],
+              "terms": [
+                "dot product",
+                "cosine similarity",
+                "alignment",
+                "similarity score"
+              ],
+              "example": "Demo: ranking five support tickets against a new ticket by cosine similarity of word-count vectors.",
+              "hands_on": "Learners implement dot and cosine similarity as plain Python loops, then verify both against NumPy on real rows.",
+              "objective": "Learners will be able to compute dot products and cosine similarities and use them to rank similar records.",
+              "outcome": "Learners deliver a top-five most-similar list for a target ticket, with scores computed two independent ways.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Matrices and Matrix Multiplication Without the Mystery",
+          "hours": 3.0,
+          "description": "A matrix is a grid of numbers: a table of customers, an image, or a machine that transforms vectors. This chapter demystifies matrix multiplication as repeated dot products, drills the shape rules that make or break NumPy code, and builds the dimension intuition that machine learning requires.",
+          "understanding": "Learners understand matrices both as data tables and as transformations, see matrix multiplication as dot products between rows and columns, and can reason about data in dimensions beyond drawing.",
+          "why_important": "Batch predictions, neural network layers and embeddings are all matrix products; shape fluency prevents a whole class of bugs.",
+          "terms": [
+            "matrix",
+            "row and column",
+            "matrix multiplication",
+            "shape",
+            "transpose",
+            "high-dimensional space",
+            "curse of dimensionality"
+          ],
+          "examples": [
+            "A customer-by-feature table read as a matrix",
+            "Predicting for all customers at once with one matrix product",
+            "Distances behaving strangely in 100 dimensions"
+          ],
+          "applications": [
+            "Batch-scoring every lead in one NumPy expression",
+            "Reasoning about the embedding spaces used in later AI work"
+          ],
+          "exercises": [
+            "Predicting output shapes before running NumPy code",
+            "Hand-computing a 2x2 matrix product",
+            "Fixing three deliberately broken shape errors"
+          ],
+          "prereq_concepts": "Vectors and dot products from the previous chapter of this module.",
+          "outcomes": [
+            "Explain a matrix as table and as transformation",
+            "Multiply matrices by hand and in NumPy",
+            "Predict and debug matrix shapes",
+            "Reason qualitatively about high-dimensional data"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Matrices as Data Tables and as Transformation Machines",
+              "description": "The same grid of numbers can be read as a dataset or as a machine that stretches and rotates space. Learners practice switching between both readings, because machine learning code constantly uses each in turn.",
+              "concepts": [
+                "Matrices as data tables",
+                "Matrices as transformations",
+                "Rows, columns and transpose"
+              ],
+              "topics": [
+                "Reading a matrix by row and by column",
+                "The transpose as a flip of perspective",
+                "Matrices that scale and rotate the plane",
+                "When each reading is the useful one"
+              ],
+              "terms": [
+                "matrix",
+                "transpose",
+                "transformation",
+                "row vector"
+              ],
+              "example": "Demo: applying a stretch matrix to a set of customer points and watching the scatter plot move.",
+              "hands_on": "Learners transpose a small sales matrix in NumPy and explain what each orientation is convenient for.",
+              "objective": "Learners will be able to interpret a matrix as data or as a transformation and transpose it as needed.",
+              "outcome": "Learners correctly re-label a given matrix under both readings in a short written exercise.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Matrix Multiplication as Repeated Dot Products",
+              "description": "Multiplying matrices looks like arbitrary bookkeeping until you see it as one dot product per row-and-column pair. Learners compute small products by hand, state the inner-dimension shape rule, and predict output shapes before running any code.",
+              "concepts": [
+                "Row-by-column dot products",
+                "Shape compatibility",
+                "Non-commutativity"
+              ],
+              "topics": [
+                "The multiplication recipe as dot products",
+                "Inner dimensions must match",
+                "Order matters: AB is not BA",
+                "Batch predictions as a matrix product"
+              ],
+              "terms": [
+                "matrix product",
+                "inner dimension",
+                "batch prediction",
+                "identity matrix"
+              ],
+              "example": "Demo: scoring an entire lead table with one matrix multiplication and checking that row-by-row predictions agree.",
+              "hands_on": "Learners hand-compute a 2x2 by 2x2 product, then reproduce and extend it in NumPy for 200 rows.",
+              "objective": "Learners will be able to compute small matrix products by hand and predict valid multiplication shapes.",
+              "outcome": "Learners correctly predict nine of ten attempted product shapes on a shape-quiz worksheet.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Thinking in Dimensions: When Space Stops Being Drawable",
+              "description": "Machine learning data often has fifty or a thousand dimensions, where pictures fail and intuition must be rebuilt carefully. Learners explore how distance and density behave in high dimensions and learn disciplined ways to reason there anyway.",
+              "concepts": [
+                "High-dimensional spaces",
+                "Curse of dimensionality",
+                "Distance concentration"
+              ],
+              "topics": [
+                "Why 3D intuition misleads in 100D",
+                "Distances crowding together in high dimensions",
+                "Sparse data and empty space",
+                "Practical habits for high-dimensional reasoning"
+              ],
+              "terms": [
+                "high-dimensional space",
+                "curse of dimensionality",
+                "distance concentration",
+                "sparsity"
+              ],
+              "example": "Demo: measuring nearest- and farthest-neighbor distances in random data as dimensions climb from 2 to 500.",
+              "hands_on": "Learners run the dimension experiment themselves and chart how the nearest-to-farthest ratio shrinks as dimensions grow.",
+              "objective": "Learners will be able to explain how high dimensions distort distance and adjust their expectations for models accordingly.",
+              "outcome": "Learners write a three-sentence warning note on high-dimensional distance for a fictional project team.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Norms, Distances and the NumPy Bridge to Real Data",
+          "hours": 2.0,
+          "description": "This chapter closes the linear algebra module with the two tools learners will use daily: length measured by norms, and the distance between records that powers similarity search. Every concept is then exercised on a real dataset through NumPy, completing the bridge from geometry to code.",
+          "understanding": "Learners understand norms as generalized lengths, know which distance metric fits which business question, and can compute both fluently with NumPy on real arrays.",
+          "why_important": "k-nearest neighbors, k-means and every recommendation routine run on distances computed exactly this way.",
+          "terms": [
+            "Euclidean norm",
+            "Manhattan distance",
+            "L1 and L2 norms",
+            "distance metric",
+            "broadcasting",
+            "vectorization"
+          ],
+          "examples": [
+            "Choosing between Euclidean and Manhattan distance for delivery routing",
+            "A vectorized nearest-neighbor search over 10,000 customers",
+            "Normalizing features so distances treat them fairly"
+          ],
+          "applications": [
+            "Anomaly detection by distance from the normal profile",
+            "Customer look-alike segments for marketing"
+          ],
+          "exercises": [
+            "Computing norms and distances by hand, then in NumPy",
+            "Speeding up a Python loop with vectorized NumPy code",
+            "Selecting a distance metric for three given business scenarios"
+          ],
+          "prereq_concepts": "Vectors, dot products and matrices from the earlier chapters of this module.",
+          "outcomes": [
+            "Compute L1 and L2 norms and distances in NumPy",
+            "Choose a distance metric for a stated problem",
+            "Replace slow loops with vectorized NumPy operations"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Measuring Length: Norms and the Distance Between Records",
+              "description": "Length generalizes from a line to any dimension as the norm, and the gap between two records is the norm of their difference. Learners meet the Euclidean and Manhattan variants and discuss when each one fits real business data.",
+              "concepts": [
+                "Vector norms",
+                "Euclidean and Manhattan distance",
+                "Distance as a norm of difference"
+              ],
+              "topics": [
+                "The Euclidean norm from Pythagoras",
+                "Manhattan distance and grid-like worlds",
+                "Distance between two customer vectors",
+                "Choosing between the two metrics"
+              ],
+              "terms": [
+                "Euclidean norm",
+                "Manhattan distance",
+                "L1 norm",
+                "L2 norm"
+              ],
+              "example": "Demo: comparing two customers with both metrics in NumPy and discussing how each changes the ranking.",
+              "hands_on": "Learners compute both distances for five record pairs by hand and verify with a short NumPy check.",
+              "objective": "Learners will be able to compute and interpret L1 and L2 distances between data records.",
+              "outcome": "Learners produce a distance table for five record pairs with both metrics correctly computed.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Fair Distances: Scaling Features Before Comparing",
+              "description": "Distance is unfair when one loud feature drowns out the rest: revenue in dollars swamps tenure in years. This lesson shows how feature scaling restores fair comparisons and previews why the pipelines of the next course expect scaled inputs.",
+              "concepts": [
+                "Feature scaling",
+                "Min-max normalization",
+                "Standardization"
+              ],
+              "topics": [
+                "Why unscaled features distort distances",
+                "Min-max scaling to a fixed range",
+                "Standardization to zero mean and unit variance",
+                "Which features to scale and when"
+              ],
+              "terms": [
+                "feature scaling",
+                "min-max normalization",
+                "standardization",
+                "range"
+              ],
+              "example": "Demo: a nearest-customer search that flips its answer entirely after revenue is scaled to match tenure.",
+              "hands_on": "Learners apply both scaling methods to a mixed-unit customer dataset and rerun the nearest-customer search.",
+              "objective": "Learners will be able to diagnose scale-dominated distances and apply appropriate feature scaling.",
+              "outcome": "Learners deliver before-and-after nearest-neighbor rankings with a justification of the scaling choice.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "The NumPy Bridge: Vectorized Mathematics on Real Arrays",
+              "description": "This lesson turns the module's geometry into NumPy muscle memory: array creation, shape checks, broadcasting and vectorized distance computation over whole datasets. Learners leave able to express mathematical ideas as fast array code instead of loops.",
+              "concepts": [
+                "NumPy arrays and dtypes",
+                "Broadcasting",
+                "Vectorization"
+              ],
+              "topics": [
+                "Creating and reshaping arrays",
+                "Broadcasting rules with a scalar and a vector",
+                "Vectorized norms and distance matrices",
+                "Timing loops against vectorized code"
+              ],
+              "terms": [
+                "broadcasting",
+                "vectorization",
+                "dtype",
+                "axis"
+              ],
+              "example": "Demo: computing the full distance matrix from 500 customers to one target in a single broadcast expression.",
+              "hands_on": "Learners rewrite a slow loop-based nearest-neighbor search in vectorized NumPy and benchmark the speedup.",
+              "objective": "Learners will be able to express vector and matrix mathematics as vectorized NumPy operations.",
+              "outcome": "Learners submit a vectorized function that passes correctness tests and runs at least ten times faster than the loop version.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "H1-M03",
+      "title": "Probability, Randomness and Distributions",
+      "hours": 7,
+      "description": "This module builds probability as a tool for making decisions under uncertainty. Learners develop long-run frequency intuition, learn to update beliefs with conditional probability and Bayes' rule, model counts with the binomial distribution and noise with the normal distribution, and practice sampling and Monte Carlo simulation with NumPy to answer questions that algebra cannot.",
+      "purpose": "To equip learners to reason about uncertainty, update beliefs with evidence, and simulate random business processes rather than guess about them.",
+      "concepts_skills": [
+        "Probability as long-run frequency",
+        "Probability rules and independence",
+        "Conditional probability",
+        "Bayes' rule",
+        "Random variables and expectation",
+        "Binomial and normal distributions",
+        "Sampling variability",
+        "Monte Carlo simulation"
+      ],
+      "why_important": "Every model output is a probability, every dataset is a sample, and every customer question is really a question about uncertainty.",
+      "prerequisites": "None within this course; percentages and the algebra of H1-M01 are sufficient preparation.",
+      "objectives": [
+        "Estimate and interpret probabilities",
+        "Apply conditional probability and Bayes' rule to evidence",
+        "Compute and interpret expected values",
+        "Model counts with the binomial distribution",
+        "Apply the normal distribution and its rule of thumb",
+        "Simulate random processes with NumPy"
+      ],
+      "activities": [
+        "A coin-and-dice simulation lab that replaces intuition with measurement",
+        "A Bayes' rule worksheet built around a real screening scenario",
+        "A Monte Carlo project simulating a delivery operation"
+      ],
+      "competencies": [
+        "Can reason with probabilities without falling for common fallacies",
+        "Can apply Bayes' rule to update a belief from evidence",
+        "Can build a Monte Carlo simulation in NumPy"
+      ],
+      "chapters": [
+        {
+          "n": 6,
+          "title": "Probability Intuition, Conditional Reasoning and Bayes' Rule",
+          "hours": 3.0,
+          "description": "This chapter grounds probability in frequencies you can count, then extends it to updating beliefs with evidence. Learners meet independence, the multiplication rule, conditional probability and Bayes' rule through spam filters and screening tests, and learn to spot the fallacies that mislead teams.",
+          "understanding": "Learners understand probability as long-run frequency, see conditional probability as restricted counting, and can apply Bayes' rule whenever new evidence should change a belief.",
+          "why_important": "Machine learning classifiers output conditional probabilities, and misunderstanding them leads to wrong product decisions.",
+          "terms": [
+            "probability",
+            "independence",
+            "conditional probability",
+            "prior",
+            "posterior",
+            "base rate",
+            "Bayes' rule"
+          ],
+          "examples": [
+            "A spam filter's probability table built from counts",
+            "A screening test for a rare condition with surprising results",
+            "The gambler's fallacy applied to a coin streak"
+          ],
+          "applications": [
+            "Interpreting a churn-risk score for a customer",
+            "Explaining why a high-accuracy test still produces false alarms"
+          ],
+          "exercises": [
+            "Estimating probabilities from a simulated frequency table",
+            "Working a two-way probability table by hand",
+            "Applying Bayes' rule to a rare-disease scenario"
+          ],
+          "prereq_concepts": "Percentages, fractions and comfort with word problems from the first module of this course.",
+          "outcomes": [
+            "Estimate probabilities as frequencies",
+            "Apply independence and the multiplication rule",
+            "Apply Bayes' rule to update a prior belief"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Probability as Long-Run Frequency: From Coin Flips to Ticket Escalations",
+              "description": "Probability becomes trustworthy when treated as the share of outcomes over many repeats rather than a vague feeling. Learners estimate chances from data, run frequency simulations to check their intuition, and learn the vocabulary of events.",
+              "concepts": [
+                "Frequency interpretation",
+                "Events and sample spaces",
+                "Simulation as verification"
+              ],
+              "topics": [
+                "Counting outcomes and sample spaces",
+                "The law of large numbers in action",
+                "Events, complements and the addition rule",
+                "When intuition about chance fails"
+              ],
+              "terms": [
+                "sample space",
+                "event",
+                "long-run frequency",
+                "complement"
+              ],
+              "example": "Demo: simulating 10,000 ticket escalations to show the empirical rate settling onto the true chance.",
+              "hands_on": "Learners write a NumPy simulation of a 70 percent chance event and chart the running frequency against the true value.",
+              "objective": "Learners will be able to estimate probabilities from frequencies and verify the estimates by simulation.",
+              "outcome": "Learners produce a convergence plot with a correct written interpretation of the law of large numbers.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Conditional Probability: Updating Beliefs When Evidence Arrives",
+              "description": "Real business questions are conditional: what is the chance of churn given that the customer stopped logging in? Learners restrict sample spaces, read two-way tables, and separate the probability of A given B from the probability of B given A, a confusion that causes real damage.",
+              "concepts": [
+                "Conditional probability",
+                "Two-way tables",
+                "The direction of conditioning"
+              ],
+              "topics": [
+                "Restricting the sample space with given",
+                "Reading probabilities from two-way tables",
+                "The multiplication rule for joint events",
+                "Reversing the condition and why it matters"
+              ],
+              "terms": [
+                "conditional probability",
+                "joint probability",
+                "two-way table",
+                "conditioning"
+              ],
+              "example": "Demo: filling a two-way table of logins versus churn from a sample dataset and reading the conditional rates.",
+              "hands_on": "Learners compute conditional churn rates from a provided two-way table and interpret one direction-reversal trap aloud.",
+              "objective": "Learners will be able to compute conditional probabilities from tables and explain the direction of conditioning.",
+              "outcome": "Learners correctly answer a table-based worksheet that includes one direction-reversal question.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Bayes' Rule in Practice: Screening Tests, Spam and Base Rates",
+              "description": "Bayes' rule turns a test's stated accuracy into the chance that a positive result is real, and base rates dominate the answer. Learners work the arithmetic, translate it into plain language for customers, and apply it to interpreting model predictions.",
+              "concepts": [
+                "Bayes' rule",
+                "Prior and posterior",
+                "Base rate neglect"
+              ],
+              "topics": [
+                "From prior to posterior with evidence",
+                "Why rare things cause most false alarms",
+                "Explaining Bayes in customer language",
+                "Bayes and spam filtering decisions"
+              ],
+              "terms": [
+                "Bayes' rule",
+                "prior probability",
+                "posterior probability",
+                "base rate"
+              ],
+              "example": "Demo: a 99 percent accurate screening test for a condition affecting 1 in 1,000 returns a positive, and the class computes the real chance of disease.",
+              "hands_on": "Learners build the same calculation in Python for three prevalence levels and summarize each result in one customer-facing sentence.",
+              "objective": "Learners will be able to apply Bayes' rule to update probabilities and explain the result without jargon.",
+              "outcome": "Learners correctly solve three Bayes scenarios and write plain-language summaries of each.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Random Variables, Distributions and Simulation with NumPy",
+          "hours": 4.0,
+          "description": "This chapter turns randomness into variables we can compute with. Learners define random variables, compute expectation and variance as business quantities, model counts with the binomial distribution, meet the normal curve and its 68-95-99.7 rule, and run Monte Carlo simulations to answer questions that resist exact calculation.",
+          "understanding": "Learners understand random variables as numbered outcomes, know what expectation and variance promise and hide, recognize binomial and normal shapes in data, and simulate to estimate quantities that resist exact calculation.",
+          "why_important": "Noise in production data is normal or binomial more often than teams expect, and simulation is the engineer's honest answer to uncertainty.",
+          "terms": [
+            "random variable",
+            "expected value",
+            "variance",
+            "binomial distribution",
+            "normal distribution",
+            "Monte Carlo simulation",
+            "sampling variability"
+          ],
+          "examples": [
+            "Expected revenue from a renewal campaign",
+            "Ticket counts per hour modeled as binomial",
+            "Delivery times shaped like a normal curve"
+          ],
+          "applications": [
+            "Estimating service-level risk with Monte Carlo",
+            "Setting alert thresholds from distribution reasoning"
+          ],
+          "exercises": [
+            "Computing expectations from payoff tables",
+            "Applying the 68-95-99.7 rule to SLA thresholds",
+            "Simulating a week of operations and summarizing outcomes"
+          ],
+          "prereq_concepts": "Probability as frequency and conditional reasoning from the previous chapter of this module.",
+          "outcomes": [
+            "Compute and interpret expected values",
+            "Recognize and apply binomial and normal models",
+            "Simulate random processes and summarize the results",
+            "Explain variance and standard deviation in plain language"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Random Variables and Expected Value in Business Terms",
+              "description": "A random variable attaches a number to each random outcome, and its expectation is the long-run average that budgets and forecasts rely on. Learners compute expectations from payoff tables and learn what the average does and does not promise.",
+              "concepts": [
+                "Random variables",
+                "Expected value",
+                "Variance as spread"
+              ],
+              "topics": [
+                "Attaching numbers to outcomes",
+                "Computing expected value from a table",
+                "Variance and standard deviation as spread",
+                "Why averages hide risk"
+              ],
+              "terms": [
+                "random variable",
+                "expected value",
+                "variance",
+                "standard deviation"
+              ],
+              "example": "Demo: computing the expected monthly support cost from three possible incident scenarios and their probabilities.",
+              "hands_on": "Learners build an expected-value model for an upsell campaign and compute how the spread changes with a riskier option.",
+              "objective": "Learners will be able to compute expected values and variances for simple business scenarios.",
+              "outcome": "Learners deliver an expected-value comparison of two campaign options with the spread quantified.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "The Binomial Distribution: Counting Successes over Trials",
+              "description": "Many business questions are counts of successes: deals closed, deliveries on time, tests passed. The binomial distribution models exactly this, and learners use it to compute the chance of unusually good or unusually bad weeks.",
+              "concepts": [
+                "Bernoulli trials",
+                "Binomial counts",
+                "Tail probabilities"
+              ],
+              "topics": [
+                "Success-failure trials and their parameters",
+                "Binomial shape and its mean",
+                "The probability of exactly k successes",
+                "Spotting unlikely weeks worth investigating"
+              ],
+              "terms": [
+                "Bernoulli trial",
+                "binomial distribution",
+                "trial",
+                "success probability"
+              ],
+              "example": "Demo: computing the chance of at least 12 on-time deliveries out of 15 when the usual on-time rate is 60 percent.",
+              "hands_on": "Learners use NumPy's binomial sampler to simulate 1,000 weeks and check the hand calculation against the simulated share.",
+              "objective": "Learners will be able to model success counts with the binomial distribution and estimate tail probabilities.",
+              "outcome": "Learners produce a simulated histogram with the target week marked as common or rare.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "The Normal Distribution and the 68-95-99.7 Rule",
+              "description": "Bell curves appear wherever many small influences add up, from delivery times to measurement noise. Learners connect mean and standard deviation to the curve's center and width, apply the 68-95-99.7 rule to real thresholds, and meet standard scores as a shared language.",
+              "concepts": [
+                "Normal distribution",
+                "Standard deviation as width",
+                "Z-scores"
+              ],
+              "topics": [
+                "Why bell curves emerge",
+                "Mean at the center, spread by standard deviation",
+                "The 68-95-99.7 rule applied to thresholds",
+                "Z-scores for comparing across different scales"
+              ],
+              "terms": [
+                "normal distribution",
+                "bell curve",
+                "z-score",
+                "empirical rule"
+              ],
+              "example": "Demo: marking one, two and three standard deviation bands on a real delivery-time distribution and reading the covered share.",
+              "hands_on": "Learners compute z-scores for five operations metrics and flag which readings are genuinely unusual.",
+              "objective": "Learners will be able to apply the normal distribution's rule of thumb and compute z-scores for real metrics.",
+              "outcome": "Learners correctly classify ten metric readings as normal or unusual, with justification for each.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Sampling and Monte Carlo Simulation: Answering Questions by Experiment",
+              "description": "When formulas get hard, engineers simulate. Learners see why any dataset is only a sample, feel sampling variability through repeated draws, then build a Monte Carlo simulation that estimates the probability of a business outcome directly from its parts.",
+              "concepts": [
+                "Sampling variability",
+                "Monte Carlo estimation",
+                "Simulation design"
+              ],
+              "topics": [
+                "Populations versus samples",
+                "How sample averages wobble",
+                "Designing a simulation step by step",
+                "Reading Monte Carlo output honestly"
+              ],
+              "terms": [
+                "sample",
+                "population",
+                "sampling variability",
+                "Monte Carlo simulation"
+              ],
+              "example": "Demo: simulating a day of deliveries with random durations and staff absence to estimate the late-delivery rate.",
+              "hands_on": "Learners extend the delivery simulation with one new random factor and report how the risk estimate shifts.",
+              "objective": "Learners will be able to design and run a Monte Carlo simulation and interpret its output as an estimate.",
+              "outcome": "Learners submit a simulation notebook showing a distribution of outcomes with a one-paragraph risk summary.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "H1-M04",
+      "title": "Statistics, Sampling and Exploratory Data Analysis",
+      "hours": 8,
+      "description": "This module teaches learners to summarize data honestly and communicate numbers that non-technical customers can act on. It covers descriptive statistics and distribution shapes, correlation and its causal traps, the intuition behind hypothesis tests and confidence intervals, and a repeatable exploratory data analysis workflow that ends in honest charts and clear writing.",
+      "purpose": "To make learners the person in the room who can summarize a dataset, challenge a misleading number and explain uncertainty in plain language.",
+      "concepts_skills": [
+        "Mean, median and mode with their blind spots",
+        "Spread with variance, standard deviation and IQR",
+        "Percentiles, skew and outliers",
+        "Correlation and its limits",
+        "Hypothesis testing intuition and p-values",
+        "Confidence intervals",
+        "EDA workflow",
+        "Misleading statistics and honest charts"
+      ],
+      "why_important": "FDEs constantly present numbers to customers, and wrong or misleading numbers destroy trust faster than any software bug.",
+      "prerequisites": "The probability and expectation intuition of H1-M03 is used throughout; pandas basics from School E are helpful.",
+      "objectives": [
+        "Summarize a distribution with the right statistics",
+        "Detect and handle outliers defensibly",
+        "Distinguish correlation from causation in reports",
+        "Interpret a hypothesis test and confidence interval correctly",
+        "Run and document a full exploratory data analysis",
+        "Present numbers honestly to stakeholders"
+      ],
+      "activities": [
+        "A descriptive-statistics lab on a messy support dataset",
+        "A correlation-versus-causation critique exercise on real headlines",
+        "A guided full EDA that produces a written findings report"
+      ],
+      "competencies": [
+        "Can profile any new dataset quickly and accurately",
+        "Can challenge misleading charts and statistics on sight",
+        "Can communicate quantitative findings to non-technical audiences"
+      ],
+      "chapters": [
+        {
+          "n": 8,
+          "title": "Descriptive Statistics: Centers, Spread and the Shape of Data",
+          "hours": 3.0,
+          "description": "This chapter teaches the numbers that summarize a column: centers, spread and shape. Learners learn when the mean lies because of skew, why standard deviation and interquartile range answer different questions, and how box plots and histograms reveal outliers before those outliers embarrass a report.",
+          "understanding": "Learners understand any distribution through its center, spread and shape, and can choose the statistics that represent it without distortion.",
+          "why_important": "Every dashboard, report and model input starts with these summaries, and misreading them propagates errors everywhere.",
+          "terms": [
+            "mean",
+            "median",
+            "standard deviation",
+            "interquartile range",
+            "percentile",
+            "skewness",
+            "outlier"
+          ],
+          "examples": [
+            "Ticket resolution times where the mean doubles the median",
+            "A revenue column whose top customer warps every average",
+            "Box plots comparing three customer tiers"
+          ],
+          "applications": [
+            "Writing the executive summary of a dataset",
+            "Choosing sensible alert thresholds from percentiles"
+          ],
+          "exercises": [
+            "Computing centers and spread by hand and with NumPy",
+            "Predicting skew from a description before plotting",
+            "Writing a one-paragraph summary of a skewed column"
+          ],
+          "prereq_concepts": "Expectation and variance intuition from the probability module of this course.",
+          "outcomes": [
+            "Choose between mean and median under skew",
+            "Quantify spread with standard deviation and IQR",
+            "Detect outliers with percentiles and box plots",
+            "Summarize a distribution in writing"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Centers and Their Lies: Mean, Median and When Each Misleads",
+              "description": "The mean is the balance point and the median the middle value, but skew and outliers decide which one tells the truth. Learners test both statistics on real skewed business columns and practice explaining the gap to a customer.",
+              "concepts": [
+                "Mean as balance point",
+                "Median as middle value",
+                "Effects of skew and outliers on centers"
+              ],
+              "topics": [
+                "Computing mean and median",
+                "How outliers drag the mean",
+                "Right-skewed business data",
+                "Reporting the honest center"
+              ],
+              "terms": [
+                "mean",
+                "median",
+                "mode",
+                "skewness"
+              ],
+              "example": "Demo: a ticket-resolution-time column where the mean is double the median because of a few ancient tickets.",
+              "hands_on": "Learners compute both centers for five skewed columns in pandas and write the sentence they would put in a report.",
+              "objective": "Learners will be able to choose and justify the correct measure of center for skewed business data.",
+              "outcome": "Learners deliver a five-column summary table with a defensible center chosen for each.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Measuring Spread: Standard Deviation, IQR and the Range Trap",
+              "description": "Two datasets can share a center and behave completely differently, and spread is the reason why. Learners compute range, standard deviation and interquartile range, learn which survive outliers, and translate spread into promises such as typical versus worst-case delivery times.",
+              "concepts": [
+                "Range and its fragility",
+                "Standard deviation",
+                "Interquartile range"
+              ],
+              "topics": [
+                "Range as a naive spread measure",
+                "Standard deviation as typical distance from the center",
+                "IQR as the outlier-resistant middle",
+                "Percentiles and quartiles"
+              ],
+              "terms": [
+                "range",
+                "standard deviation",
+                "interquartile range",
+                "percentile"
+              ],
+              "example": "Demo: the same delivery-time dataset where one storm-day outlier triples the range but barely moves the IQR.",
+              "hands_on": "Learners compute all three spread measures for provided columns and recommend SLA thresholds with justification.",
+              "objective": "Learners will be able to compute spread statistics and select the right one for outlier-prone data.",
+              "outcome": "Learners produce an SLA recommendation backed by percentiles rather than raw ranges.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Shapes, Box Plots and Outliers: Seeing a Distribution at a Glance",
+              "description": "Histograms show shape, box plots summarize it, and both expose the outliers that averages hide. Learners read and draw both chart types, describe skew and multiple peaks in words, and set a defensible rule for flagging outliers in production data.",
+              "concepts": [
+                "Histograms",
+                "Box plots",
+                "Outlier detection rules"
+              ],
+              "topics": [
+                "Reading histogram shapes and modes",
+                "The five-number summary behind box plots",
+                "The 1.5 IQR outlier rule",
+                "Investigating versus deleting outliers"
+              ],
+              "terms": [
+                "histogram",
+                "box plot",
+                "quartile",
+                "outlier"
+              ],
+              "example": "Demo: comparing a histogram and a box plot of the same revenue column and spotting a suspicious spike at exactly 9,999.",
+              "hands_on": "Learners generate histograms and box plots for six dataset columns and annotate each with shape, skew and outliers.",
+              "objective": "Learners will be able to visualize distributions and apply a written rule for handling outliers.",
+              "outcome": "Learners deliver a six-panel chart grid with a one-line annotation per column.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Correlation, Causation and Testing Claims with Statistics",
+          "hours": 3.0,
+          "description": "This chapter attacks the two most common statistical failures in business analytics: confusing correlation with causation, and over-trusting a single sample. Learners quantify relationships with the correlation coefficient, hunt for confounders, and build intuition for hypothesis tests and confidence intervals as honest ways to say how sure we are.",
+          "understanding": "Learners understand what a correlation coefficient does and does not support, how confounding creates spurious relationships, and how tests and confidence intervals express uncertainty about claims.",
+          "why_important": "Wrong causal claims to customers create real business risk, and overconfident sample claims destroy credibility.",
+          "terms": [
+            "correlation coefficient",
+            "scatter plot",
+            "confounding variable",
+            "spurious correlation",
+            "null hypothesis",
+            "p-value",
+            "confidence interval"
+          ],
+          "examples": [
+            "Spurious correlation pairs found in real business data",
+            "A support-tier uplift claimed as causation",
+            "An A/B-style test result reported with a confidence interval"
+          ],
+          "applications": [
+            "Reviewing a vendor's claim that its tool drove the improvement",
+            "Presenting an uplift estimate with honest uncertainty"
+          ],
+          "exercises": [
+            "Computing and interpreting correlations on real column pairs",
+            "Proposing confounders for three headline claims",
+            "Interpreting stated p-values and intervals in plain language"
+          ],
+          "prereq_concepts": "Descriptive statistics and distributions from the previous chapter of this module.",
+          "outcomes": [
+            "Compute and interpret correlation coefficients",
+            "Identify confounders behind spurious relationships",
+            "Explain hypothesis tests and p-values without jargon",
+            "Interpret confidence intervals correctly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Scatter Plots and the Correlation Coefficient",
+              "description": "The correlation coefficient compresses a cloud of points into one number between minus one and one, telling you how tightly two columns move together. Learners build scatter plots, compute the number, and practice translating it into plain language.",
+              "concepts": [
+                "Scatter plots",
+                "Correlation coefficient",
+                "Linear relationships"
+              ],
+              "topics": [
+                "Plotting two columns against each other",
+                "Computing Pearson correlation",
+                "What the coefficient does and does not capture",
+                "Non-linear patterns invisible to it"
+              ],
+              "terms": [
+                "scatter plot",
+                "correlation coefficient",
+                "Pearson correlation",
+                "linear relationship"
+              ],
+              "example": "Demo: correlating tenure with spend across 1,000 customers and showing a curved relationship the coefficient misses.",
+              "hands_on": "Learners compute correlations for five column pairs and match each coefficient back to its scatter plot.",
+              "objective": "Learners will be able to compute correlation and interpret its strength and direction responsibly.",
+              "outcome": "Learners correctly pair five scatter plots with their coefficients and flag one non-linear exception.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Correlation Is Not Causation: Confounders and Spurious Patterns",
+              "description": "Two columns can move together because a third factor drives both, and business data is full of such confounders. Learners dissect famous spurious correlations, then hunt for hidden drivers in their own datasets before making claims.",
+              "concepts": [
+                "Confounding variables",
+                "Spurious correlation",
+                "Causal claims"
+              ],
+              "topics": [
+                "The confounder mechanism",
+                "Classic spurious correlation examples",
+                "Questions that expose hidden drivers",
+                "Phrasing findings without causal overreach"
+              ],
+              "terms": [
+                "confounder",
+                "spurious correlation",
+                "causation",
+                "lurking variable"
+              ],
+              "example": "Demo: showing how region drives both marketing spend and sales, manufacturing a correlation that vanishes within regions.",
+              "hands_on": "Learners propose and test two confounders for a strongly correlated pair in a provided dataset.",
+              "objective": "Learners will be able to identify confounders and rephrase causal-sounding findings accurately.",
+              "outcome": "Learners rewrite three overstated claims as defensible correlational statements.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Hypothesis Testing Intuition: How Surprising Is This Result?",
+              "description": "A hypothesis test asks whether the pattern in a sample would be surprising under boring assumptions. Learners walk through null hypotheses and p-values with a simple A/B example, learning what a p-value is not and how often that misunderstanding misleads teams.",
+              "concepts": [
+                "Null hypothesis",
+                "P-values",
+                "Statistical significance"
+              ],
+              "topics": [
+                "The question a hypothesis test answers",
+                "Null and alternative hypotheses in plain words",
+                "Reading a p-value correctly",
+                "Common p-value misinterpretations"
+              ],
+              "terms": [
+                "null hypothesis",
+                "p-value",
+                "statistical significance",
+                "alternative hypothesis"
+              ],
+              "example": "Demo: simulating a fake A/B test where the new design truly does nothing, and seeing how often p still dips below 0.05.",
+              "hands_on": "Learners run the false-positive simulation themselves across 1,000 repetitions and report how often significance appears by luck.",
+              "objective": "Learners will be able to explain what a p-value measures and spot its common misuses.",
+              "outcome": "Learners write a correct one-paragraph explanation of a given test result for a stakeholder.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Confidence Intervals: Promising a Range, Not a Point",
+              "description": "A single sample average is a guess; a confidence interval is an honest range around it. Learners learn to read and report intervals, see how sample size tightens them, and replace point claims with range claims in their own writing.",
+              "concepts": [
+                "Sampling error",
+                "Confidence intervals",
+                "Sample size effects"
+              ],
+              "topics": [
+                "Why point estimates overpromise",
+                "Reading a confidence interval",
+                "Wider and narrower intervals and their drivers",
+                "Reporting intervals in customer documents"
+              ],
+              "terms": [
+                "confidence interval",
+                "point estimate",
+                "margin of error",
+                "sample size"
+              ],
+              "example": "Demo: drawing repeated samples from a delivery dataset and watching the interval capture the true average about 95 times in 100.",
+              "hands_on": "Learners convert three point-claim sentences from a report into range claims with stated confidence levels.",
+              "objective": "Learners will be able to interpret confidence intervals and report estimates as honest ranges.",
+              "outcome": "Learners submit a rewritten results paragraph that uses intervals instead of bare averages.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "The EDA Workflow: From Raw Data to an Honest Story",
+          "hours": 2.0,
+          "description": "This chapter assembles the module's tools into a repeatable exploratory data analysis workflow: profile, check quality, study distributions, explore relationships, and communicate. Learners run a full EDA on a realistic messy dataset, learn to spot statistics that mislead, and finish with a written summary a customer can trust.",
+          "understanding": "Learners understand EDA as a disciplined checklist rather than ad-hoc poking, know the classic ways statistics and charts mislead, and can deliver findings in honest, decision-ready language.",
+          "why_important": "The EDA habit is the FDE's first move on any new customer dataset and the foundation for the modeling that follows in H2.",
+          "terms": [
+            "exploratory data analysis",
+            "data profiling",
+            "missing values",
+            "misleading axis",
+            "selection bias",
+            "summary report"
+          ],
+          "examples": [
+            "A full EDA of a support-ticket dataset with missing and duplicated rows",
+            "A truncated-axis chart that exaggerates a difference",
+            "Averages that hide bimodal customer behavior"
+          ],
+          "applications": [
+            "First-week dataset assessment on a new deployment",
+            "A written findings memo that drives a customer decision"
+          ],
+          "exercises": [
+            "Running the EDA checklist on a provided dataset",
+            "Spotting five misleading statistics or charts",
+            "Writing the one-page findings report"
+          ],
+          "prereq_concepts": "Descriptive statistics, correlation and distributions from the earlier chapters of this module.",
+          "outcomes": [
+            "Execute a structured EDA from raw file to summary",
+            "Identify misleading statistics and charts",
+            "Write an honest one-page findings report"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Five-Step EDA Checklist on a Real Dataset",
+              "description": "Exploratory data analysis becomes reliable when it follows a checklist: load and profile, check quality, study distributions, explore relationships, then write findings down. Learners execute every step on a deliberately messy support-ticket dataset.",
+              "concepts": [
+                "Data profiling",
+                "Quality checks",
+                "Structured exploration"
+              ],
+              "topics": [
+                "Loading and profiling shape, types and missingness",
+                "Duplicates and impossible values",
+                "Distributions and relationships worth noting",
+                "Documenting findings as you go"
+              ],
+              "terms": [
+                "data profiling",
+                "missing values",
+                "duplicates",
+                "EDA checklist"
+              ],
+              "example": "Demo: profiling a 20,000-row ticket dataset in pandas, from info and describe to a missing-value report.",
+              "hands_on": "Learners run the checklist end to end on the dataset and log at least ten findings in a running notebook.",
+              "objective": "Learners will be able to execute a structured EDA workflow on an unfamiliar dataset.",
+              "outcome": "Learners produce a completed findings log covering quality, distributions and relationships.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Misleading Statistics: Truncated Axes, Cherry-Picking and Shifting Bases",
+              "description": "Numbers lie politely through truncated axes, cherry-picked windows and shifting baselines. Learners build a collection of these traps, learn to catch them in vendor slides and dashboards, and fix the worst offender in a chart of their own.",
+              "concepts": [
+                "Truncated axes",
+                "Cherry-picking",
+                "Baseline manipulation"
+              ],
+              "topics": [
+                "Axis truncation and exaggerated differences",
+                "Cherry-picked time windows",
+                "Percentage traps on shrinking bases",
+                "Honest chart redesign"
+              ],
+              "terms": [
+                "truncated axis",
+                "cherry-picking",
+                "baseline",
+                "y-axis"
+              ],
+              "example": "Demo: the same churn data shown as a dramatic crash or a flat line purely by changing the axis settings.",
+              "hands_on": "Learners redesign two misleading charts into honest versions and note what each change does to the reader's impression.",
+              "objective": "Learners will be able to detect and correct the common mechanisms of misleading statistics.",
+              "outcome": "Learners deliver before-and-after chart pairs with a one-line explanation of each fix.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Communicating Numbers: Writing Findings for Non-Technical Readers",
+              "description": "An analysis only matters when the reader acts on it, so the final skill is writing numbers for busy people. Learners practice leading with the finding, choosing honest comparisons, and stating uncertainty without hedging into mush.",
+              "concepts": [
+                "Findings-first writing",
+                "Honest comparisons",
+                "Communicating uncertainty"
+              ],
+              "topics": [
+                "Leading with the answer, then the evidence",
+                "Choosing the comparison that makes numbers meaningful",
+                "Stating uncertainty in one sentence",
+                "A template for one-page findings memos"
+              ],
+              "terms": [
+                "executive summary",
+                "baseline comparison",
+                "finding",
+                "callout statistic"
+              ],
+              "example": "Demo: transforming a ten-cell statistics table into a three-sentence finding with one number, one comparison and one caveat.",
+              "hands_on": "Learners rewrite their EDA findings log into a one-page memo for a customer operations lead.",
+              "objective": "Learners will be able to convert statistical output into clear, honest prose for non-technical readers.",
+              "outcome": "Learners submit a one-page memo that a non-technical reader can act on without follow-up questions.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

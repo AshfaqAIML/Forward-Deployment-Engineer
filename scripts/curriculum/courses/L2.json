@@ -1,0 +1,876 @@
+{
+  "code": "L2",
+  "school": "L",
+  "title": "Agentic Workflows, Multi-Agent Orchestration and Automation",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course scales single agents into orchestrated systems. Learners model workflows as stateful graphs, implement them in a LangGraph-style framework, and add checkpoints, resume and streaming so long-running jobs survive failure and stay visible. Multi-agent patterns — router, team and hierarchical — are then composed, evaluated and monitored. The course ends with enterprise automation case studies where safety, compliance and cost decide the design.",
+  "studies": [
+    "Workflow-versus-agent decisions and orchestration as state-machine design",
+    "LangGraph-style graphs: state, nodes, edges and conditional routing",
+    "Checkpointing, resume, interrupts and Server-Sent Events streaming",
+    "Multi-agent patterns: router, team and hierarchical supervisor designs",
+    "Inter-agent communication, handoffs and shared-state safety",
+    "Agent system evaluation, monitoring, cost governance and compliance"
+  ],
+  "why_fde": "Enterprise deployments are rarely a single agent; they are orchestrated systems that span departments, data stores and approval chains. FDEs who can model a customer's process as a stateful, resumable graph deliver automations that survive real operations. This course supplies the orchestration and multi-agent skills those deployments demand.",
+  "prerequisites": "Learners should have completed L1 and its prerequisites in Schools G, J and K, and must be comfortable building reliable single agents.",
+  "technologies": [
+    "Python 3.11+",
+    "LangGraph",
+    "LangGraph checkpointers (SQLite and PostgreSQL)",
+    "FastAPI",
+    "Server-Sent Events",
+    "OpenTelemetry",
+    "LangSmith tracing",
+    "pytest"
+  ],
+  "outcomes": [
+    "Learners can model a business process as a stateful agent graph and implement it in a graph framework.",
+    "Learners can add checkpoints, resume and streaming to long-running workflows.",
+    "Learners can select and implement router, team and hierarchical multi-agent patterns.",
+    "Learners can design safe inter-agent communication and shared state.",
+    "Learners can evaluate multi-agent systems with task suites and trajectory checks.",
+    "Learners can monitor agent systems and control cost and latency.",
+    "Learners can apply safety and compliance requirements to enterprise automation designs."
+  ],
+  "assignments": [
+    "Order-Processing Graph — implement a stateful order workflow with a validation node, an approval branch and checkpoint-resume after an induced failure.",
+    "Router-and-Team Build — compose a router agent with two specialist agents and evaluate routing accuracy and handoff validity on twenty requests.",
+    "Enterprise Automation Case Study — design and prototype an automation for a supplied enterprise scenario, with a safety, cost and compliance report."
+  ],
+  "final_assessment": "Learners design and present a complete orchestrated automation for an enterprise scenario, demonstrating checkpoint resume after an induced failure, a human approval node and a cost report drawn from live traces.",
+  "modules": [
+    {
+      "code": "L2-M01",
+      "title": "Workflow Orchestration and Stateful Agent Graphs",
+      "hours": 12,
+      "description": "This module treats orchestration as graph engineering. Learners decide between workflow and agent for each step, model processes as state machines, and implement them as nodes and edges in a LangGraph-style framework. Checkpointing makes long-running jobs resumable, streaming makes them observable, and the module closes by building a complete multi-step workflow with both.",
+      "purpose": "To give learners the state-machine and graph skills needed to run multi-step, failure-tolerant agent systems in production.",
+      "concepts_skills": [
+        "Workflow-versus-agent decisions per step",
+        "State machines, nodes, edges and conditional routing",
+        "Graph state design and reducers",
+        "Checkpointing and resume after failure",
+        "Streaming progress and intermediate outputs",
+        "Retries and error handling inside graphs"
+      ],
+      "why_important": "Customer processes run for hours or days and must survive restarts, retries and upgrades; graphs with checkpoints are how real automations stay alive.",
+      "prerequisites": "L1; learners must arrive able to build and debug reliable single agents.",
+      "objectives": [
+        "Decide per step between deterministic nodes and agent nodes.",
+        "Design graph state and conditional routing for a business process.",
+        "Implement the graph in a LangGraph-style framework.",
+        "Add checkpoints and demonstrate resume after failure.",
+        "Stream progress from running graphs to a client."
+      ],
+      "activities": [
+        "Laboratory: implement a two-node graph and print state transitions at every step.",
+        "Checkpoint lab: kill a running graph mid-execution and resume it from the last checkpoint.",
+        "Streaming workshop: pipe graph events to a FastAPI endpoint over Server-Sent Events.",
+        "Design review: whiteboard a customer process as a graph and defend every routing decision."
+      ],
+      "competencies": [
+        "Can translate a business process into a graph with explicit state.",
+        "Can implement, checkpoint and resume stateful graphs.",
+        "Can stream intermediate progress to user interfaces."
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Orchestration as Graph Engineering: State, Nodes and Routing",
+          "hours": 4.0,
+          "description": "Learners model a multi-step process as a state machine: a typed state object, nodes that transform it and edges that route it. Conditional routing encodes business rules, and reducers merge parallel branches. Each step is consciously designed as deterministic code or as an agent node.",
+          "understanding": "Learners understand orchestration as explicit state-machine design, where every path and decision is inspectable rather than emergent.",
+          "why_important": "Explicit graphs are the difference between an automation a customer can audit and a loop nobody can reason about.",
+          "terms": [
+            "Graph state",
+            "Node",
+            "Edge",
+            "Conditional routing",
+            "Reducer",
+            "Agent node"
+          ],
+          "examples": [
+            "An order-processing graph with validation, pricing and approval nodes",
+            "A conditional edge that routes VIP customers to a human-review node",
+            "A reducer merging parallel research branches into one state"
+          ],
+          "applications": [
+            "Order and invoice processing pipelines",
+            "Document review and approval chains",
+            "Customer onboarding workflows"
+          ],
+          "exercises": [
+            "Draw the state machine for a supplied order process and mark every decision",
+            "Implement the graph with typed state and conditional edges",
+            "Convert one deterministic node into an agent node and compare behaviour",
+            "Write unit tests for the routing logic in isolation"
+          ],
+          "prereq_concepts": "Agent loops and tool calling from course L1, plus Python data modelling with Pydantic.",
+          "outcomes": [
+            "Model a process as a typed state machine",
+            "Implement nodes, edges and conditional routing",
+            "Choose per node between code and agent",
+            "Test routing logic in isolation"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Workflow or Agent? Assigning Determinism Step by Step",
+              "description": "Orchestration starts by deciding which steps deserve agency. Learners analyse a business process and label each step as deterministic code, a simple LLM call or a full agent node, using variability and risk as signals. The resulting mixed graph keeps agency only where it earns its cost.",
+              "concepts": [
+                "Per-step determinism",
+                "Mixed graphs",
+                "Agency budget"
+              ],
+              "topics": [
+                "Signals for agency: variability, branching and ambiguity",
+                "Deterministic steps that should stay as code",
+                "Simple LLM-call steps versus full agent nodes",
+                "Mixed graphs in enterprise processes",
+                "Documenting the assignment"
+              ],
+              "terms": [
+                "Agent node",
+                "Determinism",
+                "Mixed graph"
+              ],
+              "example": "Demo: label an order-processing workflow's eight steps and show that only two merit agent nodes.",
+              "hands_on": "Learners classify the steps of a supplied customer process and defend their agency assignments in review.",
+              "objective": "Learners will be able to assign each step of a process to code, LLM call or agent node.",
+              "outcome": "Learners deliver a labelled process diagram with justifications for every agent node.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Designing Graph State, Nodes and Conditional Edges",
+              "description": "Learners design a typed state object and write nodes as pure functions that read and update it. Conditional edges encode routing rules, and start and end nodes bound execution. Common state-design mistakes — bloated state, hidden globals, unclear ownership — are diagnosed and fixed.",
+              "concepts": [
+                "Typed state",
+                "Node functions",
+                "Conditional edges"
+              ],
+              "topics": [
+                "State schema design with Pydantic",
+                "Nodes as state-transforming functions",
+                "Conditional edges and routing predicates",
+                "Entry, exit and terminal states",
+                "State design smells and their repairs"
+              ],
+              "terms": [
+                "State schema",
+                "Conditional edge",
+                "Terminal state"
+              ],
+              "example": "Demo: build a three-node order graph whose conditional edge routes orders over a threshold to approval.",
+              "hands_on": "Learners implement a typed state, three nodes and a conditional edge, then unit-test each node in isolation.",
+              "objective": "Learners will be able to design typed graph state and implement nodes with conditional routing.",
+              "outcome": "Learners' graphs pass unit tests on every node and routing predicate.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Parallel Branches, Joins and State Reducers",
+              "description": "Real workflows fan out and merge. Learners implement parallel branches, join their outputs with reducer functions, and handle branches that fail or lag. Race conditions in shared state and the difference between fan-out steps and true concurrency are examined.",
+              "concepts": [
+                "Parallel branches",
+                "Reducers",
+                "Fan-out and join"
+              ],
+              "topics": [
+                "Fanning out to parallel nodes",
+                "Reducer functions for merging updates",
+                "Handling failed branches at joins",
+                "Step-level versus thread-level parallelism",
+                "Avoiding shared-state races"
+              ],
+              "terms": [
+                "Reducer",
+                "Fan-out",
+                "Join"
+              ],
+              "example": "Demo: fan a research task out to two tool branches and reduce their results into a single summary node.",
+              "hands_on": "Learners add a parallel branch with a reducer to their graph and test join behaviour when one branch errors.",
+              "objective": "Learners will be able to implement parallel branches that merge safely into shared state.",
+              "outcome": "Learners demonstrate a two-branch join that survives one branch failing.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Building with a Graph Framework: LangGraph-Style Implementation",
+          "hours": 4.0,
+          "description": "Learners take state-machine design into a LangGraph-style framework: building graphs programmatically, running them and inspecting execution. The chapter covers integrating LLM and tool nodes, configuring retries and error edges, and running graphs step by step for debugging. Framework concepts stay anchored to the state-machine fundamentals from Chapter 1.",
+          "understanding": "Learners understand graph frameworks as conveniences over state machines they could build themselves, not as magic.",
+          "why_important": "LangGraph-style frameworks are now the default way enterprises express agent orchestration, and FDEs must read and extend such codebases.",
+          "terms": [
+            "Graph builder",
+            "Tool node",
+            "Retry policy",
+            "Error edge",
+            "Step mode",
+            "Compile and invoke"
+          ],
+          "examples": [
+            "Compiling the Chapter 1 order graph and invoking it on sample orders",
+            "Wrapping an LLM tool-calling step as a reusable tool node",
+            "Adding a retry policy and an error edge to a flaky API node"
+          ],
+          "applications": [
+            "Extending a customer's existing LangGraph automation",
+            "Porting a prototype loop into a maintainable graph"
+          ],
+          "exercises": [
+            "Reimplement the order graph in the framework and compare with the hand-built version",
+            "Add a tool node that wraps the CRM agent built in L1",
+            "Attach retry policies and error edges to failure-prone nodes",
+            "Step through a graph execution node by node and log state"
+          ],
+          "prereq_concepts": "State machines, nodes and conditional routing from Chapter 1, plus LLM tool calling from L1.",
+          "outcomes": [
+            "Build and run graphs in a graph framework",
+            "Integrate LLM and tool nodes into graphs",
+            "Configure retries and error handling",
+            "Debug graphs in step mode"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Compiling and Running Graphs in LangGraph",
+              "description": "Learners build graphs with a framework's builder API: adding nodes and edges, compiling the graph and invoking it with inputs. They inspect state after execution and learn the framework's execution model. The hand-built state machine from Chapter 1 is ported line by line for comparison.",
+              "concepts": [
+                "Graph builder API",
+                "Compile and invoke",
+                "Execution model"
+              ],
+              "topics": [
+                "Adding nodes, edges and conditional edges in code",
+                "Compiling and invoking graphs",
+                "Reading state and results after runs",
+                "The framework's execution model",
+                "Porting a hand-built state machine"
+              ],
+              "terms": [
+                "Graph builder",
+                "Compile",
+                "Invoke"
+              ],
+              "example": "Demo: port the order-validation graph to the framework and run it on five sample orders, printing state at each step.",
+              "hands_on": "Learners port their Chapter 1 graph to the framework and verify identical routing behaviour on the same test cases.",
+              "objective": "Learners will be able to build, compile and run graphs in a graph framework.",
+              "outcome": "Learners' framework graph reproduces their hand-built graph's behaviour on shared tests.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Integrating LLM Calls and Tools as Graph Nodes",
+              "description": "Agent steps enter graphs as nodes: an LLM node that decides, a tool node that executes, and an edge that loops back. Learners wrap their L1 agent as a node inside a larger workflow, passing context through state between steps. The division of labour between graph and agent is clarified.",
+              "concepts": [
+                "LLM nodes",
+                "Tool nodes",
+                "Agent-in-graph integration"
+              ],
+              "topics": [
+                "LLM decision nodes and prompts as node configuration",
+                "Tool nodes bound to state inputs",
+                "Loop-back edges for agent iteration",
+                "Passing context through graph state",
+                "Agent nodes inside larger workflows"
+              ],
+              "terms": [
+                "LLM node",
+                "Tool node",
+                "Loop-back edge"
+              ],
+              "example": "Demo: embed the CRM lookup agent as a node in the order graph and show the loop-back edge it uses to iterate.",
+              "hands_on": "Learners wrap their L1 agent as a node and connect it into a workflow with upstream validation and downstream reporting.",
+              "objective": "Learners will be able to integrate LLM and tool nodes into a graph workflow.",
+              "outcome": "Learners run a workflow where an agent node iterates and hands control back to the graph.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Retries, Error Edges and Step-Mode Debugging",
+              "description": "Graphs meet flaky APIs and bad data, so learners configure retry policies per node and route failures down error edges to recovery nodes. Step mode pauses execution between nodes for inspection. A repeatable debugging workflow using state snapshots is practised until fixing graphs is routine.",
+              "concepts": [
+                "Retry policies",
+                "Error edges",
+                "Step-mode debugging"
+              ],
+              "topics": [
+                "Configuring per-node retries and backoff",
+                "Error edges to fallback and recovery nodes",
+                "Dead-end and terminal error states",
+                "Step mode for node-by-node inspection",
+                "A repeatable graph debugging workflow"
+              ],
+              "terms": [
+                "Retry policy",
+                "Error edge",
+                "Step mode"
+              ],
+              "example": "Demo: seed a 429 failure in the pricing node and show the retry-then-fallback path in the trace.",
+              "hands_on": "Learners add retry and error-edge handling to three flaky nodes and debug a seeded graph fault in step mode.",
+              "objective": "Learners will be able to configure failure handling and debug graphs systematically.",
+              "outcome": "Learners repair a broken graph in step mode and demonstrate the fallback path firing.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Long-Running Workflows: Checkpoints, Resume and Streaming",
+          "hours": 4.0,
+          "description": "Enterprise workflows run for minutes or days and must survive crashes and upgrades. Learners persist graph state to checkpointers, resume from the last checkpoint after failure, and interrupt execution for human decisions. Progress is streamed to clients with Server-Sent Events so users watch work happen.",
+          "understanding": "Learners understand that persistence and observability turn agent systems into operable infrastructure.",
+          "why_important": "A workflow that loses an hour of work on restart cannot be sold to an enterprise; resumability is table stakes.",
+          "terms": [
+            "Checkpoint",
+            "Checkpointer",
+            "Resume",
+            "Interrupt",
+            "Server-Sent Events",
+            "Human gate"
+          ],
+          "examples": [
+            "Resuming an interrupted document-processing graph from its last checkpoint",
+            "Interrupting a workflow at an approval node and resuming on decision",
+            "Streaming node-completion events to a web dashboard"
+          ],
+          "applications": [
+            "Multi-day document review pipelines",
+            "Approval workflows with human decision points",
+            "Live progress dashboards for long automations"
+          ],
+          "exercises": [
+            "Persist checkpoints to SQLite and resume after a forced kill",
+            "Add a human approval interrupt and resume on decision",
+            "Stream graph events to a FastAPI endpoint",
+            "Measure the work saved by checkpoint resume on a long workflow"
+          ],
+          "prereq_concepts": "Framework graphs, nodes and error handling from Chapters 1 and 2 of this module.",
+          "outcomes": [
+            "Persist and resume graph state with checkpointers",
+            "Interrupt workflows for human decisions and continue",
+            "Stream execution progress to clients"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Checkpointing Graph State for Durable Execution",
+              "description": "Learners attach a checkpointer so every node completion persists state to SQLite or PostgreSQL. They then kill a running graph and resume it from the last checkpoint without repeating work. Checkpoint frequency, storage choices and thread identifiers are tuned against measured overhead.",
+              "concepts": [
+                "Checkpointer",
+                "Durable execution",
+                "Resume"
+              ],
+              "topics": [
+                "What a checkpoint contains",
+                "SQLite versus PostgreSQL checkpointers",
+                "Thread identifiers and resuming runs",
+                "Killing and resuming mid-execution",
+                "Checkpoint cost and frequency"
+              ],
+              "terms": [
+                "Checkpointer",
+                "Thread identifier",
+                "Durable execution"
+              ],
+              "example": "Demo: kill the document workflow after node four, restart, and watch it resume from checkpoint without re-running earlier nodes.",
+              "hands_on": "Learners add a SQLite checkpointer, kill a long workflow mid-run, resume it, and measure the work avoided.",
+              "objective": "Learners will be able to persist graph state and resume execution after interruption.",
+              "outcome": "Learners demonstrate resume-after-kill with no repeated node executions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Human Gates as Interruptible Graph Nodes",
+              "description": "Human decisions become graph interrupts: the workflow pauses at an approval node, persists its state, and waits for an external decision before continuing. Learners implement interrupt-and-resume for an order approval step, with timeout handling and a record of who approved what.",
+              "concepts": [
+                "Graph interrupts",
+                "Approval nodes",
+                "Timeout handling"
+              ],
+              "topics": [
+                "Interrupting a graph at a human decision node",
+                "Persisting pending state while paused",
+                "Resuming with the human's decision",
+                "Timeouts, reminders and escalation",
+                "Recording decisions for audit"
+              ],
+              "terms": [
+                "Interrupt",
+                "Approval node",
+                "Pending state"
+              ],
+              "example": "Demo: the order graph pauses at the approval node, an operator approves via a small CLI, and the graph resumes to completion.",
+              "hands_on": "Learners convert their L1 approval gate into a graph interrupt with a timeout that auto-escalates.",
+              "objective": "Learners will be able to implement interruptible human gates inside graphs.",
+              "outcome": "Learners' workflows pause for approval, record the decision and resume or escalate on timeout.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Streaming Progress with Server-Sent Events Dashboards",
+              "description": "Users need to see long-running work, so learners stream node completions, token events and state deltas from a running graph to a client. A FastAPI endpoint publishes Server-Sent Events, and a minimal dashboard renders live progress. Backpressure and reconnection are handled.",
+              "concepts": [
+                "Event streaming",
+                "SSE endpoint",
+                "Live dashboards"
+              ],
+              "topics": [
+                "What to stream: node events, tokens, state deltas",
+                "Publishing events from running graphs",
+                "FastAPI with Server-Sent Events",
+                "Rendering a live progress dashboard",
+                "Reconnection and missed events"
+              ],
+              "terms": [
+                "Server-Sent Events",
+                "Event stream",
+                "State delta"
+              ],
+              "example": "Demo: run a five-node workflow and watch node-by-node progress and token counts appear live on a dashboard page.",
+              "hands_on": "Learners build an SSE endpoint for their graph and a minimal web dashboard showing live node progress.",
+              "objective": "Learners will be able to stream and display live progress from running graphs.",
+              "outcome": "Learners present a dashboard that tracks a live workflow from start to finish.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "L2-M02",
+      "title": "Multi-Agent Patterns and Enterprise Automation",
+      "hours": 13,
+      "description": "Single agents hit ceilings, so this module composes teams. Learners implement the router, team and hierarchical patterns, design the communication and shared state between agents, and evaluate the resulting systems with task suites and trajectory checks. Enterprise automation case studies anchor the patterns in reality, and safety, compliance and cost discipline close the school.",
+      "purpose": "To equip learners with the orchestration patterns and operational discipline needed to build multi-agent automations for enterprise customers.",
+      "concepts_skills": [
+        "Router, team and hierarchical multi-agent patterns",
+        "Inter-agent communication: messages, handoffs and shared state",
+        "Specialist agent design and role boundaries",
+        "Evaluating multi-agent systems with task suites and trajectory checks",
+        "Monitoring, cost and latency control across agents",
+        "Enterprise automation case studies",
+        "Safety, compliance and auditability requirements"
+      ],
+      "why_important": "The highest-value customer automations coordinate several specialist agents across systems and approval chains, which is precisely the work FDEs are deployed to do.",
+      "prerequisites": "L2-M01; learners must be able to build stateful, checkpointed graph workflows.",
+      "objectives": [
+        "Select the multi-agent pattern that fits a given problem shape.",
+        "Implement router, team and hierarchical systems in a graph framework.",
+        "Design safe communication and state sharing between agents.",
+        "Evaluate and monitor multi-agent systems against cost and quality targets.",
+        "Apply compliance and auditability requirements to automation designs."
+      ],
+      "activities": [
+        "Laboratory: build a router with two specialists and measure routing accuracy over twenty requests.",
+        "Team workshop: implement a two-agent team with shared state and a supervisor variant.",
+        "Evaluation lab: run trajectory checks on a multi-agent system and classify its failures.",
+        "Case-study sprint: prototype an enterprise automation and present it with a cost and compliance report."
+      ],
+      "competencies": [
+        "Can choose and justify a multi-agent pattern for a problem.",
+        "Can implement specialist agents with clear role boundaries.",
+        "Can evaluate and monitor multi-agent behaviour and cost.",
+        "Can deliver an enterprise automation design with safety and compliance evidence."
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Multi-Agent Patterns: Router, Team and Hierarchy",
+          "hours": 4.5,
+          "description": "Learners study the three workhorse multi-agent patterns and when each fits. The router dispatches requests to specialists, the team collaborates through shared state, and the hierarchy puts a supervisor in control of workers. Each pattern is implemented in the graph framework, and its failure modes — misrouting, thrashing, supervisor overload — are diagnosed.",
+          "understanding": "Learners understand multi-agent design as a pattern-selection problem with known trade-offs, not an excuse to add agents.",
+          "why_important": "Customers ask for multi-agent systems by name; the FDE's job is to pick the simplest pattern that solves the actual problem.",
+          "terms": [
+            "Router pattern",
+            "Team pattern",
+            "Hierarchical pattern",
+            "Supervisor",
+            "Specialist agent",
+            "Handoff"
+          ],
+          "examples": [
+            "A router sending support tickets to billing, technical or account specialists",
+            "A research team of two agents coordinating through shared state",
+            "A supervisor delegating subtasks and merging worker results"
+          ],
+          "applications": [
+            "Tiered customer support routing",
+            "Research and reporting teams",
+            "Order exception handling with escalation"
+          ],
+          "exercises": [
+            "Implement a router over two specialists and measure accuracy",
+            "Build a two-agent team with shared state and a conflict rule",
+            "Add a supervisor to coordinate workers and merge results",
+            "Diagnose a misrouting failure and fix the router prompt"
+          ],
+          "prereq_concepts": "Graph state, nodes and conditional routing from module L2-M01.",
+          "outcomes": [
+            "Select a multi-agent pattern from problem shape",
+            "Implement router, team and hierarchical systems",
+            "Define specialist roles and boundaries",
+            "Diagnose pattern-specific failure modes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Router Pattern: Dispatching Work to Specialist Agents",
+              "description": "Learners implement a router agent that classifies each request and hands it to one of several specialists, each with its own toolkit and prompt. Routing accuracy is measured over a labelled set, and misroutes are traced to ambiguous categories or overlapping roles. Fallback routes cover what the router cannot classify.",
+              "concepts": [
+                "Router agent",
+                "Specialist roles",
+                "Routing accuracy"
+              ],
+              "topics": [
+                "Designing non-overlapping specialist roles",
+                "Router prompts and classification",
+                "Measuring routing accuracy",
+                "Handling ambiguous and unknown requests",
+                "Fallback and default routes"
+              ],
+              "terms": [
+                "Router",
+                "Specialist",
+                "Fallback route"
+              ],
+              "example": "Demo: a router sends twenty mixed support requests to billing and technical specialists and misroutes three, then the prompt is fixed.",
+              "hands_on": "Learners build a router over two specialists, evaluate it on twenty labelled requests, and fix the top misroute cause.",
+              "objective": "Learners will be able to implement and evaluate a router-based multi-agent system.",
+              "outcome": "Learners report routing accuracy before and after a documented fix.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Team and Hierarchical Patterns: Shared State and Supervisors",
+              "description": "Teams collaborate: two or more agents read and write shared state, divide a task and merge results. Hierarchies control: a supervisor decomposes work, delegates to workers and assembles their outputs. Learners implement both, learn when collaboration beats delegation, and add rules that stop agents overwriting each other.",
+              "concepts": [
+                "Shared state",
+                "Supervisor delegation",
+                "Collaboration versus control"
+              ],
+              "topics": [
+                "The team pattern: shared state and turn-taking",
+                "Write rules and conflict prevention",
+                "The hierarchical pattern: supervisor and workers",
+                "Delegation, monitoring and assembly",
+                "Choosing between team and hierarchy"
+              ],
+              "terms": [
+                "Shared state",
+                "Supervisor",
+                "Delegation"
+              ],
+              "example": "Demo: a research team's two agents write conflicting findings, then a write-rule fix makes the merge deterministic.",
+              "hands_on": "Learners build a two-agent team and a supervisor variant of the same task, then compare quality, cost and failure modes.",
+              "objective": "Learners will be able to implement team and hierarchical multi-agent systems.",
+              "outcome": "Learners present a comparison table of both patterns on cost, quality and failure modes.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Designing Specialist Agents and Role Boundaries",
+              "description": "Multi-agent systems succeed or fail on how specialists are scoped. Learners design role cards — a system prompt, a toolkit and an output contract per agent — and set boundaries that prevent duplicated work. Rules for how many agents a system should actually have are practised.",
+              "concepts": [
+                "Role cards",
+                "Toolkit boundaries",
+                "Agent-count discipline"
+              ],
+              "topics": [
+                "Role cards: prompt, tools and output contract",
+                "Preventing tool and task overlap",
+                "Output contracts between agents",
+                "How many agents is too many",
+                "Refactoring a bloated multi-agent design"
+              ],
+              "terms": [
+                "Role card",
+                "Output contract",
+                "Agent count"
+              ],
+              "example": "Demo: collapse a six-agent system to three by merging overlapping roles, with quality unchanged and cost halved.",
+              "hands_on": "Learners write role cards for their team build and eliminate one agent by merging overlapping responsibilities.",
+              "objective": "Learners will be able to scope specialist agents with explicit boundaries and contracts.",
+              "outcome": "Learners' role cards pass a peer review for overlap and contract clarity.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Communication, Evaluation and Monitoring of Agent Systems",
+          "hours": 4.5,
+          "description": "Agents must talk to each other safely and be judged by evidence. Learners design message schemas and handoffs between agents, then evaluate multi-agent systems with task suites and trajectory checks that verify the right agents did the right steps. Monitoring covers traces across all agents, cost and latency budgets, and alerts for runaway behaviour.",
+          "understanding": "Learners understand inter-agent communication as interface design, and multi-agent quality as something measured across trajectories, not assumed per agent.",
+          "why_important": "Multi-agent failures are usually coordination failures; structured communication and trajectory-level evaluation are the defences.",
+          "terms": [
+            "Message schema",
+            "Handoff",
+            "Trajectory check",
+            "Cross-agent trace",
+            "Cost budget",
+            "Runaway alert"
+          ],
+          "examples": [
+            "A typed handoff where a research agent passes a structured brief to a writer agent",
+            "A trajectory check that fails when the router skips a mandatory verification agent",
+            "A dashboard showing per-agent cost against a shared monthly budget"
+          ],
+          "applications": [
+            "Multi-agent support systems with service-level monitoring",
+            "Automation programmes with cost governance"
+          ],
+          "exercises": [
+            "Define message schemas for a three-agent handoff chain",
+            "Build a task suite and trajectory checks for the team build",
+            "Instrument cross-agent traces and a cost dashboard",
+            "Set alerts for step-count and cost thresholds"
+          ],
+          "prereq_concepts": "Multi-agent patterns from Chapter 4, plus tracing and evaluation from L1-M02.",
+          "outcomes": [
+            "Design typed communication between agents",
+            "Evaluate multi-agent systems with trajectories",
+            "Monitor cost, latency and runaway behaviour across agents"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Inter-Agent Communication: Message Schemas and Handoffs",
+              "description": "Agents exchanging free text drift and hallucinate context, so learners design typed message schemas and explicit handoffs. A handoff carries the task, accumulated findings and constraints between agents. Patterns for passing and pruning context across long chains are practised.",
+              "concepts": [
+                "Message schemas",
+                "Handoff design",
+                "Context passing"
+              ],
+              "topics": [
+                "Typed messages between agents",
+                "Handoff payloads: task, findings and constraints",
+                "Requesting and granting control",
+                "Pruning context across long chains",
+                "Avoiding free-text drift"
+              ],
+              "terms": [
+                "Message schema",
+                "Handoff",
+                "Context pruning"
+              ],
+              "example": "Demo: replace a string-based handoff between research and writer agents with a typed schema and watch format failures vanish.",
+              "hands_on": "Learners define message schemas for their three-agent chain and validate every handoff against them.",
+              "objective": "Learners will be able to design typed communication and handoffs between agents.",
+              "outcome": "Learners' agent chains run with zero malformed handoffs on the test suite.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Evaluating Multi-Agent Systems with Task Suites and Trajectory Checks",
+              "description": "Per-agent quality does not guarantee system quality. Learners build end-to-end task suites and trajectory checks that verify the right agents were invoked in the right order with valid handoffs. Failures are classified as routing, agent or coordination errors, and fixes target the failing layer.",
+              "concepts": [
+                "End-to-end task suites",
+                "Trajectory checks",
+                "Failure classification"
+              ],
+              "topics": [
+                "End-to-end suites for multi-agent systems",
+                "Trajectory checks: order, participation and handoffs",
+                "Classifying routing, agent and coordination failures",
+                "Targeting fixes at the failing layer",
+                "Regression suites for orchestration changes"
+              ],
+              "terms": [
+                "Trajectory",
+                "Trajectory check",
+                "Coordination failure"
+              ],
+              "example": "Demo: a suite passes all per-agent checks but fails a trajectory check because the verification agent was skipped.",
+              "hands_on": "Learners build a fifteen-task suite with trajectory checks for their team build and classify every failure.",
+              "objective": "Learners will be able to evaluate multi-agent systems end to end with trajectory checks.",
+              "outcome": "Learners deliver an evaluation report with failures classified by layer.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Monitoring, Cost and Latency Across Multiple Agents",
+              "description": "Multi-agent systems multiply cost and hide latency. Learners wire cross-agent traces into one correlated view, set cost and step-count budgets with alerts, and add runaway detection that kills loops exceeding their limits. Dashboards show per-agent spend against a shared monthly budget.",
+              "concepts": [
+                "Cross-agent tracing",
+                "Cost budgets",
+                "Runaway detection"
+              ],
+              "topics": [
+                "Correlating traces across agents",
+                "Cost and token budgets per run and per month",
+                "Latency budgets across agent chains",
+                "Runaway detection and kill switches",
+                "Dashboards for multi-agent operations"
+              ],
+              "terms": [
+                "Correlated trace",
+                "Cost budget",
+                "Kill switch"
+              ],
+              "example": "Demo: a two-agent loop drives a run over its step budget and the kill switch terminates it with an alert.",
+              "hands_on": "Learners add cross-agent tracing, a monthly cost dashboard and runaway alerts to their team build.",
+              "objective": "Learners will be able to monitor cost, latency and runaway behaviour across a multi-agent system.",
+              "outcome": "Learners demonstrate an alert firing and a run being killed within its budget limits.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Enterprise Automation: Case Studies, Safety and Compliance",
+          "hours": 4.0,
+          "description": "The school closes with real deployments. Learners work three case studies — support triage, document processing and back-office reconciliation — designing the automation, choosing patterns and justifying costs. Safety and compliance requirements are imposed: audit trails, data residency, PII handling and human accountability. Each case study ends in a defensible design document and a working prototype slice.",
+          "understanding": "Learners understand that enterprise automation succeeds through operational, legal and cost discipline as much as through agent design.",
+          "why_important": "FDEs operate inside customer constraints — procurement, compliance and risk — and designs that ignore them never reach production.",
+          "terms": [
+            "Audit trail",
+            "Data residency",
+            "PII handling",
+            "Human accountability",
+            "Rollback plan",
+            "Automation ROI"
+          ],
+          "examples": [
+            "A support triage automation with a router, two specialists and an approval gate",
+            "A document-processing workflow with human review interrupts and full audit logs",
+            "A reconciliation automation where the agent drafts entries and a human approves"
+          ],
+          "applications": [
+            "Customer support automation programmes",
+            "Document-heavy back-office processing",
+            "Finance and HR workflow automation"
+          ],
+          "exercises": [
+            "Design the support triage automation and prototype its router slice",
+            "Build the document workflow prototype with audit logging",
+            "Write the compliance and rollback plan for one case study",
+            "Present one case study to a review panel as an FDE would to a customer"
+          ],
+          "prereq_concepts": "All prior chapters of courses L1 and L2, especially guardrails, graphs and multi-agent patterns.",
+          "outcomes": [
+            "Design enterprise automations with pattern and cost justifications",
+            "Impose audit, PII and residency requirements on agent designs",
+            "Plan rollback and human accountability",
+            "Present a design to a customer-style panel"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Case Study: Support Triage Automation with Approval Gates",
+              "description": "Learners design a support triage automation: a router over billing and technical specialists that drafts replies and routes refunds through approval gates. They scope a realistic first slice, estimate cost per ticket, and identify the failure that would sink the rollout. A router slice is built live.",
+              "concepts": [
+                "Triage automation design",
+                "Cost per ticket",
+                "First-slice scoping"
+              ],
+              "topics": [
+                "Designing the triage graph and its specialists",
+                "Approval gates for refunds and account changes",
+                "Estimating cost per ticket at volume",
+                "Choosing the first production slice",
+                "Identifying the rollout-killing risk"
+              ],
+              "terms": [
+                "Cost per ticket",
+                "First slice",
+                "Rollout risk"
+              ],
+              "example": "Demo: prototype the router plus one specialist, run it on ten sample tickets, and compute cost per resolved ticket.",
+              "hands_on": "Learners draft the triage design, build the router slice and report measured cost per ticket.",
+              "objective": "Learners will be able to design and prototype a scoped support triage automation.",
+              "outcome": "Learners present a design with a working router slice and a cost-per-ticket estimate.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Case Study: Document Processing with Human Review Interrupts",
+              "description": "Learners design a document-processing automation that extracts, validates and routes documents, interrupting for human review on low-confidence extractions. The graph checkpoints so batches survive failure, and every decision is audit-logged. Throughput and review-rate targets are set and measured.",
+              "concepts": [
+                "Document workflow design",
+                "Low-confidence interrupts",
+                "Audit logging"
+              ],
+              "topics": [
+                "Extraction and validation nodes",
+                "Confidence thresholds and human review",
+                "Batch checkpointing and resume",
+                "Audit logs of every decision",
+                "Throughput and review-rate metrics"
+              ],
+              "terms": [
+                "Confidence threshold",
+                "Review rate",
+                "Audit log"
+              ],
+              "example": "Demo: run ten documents through the prototype; three fall below the confidence threshold and pause for review.",
+              "hands_on": "Learners build the extraction-and-review prototype and log every human and machine decision for audit.",
+              "objective": "Learners will be able to build a document workflow with human review interrupts and audit logs.",
+              "outcome": "Learners demonstrate a batch that pauses, reviews and resumes with a complete audit trail.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Safety, Compliance and Auditability in Agent Deployments",
+              "description": "Enterprise deployments answer to legal and security teams before they answer to users. Learners impose audit trails, PII handling, data residency and retention rules on their designs, and define human accountability for automated decisions. Each requirement becomes a concrete graph or guardrail feature.",
+              "concepts": [
+                "Audit trails",
+                "PII and residency",
+                "Human accountability"
+              ],
+              "topics": [
+                "Audit trails: what to record and for how long",
+                "PII detection, masking and retention",
+                "Data residency and model-routing constraints",
+                "Accountability for automated decisions",
+                "Translating policy into graph features"
+              ],
+              "terms": [
+                "Audit trail",
+                "Data residency",
+                "Accountability"
+              ],
+              "example": "Demo: add PII masking and an immutable decision log to the document workflow and answer a regulator-style query from logs alone.",
+              "hands_on": "Learners retrofit their case-study design with PII masking, residency notes and an audit log, then answer three compliance questions from it.",
+              "objective": "Learners will be able to translate compliance requirements into agent and graph features.",
+              "outcome": "Learners' designs answer the three compliance questions from audit logs alone.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Presenting the Automation Business Case and Rollout Plan",
+              "description": "The school closes where FDE work begins: convincing a customer. Learners assemble the business case — ROI, cost, risk and rollback — and present their design to a review panel acting as customer stakeholders. The panel challenges cost assumptions and failure scenarios.",
+              "concepts": [
+                "Business case",
+                "ROI analysis",
+                "Rollout planning"
+              ],
+              "topics": [
+                "Building the ROI and cost model",
+                "Risk register and rollback plan",
+                "Phased rollout with success gates",
+                "Presenting to customer stakeholders",
+                "Handling challenges and objections"
+              ],
+              "terms": [
+                "ROI model",
+                "Rollback plan",
+                "Success gate"
+              ],
+              "example": "Demo: a model business-case presentation for the reconciliation automation, including the hard questions and their answers.",
+              "hands_on": "Learners present their case-study business case to a panel and defend their cost, risk and rollout decisions.",
+              "objective": "Learners will be able to present and defend an automation business case to stakeholders.",
+              "outcome": "Learners' presentations survive panel challenge on costs, risks and rollback.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

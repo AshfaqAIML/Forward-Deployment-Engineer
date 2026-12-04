@@ -1,0 +1,951 @@
+{
+  "code": "Q2",
+  "school": "Q",
+  "title": "Specialisation Studio: Building an Industry AI Solution",
+  "hours": 30,
+  "tag": "specialisation",
+  "description": "This studio course turns vertical literacy into a delivered solution. Learners choose one vertical from Q1, run a simulated discovery with mock stakeholders, audit the vertical's data and regulatory constraints, and pitch a solution blueprint at a review gate. They then execute a guided build that reuses the programme's RAG, agent and integration patterns inside their vertical's constraints, evaluate it against vertical-specific benchmarks, and present it at a demo day. The build and its documentation become the learner's specialisation portfolio piece.",
+  "studies": [
+    "Vertical selection, discovery simulation and stakeholder interviews",
+    "Data audits and regulatory scans for a chosen vertical",
+    "Solution blueprints assembled from reference patterns with feasibility and risk analysis",
+    "Guided implementation reusing RAG, agent and integration patterns",
+    "Vertical-specific evaluation, benchmarking and hardening",
+    "Demo day delivery, reflection and portfolio publication"
+  ],
+  "why_fde": "An FDE's first weeks on a customer engagement are exactly this sequence: learn the domain, audit the data, propose a credible blueprint, then build and demo it inside the customer's constraints. The studio is a full rehearsal of that motion, producing real artefacts as professional evidence.",
+  "prerequisites": "Learners must have completed Q1 (vertical patterns and playbook), K2 (RAG), L2 (agentic workflows), G2 (enterprise integration), M2 (deployment) and P1 (solution architecture).",
+  "technologies": [
+    "Python, FastAPI and pandas for the studio build",
+    "LLM APIs with structured outputs for domain extraction and answers",
+    "Vector database and retrieval stack for the vertical RAG core",
+    "Agent framework patterns for vertical workflow automation",
+    "PostgreSQL for audit trails and mock systems of record",
+    "Docker and deployment tooling for the release package",
+    "Evaluation harnesses and golden sets from N1"
+  ],
+  "outcomes": [
+    "Learners can run a simulated vertical discovery and turn notes into scoped requirements",
+    "Learners can audit a vertical dataset and its regulatory constraints",
+    "Learners can pitch a solution blueprint at a review gate and defend its feasibility",
+    "Learners can implement a vertical solution reusing RAG, agent and integration patterns",
+    "Learners can evaluate an industry AI solution against vertical benchmarks and a baseline workflow",
+    "Learners can deliver a demo-day presentation and handle live stakeholder questions",
+    "Learners can publish a specialisation portfolio piece documenting the build"
+  ],
+  "assignments": [
+    "Discovery and Blueprint Pack — stakeholder interview notes, data audit, regulatory scan and a pitched solution blueprint for the chosen vertical",
+    "Industry Solution Build — a working RAG-plus-agent vertical application with integrations and audit trails, built across guided milestones",
+    "Evaluation and Benchmark Report — a labelled vertical golden set, benchmark results against the baseline workflow and hardening evidence",
+    "Demo Day and Portfolio Piece — a delivered demo with live Q&A, plus a published portfolio write-up of the studio build"
+  ],
+  "final_assessment": "Demo day delivery: a working vertical solution presented to mock stakeholders, defended in live Q&A, and accompanied by the blueprint pack, evaluation report and published portfolio piece.",
+  "modules": [
+    {
+      "code": "Q2-M01",
+      "title": "Vertical Discovery, Data Audit and Solution Blueprint",
+      "hours": 12,
+      "description": "The studio opens with its planning phase. Learners commit to a vertical, run a discovery simulation with mock stakeholders, convert notes into requirements and user journeys, audit the vertical's dataset and regulatory constraints, and assemble a solution blueprint from the reference patterns learned in Q1. The module closes with a pitch at the blueprint review gate, where plans are challenged and approved before any build starts.",
+      "purpose": "Rehearse the pre-build half of FDE delivery — discovery, audit and blueprint — and gate the studio build on a defensible, evidence-backed plan.",
+      "concepts_skills": [
+        "Vertical selection criteria and commitment",
+        "Mock stakeholder interviews and note synthesis",
+        "Requirements and user journeys from discovery notes",
+        "Data audit: fields, gaps, quality and lineage",
+        "Sensitive field classification and consent mapping",
+        "Regulatory scans per vertical",
+        "Blueprint composition from reference patterns",
+        "Feasibility analysis, risk registers and blueprint pitching"
+      ],
+      "why_important": "Industry AI projects fail in discovery and data far more often than in code, so gating the build on a pitched blueprint is the professional pattern.",
+      "prerequisites": "Q1 pattern literacy and the personal vertical playbook, plus discovery practices from O1 and O2 and architecture documentation from P1.",
+      "objectives": [
+        "Select and commit to a vertical with justified criteria",
+        "Run a mock stakeholder interview and synthesise notes into requirements",
+        "Audit the vertical dataset and classify sensitive fields",
+        "Run the regulatory scan for the chosen vertical",
+        "Compose a solution blueprint from reference patterns with a risk register",
+        "Pitch the blueprint and defend feasibility at the review gate"
+      ],
+      "activities": [
+        "Role-play lab: stakeholder interviews with rotating mock customers",
+        "Lab: profile the vertical dataset and produce the data audit sheet",
+        "Workshop: blueprint drafting with pattern cards from the playbook",
+        "Gate review: pitch the blueprint to instructors acting as the customer architecture board"
+      ],
+      "competencies": [
+        "Can run a structured vertical discovery and produce scoped requirements",
+        "Can audit data and regulatory constraints for a specific vertical",
+        "Can compose a feasible blueprint from reference patterns",
+        "Can pitch a solution plan and handle challenge questions"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Choosing a Vertical and Running the Discovery Simulation",
+          "hours": 4.0,
+          "description": "The studio begins with commitment. Learners score candidate verticals against personal interest, data access and market demand, then run a discovery simulation with mock stakeholders playing buyer, user and IT roles. Interview notes are synthesised into requirements and user journeys that will scope the build.",
+          "understanding": "Learners understand how discovery converts sector interest into a scoped, evidence-backed problem definition, and how different stakeholder roles produce different requirements.",
+          "why_important": "FDE credibility is built or lost in discovery; a well-run interview and an honest scope are what the rest of the build stands on.",
+          "terms": [
+            "vertical selection criteria",
+            "stakeholder map",
+            "discovery interview",
+            "pain point",
+            "user journey",
+            "requirement",
+            "scope creep"
+          ],
+          "examples": [
+            "A weighted scoring matrix comparing three candidate verticals on data access, regulation and personal interest",
+            "A discovery interview script with opener, context, pain and success-metric questions",
+            "A user journey for a claims handler showing where an assistant would save time"
+          ],
+          "applications": [
+            "Pre-sales discovery for an enterprise AI vendor",
+            "Internal innovation scouting inside an incumbent",
+            "Scoping a first FDE engagement with a new customer"
+          ],
+          "exercises": [
+            "Score and defend the vertical selection matrix",
+            "Run and be interviewed in the discovery simulation",
+            "Synthesise interview notes into a requirements list",
+            "Draft the primary user journey with a measurable success metric"
+          ],
+          "prereq_concepts": "Discovery and interview techniques from O1, requirements practices from O2, and the vertical playbook from Q1.",
+          "outcomes": [
+            "Justify a vertical choice with weighted criteria",
+            "Run a structured stakeholder interview with note capture",
+            "Convert discovery notes into requirements and user journeys",
+            "Define a measurable success metric for the studio build"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Scoring and Committing to a Studio Vertical",
+              "description": "Learners score candidate verticals on data access, regulatory load, market demand and personal interest, then commit to one for the whole studio. The commitment includes the selection rationale that will appear in the portfolio piece.",
+              "concepts": [
+                "Vertical selection criteria",
+                "Commitment and rationale"
+              ],
+              "topics": [
+                "Candidate verticals from the personal playbook",
+                "Scoring data access, regulation, demand and interest",
+                "Portfolio value of different verticals",
+                "Writing the selection rationale"
+              ],
+              "terms": [
+                "selection criteria",
+                "weighted scoring",
+                "regulatory load",
+                "portfolio rationale"
+              ],
+              "example": "Demo: a completed scoring matrix where insurance beats logistics and healthcare on data access and feasible scope for a studio-length build.",
+              "hands_on": "Learners complete their own scoring matrix and commit to a vertical with a written rationale reviewed by a peer.",
+              "objective": "Learners will be able to select and commit to a studio vertical using weighted, defensible criteria.",
+              "outcome": "A scoring matrix and a one-paragraph commitment rationale for the chosen vertical.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Interviewing Mock Stakeholders in the Target Vertical",
+              "description": "Learners run structured discovery interviews with instructors and peers playing buyer, end user and IT gatekeeper roles in the chosen vertical. The lab emphasises open questions, pain-point capture and metric identification under role-play pressure.",
+              "concepts": [
+                "Stakeholder role differences",
+                "Interview technique under time pressure"
+              ],
+              "topics": [
+                "Buyer, user and IT stakeholder concerns",
+                "Question ladders: context, pain, workaround, metric",
+                "Note capture and recording discipline",
+                "Reading and handling objections"
+              ],
+              "terms": [
+                "stakeholder map",
+                "pain point",
+                "success metric",
+                "objection handling"
+              ],
+              "example": "Demo: a recorded two-minute mock interview excerpt in which the interviewer extracts a measurable pain point from a sceptical operations manager.",
+              "hands_on": "Learners conduct two timed mock interviews in their vertical, once as interviewer and once as stakeholder, capturing structured notes both times.",
+              "objective": "Learners will be able to run a structured discovery interview and capture pain points with metrics.",
+              "outcome": "Interview notes from both roles with at least three pain points and one measurable success metric each.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Turning Discovery Notes into Requirements and User Journeys",
+              "description": "Learners synthesise raw interview notes into a scoped requirements list and a primary user journey, separating must-haves from later phases. The lesson covers honest scope decisions and the measurable success metric that evaluation in the build module will test.",
+              "concepts": [
+                "Requirements synthesis",
+                "Scope control and user journeys"
+              ],
+              "topics": [
+                "From notes to requirement statements",
+                "Must-have versus phase-two scoping",
+                "User journey mapping with touch points",
+                "Defining the measurable success metric"
+              ],
+              "terms": [
+                "requirement",
+                "user journey",
+                "scope creep",
+                "success metric"
+              ],
+              "example": "Demo: a requirements table where eleven raw notes collapse into five buildable requirements, each traced back to a stakeholder quote.",
+              "hands_on": "Learners produce a scoped requirements list and a primary user journey with a success metric approved against their interview notes.",
+              "objective": "Learners will be able to synthesise discovery notes into scoped requirements, a user journey and a testable success metric.",
+              "outcome": "A requirements list with traceability to notes, a user journey diagram and a written success metric.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Auditing the Vertical Data and Scanning Regulation",
+          "hours": 4.0,
+          "description": "Blueprints fail on data surprises and regulatory blind spots. Learners profile the studio dataset field by field, classify sensitive fields, map consent and access flows, and run a regulatory scan for their chosen vertical. The audit pack produced here becomes a blueprint annex and later drives hardening in the build module.",
+          "understanding": "Learners understand the data audit and regulatory scan as pre-build risk control: knowing field quality, sensitivity and legal constraints before architecture is committed.",
+          "why_important": "Most industry AI rework traces back to data gaps and privacy misreads discovered too late, so the audit pack is the cheapest insurance in the project.",
+          "terms": [
+            "data audit",
+            "data lineage",
+            "sensitive field",
+            "consent",
+            "data subject request",
+            "regulatory scan",
+            "records of processing"
+          ],
+          "examples": [
+            "A data audit sheet profiling every field of a mock insurance claims dataset with quality flags",
+            "A sensitive field classification marking claimant names, health notes and payment details",
+            "A regulatory scan checklist completed for a financial services vertical"
+          ],
+          "applications": [
+            "Pre-contract data due diligence on an FDE engagement",
+            "Privacy review for a new AI feature in a regulated firm",
+            "Feasibility checks before promising delivery dates"
+          ],
+          "exercises": [
+            "Profile the studio dataset and flag quality gaps",
+            "Classify sensitive fields and design the consent map",
+            "Run the regulatory scan and write the compliance actions",
+            "Present the audit pack in a peer walkthrough"
+          ],
+          "prereq_concepts": "Privacy and compliance fundamentals from N2, data profiling practices from E3, and the data reality audit from Q1.",
+          "outcomes": [
+            "Profile a vertical dataset and report quality gaps with severity",
+            "Classify sensitive fields and design consent-aware access",
+            "Run a vertical regulatory scan and derive compliance actions",
+            "Assemble an audit pack that can stand behind a blueprint"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Profiling the Studio Dataset Field by Field",
+              "description": "Learners profile the mock vertical dataset: schemas, distributions, nulls, duplicates, freshness and lineage. The profile produces a severity-ranked gap list that will constrain the blueprint.",
+              "concepts": [
+                "Field-level data profiling",
+                "Quality gap severity ranking"
+              ],
+              "topics": [
+                "Schema and field inventory",
+                "Nulls, duplicates and outliers by field",
+                "Freshness and lineage of each source",
+                "Ranking gaps by solution impact"
+              ],
+              "terms": [
+                "data profiling",
+                "data lineage",
+                "data quality gap",
+                "field inventory"
+              ],
+              "example": "Demo: a pandas profiling script that turns the mock claims dataset into a field-by-field quality report with severity flags.",
+              "hands_on": "Learners run and extend the profiling script on their vertical dataset and produce a severity-ranked gap list.",
+              "objective": "Learners will be able to profile a vertical dataset and rank quality gaps by solution impact.",
+              "outcome": "A data audit sheet with field inventory, quality flags and a ranked gap list.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Classifying Sensitive Fields and Mapping Consent",
+              "description": "Learners classify fields by sensitivity for their vertical, map where consent and access checks must apply, and design de-identification for data that leaves the trusted boundary. The lesson turns classification into concrete pipeline decisions.",
+              "concepts": [
+                "Sensitivity classification",
+                "Consent and access mapping"
+              ],
+              "topics": [
+                "Direct, quasi and derived identifiers per vertical",
+                "Consent purposes and scope mapping",
+                "Access control and need-to-know design",
+                "De-identification at boundaries"
+              ],
+              "terms": [
+                "sensitive field",
+                "quasi-identifier",
+                "consent map",
+                "de-identification"
+              ],
+              "example": "Demo: a consent map for the claims dataset showing which fields each role may see and where masking applies in the pipeline.",
+              "hands_on": "Learners classify their dataset's fields and draw the consent and access map with masking points marked.",
+              "objective": "Learners will be able to classify sensitive fields and design consent-aware access for a vertical dataset.",
+              "outcome": "A sensitivity classification table and a consent map with masking boundaries for the studio build.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running the Regulatory Scan for the Chosen Vertical",
+              "description": "Learners run a structured regulatory scan for their vertical, covering applicable regimes, prohibited uses, documentation duties and red lines, and derive the compliance actions the build must implement. The scan completes the audit pack.",
+              "concepts": [
+                "Regulatory regime mapping",
+                "Compliance action derivation"
+              ],
+              "topics": [
+                "Applicable regimes per vertical: privacy, sector law and AI duties",
+                "Prohibited and high-risk uses",
+                "Documentation and approval duties",
+                "Turning scan findings into build actions"
+              ],
+              "terms": [
+                "regulatory scan",
+                "high-risk use",
+                "compliance action",
+                "audit readiness"
+              ],
+              "example": "Demo: a completed regulatory scan for the insurance vertical listing four regimes with derived build actions such as logging and human review.",
+              "hands_on": "Learners complete the regulatory scan for their vertical, write the compliance actions into the audit pack, and present it to a peer.",
+              "objective": "Learners will be able to run a vertical regulatory scan and derive concrete compliance actions for the build.",
+              "outcome": "A regulatory scan sheet and compliance actions list, presented in a peer walkthrough of the full audit pack.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Blueprint, Feasibility and the Pitch Gate",
+          "hours": 4.0,
+          "description": "Learners compose the solution blueprint by reusing reference patterns from their Q1 playbook inside the audited constraints, stress-test feasibility on cost, latency, data and schedule, and maintain a risk register. The module closes with the blueprint pitch gate, where plans are challenged and approved before the build module begins.",
+          "understanding": "Learners understand how to assemble a vertical blueprint from proven reference patterns and defend its feasibility under challenge, balancing pattern reuse against vertical-specific constraints.",
+          "why_important": "The pitch gate rehearses the proposal moment of FDE work, where credibility and business are won or lost before code is written.",
+          "terms": [
+            "solution blueprint",
+            "reference pattern",
+            "feasibility analysis",
+            "risk register",
+            "review gate",
+            "architecture decision record",
+            "pitch deck"
+          ],
+          "examples": [
+            "A blueprint that composes a RAG core, an agent layer and CRM integration for an insurance claims assistant",
+            "A cost model comparing two retrieval architectures at expected query volumes",
+            "A risk register entry with likelihood, impact and mitigation for a data-availability risk"
+          ],
+          "applications": [
+            "Pre-sales solution proposals in enterprise AI",
+            "Internal architecture reviews before build approval",
+            "Customer-facing blueprint walkthroughs"
+          ],
+          "exercises": [
+            "Compose the blueprint from pattern cards and record decisions as ADRs",
+            "Build the cost and latency feasibility model",
+            "Write the risk register with mitigations and owners",
+            "Pitch the blueprint at the review gate and incorporate feedback"
+          ],
+          "prereq_concepts": "Reference architectures from P1, documentation and presentation practices from P2, and audit results from chapter two of this module.",
+          "outcomes": [
+            "Compose a vertical blueprint from reference patterns and record decisions as ADRs",
+            "Model cost and latency feasibility at expected volumes",
+            "Write a risk register with mitigations and owners",
+            "Pitch a blueprint at a review gate and defend it under challenge"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Composing the Solution Blueprint from Reference Patterns",
+              "description": "Learners draft the blueprint by combining pattern cards from their playbook, such as a RAG core, an agent layer and integrations with human review, into a vertical-specific architecture. The key choices are recorded as architecture decision records.",
+              "concepts": [
+                "Pattern composition",
+                "Architecture decision records"
+              ],
+              "topics": [
+                "Selecting reference patterns against requirements",
+                "Vertical-specific adaptations from the audit pack",
+                "C4 views for the blueprint",
+                "Writing ADRs for the three biggest choices"
+              ],
+              "terms": [
+                "solution blueprint",
+                "pattern card",
+                "architecture decision record",
+                "C4 diagram"
+              ],
+              "example": "Demo: a claims assistant blueprint assembled from three pattern cards with two audit-driven adaptations and three written ADRs.",
+              "hands_on": "Learners compose their blueprint in C4 sketches and write ADRs for their three most consequential decisions.",
+              "objective": "Learners will be able to compose a vertical solution blueprint from reference patterns and justify decisions with ADRs.",
+              "outcome": "A blueprint document with C4 views, pattern provenance and three written ADRs.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Stress-Testing Feasibility: Cost, Latency and Data",
+              "description": "Learners build a simple feasibility model covering token and infrastructure cost, response latency and data readiness, and mark the assumptions that could sink the build. Honest feasibility protects the demo-day promise.",
+              "concepts": [
+                "Cost and latency modelling",
+                "Assumption risk"
+              ],
+              "topics": [
+                "Token cost estimates at expected volumes",
+                "Latency budgets per user journey step",
+                "Data readiness against the gap list",
+                "Kill criteria and fallback scopes"
+              ],
+              "terms": [
+                "cost model",
+                "latency budget",
+                "assumption register",
+                "fallback scope"
+              ],
+              "example": "Demo: a feasibility model showing a monthly token cost estimate and a latency budget for the claims assistant at five thousand queries.",
+              "hands_on": "Learners build the feasibility model for their blueprint and define kill criteria and a reduced fallback scope.",
+              "objective": "Learners will be able to model cost, latency and data feasibility and set kill criteria for the build.",
+              "outcome": "A feasibility model with assumptions flagged and a documented fallback scope.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Pitching the Blueprint at the Review Gate",
+              "description": "Learners pitch the blueprint to a review board playing the customer's architecture and security stakeholders, defend feasibility under challenge, and incorporate feedback into a final build plan. Passing the gate is required to enter the build module.",
+              "concepts": [
+                "Blueprint pitching",
+                "Challenge handling and feedback intake"
+              ],
+              "topics": [
+                "Pitch structure: problem, solution, evidence, risks",
+                "Handling architecture and security challenges",
+                "Recording and triaging gate feedback",
+                "Freezing the build plan and milestones"
+              ],
+              "terms": [
+                "review gate",
+                "pitch deck",
+                "challenge question",
+                "build plan"
+              ],
+              "example": "Demo: a seven-slide blueprint pitch with the audit pack annexes and a rehearsed answer to the hardest security question.",
+              "hands_on": "Learners deliver the pitch, answer board questions, then update the blueprint and freeze a milestone build plan for the guided build.",
+              "objective": "Learners will be able to pitch a solution blueprint at a review gate and convert feedback into a frozen build plan.",
+              "outcome": "A passed pitch with recorded feedback and a frozen milestone plan approved for the build module.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "Q2-M02",
+      "title": "Guided Build: Industry Solution Implementation and Showcase",
+      "hours": 18,
+      "description": "The studio becomes a build. Learners implement the approved blueprint in guided milestones: a vertical data pipeline and RAG core, an agent layer for vertical workflows, integrations with mock systems of record, and the audit trails required by the regulatory scan. They then build a vertical evaluation set, benchmark answer quality against the baseline workflow, harden the solution, and close with a rehearsed demo day, a documented reflection and a published specialisation portfolio piece.",
+      "purpose": "Execute a full guided delivery that reuses the programme's core patterns inside a real vertical's constraints and produces portfolio-grade evidence.",
+      "concepts_skills": [
+        "Vertical data ingestion and retrieval core",
+        "Grounded generation with domain answer behaviour",
+        "Agent layers for vertical workflows",
+        "Mock system-of-record integrations with webhooks",
+        "Audit trail, redaction and guardrail implementation from the regulatory scan",
+        "Vertical evaluation sets and benchmark comparisons",
+        "Demo delivery and live stakeholder Q&A",
+        "Build reflection and portfolio publication"
+      ],
+      "why_important": "This is the learner's flagship specialisation artefact: a working, evaluated, industry-specific AI solution demonstrated to stakeholders exactly as an FDE would deliver it.",
+      "prerequisites": "The passed blueprint gate from Q2-M01, plus RAG from K2, agents from L2, integrations from G2, deployment from M2 and evaluation from N1.",
+      "objectives": [
+        "Implement the vertical data pipeline and RAG core from the blueprint",
+        "Wire an agent layer for the primary vertical workflow",
+        "Integrate with mock systems of record and log auditable events",
+        "Build and run a vertical evaluation set and benchmark",
+        "Harden the solution against the compliance actions from the audit",
+        "Deliver a demo-day presentation and publish the portfolio piece"
+      ],
+      "activities": [
+        "Guided build labs with weekly milestone checkpoints",
+        "Lab: evaluation harness construction and benchmark runs",
+        "Hardening lab: redaction, guardrails and failure drills",
+        "Demo day with mock stakeholders and live Q&A"
+      ],
+      "competencies": [
+        "Can implement a vertical RAG-plus-agent solution inside regulatory constraints",
+        "Can evaluate industry AI against vertical-specific benchmarks",
+        "Can integrate with enterprise systems and keep audit trails",
+        "Can deliver and defend a customer demo of an AI solution"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Implementing the Vertical RAG Core and Agent Layer",
+          "hours": 6.0,
+          "description": "The build starts with data and retrieval. Learners implement the ingestion pipeline for their vertical corpus, build the retrieval and grounded generation core with domain-appropriate answer behaviour, wire the agent layer for the primary workflow, and integrate with mock systems of record through APIs and webhooks. Audit logging is built in from the first commit rather than added later.",
+          "understanding": "Learners understand how the programme's RAG and agent patterns adapt to vertical data, answer behaviour and integration constraints, and how audit requirements shape implementation order.",
+          "why_important": "This chapter is where the blueprint becomes software: every pattern from schools K, L and G is reused under the vertical's real constraints.",
+          "terms": [
+            "ingestion pipeline",
+            "grounded generation",
+            "answer behaviour",
+            "tool calling",
+            "webhook",
+            "system of record",
+            "audit log"
+          ],
+          "examples": [
+            "A claims corpus ingestion pipeline with document classification, chunking and metadata filters for policy scope",
+            "An agent that drafts a claim summary by calling the mock claims API with every tool call logged",
+            "A webhook integration that files the agent's output back into the mock CRM with an audit event"
+          ],
+          "applications": [
+            "Claims and policy assistants in insurance",
+            "Records-grounded clinical or financial question answering",
+            "Vertical workflow copilots over ERP and CRM systems"
+          ],
+          "exercises": [
+            "Implement ingestion and retrieval with vertical metadata filters",
+            "Define and test answer behaviour including refusals",
+            "Build the agent workflow with tool and audit logging",
+            "Wire one integration end to end with a webhook callback"
+          ],
+          "prereq_concepts": "RAG pipeline from K2, agent tool calling from L1 and orchestration from L2, plus API and integration patterns from G1 and G2.",
+          "outcomes": [
+            "Implement a vertical ingestion and retrieval pipeline with metadata scoping",
+            "Deliver grounded generation with tested answer and refusal behaviour",
+            "Wire an agent workflow with tools and logged calls",
+            "Integrate with a mock system of record and keep an audit trail"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Standing Up the Vertical Ingestion Pipeline",
+              "description": "Learners build ingestion for their vertical corpus: document classification, chunking tuned to the corpus, metadata filters for scoping, and incremental refresh. The milestone checkpoint tests retrieval quality on known questions.",
+              "concepts": [
+                "Corpus-specific chunking",
+                "Metadata scoping for retrieval"
+              ],
+              "topics": [
+                "Document classification and routing at ingest",
+                "Chunking strategies for the vertical corpus",
+                "Metadata fields for scope filters",
+                "Incremental refresh and freshness checks"
+              ],
+              "terms": [
+                "ingestion pipeline",
+                "chunking policy",
+                "metadata filter",
+                "incremental refresh"
+              ],
+              "example": "Demo: a policy corpus ingest that classifies documents, applies structure-aware chunking and indexes with scope metadata for line-of-business filters.",
+              "hands_on": "Learners implement their ingestion pipeline and pass the milestone check of five known questions retrieved with correct scope.",
+              "objective": "Learners will be able to build a vertical ingestion pipeline with metadata scoping and verify retrieval quality at a checkpoint.",
+              "outcome": "A running ingestion pipeline that passes the retrieval milestone on the five known questions.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Building Grounded Generation with Domain Answer Behaviour",
+              "description": "Learners implement the answer layer: prompts that enforce the vertical's answer style, citations back to retrieved passages, refusal behaviour when evidence is missing, and the sensitivity rules from the audit. The lesson treats answer behaviour as a specification, not an afterthought.",
+              "concepts": [
+                "Answer behaviour specification",
+                "Citation and refusal behaviour"
+              ],
+              "topics": [
+                "Domain answer style and structure",
+                "Citations back to sources and scopes",
+                "Refusal and escalation when evidence is missing",
+                "Sensitivity rules from the consent map"
+              ],
+              "terms": [
+                "answer behaviour",
+                "citation",
+                "refusal",
+                "escalation"
+              ],
+              "example": "Demo: an insurance answer that cites the exact policy clauses used and refuses a coverage question outside the retrieved evidence with a routing suggestion.",
+              "hands_on": "Learners implement and test their answer layer against a behaviour checklist of grounded, cited and refused cases.",
+              "objective": "Learners will be able to implement grounded generation with specified citation, refusal and sensitivity behaviour.",
+              "outcome": "An answer layer passing a written behaviour checklist covering citation and refusal cases.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Wiring the Agent Layer for the Primary Vertical Workflow",
+              "description": "Learners wrap the RAG core in an agent that executes the primary user journey: planning the workflow steps, calling tools against mock vertical APIs, and logging every decision. Guardrails bound what the agent may do alone.",
+              "concepts": [
+                "Workflow agents over RAG cores",
+                "Tool and guardrail design"
+              ],
+              "topics": [
+                "Agent loop design for the primary journey",
+                "Tool definitions against mock vertical APIs",
+                "Guardrails and human approval points",
+                "Logging agent decisions for audit"
+              ],
+              "terms": [
+                "agent loop",
+                "tool calling",
+                "guardrail",
+                "human approval point"
+              ],
+              "example": "Demo: a claims triage agent that retrieves the claim record, drafts a summary and requests approval before filing, with every tool call logged.",
+              "hands_on": "Learners implement the agent for their primary journey with guardrails and full decision logging, and demo it at the milestone check.",
+              "objective": "Learners will be able to implement a workflow agent with bounded tools, guardrails and audit logging.",
+              "outcome": "A working agent for the primary journey with logged tool calls and a guardrail test transcript.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Integrating with Mock Systems of Record",
+              "description": "Learners connect the solution to a mock system of record through APIs and a webhook callback, closing the loop from question to filed action. The lesson covers authentication, retry behaviour and writing audit events for every integration step.",
+              "concepts": [
+                "System-of-record integration",
+                "Event logging at boundaries"
+              ],
+              "topics": [
+                "Authenticated API calls to the mock system",
+                "Webhook callbacks and idempotency",
+                "Retry and failure handling",
+                "Audit events for integration actions"
+              ],
+              "terms": [
+                "webhook",
+                "idempotency",
+                "retry policy",
+                "integration audit"
+              ],
+              "example": "Demo: the agent's draft filed to a mock CRM via webhook with a retry and an audit event, then verified by reading the record back.",
+              "hands_on": "Learners implement one end-to-end integration with authentication, retries and audit events, and verify it with a read-back test.",
+              "objective": "Learners will be able to integrate the solution with a system of record and keep reliable audit events.",
+              "outcome": "A working end-to-end integration with a passing read-back verification test.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Evaluating, Benchmarking and Hardening the Solution",
+          "hours": 5.0,
+          "description": "A demo without evidence is a demo that dies in Q&A. Learners build a vertical evaluation set from real stakeholder questions, benchmark the solution against the baseline workflow, harden it against the compliance actions from the audit, and run failure drills before demo day. The chapter produces the evaluation and benchmark report that accompanies the build.",
+          "understanding": "Learners understand how vertical evaluation turns opinions into evidence: golden questions, baseline comparisons, compliance checks and rehearsed failure handling.",
+          "why_important": "Enterprise buyers ask for proof, and the evaluation report plus hardening evidence are what make the demo defensible.",
+          "terms": [
+            "golden set",
+            "groundedness",
+            "benchmark",
+            "baseline workflow",
+            "redaction",
+            "guardrail",
+            "failure drill"
+          ],
+          "examples": [
+            "A fifty-question golden set with groundedness and citation checks for a claims assistant",
+            "A benchmark table comparing assistant answers to manual workflow answers on speed and correctness",
+            "A failure drill where a data outage forces a graceful degradation path"
+          ],
+          "applications": [
+            "Pre-go-live evaluation of an enterprise AI assistant",
+            "Compliance evidence for a regulated deployment",
+            "Continuous regression checks after each build iteration"
+          ],
+          "exercises": [
+            "Build and label the vertical golden set",
+            "Run the benchmark and write the evaluation report",
+            "Implement the compliance hardening items",
+            "Rehearse failure drills and record the responses"
+          ],
+          "prereq_concepts": "AI evaluation from N1, privacy hardening from N2, and the compliance actions from the studio audit.",
+          "outcomes": [
+            "Build a labelled vertical golden set with groundedness checks",
+            "Benchmark the solution against the baseline workflow",
+            "Implement redaction, guardrails and audit logging to compliance standard",
+            "Run failure drills and document degradation behaviour"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Building a Vertical Evaluation Set from Real Questions",
+              "description": "Learners collect real questions from their discovery notes and mock stakeholders, then label them with expected answers, acceptable sources and groundedness checks. The golden set becomes the objective referee for the build.",
+              "concepts": [
+                "Golden set construction",
+                "Groundedness labelling"
+              ],
+              "topics": [
+                "Question sourcing from discovery and interviews",
+                "Labels: expected answer, acceptable sources, refusals",
+                "Groundedness and citation checks",
+                "Set size, coverage and versioning"
+              ],
+              "terms": [
+                "golden set",
+                "groundedness",
+                "label guide",
+                "coverage matrix"
+              ],
+              "example": "Demo: a fifty-question insurance golden set with labels, refusal cases and a coverage matrix across policy lines.",
+              "hands_on": "Learners build their own golden set with labels and a coverage matrix, and double-label a partner's set for agreement practice.",
+              "objective": "Learners will be able to construct a labelled vertical evaluation set with groundedness and refusal cases.",
+              "outcome": "A versioned golden set with labels, coverage matrix and an inter-labeler agreement check.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Benchmarking Against the Baseline Workflow",
+              "description": "Learners run the golden set through the solution and through the manual baseline workflow, comparing correctness, speed and escalation behaviour. The benchmark table becomes the core evidence in the demo and portfolio piece.",
+              "concepts": [
+                "Baseline comparison design",
+                "Benchmark reporting"
+              ],
+              "topics": [
+                "Defining the manual baseline fairly",
+                "Correctness, speed and escalation metrics",
+                "Running the paired benchmark",
+                "Reporting results with honest caveats"
+              ],
+              "terms": [
+                "benchmark",
+                "baseline workflow",
+                "paired comparison",
+                "escalation rate"
+              ],
+              "example": "Demo: a benchmark table where the assistant answers forty-four of fifty golden questions correctly versus forty-one by the manual baseline, at a tenth of the time.",
+              "hands_on": "Learners run their paired benchmark and write the results table with caveats into the evaluation report.",
+              "objective": "Learners will be able to benchmark an AI solution against a fair baseline workflow and report results honestly.",
+              "outcome": "A benchmark results table with methodology notes in the evaluation report.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Hardening for Compliance: Redaction, Guardrails and Logging",
+              "description": "Learners implement the compliance actions from their audit pack: redaction at boundaries, guardrails on agent behaviour, complete audit logging and access checks. Each item is verified against the audit, not assumed.",
+              "concepts": [
+                "Compliance-driven hardening",
+                "Verification against the audit pack"
+              ],
+              "topics": [
+                "Redaction at the consent map boundaries",
+                "Guardrail updates from the regulatory scan",
+                "Audit trail completeness checks",
+                "Access control verification"
+              ],
+              "terms": [
+                "redaction",
+                "guardrail",
+                "audit trail",
+                "access control"
+              ],
+              "example": "Demo: a redaction check showing claimant identifiers masked before any external call, verified by an automated boundary test.",
+              "hands_on": "Learners implement and verify each compliance action from their audit pack with a written verification note.",
+              "objective": "Learners will be able to implement compliance hardening and verify it against the audit pack.",
+              "outcome": "A compliance checklist with every audit action implemented and verified in the codebase.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Failure Drills and Demo Readiness",
+              "description": "Learners rehearse what happens when things go wrong mid-demo: retrieval outages, stale data and unexpected questions. Graceful degradation paths are implemented and drilled until they are boring.",
+              "concepts": [
+                "Failure drill design",
+                "Graceful degradation"
+              ],
+              "topics": [
+                "Simulating retrieval and integration outages",
+                "Degradation paths and user messaging",
+                "Recovery behaviour and monitoring alerts",
+                "Demo-day readiness checklist"
+              ],
+              "terms": [
+                "failure drill",
+                "graceful degradation",
+                "readiness checklist",
+                "monitoring alert"
+              ],
+              "example": "Demo: a retrieval outage triggered live, showing the assistant degrade to a helpful fallback message instead of hallucinating.",
+              "hands_on": "Learners implement degradation paths, run three scripted failure drills, and complete the demo readiness checklist.",
+              "objective": "Learners will be able to design and drill graceful failure behaviour for a live demo.",
+              "outcome": "Three drilled failure scenarios with degradation paths and a completed readiness checklist.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Demo Day, Reflection and the Specialisation Portfolio",
+          "hours": 7.0,
+          "description": "The studio closes with delivery. Learners package the solution for the customer environment, rehearse the demo with vertical stakeholders, deliver it on demo day with live Q&A, and reflect on the build against the original success metric. They then write and publish the specialisation portfolio piece that presents the entire journey from discovery to demo as evidence for employers.",
+          "understanding": "Learners understand delivery as part of the engineering role: a packaged deployment, a rehearsed narrative, a live performance under question, and an honest reflection that turns a project into professional evidence.",
+          "why_important": "Demo day is the FDE's signature moment, and the portfolio piece converts it into career capital for the capstone school and the job market.",
+          "terms": [
+            "release candidate",
+            "deployment package",
+            "demo script",
+            "Q&A defence",
+            "retrospective",
+            "portfolio piece",
+            "case study write-up"
+          ],
+          "examples": [
+            "A containerised release candidate with configuration, runbook and demo seed data",
+            "A seven-minute demo script hitting problem, live walkthrough and benchmark results",
+            "A portfolio case study walking from discovery notes to benchmark table with artefact links"
+          ],
+          "applications": [
+            "Customer demo days in enterprise AI delivery",
+            "Handover presentations to client technical teams",
+            "Portfolio case studies for FDE job applications"
+          ],
+          "exercises": [
+            "Package the release candidate with runbook and seed data",
+            "Rehearse the demo with a stakeholder audience and iterate the script",
+            "Deliver the demo day presentation with live Q&A",
+            "Write the retrospective and publish the portfolio piece"
+          ],
+          "prereq_concepts": "Deployment from M2, documentation and demo practice from P2, and the build and evaluation evidence from chapters four and five.",
+          "outcomes": [
+            "Package a releasable solution with configuration and runbook",
+            "Rehearse and deliver a vertical demo with live Q&A",
+            "Reflect on the build against the original success metric",
+            "Publish a specialisation portfolio piece presenting the full studio journey"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Packaging the Solution for the Customer Environment",
+              "description": "Learners package the build as a release candidate: containerised services, externalised configuration, a runbook and demo seed data. The package must start cleanly on a fresh environment because the demo depends on it.",
+              "concepts": [
+                "Release packaging",
+                "Runbook and seed data"
+              ],
+              "topics": [
+                "Containerising the services from M2",
+                "Externalising configuration and secrets",
+                "Writing the operations runbook",
+                "Seed data for repeatable demos"
+              ],
+              "terms": [
+                "release candidate",
+                "container image",
+                "runbook",
+                "seed data"
+              ],
+              "example": "Demo: a Docker Compose package that brings the whole assistant up on a fresh machine with seeded demo claims in under five minutes.",
+              "hands_on": "Learners package their solution and prove it cold-starts cleanly on a fresh environment, timing the run.",
+              "objective": "Learners will be able to package an AI solution as a clean-start release candidate with runbook and seed data.",
+              "outcome": "A release package that cold-starts on a fresh environment with a written runbook.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Rehearsing the Demo with Vertical Stakeholders",
+              "description": "Learners script the demo around problem, live walkthrough, benchmark evidence and close, then rehearse it in front of peers playing vertical stakeholders. Rehearsal feedback iterates the script and surfaces weak answers before demo day.",
+              "concepts": [
+                "Demo scripting",
+                "Rehearsal feedback loops"
+              ],
+              "topics": [
+                "Demo narrative arc from the user journey",
+                "Live walkthrough choreography and fallback plan",
+                "Presenting benchmark evidence credibly",
+                "Harvesting rehearsal feedback into script fixes"
+              ],
+              "terms": [
+                "demo script",
+                "narrative arc",
+                "fallback plan",
+                "rehearsal feedback"
+              ],
+              "example": "Demo: a timed seven-minute rehearsal where a stakeholder interruption forces the presenter to recover using the fallback plan.",
+              "hands_on": "Learners script, rehearse and iterate their demo twice with peer stakeholders, recording the fixes applied.",
+              "objective": "Learners will be able to script and rehearse a vertical demo and iterate it from feedback.",
+              "outcome": "A rehearsed demo script with a fallback plan and a log of rehearsal-driven fixes.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Delivering on Demo Day and Handling Live Questions",
+              "description": "Demo day arrives: learners deliver the rehearsed demo to a mixed audience including mock customer stakeholders, then field live questions on architecture, data, compliance and cost. The Q&A is assessed as part of the delivery.",
+              "concepts": [
+                "Live delivery under pressure",
+                "Question handling"
+              ],
+              "topics": [
+                "Delivering the rehearsed narrative live",
+                "Handling architecture, compliance and cost questions",
+                "Recovering from live failures with the fallback plan",
+                "Reading and managing the room"
+              ],
+              "terms": [
+                "demo day",
+                "live Q&A",
+                "objection",
+                "fallback plan"
+              ],
+              "example": "Demo: a recorded excerpt of a strong live answer to 'what happens to our data' that cites the consent map and audit trail.",
+              "hands_on": "Learners deliver the demo and take questions from the panel, then receive a structured assessment of content and delivery.",
+              "objective": "Learners will be able to deliver a vertical solution demo and defend it in live stakeholder Q&A.",
+              "outcome": "A delivered demo with a passing assessment of narrative, evidence and question handling.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Reflecting on the Build Against the Success Metric",
+              "description": "Learners run a structured retrospective comparing outcomes to the discovery-phase success metric, cataloguing what worked, what failed and what they would change. The reflection feeds honestly into the portfolio piece.",
+              "concepts": [
+                "Structured retrospectives",
+                "Metric-based honesty"
+              ],
+              "topics": [
+                "Comparing delivered outcomes to the success metric",
+                "What the audit pack predicted versus what happened",
+                "Pattern lessons for the next engagement",
+                "Feed-forward actions for the capstone"
+              ],
+              "terms": [
+                "retrospective",
+                "success metric",
+                "feed-forward",
+                "lessons learned"
+              ],
+              "example": "Demo: a retrospective sheet where the claims assistant's forty-four-of-fifty benchmark result is compared honestly against the original success metric.",
+              "hands_on": "Learners write their retrospective with metric comparison and three concrete lessons, reviewed in a peer session.",
+              "objective": "Learners will be able to run an honest retrospective against the original success metric.",
+              "outcome": "A written retrospective with metric comparison, lessons and feed-forward actions.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Writing and Publishing the Specialisation Portfolio Piece",
+              "description": "Learners write the portfolio case study that presents the full studio journey from vertical choice through discovery, audit, blueprint, build, evaluation and demo, with links to artefacts and honest limits. The piece is published as the school's flagship deliverable.",
+              "concepts": [
+                "Case study writing",
+                "Artefact evidence and honest limits"
+              ],
+              "topics": [
+                "Case study structure from problem to results",
+                "Selecting and linking artefacts",
+                "Stating limits and next iterations",
+                "Publishing and presenting the piece"
+              ],
+              "terms": [
+                "case study",
+                "portfolio piece",
+                "artefact link",
+                "honest limits"
+              ],
+              "example": "Demo: a published insurance assistant case study that links the blueprint, evaluation report and demo recording with a clear limits section.",
+              "hands_on": "Learners write, peer-review and publish their specialisation portfolio piece with linked artefacts.",
+              "objective": "Learners will be able to publish a portfolio case study presenting an industry AI build with evidence and honest limits.",
+              "outcome": "A published specialisation portfolio piece with linked artefacts, ready for the capstone school and job applications.",
+              "hours": 2.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,889 @@
+{
+  "code": "J1",
+  "school": "J",
+  "title": "Generative AI Foundations and the LLM Technology Stack",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course explains how generative AI systems actually work and then puts that understanding to work at the API layer. Learners study the difference between generative and discriminative models, the intuition behind tokens, embeddings and attention, and the model landscape from frontier hosted APIs to open-weight models. The second half is hands-on: calling OpenAI-compatible LLM APIs from Python, tuning request parameters, streaming responses, computing and controlling cost, and serving open models locally with Ollama. By the end, learners can read a provider's documentation critically and operate LLM APIs as an engineering platform rather than a novelty.",
+  "studies": [
+    "How generative models differ from classifiers and how next-token prediction drives text generation",
+    "Tokenization, embedding intuition, self-attention and context windows",
+    "The model landscape: families, sizes, modalities, and open versus closed weights",
+    "Calling OpenAI-compatible LLM APIs: messages, roles and generation parameters",
+    "Streaming, latency measurement, token economics and caching",
+    "Provider abstraction and local models with Ollama"
+  ],
+  "why_fde": "FDEs scope, prototype and operate LLM features on customer sites, usually under cost and privacy constraints. This course supplies the model literacy customers expect in conversations and the API operational skills that turn a promising demo into a monitored, budget-aware production feature.",
+  "prerequisites": "Learners should have completed I1 (Deep Learning Foundations with PyTorch) and H2 (Machine Learning Foundations with scikit-learn). Comfortable use of Python HTTP clients from F2 is assumed.",
+  "technologies": [
+    "OpenAI-compatible LLM APIs",
+    "Ollama",
+    "LiteLLM",
+    "tiktoken",
+    "Python httpx",
+    "curl",
+    "Llama open-weight models"
+  ],
+  "outcomes": [
+    "Learners can explain how generative models produce text and why outputs vary between runs.",
+    "Learners can describe tokenization, embeddings, attention and context windows in plain language.",
+    "Learners can compare models across the landscape and justify a selection for a given task.",
+    "Learners can assemble, configure and debug LLM API requests in Python.",
+    "Learners can stream responses and measure latency and cost per call.",
+    "Learners can reduce token spend through caching, trimming and parameter choices.",
+    "Learners can run an open-weight model locally with Ollama behind a provider-neutral client."
+  ],
+  "assignments": [
+    "Model Landscape Brief — research and defend a model choice for a mock customer workload with cost and latency estimates.",
+    "API Cookbook — build a small Python module that wraps an OpenAI-compatible endpoint with streaming, error handling and token accounting.",
+    "Local versus Hosted Benchmark — run the same task set on a hosted API and on Ollama, then report speed, quality and cost differences."
+  ],
+  "final_assessment": "A practical lab exam in which learners configure and call an LLM API under constraints: a token budget, a latency target and a fixed prompt set, followed by a short written rationale defending their model and parameter choices.",
+  "modules": [
+    {
+      "code": "J1-M01",
+      "title": "Generative AI Concepts, Transformers and the Model Landscape",
+      "hours": 13,
+      "description": "This module builds the conceptual foundation for all later LLM engineering work. Learners contrast generative models with the classifiers and regressors they already know, then follow text from tokenization through embedding lookup to self-attention and the context window. A landscape chapter maps model families, sizes, modalities and the open-versus-hosted decision, ending with a practical model selection checklist.",
+      "purpose": "Give learners a correct, durable mental model of what an LLM is actually doing, so that later engineering decisions about parameters, cost and prompting rest on understanding rather than folklore.",
+      "concepts_skills": [
+        "Generative versus discriminative modelling",
+        "Next-token prediction and output probability distributions",
+        "Tokenization and token IDs",
+        "Embeddings as meaning geometry at intuition level",
+        "Self-attention and the context window",
+        "Model families, parameter counts and modalities",
+        "Open weights versus hosted APIs",
+        "Task-based model selection criteria"
+      ],
+      "why_important": "FDEs must answer customer questions about how these models work and why they fail; intuition built here prevents both over-promising and unfounded fear.",
+      "prerequisites": "Learners should have completed I1; neural network vocabulary from that course is assumed.",
+      "objectives": [
+        "Contrast generative and discriminative objectives with concrete examples",
+        "Explain next-token prediction and why model output is probabilistic",
+        "Describe how text is tokenized and how attention relates tokens to each other",
+        "Map the model landscape by family, size, modality and licence",
+        "Select a candidate model for a described business task and defend the choice"
+      ],
+      "activities": [
+        "Tokenizer laboratory counting tokens across different text types and models",
+        "Attention walkthrough with an annotated diagram of a short sentence",
+        "Model landscape research sprint with a written selection matrix",
+        "Guided demo comparing a small and a large model on the same task"
+      ],
+      "competencies": [
+        "Can explain LLM behaviour without jargon to a customer audience",
+        "Can read model documentation and pricing pages critically",
+        "Can reason about which model class fits a task before writing code",
+        "Can anticipate failure modes such as hallucination from first principles"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What Generative Models Do That Classifiers Cannot",
+          "hours": 4.5,
+          "description": "This chapter separates generative AI from the predictive machine learning learners already know. It covers the generative objective, next-token prediction as the engine of text production, and the probability distribution behind every output token. Learners finish with a precise explanation of why the same prompt yields different answers and why hallucination is structural, not a bug.",
+          "understanding": "Learners understand that a language model scores possible next tokens and samples from the distribution, which explains variability, confidence and hallucination.",
+          "why_important": "Every later decision about parameters, prompting and evaluation depends on this mental model being correct.",
+          "terms": [
+            "generative model",
+            "discriminative model",
+            "next-token prediction",
+            "probability distribution",
+            "hallucination",
+            "sampling",
+            "determinism"
+          ],
+          "examples": [
+            "Spam classifier versus email autocomplete: same data, opposite objectives",
+            "Demo: repeating one prompt five times against an LLM API and logging the differing answers",
+            "Comparing a low-temperature and a high-temperature output for the same question"
+          ],
+          "applications": [
+            "Explaining to a customer why a chatbot drafted different answers to identical questions",
+            "Setting correct expectations for factual accuracy in generated reports"
+          ],
+          "exercises": [
+            "Classify ten real systems as generative or discriminative and justify each label",
+            "Run the repeated-prompt experiment and write a short explanation of the observed variance",
+            "Quiz on the next-token prediction mechanism and its consequences"
+          ],
+          "prereq_concepts": "Supervised learning, classification and regression from H2, plus neural network vocabulary from I1.",
+          "outcomes": [
+            "Distinguish generative from discriminative objectives in real products",
+            "Explain next-token prediction step by step",
+            "Predict when and why outputs will vary between runs",
+            "Describe hallucination as a consequence of the training objective"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Generative Models Do That Classifiers Cannot",
+              "description": "Learners revisit the supervised models they know and ask what changes when the goal is producing content instead of predicting labels. The lesson defines the generative objective and walks through examples from spam filters to autocomplete. The contrast sets up everything that follows about tokens, attention and prompting.",
+              "concepts": [
+                "generative versus discriminative objectives",
+                "content production versus label prediction",
+                "where generative systems appear in products"
+              ],
+              "topics": [
+                "what a discriminative model learns",
+                "what a generative model learns",
+                "examples across text, images and audio",
+                "why the distinction matters for product engineering"
+              ],
+              "terms": [
+                "generative model",
+                "discriminative model",
+                "training objective"
+              ],
+              "example": "Demo: a spam classifier's predicted label versus an email autocomplete suggestion on the same message.",
+              "hands_on": "Sort ten product features into generative or discriminative and defend one choice aloud.",
+              "objective": "Learners will be able to explain the difference between generative and discriminative objectives with product examples.",
+              "outcome": "Learners correctly classify unfamiliar AI features as generative or discriminative and justify the label.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Next-Token Prediction: How an LLM Writes One Word at a Time",
+              "description": "The lesson unpacks the mechanism behind every generated paragraph: the model scores candidate next tokens, picks one, then repeats. Learners trace a two-sentence completion token by token and see where probability concentrates. The exercise makes the abstraction concrete and prepares the ground for decoding parameters later in the course.",
+              "concepts": [
+                "the next-token prediction loop",
+                "token probability scores",
+                "why context changes predictions"
+              ],
+              "topics": [
+                "the prediction loop over a sequence",
+                "how a completion builds up token by token",
+                "probability mass over the vocabulary",
+                "why the model cannot look ahead"
+              ],
+              "terms": [
+                "next-token prediction",
+                "logits",
+                "vocabulary"
+              ],
+              "example": "Demo: watch a completion unfold one token at a time on an OpenAI-compatible endpoint with logging enabled.",
+              "hands_on": "Manually continue three half-finished sentences, then compare the choices the model made for the same prompts.",
+              "objective": "Learners will be able to walk through the token-by-token generation loop of a language model.",
+              "outcome": "Learners can narrate precisely how a model produces a full answer from repeated next-token steps.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Why the Same Prompt Gives Different Answers: Probability in Generation",
+              "description": "Generative output is a sample from a distribution, not a lookup. This lesson connects that fact to run-to-run variance, model confidence and hallucination, and previews how decoding settings later constrain randomness. Learners leave able to explain nondeterminism without hand-waving.",
+              "concepts": [
+                "sampling from a distribution",
+                "variance across runs",
+                "hallucination as a structural property"
+              ],
+              "topics": [
+                "randomness in output selection",
+                "why confident-sounding answers can be wrong",
+                "hallucination mechanisms in plain language",
+                "when deterministic behaviour is desirable"
+              ],
+              "terms": [
+                "sampling",
+                "determinism",
+                "hallucination"
+              ],
+              "example": "Demo: submit one identical prompt five times and record the five different phrasings in a results table.",
+              "hands_on": "Repeat a factual question ten times, tally how often each distinct answer appears, and summarise the spread.",
+              "objective": "Learners will be able to explain why identical prompts yield different outputs and why errors are structured.",
+              "outcome": "Learners describe output variability and hallucination accurately to a non-technical stakeholder.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "From Text to Meaning: Tokens, Embeddings and Attention",
+          "hours": 4.5,
+          "description": "This chapter follows raw text into the model: how it is split into tokens, how tokens become vectors, and how self-attention lets every token consult every other token. Each idea is treated at intuition level with visual walkthroughs, deliberately stopping short of the deeper embedding and retrieval treatment covered in School K. The context window closes the chapter as the practical limit of what a model can consider at once.",
+          "understanding": "Learners understand the pipeline from characters to tokens to contextual vectors, and why the context window bounds what the model can see in a single call.",
+          "why_important": "Token counts drive cost, latency and truncation decisions, and attention and context limits explain most surprising model behaviours.",
+          "terms": [
+            "token",
+            "tokenizer",
+            "embedding",
+            "vector",
+            "self-attention",
+            "attention weight",
+            "context window"
+          ],
+          "examples": [
+            "Counting tokens for the same paragraph in two languages and two models",
+            "Annotated attention diagram for a sentence with an ambiguous pronoun",
+            "Watching a long document overflow a small context window"
+          ],
+          "applications": [
+            "Estimating API cost before submitting a large document batch",
+            "Explaining to a customer why a chatbot forgot the start of a long conversation"
+          ],
+          "exercises": [
+            "Tokenizer worksheet: predict, then verify, token counts for varied inputs",
+            "Diagram-labelling exercise on the attention mechanism",
+            "Context window budgeting problem for a multi-turn chat"
+          ],
+          "prereq_concepts": "Next-token prediction from chapter one; vectors from the School H linear algebra module.",
+          "outcomes": [
+            "Tokenize sample text and predict token counts before verification",
+            "Explain embeddings as positions in a meaning space at intuition level",
+            "Describe what self-attention computes and what the context window limits",
+            "Budget token usage for a document or conversation"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Tokenization: How Text Becomes Token IDs",
+              "description": "Models never see characters; they see integer token IDs produced by a tokenizer. Learners study the common rules for splitting text, try a tokenizer on code, prose and multilingual input, and see how token counts differ between models. The lesson ends with cost and limit implications.",
+              "concepts": [
+                "subword tokenization",
+                "token IDs",
+                "token count variability"
+              ],
+              "topics": [
+                "why subword tokenization exists",
+                "tokenizing unusual inputs, whitespace and code",
+                "token counts across models and languages",
+                "tokens as the unit of pricing and limits"
+              ],
+              "terms": [
+                "tokenizer",
+                "subword",
+                "token ID"
+              ],
+              "example": "Demo: tokenize the same paragraph with tiktoken and print the token list, the boundaries and the total count.",
+              "hands_on": "Predict token counts for five texts, verify with a tokenizer tool, and record the prediction errors.",
+              "objective": "Learners will be able to explain tokenization and estimate token counts for realistic inputs.",
+              "outcome": "Learners estimate document token counts within roughly twenty percent before any API call.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Embeddings Intuition: Meaning as Geometry in High Dimensions",
+              "description": "Inside the model, every token is a list of numbers, and similar meanings sit close together. This lesson builds that geometric intuition with two-dimensional analogies and names where the idea returns later in the programme. It deliberately stays at intuition level, since School K covers embedding-based search in depth.",
+              "concepts": [
+                "tokens as vectors",
+                "similarity as closeness",
+                "where embeddings reappear later"
+              ],
+              "topics": [
+                "from token ID to vector",
+                "clusters of related meanings",
+                "similarity scores as a phrase, not a formula here",
+                "preview of embeddings in search and retrieval"
+              ],
+              "terms": [
+                "embedding",
+                "vector",
+                "semantic similarity"
+              ],
+              "example": "Demo: a two-dimensional scatter plot of word groups showing countries clustering away from foods.",
+              "hands_on": "Place ten new words into the plotted clusters by hand and compare placements with a partner.",
+              "objective": "Learners will be able to explain what an embedding represents geometrically and where the idea recurs later.",
+              "outcome": "Learners describe embedding space accurately without formulas and connect it to later retrieval topics.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Self-Attention Intuition: How Tokens Read Each Other",
+              "description": "Attention is the mechanism that lets the meaning of a word depend on its neighbours. Learners walk through a short ambiguous sentence and see how attention weights resolve references. The context window appears here as the practical horizon of attention, closing the chapter.",
+              "concepts": [
+                "attention as relevance scoring",
+                "contextual meaning",
+                "context window limits"
+              ],
+              "topics": [
+                "queries and keys at intuition level",
+                "resolving ambiguous references with attention",
+                "why attention cost grows with length",
+                "the context window as attention's horizon"
+              ],
+              "terms": [
+                "self-attention",
+                "attention weight",
+                "context window"
+              ],
+              "example": "Demo: an annotated diagram shows which words the pronoun attends to in a sentence about a river bank.",
+              "hands_on": "Rewrite an ambiguous sentence three ways and mark which words the model must read to resolve each version.",
+              "objective": "Learners will be able to explain what self-attention computes and why context length is limited.",
+              "outcome": "Learners interpret an attention diagram and state the practical meaning of a model's context window size.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "The Model Landscape: Families, Licences and Choosing Well",
+          "hours": 4.0,
+          "description": "The market spans frontier hosted models, mid-size open-weight models and multimodal systems, each with different pricing, latency and licensing. This chapter maps that landscape, explains parameter counts and naming conventions, and contrasts open weights with hosted APIs. It closes with a practical selection checklist tied to capability, cost, latency and privacy.",
+          "understanding": "Learners understand the dimensions along which models differ and can narrow a real task to a defensible shortlist of candidates.",
+          "why_important": "Model choice is the first and most consequential architectural decision in an LLM project, and it is usually made under customer constraints.",
+          "terms": [
+            "frontier model",
+            "open weights",
+            "parameter count",
+            "licence",
+            "multimodal model",
+            "context length",
+            "hosted API"
+          ],
+          "examples": [
+            "Comparing a small open model and a frontier model on the same summarisation task",
+            "Reading two provider pricing pages side by side for the same workload",
+            "Selection matrix exercise for a mock insurance claims scenario"
+          ],
+          "applications": [
+            "Drafting a model recommendation for a customer with strict data residency rules",
+            "Choosing a cheap small model for bulk classification and a strong model for review"
+          ],
+          "exercises": [
+            "Landscape quiz on families, sizes and licences",
+            "Written selection matrix for a given task, cost cap and privacy constraint",
+            "Debate: open weights versus hosted API for a regulated customer"
+          ],
+          "prereq_concepts": "Token and context window understanding from chapter two; task types from the generative models chapter.",
+          "outcomes": [
+            "Navigate the current model landscape by family, size and modality",
+            "Articulate the trade-offs between open-weight and hosted deployments",
+            "Apply a selection checklist to a described business task",
+            "Justify a model recommendation with cost and latency evidence"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading the Model Landscape: Families, Sizes and Naming",
+              "description": "Model names encode family, version and scale, and this lesson teaches learners to decode them. It covers what parameter counts signal about capability and cost, and how model families differ in character. The goal is confident navigation of an unfamiliar model list.",
+              "concepts": [
+                "model families and versions",
+                "parameter count as a size signal",
+                "following a fast-moving landscape"
+              ],
+              "topics": [
+                "naming conventions across providers",
+                "small, mid and frontier scale bands",
+                "what more parameters buys and what it costs",
+                "keeping notes as the landscape changes monthly"
+              ],
+              "terms": [
+                "model family",
+                "parameter count",
+                "frontier model"
+              ],
+              "example": "Demo: decode five real model names into family, version and size, then check against provider documentation.",
+              "hands_on": "Build a one-page cheat sheet describing three model families and when each is a sensible default.",
+              "objective": "Learners will be able to decode model names and place any model within the landscape.",
+              "outcome": "Learners read an unfamiliar model list and explain what each name tells them without help.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Open Weights versus Hosted APIs: Cost, Privacy and Control",
+              "description": "Open-weight models can run on hardware the customer owns; hosted APIs trade that control for convenience. Learners examine licensing, data privacy, operational burden and true total cost on both sides. The lesson frames the decision as an engineering trade-off rather than an ideology.",
+              "concepts": [
+                "open weights and licences",
+                "hosted API convenience",
+                "total cost of ownership"
+              ],
+              "topics": [
+                "what open weights actually permit",
+                "privacy and data residency arguments",
+                "operational burden of self-hosting",
+                "hidden costs on both sides"
+              ],
+              "terms": [
+                "open weights",
+                "licence",
+                "self-hosting"
+              ],
+              "example": "Demo: run the same prompt on a hosted endpoint and on a local open model and compare the setup steps.",
+              "hands_on": "Fill in a two-column decision sheet for a mock customer weighing a hosted API against self-hosted weights.",
+              "objective": "Learners will be able to lay out the open-versus-hosted trade-off for a specific customer context.",
+              "outcome": "Learners produce a balanced recommendation with explicit cost, privacy and operations criteria.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Multimodal Models: Text, Images, Audio and Video Capabilities",
+              "description": "Many modern models accept images or audio alongside text, and some generate media. Learners survey the main modality combinations and their practical uses, plus where multimodality changes cost. The lesson stays application-focused rather than architectural.",
+              "concepts": [
+                "modality combinations",
+                "multimodal input and output",
+                "cost of non-text tokens"
+              ],
+              "topics": [
+                "image and document understanding",
+                "audio transcription and generation",
+                "vision-language use cases",
+                "token pricing for images and audio"
+              ],
+              "terms": [
+                "multimodal model",
+                "modality",
+                "image token"
+              ],
+              "example": "Demo: send a photograph of a damaged part to a multimodal endpoint and ask for a damage description.",
+              "hands_on": "Match five business tasks to the cheapest modality mix that solves them and note the cost driver.",
+              "objective": "Learners will be able to identify when a task needs multimodal capability and what it costs.",
+              "outcome": "Learners choose the right modality mix for a task and explain the pricing difference.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Choosing a Model for a Task: The Capability, Cost and Latency Checklist",
+              "description": "This closing lesson converts the landscape into a repeatable decision procedure. Learners apply a checklist covering task difficulty, volume, latency targets, context needs, privacy and budget, then document a recommendation. The checklist becomes the template for the module assignment.",
+              "concepts": [
+                "task difficulty tiers",
+                "cost and latency budgeting",
+                "documented model selection"
+              ],
+              "topics": [
+                "matching model strength to task difficulty",
+                "volume discounts and caching levers",
+                "when to mix models in one pipeline",
+                "writing a defensible recommendation"
+              ],
+              "terms": [
+                "model selection",
+                "latency target",
+                "budget cap"
+              ],
+              "example": "Demo: apply the checklist to a support-ticket triage scenario and record the decision in a one-page matrix.",
+              "hands_on": "Complete the selection matrix for a mock customer brief and present the recommendation in three minutes.",
+              "objective": "Learners will be able to apply a structured checklist to select models for a described workload.",
+              "outcome": "Learners hand over a model selection matrix with justified choices that survives peer questioning.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "J1-M02",
+      "title": "Working with LLM APIs: Configuration, Streaming and Cost Control",
+      "hours": 12,
+      "description": "This module moves from concepts to operating LLM APIs as a professional platform. Learners master the request anatomy of OpenAI-compatible endpoints, tune generation parameters deliberately, and manage context windows. A second thread covers streaming and the arithmetic of tokens, pricing and caching. The final chapter introduces provider abstraction and running open-weight models locally with Ollama, finishing with a measured local-versus-hosted comparison.",
+      "purpose": "Make calling LLM APIs a controlled engineering activity with visible cost and latency, rather than a copy-paste from documentation examples.",
+      "concepts_skills": [
+        "Request anatomy: endpoint, model, messages and keys",
+        "Role design across system, user and assistant messages",
+        "Generation parameters and their behavioural effects",
+        "Context window budgeting and history trimming",
+        "Streaming responses and first-token latency",
+        "Token pricing arithmetic and cost forecasting",
+        "Caching strategies for repeated prompts",
+        "Provider abstraction and local models with Ollama"
+      ],
+      "why_important": "Every LLM feature an FDE ships is judged on reliability, latency and cost, and those properties are set at the API layer taught here.",
+      "prerequisites": "Learners need the conceptual grounding from module J1-M01, especially tokens and context windows.",
+      "objectives": [
+        "Assemble and debug OpenAI-compatible API requests in Python",
+        "Choose parameter values deliberately for a given task",
+        "Implement streaming output with latency measurement",
+        "Compute, forecast and reduce the cost of a token workload",
+        "Swap providers behind one abstraction layer",
+        "Run an open-weight model locally with Ollama"
+      ],
+      "activities": [
+        "API request laboratory with deliberate misconfiguration and repair",
+        "Streaming race measuring first-token latency across three configurations",
+        "Cost forecasting exercise for a mock monthly workload",
+        "Ollama installation clinic ending in a local-versus-hosted benchmark"
+      ],
+      "competencies": [
+        "Can call any OpenAI-compatible endpoint without framework hand-holding",
+        "Can justify parameter and model choices in cost and latency terms",
+        "Can keep an LLM feature inside a stated token budget",
+        "Can operate local models and reason about when they are appropriate"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Calling the API: Messages, Roles and Request Parameters",
+          "hours": 4.0,
+          "description": "This chapter dissects the request itself. Learners build the message array with system, user and assistant roles, see how role structure shapes behaviour, and learn each generation parameter's real effect. The chapter closes with disciplined context window management, since token discipline starts at request construction.",
+          "understanding": "Learners understand every field of a minimal LLM API request and can predict how parameter changes will alter output, latency and cost.",
+          "why_important": "Most production incidents with LLM features trace back to requests built by copy-paste rather than understanding.",
+          "terms": [
+            "endpoint",
+            "API key",
+            "message",
+            "role",
+            "temperature",
+            "top-p",
+            "max tokens"
+          ],
+          "examples": [
+            "Building a request with a customer-service tone from scratch in Python",
+            "A/B comparison of low and high temperature on a product-description task",
+            "Trimming a conversation history that overflows a small context window"
+          ],
+          "applications": [
+            "Writing a client wrapper that standardises request construction for a team",
+            "Setting reproducible outputs for an audit-sensitive extraction task"
+          ],
+          "exercises": [
+            "Parameter misconfiguration lab: break the request five ways and repair it",
+            "Role rewrite: move scattered instructions into a system message",
+            "Context budget worksheet for a twelve-turn conversation"
+          ],
+          "prereq_concepts": "Tokenization and context window understanding from module J1-M01.",
+          "outcomes": [
+            "Construct a well-formed API request from a blank file",
+            "Predict the effect of each generation parameter",
+            "Design role structure for a multi-turn application",
+            "Keep requests inside a stated token budget"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Anatomy of an LLM API Request: Endpoint, Model, Messages and Keys",
+              "description": "Learners take apart a minimal working request: the endpoint URL, the model identifier, the messages array and authentication. The lesson covers environment-based key handling and reading status and error responses. By the end, a first successful call is understood line by line.",
+              "concepts": [
+                "request structure",
+                "authentication",
+                "error responses"
+              ],
+              "topics": [
+                "endpoint URLs and OpenAI-compatible paths",
+                "model identifiers",
+                "the shape of the messages array",
+                "safe key storage in environment variables",
+                "common status and error codes"
+              ],
+              "terms": [
+                "endpoint",
+                "API key",
+                "status code"
+              ],
+              "example": "Demo: send a first request with curl, then rebuild the identical call in Python and print the parsed response.",
+              "hands_on": "Make a first successful API call from a Python script with the key loaded from an environment variable.",
+              "objective": "Learners will be able to construct and explain every field of a minimal LLM API request.",
+              "outcome": "Learners produce a working, documented request script with no copied boilerplate left unexplained.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "System, User and Assistant Roles: Designing the Message Array",
+              "description": "The message array is the interface between application code and the model. Learners practise moving instructions into the system role, representing user input faithfully, and using assistant turns to steer continuations. Poor role design is diagnosed on a flawed example.",
+              "concepts": [
+                "role semantics",
+                "instruction placement",
+                "steering with prior turns"
+              ],
+              "topics": [
+                "what the system role is for",
+                "user and assistant message patterns",
+                "prefilled assistant responses",
+                "common role-design mistakes"
+              ],
+              "terms": [
+                "system message",
+                "role",
+                "turn"
+              ],
+              "example": "Demo: refactor a prompt with tangled instructions into a clean system-plus-user pair and compare the outputs.",
+              "hands_on": "Diagnose three broken message arrays and rewrite each with correct role separation.",
+              "objective": "Learners will be able to design a clean message array for a given task.",
+              "outcome": "Learners convert messy single-blob prompts into well-structured message arrays unprompted.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Configuring Generation: Temperature, Top-p, Max Tokens and Stop Sequences",
+              "description": "Generation parameters translate intent into model behaviour. The lesson covers temperature and top-p as randomness controls, max tokens as a budget cap, and stop sequences as flow control. Learners run paired comparisons so each parameter's effect is observed, not memorised.",
+              "concepts": [
+                "randomness controls",
+                "output budgets",
+                "stop conditions"
+              ],
+              "topics": [
+                "temperature and its task-dependent meaning",
+                "top-p nucleus sampling",
+                "max tokens and truncation",
+                "stop sequences for structured flows"
+              ],
+              "terms": [
+                "temperature",
+                "top-p",
+                "max tokens",
+                "stop sequence"
+              ],
+              "example": "Demo: run the same extraction prompt at three temperatures and score the outputs against a rubric.",
+              "hands_on": "Pick and defend parameter settings for four scenarios: extraction, brainstorming, chat and classification.",
+              "objective": "Learners will be able to select generation parameters deliberately for a task.",
+              "outcome": "Learners justify parameter choices with observed evidence from paired runs.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Managing the Context Window: Counting Tokens and Trimming History",
+              "description": "Every request competes for a finite context window. Learners count tokens client-side, budget for prompt and completion together, and apply trimming strategies for long histories. The lesson prevents the classic overflow failure before it ships.",
+              "concepts": [
+                "client-side token counting",
+                "prompt and completion budgeting",
+                "history trimming"
+              ],
+              "topics": [
+                "estimating tokens before sending",
+                "splitting the window between prompt and completion",
+                "truncation strategies for long histories",
+                "detecting overflow errors"
+              ],
+              "terms": [
+                "context window",
+                "token budget",
+                "truncation"
+              ],
+              "example": "Demo: a chat loop that logs running token totals and trims the oldest turns before the window overflows.",
+              "hands_on": "Add token accounting to an existing chat script and set an automatic trimming rule.",
+              "objective": "Learners will be able to budget and manage context usage in an interactive application.",
+              "outcome": "Learners keep a long conversation inside a fixed window without hard failures.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Streaming, Latency and the Economics of Tokens",
+          "hours": 4.0,
+          "description": "Users judge LLM features on perceived speed, and finance judges them on spend. This chapter implements streaming responses and explains the latency numbers worth measuring, then works the arithmetic of token pricing, discounts and caching. Learners finish able to forecast a monthly bill from a usage estimate and to cut it with prompt caching.",
+          "understanding": "Learners understand where latency comes from, which milliseconds matter to users, and how a workload's token profile converts into cost that can be forecast and reduced.",
+          "why_important": "An FDE who cannot quote latency and cost numbers for a proposed feature cannot be trusted to own it in production.",
+          "terms": [
+            "streaming",
+            "chunk",
+            "first-token latency",
+            "price per million tokens",
+            "input tokens",
+            "output tokens",
+            "prompt caching"
+          ],
+          "examples": [
+            "Streaming a long answer into a terminal while a stopwatch runs",
+            "Forecasting the monthly cost of a 40,000-document summarisation job",
+            "Turning on prompt caching for a support-bot prefix and comparing bills"
+          ],
+          "applications": [
+            "Designing a chat interface that feels fast with a slow model",
+            "Producing a cost forecast before a customer approves a pilot"
+          ],
+          "exercises": [
+            "Latency measurement lab across model and parameter combinations",
+            "Cost forecast for a stated workload with assumptions documented",
+            "Caching design exercise for a repeated system prompt"
+          ],
+          "prereq_concepts": "Request construction and token counting from chapter four.",
+          "outcomes": [
+            "Implement streaming consumption of an API response",
+            "Measure first-token and total latency meaningfully",
+            "Forecast token cost for a described workload",
+            "Apply caching and prompt design to reduce spend"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Streaming Responses: Chunked Delivery and First-Token Latency",
+              "description": "Streaming changes both user experience and the shape of client code. Learners consume chunked responses incrementally, measure time-to-first-token against total time, and handle interrupted streams. The lesson includes a live side-by-side of blocking and streaming interfaces.",
+              "concepts": [
+                "chunked transfer",
+                "first-token latency",
+                "stream error handling"
+              ],
+              "topics": [
+                "how streaming responses arrive",
+                "iterating chunks in Python",
+                "why first-token latency dominates perception",
+                "cancel, timeout and reconnect behaviour"
+              ],
+              "terms": [
+                "streaming",
+                "chunk",
+                "first-token latency"
+              ],
+              "example": "Demo: stream a long answer into the terminal while a timer prints elapsed time at each chunk.",
+              "hands_on": "Build a small script that streams an answer and reports time-to-first-token and total duration.",
+              "objective": "Learners will be able to implement streaming responses and measure the latency that matters.",
+              "outcome": "Learners deliver a working streaming client with recorded first-token and total latency figures.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "The Mathematics of LLM Cost: Pricing per Million Tokens",
+              "description": "Token prices differ for input and output, by model tier and sometimes by processing mode. Learners read real pricing pages, build a cost model for a workload, and sanity-check the result against a measured run. Volume discounts and batch pricing are included in the arithmetic.",
+              "concepts": [
+                "input versus output pricing",
+                "cost per request",
+                "volume and batch discounts"
+              ],
+              "topics": [
+                "reading a pricing page",
+                "modelling cost per request and per month",
+                "input-heavy versus output-heavy workloads",
+                "batch and off-peak pricing"
+              ],
+              "terms": [
+                "price per million tokens",
+                "batch discount",
+                "cost model"
+              ],
+              "example": "Demo: compute the projected monthly cost of a document pipeline from assumptions in a spreadsheet formula.",
+              "hands_on": "Build and defend a cost forecast for a mock feature, including the three biggest assumptions.",
+              "objective": "Learners will be able to forecast LLM spend for a described workload from published prices.",
+              "outcome": "Learners produce cost estimates that match measured runs within a stated tolerance.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Caching and Prompt Reuse: Cutting Spend on Repeated Requests",
+              "description": "Many production calls repeat long, stable prefixes. Learners identify cacheable content, use provider prompt caching where offered, and apply response caching for identical requests. The lesson quantifies savings on a realistic support-bot prefix.",
+              "concepts": [
+                "prompt caching",
+                "response caching",
+                "prefix design"
+              ],
+              "topics": [
+                "what makes a prefix cache-friendly",
+                "provider caching options",
+                "caching identical responses",
+                "measuring realised savings"
+              ],
+              "terms": [
+                "prompt caching",
+                "cache hit",
+                "prefix"
+              ],
+              "example": "Demo: rerun a support workload with a stable cached prefix and compare billed tokens before and after.",
+              "hands_on": "Restructure a prompt so static content precedes variable content, then verify cache hits in usage logs.",
+              "objective": "Learners will be able to apply caching strategies that measurably reduce token spend.",
+              "outcome": "Learners show a before-and-after cost comparison for a cached prompt design.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Provider Abstraction and Local Models with Ollama",
+          "hours": 4.0,
+          "description": "Vendor lock-in is a customer concern and an engineering fragility. This chapter introduces a provider-abstraction layer so one client speaks to many OpenAI-compatible endpoints, then installs Ollama and runs open-weight models on the learner's own machine. A final benchmark compares local and hosted options on speed, quality and total cost, closing the course with a defensible deployment recommendation.",
+          "understanding": "Learners understand how to write once against an abstraction layer, run models locally, and choose between local and hosted deployment with measured evidence.",
+          "why_important": "FDEs deploy into environments with different privacy rules, network access and budgets, so model portability is a professional requirement.",
+          "terms": [
+            "provider abstraction",
+            "OpenAI-compatible endpoint",
+            "Ollama",
+            "local inference",
+            "model pull",
+            "quantization",
+            "total cost of ownership"
+          ],
+          "examples": [
+            "Pointing one abstraction-backed script at two different providers by changing one line",
+            "Pulling a small open model with Ollama and querying it locally",
+            "Benchmarking the same extraction task locally and on a hosted API"
+          ],
+          "applications": [
+            "Migrating a pilot between providers after a price change",
+            "Running a demo on a customer laptop with no internet access"
+          ],
+          "exercises": [
+            "Migration drill: move a working script between hosted and local endpoints",
+            "Benchmark write-up comparing speed, quality and cost across three configurations",
+            "Configuration quiz on abstraction layers and local model serving"
+          ],
+          "prereq_concepts": "API request construction, streaming and cost arithmetic from the previous chapters.",
+          "outcomes": [
+            "Route one client to multiple providers through an abstraction layer",
+            "Install Ollama, pull and run an open-weight model",
+            "Compare local and hosted inference with measured evidence",
+            "Recommend a deployment target for a constrained scenario"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Provider Abstraction: One Client for Many OpenAI-Compatible APIs",
+              "description": "OpenAI-compatible request shapes have become a common interface across providers. Learners wrap calls in an abstraction library, externalise provider configuration, and keep application code provider-neutral. The lesson shows how a migration becomes a configuration change instead of a rewrite.",
+              "concepts": [
+                "OpenAI-compatible interfaces",
+                "abstraction layers",
+                "configuration-driven provider choice"
+              ],
+              "topics": [
+                "why the compatible shape spread",
+                "using a proxy library such as LiteLLM",
+                "environment-based configuration",
+                "what still differs between providers"
+              ],
+              "terms": [
+                "provider abstraction",
+                "base URL",
+                "environment variable"
+              ],
+              "example": "Demo: switch a working script between two providers by changing only the base URL and key in a .env file.",
+              "hands_on": "Refactor a hard-coded client into a configured abstraction layer and run it against two endpoints.",
+              "objective": "Learners will be able to write provider-neutral LLM client code with an abstraction layer.",
+              "outcome": "Learners complete a provider migration without touching business-logic code.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Running Local Models with Ollama: Install, Pull and Chat",
+              "description": "Ollama makes open-weight models runnable on ordinary hardware. Learners install it, pull models of different sizes, chat through its local endpoint, and monitor resource usage. Quantization and memory requirements are covered practically, including what fits on which machines.",
+              "concepts": [
+                "local model serving",
+                "model variants and quantization",
+                "resource requirements"
+              ],
+              "topics": [
+                "installing Ollama on the workstation",
+                "pulling and listing models",
+                "the local OpenAI-compatible endpoint",
+                "memory, CPU and GPU considerations",
+                "choosing quantized model variants"
+              ],
+              "terms": [
+                "Ollama",
+                "model pull",
+                "quantization"
+              ],
+              "example": "Demo: pull a small model, then a mid-size model, and record load time and memory use for each on the same machine.",
+              "hands_on": "Install Ollama, pull two models, and run a scripted question set against the local endpoint.",
+              "objective": "Learners will be able to run open-weight models locally and manage their resource footprint.",
+              "outcome": "Learners operate a local model endpoint and state which models fit their hardware.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Local versus Hosted: Measuring Speed, Quality and Total Cost",
+              "description": "The course closes with an evidence-based comparison. Learners run identical tasks on a local model and a hosted API, measure latency, judge quality with a simple rubric, and model costs including hardware. The result is a written recommendation suitable for a customer conversation.",
+              "concepts": [
+                "benchmark design",
+                "quality rubrics",
+                "total cost of ownership"
+              ],
+              "topics": [
+                "controlling variables in a comparison",
+                "measuring latency and throughput locally",
+                "scoring output quality fairly",
+                "modelling hardware and operations costs",
+                "writing the recommendation"
+              ],
+              "terms": [
+                "benchmark",
+                "quality rubric",
+                "total cost of ownership"
+              ],
+              "example": "Demo: run the extraction task set on both endpoints and fill in a shared results table line by line.",
+              "hands_on": "Produce a one-page local-versus-hosted comparison with measured numbers and a justified recommendation.",
+              "objective": "Learners will be able to run a fair comparison and recommend a deployment target with evidence.",
+              "outcome": "Learners deliver a benchmark report that a technical buyer could act on directly.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

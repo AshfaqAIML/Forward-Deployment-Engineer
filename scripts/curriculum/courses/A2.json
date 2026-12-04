@@ -1,0 +1,920 @@
+{
+  "code": "A2",
+  "school": "A",
+  "title": "Professional Working Practices for Customer-Facing Engineers",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course installs the working practices that customer-facing engineers rely on daily: writing clear emails, status updates and meeting notes; maintaining engineer-grade documentation; and behaving like a consultant inside delivery teams. Learners practise async collaboration, time management, feedback and professional ethics. Every topic is exercised on a running case study, Meridian Bank's document automation pilot, through realistic written artefacts.",
+  "studies": [
+    "Professional email structure, tone and weekly status update writing",
+    "Meeting preparation, live note-taking, minutes and action-item tracking",
+    "Async collaboration norms and remote teamwork tools",
+    "Documentation types: READMEs, runbooks and decision records",
+    "Consulting behaviours: expectation management, difficult conversations and escalation",
+    "Delivery team roles, time management, feedback and professional ethics"
+  ],
+  "why_fde": "FDEs live in front of customers: their emails, notes and updates are often the only visible evidence of their work. Weak writing and unmanaged expectations destroy more engagements than weak code. This course builds the professional surface of the engineer from week one.",
+  "prerequisites": "Learners should have completed A1.",
+  "technologies": [
+    "Google Workspace (Docs, Sheets, Calendar)",
+    "Slack (channel-based async communication)",
+    "Zoom or Microsoft Teams (remote and hybrid meetings)",
+    "Confluence or Notion (team documentation)",
+    "Jira or Trello (task and action tracking)",
+    "Markdown (documentation syntax)",
+    "Loom (async video updates)"
+  ],
+  "outcomes": [
+    "Learners can write structured professional emails with a single clear ask",
+    "Learners can produce weekly status updates that non-technical stakeholders read and trust",
+    "Learners can capture meeting notes and publish minutes with owners and deadlines",
+    "Learners can write short READMEs, runbooks and decision records for handover",
+    "Learners can manage stakeholder expectations and hold difficult conversations",
+    "Learners can collaborate async in remote delivery teams using standard tools",
+    "Learners can give and receive structured feedback and apply professional ethics basics"
+  ],
+  "assignments": [
+    "Customer Email Pack — draft four real-workflow emails (kickoff, update, blocker, escalation) graded against a rubric",
+    "Status Update Portfolio — write three weekly updates for the Meridian case study, improving across iterations",
+    "Meeting Notes and Runbook — run a mock meeting, publish minutes with actions, and hand over a two-page runbook"
+  ],
+  "final_assessment": "A written exam on communication, consulting and ethics scenarios plus submission of the customer email pack and runbook, assessed against the course rubrics.",
+  "modules": [
+    {
+      "code": "A2-M01",
+      "title": "Engineering Communication and Documentation Fundamentals",
+      "hours": 11,
+      "description": "This module trains the core written practices of customer-facing engineering. Learners structure professional emails, write status updates that busy stakeholders actually read, and capture meeting notes that convert to action. The module finishes with documentation habits and a personal knowledge system. Writing is practised in every lesson on realistic case material.",
+      "purpose": "To make clear written communication a default habit, because it is the primary interface between an engineer and every stakeholder.",
+      "concepts_skills": [
+        "Email structure, subject lines and single clear asks",
+        "Status update writing for mixed audiences",
+        "Tone, register and plain language for customers",
+        "Meeting preparation, live notes and action items",
+        "Async collaboration norms and channel etiquette",
+        "Documentation types: README, runbook and decision record",
+        "Personal knowledge base habits"
+      ],
+      "why_important": "Customer-facing engineers are judged by their written trace long before code quality becomes visible.",
+      "prerequisites": "None within this course; learners should have completed A1.",
+      "objectives": [
+        "Structure professional emails that get responses",
+        "Write weekly status updates covering progress, plan, risks and asks",
+        "Adapt tone and register for customer-facing situations",
+        "Capture and distribute meeting notes with owners and dates",
+        "Apply async-first norms across channels and time zones",
+        "Maintain READMEs, runbooks and a personal knowledge base"
+      ],
+      "activities": [
+        "Email clinic rewriting vague drafts into structured asks",
+        "Status update workshop on the running Meridian case study",
+        "Mock customer meeting with live note-taking and published minutes",
+        "Runbook writing lab with peer review"
+      ],
+      "competencies": [
+        "Can produce customer-ready emails without heavy editing",
+        "Can run a meeting and publish minutes with tracked actions",
+        "Can keep a team space documented and searchable",
+        "Can choose the right channel and cadence for each message"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Writing Emails and Status Updates That Customers Read",
+          "hours": 4.0,
+          "description": "This chapter drills the two most common FDE written artefacts: the professional email and the weekly status update. Learners learn structure, tone and brevity, then apply them to the running case study. Every lesson produces a draft that is graded and improved.",
+          "understanding": "Learners understand that readers skim, decide and reply in seconds, and that structure, one clear ask and honest tone are what earn responses.",
+          "why_important": "Emails and updates are the most frequent artefacts an FDE produces and the easiest place to lose customer trust.",
+          "terms": [
+            "subject line",
+            "BLUF",
+            "ask",
+            "status update",
+            "tone",
+            "register"
+          ],
+          "examples": [
+            "A vague kickoff email rewritten with the BLUF structure",
+            "A weekly status update that a CIO forwarded to her whole division",
+            "A scope-change email that keeps the customer relationship intact"
+          ],
+          "applications": [
+            "Writing a kickoff email that sets scope and cadence",
+            "Reporting a slipped milestone without losing credibility",
+            "Requesting data access from a busy customer engineer"
+          ],
+          "exercises": [
+            "Rewrite three broken emails using the BLUF structure",
+            "Draft a weekly status update for the Meridian case with progress, risks and asks",
+            "Write one message in three registers for engineer, executive and end-user readers"
+          ],
+          "prereq_concepts": "None — this is the first chapter of the course.",
+          "outcomes": [
+            "Structure professional emails with the BLUF pattern",
+            "Write weekly status updates for mixed audiences",
+            "Match tone and register to the reader",
+            "Edit drafts for brevity and skimmability"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Email Anatomy: Subject Lines, Opening Context and One Clear Ask",
+              "description": "Learners dissect professional emails into subject line, context, body and a single clear ask. The BLUF (bottom line up front) pattern is introduced and practised. Common failure modes are catalogued and repaired on real samples.",
+              "concepts": [
+                "BLUF structure",
+                "single ask",
+                "subject lines"
+              ],
+              "topics": [
+                "Subject lines that state the topic and the action",
+                "BLUF: bottom line up front",
+                "One email, one ask",
+                "Failure modes: burying, rambling and multi-asking",
+                "Sign-offs and follow-up timing"
+              ],
+              "terms": [
+                "BLUF",
+                "subject line",
+                "ask",
+                "follow-up"
+              ],
+              "example": "Dissect a real 40-word email that got an instant yes and mark its four anatomical parts.",
+              "hands_on": "Rewrite a buried, rambling email into a BLUF-structured draft with one clear ask.",
+              "objective": "Learners will be able to structure a professional email with a subject line, context and a single ask.",
+              "outcome": "Learners submit one rewritten email that passes a four-point anatomy rubric.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "The Weekly Status Update: Progress, Plan, Risks and Asks",
+              "description": "Learners learn the four-part status update that mixed audiences read: progress, plan, risks and asks. The Meridian case study supplies realistic content for drafting. Learners draft, peer-review and improve a full weekly update.",
+              "concepts": [
+                "status update structure",
+                "audience adaptation",
+                "risk reporting"
+              ],
+              "topics": [
+                "The four standard sections",
+                "Quantifying progress honestly",
+                "Flagging risks early without alarm",
+                "Making asks specific and answerable",
+                "Choosing cadence and format per audience"
+              ],
+              "terms": [
+                "status update",
+                "risk register",
+                "ask",
+                "cadence"
+              ],
+              "example": "Study a status update that surfaced a slipping milestone early and kept the customer's confidence.",
+              "hands_on": "Draft a full weekly update for the Meridian case, then improve it after structured peer review.",
+              "objective": "Learners will be able to write a four-section weekly status update for mixed technical audiences.",
+              "outcome": "Learners produce a reviewed status update graded against the four-section rubric.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Tone, Register and Plain Language for Customer-Facing Engineers",
+              "description": "The lesson covers tone and register: sounding professional without jargon, warm without being informal. Learners convert one message for engineer, executive and end-user readers. Plain language principles are applied to technical explanations.",
+              "concepts": [
+                "tone",
+                "register",
+                "plain language"
+              ],
+              "topics": [
+                "The tone spectrum: formal, neutral and conversational",
+                "Plain language rules for technical content",
+                "Jargon audits: finding hidden abbreviations",
+                "Writing for non-native English readers",
+                "Register shifting between audiences"
+              ],
+              "terms": [
+                "tone",
+                "register",
+                "plain language",
+                "jargon"
+              ],
+              "example": "Convert one integration update into three versions for an engineer, a CFO and a frontline user.",
+              "hands_on": "Run a jargon audit on a sample update and rewrite two sentences at three registers.",
+              "objective": "Learners will be able to adapt tone and register to different readers.",
+              "outcome": "Learners submit one message in three audience-appropriate versions.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading",
+              "description": "A compact lesson on the final edit: cutting length, formatting for skimmers and proofreading. A pre-send checklist is introduced and applied to drafts. Learners leave with a repeatable quality routine.",
+              "concepts": [
+                "editing pass",
+                "skimmability",
+                "pre-send checklist"
+              ],
+              "topics": [
+                "Cutting 30 percent without losing meaning",
+                "Bullets, bold text and white space",
+                "Proofreading techniques that catch real errors",
+                "The pre-send checklist"
+              ],
+              "terms": [
+                "editing pass",
+                "skimmability",
+                "proofreading",
+                "checklist"
+              ],
+              "example": "Apply the full editing pass to a 150-word update and watch it shrink to 90 clean words.",
+              "hands_on": "Run the pre-send checklist on two drafts and record every error caught.",
+              "objective": "Learners will be able to apply a repeatable editing and proofreading routine before sending.",
+              "outcome": "Learners demonstrate a 30 percent length cut with zero proofreading errors.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Meeting Preparation, Notes and Action-First Follow-Up",
+          "hours": 4.0,
+          "description": "This chapter covers the meeting lifecycle for customer-facing engineers: preparing agendas, taking live notes and publishing minutes with owners and deadlines. Learners run a mock customer meeting from agenda to published actions. Async collaboration patterns close the chapter.",
+          "understanding": "Learners understand that meetings only pay off when preparation, live capture and published actions all happen, and that much coordination can move to async channels.",
+          "why_important": "Meeting time is the most expensive time in an engagement; disciplined preparation and follow-up multiply its value.",
+          "terms": [
+            "agenda",
+            "minutes",
+            "action item",
+            "decision log",
+            "async",
+            "time zone"
+          ],
+          "examples": [
+            "A 30-minute customer checkpoint agenda that finished in 22",
+            "Live notes projected during a meeting so all parties agree on wording",
+            "An async update thread that replaced a weekly status call"
+          ],
+          "applications": [
+            "Preparing a first-call agenda for a new customer stakeholder",
+            "Publishing minutes that survive audit and memory alike",
+            "Replacing a low-value recurring meeting with a written thread"
+          ],
+          "exercises": [
+            "Write an agenda with timeboxes and desired outcomes",
+            "Take notes live in a mock meeting and publish minutes within 24 hours",
+            "Convert one meeting into an async thread and defend the choice"
+          ],
+          "prereq_concepts": "Email structure and tone from Chapter 1.",
+          "outcomes": [
+            "Prepare agendas with outcomes and timeboxes",
+            "Capture decisions and actions live in meetings",
+            "Publish minutes with owners and dates",
+            "Choose deliberately between meetings and async threads"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Before the Meeting: Agendas, Roles and Desired Outcomes",
+              "description": "Learners learn to prepare meetings that work: a purposeful agenda, assigned roles and defined outcomes. The pre-meeting checklist is practised on a mock checkpoint. Bad agenda patterns are diagnosed and repaired.",
+              "concepts": [
+                "agenda design",
+                "meeting roles",
+                "desired outcomes"
+              ],
+              "topics": [
+                "Writing outcomes, not topics, into agendas",
+                "Roles: chair, note-taker and timekeeper",
+                "Pre-reads and why they halve meeting length",
+                "Declining or reshaping pointless meetings"
+              ],
+              "terms": [
+                "agenda",
+                "pre-read",
+                "chair",
+                "timebox"
+              ],
+              "example": "Rewrite a topic-list agenda into an outcomes agenda with timeboxes for a 30-minute checkpoint.",
+              "hands_on": "Draft a complete agenda with roles, pre-read and timeboxes for the mock customer meeting.",
+              "objective": "Learners will be able to prepare a meeting agenda with roles, outcomes and timeboxes.",
+              "outcome": "Learners submit an agenda that a peer can chair without extra briefing.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Live Note-Taking: Capturing Decisions, Actions and Open Questions",
+              "description": "The lesson trains live capture: decisions, action items, owners and open questions, not transcripts. Learners take notes during a simulated meeting playback. Note templates make capture fast under real-time pressure.",
+              "concepts": [
+                "live capture",
+                "decision log",
+                "action items"
+              ],
+              "topics": [
+                "What to capture: decisions, actions, questions and risks",
+                "Templates for speed: table and outline formats",
+                "Projecting notes for live agreement",
+                "Handling fast talkers and unclear owners"
+              ],
+              "terms": [
+                "decision log",
+                "action item",
+                "owner",
+                "open question"
+              ],
+              "example": "Watch a five-minute recorded exchange and capture three decisions and four actions with named owners.",
+              "hands_on": "Take structured live notes during a simulated meeting and mark decisions and actions.",
+              "objective": "Learners will be able to capture decisions and actions live during meetings.",
+              "outcome": "Learners produce notes containing every decision and action from the simulation.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Publishing Minutes and Chasing Action Items",
+              "description": "Learners turn raw notes into published minutes within 24 hours and learn humane action-item chasing. The minutes template with owners and deadlines is applied to the mock meeting. The lesson covers follow-up cadence and escalation when actions slip.",
+              "concepts": [
+                "minutes publication",
+                "action tracking",
+                "follow-up cadence"
+              ],
+              "topics": [
+                "The 24-hour minutes rule",
+                "Writing minutes people actually read",
+                "Tracking actions in a task board",
+                "Chasing overdue actions politely",
+                "Escalating stalled actions to sponsors"
+              ],
+              "terms": [
+                "minutes",
+                "deadline",
+                "follow-up",
+                "escalation"
+              ],
+              "example": "Publish minutes for the mock meeting and process the first overdue action with a chase message.",
+              "hands_on": "Publish formatted minutes and draft a chase message for one overdue action item.",
+              "objective": "Learners will be able to publish clear minutes and manage action items to completion.",
+              "outcome": "Learners submit published minutes plus a chase thread that stays professional.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Async-First Collaboration: Channels, Threads and Time Zones",
+              "description": "The chapter closes with async collaboration: choosing channels, writing thread-first updates and respecting time zones. Learners decide what deserves a meeting versus a message. A written status sync replaces a live one in the final exercise.",
+              "concepts": [
+                "async collaboration",
+                "channel etiquette",
+                "time zone respect"
+              ],
+              "topics": [
+                "Channel selection: chat, email, doc, ticket and call",
+                "Thread-first norms and status rituals",
+                "Time zone fairness and response-time norms",
+                "Building presence without being always-on",
+                "Written status syncs replacing meetings"
+              ],
+              "terms": [
+                "asynchronous work",
+                "channel",
+                "thread",
+                "response time"
+              ],
+              "example": "Run a full written status sync across three time zones in a shared document.",
+              "hands_on": "Decide the channel for eight scenario messages and run one written status sync.",
+              "objective": "Learners will be able to collaborate async and choose the right channel for each message.",
+              "outcome": "Learners complete a channel-choice quiz and a written status sync document.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Engineer Documentation: Runbooks, READMEs and Knowledge Habits",
+          "hours": 3.0,
+          "description": "This chapter builds the documentation skills that teams depend on: READMEs that orient newcomers, runbooks that survive 3 a.m. incidents and short decision records. Learners structure documents for rereaders and search. The chapter ends with a personal documentation habit designed to outlast the course.",
+          "understanding": "Learners understand that documentation is written for future readers under stress, and that structure, searchability and maintenance matter more than length.",
+          "why_important": "Undocumented work evaporates when its author leaves; FDEs hand systems to customer teams and must write to last.",
+          "terms": [
+            "README",
+            "runbook",
+            "decision record",
+            "knowledge base",
+            "single source of truth",
+            "maintenance owner"
+          ],
+          "examples": [
+            "A one-page runbook that walked a night-shift operator through a restart",
+            "A README that let a new engineer run the pipeline on day one",
+            "A two-paragraph decision record that prevented a relitigated argument"
+          ],
+          "applications": [
+            "Handing over a system to a customer operations team",
+            "Onboarding a teammate onto a running engagement",
+            "Recording why a technical choice was made before it is questioned"
+          ],
+          "exercises": [
+            "Write a one-page runbook for a simulated nightly job",
+            "Restructure a wall-of-text README for a rereader",
+            "Capture one technical choice as a short decision record"
+          ],
+          "prereq_concepts": "Writing structure and editing skills from Chapters 1 and 2.",
+          "outcomes": [
+            "Write short READMEs that orient new readers",
+            "Produce runbooks usable by strangers under pressure",
+            "Record decisions concisely for future reference",
+            "Maintain a personal documentation habit"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Documentation Types: READMEs, Runbooks, Decision Records",
+              "description": "Learners tour the three core engineer document types and when each is used. Real examples are inspected for audience and structure. The lesson sets up the writing exercises that follow in the chapter.",
+              "concepts": [
+                "document taxonomy",
+                "audience analysis",
+                "documentation purpose"
+              ],
+              "topics": [
+                "README: orientation and quick start",
+                "Runbook: operational procedure under stress",
+                "Decision record: why we chose this",
+                "Audience-first document planning",
+                "Length, structure and placement norms"
+              ],
+              "terms": [
+                "README",
+                "runbook",
+                "decision record",
+                "quick start"
+              ],
+              "example": "Compare a strong and a weak runbook side by side and list the structural differences.",
+              "hands_on": "Classify eight document scenarios into README, runbook or decision record and outline each.",
+              "objective": "Learners will be able to distinguish the three core document types and plan each one.",
+              "outcome": "Learners submit a classification sheet with one outline per document type.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing for Rereaders: Structure, Headings and Searchability",
+              "description": "Learners practise structuring documents for the rereader under stress: scannable headings, numbered steps and warnings placed before actions. A wall-of-text runbook is restructured in workshop. Basic Markdown supports clean formatting.",
+              "concepts": [
+                "document structure",
+                "scannability",
+                "Markdown"
+              ],
+              "topics": [
+                "Headings and tables of contents",
+                "Numbered steps and pre-action warnings",
+                "Placeholders, code blocks and variable names",
+                "Markdown basics for structure",
+                "Search-friendly titles and keywords"
+              ],
+              "terms": [
+                "heading hierarchy",
+                "step list",
+                "warning",
+                "Markdown"
+              ],
+              "example": "Restructure a 600-word wall-of-text runbook into a scannable two-page version.",
+              "hands_on": "Rewrite the practice runbook with headings, numbered steps and warnings in Markdown.",
+              "objective": "Learners will be able to structure technical documents for scanning, following and searching.",
+              "outcome": "Learners deliver a restructured runbook that a peer completes without asking questions.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "The Documentation Habit: Personal Knowledge Bases and Team Norms",
+              "description": "A focused closing lesson on sustaining documentation: personal knowledge capture, team norms and maintenance ownership. Learners set up a documentation habit loop. The module ends with a commitment ritual for the weeks ahead.",
+              "concepts": [
+                "knowledge capture",
+                "habit loop",
+                "maintenance ownership"
+              ],
+              "topics": [
+                "Capture-then-organise note habits",
+                "Team documentation norms and ownership",
+                "Reviewing and pruning stale documents",
+                "The weekly documentation slot"
+              ],
+              "terms": [
+                "knowledge base",
+                "habit loop",
+                "document owner",
+                "stale document"
+              ],
+              "example": "Watch how a five-year-old team wiki surfaces its critical page thanks to one engineer's naming discipline.",
+              "hands_on": "Schedule a weekly documentation slot and capture three notes from this week's lessons.",
+              "objective": "Learners will be able to sustain a personal documentation habit inside team norms.",
+              "outcome": "Learners demonstrate a seeded knowledge base with a scheduled weekly slot.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "A2-M02",
+      "title": "Consulting Mindset, Teamwork and Remote Collaboration",
+      "hours": 9,
+      "description": "This module develops the consulting behaviours and team practices that make FDEs effective inside customer organisations. Learners practise expectation management, difficult conversations and professional escalation. The module covers delivery team roles, remote collaboration tools and time management, and closes with feedback and professional ethics.",
+      "purpose": "To equip learners with the behavioural toolkit — consulting conduct, teamwork and ethics — that technical training alone never provides.",
+      "concepts_skills": [
+        "Trusted-advisor behaviours and consulting conduct",
+        "Expectation management and scope conversations",
+        "Difficult conversations, saying no and escalation",
+        "Delivery team roles and collaboration tooling",
+        "Time management for field engineers",
+        "Feedback culture and professional ethics"
+      ],
+      "why_important": "Customers remember how engineers behaved long after they forget the code; consulting conduct is a career-long asset.",
+      "prerequisites": "None within this course; A2-M01 provides the writing foundation.",
+      "objectives": [
+        "Demonstrate trusted-advisor behaviours in customer scenarios",
+        "Manage expectations on scope, timeline and quality",
+        "Hold difficult conversations and escalate constructively",
+        "Operate effectively in remote delivery teams",
+        "Manage time across engagements and travel",
+        "Exchange feedback and apply professional ethics"
+      ],
+      "activities": [
+        "Role-play of an expectation-setting conversation on a slipped milestone",
+        "Team charter workshop for a simulated delivery squad",
+        "Escalation writing clinic with facilitator feedback",
+        "Ethics case discussion with structured positions"
+      ],
+      "competencies": [
+        "Can set and reset expectations without damaging trust",
+        "Can escalate problems early and constructively",
+        "Can work productively in remote and hybrid teams",
+        "Can apply an ethical framework to grey-zone situations",
+        "Can give and receive feedback professionally"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "The Consulting Mindset: Expectations, Trust and Difficult Conversations",
+          "hours": 3.0,
+          "description": "This chapter instils consulting behaviours: earning trusted-advisor status, setting and managing expectations, and handling difficult conversations. Learners role-play realistic scenarios including slipped milestones and scope creep. The chapter ends with saying no and escalating well.",
+          "understanding": "Learners understand that customer trust is built through predictability and honesty, and that most delivery failures are communication failures first.",
+          "why_important": "Expectation failures, not technical failures, end most FDE engagements; consulting conduct is the defence.",
+          "terms": [
+            "trusted advisor",
+            "expectation management",
+            "scope creep",
+            "under-promise",
+            "escalation path",
+            "bad news early"
+          ],
+          "examples": [
+            "An FDE who reported a two-week slip on day one and kept the account",
+            "A scope-creep conversation that converted a free favour into a paid change order",
+            "An escalation that unblocked a stalled data-access request within 48 hours"
+          ],
+          "applications": [
+            "Resetting timeline expectations after a hidden dependency appears",
+            "Declining an out-of-scope request while preserving the relationship",
+            "Escalating a stalled customer dependency without assigning blame"
+          ],
+          "exercises": [
+            "Role-play an expectation reset on a slipped milestone",
+            "Draft a scope-change conversation using a given structure",
+            "Write a no-with-alternatives reply to an unreasonable request"
+          ],
+          "prereq_concepts": "Communication fundamentals from Module One.",
+          "outcomes": [
+            "Demonstrate trusted-advisor behaviours",
+            "Set and manage expectations explicitly",
+            "Handle difficult conversations with structured approaches",
+            "Escalate issues early and constructively"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Earning Trusted-Advisor Status: Consulting Behaviours That Work",
+              "description": "Learners study the behaviours that make customers treat engineers as trusted advisors: reliability, candour, preparation and ownership. The trusted-advisor ladder is introduced and scored. Personal habits are practised against scenario prompts.",
+              "concepts": [
+                "trusted advisor",
+                "consulting behaviours",
+                "reliability"
+              ],
+              "topics": [
+                "The trusted-advisor ladder from vendor to partner",
+                "Doing homework before every customer touch",
+                "Owning problems end to end",
+                "Candour: telling customers what they need to hear",
+                "Small promises, always kept"
+              ],
+              "terms": [
+                "trusted advisor",
+                "candour",
+                "ownership",
+                "preparedness"
+              ],
+              "example": "Analyse a recorded customer call in which an FDE earns advisor status by preparing an unrequested competitive analysis.",
+              "hands_on": "Score two FDE personas against the trusted-advisor behaviours and draft three personal habits.",
+              "objective": "Learners will be able to describe and demonstrate core trusted-advisor behaviours.",
+              "outcome": "Learners produce a personal consulting-behaviour plan with three concrete habits.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Expectation Management: Scope, Timelines and Bad News Early",
+              "description": "The lesson trains explicit expectation management on scope, timeline and quality, built on the bad-news-early principle. Learners role-play a slipped-milestone conversation. Techniques for resetting expectations without losing trust are rehearsed twice.",
+              "concepts": [
+                "expectation setting",
+                "bad news early",
+                "milestone communication"
+              ],
+              "topics": [
+                "Making implicit expectations explicit",
+                "Buffering estimates honestly",
+                "Delivering bad news early and with options",
+                "Resetting timelines without damaging trust",
+                "Confirming agreements in writing"
+              ],
+              "terms": [
+                "expectation",
+                "buffer",
+                "reset",
+                "written confirmation"
+              ],
+              "example": "Role-play the Monday call where the FDE reveals a slipped milestone and presents two recovery options.",
+              "hands_on": "Run the slipped-milestone role-play twice and write the follow-up confirmation email.",
+              "objective": "Learners will be able to set, confirm and reset expectations professionally.",
+              "outcome": "Learners complete both role-play rounds and a written expectation confirmation.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Saying No, Offering Alternatives and Escalating Well",
+              "description": "A compact lesson on the hardest consulting moves: declining out-of-scope requests with alternatives and escalating blocked issues without blame. Structures for both are provided and drilled. Learners leave with scripts they can adapt immediately.",
+              "concepts": [
+                "saying no",
+                "alternatives",
+                "blameless escalation"
+              ],
+              "topics": [
+                "The no-with-alternatives pattern",
+                "Redirecting scope creep to change control",
+                "Blameless escalation writing",
+                "Choosing the escalation path and the moment"
+              ],
+              "terms": [
+                "change control",
+                "alternative",
+                "blameless escalation",
+                "sponsor"
+              ],
+              "example": "Study an escalation email that freed a blocked data request in 48 hours without souring relations.",
+              "hands_on": "Draft a no-with-alternatives reply and a blameless escalation using the provided structures.",
+              "objective": "Learners will be able to decline requests constructively and escalate problems blamelessly.",
+              "outcome": "Learners submit one no-with-alternatives reply and one escalation email.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Delivery Teams, Remote Collaboration and Time Management",
+          "hours": 3.0,
+          "description": "This chapter examines how FDEs work inside delivery teams: who does what, how remote squads coordinate, and how field engineers manage calendars, focus and travel. Learners build a team charter and a personal weekly time plan. Tool etiquette and hybrid meeting craft are included.",
+          "understanding": "Learners understand that delivery is a team sport played across locations and time zones, and that deliberate coordination and time management keep it humane.",
+          "why_important": "FDEs juggle customers, internal teams and travel; without systems for teamwork and time, both quality and health collapse.",
+          "terms": [
+            "delivery team",
+            "team charter",
+            "RACI",
+            "hybrid meeting",
+            "time blocking",
+            "focus work"
+          ],
+          "examples": [
+            "A five-person delivery squad with a written charter and a visible RACI",
+            "A hybrid kickoff where remote voices stayed equal throughout",
+            "A field engineer's calendar showing customer blocks and protected focus time"
+          ],
+          "applications": [
+            "Drafting a charter for a new squad before kickoff",
+            "Running a hybrid design session with equal remote participation",
+            "Protecting deep work hours in a travel-heavy week"
+          ],
+          "exercises": [
+            "Draft a team charter with roles, RACI and working norms",
+            "Plan a field engineer's 40-hour week around two customer visits",
+            "Run a hybrid meeting with rotating facilitation"
+          ],
+          "prereq_concepts": "Consulting behaviours from Chapter 4 and communication fundamentals.",
+          "outcomes": [
+            "Describe delivery team roles and build a charter",
+            "Collaborate effectively in remote and hybrid settings",
+            "Manage time deliberately across engagements and travel",
+            "Use collaboration tools with good etiquette"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Roles on a Delivery Team: FDE, PM, SWE and Customer Counterparts",
+              "description": "Learners map a delivery team's roles: FDE, product manager, software engineer, solutions architect and customer counterparts. The RACI tool clarifies who does what on real tasks. A team charter is drafted in groups and reviewed.",
+              "concepts": [
+                "team roles",
+                "RACI",
+                "team charter"
+              ],
+              "topics": [
+                "Core roles and their goals on an engagement",
+                "Customer-side counterparts and their incentives",
+                "RACI applied to engagement tasks",
+                "Writing a one-page team charter"
+              ],
+              "terms": [
+                "product manager",
+                "solutions architect",
+                "RACI",
+                "team charter"
+              ],
+              "example": "Walk one engagement task list through a RACI session that surfaces two hidden dependencies.",
+              "hands_on": "Draft a one-page team charter with roles, RACI and working norms for the simulated squad.",
+              "objective": "Learners will be able to describe delivery team roles and build a charter with RACI.",
+              "outcome": "Learners submit a team charter reviewed by another group.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Remote Collaboration Tools, Hybrid Meetings and Etiquette",
+              "description": "The lesson covers the remote collaboration stack — chat, docs, tickets, video and async video — and the etiquette that makes it work. Hybrid meeting craft keeps remote voices equal. Learners practise a written decision thread in a shared document.",
+              "concepts": [
+                "collaboration stack",
+                "hybrid meetings",
+                "digital etiquette"
+              ],
+              "topics": [
+                "Chat, docs, tickets, video and async video norms",
+                "Hybrid meetings: one person, one screen",
+                "Documentation-first team memory",
+                "Status rituals for distributed squads",
+                "Camera, mute and recording etiquette"
+              ],
+              "terms": [
+                "hybrid meeting",
+                "async video",
+                "team memory",
+                "etiquette"
+              ],
+              "example": "Watch a hybrid design session where the facilitator kept remote and room voices equal.",
+              "hands_on": "Run a written decision thread in a shared doc and summarise the outcome in five lines.",
+              "objective": "Learners will be able to use remote collaboration tools with effective etiquette.",
+              "outcome": "Learners complete a documented decision thread and a hybrid etiquette self-check.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Time Management for Field Engineers: Calendars, Focus and Travel",
+              "description": "Learners plan realistic field engineer weeks: customer time zones, focus blocks, travel and admin. Time blocking and weekly review are applied to a 40-hour sample week. Boundary setting prevents burnout from the first month on the job.",
+              "concepts": [
+                "time blocking",
+                "focus work",
+                "travel planning",
+                "boundaries"
+              ],
+              "topics": [
+                "Blocking customer time, focus time and admin time",
+                "Working across time zones without burnout",
+                "Travel weeks: what to cut and what to protect",
+                "Weekly review and boundary setting",
+                "Saying no to protect focus"
+              ],
+              "terms": [
+                "time block",
+                "focus work",
+                "deep work",
+                "boundary"
+              ],
+              "example": "Plan a 40-hour week containing two site visits, three customer calls and eight protected focus hours.",
+              "hands_on": "Build a time-blocked week for the sample field engineer scenario and defend the boundaries.",
+              "objective": "Learners will be able to manage a field engineer's week with deliberate time blocking.",
+              "outcome": "Learners deliver a time-blocked weekly plan with protected focus hours.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Feedback, Ethics and Your First 90 Days",
+          "hours": 3.0,
+          "description": "The final chapter covers the human finish of professional practice: giving and receiving feedback, professional ethics including data privacy and honesty, and preparing for the first 90 days as a junior FDE. Learners practise feedback conversations and apply an ethics framework to grey cases. The course closes with a personal 90-day plan.",
+          "understanding": "Learners understand that feedback skill, ethical judgement and deliberate onboarding choices determine how quickly a junior engineer becomes trusted.",
+          "why_important": "Junior FDEs are trusted with customer access early; feedback skill and ethical judgement protect that trust.",
+          "terms": [
+            "feedback",
+            "SBI model",
+            "conflict of interest",
+            "data privacy",
+            "intellectual property",
+            "90-day plan"
+          ],
+          "examples": [
+            "A feedback conversation using the SBI model that changed a teammate's behaviour",
+            "An ethics case where a customer asks for data the contract forbids sharing",
+            "A 90-day plan that took a junior FDE from observer to owning a workflow"
+          ],
+          "applications": [
+            "Giving a peer feedback on a draft deliverable",
+            "Deciding what customer data may be shared and with whom",
+            "Onboarding deliberately onto a new customer engagement"
+          ],
+          "exercises": [
+            "Run an SBI feedback role-play with observer scoring",
+            "Write positions on two ethics cases and defend them",
+            "Draft a personal 90-day plan for a first FDE job"
+          ],
+          "prereq_concepts": "All prior chapters of this course.",
+          "outcomes": [
+            "Give and receive feedback using a structured model",
+            "Apply an ethics framework to grey-zone situations",
+            "Prepare a personal 90-day onboarding plan",
+            "Explain data privacy duties for customer-facing engineers"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Giving and Receiving Feedback: The SBI Model in Practice",
+              "description": "Learners practise structured feedback with the Situation-Behaviour-Impact model, both giving and receiving. Feedback is framed as engineering information, not judgement. Role-plays with observer scoring build the skill under mild pressure.",
+              "concepts": [
+                "SBI model",
+                "feedback culture",
+                "receiving feedback"
+              ],
+              "topics": [
+                "The SBI structure with worked examples",
+                "Feedback as information, not verdict",
+                "Receiving feedback without defensiveness",
+                "Asking for feedback specifically",
+                "Observer scoring in role-plays"
+              ],
+              "terms": [
+                "SBI model",
+                "feedback",
+                "defensiveness",
+                "specific request"
+              ],
+              "example": "Watch an SBI feedback exchange resolve a chronic late-stand-up problem without hard feelings.",
+              "hands_on": "Run SBI feedback role-plays in trios with an observer scoring each exchange.",
+              "objective": "Learners will be able to give and receive structured feedback using the SBI model.",
+              "outcome": "Learners complete an SBI role-play scored by an observer against a rubric.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Professional Ethics: Data Privacy, Honesty and Scope Boundaries",
+              "description": "The lesson covers the ethics that customer-facing engineers actually face: protecting customer data, honest reporting of results, respecting intellectual property and holding scope boundaries. Grey cases are argued in structured debate. A personal ethics checklist is produced.",
+              "concepts": [
+                "data privacy",
+                "honest reporting",
+                "intellectual property",
+                "scope boundaries"
+              ],
+              "topics": [
+                "Customer data: what may leave the site",
+                "Honest reporting of pilot results",
+                "Intellectual property on both sides of the table",
+                "Conflicts of interest and gifts",
+                "When and how to raise an ethical concern"
+              ],
+              "terms": [
+                "data privacy",
+                "NDA",
+                "intellectual property",
+                "conflict of interest"
+              ],
+              "example": "Debate the grey case where a customer asks for data the contract forbids and the deadline is tomorrow.",
+              "hands_on": "Argue two grey-zone ethics cases in teams and record positions on a decision checklist.",
+              "objective": "Learners will be able to apply an ethics framework to professional grey zones.",
+              "outcome": "Learners submit a personal ethics checklist with reasoned positions on both cases.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Your First 90 Days as a Junior FDE",
+              "description": "The course closes by projecting learners into their first job: a 30-60-90 day plan for a junior FDE joining a live engagement. Mentors, learning loops and early wins are planned. The school's outcomes are revisited as a personal checklist.",
+              "concepts": [
+                "onboarding plan",
+                "early wins",
+                "mentorship"
+              ],
+              "topics": [
+                "Days 1-30: listen, learn the stack, earn small wins",
+                "Days 31-60: own a workflow and a relationship",
+                "Days 61-90: deliver independently and propose improvements",
+                "Finding and using mentors",
+                "Revisiting school outcomes as a self-check"
+              ],
+              "terms": [
+                "30-60-90 plan",
+                "early win",
+                "mentor",
+                "ownership"
+              ],
+              "example": "Study a real junior FDE's 90-day plan and mark what worked and what was fantasy.",
+              "hands_on": "Draft a personal 30-60-90 day plan and check every school outcome as done or in progress.",
+              "objective": "Learners will be able to plan their first 90 days as a junior forward deployed engineer.",
+              "outcome": "Learners submit a 30-60-90 plan and a completed school outcomes self-assessment.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

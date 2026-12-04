@@ -1,0 +1,955 @@
+{
+  "code": "P2",
+  "school": "P",
+  "title": "Technical Communication, Documentation and Client Presentation",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course develops the writing and presenting skills that make an FDE's work legible and persuasive. Learners write READMEs, runbooks, API documentation and solution briefs, and they keep documentation alive through templates, ownership and drift audits. They then turn outward to the client: they learn demo craft built on scripted narrative and hardened environments, honest presentation of numbers, and technical storytelling with plain-English translation. The course closes with proposal writing, objection handling and a rehearsed mock client presentation delivered to a role-playing panel.",
+  "studies": [
+    "Documentation types and their audiences: README, runbook, API documentation, solution brief",
+    "Plain-English technical writing with structure and tested clarity",
+    "Diagrams, templates and docs-as-code maintenance workflows",
+    "Demo planning, scripting, hardening and delivery",
+    "Technical storytelling and the honest presentation of results",
+    "Proposals, objection handling and the mock client presentation"
+  ],
+  "why_fde": "FDEs work at the boundary between engineering teams and customers, and the artefacts that cross that boundary — documents, demos and proposals — decide whether strong engineering is understood, trusted and bought. An FDE who cannot document, demo and present leaves value stranded on both sides of that boundary.",
+  "prerequisites": "Learners should have completed P1 and O1 so they arrive with a designed solution, discovery notes and real artefacts to document and present.",
+  "technologies": [
+    "Markdown",
+    "Mermaid diagramming for documentation",
+    "MkDocs documentation sites",
+    "OpenAPI Specification and Swagger UI",
+    "GitHub README conventions and pull-request documentation review",
+    "Google Slides",
+    "OBS Studio for recorded demos",
+    "Zoom and Teams for remote client presentations"
+  ],
+  "outcomes": [
+    "Learners can write a README that gets a new user to a working setup in under fifteen minutes.",
+    "Learners can author an operational runbook for a deployed AI service.",
+    "Learners can produce API documentation that combines generated reference with usable human guidance.",
+    "Learners can write a two-page solution brief for a non-technical sponsor.",
+    "Learners can keep documentation current through templates, ownership and drift audits.",
+    "Learners can plan, script, harden and deliver a live client demo with a fallback plan.",
+    "Learners can present metrics and results honestly with baselines, ranges and stated limitations.",
+    "Learners can write a solution proposal and handle client objections with evidence and composure."
+  ],
+  "assignments": [
+    "Documentation Pack — Produce a README, runbook and API documentation set for the solution designed in P1 or an earlier course.",
+    "Solution Brief — Write a two-page brief for a non-technical sponsor explaining the solution, its benefits, costs and limitations.",
+    "Client Demo — Plan, script and record a five-minute client demonstration with a hardened environment and a fallback plan.",
+    "Mock Client Presentation — Deliver a solution proposal to a role-playing client panel and handle live objections."
+  ],
+  "final_assessment": "Learners deliver a ten-minute mock client presentation combining a solution brief, a live demo segment and honest presentation of results, scored on clarity, structure, honesty and objection handling by a panel.",
+  "modules": [
+    {
+      "code": "P2-M01",
+      "title": "Engineering Documentation: READMEs, Runbooks and Solution Briefs",
+      "hours": 10,
+      "description": "This module trains the four engineering documents an FDE writes most: the README that gets people started, the runbook that keeps a service alive, the API documentation that lets others integrate, and the solution brief that explains the work to a sponsor. Learners write clearly and structurally in plain English, embed diagrams in documentation, test their documents on strangers, and set up the templates, ownership and review habits that keep documentation from rotting after they leave. Every document written in this module is tested on a classmate before it counts.",
+      "purpose": "To make documentation a routine engineering output rather than an afterthought, so that solutions are usable, operable and explainable by people other than their author.",
+      "concepts_skills": [
+        "Documentation types and their audiences",
+        "README structure, quick starts and minimal working examples",
+        "Runbook anatomy for incidents and routine operations",
+        "API reference and usage documentation from OpenAPI",
+        "Solution brief writing for non-technical readers",
+        "Diagrams in documentation with Mermaid",
+        "Templates, ownership and documentation maintenance"
+      ],
+      "why_important": "Undocumented solutions create permanent dependencies on the engineer who built them; documented ones create independence for the client team.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Choose the right document type for a given audience and need",
+        "Write a README with a tested working quick start",
+        "Author a complete runbook for a deployed service",
+        "Generate and humanise API documentation",
+        "Write a solution brief a sponsor can act on",
+        "Establish a documentation template and maintenance routine"
+      ],
+      "activities": [
+        "README rescue lab: rewrite a failing README until a peer succeeds with it cold",
+        "Runbook drill: execute a classmate's runbook against a deliberately broken demo service",
+        "Documentation build: publish a small docs site from the repository with MkDocs"
+      ],
+      "competencies": [
+        "Can write structured, plain-English technical documentation",
+        "Can produce operational documentation a stranger can follow during an incident",
+        "Can match document type and depth to audience",
+        "Can maintain documentation as code with review and ownership"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Documentation Landscape and the Craft of READMEs",
+          "hours": 3.5,
+          "description": "This chapter maps the documentation landscape to its audiences and then dives deep into the README, the most-read document an engineer writes. Learners grade and rescue real READMEs, learn the anatomy that gets a stranger to a working setup, and prove their own writing by testing it on a classmate who has never seen the project. A timed rescue workshop closes the chapter with a blind vote on the best rewrite.",
+          "understanding": "Learners understand that a document succeeds only when its intended reader can act on it unaided, and they internalise the test-driven habit of validating documentation on strangers rather than on themselves.",
+          "why_important": "The README is the front door of every solution the FDE delivers, and clients judge engineering quality by it within minutes.",
+          "terms": [
+            "README",
+            "quick start",
+            "runbook",
+            "solution brief",
+            "prerequisites",
+            "usability test"
+          ],
+          "examples": [
+            "Sort exercise: the same fact — the service restarts nightly at 02:00 — slotted into the four document types in different forms",
+            "Side-by-side dissection of a strong open-source README and a failing one against a scoring rubric",
+            "A recorded session in which a developer with no context fails a quick start in three places, each traced to a README gap"
+          ],
+          "applications": [
+            "Writing the repository front door for a client pilot handover",
+            "Making an internal tool adoptable beyond its original team",
+            "Setting documentation standards for a client engineering organisation"
+          ],
+          "exercises": [
+            "Classify twenty pieces of project information into the four document types and justify the edge cases",
+            "Grade two real GitHub READMEs against the class rubric and rewrite the weakest section of each",
+            "Run a cold usability test of your own README, log every blocker and repair the document"
+          ],
+          "prereq_concepts": "Familiarity with repositories, Markdown and pull requests from School D and course work in School F.",
+          "outcomes": [
+            "Select the correct document type for a given audience and need",
+            "Structure a README so a stranger reaches a working setup without help",
+            "Run a documentation usability test and repair the failures it exposes",
+            "Perform a complete, rubric-driven README rewrite under time constraints"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Four Documents, Four Audiences: Choosing the Right Artefact",
+              "hours": 0.5,
+              "description": "Learners map the documentation landscape — README, runbook, API documentation and solution brief — to the readers each serves, from a new developer to an on-call engineer to a paying sponsor. The lesson establishes the audience-first rule that governs the rest of the module.",
+              "concepts": [
+                "audience analysis",
+                "documentation types",
+                "artefact selection"
+              ],
+              "topics": [
+                "README audience and job",
+                "runbook audience and job",
+                "API docs and solution brief audiences",
+                "matching depth to reader needs"
+              ],
+              "terms": [
+                "README",
+                "runbook",
+                "solution brief",
+                "audience"
+              ],
+              "example": "Sort exercise: the same fact — the service restarts nightly at 02:00 — slotted into the four document types in four different forms.",
+              "hands_on": "Learners classify twenty pieces of project information into the four document types and justify three contested classifications.",
+              "objective": "Learners will be able to select the correct document type for a given piece of information and audience.",
+              "outcome": "A completed classification table with justifications for every contested item.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "README Anatomy: From Badges to a Working Quick Start",
+              "hours": 1.0,
+              "description": "Learners dissect high-quality READMEs to extract the pattern: project name and one-line purpose, prerequisites, install steps, a quick start that actually works, usage examples, configuration reference and contribution notes. Every section is judged by a single standard: what a stranger can do after reading it.",
+              "concepts": [
+                "README structure",
+                "quick start design",
+                "prerequisites clarity"
+              ],
+              "topics": [
+                "one-line purpose and project naming",
+                "install steps that do not assume context",
+                "quick start as smallest working example",
+                "configuration tables and contribution notes"
+              ],
+              "terms": [
+                "quick start",
+                "prerequisites",
+                "usage example",
+                "configuration reference"
+              ],
+              "example": "Side-by-side dissection of a strong open-source README and a failing one, section by section, scored with the class rubric.",
+              "hands_on": "Learners grade two real GitHub READMEs against the class rubric and rewrite the weakest section of each.",
+              "objective": "Learners will be able to structure a README so a stranger reaches a working setup without help.",
+              "outcome": "Rubric-scored README critiques and one rewritten section that scores full marks.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Testing Your Own README on a Stranger",
+              "hours": 1.0,
+              "description": "A README is only proven when someone else follows it cold. Learners run structured usability tests of their READMEs on classmates, capture every hesitation and question, and learn the repair patterns for the failures they find, from missing prerequisites to unstated assumptions.",
+              "concepts": [
+                "documentation usability testing",
+                "cold-start testing",
+                "failure repair"
+              ],
+              "topics": [
+                "running a documentation usability session",
+                "capturing hesitation points",
+                "common quick-start failures",
+                "iterating to zero questions"
+              ],
+              "terms": [
+                "usability test",
+                "cold start",
+                "hesitation point",
+                "assumption leak"
+              ],
+              "example": "A recorded session: a developer with no context fails a quick start in three places, and each failure is traced to a specific README gap.",
+              "hands_on": "Learners pair up and follow each other's READMEs cold, logging every blocker, then repair their own documents.",
+              "objective": "Learners will be able to run a documentation usability test and fix the failures it exposes.",
+              "outcome": "A repaired README that a second cold tester completes without asking a single question.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Workshop: Rescuing a Failing README End to End",
+              "hours": 1.0,
+              "description": "The chapter closes with a timed rescue workshop. Each learner receives the same failing README for a small application, rewrites it completely against the rubric, and submits it for a blind vote in which the class picks the version they would actually use on a real project.",
+              "concepts": [
+                "full rewrite practice",
+                "rubric application",
+                "peer judgement"
+              ],
+              "topics": [
+                "triage of a bad README",
+                "rewrite under time constraints",
+                "blind peer review",
+                "presenting the rewrite rationale"
+              ],
+              "terms": [
+                "rewrite",
+                "rubric",
+                "blind review",
+                "rationale"
+              ],
+              "example": "The instructor's own before-and-after rescue of the same README sets the quality bar for the workshop.",
+              "hands_on": "Learners complete the timed rewrite, submit anonymised versions, and vote with written reasons.",
+              "objective": "Learners will be able to perform a complete, rubric-driven README rewrite within one hour.",
+              "outcome": "A submitted rewrite with a rationale note, ranked in the class blind vote.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Runbooks and API Documentation for Operational Readiness",
+          "hours": 3.0,
+          "description": "This chapter covers the two documents that keep a deployed solution alive: the runbook that an on-call engineer follows at 03:00 and the API documentation that lets other teams integrate. Learners author both, generate reference material from an OpenAPI specification, humanise it with examples and error catalogues, and validate their runbooks by having classmates execute them cold. The drill is realistic: no author is available for questions while the procedures run.",
+          "understanding": "Learners understand that operational documents are executable artefacts: they are correct only when a stranger can follow them verbatim under pressure, and they decay like code without testing and maintenance.",
+          "why_important": "When the FDE is unavailable, the runbook and the API docs are all the client's team has.",
+          "terms": [
+            "runbook",
+            "health check",
+            "escalation",
+            "OpenAPI",
+            "error catalogue",
+            "changelog"
+          ],
+          "examples": [
+            "A production runbook for a RAG service with a 'retrieval returns nothing' symptom flow ending in three distinct fixes",
+            "A FastAPI service's OpenAPI spec rendered to a documentation page, then upgraded with human-written example calls",
+            "Seeded faults in a demo service: an expired API key, a full vector index and a stuck ingestion queue"
+          ],
+          "applications": [
+            "Handing operational readiness to a client's on-call rotation",
+            "Enabling a partner team to integrate against the solution API",
+            "Passing a client operational acceptance review"
+          ],
+          "exercises": [
+            "Draft the symptom table and one full diagnostic flow for the class demo service",
+            "Document three endpoints with copy-paste examples, error cases and a getting-started guide",
+            "Execute a partner's runbook against the seeded service, log findings and repair your own"
+          ],
+          "prereq_concepts": "The audience-first documentation rule from the previous chapter and API fundamentals from School G.",
+          "outcomes": [
+            "Author a runbook section an unfamiliar engineer can execute under pressure",
+            "Produce API documentation combining generated reference with usable human guidance",
+            "Validate a runbook by cold execution and repair it to a testable standard",
+            "Document errors, limits and version changes honestly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Runbook Anatomy: Diagnostics, Procedures and Escalation",
+              "hours": 1.0,
+              "description": "Learners build the runbook structure an on-call engineer needs at 03:00: service overview, health checks, common symptoms with diagnostics, step-by-step remediation procedures, and escalation contacts with decision criteria. Procedures are written as numbered, testable steps that hold up under pressure.",
+              "concepts": [
+                "runbook structure",
+                "incident procedure",
+                "escalation path"
+              ],
+              "topics": [
+                "service overview and dependencies",
+                "symptom-driven diagnostic flows",
+                "remediation procedures as testable steps",
+                "escalation criteria and contacts"
+              ],
+              "terms": [
+                "runbook",
+                "health check",
+                "escalation",
+                "remediation step"
+              ],
+              "example": "A production runbook for a RAG service with a 'retrieval returns nothing' symptom flow that ends in three distinct fixes.",
+              "hands_on": "Learners draft the symptom table and one full diagnostic flow for the class demo service.",
+              "objective": "Learners will be able to author a runbook section that an unfamiliar engineer can execute under pressure.",
+              "outcome": "A symptom table plus one diagnostic flow tested by a classmate following it verbatim.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Documenting APIs with OpenAPI and Human Examples",
+              "hours": 1.0,
+              "description": "Learners generate reference documentation from an OpenAPI specification and then add the parts generators cannot: a getting-started narrative, copy-paste request examples for common languages, an error catalogue and rate-limit behaviour. The lesson keeps reference and guide documentation clearly separated.",
+              "concepts": [
+                "API reference versus guide",
+                "OpenAPI documentation",
+                "error catalogues"
+              ],
+              "topics": [
+                "generating docs from OpenAPI specs",
+                "writing request and response examples",
+                "documenting errors and status codes",
+                "versioning and changelogs"
+              ],
+              "terms": [
+                "OpenAPI",
+                "endpoint reference",
+                "error catalogue",
+                "changelog"
+              ],
+              "example": "Demo: a FastAPI service's OpenAPI spec rendered to a documentation page, then upgraded with human-written example calls for Python and JavaScript.",
+              "hands_on": "Learners document three endpoints of a class API with examples, error cases and a short getting-started guide.",
+              "objective": "Learners will be able to produce API documentation that combines generated reference with usable human guidance.",
+              "outcome": "A published API documentation page covering three endpoints, each with copy-paste examples and error descriptions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Runbook Drill: Executing a Classmate's Procedures Cold",
+              "hours": 1.0,
+              "description": "Runbooks are tested like code. Learners exchange runbooks and execute each other's procedures against a demo service seeded with faults, recording every ambiguity and dead end, then repair their runbooks from the findings. The drill mimics an on-call handover with no author available to ask.",
+              "concepts": [
+                "procedure testing",
+                "ambiguity detection",
+                "runbook iteration"
+              ],
+              "topics": [
+                "executing procedures verbatim",
+                "logging ambiguity and dead ends",
+                "repairing steps from findings",
+                "sign-off criteria for a runbook"
+              ],
+              "terms": [
+                "drill",
+                "ambiguity log",
+                "dead end",
+                "sign-off"
+              ],
+              "example": "Seeded faults in the demo service: an expired API key, a full vector index and a stuck ingestion queue, each discoverable through the runbook.",
+              "hands_on": "Learners execute a partner's runbook against the seeded service, log findings, and drive their own runbook to sign-off.",
+              "objective": "Learners will be able to validate a runbook by cold execution and repair it to a testable standard.",
+              "outcome": "A drill findings log and a revised runbook that a second execution completes without dead ends.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Solution Briefs, Embedded Diagrams and Documentation That Stays Alive",
+          "hours": 3.5,
+          "description": "The final chapter of the module moves from engineering readers to sponsors and to the long game of documentation maintenance. Learners write a two-page solution brief in plain English, embed Mermaid diagrams where they carry meaning, set up templates, ownership and freshness fields, and run a drift audit that brings their whole documentation pack to a publishable state. The module closes with a published, audited documentation pack ready for handover.",
+          "understanding": "Learners understand that a documentation set is a living system with owners, freshness and a retirement policy, and that a solution brief is a persuasion document that must remain strictly honest to stay credible.",
+          "why_important": "Sponsors fund what they understand, and documentation that silently rots quietly destroys trust in everything around it.",
+          "terms": [
+            "solution brief",
+            "executive summary",
+            "Mermaid",
+            "docs-as-code",
+            "freshness label",
+            "documentation drift"
+          ],
+          "examples": [
+            "A real two-page brief for a document-processing pilot, annotated to show where each structural element appears",
+            "A documentation page transformed: the same wall of text rebuilt with two Mermaid diagrams and callouts",
+            "An audit trail of one project where the README promised a CLI that the code had replaced with an API four months earlier"
+          ],
+          "applications": [
+            "Briefing a sponsor before a steering-committee decision",
+            "Keeping handover documentation trustworthy for the client's permanent team",
+            "Reducing repeated questions from stakeholders through better self-service documents"
+          ],
+          "exercises": [
+            "Draft the problem and solution sections of a brief for your own P1 design",
+            "Add two purposeful Mermaid diagrams with captions to your README and runbook drafts",
+            "Audit your full documentation pack, fix every drift finding and publish the final version"
+          ],
+          "prereq_concepts": "The four document types and usability testing from the previous chapters, plus the design work from P1.",
+          "outcomes": [
+            "Structure a two-page solution brief with every sponsor-facing element present",
+            "Embed clear, captioned Mermaid diagrams that carry meaning for skimming readers",
+            "Establish a docs-as-code workflow with templates, owners and review gates",
+            "Audit a documentation set for drift and bring it to a publishable, current state"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Solution Brief Anatomy: Value, Approach, Cost and Risk",
+              "hours": 1.0,
+              "description": "The solution brief is the FDE's one document for sponsors. Learners structure it in two pages: the problem and its cost, the proposed solution in plain English, expected benefits with honest numbers, cost and effort, risks and limitations, and a clear ask with a specific next step.",
+              "concepts": [
+                "solution brief structure",
+                "executive writing",
+                "honest framing"
+              ],
+              "topics": [
+                "problem statement with business cost",
+                "plain-English solution description",
+                "benefits, costs and risks sections",
+                "the ask and next steps"
+              ],
+              "terms": [
+                "solution brief",
+                "executive summary",
+                "business value",
+                "limitation"
+              ],
+              "example": "A real two-page brief for a document-processing pilot, annotated to show where each structural element appears.",
+              "hands_on": "Learners draft the problem and solution sections of a brief for their own P1 design.",
+              "objective": "Learners will be able to structure a two-page solution brief with every sponsor-facing element present.",
+              "outcome": "A brief skeleton with problem, solution and benefits sections drafted in full prose.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Diagrams in Documentation: Mermaid for Readers Who Skim",
+              "hours": 1.0,
+              "description": "Readers skim; diagrams carry the load. Learners embed Mermaid diagrams — flowcharts, sequence diagrams and C4 exports — into Markdown documentation, learning placement, captioning and the discipline of one diagram per point, so that every visual in a document earns the space it takes.",
+              "concepts": [
+                "diagram placement",
+                "Mermaid authoring",
+                "caption and callout craft"
+              ],
+              "topics": [
+                "Mermaid flowchart and sequence syntax",
+                "embedding and captioning in Markdown",
+                "one diagram, one message",
+                "keeping diagrams in sync with text"
+              ],
+              "terms": [
+                "Mermaid",
+                "flowchart",
+                "sequence diagram",
+                "caption"
+              ],
+              "example": "A documentation page transformed: the same wall of text rebuilt with two Mermaid diagrams and callouts, judged side by side.",
+              "hands_on": "Learners add two purposeful Mermaid diagrams with captions to their README and runbook drafts.",
+              "objective": "Learners will be able to embed clear, captioned Mermaid diagrams that carry meaning for skimming readers.",
+              "outcome": "Two captioned diagrams committed into existing documents, each replacing a paragraph of dense text.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Templates, Ownership and Docs-as-Code Workflow",
+              "hours": 0.5,
+              "description": "Documentation survives on process, not goodwill. Learners set up document templates, assign owners and freshness fields, and publish documentation through the same pull-request workflow as code, including a documentation check in the definition of done.",
+              "concepts": [
+                "template governance",
+                "documentation ownership",
+                "docs-as-code"
+              ],
+              "topics": [
+                "template libraries per document type",
+                "owner and freshness fields",
+                "pull-request review for docs",
+                "definition-of-done documentation checks"
+              ],
+              "terms": [
+                "template",
+                "owner",
+                "freshness date",
+                "definition of done"
+              ],
+              "example": "A project's definition-of-done card shown with its documentation checkbox, and the template files that enforce it.",
+              "hands_on": "Learners create one template with owner and freshness fields and wire it into their repository's pull-request checklist.",
+              "objective": "Learners will be able to establish a docs-as-code workflow with templates, owners and review gates.",
+              "outcome": "A committed template and an updated pull-request checklist that enforces a documentation step.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Keeping Documentation Alive: Freshness, Audits and Retirement",
+              "hours": 1.0,
+              "description": "Stale documentation is worse than none. Learners run a documentation audit that flags drift between documents and the running system, practise scheduled freshness reviews, and learn when to merge, archive or delete documents. The module closes with each learner publishing a complete, audited documentation pack.",
+              "concepts": [
+                "documentation drift",
+                "freshness audit",
+                "retirement policy"
+              ],
+              "topics": [
+                "detecting drift between docs and reality",
+                "freshness labels and review dates",
+                "merging, archiving and deleting docs",
+                "publishing the final pack"
+              ],
+              "terms": [
+                "drift",
+                "freshness label",
+                "audit",
+                "documentation pack"
+              ],
+              "example": "An audit trail of one project where the README promised a Python CLI that the code had replaced with an API four months earlier.",
+              "hands_on": "Learners audit their full documentation pack, fix every drift finding, and publish the final version through review.",
+              "objective": "Learners will be able to audit a documentation set for drift and bring it to a publishable, current state.",
+              "outcome": "A published documentation pack — README, runbook, API docs and brief — with an audit log showing zero open findings.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "P2-M02",
+      "title": "Client Demos, Proposals and Technical Storytelling",
+      "hours": 10,
+      "description": "This module turns outward to the client. Learners structure technical content as story, present numbers and results honestly with baselines and limitations, plan and deliver live demos that survive contact with reality, write persuasive proposals with fair options, and handle objections with evidence and composure. The module finishes with a full mock client presentation assessed by a role-playing panel.",
+      "purpose": "To build the client-facing communication skills — storytelling, demoing, proposing and handling objections — that determine whether a technically sound solution is actually understood and adopted.",
+      "concepts_skills": [
+        "Story structures for technical content",
+        "Honest presentation of metrics, baselines and limitations",
+        "Demo planning, scripting and fallback design",
+        "Reliable demo environments and seeded data",
+        "Proposal writing with options and recommendations",
+        "Objection handling with evidence",
+        "Slide design and visual aids",
+        "Mock client presentation practice"
+      ],
+      "why_important": "Clients experience the solution through demos, documents and presentations; weak delivery buries strong engineering.",
+      "prerequisites": "Learners should have completed P2-M01 and the P1 design modules.",
+      "objectives": [
+        "Structure a technical narrative with a clear arc",
+        "Present results with baselines, ranges and stated limitations",
+        "Plan and deliver a live demo with scripted narrative and fallbacks",
+        "Write a client-facing proposal with fair options and a recommendation",
+        "Handle common client objections with evidence and composure",
+        "Deliver a complete mock client presentation to a panel"
+      ],
+      "activities": [
+        "Story sprint: restructure a flat technical update into a three-act narrative",
+        "Demo rehearsal with seeded failure: every learner recovers live from a broken demo path",
+        "Mock client presentation to a role-playing panel with scored objection handling"
+      ],
+      "competencies": [
+        "Can present technical work clearly to non-technical audiences",
+        "Can deliver a reliable live demonstration under pressure",
+        "Can represent results honestly, including limitations",
+        "Can respond to challenges and objections with evidence and calm"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Technical Storytelling and the Honest Presentation of Results",
+          "hours": 3.0,
+          "description": "Before demos and proposals come the two foundations of client communication: narrative structure and numerical honesty. Learners restructure flat technical updates into story arcs, learn to present metrics with baselines, ranges and limitations, and drill plain-English translation of their stack's jargon until it survives a live audience. Every exercise is performed aloud, because the test of these skills is a room, not a page.",
+          "understanding": "Learners understand that audiences remember structure and trust numbers only when baselines and limitations are stated up front, and that jargon translation is a practised skill rather than a talent.",
+          "why_important": "A true result presented dishonestly destroys more trust than a modest result presented well.",
+          "terms": [
+            "narrative arc",
+            "story spine",
+            "baseline",
+            "error bar",
+            "cherry-picking",
+            "plain English"
+          ],
+          "examples": [
+            "A flat ten-slide project update restructured live into a three-act arc, with audience reaction to both versions compared",
+            "Three presentations of the same accuracy result — inflated, misleading and honest — with the class spotting the differences",
+            "Rapid-fire drill: ten AI terms defined in ten seconds each, scored for honesty and clarity"
+          ],
+          "applications": [
+            "Presenting a pilot's results to a client steering committee",
+            "Writing an honest status update that still lands the progress",
+            "Explaining a technical setback without losing stakeholder confidence"
+          ],
+          "exercises": [
+            "Restructure a supplied flat project update into a story spine and deliver the sixty-second version",
+            "Rewrite three misleading claim statements into honest ones and defend one to the room",
+            "Write and rehearse plain-English definitions for ten terms from your own solution"
+          ],
+          "prereq_concepts": "The solution brief and documentation work from module P2-M01 and the design work from P1.",
+          "outcomes": [
+            "Structure technical content as a narrative that leads an audience to the point",
+            "Present quantitative results with baselines, ranges and stated limitations",
+            "Define the solution's key terms in plain English in under ten seconds each",
+            "Spot and remove misleading framings from their own claims"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Narrative Arcs for Technical Content: Situation, Struggle, Resolution",
+              "hours": 1.0,
+              "description": "Learners learn why technically accurate but structureless presentations lose audiences. The lesson teaches narrative arcs — situation, complication, resolution — applied to engineering updates, and shows how a story spine makes complex work followable without dumbing it down.",
+              "concepts": [
+                "narrative arc",
+                "story spine",
+                "audience attention"
+              ],
+              "topics": [
+                "situation-complication-resolution structure",
+                "the 'so what' test",
+                "opening hooks for technical talks",
+                "keeping detail in backup, not the spine"
+              ],
+              "terms": [
+                "narrative arc",
+                "story spine",
+                "hook",
+                "resolution"
+              ],
+              "example": "A flat ten-slide project update restructured live into a three-act arc, with the audience reaction to both versions compared.",
+              "hands_on": "Learners restructure a supplied flat project update into a story spine and deliver the sixty-second version aloud.",
+              "objective": "Learners will be able to structure technical content as a narrative that leads an audience to the point.",
+              "outcome": "A delivered sixty-second story-spine version of a project update that a listener can retell accurately.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Presenting Numbers Honestly: Baselines, Ranges and Cherry-Picking",
+              "hours": 1.0,
+              "description": "Clients make decisions on the numbers FDEs show. Learners practise honest metric presentation: always a baseline, always a comparison, ranges instead of single points where variance exists, and limitations stated before someone else finds them. Common deceptions — cherry-picked periods and missing denominators — are dissected.",
+              "concepts": [
+                "honest metrics",
+                "baseline comparison",
+                "uncertainty communication"
+              ],
+              "topics": [
+                "baseline and control comparisons",
+                "variance, error bars and ranges",
+                "cherry-picking patterns to avoid",
+                "stating limitations proactively"
+              ],
+              "terms": [
+                "baseline",
+                "error bar",
+                "cherry-picking",
+                "denominator"
+              ],
+              "example": "Three presentations of the same accuracy result — inflated, technically true but misleading, and honest — with the class spotting the differences.",
+              "hands_on": "Learners rewrite three misleading claim statements into honest ones and present one to the room.",
+              "objective": "Learners will be able to present quantitative results with baselines, ranges and stated limitations.",
+              "outcome": "Three rewritten honest claims, each defended in under a minute against a hostile question.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Plain English Under Pressure: Translating Jargon Live",
+              "hours": 1.0,
+              "description": "Clients ask what a term means and expect a ten-second answer. Learners build a personal translation habit for their stack's jargon — embeddings, retrieval, latency, tokens — and practise explaining trade-offs to mixed rooms where the same sentence must serve both the CFO and the senior engineer.",
+              "concepts": [
+                "jargon translation",
+                "mixed-audience sentences",
+                "explanation economy"
+              ],
+              "topics": [
+                "the ten-second definition drill",
+                "layered explanations from plain to precise",
+                "serving two levels in one room",
+                "checking understanding without condescension"
+              ],
+              "terms": [
+                "plain English",
+                "layered explanation",
+                "jargon",
+                "analogy discipline"
+              ],
+              "example": "Rapid-fire drill: the instructor calls out ten AI terms and learners deliver ten-second definitions scored for honesty and clarity.",
+              "hands_on": "Learners write and rehearse plain-English definitions for ten terms from their own solution and run the drill in pairs.",
+              "objective": "Learners will be able to define their solution's key terms in plain English in under ten seconds each.",
+              "outcome": "A ten-term glossary delivered live, each definition passing the pair's clarity check.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Demo Craft: Planning, Scripting and Surviving Live Demonstrations",
+          "hours": 3.0,
+          "description": "The demo is where the client meets the solution. Learners plan a demo backwards from the audience's one question, script it beat by beat, harden the environment with seeded data, warm states and fallbacks, and rehearse delivery aloud with an induced failure they must recover from in front of the room. The chapter treats reliability as a planning decision, chosen long before show time.",
+          "understanding": "Learners understand that a demo is a designed performance with a script, a hardened environment and a recovery plan, and that reliability is chosen at planning time rather than hoped for at show time.",
+          "why_important": "A failed demo is remembered longer than a successful pilot, and a recovered one builds more confidence than a flawless recording.",
+          "terms": [
+            "demo script",
+            "beat",
+            "golden query",
+            "seeded data",
+            "warm state",
+            "fallback"
+          ],
+          "examples": [
+            "A five-minute RAG assistant demo script annotated beat by beat, showing what the audience should think at each moment",
+            "A checklist run-through of a demo environment build, from deterministic data seeding to the labelled 'break glass' video file",
+            "An instructor demo interrupted by a simulated outage, recovered with a scripted line and a fallback path in under a minute"
+          ],
+          "applications": [
+            "Delivering the closing demo of a client pilot",
+            "Running a live proof-of-concept session during a sales workshop",
+            "Presenting working software to a sceptical technical evaluation team"
+          ],
+          "exercises": [
+            "Write a beat-by-beat demo script for your solution's single most important capability",
+            "Build a demo hardening checklist for your own solution and execute the seeding step",
+            "Deliver a timed demo run, absorb one induced failure and recover using your fallback plan"
+          ],
+          "prereq_concepts": "The narrative and honesty skills from the previous chapter plus a working solution from P1 or earlier courses.",
+          "outcomes": [
+            "Script a demo around one audience question with defined beats and narration",
+            "Prepare a demo environment that survives network, service and model failures",
+            "Deliver a timed demo and recover from a live failure without losing the audience",
+            "Decide deliberately what to show live and what to show recorded"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Planning the Demo Around the Audience's One Question",
+              "hours": 1.0,
+              "description": "A demo is a story with a working system as its evidence. Learners plan backwards from the single question the audience needs answered, choose the one path worth showing, and script the demo beat by beat — what the screen shows, what the narrator says, and when.",
+              "concepts": [
+                "demo purpose",
+                "audience question",
+                "beat scripting"
+              ],
+              "topics": [
+                "the one-question rule",
+                "selecting the demo path",
+                "beats: screen, narration, pause",
+                "writing the demo script"
+              ],
+              "terms": [
+                "demo script",
+                "beat",
+                "demo path",
+                "opening moment"
+              ],
+              "example": "A five-minute RAG assistant demo script annotated beat by beat, showing exactly what the audience should think at each moment.",
+              "hands_on": "Learners write a beat-by-beat demo script for their own solution's single most important capability.",
+              "objective": "Learners will be able to script a demo around one audience question with defined beats and narration.",
+              "outcome": "A completed demo script with beats, narration and marked pause points ready to rehearse.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Hardening the Demo: Seeded Data, Warm States and Fallbacks",
+              "hours": 1.0,
+              "description": "Live systems fail at the worst moment. Learners harden their demos: deterministic seeded data instead of live randomness, pre-warmed services and logins, offline copies of every asset, and a rehearsed fallback path — including the pre-recorded video option — so a failure costs a sentence, not the meeting.",
+              "concepts": [
+                "demo reliability",
+                "seeded determinism",
+                "fallback planning"
+              ],
+              "topics": [
+                "seeded datasets and golden queries",
+                "pre-warming services and sessions",
+                "offline asset copies",
+                "the video fallback and the honest pivot"
+              ],
+              "terms": [
+                "seeded data",
+                "golden query",
+                "warm state",
+                "fallback"
+              ],
+              "example": "A checklist run-through of a demo environment build, from deterministic data seeding to the labelled 'break glass' video file.",
+              "hands_on": "Learners build a demo hardening checklist for their own solution and execute the deterministic seeding step.",
+              "objective": "Learners will be able to prepare a demo environment that survives network, service and model failures.",
+              "outcome": "A completed hardening checklist plus a seeded dataset producing the same result on every run.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Delivery Rehearsal: Voice, Pace and Recovering from Failure",
+              "hours": 1.0,
+              "description": "Learners rehearse the full demo aloud with timing, learning to narrate slow operations instead of filling silence, and then face a deliberately induced failure mid-demo to practise recovery. The lesson ends with a scored run-through and a concrete improvement list for the next rehearsal.",
+              "concepts": [
+                "demo delivery",
+                "narrating latency",
+                "failure recovery"
+              ],
+              "topics": [
+                "voice, pace and pauses",
+                "narrating while the system works",
+                "recovery scripts for live failures",
+                "timed scored run-throughs"
+              ],
+              "terms": [
+                "pacing",
+                "narration",
+                "recovery script",
+                "timed run"
+              ],
+              "example": "An instructor demo interrupted by a simulated outage, recovered with a scripted line and a fallback path in under a minute.",
+              "hands_on": "Learners deliver a timed demo run, absorb one induced failure, and recover using their fallback plan.",
+              "objective": "Learners will be able to deliver a timed demo and recover from a live failure without losing the audience.",
+              "outcome": "A scored rehearsal with a peer-timed script, plus a demonstrated recovery from an induced failure.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Proposals, Objection Handling and the Mock Client Presentation",
+          "hours": 4.0,
+          "description": "The final chapter assembles everything into the client-facing proposal and the presentation of it. Learners write proposals with fair options and a reasoned recommendation, prepare evidence-backed answers to the four standard objections, build a minimum viable slide deck, and deliver a timed mock client presentation to a role-playing panel that scores structure, clarity, honesty and composure. The panel's written feedback becomes each learner's improvement plan for the capstone presentations ahead.",
+          "understanding": "Learners understand that persuasion and honesty are the same skill practised together: fair options, stated limitations and evidence-backed answers are what make a proposal survive a hostile room.",
+          "why_important": "The proposal and the presentation are the moment the client decides to trust the FDE with real budget and real data.",
+          "terms": [
+            "proposal",
+            "recommendation",
+            "objection",
+            "evidence appendix",
+            "minimum viable deck",
+            "scoring rubric"
+          ],
+          "examples": [
+            "A real proposal skeleton for a phased AI pilot, with two genuine options and a reasoned recommendation, annotated section by section",
+            "A role-play in which a client CFO challenges the cost estimate and the instructor answers with the four-step pattern",
+            "The instructor's full ten-minute model presentation, deliberately absorbing one tough objection, setting the assessed standard"
+          ],
+          "applications": [
+            "Proposing a pilot extension after a successful discovery phase",
+            "Defending a build-versus-buy recommendation to a client architecture board",
+            "Presenting pricing and phasing options to a procurement panel"
+          ],
+          "exercises": [
+            "Draft the options and recommendation sections of a proposal for your own solution",
+            "Write evidence-backed answers to the four standard objections and drill them in pairs",
+            "Build an eight-slide minimum viable deck for the mock client presentation",
+            "Deliver the ten-minute mock presentation to the panel and answer five minutes of questions"
+          ],
+          "prereq_concepts": "The storytelling, honesty and demo skills from the previous chapters plus the solution brief from module P2-M01.",
+          "outcomes": [
+            "Write a proposal with fair options, a reasoned recommendation and a concrete ask",
+            "Respond to standard client objections with a composed, evidence-backed pattern",
+            "Build a minimal slide deck where every slide advances the argument",
+            "Deliver a complete client presentation combining story, demo, numbers and proposal under assessment"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing the Solution Proposal: Options, Recommendation and Ask",
+              "hours": 1.0,
+              "description": "Learners write a client-facing proposal a decision-maker can act on: restated problem, two or three solution options with honest trade-offs, a clear recommendation with reasoning, phased effort and cost, risks, and a specific next step. Options are presented fairly, never as straw men.",
+              "concepts": [
+                "proposal structure",
+                "options framing",
+                "recommendation writing"
+              ],
+              "topics": [
+                "restating the problem in client terms",
+                "options with trade-offs",
+                "recommendation with reasoning",
+                "phases, effort and the ask"
+              ],
+              "terms": [
+                "proposal",
+                "option",
+                "recommendation",
+                "phasing"
+              ],
+              "example": "A real proposal skeleton for a phased AI pilot, with two genuine options and a reasoned recommendation, annotated section by section.",
+              "hands_on": "Learners draft the options and recommendation sections of a proposal for their own solution.",
+              "objective": "Learners will be able to write a proposal with fair options, a reasoned recommendation and a concrete ask.",
+              "outcome": "A proposal draft with options and recommendation sections complete enough to be challenged by a reviewer.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Objection Handling: Cost, Security, Accuracy and In-House Builds",
+              "hours": 1.0,
+              "description": "Learners prepare for the objections every AI proposal meets: cost, data security, accuracy guarantees, integration effort and the in-house build challenge. The lesson teaches a four-step response pattern — acknowledge, clarify, evidence, consequence — and practises it under hostile questioning.",
+              "concepts": [
+                "objection patterns",
+                "evidence-based response",
+                "composure practice"
+              ],
+              "topics": [
+                "the four common AI objections",
+                "acknowledge, clarify, evidence, consequence",
+                "preparing an evidence appendix",
+                "staying composed under pressure"
+              ],
+              "terms": [
+                "objection",
+                "acknowledge",
+                "evidence appendix",
+                "consequence framing"
+              ],
+              "example": "Role-play: a client CFO challenges the cost estimate and the instructor answers with the four-step pattern, then the class critiques the answer.",
+              "hands_on": "Learners write evidence-backed answers to the four standard objections for their own solution and drill them in pairs.",
+              "objective": "Learners will be able to respond to standard client objections with a composed, evidence-backed pattern.",
+              "outcome": "Four written objection answers, each drilled aloud and scored by a partner for evidence and composure.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Slides and Visual Aids That Support the Story",
+              "hours": 1.0,
+              "description": "Slides support the speaker or they replace them. Learners apply the discipline of one idea per slide, title-as-claim, evidence over decoration, live system or screenshot over mockup, and honest charts, plus deliberate use of the whiteboard. The lesson covers the minimum viable deck for a client meeting.",
+              "concepts": [
+                "slide discipline",
+                "evidence visuals",
+                "minimum viable deck"
+              ],
+              "topics": [
+                "one-idea slides and title-as-claim",
+                "screenshots, live views and whiteboards",
+                "honest chart design",
+                "the eight-slide client deck"
+              ],
+              "terms": [
+                "title-as-claim",
+                "minimum viable deck",
+                "evidence visual",
+                "whiteboard moment"
+              ],
+              "example": "Two decks for the same meeting — a twenty-slide text deck and an eight-slide evidence deck — presented and compared for audience retention.",
+              "hands_on": "Learners build an eight-slide minimum viable deck for their mock client presentation.",
+              "objective": "Learners will be able to build a minimal slide deck where every slide advances the argument.",
+              "outcome": "An eight-slide deck in which every slide title states a claim the slide's evidence supports.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "The Mock Client Presentation: Full Run and Panel Feedback",
+              "hours": 1.0,
+              "description": "The course culminates in a timed mock client presentation: solution story, demo segment, honest numbers, proposal recommendation and live objection handling before a role-playing panel. The panel scores structure, clarity, honesty and composure, and each learner leaves with a specific improvement plan.",
+              "concepts": [
+                "integrated delivery",
+                "panel assessment",
+                "improvement planning"
+              ],
+              "topics": [
+                "assembling story, demo and proposal",
+                "presenting to a challenging but fair panel",
+                "receiving structured feedback",
+                "writing the personal improvement plan"
+              ],
+              "terms": [
+                "mock presentation",
+                "panel",
+                "scoring rubric",
+                "improvement plan"
+              ],
+              "example": "The instructor's full ten-minute model presentation, deliberately absorbing one tough objection, sets the assessed standard.",
+              "hands_on": "Learners deliver the ten-minute mock presentation to the panel and answer five minutes of questions.",
+              "objective": "Learners will be able to deliver a complete client presentation combining story, demo, numbers and proposal under assessment.",
+              "outcome": "A scored panel presentation with written feedback and a three-point improvement plan for the next delivery.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

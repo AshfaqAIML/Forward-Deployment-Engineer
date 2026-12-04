@@ -1,0 +1,984 @@
+{
+  "code": "D2",
+  "school": "D",
+  "title": "Git, GitHub and Collaborative Development Workflows",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course takes learners from copied folders to professional version control. The first module grounds Git fundamentals: what repositories are, how commits capture snapshots, how to read history with log and diff, and how to sync with GitHub. The second module covers the collaborative layer — branching, merging, conflicts, pull requests, code review, issues, project boards, tags and recovery from mistakes. It closes with a full team simulation from task board to tagged release.",
+  "studies": [
+    "Why version control exists and how Git models history",
+    "Repositories, staging, commits and reading history with log and diff",
+    "Excluding files with .gitignore and writing trustworthy commit messages",
+    "Remotes, SSH authentication and push/pull syncing with GitHub",
+    "Branching, merging and resolving conflicts line by line",
+    "Pull requests, code review, issues, project boards and release tags"
+  ],
+  "why_fde": "Forward deployed engineers adapt shared example code to customer needs and hand their changes back through reviewed pull requests; Git literacy is how that loop works. Version control is also their safety net: every experiment is reversible and every change is explainable to a customer or teammate.",
+  "prerequisites": "Learners should have completed D1 (Linux Systems and the Command Line for Engineers). Editing and moving files from the terminal is assumed throughout.",
+  "technologies": [
+    "Git",
+    "GitHub",
+    "GitHub Issues and Projects",
+    "SSH keys for GitHub authentication",
+    "Markdown for README and pull request descriptions",
+    "Conflict markers and merge resolution",
+    "GitHub Pull Requests and code review tools",
+    "Git annotated tags and Releases"
+  ],
+  "outcomes": [
+    "Learners can initialise or clone a repository and record clean commits with meaningful messages",
+    "Learners can inspect project history with git log, git diff and git show",
+    "Learners can exclude the right files with .gitignore and explain what is tracked",
+    "Learners can connect local repositories to GitHub and sync with push, pull and fetch",
+    "Learners can branch, merge and resolve conflicts deliberately",
+    "Learners can move work forward through pull requests with constructive review comments",
+    "Learners can recover from mistakes with restore, revert, stash and reflog",
+    "Learners can coordinate a small team using issues, branches and tagged releases"
+  ],
+  "assignments": [
+    "Personal Portfolio Repository — publish a README-driven project to GitHub with at least ten clean, well-messaged commits and a sensible .gitignore",
+    "History Detective — answer questions about a supplied repository purely by reading git log, git diff and git show",
+    "Team Feature Delivery — in a simulated team, deliver a feature through a branch, a reviewed pull request and a tagged release"
+  ],
+  "final_assessment": "A practical team simulation: learners branch, resolve an injected merge conflict, open and review pull requests, tag a release and recover a lost commit with reflog, all under observation.",
+  "modules": [
+    {
+      "code": "D2-M01",
+      "title": "Git Fundamentals: Repositories, Commits and History",
+      "hours": 10,
+      "description": "Learners stop emailing folders and start versioning properly. The module begins with why version control exists and how Git stores snapshots identified by content hashes. The commit cycle — working directory, staging area, history — is drilled until it is muscle memory, together with reading log, diff and show and writing messages worth reading. Finally, local repositories meet GitHub through .gitignore hygiene, remotes, SSH keys, push and pull.",
+      "purpose": "To give learners an unshakeable grasp of the local commit cycle and its vocabulary, and to connect that local mastery to a real GitHub remote.",
+      "concepts_skills": [
+        "Version control motivations and models",
+        "Snapshots and SHA-1 hashes",
+        "git init and git clone",
+        "The staging area and selective commits",
+        "git log, git diff and git show",
+        ".gitignore patterns",
+        "Remotes and origin",
+        "SSH-based GitHub authentication",
+        "push, pull and fetch",
+        "Commit message discipline"
+      ],
+      "why_important": "Every professional codebase an FDE touches is version-controlled; commit literacy is assumed the moment they join one.",
+      "prerequisites": "None within this course — the module starts from first principles; terminal skills from D1 are assumed.",
+      "objectives": [
+        "Explain what problems version control solves",
+        "Model the working directory, staging area and history",
+        "Create repositories with git init and git clone",
+        "Stage, commit and inspect changes deliberately",
+        "Keep unwanted files out of history with .gitignore",
+        "Publish and synchronise work with a GitHub remote"
+      ],
+      "activities": [
+        "Before-and-after demonstration reproducing the copied-folder disaster and its Git fix",
+        "Commit-cycle drills with deliberate staging of subsets of changes",
+        "Publish-a-portfolio lab: local repository to public GitHub repository in one session"
+      ],
+      "competencies": [
+        "Confident daily commit discipline",
+        "Reading and narrating repository history",
+        "Clean repository hygiene",
+        "Secure remote authentication setup"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Why Version Control Exists and How Git Thinks",
+          "hours": 2.5,
+          "description": "Learners relive the pre-versioning world of copied folders and broken overwrites to see exactly what problem Git solves. The Git model is then unpacked: repositories as databases of snapshots, commits identified by content hashes, and the three areas every file occupies. Git is installed and configured before the first repository appears in Chapter 2.",
+          "understanding": "Learners will understand Git as a time machine for a project — a database of immutable snapshots that makes every change recorded, reversible and explainable.",
+          "why_important": "Engineers who understand the model never fear Git; those who memorise commands without it remain afraid of every conflict.",
+          "terms": [
+            "repository",
+            "snapshot",
+            "commit hash",
+            "working directory",
+            "staging area",
+            "distributed version control"
+          ],
+          "examples": [
+            "Reenactment: three people editing report-final.docx by email and clobbering each other's work",
+            "Show how git log reports exactly who changed what and when for every commit",
+            "Contrast a cloud-synced folder, which has no history semantics, with a Git repository"
+          ],
+          "applications": [
+            "Auditing who changed a configuration file and when, months after the fact",
+            "Rolling a customer demo back to last week's state after a failed experiment"
+          ],
+          "exercises": [
+            "Match-the-problem quiz pairing pre-Git disasters with the Git feature that prevents them",
+            "Vocabulary worksheet distinguishing repository, commit, working directory and staging area",
+            "Configure a Git identity and verify it with git config --list"
+          ],
+          "prereq_concepts": "Basic terminal use and file editing from D1; no version control background is assumed.",
+          "outcomes": [
+            "Explain the core problems version control solves",
+            "Describe Git's snapshot-and-hash model in plain language",
+            "Install Git and set user.name and user.email correctly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Version Control Exists: Overwrites, Lost History and Broken Builds",
+              "description": "Learners examine how teams break code without version control: overwritten files, no history, no rollback and no way to merge parallel edits. The lesson maps each pain to the Git capability that answers it. Distributed version control is contrasted with centralised systems at concept level.",
+              "concepts": [
+                "parallel editing conflicts",
+                "irreversible mistakes",
+                "centralised versus distributed version control"
+              ],
+              "topics": [
+                "The shared-folder disaster scenarios",
+                "What real undo requires: recorded history",
+                "Git versus Subversion at a glance",
+                "Local-first workflow benefits",
+                "Version control as collaboration infrastructure"
+              ],
+              "terms": [
+                "version control",
+                "history",
+                "distributed",
+                "rollback"
+              ],
+              "example": "Demo: two instructors edit the same shared file simultaneously and overwrite each other, then repeat the same edit in a Git repository and merge both changes cleanly.",
+              "hands_on": "Learners simulate a three-person no-Git collaboration using paper slips, then list every failure mode they experienced and the Git feature that would have prevented it.",
+              "objective": "Learners will be able to articulate what version control protects teams from and why it is professionally non-negotiable.",
+              "outcome": "Learners can name three concrete collaboration failures that version control prevents.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Snapshots and Hashes: How Git Stores Every Commit",
+              "description": "Learners look inside the .git directory and the object model at awareness level: commits capture full snapshots, are identified by SHA-1 hashes of their content, and link to their parent commits. The lesson explains why history is trustworthy and nothing is silently lost. Nothing here needs memorising — only recognising.",
+              "concepts": [
+                "snapshot model versus diff model",
+                "content-addressed storage",
+                "commit parentage"
+              ],
+              "topics": [
+                "A tour of the .git directory",
+                "A snapshot at every commit",
+                "Hashes as identities",
+                "Parent links forming history",
+                "Why nothing is silently lost"
+              ],
+              "terms": [
+                "SHA-1 hash",
+                "object database",
+                "parent commit",
+                "snapshot"
+              ],
+              "example": "Demo: commit twice, show a full hash in git log, and reveal .git/objects to prove the database is real and lives inside the repository.",
+              "hands_on": "Learners run git log on a prepared repository, pick any commit hash and inspect it with git show, confirming the same hash shows the same content on every machine.",
+              "objective": "Learners will be able to explain in plain language how Git records history and why commits are reliably identified.",
+              "outcome": "Learners can describe a commit as a hashed snapshot with a parent and state where the data lives.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Installing Git and Setting user.name and user.email",
+              "description": "Learners install Git and bind their identity to it with git config --global user.name and user.email. The global versus local configuration distinction is shown with real commands. The lesson ends with a verified configuration ready for the first commit.",
+              "concepts": [
+                "installation",
+                "identity configuration",
+                "configuration scopes"
+              ],
+              "topics": [
+                "Installing Git with apt or a platform installer",
+                "git config --global user.name and user.email",
+                "Checking with git config --list",
+                "Global versus repository-local settings",
+                "Choosing an editor for commit messages"
+              ],
+              "terms": [
+                "git config",
+                "global scope",
+                "identity",
+                "default editor"
+              ],
+              "example": "Demo: set user.name and user.email, run git config --list to verify both, then git --version to confirm the installation is complete.",
+              "hands_on": "Learners install or verify Git, configure their identity and editor, and record the output of git config --list in their portfolio notes.",
+              "objective": "Learners will be able to install Git and configure identity and editor settings so every commit is correctly attributed.",
+              "outcome": "Learners' commits will carry their name and email, verified in a configuration listing.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "The Working Directory, Staging Area and Commit Cycle",
+          "hours": 4.0,
+          "description": "This chapter is the heart of daily Git use. Learners create repositories with git init and git clone, move changes from working directory through staging to history, and commit in small, meaningful units. They read and narrate history with git log, git diff and git show, and finish by writing commit messages that future teammates can actually use.",
+          "understanding": "Learners will understand that a commit is a deliberate, reviewed unit of work — and that staging exists so they can choose exactly what each unit contains.",
+          "why_important": "Small, honest commits and readable messages are the single biggest factor in whether a team's history is usable or useless.",
+          "terms": [
+            "git init",
+            "git clone",
+            "staging",
+            "git status",
+            "commit message",
+            "diff",
+            "HEAD"
+          ],
+          "examples": [
+            "Stage two of five changed files and commit only the bug fix, leaving the rest for the next commit",
+            "Review exactly what is about to be committed with git diff --staged",
+            "Rewrite a weak message, such as fix, into a specific one such as 'Fix off-by-one in date validation'"
+          ],
+          "applications": [
+            "Cutting work into reviewable units on a real team",
+            "Explaining to a colleague what changed between two releases"
+          ],
+          "exercises": [
+            "Commit-cycle drills producing specified history shapes with prescribed staging",
+            "Log-reading quiz on a supplied repository",
+            "Commit message critique workshop with five real-world examples"
+          ],
+          "prereq_concepts": "Git's snapshot model from Chapter 1 and a configured identity.",
+          "outcomes": [
+            "Create repositories with git init and git clone",
+            "Stage selectively and commit deliberately",
+            "Inspect history with git log, git diff and git show",
+            "Write specific, useful commit messages"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Two Ways to Get a Repository: git init and git clone",
+              "description": "Learners start repositories both ways: init creates a fresh repository from an empty or existing folder, while clone copies an existing remote repository including its full history. When each applies is made concrete. The anatomy of the resulting repository, the .git directory, is revisited briefly.",
+              "concepts": [
+                "repository creation",
+                "cloning as a full copy",
+                "when to init versus clone"
+              ],
+              "topics": [
+                "git init in an empty project folder",
+                "Cloning a supplied class repository",
+                "What cloning copies: files and entire history",
+                "Verifying with git status",
+                "Cloning into a differently named directory"
+              ],
+              "terms": [
+                "init",
+                "clone",
+                "remote repository",
+                "repository root"
+              ],
+              "example": "Demo: run git init diary in an empty directory, then git clone the class exercise repository and show both report a clean status with git status.",
+              "hands_on": "Learners initialise a personal notes repository and clone the supplied exercise repository, then compare the two with git status and ls -a.",
+              "objective": "Learners will be able to create a new repository or obtain an existing one, and know which situation calls for which command.",
+              "outcome": "Learners can start work in both a fresh and an existing repository without assistance.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Staging Changes Selectively with git add and git status",
+              "description": "The staging area is Git's quality gate, and this lesson makes it explicit. Learners use git status as their dashboard, git add to stage chosen files, and git commit to record only what belongs together. The trade-offs between a follow-up commit and amending the last one are compared.",
+              "concepts": [
+                "working directory versus staging versus history",
+                "selective staging",
+                "status as the dashboard"
+              ],
+              "topics": [
+                "Reading git status accurately",
+                "git add file, git add . and git add -p",
+                "Committing with git commit -m",
+                "What git commit -a does and its risks",
+                "Adding a forgotten file: new commit versus amend"
+              ],
+              "terms": [
+                "staged",
+                "unstaged",
+                "untracked",
+                "amend"
+              ],
+              "example": "Demo: with three modified files, stage only notes.md and its fix, commit with git commit -m 'Document backup schedule', and leave unrelated changes unstaged.",
+              "hands_on": "Learners perform staging drills on a prepared messy repository: five target commits are specified, each requiring a different subset of the changed files to be staged.",
+              "objective": "Learners will be able to read git status accurately and stage exactly the changes that belong in each commit.",
+              "outcome": "Learners can produce a sequence of commits matching a prescribed grouping without leaving stray changes behind.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Reading History and Changes with git log and git diff",
+              "description": "History only helps if it can be read. Learners navigate git log with --oneline, --graph and -p, compare versions with git diff across the working tree, staging and commits, and inspect a single commit with git show. The lesson closes the loop: every what-changed question has a one-command answer.",
+              "concepts": [
+                "history navigation",
+                "comparing states",
+                "single-commit inspection"
+              ],
+              "topics": [
+                "git log --oneline --graph --all",
+                "Limiting with -n and --author",
+                "git diff, git diff --staged and git diff HEAD~1",
+                "git show for one commit",
+                "HEAD and tilde notation"
+              ],
+              "terms": [
+                "oneline log",
+                "commit graph",
+                "staged diff",
+                "HEAD",
+                "tilde notation"
+              ],
+              "example": "Demo: on the exercise repository, run git log --oneline --graph to see the shape, then git diff HEAD~3 to review everything that changed in the last three commits.",
+              "hands_on": "Learners complete a history detective sheet: who made a given commit, what exactly changed in it, and which commit introduced a specific line — using only log, diff and show.",
+              "objective": "Learners will be able to answer questions about what changed, when, by whom and by how much using git log, git diff and git show.",
+              "outcome": "Learners can narrate a repository's recent history and any single commit's exact changes.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Writing Commit Messages Future Teammates Can Read",
+              "description": "Learners upgrade from vague messages to disciplined ones: a specific summary line in the imperative mood, a body explaining why when needed, and honesty about scope. The lesson shows how messages render in git log --oneline and on GitHub. Team conventions are introduced as a professional norm.",
+              "concepts": [
+                "message anatomy",
+                "imperative summary lines",
+                "bodies that explain why"
+              ],
+              "topics": [
+                "Summary line: short and imperative",
+                "Body: what and why, wrapped",
+                "What never belongs in a message",
+                "Reading messages in log and on GitHub",
+                "Team style conventions"
+              ],
+              "terms": [
+                "summary line",
+                "commit body",
+                "imperative mood",
+                "convention"
+              ],
+              "example": "Demo: before-and-after of the message update versus 'Add retry logic to webhook delivery, fixing intermittent 500s', shown rendered in git log and on GitHub.",
+              "hands_on": "Learners rewrite five poor commit messages from a supplied history into disciplined ones and defend one rewrite aloud.",
+              "objective": "Learners will be able to write specific, appropriately scoped commit messages that render well in logs and on hosting platforms.",
+              "outcome": "Learners' recent repository history reads as a clear changelog rather than noise.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Linking Up with GitHub: .gitignore, Remotes and Syncing",
+          "hours": 3.5,
+          "description": "Local repositories meet the world. Learners first keep the wrong files out of history with .gitignore patterns, then create a GitHub account and repository, authenticate over SSH, and connect the two with git remote add origin. The chapter closes with the daily sync loop — push, pull and fetch — and the habits that keep it painless.",
+          "understanding": "Learners will understand a remote as a peer copy of the repository, and syncing as exchanging commits between equals — with GitHub as the shared meeting point.",
+          "why_important": "Publishing and syncing are the doorway to all collaboration; clean ignore rules and SSH from day one avoid the most common early mistakes.",
+          "terms": [
+            "remote",
+            "origin",
+            ".gitignore",
+            "SSH key",
+            "push",
+            "pull",
+            "fetch"
+          ],
+          "examples": [
+            "Create a .gitignore containing node_modules/, *.log and .env before the first commit",
+            "Connect a local repository with git remote add origin git@github.com:user/repo.git",
+            "Run the daily loop: git pull before starting work, git push when a unit is done"
+          ],
+          "applications": [
+            "Publishing a portfolio project that employers and customers can browse",
+            "Moving work between an office workstation and a customer-site laptop"
+          ],
+          "exercises": [
+            ".gitignore pattern worksheet matching patterns to file names",
+            "End-to-end publishing lab: local repository to public GitHub repository over SSH",
+            "Sync drill: make changes in two clones and reconcile them"
+          ],
+          "prereq_concepts": "The commit cycle from Chapter 2 and SSH key usage from D1.",
+          "outcomes": [
+            "Keep unwanted files permanently out of history with .gitignore",
+            "Create and connect a GitHub repository as a remote",
+            "Authenticate to GitHub with SSH keys",
+            "Sync work with push, pull and fetch"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Keeping Secrets and Junk Out with .gitignore",
+              "description": "Learners define ignore rules before anything is committed. Pattern syntax for filenames, extensions, directories and negations is practised, and the golden rule is established: once a secret is committed, it is in history. git status and git check-ignore become the proof that the rules work.",
+              "concepts": [
+                "ignore patterns",
+                "untracked versus ignored",
+                "committed secrets and their consequences"
+              ],
+              "topics": [
+                ".gitignore pattern syntax",
+                "Ignoring directories and extensions",
+                "Negation with !",
+                "Checking with git status and git check-ignore",
+                "What to do, and never do, when a secret leaks"
+              ],
+              "terms": [
+                "ignore pattern",
+                "untracked file",
+                "check-ignore",
+                "sensitive file"
+              ],
+              "example": "Demo: commit a .env file by accident in a throwaway repository, show it preserved in git log, then start over with a correct .gitignore and prove .env never appears in git status again.",
+              "hands_on": "Learners author a .gitignore for a mixed project (source files, logs, editor folders, credentials) and verify each pattern with git check-ignore -v.",
+              "objective": "Learners will be able to write and verify .gitignore rules that keep credentials and generated files out of history.",
+              "outcome": "Learners can explain, for any given file, whether and why Git is ignoring it.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Creating a GitHub Account and Authenticating over SSH",
+              "description": "Learners establish their GitHub presence: an account, a profile and a first empty repository. They generate a dedicated SSH key pair, register the public key with GitHub and verify with a first authenticated connection. Passwordless, key-based access becomes the default from this lesson onward.",
+              "concepts": [
+                "hosting platform account setup",
+                "key-based authentication to a service",
+                "verified connectivity"
+              ],
+              "topics": [
+                "Signing up and securing the account",
+                "Creating a first empty repository on GitHub",
+                "Generating a key with ssh-keygen",
+                "Adding the public key in GitHub settings",
+                "Testing with ssh -T git@github.com"
+              ],
+              "terms": [
+                "public key",
+                "private key",
+                "authenticated connection",
+                "hosting platform"
+              ],
+              "example": "Demo: ssh-keygen -t ed25519 -C 'ada@example.com', paste the public key into GitHub settings, then run ssh -T git@github.com and read the success message.",
+              "hands_on": "Learners create their account, add their SSH key, run the verification command and capture the success message as their portfolio ticket.",
+              "objective": "Learners will be able to set up an authenticated, passwordless connection between their machine and GitHub.",
+              "outcome": "Learners can prove authentication works before ever pushing code.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Connecting a Local Repository with git remote add origin",
+              "description": "With account and key ready, learners wire a local repository to GitHub: the remote is added, the URL scheme (SSH versus HTTPS) is understood, and git remote -v makes the link visible. The upstream branch is set on the first push, and origin becomes daily vocabulary.",
+              "concepts": [
+                "remotes as named links",
+                "SSH versus HTTPS URLs",
+                "upstream tracking"
+              ],
+              "topics": [
+                "git remote add origin and its URL",
+                "Inspecting with git remote -v",
+                "Choosing SSH URLs over HTTPS",
+                "Setting up tracking with git push -u origin main",
+                "What a tracking branch is"
+              ],
+              "terms": [
+                "remote name",
+                "origin",
+                "tracking branch",
+                "upstream"
+              ],
+              "example": "Demo: connect the diary repository with git remote add origin git@github.com:learner/diary.git, confirm with git remote -v, and prepare the first push.",
+              "hands_on": "Learners connect their notes repository to their new GitHub repository and show a partner the remote listing and the upcoming tracking branch.",
+              "objective": "Learners will be able to connect any local repository to a GitHub remote and verify the connection.",
+              "outcome": "Learners' git remote -v output shows the correct SSH URL for their repository.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Publishing and Syncing with git push, git pull and git fetch",
+              "description": "The daily loop arrives. Learners push local commits to GitHub, pull remote changes down, and learn what fetch does differently. Situations — up to date, ahead, behind, diverged — are read from status output and handled calmly. Good habits form: pull before starting work, push when a unit is done.",
+              "concepts": [
+                "uploading and downloading commits",
+                "fetch versus pull",
+                "diverged histories"
+              ],
+              "topics": [
+                "git push after finished commits",
+                "git pull to bring down work",
+                "git fetch plus git merge as pull's two halves",
+                "Status: ahead, behind, diverged",
+                "A sync rhythm across machines"
+              ],
+              "terms": [
+                "push",
+                "pull",
+                "fetch",
+                "diverged"
+              ],
+              "example": "Demo: edit on the VM and push, then clone the same repository elsewhere, change a file, and pull on the VM — then show both machines converge in git log --oneline.",
+              "hands_on": "Learners work in two clones of their notes repository, make changes on both, and use pull and push until both histories match exactly.",
+              "objective": "Learners will be able to keep a repository synchronised between a local machine and GitHub, handling diverged states calmly.",
+              "outcome": "Learners can describe and demonstrate the push/pull loop that keeps multiple copies consistent.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D2-M02",
+      "title": "Branching, Pull Requests and Team Workflows",
+      "hours": 10,
+      "description": "Collaboration becomes the centre of gravity. Learners branch for every unit of work, merge deliberately, and resolve real conflicts line by line. The GitHub layer follows: pull requests as the unit of team review, code review etiquette, issues and project boards for coordination, and tags for releases. The module closes with recovery techniques and a full team simulation from task board to tagged release.",
+      "purpose": "To move learners from solo Git use to confident, courteous collaboration in the workflows that AI companies and their customers actually run.",
+      "concepts_skills": [
+        "Branches as movable pointers",
+        "git branch, git switch and git merge",
+        "Fast-forward versus three-way merges",
+        "Reading and resolving conflict markers",
+        "The pull request lifecycle on GitHub",
+        "Constructive code review",
+        "Issues and project boards",
+        "Tags and releases",
+        "restore, revert, stash and reflog recovery",
+        "Team workflow simulation"
+      ],
+      "why_important": "Real engineering is delivered through branches and pull requests; a learner who cannot work this way is not yet team-ready regardless of coding skill.",
+      "prerequisites": "Learners should have completed D2-M01; the module assumes fluent commits, remotes and syncing.",
+      "objectives": [
+        "Create, switch and merge branches purposefully",
+        "Resolve merge conflicts without fear or data loss",
+        "Run the feature-branch-to-pull-request workflow end to end",
+        "Give and respond to code review comments constructively",
+        "Coordinate work with issues and a project board",
+        "Recover from mistakes with restore, revert, stash and reflog",
+        "Deliver a tagged release as a simulated team"
+      ],
+      "activities": [
+        "Conflict clinic: resolving three progressively harder conflicts on prepared repositories",
+        "Review swap: learners review each other's pull requests against a quality rubric",
+        "Team simulation: a three-issue release with branches, PRs, reviews and a v1.0 tag"
+      ],
+      "competencies": [
+        "Independent feature-branch workflow",
+        "Conflict resolution under pressure",
+        "Professional review communication",
+        "Recovery from common Git accidents"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Branching and Merging Without Fear",
+          "hours": 3.0,
+          "description": "Branches let work proceed in parallel without interference, and this chapter makes them ordinary. Learners create and switch branches, visualise the commit graph with git log --oneline --graph, and merge completed work back. When two histories touch the same lines, conflicts appear — and learners resolve them by hand, keeping both intentions.",
+          "understanding": "Learners will understand a branch as a label that moves with each commit, and merging as weaving two lineages together — with conflicts as the normal, manageable signal that both sides changed one thing.",
+          "why_important": "Branching is the grammar of teamwork in Git; fluency here is what makes pull requests, reviews and releases possible later.",
+          "terms": [
+            "branch",
+            "merge",
+            "fast-forward",
+            "three-way merge",
+            "conflict markers",
+            "commit graph"
+          ],
+          "examples": [
+            "Branch feature/search, commit three changes, and merge to main with a merge commit",
+            "Force a conflict by editing the same line on two branches, then resolve it by hand",
+            "Show git log --oneline --graph --all turning branch history into a picture"
+          ],
+          "applications": [
+            "Developing a feature while keeping the main branch deployable",
+            "Two teammates working in parallel on one repository"
+          ],
+          "exercises": [
+            "Branch-and-merge drills against specified target graphs",
+            "A conflict resolution set of three conflicts with increasing difficulty",
+            "Explain-aloud assessment: narrating a commit graph to the instructor"
+          ],
+          "prereq_concepts": "Commits, history and syncing from module D2-M01.",
+          "outcomes": [
+            "Create and switch branches deliberately",
+            "Merge branches and describe the result in the graph",
+            "Resolve line conflicts by hand, preserving both sides' intent"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Creating and Switching Branches with git branch and git switch",
+              "description": "Learners create branches with git branch, move between them with git switch, and watch each branch carry its own commits. The mental model — a branch is a movable pointer, not a copy of files — is anchored with the graph view. Branch naming conventions support later team workflows.",
+              "concepts": [
+                "branch as pointer",
+                "parallel lines of history",
+                "branch switching"
+              ],
+              "topics": [
+                "git branch feature/login",
+                "git switch feature/login and git switch -c",
+                "Listing branches with git branch -a",
+                "Visualising with git log --oneline --graph --all",
+                "Descriptive branch names"
+              ],
+              "terms": [
+                "branch pointer",
+                "HEAD",
+                "checkout",
+                "branch listing"
+              ],
+              "example": "Demo: on main, run git switch -c feature/search, commit twice, switch back and show main unchanged — then show both lines in the graph view.",
+              "hands_on": "Learners draw the expected graph on paper before running the commands, then compare their drawing with git log --oneline --graph --all.",
+              "objective": "Learners will be able to create branches, switch between them and predict the commit graph at every step.",
+              "outcome": "Learners can keep two lines of work separate and switch between them without losing changes.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Merging Branches: Fast-Forward and Three-Way Merges",
+              "description": "Learners bring finished work home with git merge. The two merge shapes — fast-forward when the target never moved, three-way with a merge commit when it did — are created deliberately and read from the graph. The habit forms: merge main into the feature branch regularly to stay current.",
+              "concepts": [
+                "fast-forward merge",
+                "three-way merge commit",
+                "keeping branches current"
+              ],
+              "topics": [
+                "git switch main followed by git merge feature/search",
+                "When a fast-forward happens",
+                "Merge commits and their two parents",
+                "Merging main into the feature branch",
+                "The --no-ff option at awareness level"
+              ],
+              "terms": [
+                "fast-forward",
+                "merge commit",
+                "two parents",
+                "merge direction"
+              ],
+              "example": "Demo: merge a feature branch into a main that has moved, producing a merge commit, then run git log --oneline --graph and identify the two-parent commit together.",
+              "hands_on": "Learners reproduce both merge shapes on purpose — first a fast-forward, then a three-way merge — and sketch each resulting graph in their notes.",
+              "objective": "Learners will be able to merge branches, recognise which merge shape occurred and explain it in the graph.",
+              "outcome": "Learners can merge in either direction and name the shape of the result.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Resolving a Merge Conflict Line by Line",
+              "description": "Conflict stops being scary. Learners trigger a real conflict, read the <<<<<<<, ======= and >>>>>>> markers, edit the file to the intended combined result, and complete the merge with git add and git commit. The lesson's rule: a conflict means two people cared about one line — honour both intentions.",
+              "concepts": [
+                "conflict detection and markers",
+                "manual resolution editing",
+                "completing or aborting a merge"
+              ],
+              "topics": [
+                "Producing a conflict deliberately",
+                "Reading conflict markers",
+                "Choosing, combining or rewriting the region",
+                "Marking resolved with git add",
+                "Aborting with git merge --abort"
+              ],
+              "terms": [
+                "conflict marker",
+                "resolved file",
+                "abort merge",
+                "ours versus theirs"
+              ],
+              "example": "Demo: edit the same line on two branches, merge, open the conflicted README, resolve it to a version containing both changes, then commit the merge.",
+              "hands_on": "Learners complete a three-conflict clinic on prepared repositories, the last of which requires rewriting rather than choosing either side.",
+              "objective": "Learners will be able to resolve a merge conflict by editing the file to a correct combined state and completing the merge.",
+              "outcome": "Learners can clear any conflict state to a working, committed merge without losing either side's intent.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Pull Requests, Code Review and Project Tracking on GitHub",
+          "hours": 4.0,
+          "description": "This chapter is where GitHub earns its place in the workflow. Learners push a feature branch and open a pull request, request and receive review, respond to comments with new commits, and merge through the GitHub interface. Issues and project boards coordinate who does what, and git tag plus GitHub Releases mark what shipped. Team etiquette is treated as a first-class skill.",
+          "understanding": "Learners will understand the pull request as the team's checkpoint — code is proposed, discussed, improved and only then merged — and the project board as the shared memory of what needs doing.",
+          "why_important": "The pull-request workflow is the industry default for professional collaboration; practising it with real review feedback is what makes learners team-ready.",
+          "terms": [
+            "pull request",
+            "code review",
+            "approval",
+            "issue",
+            "project board",
+            "release tag"
+          ],
+          "examples": [
+            "Open a pull request from feature/dark-mode, request a partner's review, address two comments and merge",
+            "Convert a task card into an issue, reference it in a pull request with 'Closes #3', and watch it close on merge",
+            "Tag v1.0.0 with git tag -a and publish it as a GitHub Release with notes"
+          ],
+          "applications": [
+            "How a feature actually ships at a software company",
+            "Tracking customer-reported bugs as issues through to released fixes"
+          ],
+          "exercises": [
+            "Pull request drill: branch, push, open, review and merge within a time limit",
+            "Review-comment swap scored against a quality rubric",
+            "Mini board: run a three-issue project to completion with one release"
+          ],
+          "prereq_concepts": "Branching and merging from Chapter 4 plus push and pull from D2-M01.",
+          "outcomes": [
+            "Run the branch-to-pull-request-to-merge cycle unaided",
+            "Give specific, kind, actionable review feedback",
+            "Manage work with issues and a project board",
+            "Mark a release with a tag and a GitHub Release"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Feature Branch Workflow: From Branch to Pull Request",
+              "description": "Learners run the full cycle that teams live in: branch, commit, push the branch, open a pull request on GitHub with a clear description, link the related issue and request a reviewer. The description template — what and why — is written, not skipped. The branch waits until review completes.",
+              "concepts": [
+                "the feature branch workflow",
+                "pull request as proposal",
+                "linking issues and pull requests"
+              ],
+              "topics": [
+                "git switch -c feature/x and commits",
+                "git push -u origin feature/x",
+                "Opening the pull request on GitHub",
+                "Writing the what-and-why description",
+                "Linking with 'Closes #N' and requesting reviewers"
+              ],
+              "terms": [
+                "feature branch",
+                "pull request",
+                "PR description",
+                "reviewer request"
+              ],
+              "example": "Demo: push a documentation branch and open its pull request with 'Adds backup runbook, closes #12', requesting the partner as reviewer — narrating each screen.",
+              "hands_on": "Learners each create a branch, push it, and open a complete pull request with description and issue link against the shared class repository, requesting a named reviewer.",
+              "objective": "Learners will be able to take a unit of work from branch to open, well-described pull request on GitHub.",
+              "outcome": "Learners' open pull request includes a description, an issue link and a requested reviewer without prompting.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reviewing Code on GitHub: Comments, Suggestions and Approvals",
+              "description": "Learners review like professionals: read the description first, comment on specific lines, distinguish blocking issues from nitpicks, and approve when ready. On the author side, they respond to every comment, push follow-up commits and mark threads resolved. The rubric — specific, kind, actionable — is practised on real pull requests.",
+              "concepts": [
+                "inline versus general comments",
+                "blocking versus non-blocking feedback",
+                "the author response loop"
+              ],
+              "topics": [
+                "Reading the diff before the code",
+                "Inline comment etiquette",
+                "Request changes versus approve",
+                "Responding and pushing fixes",
+                "Resolving conversation threads"
+              ],
+              "terms": [
+                "inline comment",
+                "requested changes",
+                "approval",
+                "conversation thread"
+              ],
+              "example": "Demo: the instructor leaves two comments on a learner pull request — one blocking bug, one stylistic nit — and models how the author addresses each in a follow-up commit.",
+              "hands_on": "Learners swap reviews with a partner using a rubric sheet, each leaving at least three comments (one blocking, two non-blocking) and responding to the feedback they receive.",
+              "objective": "Learners will be able to review a pull request with specific, actionable comments and respond to reviews as an author.",
+              "outcome": "Every learner both gives and receives review feedback, and every thread reaches resolution before merge.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Merging Pull Requests and Cleaning Up Branches",
+              "description": "With approvals in place, learners merge pull requests through the GitHub interface, choose a merge strategy and confirm the branch cleanup. Stale branches are deleted on GitHub and locally. The lesson ends by pulling main after the merge to bring the merged work home.",
+              "concepts": [
+                "merge strategies at awareness level",
+                "branch hygiene",
+                "post-merge sync"
+              ],
+              "topics": [
+                "Merge, squash and rebase-merge options",
+                "Deleting the branch after merge",
+                "git switch main followed by git pull",
+                "Deleting local branches with git branch -d",
+                "Pruning remote branch listings"
+              ],
+              "terms": [
+                "merge strategy",
+                "branch deletion",
+                "post-merge pull",
+                "stale branch"
+              ],
+              "example": "Demo: merge the reviewed pull request with a merge commit, watch the branch delete on GitHub, then pull main and delete the local branch with git branch -d.",
+              "hands_on": "Learners merge their reviewed pull requests, delete the remote and local branches, and pull main to prove the merged work is on their machine.",
+              "objective": "Learners will be able to merge an approved pull request and clean up the branches everywhere they lived.",
+              "outcome": "The learner's repository shows merged main, no stale branches and an up-to-date local clone.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Tracking Work with GitHub Issues and Projects",
+              "description": "Teams need a shared to-do list, and GitHub provides it. Learners write issues with reproduction steps, labels and assignees, organise them on a project board, and link them to pull requests so merges close issues automatically. Board columns — todo, in progress, in review, done — mirror the real workflow.",
+              "concepts": [
+                "issues as work units",
+                "project boards as coordination",
+                "automation through linking"
+              ],
+              "topics": [
+                "Writing a good issue: title, steps, expected versus actual",
+                "Labels, assignees and milestones",
+                "Project board columns",
+                "Linking pull requests to auto-close issues",
+                "Triaging a backlog"
+              ],
+              "terms": [
+                "issue",
+                "label",
+                "assignee",
+                "project board",
+                "backlog"
+              ],
+              "example": "Demo: file the issue 'Backup script fails on paths with spaces' with steps, label it bug, place it on the class board, then link it to the fixing pull request and watch it auto-close.",
+              "hands_on": "Learners file three well-formed issues from a supplied scenario sheet, move them across a shared project board as work proceeds, and verify auto-closing on merge.",
+              "objective": "Learners will be able to file, label and track work with issues and a project board linked to pull requests.",
+              "outcome": "The class board reflects every piece of work from todo through done, with closed issues matching merged pull requests.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Marking Releases with git tag and GitHub Releases",
+              "description": "Shipping needs a name. Learners create annotated tags such as v1.0.0, push them with git push --tags and publish a GitHub Release with notes describing what changed. Semantic versioning is introduced at awareness level. Tags become the fixed, findable milestones of a project's history.",
+              "concepts": [
+                "annotated tags",
+                "release notes",
+                "versioning awareness"
+              ],
+              "topics": [
+                "git tag -a v1.0.0 -m 'First stable release'",
+                "Pushing tags with git push --tags",
+                "Publishing a GitHub Release",
+                "Semantic versioning intuition",
+                "Inspecting a release with git checkout"
+              ],
+              "terms": [
+                "annotated tag",
+                "semantic version",
+                "release notes",
+                "milestone"
+              ],
+              "example": "Demo: tag the merged main as v1.0.0, push it, publish the Release with notes listing the shipped features, then verify git tag lists it locally.",
+              "hands_on": "Learners tag their team simulation's merged state as v1.0.0, push the tag and publish a Release whose notes summarise the delivered features.",
+              "objective": "Learners will be able to mark a milestone with an annotated tag and publish a documented GitHub Release.",
+              "outcome": "Each team's repository shows a v1.0.0 tag and a published Release with accurate notes.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Recovering from Mistakes and Shipping as a Team",
+          "hours": 3.0,
+          "description": "Git's safety net is wide, and this chapter teaches every common catch. Learners undo uncommitted changes, amend the just-made commit, revert pushed commits safely, stash work in progress and rescue lost commits with reflog. The course then closes with the team simulation: a real feature planned on a board, delivered through branches and pull requests, reviewed and released as v1.0.",
+          "understanding": "Learners will understand that in Git almost nothing is truly lost, and that the right recovery tool depends on whether the mistake has been committed, pushed or merged.",
+          "why_important": "Confidence with recovery removes the fear that makes learners avoid branching; it is the final precondition for calm teamwork.",
+          "terms": [
+            "restore",
+            "amend",
+            "revert",
+            "stash",
+            "reflog",
+            "working tree"
+          ],
+          "examples": [
+            "Discard a bad edit with git restore file.c and confirm the file matches HEAD",
+            "Undo a pushed commit with git revert and explain why it is safe on shared branches",
+            "Rescue a commit discarded by a bad reset using git reflog followed by git reset --hard"
+          ],
+          "applications": [
+            "Undoing a mistaken push to a shared branch without rewriting team history",
+            "Parking half-finished work to handle an urgent fix, then resuming"
+          ],
+          "exercises": [
+            "Recovery drill: five scripted accidents and their cures",
+            "Decision worksheet mapping each situation to the right recovery command",
+            "Capstone team simulation assessed on workflow quality and final release"
+          ],
+          "prereq_concepts": "The full commit, branch and pull request workflow from Chapters 1 to 5 of this module.",
+          "outcomes": [
+            "Choose and apply the right recovery technique for uncommitted, local or pushed mistakes",
+            "Stash and resume work cleanly",
+            "Deliver a feature through the full team workflow under observation"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Undoing Work Safely: git restore, --amend and git revert",
+              "description": "Learners match the cure to the crime. Uncommitted changes are discarded with restore; a just-created local commit is amended; a pushed commit is reverted with a new inverse commit, never rewritten. The golden rule — never rewrite shared history — is made concrete with a demonstration.",
+              "concepts": [
+                "uncommitted versus committed versus pushed",
+                "history rewriting versus appending",
+                "safe sharing"
+              ],
+              "topics": [
+                "git restore file and git restore --staged file",
+                "git commit --amend for the last local commit",
+                "git revert HEAD for pushed work",
+                "Why rewriting is forbidden on shared branches",
+                "Choosing by the state of the change"
+              ],
+              "terms": [
+                "restore",
+                "amend",
+                "revert",
+                "inverse commit"
+              ],
+              "example": "Demo: make a typo commit and amend it before pushing; push a wrong commit to main, then revert it — and show main's history honestly containing both the mistake and its fix.",
+              "hands_on": "Learners perform the three-scenario drill — discard, amend, revert — on a scratch repository, recording the history after each step.",
+              "objective": "Learners will be able to select the correct undo technique based on whether a change is uncommitted, local or already pushed.",
+              "outcome": "Learners can clear any of the three mistake states without damaging shared history.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Parking and Rescuing Work with git stash and git reflog",
+              "description": "Two tools complete the safety net. stash shelves uncommitted work when an urgent task interrupts, restoring it later with stash pop. reflog records every movement of HEAD, which makes even a discarded commit recoverable. Learners practise the interrupted-workday scenario end to end.",
+              "concepts": [
+                "shelving uncommitted work",
+                "HEAD movement history",
+                "recovering discarded commits"
+              ],
+              "topics": [
+                "git stash push -m 'wip login'",
+                "git stash list and git stash pop",
+                "When stashing beats committing",
+                "Reading git reflog output",
+                "Recovering with git reset --hard to a reflog entry"
+              ],
+              "terms": [
+                "stash",
+                "stash pop",
+                "reflog",
+                "recoverable commit"
+              ],
+              "example": "Demo: stash work in progress, fix an urgent typo on main, pop the stash back — then deliberately lose a commit to a hard reset and resurrect it with reflog.",
+              "hands_on": "Learners run the interrupted-day drill: begin a feature, get interrupted by an urgent fix on main, stash, fix, resume — then lose a commit on purpose and recover it via reflog.",
+              "objective": "Learners will be able to park and resume uncommitted work, and recover commits that appear lost.",
+              "outcome": "Learners can end the drill with zero lost work despite two interruptions and one reset.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Team Simulation Lab: Shipping v1.0 Through Pull Requests",
+              "description": "The course capstone runs like a small company. Teams take a backlog of three issues from a project board, branch, implement, open pull requests, review each other, resolve an instructor-injected conflict and merge, then tag and publish v1.0. Every step uses the professional workflow taught in this module, under observation.",
+              "concepts": [
+                "end-to-end team workflow",
+                "coordinated delivery",
+                "release discipline"
+              ],
+              "topics": [
+                "Claiming issues from the board",
+                "Branch-per-issue and pull request etiquette",
+                "Cross-review requirements",
+                "Handling the injected conflict",
+                "Tagging and releasing v1.0",
+                "A retrospective on what the history shows"
+              ],
+              "terms": [
+                "backlog",
+                "claim",
+                "cross-review",
+                "release candidate",
+                "retrospective"
+              ],
+              "example": "Demo: the instructor walks one complete issue cycle live — board to branch to pull request to review to merge — before teams repeat it three times themselves.",
+              "hands_on": "Teams of three deliver all three issues through reviewed pull requests, resolve the injected mid-flight conflict and publish the v1.0 Release with notes.",
+              "objective": "Learners will be able to deliver a set of issues through the full branch-pull request-review-release workflow as an organised team.",
+              "outcome": "Each team ships a v1.0 tag on main whose log, pull requests, reviews and board tell one coherent, auditable story.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

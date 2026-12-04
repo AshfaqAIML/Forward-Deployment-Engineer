@@ -1,0 +1,35 @@
+{
+  "code": "R",
+  "title": "School R — Capstone Projects, Portfolio and Career Preparation",
+  "description": "School R closes the programme by turning accumulated technical and customer-facing skills into two career-defining artefacts: a delivered end-to-end capstone solution for a mock client, and a hiring-ready portfolio. Learners run a realistic engagement from discovery and architecture through iterative builds, client demos, hardening, deployment and final handover. In parallel, they engineer a portfolio of project evidence, prepare job search materials and rehearse the interview rounds used to hire forward deployed engineers. The school emphasises ownership, delivery discipline and honest communication of results. Graduates leave with a demo-day presentation, a complete documentation package and a repeatable process for landing and succeeding in customer-facing AI engineering roles.",
+  "purpose": "The purpose of School R is to prove, under realistic constraints, that a learner can deliver a working customer solution end to end and can present that work convincingly to employers. The capstone and the portfolio together convert programme study into credible, reviewable evidence of job readiness.",
+  "skills": [
+    "End-to-end solution delivery from discovery brief to client handover",
+    "Translating a mock-client brief into requirements, proposal and architecture design document",
+    "Iterative build planning with weekly milestones, demos and change control",
+    "Handling client change requests and scope negotiation",
+    "Hardening, deployment, monitoring and documentation of a delivered solution",
+    "Portfolio engineering with project one-pagers and outcome evidence",
+    "Technical storytelling in demos, interviews and written case studies",
+    "Negotiating job offers and planning continued learning"
+  ],
+  "prerequisites": "Learners should have completed the programme through Schools O, P and Q, in particular O1-O2 (discovery and requirements), P1-P2 (architecture and technical communication) and Q1-Q2 (industry AI solution patterns), because the capstone reuses all of these skills under real delivery pressure.",
+  "outcomes": [
+    "Deliver an end-to-end customer solution from mock-client brief to deployed, documented handover within fixed milestones",
+    "Run discovery, scoping and architecture phases and pass a go/no-go gate review",
+    "Build an integrated application with AI features, tests and client demos across iterative sprints",
+    "Harden, deploy and monitor a solution and assemble a complete documentation package",
+    "Engineer a portfolio of project one-pagers, repository READMEs and written case studies",
+    "Navigate the FDE job search, from applications through technical, case and behavioural interviews to take-homes",
+    "Negotiate an employment offer and maintain a continued learning roadmap"
+  ],
+  "deliverables": [
+    "Deployed capstone solution with AI features and client integrations",
+    "Capstone documentation package: proposal, architecture design document, runbook and handover record",
+    "Demo day presentation delivered to a mock client panel",
+    "Portfolio site with three project one-pagers and outcome evidence",
+    "Curated GitHub profile with runnable READMEs and a blog-style project write-up",
+    "Tailored resume, LinkedIn profile and interview preparation kit"
+  ],
+  "fde_relationship": "Forward deployed engineers are hired and judged on delivered customer outcomes, not coursework. School R simulates the full FDE engagement lifecycle, from discovery and scoping through build, demo, hardening and handover, so learners experience the accountability of customer-facing delivery before their first day on the job. The portfolio and interview preparation then translate that delivery experience into the evidence and stories that hiring panels for forward deployed roles expect to see."
+}

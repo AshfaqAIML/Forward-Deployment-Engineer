@@ -1,0 +1,35 @@
+{
+  "code": "E",
+  "title": "School E — Databases, SQL and Data Engineering",
+  "description": "This school takes learners from zero database knowledge to working data engineering practice. It begins with the relational model, SQL querying, joins, constraints, transactions and indexes, then moves into production PostgreSQL engineering: server installation and tooling, JSONB and dialect features, disciplined schema engineering, query performance and Python connectivity. The final course covers pandas for cleaning, transforming and summarising data, followed by ETL pipelines that extract from files, APIs and databases and load into PostgreSQL with validation, logging and scheduling. Throughout, learners work with realistic business datasets built around customers, orders and invoices.",
+  "purpose": "Data is the foundation of every enterprise AI solution an FDE delivers, and most of it lives in relational databases and operational exports. This school gives learners the confidence to model, query, protect and move business data safely, so they can integrate with customer systems from day one.",
+  "skills": [
+    "Relational data modelling and normalisation to third normal form",
+    "Writing SQL SELECT, join, aggregate and window queries",
+    "Designing and evolving PostgreSQL schemas with constraints and migrations",
+    "Reading EXPLAIN plans and tuning indexes for slow queries",
+    "Connecting Python applications to PostgreSQL with psycopg and SQLAlchemy",
+    "Cleaning, reshaping and summarising messy datasets with pandas",
+    "Building, validating and scheduling ETL pipelines",
+    "Protecting data integrity with transactions, constraints and privileges"
+  ],
+  "prerequisites": "Learners should have completed Stage 1 (Schools A–D), in particular Python programming (C1) and data formats (B3). No prior database experience is required.",
+  "outcomes": [
+    "Design a normalised relational schema for a business domain",
+    "Write SQL queries that answer multi-table business questions correctly",
+    "Operate a PostgreSQL server, including roles, backup and restore",
+    "Diagnose and speed up slow queries using EXPLAIN plans and indexes",
+    "Query a database safely from Python with parameterised SQL",
+    "Clean, reshape and summarise messy datasets with pandas",
+    "Build and schedule a reliable ETL pipeline with logging and error handling"
+  ],
+  "deliverables": [
+    "A normalised retail schema with ER diagram and seeded order data",
+    "A SQL reporting workbook of business queries over orders and invoices",
+    "A tuned and documented PostgreSQL schema with backup and restore scripts",
+    "A Python data access module using parameterised queries",
+    "A cleaned and summarised pandas analysis report on an orders dataset",
+    "An end-to-end scheduled ETL pipeline that moves orders into PostgreSQL"
+  ],
+  "fde_relationship": "Forward deployed engineers arrive at customer sites where the data already exists, usually in relational databases and operational exports. They must quickly understand schemas, extract the right data, and build reliable pipelines that feed AI applications, dashboards and integrations. This school provides that working capability: modelling, querying, performance tuning and data movement are daily activities in customer deployments. Learners finish able to sit next to a customer DBA or data team and speak their language credibly."
+}

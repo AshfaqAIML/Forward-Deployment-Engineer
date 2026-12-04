@@ -1,0 +1,878 @@
+{
+  "code": "B2",
+  "school": "B",
+  "title": "Computational Thinking, Logic and Problem Solving",
+  "hours": 25,
+  "tag": "core",
+  "description": "Before learners write a single line of code, this course teaches them to think the way programs demand. Learners practise decomposition, pattern recognition and abstraction, then express solutions as precise step-by-step algorithms using flowcharts and pseudocode. The second module adds boolean logic, truth tables and the boundary-case discipline that separates professional work from hopeful guessing. Throughout, solutions are traced and improved by hand, building the mental models that make every later programming course dramatically easier.",
+  "studies": [
+    "Decomposition of large, vague problems into ordered, solvable steps",
+    "Pattern recognition and abstraction applied to everyday and business situations",
+    "Algorithms as precise recipes, expressed through flowcharts and pseudocode",
+    "Hand-tracing of state changes through trace tables",
+    "Boolean logic, truth tables and combining conditions without ambiguity",
+    "Boundary and edge-case thinking, iteration and comparing alternative solutions"
+  ],
+  "why_fde": "FDEs are paid to solve messy customer problems, not merely to type code. The habits taught here — decompose, abstract, specify precisely, test boundaries — are precisely the habits that make customer-facing engineering credible and correct.",
+  "prerequisites": "Learners should have completed B1. No programming experience is required or assumed; this course deliberately precedes any programming language.",
+  "technologies": [
+    "draw.io / diagrams.net for flowchart drawing",
+    "Paper trace tables and state tables",
+    "Pseudocode convention worksheets",
+    "Playing cards as algorithm manipulatives",
+    "Spreadsheets for step-counting experiments",
+    "Stopwatches and timers for scaling demonstrations"
+  ],
+  "outcomes": [
+    "Learners can decompose an unfamiliar problem into ordered sub-problems with clear inputs and outputs",
+    "Learners can recognise repeating patterns and abstract them into reusable named steps",
+    "Learners can express an algorithm as a flowchart and as pseudocode and translate between them",
+    "Learners can hand-trace an algorithm with a trace table and catch its errors",
+    "Learners can build truth tables and simplify combined boolean conditions",
+    "Learners can enumerate boundary cases and design a test-input list for a described solution",
+    "Learners can compare two solutions for clarity, correctness and scaling behaviour in plain language"
+  ],
+  "assignments": [
+    "Everyday Process Algorithm — specify a real multi-step process (for example, refund handling) as flowchart plus pseudocode with a full trace table",
+    "Truth Table Workbook — solve eight logic puzzles with complete truth tables and simplifications",
+    "Boundary Hunt — take three given problem statements and produce exhaustive edge-case and test-input lists",
+    "Solution Bake-off — design, trace and defend two different algorithms for the same scheduling problem, recommending one with reasons"
+  ],
+  "final_assessment": "A two-part assessment: a written problem-solving examination requiring decomposition, a flowchart and a trace table for an unseen everyday problem, and a live defence in which learners walk the instructor through their boundary-case reasoning.",
+  "modules": [
+    {
+      "code": "B2-M01",
+      "title": "Problem Decomposition, Algorithms and Abstraction",
+      "hours": 13,
+      "description": "This module teaches the thinking that precedes programming. Learners take genuinely large, vague problems — planning a move, processing invoices, seating guests — and learn to break them apart, spot repeated structure and hide irrelevant detail behind clear interfaces. The resulting steps are written as algorithms in flowcharts and pseudocode, then traced by hand until they demonstrably work.",
+      "purpose": "To build the bridge between an ill-defined request and a precise, checkable plan — the bridge every later programming lesson crosses.",
+      "concepts_skills": [
+        "Decomposition into ordered sub-problems",
+        "Pattern recognition within and across problems",
+        "Abstraction and hiding detail behind clear interfaces",
+        "Algorithm properties: ordered, unambiguous, finite, effective",
+        "Flowchart symbols and construction",
+        "Pseudocode conventions and style",
+        "Hand-tracing with state and trace tables",
+        "Modelling everyday and business problems"
+      ],
+      "why_important": "Programming languages are easy compared to knowing exactly what to tell them; this module supplies that harder skill first.",
+      "prerequisites": "None within this course — B2 assumes no programming experience.",
+      "objectives": [
+        "Decompose a multi-part problem into a tree of sub-problems",
+        "Identify repeated patterns and name them as reusable steps",
+        "Write an algorithm as a flowchart using standard symbols",
+        "Express the same algorithm in pseudocode and translate between forms",
+        "Trace an algorithm by hand and record state changes in a table",
+        "Model a real everyday process as an algorithm and identify its weak points"
+      ],
+      "activities": [
+        "Group decomposition workshop: 'plan a conference' broken into a full sub-problem tree on a wall of sticky notes",
+        "Flowchart laboratory: charting the decision logic of a vending machine until it handles every coin and error case",
+        "Trace-table practice: executing each other's pseudocode literally, as a computer would, to expose hidden assumptions",
+        "Pattern hunt: finding the shared structure between sorting a deck of cards and alphabetising a customer list"
+      ],
+      "competencies": [
+        "Can move from a vague request to a structured plan without skipping steps",
+        "Can read and write flowcharts and pseudocode fluently",
+        "Can hand-trace logic and find at least one real flaw in doing so",
+        "Can explain a solution to a non-technical audience without jargon"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Solving Big Problems by Breaking Them Apart",
+          "hours": 4.5,
+          "description": "Faced with 'make our onboarding better', nobody can act; faced with six concrete sub-problems, anybody can. This chapter teaches decomposition as a disciplined activity: split, define inputs and outputs, order the pieces, and keep splitting until each piece is obviously doable. Pattern recognition is introduced as the companion skill that stops learners solving the same sub-problem twice.",
+          "understanding": "Learners understand that any intimidating problem becomes tractable when split into sub-problems with defined inputs and outputs, and that recognising repeated structure saves both effort and errors.",
+          "why_important": "Customer requests arrive vague and oversized; the FDE's first professional act is nearly always decomposition.",
+          "terms": [
+            "decomposition",
+            "sub-problem",
+            "input",
+            "output",
+            "pattern recognition",
+            "problem restatement",
+            "top-down design"
+          ],
+          "examples": [
+            "Decomposing 'plan a wedding' into catering, guest management, scheduling and budget sub-problems, then splitting each again",
+            "Restating 'our reporting is broken' as five testable sub-problems with clear inputs and outputs",
+            "Spotting that invoice validation and refund validation repeat the same checksum pattern"
+          ],
+          "applications": [
+            "Turning a fuzzy customer complaint into a list of investigable sub-problems",
+            "Scoping a solution proposal as a decomposition tree with owners and dependencies",
+            "Estimating effort by counting and sizing sub-problems rather than the whole"
+          ],
+          "exercises": [
+            "Decompose 'set up a new regional office IT' into at least twelve leaf-level sub-problems",
+            "Write input and output definitions for each sub-problem of an expense-approval process",
+            "Find and name the repeated pattern in three different customer-service workflows"
+          ],
+          "prereq_concepts": "None — this is the opening chapter of the course.",
+          "outcomes": [
+            "Decompose a large problem into a tree of doable sub-problems",
+            "Define precise inputs and outputs for each sub-problem",
+            "Recognise and reuse repeated patterns across sub-problems",
+            "Restate a vague request as concrete, testable pieces"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Computational Thinking Is and Why Engineers Use It",
+              "description": "The course opens by defining computational thinking as a four-part discipline — decompose, recognise patterns, abstract, design algorithms — and separating it clearly from programming. Learners test the idea on a familiar problem and discover that most 'computer errors' are actually precision failures in human instructions.",
+              "concepts": [
+                "Computational thinking",
+                "Thinking before coding",
+                "Precision of instructions"
+              ],
+              "topics": [
+                "The four pillars of computational thinking",
+                "Why programming courses fail without this foundation",
+                "Precision failures disguised as computer errors",
+                "Everyday examples of algorithmic thinking",
+                "The learner's journey across this school"
+              ],
+              "terms": [
+                "computational thinking",
+                "algorithm",
+                "abstraction",
+                "decomposition"
+              ],
+              "example": "Demo: give an instructor deliberately vague instructions for making a paper airplane and watch them fail until the steps become precise.",
+              "hands_on": "Learners write instructions for brushing teeth, then execute a partner's version literally with gestures only, recording every ambiguity they hit.",
+              "objective": "Learners will be able to name and explain the four pillars of computational thinking and give an everyday example of each.",
+              "outcome": "A four-pillar personal example sheet plus a list of five ambiguities discovered while executing a partner's instructions.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Decomposition: Splitting Wicked Problems into Manageable Steps",
+              "description": "Learners practise the discipline of splitting problems until every leaf is obviously doable. Rules are made explicit — each sub-problem has inputs, an output and a size small enough to hold in mind — and learners apply them to problems drawn from real customer-support and operations contexts.",
+              "concepts": [
+                "Sub-problem splitting",
+                "Inputs and outputs",
+                "When to stop splitting"
+              ],
+              "topics": [
+                "How big is too big for one step",
+                "Writing input and output contracts",
+                "Sequencing and dependencies between pieces",
+                "Grouping related sub-problems",
+                "Real cases: onboarding, refund, escalation"
+              ],
+              "terms": [
+                "sub-problem",
+                "dependency",
+                "input",
+                "output"
+              ],
+              "example": "Demo: decomposing 'customers complain support is slow' live into eight sub-problems, each small enough to assign to one person for one week.",
+              "hands_on": "Learners decompose 'run a product launch event' on sticky notes into at least twelve leaf sub-problems, each with inputs and outputs written.",
+              "objective": "Learners will be able to split an intimidating problem into sub-problems that are each individually doable and verifiable.",
+              "outcome": "A photographed sticky-note decomposition tree with input-output contracts on every leaf.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Pattern Recognition: Finding the Repeated Structure",
+              "description": "Many sub-problems masquerade as new work while repeating a shape already solved. Learners hunt for repeated structure across problem sets — the same validation loop, the same find-the-maximum scan — and learn to name patterns so they can be reused instead of reinvented.",
+              "concepts": [
+                "Repetition as signal",
+                "Naming patterns",
+                "Reuse over reinvention"
+              ],
+              "topics": [
+                "Spotting loops inside manual processes",
+                "Similar problems wearing different costumes",
+                "Naming a pattern so it can be reused",
+                "Pattern libraries in everyday work",
+                "When superficial similarity misleads"
+              ],
+              "terms": [
+                "pattern recognition",
+                "reusable step",
+                "validation loop",
+                "pattern library"
+              ],
+              "example": "Demo: three 'different' customer complaints that all reduce to the same missing-validation pattern, solved once and reused three times.",
+              "hands_on": "Learners examine six written workflows, group those sharing a pattern, and write a name and one-sentence description for each pattern found.",
+              "objective": "Learners will be able to identify repeated structure across sub-problems and name it for reuse.",
+              "outcome": "A pattern inventory sheet naming at least three reusable patterns with the workflows that share them.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Algorithms as Recipes: Flowcharts and Pseudocode",
+          "hours": 4.5,
+          "description": "A solution held only in the head cannot be checked, shared or improved. This chapter turns decomposed plans into formal algorithms: ordered, unambiguous, finite sequences of steps. Learners write flowcharts with standard symbols and pseudocode in plain structured English, then translate between the two forms until neither feels foreign.",
+          "understanding": "Learners understand an algorithm as a precisely specified recipe with defined start, end and branching, and can express the same logic in both flowchart and pseudocode.",
+          "why_important": "Flowcharts and pseudocode are the shared language between technical and business audiences in every customer project.",
+          "terms": [
+            "algorithm",
+            "flowchart",
+            "pseudocode",
+            "decision diamond",
+            "loop",
+            "sequence",
+            "branching"
+          ],
+          "examples": [
+            "Flowcharting the exact decision logic of a parking-garage payment machine, including insufficient-funds and lost-ticket branches",
+            "Writing pseudocode for a library late-fee calculation and having a partner execute it with awkward inputs",
+            "Translating a courier-routing flowchart into pseudocode and back, proving the forms equivalent"
+          ],
+          "applications": [
+            "Documenting a customer's current process before proposing changes to it",
+            "Communicating intended system behaviour to non-coder stakeholders for sign-off",
+            "Designing logic before implementing it in any programming language"
+          ],
+          "exercises": [
+            "Flowchart a refund-approval decision with at least four decision points and three outcomes",
+            "Write pseudocode for alphabetising a hand of cards, then swap with a partner for literal execution",
+            "Convert a given flowchart to pseudocode and back, then compare with the original for discrepancies"
+          ],
+          "prereq_concepts": "The decomposition trees and pattern inventory built in Chapter 1.",
+          "outcomes": [
+            "Write standard-symbol flowcharts for multi-branch processes",
+            "Write structured pseudocode for the same processes",
+            "Translate accurately between flowchart and pseudocode",
+            "Execute a peer's algorithm literally to expose its ambiguities"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Makes an Algorithm an Algorithm",
+              "description": "Not every set of instructions qualifies. Learners test candidate recipes against four criteria — ordered, unambiguous, finite, effective — and repair famous failures, including shampoo instructions that loop forever and assembly steps that assume unstated tools.",
+              "concepts": [
+                "Algorithm properties",
+                "Unambiguity",
+                "Termination"
+              ],
+              "topics": [
+                "The four defining properties",
+                "Ambiguity hunt in real instructions",
+                "Recipes that never terminate",
+                "Steps that assume unstated context",
+                "Precision as a professional courtesy"
+              ],
+              "terms": [
+                "algorithm",
+                "termination",
+                "ambiguity",
+                "effective step"
+              ],
+              "example": "Demo: execute the literal 'repeat as necessary' shampoo instruction as an infinite loop until an instructor intervenes and counts wasted turns.",
+              "hands_on": "Learners audit three real-world instruction sets — furniture assembly, recipe, form guidance — grading each against the four properties and repairing the worst offender.",
+              "objective": "Learners will be able to state the four properties of an algorithm and diagnose which property a flawed instruction set violates.",
+              "outcome": "A graded audit sheet for three instruction sets with the violated property named and one set repaired.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Drawing Logic: Flowcharts with Standard Symbols",
+              "description": "Flowcharts make control flow visible. Learners learn the small standard symbol set — start, end, process, decision, input, output, connector — and the discipline of one meaning per symbol. They chart multi-branch real processes and discover that drawing often reveals forgotten cases the author never considered.",
+              "concepts": [
+                "Standard flowchart symbols",
+                "Decision branching",
+                "Flowchart completeness"
+              ],
+              "topics": [
+                "The symbol vocabulary and its rules",
+                "Decision diamonds with labelled exits",
+                "Loops drawn as arrows that return",
+                "Common charting mistakes",
+                "Using charts to find missing cases"
+              ],
+              "terms": [
+                "decision symbol",
+                "process box",
+                "terminator",
+                "connector"
+              ],
+              "example": "Demo: chart an ATM withdrawal live, and let the class challenge it with a wrong PIN three times to expose the missing card-confiscation branch.",
+              "hands_on": "Learners flowchart a hotel check-in including no-reservation, overbooking and payment-decline branches, then swap charts and hunt for missing cases.",
+              "objective": "Learners will be able to draw a standard-symbol flowchart for a multi-branch process with no undefined paths.",
+              "outcome": "A reviewed flowchart whose every decision exit is labelled and whose missing-case list from peer review is attached.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Writing Pseudocode: Logic Without Syntax Barriers",
+              "description": "Pseudocode captures the same logic in structured plain English, close enough to code to be exact but free enough from syntax to keep attention on the thinking. Learners learn pseudocode conventions — numbering, indent, keywords — and translate their own flowcharts into it, ready to be executed by a literal-minded peer.",
+              "concepts": [
+                "Structured pseudocode conventions",
+                "Keywords for logic",
+                "Flowchart-to-pseudocode translation"
+              ],
+              "topics": [
+                "Why not just write code immediately",
+                "Pseudocode keywords: IF, ELSE, WHILE, REPEAT, FOR",
+                "Indentation as structure",
+                "Translating chart to text",
+                "Pseudocode as the FDE's sketching language"
+              ],
+              "terms": [
+                "pseudocode",
+                "indentation",
+                "control structure",
+                "IF-THEN-ELSE"
+              ],
+              "example": "Demo: converting the class ATM flowchart into pseudocode on screen in five minutes, narrating each translation decision.",
+              "hands_on": "Learners convert their hotel check-in flowchart into pseudocode, then execute a partner's pseudocode literally against five test scenarios.",
+              "objective": "Learners will be able to write structured pseudocode for a branching process and translate it faithfully from a flowchart.",
+              "outcome": "A pseudocode listing that passes literal execution on five test scenarios with defects logged and fixed.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Abstraction, Hand-Tracing and Modelling Real Processes",
+          "hours": 4.0,
+          "description": "The module closes with the two skills that turn plans into dependable designs: abstraction — hiding detail behind a clear name and contract — and hand-tracing — executing an algorithm with pencil and paper to prove it works. Learners abstract repeated patterns into named steps, trace algorithms with trace tables, and finish by modelling two complete everyday processes end to end.",
+          "understanding": "Learners understand abstraction as deliberate detail-hiding that makes complexity manageable, and hand-tracing as the cheapest possible way to prove an algorithm right before building anything.",
+          "why_important": "Abstraction is the core skill of all software design, and tracing is the core skill of all debugging — both are learned here without code in the way.",
+          "terms": [
+            "abstraction",
+            "interface",
+            "state table",
+            "trace table",
+            "variable",
+            "modelling",
+            "black box"
+          ],
+          "examples": [
+            "Abstracting 'validate email format' into a named step used by three workflows without knowing its internals",
+            "Tracing a five-step discount algorithm with a trace table through a zero-item basket and catching the division-by-zero",
+            "Modelling a coffee-shop order pipeline from abstraction to trace, including the walk-away customer case"
+          ],
+          "applications": [
+            "Writing solution designs where sub-problems are black boxes with contracts",
+            "Desk-checking a process design before promising a customer a timeline",
+            "Explaining a proposed automation's logic to a customer in reviewable form"
+          ],
+          "exercises": [
+            "Define an interface — name, inputs, outputs — for five everyday services",
+            "Trace a provided pseudocode algorithm through four input scenarios with a full trace table",
+            "Model 'library book return' from decomposition to flowchart to trace, and present it in five minutes"
+          ],
+          "prereq_concepts": "Decomposition, patterns and the flowchart and pseudocode forms from Chapters 1 and 2.",
+          "outcomes": [
+            "Define clean interfaces for repeated steps",
+            "Trace an algorithm with a trace table across multiple inputs",
+            "Catch and fix defects found during tracing",
+            "Model an everyday process completely from description to traced algorithm"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Abstraction: Hiding Detail to See the Essential Structure",
+              "description": "Abstraction is introduced as the skill of knowing what to ignore. Learners see that 'send an email' hides a universe of protocol detail — appropriately — and practise wrapping complicated steps behind simple names with clear inputs and outputs. The black-box metaphor and its contract carry the lesson.",
+              "concepts": [
+                "Detail hiding",
+                "Interfaces and contracts",
+                "Black-box thinking"
+              ],
+              "topics": [
+                "Levels of abstraction in daily life",
+                "Naming a complicated thing",
+                "Contracts: inputs, outputs, promises",
+                "When abstraction leaks",
+                "Abstraction in this programme's later schools"
+              ],
+              "terms": [
+                "abstraction",
+                "interface",
+                "black box",
+                "leaky abstraction"
+              ],
+              "example": "Demo: 'get a taxi' as an abstraction — call one function, hide the routing, payment and dispatch machinery — then show where it leaks during a surge.",
+              "hands_on": "Learners wrap three messy everyday procedures into named abstractions and write a one-line contract for each: inputs, outputs and promise.",
+              "objective": "Learners will be able to define abstraction and write clean contracts for the steps they hide behind names.",
+              "outcome": "Three named abstractions with written contracts that a peer can use correctly without seeing the internals.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Hand-Tracing: Executing Algorithms with a Trace Table",
+              "description": "Computers execute instructions without mercy or intuition, and learners must learn to do the same on paper. Using trace tables that record variable values line by line, learners execute algorithms exactly as written — and in doing so, reliably discover flaws their eyes glossed over. Tracing is established as a lifelong debugging habit.",
+              "concepts": [
+                "Literal execution",
+                "Trace tables",
+                "Variable state over time"
+              ],
+              "topics": [
+                "Reading pseudocode as a machine would",
+                "Setting up a trace table",
+                "Tracking changes across iterations",
+                "Spotting wrong-state bugs by hand",
+                "Tracing as pre-coding discipline"
+              ],
+              "terms": [
+                "trace table",
+                "variable",
+                "iteration",
+                "desk check"
+              ],
+              "example": "Demo: the instructor traces a discount algorithm live with an empty-basket input and deliberately arrives at a division-by-zero the class must diagnose.",
+              "hands_on": "Learners trace a five-line averaging algorithm through four input scenarios, including an empty input, recording every variable at every step.",
+              "objective": "Learners will be able to execute an algorithm on paper with a trace table and identify the exact step where a wrong result appears.",
+              "outcome": "A completed trace table for four scenarios plus a written bug report naming the failing step for the empty-input case.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Modelling Everyday Problems from Start to Finish",
+              "description": "The module's capstone integrates everything: learners take one real everyday process through the full pipeline — decomposition, patterns, abstraction, flowchart, pseudocode and trace — and present it. Modelling is framed as the professional's way of understanding before changing.",
+              "concepts": [
+                "End-to-end modelling",
+                "Pipeline integration",
+                "Presentation of a model"
+              ],
+              "topics": [
+                "Choosing a process worth modelling",
+                "Running the full pipeline on it",
+                "Finding weak points the model exposes",
+                "Presenting a model to stakeholders",
+                "From model to eventual automation"
+              ],
+              "terms": [
+                "model",
+                "pipeline",
+                "stakeholder review",
+                "process map"
+              ],
+              "example": "Demo: the instructor models 'prescription refill' end to end in ten minutes, deliberately showing how the model exposes a lost-prescription case.",
+              "hands_on": "Learners model one everyday process through the complete pipeline on paper and present the model in a five-minute gallery walk.",
+              "objective": "Learners will be able to carry a real process from vague description to traced algorithm without skipping pipeline stages.",
+              "outcome": "A complete paper model — decomposition, flowchart, pseudocode and trace table — presented and peer-reviewed against a supplied checklist.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B2-M02",
+      "title": "Logic, Precision and Structured Solution Design",
+      "hours": 12,
+      "description": "Correct solutions fail on the edges: the empty input, the zero, the value exactly at the limit. This module teaches boolean logic as the grammar of conditions, then builds the professional discipline of boundary thinking. Learners finish by iterating and comparing solutions, developing an intuition for why some approaches scale gracefully while others collapse under volume — all without mathematics.",
+      "purpose": "To install the precision habits — exact conditions, exhaustive boundaries, honest comparison of alternatives — that separate engineered solutions from hopeful ones.",
+      "why_important": "Customer systems meet edge cases hourly; the FDE who designs for them from the start earns trust that reactive fixers never do.",
+      "prerequisites": "Learners should have completed module B2-M01.",
+      "concepts_skills": [
+        "Boolean values and operators",
+        "Truth tables and logical equivalence",
+        "Combining and simplifying conditions",
+        "Precise instruction writing",
+        "Boundary and edge-case enumeration",
+        "Test-input design before solution design",
+        "Iterative refinement cycles",
+        "Solution comparison and scaling intuition without mathematics"
+      ],
+      "objectives": [
+        "Build truth tables for AND, OR, NOT and combined expressions",
+        "Simplify compound conditions without changing meaning",
+        "Rewrite vague instructions into precise, executable form",
+        "Enumerate boundary and edge cases systematically",
+        "Design test inputs that cover equivalence classes",
+        "Compare two candidate solutions for scaling behaviour in plain language",
+        "Improve a solution through deliberate iteration cycles"
+      ],
+      "activities": [
+        "Truth-table drills progressing from single operators to three-condition expressions",
+        "The precision laboratory: writing instructions for a sandwich-making robot that a literal executor cannot misinterpret",
+        "Boundary hunt tournaments on realistic problem statements",
+        "Iteration workshop: three improvement passes on one solution with a change log after each"
+      ],
+      "competencies": [
+        "Can translate any stated condition into a truth table and back",
+        "Can list edge cases exhaustively for a described process",
+        "Can critique an instruction set for ambiguity using evidence from execution",
+        "Can argue trade-offs between two solutions without using notation"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Boolean Logic, Truth Tables and Precise Conditions",
+          "hours": 4.0,
+          "description": "Every decision in every program eventually reduces to combinations of true and false. This chapter makes that grammar explicit: the three basic operators, truth tables as complete maps of a condition's behaviour, and the craft of combining and simplifying conditions. Learners also meet the classic traps — ambiguous phrasing and conditions that mean the opposite of what their author intended.",
+          "understanding": "Learners understand conditions as boolean expressions they can fully map with truth tables, simplify safely and translate between natural language and logical form.",
+          "why_important": "Miswritten conditions are the most common source of wrong business logic in deployed systems.",
+          "terms": [
+            "boolean",
+            "truth table",
+            "logical operator",
+            "AND",
+            "OR",
+            "NOT",
+            "logical equivalence"
+          ],
+          "examples": [
+            "Truth-mapping a bank's account-access rule and discovering a phrasing that locks out legitimate customers",
+            "Simplifying a five-condition eligibility check into two equivalent conditions without losing a single case",
+            "Testing the ambiguity of 'customers with more than 3 orders who are inactive' by assigning it truth values"
+          ],
+          "applications": [
+            "Reviewing a customer's written business rules for logical contradictions before automating them",
+            "Writing precise access rules in solution specifications",
+            "Spotting contradictory conditions in requirements documents"
+          ],
+          "exercises": [
+            "Build truth tables for eight progressively complex expressions",
+            "Convert five plain-language rules into boolean expressions and prove them equivalent by table",
+            "Find the contradiction in a deliberately inconsistent set of discount rules"
+          ],
+          "prereq_concepts": "The algorithmic thinking and pseudocode structures from module B2-M01.",
+          "outcomes": [
+            "Build correct truth tables for compound conditions",
+            "Simplify expressions while preserving meaning",
+            "Translate natural-language rules into boolean form",
+            "Detect contradictory or redundant conditions"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "True or False: The Grammar of Conditions",
+              "description": "Learners meet the boolean world where every statement is exactly true or false, and the three operators that combine statements. Everyday language's sloppiness — 'or' meaning either or both — is contrasted with logic's precision, and the cost of that sloppiness in real systems is made visible.",
+              "concepts": [
+                "Boolean values",
+                "AND, OR, NOT operators",
+                "Natural language versus logic"
+              ],
+              "topics": [
+                "Statements that are true or false",
+                "AND: all required",
+                "OR: at least one",
+                "NOT: the opposite",
+                "Why everyday 'or' is ambiguous",
+                "Real consequences of imprecise conditions"
+              ],
+              "terms": [
+                "boolean",
+                "AND",
+                "OR",
+                "NOT"
+              ],
+              "example": "Demo: a discount rule 'loyal or new customers' accidentally granting the discount to everyone, traced to a misread 'or'.",
+              "hands_on": "Learners evaluate twelve written conditions about a class roster as true or false, first by intuition, then against a strict operator table.",
+              "objective": "Learners will be able to evaluate compound conditions precisely using AND, OR and NOT.",
+              "outcome": "A completed condition evaluation sheet where the intuitive and strict answers disagree at least twice, each disagreement explained.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Truth Tables: Complete Maps of a Condition",
+              "description": "A truth table lists every possible combination of inputs and the resulting output, leaving nowhere for a mistake to hide. Learners construct tables for two- and three-condition expressions, learn systematic ordering so rows are never missed, and use tables to prove that two differently written conditions mean the same thing.",
+              "concepts": [
+                "Exhaustive enumeration",
+                "Systematic row ordering",
+                "Equivalence checking"
+              ],
+              "topics": [
+                "Building a table for two conditions",
+                "Extending to three conditions and eight rows",
+                "Reading a table as a complete specification",
+                "Proving two expressions equivalent",
+                "Spotting redundant columns"
+              ],
+              "terms": [
+                "truth table",
+                "logical equivalence",
+                "input combination",
+                "redundant condition"
+              ],
+              "example": "Demo: writing a customer-notification rule two ways and using a side-by-side truth table to prove the versions fire on exactly the same cases.",
+              "hands_on": "Learners build truth tables for six expressions including one three-condition bonus, then pair-check tables row by row.",
+              "objective": "Learners will be able to construct complete truth tables systematically and use them to verify equivalence or expose a difference.",
+              "outcome": "Six correct truth tables with at least one equivalence proof completed and signed off by a peer checker.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Combining Conditions Without Ambiguity",
+              "description": "Real rules stack conditions: premium and active, or invited. Learners practise grouping with parentheses, simplifying bloated expressions, and hunting for the classic negation trap where 'not A and B' is misread as 'not (A and B)'. The lesson's goal is conditions a stranger can evaluate correctly on first reading.",
+              "concepts": [
+                "Grouping with parentheses",
+                "Simplification",
+                "Negation traps"
+              ],
+              "topics": [
+                "Parentheses as meaning-makers",
+                "Removing redundant conditions",
+                "Distributing NOT correctly",
+                "The misread-negation trap",
+                "Writing conditions for a stranger"
+              ],
+              "terms": [
+                "parenthesised expression",
+                "negation",
+                "simplification",
+                "operator precedence"
+              ],
+              "example": "Demo: a two-hundred-character access rule is simplified live into a three-line equivalent that passes every truth-table row of the original.",
+              "hands_on": "Learners simplify four tangled expressions into shortest equivalent forms and verify each with a truth table against the original.",
+              "objective": "Learners will be able to group, simplify and verify compound conditions while preserving exact meaning.",
+              "outcome": "Four simplified expressions, each with a verification table proving equivalence to its original.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Edge Cases, Boundaries and the Discipline of Precision",
+          "hours": 4.0,
+          "description": "Solutions are judged at their edges: the empty cart, the single record, the maximum allowed, the value one past it. This chapter builds boundary thinking into a systematic practice — enumerate classes of input, probe each border from both sides, and insist that every case has a defined behaviour. The famous peanut-butter-sandwich exercise anchors the lesson that vague instructions fail in executable, memorable ways.",
+          "understanding": "Learners understand that professional solutions specify behaviour for every input class and edge case, and that precision is achieved by enumerating boundaries deliberately rather than by hoping.",
+          "why_important": "Edge-case failures discovered by customers are the most damaging kind — this discipline prevents them at design time.",
+          "terms": [
+            "boundary case",
+            "edge case",
+            "empty input",
+            "equivalence class",
+            "off-by-one error",
+            "test input",
+            "corner case"
+          ],
+          "examples": [
+            "Executing a peanut-butter-sandwich recipe literally with sealed jars and wrapped bread, exposing dozens of unstated assumptions",
+            "Enumerating boundaries for a 'free shipping over 500' rule and finding the exact-500 case undefined",
+            "Designing test inputs for an age-verification process that cover child, exactly-of-age, adult and invalid classes"
+          ],
+          "applications": [
+            "Writing acceptance criteria that a customer cannot invalidate with an awkward case",
+            "Reviewing a vendor's solution specification for undefined behaviours",
+            "Stress-testing a proposed automation with a boundary checklist before build"
+          ],
+          "exercises": [
+            "List every boundary case for five given rules and state expected behaviour for each",
+            "Rewrite three vague instructions so a literal executor succeeds, verified by execution",
+            "Exchange boundary lists with a partner and find at least one case each list missed"
+          ],
+          "prereq_concepts": "Boolean conditions from Chapter 4 and the algorithmic precision habits of module B2-M01.",
+          "outcomes": [
+            "Enumerate boundary and edge cases systematically for any stated rule",
+            "Define expected behaviour for every enumerated case",
+            "Rewrite vague instructions into executable precision",
+            "Critique a specification for undefined behaviours"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Peanut Butter Sandwich Lesson: Why Vague Instructions Fail",
+              "description": "An instructor follows written sandwich instructions with absolute literalism — jars stay closed, bread stays wrapped — until the class's instructions are proven inadequate. The lesson lands the point memorably: if precise humans fail at vague instructions, unthinking machines have no chance at all.",
+              "concepts": [
+                "Literal execution",
+                "Unstated assumptions",
+                "Executable precision"
+              ],
+              "topics": [
+                "The live sandwich experiment",
+                "Cataloguing unstated assumptions",
+                "Why machines amplify vagueness",
+                "From everyday to business instructions",
+                "Precision as empathy for the executor"
+              ],
+              "terms": [
+                "literal execution",
+                "unstated assumption",
+                "precision",
+                "executable instruction"
+              ],
+              "example": "Demo: the instructor executes learner-written sandwich instructions literally, filming the failure points for the class's assumption catalogue.",
+              "hands_on": "Learners rewrite the sandwich instructions in a second round precise enough to survive execution, then swap for a fresh literal attempt.",
+              "objective": "Learners will be able to identify unstated assumptions in instructions and rewrite them to survive literal execution.",
+              "outcome": "A two-round instruction set with a documented assumption catalogue and a witnessed second-round execution.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Boundary Thinking: Zero, One, Empty and Everything Past the Limit",
+              "description": "Bugs cluster at borders, so professionals visit borders on purpose. Learners learn the canonical probe set — none, one, two, many; minimum, exactly-at, one-past-maximum; invalid types — and apply it to real rules until listing boundaries becomes reflex.",
+              "concepts": [
+                "Canonical boundary probes",
+                "Off-by-one awareness",
+                "Defined versus undefined behaviour"
+              ],
+              "topics": [
+                "The empty and single-item cases",
+                "At the limit and one past it",
+                "Invalid and hostile inputs",
+                "Rules with unstated endpoints",
+                "Documenting behaviour for every case"
+              ],
+              "terms": [
+                "boundary case",
+                "off-by-one error",
+                "empty input",
+                "corner case"
+              ],
+              "example": "Demo: applying the probe set live to a 'carts with 10 items get a bonus' rule and revealing three undefined behaviours in ninety seconds.",
+              "hands_on": "Learners apply the canonical probe set to five real business rules, producing a boundary table with expected behaviour for every case.",
+              "objective": "Learners will be able to systematically enumerate boundary cases for a rule and specify behaviour for each.",
+              "outcome": "Five completed boundary tables covering none, one, many, at-limit, past-limit and invalid classes.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Designing Test Inputs Before Designing Solutions",
+              "description": "The module's most subversive idea: write the checks first. Learners take problem statements and produce exhaustive test-input lists with expected outputs before any solution exists. The discipline clarifies understanding and later grows into test-driven thinking.",
+              "concepts": [
+                "Test-first thinking",
+                "Expected outputs",
+                "Coverage by design"
+              ],
+              "topics": [
+                "Turning boundary tables into test lists",
+                "Writing expected outputs precisely",
+                "Grouping similar inputs into classes",
+                "What a complete list forces you to notice",
+                "Preview of testing culture in later schools"
+              ],
+              "terms": [
+                "test input",
+                "expected output",
+                "equivalence class",
+                "coverage"
+              ],
+              "example": "Demo: given 'calculate loyalty points', the class writes twelve test inputs with expected values and discovers the problem statement itself is ambiguous about returns.",
+              "hands_on": "Learners produce a complete test-input list with expected outputs for a given problem statement, then trade lists and mark any input the other missed.",
+              "objective": "Learners will be able to design a comprehensive test-input list with expected outputs from a problem statement alone.",
+              "outcome": "A reviewed test-input list covering all boundary classes with expected outputs, plus one discovered ambiguity in the statement itself.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Iterating, Comparing and Choosing Between Solutions",
+          "hours": 4.0,
+          "description": "First solutions are rarely best solutions. This chapter teaches iteration as a deliberate cycle — try, trace, critique, refine — and then comparison as an honest exercise: two algorithms for the same problem weighed for clarity, robustness and how gracefully they survive volume. Scaling intuition is built with experiments and stories, deliberately without notation or mathematics.",
+          "understanding": "Learners understand that solutions improve through explicit iteration cycles, and that choosing between alternatives requires comparing behaviour — especially at volume — rather than defending the first idea.",
+          "why_important": "FDEs constantly present options to customers; comparing alternatives honestly and simply is a career-defining skill.",
+          "terms": [
+            "iteration",
+            "refinement cycle",
+            "trade-off",
+            "scaling behaviour",
+            "brute force approach",
+            "incremental approach",
+            "solution comparison"
+          ],
+          "examples": [
+            "Improving a delivery-route plan across three iteration passes, logging the flaw addressed each time",
+            "Comparing a brute-force name search against a sorted approach on ten then one thousand records and watching the gap widen",
+            "A change log from a real project showing how each review pass hardened a solution"
+          ],
+          "applications": [
+            "Presenting build options to a customer with honest trade-off tables",
+            "Running design review cycles on a proposed automation before implementation",
+            "Choosing an approach that will survive next year's data volumes"
+          ],
+          "exercises": [
+            "Perform three documented iteration passes on your Chapter 3 model and list every fix",
+            "Compare two provided algorithms on correctness, clarity and volume behaviour, then recommend one with reasons",
+            "Estimate and defend which of three approaches wins at ten times the volume"
+          ],
+          "prereq_concepts": "The complete modelling pipeline from Chapter 3 and the boundary discipline of Chapter 5.",
+          "outcomes": [
+            "Improve a solution through deliberate iteration with a change log",
+            "Compare candidate solutions on explicit criteria",
+            "Reason about scaling behaviour qualitatively and with simple experiments",
+            "Present a reasoned recommendation between alternatives"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Iteration Cycles: Improving a Solution on Purpose",
+              "description": "Iteration is formalised as a loop: build, trace, critique against boundary cases, refine, and log the change. Learners run their own earlier models through two more cycles and witness how each pass hardens the solution. The change log is introduced as professional evidence of thinking.",
+              "concepts": [
+                "Refinement cycle",
+                "Critique criteria",
+                "Change logging"
+              ],
+              "topics": [
+                "The build-trace-critique-refine loop",
+                "Where critique ideas come from",
+                "Knowing when good is good enough",
+                "Change logs as evidence",
+                "Iteration versus thrashing"
+              ],
+              "terms": [
+                "iteration",
+                "refinement",
+                "change log",
+                "review pass"
+              ],
+              "example": "Demo: the instructor takes the class's prescription-refill model from Chapter 3 through one visible iteration pass, fixing a lost-prescription case found by a boundary probe.",
+              "hands_on": "Learners run two documented iteration cycles on their own Chapter 3 process model, recording each flaw found and fix applied.",
+              "objective": "Learners will be able to improve a solution through explicit iteration cycles with an auditable change log.",
+              "outcome": "A model improved across two logged cycles, with the change log naming flaw, trigger and fix for each entry.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Why Some Solutions Scale Better Than Others",
+              "description": "Two algorithms can both work on ten items while only one survives ten thousand. Learners feel the difference through hands-on experiments — searching shuffled decks, counting steps — and learn the vocabulary of growing effort: doubling input, doubling work, or worse. No notation is used; intuition is the goal.",
+              "concepts": [
+                "Growth of effort",
+                "Step counting",
+                "Scaling intuition"
+              ],
+              "topics": [
+                "Counting steps as a fairness measure",
+                "Doubling inputs and watching effort",
+                "Why extra work per item compounds",
+                "Everyday scaling: phone books, queues, deliveries",
+                "Choosing approaches that age well"
+              ],
+              "terms": [
+                "scaling behaviour",
+                "step count",
+                "brute force",
+                "compound growth"
+              ],
+              "example": "Demo: timed human searches for a card in decks of 10, 40 and 160 cards, comparing random flipping with sorted bisection as the deck grows.",
+              "hands_on": "Learners count steps for two approaches to the same task at three input sizes, tabulate results, and name which approach ages better and why.",
+              "objective": "Learners will be able to compare how two solutions' effort grows with input size using simple step-counting experiments.",
+              "outcome": "A step-count table at three sizes with a correct written verdict on which solution scales and why.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Choosing Between Approaches: The Trade-off Conversation",
+              "description": "The course ends where FDE work begins: presenting options. Learners frame comparisons as honest conversations about trade-offs — speed against clarity, effort against robustness — and deliver a reasoned recommendation for a realistic customer scenario using everything the school has taught.",
+              "concepts": [
+                "Trade-off framing",
+                "Criteria matrices",
+                "Recommendation craft"
+              ],
+              "topics": [
+                "Criteria beyond correctness",
+                "Weighing criteria for a context",
+                "Presenting honest options",
+                "Recommending without overclaiming",
+                "Full-circle recap of the course"
+              ],
+              "terms": [
+                "trade-off",
+                "criteria matrix",
+                "recommendation",
+                "robustness"
+              ],
+              "example": "Demo: a worked criteria matrix for 'sync invoices nightly versus in real time' scored for a stated customer and turned into a spoken recommendation.",
+              "hands_on": "Learners build a criteria matrix for two candidate solutions to a given scenario and deliver a two-minute spoken recommendation.",
+              "objective": "Learners will be able to compare solution options against explicit criteria and present a reasoned recommendation.",
+              "outcome": "A completed criteria matrix and a two-minute recommendation that names both options' costs, delivered to the group.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

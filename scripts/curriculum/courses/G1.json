@@ -1,0 +1,1080 @@
+{
+  "code": "G1",
+  "school": "G",
+  "title": "API Engineering: Design, Documentation and Consumption",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course treats APIs as formal contracts, studied from both sides of the wire. Learners design REST interfaces first with OpenAPI, document and secure them with industry tooling, and then consume third-party APIs from Python with resilience patterns. The course produces a validated specification, published documentation and a tested client library.",
+  "studies": [
+    "API-as-contract thinking and REST design principles",
+    "OpenAPI authoring, pagination design and versioning strategy",
+    "Documentation generation and client SDK code generation",
+    "API keys, OAuth 2.0 grant flows and JWT validation",
+    "Rate limits, idempotency, contract testing and deprecation",
+    "Resilient Python clients with requests, httpx, retries and caching"
+  ],
+  "why_fde": "FDE solutions almost always connect to customer and third-party systems through APIs. The ability to design, document, secure and consume those interfaces reliably is core daily work for a deployed engineer.",
+  "prerequisites": "Learners should have completed C1, E3 and F2 Backend Engineering with Python and FastAPI.",
+  "technologies": [
+    "OpenAPI 3",
+    "Swagger UI",
+    "Redoc",
+    "requests",
+    "httpx",
+    "OAuth 2.0",
+    "JWT",
+    "Spectral"
+  ],
+  "outcomes": [
+    "Learners can design REST APIs first with a validated OpenAPI specification",
+    "Learners can publish interactive documentation and generate client SDKs",
+    "Learners can implement API key, OAuth 2.0 and JWT authentication",
+    "Learners can design idempotent, rate-limit-aware interfaces",
+    "Learners can test APIs with mock servers and contract tests in CI",
+    "Learners can consume paginated APIs without losing records",
+    "Learners can build resilient Python client wrappers with retries, caching and safe secrets"
+  ],
+  "assignments": [
+    "Design-First Specification — author and validate a complete OpenAPI document for a ticket service with pagination and a versioning policy",
+    "Documentation and SDK Pack — publish interactive docs and a generated Python SDK for the specification",
+    "Resilient Client Library — build, harden and test a Python client wrapper with retries, quota awareness, caching and secret handling"
+  ],
+  "final_assessment": "A practical exam in which learners extend a small OpenAPI specification, wire contract tests into CI, and demonstrate their client library recovering from injected outages under a strict rate limit.",
+  "modules": [
+    {
+      "code": "G1-M01",
+      "title": "API Concepts and Design-First REST Development",
+      "hours": 8,
+      "description": "This module builds the API-as-contract mindset and applies it immediately in design-first REST development. Learners model resources, design URIs and error responses, and express the whole interface in a validated OpenAPI document. Pagination and versioning strategies complete a design that can survive real growth. The module's specification is reused throughout the course.",
+      "purpose": "To make learners think of every API as an explicit contract, and to give them the design-first habit of validating the contract before code is written.",
+      "concepts_skills": [
+        "API-as-contract thinking",
+        "REST resource modeling and URI design",
+        "Verbs, status codes and error body design",
+        "OpenAPI authoring in YAML",
+        "Pagination and filtering design",
+        "Versioning and deprecation policy"
+      ],
+      "why_important": "Most integration failures are contract failures, and design-first catches them at the cheapest possible moment.",
+      "prerequisites": "Learners should have completed F2 Backend Engineering with Python and FastAPI.",
+      "objectives": [
+        "Explain APIs as contracts with provider and consumer obligations",
+        "Model a domain as REST resources with clean URIs",
+        "Author and validate a complete OpenAPI document",
+        "Design paginated, filterable list endpoints",
+        "Choose and document a versioning strategy"
+      ],
+      "activities": [
+        "Whiteboard resource-modeling drill from a product brief",
+        "OpenAPI authoring lab with live validation",
+        "Mock-server walkthrough of the drafted specification",
+        "Breaking-change review workshop"
+      ],
+      "competencies": [
+        "Design-first REST workflow",
+        "OpenAPI authoring and validation",
+        "Contract review communication"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "APIs as Contracts: How Systems Promise Behavior",
+          "hours": 3.0,
+          "description": "This chapter establishes the API-as-contract mindset that anchors the whole school. Learners define APIs as published interfaces, model a small domain as REST resources, and design URIs, verbs, status codes and error bodies that keep the contract explicit. Every later topic in the school builds on this vocabulary.",
+          "understanding": "Learners understand that an API is a promise about behavior, and that resources, URIs, verbs and status codes are the words of that promise.",
+          "why_important": "Every integration an FDE touches succeeds or fails on how clearly provider and consumer agree on the contract.",
+          "terms": [
+            "API contract",
+            "resource",
+            "endpoint",
+            "idempotency",
+            "status code",
+            "error envelope"
+          ],
+          "examples": [
+            "Designing URIs for a support-ticket service",
+            "Choosing status codes for a payment endpoint",
+            "Comparing two error body formats for the same failure"
+          ],
+          "applications": [
+            "Reviewing a vendor API before committing to an integration",
+            "Drafting the interface of a new internal microservice"
+          ],
+          "exercises": [
+            "Resource-map drill from a one-paragraph product brief",
+            "Status-code quiz across twenty request scenarios",
+            "Peer review of an error envelope design"
+          ],
+          "prereq_concepts": "Familiarity with HTTP basics and backend routing from School F is expected.",
+          "outcomes": [
+            "Explain an API as a contract between provider and consumer",
+            "Model a domain as REST resources with predictable URIs",
+            "Select verbs and status codes that keep request semantics honest",
+            "Design machine-readable, actionable error responses"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What an API Really Is: Interfaces, Contracts and Consumers",
+              "description": "Learners examine what an API is: a published interface that lets one program use another program's data and behavior without seeing its internals. The lesson frames APIs as contracts with obligations for provider and consumer. It surveys where APIs appear across the modern software stack.",
+              "concepts": [
+                "API as an interface",
+                "Provider and consumer roles",
+                "Contractual obligations"
+              ],
+              "topics": [
+                "Definition and anatomy of an API",
+                "Client-server and provider-consumer roles",
+                "What a contract obliges each side to do",
+                "Public, partner and internal APIs",
+                "APIs across web services, libraries and platforms"
+              ],
+              "terms": [
+                "application programming interface",
+                "API contract",
+                "API consumer",
+                "endpoint"
+              ],
+              "example": "Demo: calling a public weather API from a browser and from Python to show that one contract serves many consumers.",
+              "hands_on": "Inspect the JSON response of a public API in a browser and in a Python script, then list the obligations the provider has fulfilled.",
+              "objective": "Learners will be able to explain what an API is and identify the obligations in an API contract.",
+              "outcome": "Learners describe a real public API in terms of provider, consumer and contract obligations.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Modeling Resources and Designing REST URIs",
+              "description": "Learners practice REST resource modeling: identifying the nouns in a domain, naming collections and items, and designing predictable URIs. The lesson shows how good URI design makes an API learnable without documentation. It contrasts resource-oriented design with action-oriented design.",
+              "concepts": [
+                "Resource modeling",
+                "Collections versus items",
+                "URI predictability"
+              ],
+              "topics": [
+                "Identifying domain resources and their relationships",
+                "Plural collections and item URIs",
+                "Nested resources and when to avoid deep nesting",
+                "Consistency and predictability in path design"
+              ],
+              "terms": [
+                "resource",
+                "collection endpoint",
+                "URI path",
+                "REST constraint"
+              ],
+              "example": "Demo: sketching the resource map for a support-ticket service, then writing the URI for one ticket's comments.",
+              "hands_on": "Take a one-paragraph product brief and produce a whiteboard resource map with at least five URIs.",
+              "objective": "Learners will be able to turn a domain description into a set of REST resources and URIs.",
+              "outcome": "Learners produce a reviewed URI table for a small service that a peer can navigate without extra explanation.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "HTTP Verbs, Status Codes and Error Response Design",
+              "description": "Learners map HTTP verbs to safe and idempotent operations and select status codes deliberately. The lesson covers error body design that machines can parse and humans can act on. It highlights the most misused codes and their consequences for consumers.",
+              "concepts": [
+                "Safe and idempotent verbs",
+                "Status code families",
+                "Error body design"
+              ],
+              "topics": [
+                "GET, POST, PUT, PATCH and DELETE semantics",
+                "The 2xx, 3xx, 4xx and 5xx families",
+                "Designing a machine-readable error format",
+                "Common mistakes: returning 200 for errors and misusing 4xx codes"
+              ],
+              "terms": [
+                "idempotent method",
+                "status code",
+                "problem details",
+                "error envelope"
+              ],
+              "example": "Demo: returning and then fixing a deliberately bad error response, a 200 with an error hidden inside, in a small FastAPI stub.",
+              "hands_on": "Classify twenty real request examples by verb, correct status code and error body shape.",
+              "objective": "Learners will be able to choose correct HTTP verbs and status codes and design consistent error responses.",
+              "outcome": "Learners write a status-code decision table and an error envelope format used in the course project.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Designing APIs First with the OpenAPI Specification",
+          "hours": 5.0,
+          "description": "This chapter puts design-first into practice with the OpenAPI Specification. Learners write and validate a complete YAML document, then grow it with pagination, filtering and a versioning strategy. The specification becomes the single source of truth for the rest of the course.",
+          "understanding": "Learners understand that an executable specification reviewed before code is the cheapest place to change an integration.",
+          "why_important": "FDEs routinely propose new endpoints to customers, and a reviewed OpenAPI document makes the proposal concrete and testable.",
+          "terms": [
+            "OpenAPI Specification",
+            "$ref",
+            "cursor pagination",
+            "breaking change",
+            "URI versioning",
+            "Spectral"
+          ],
+          "examples": [
+            "A ticket-service OpenAPI document with shared components",
+            "A cursor-paginated list endpoint with filters",
+            "A deprecation policy page for a public API"
+          ],
+          "applications": [
+            "Agreeing an interface with a customer before implementation",
+            "Handing a validated spec to another team for parallel implementation"
+          ],
+          "exercises": [
+            "Author and validate the course project specification",
+            "Convert an unbounded list endpoint to cursor pagination",
+            "Classify ten proposed changes as breaking or non-breaking"
+          ],
+          "prereq_concepts": "Resource modeling and status-code design from the previous chapter are required.",
+          "outcomes": [
+            "Write and validate a complete OpenAPI document in YAML",
+            "Design paginated and filterable list endpoints",
+            "Distinguish breaking from non-breaking changes",
+            "Document a versioning and deprecation policy"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Design-First Versus Code-First: Specifying Before Building",
+              "description": "Learners contrast designing an API before writing code with generating a spec after the fact. The lesson walks the design-first workflow: draft, review, validate, mock, then build. It shows how early review prevents expensive contract changes later.",
+              "concepts": [
+                "Design-first workflow",
+                "Specification review",
+                "Mock-driven development"
+              ],
+              "topics": [
+                "The cost of late contract changes",
+                "Steps of the design-first workflow",
+                "Reviewing a spec with stakeholders",
+                "Using a mock server to try a design before it exists"
+              ],
+              "terms": [
+                "design-first",
+                "OpenAPI specification",
+                "mock server",
+                "spec review"
+              ],
+              "example": "Demo: turning the chapter's resource map into a draft OpenAPI document and clicking through it in Swagger UI before any code exists.",
+              "hands_on": "Draft a one-page design-first plan for a delivery-tracking API and list the review questions for stakeholders.",
+              "objective": "Learners will be able to run a design-first workflow from idea to validated specification.",
+              "outcome": "Learners produce a reviewed draft specification and a mock walkthrough before any implementation.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Writing an OpenAPI Document in YAML",
+              "description": "Learners write a complete OpenAPI 3 document in YAML: info block, servers, paths, operations, request bodies and responses. The lesson introduces components and references to avoid duplication. Learners validate the document against the OpenAPI schema.",
+              "concepts": [
+                "OpenAPI document structure",
+                "Schema components",
+                "Document validation"
+              ],
+              "topics": [
+                "The info, servers and paths sections",
+                "Describing operations and parameters",
+                "$ref reuse of schemas and responses",
+                "Validating with Spectral and editor tooling"
+              ],
+              "terms": [
+                "OpenAPI",
+                "YAML",
+                "schema object",
+                "$ref"
+              ],
+              "example": "Demo: writing the paths and components sections for the ticket service in YAML and validating the file in an editor.",
+              "hands_on": "Author a working OpenAPI document for the ticket service with at least six operations and shared schemas.",
+              "objective": "Learners will be able to write and validate a complete OpenAPI 3 document in YAML.",
+              "outcome": "Learners hold a valid OpenAPI file that renders correctly in Swagger UI.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Designing Pagination, Filtering and Sorting",
+              "description": "Learners design list endpoints that stay usable as collections grow. The lesson compares offset, cursor and page-based pagination, and covers filter and sort parameters with validation. It discusses how pagination choices shape the consumer's sync logic.",
+              "concepts": [
+                "List endpoint scalability",
+                "Cursor versus offset pagination",
+                "Filter and sort parameters"
+              ],
+              "topics": [
+                "Why unbounded list responses are a defect",
+                "Offset, cursor and keyset patterns",
+                "Common query parameters and their validation",
+                "Communicating pagination metadata in responses"
+              ],
+              "terms": [
+                "cursor pagination",
+                "offset pagination",
+                "query parameter",
+                "page metadata"
+              ],
+              "example": "Demo: converting a returns-everything list endpoint into a cursor-paginated one and fetching three pages with a script.",
+              "hands_on": "Add cursor pagination, one filter and one sort parameter to the ticket service specification.",
+              "objective": "Learners will be able to design paginated, filterable list endpoints and express them in OpenAPI.",
+              "outcome": "Learners deliver a list design with documented parameters and pagination metadata.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Choosing an API Versioning Strategy",
+              "description": "Learners study why breaking changes demand versioning and compare URI, header and media-type versioning. The lesson defines breaking versus non-breaking changes precisely. It ends with a deprecation policy that keeps old clients working during migration.",
+              "concepts": [
+                "Breaking change analysis",
+                "Version placement options",
+                "Deprecation policy"
+              ],
+              "topics": [
+                "What makes a change breaking",
+                "URI path, header and media-type versioning",
+                "Additive evolution of an API",
+                "Writing a deprecation and sunset policy"
+              ],
+              "terms": [
+                "breaking change",
+                "URI versioning",
+                "deprecation",
+                "Sunset header"
+              ],
+              "example": "Demo: evolving the ticket API by renaming a field, showing the break, then replaying it as an additive change.",
+              "hands_on": "Write a one-page versioning and deprecation policy for the ticket service, including header names and timelines.",
+              "objective": "Learners will be able to classify API changes as breaking or not and select a versioning strategy.",
+              "outcome": "Learners apply their policy to a set of proposed changes and justify each accept or reject decision.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "G1-M02",
+      "title": "Documenting, Securing and Versioning Production APIs",
+      "hours": 9,
+      "description": "This module turns a good design into a supported product. Learners render interactive documentation, generate SDKs, then implement API keys, OAuth 2.0 flows and JWT validation. Rate limits, idempotency, contract testing and deprecation close the loop from launch to retirement. All artifacts attach to the course project specification.",
+      "purpose": "To equip learners with the documentation, security and lifecycle practices that make an API usable and trustworthy in production.",
+      "concepts_skills": [
+        "Spec-driven documentation with Swagger UI and Redoc",
+        "Endpoint reference writing",
+        "SDK generation from OpenAPI",
+        "API keys and bearer tokens",
+        "OAuth 2.0 grant flows and scopes",
+        "JWT structure and validation",
+        "Rate limits, idempotency and contract testing",
+        "Deprecation lifecycle management"
+      ],
+      "why_important": "Customers and partners meet the documentation and the security model first, and both decide whether the API is adopted.",
+      "prerequisites": "Learners must have completed G1-M01 and its validated OpenAPI document.",
+      "objectives": [
+        "Publish interactive, spec-driven API documentation",
+        "Implement key, OAuth 2.0 and JWT authentication correctly",
+        "Design idempotent, rate-limit-aware interfaces",
+        "Run contract tests in continuous integration",
+        "Manage a version deprecation end to end"
+      ],
+      "activities": [
+        "Documentation publishing lab from the project spec",
+        "Sandbox OAuth walkthrough with annotated diagrams",
+        "Contract test and CI wiring lab",
+        "Deprecation lifecycle role-play"
+      ],
+      "competencies": [
+        "API documentation craft",
+        "Applied API security",
+        "Contract testing discipline"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Producing API Documentation Developers Can Trust",
+          "hours": 3.0,
+          "description": "This chapter turns the specification into documentation assets: interactive reference sites, complete endpoint entries and generated SDKs. Learners practise the writing skills that make documentation trustworthy and learn how generation keeps docs from drifting. The documentation ships with the course project.",
+          "understanding": "Learners understand that documentation is generated from the contract, not written beside it, and that examples decide whether developers trust it.",
+          "why_important": "An FDE's API is judged by its documentation long before anyone reads the code.",
+          "terms": [
+            "Swagger UI",
+            "Redoc",
+            "SDK generation",
+            "response example",
+            "error catalog",
+            "documentation drift"
+          ],
+          "examples": [
+            "Interactive docs served from the project specification",
+            "A rewritten endpoint reference entry",
+            "A generated Python SDK review"
+          ],
+          "applications": [
+            "Publishing reference docs for an internal service",
+            "Evaluating a vendor SDK before committing to an integration"
+          ],
+          "exercises": [
+            "Render and publish the project documentation",
+            "Reference-writing drill with a peer usability test",
+            "Generate, use and critique a Python SDK"
+          ],
+          "prereq_concepts": "A validated OpenAPI document from the first module is required.",
+          "outcomes": [
+            "Render and publish spec-driven interactive documentation",
+            "Write endpoint references with complete examples",
+            "Generate and evaluate client SDKs from a specification",
+            "Identify and fix documentation drift"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Rendering Live Documentation from an OpenAPI Document",
+              "description": "Learners render their existing OpenAPI document into interactive documentation with Swagger UI and Redoc. The lesson covers what each tool renders well and how to publish docs alongside the spec. Learners try requests directly from the documentation page.",
+              "concepts": [
+                "Spec-driven documentation",
+                "Interactive reference sites",
+                "Documentation publishing"
+              ],
+              "topics": [
+                "Swagger UI features and layout",
+                "Redoc for reference-style documentation",
+                "Serving docs from a repository or static host",
+                "Trying requests from the docs page"
+              ],
+              "terms": [
+                "Swagger UI",
+                "Redoc",
+                "spec-driven docs",
+                "Try it out"
+              ],
+              "example": "Demo: serving the ticket-service spec with Swagger UI and sending a test request from the rendered page.",
+              "hands_on": "Publish an interactive documentation page for the course project spec and file an issue for one gap you find.",
+              "objective": "Learners will be able to render, evaluate and publish spec-driven API documentation.",
+              "outcome": "Learners ship a live documentation page generated from the validated specification.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing Endpoint References: Parameters, Schemas and Examples",
+              "description": "Learners write reference entries that make an endpoint usable without support: parameter tables, schema descriptions and realistic examples. The lesson covers response examples, error catalogs and common bad habits. Learners rewrite a weak reference into a strong one.",
+              "concepts": [
+                "Reference completeness",
+                "Schema documentation",
+                "Realistic examples"
+              ],
+              "topics": [
+                "Documenting parameters, headers and bodies",
+                "Describing schemas field by field",
+                "Response and error examples that match reality",
+                "Audience-aware tone and structure"
+              ],
+              "terms": [
+                "parameter table",
+                "schema description",
+                "response example",
+                "error catalog"
+              ],
+              "example": "Demo: rewriting a one-line endpoint description into a full reference with examples for a 200 and a 409 response.",
+              "hands_on": "Complete reference entries for three endpoints of the project spec, each with request and response examples.",
+              "objective": "Learners will be able to write endpoint references complete enough for a stranger to integrate without help.",
+              "outcome": "Learners' reference entries pass a can-you-integrate-from-this-alone peer test.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Generating Client SDKs from an OpenAPI Specification",
+              "description": "Learners generate a Python client SDK from their OpenAPI document and inspect the generated code. The lesson shows how generators map schemas to classes and where generated code needs hand-tuning. Trade-offs of generated versus hand-written clients are discussed.",
+              "concepts": [
+                "Code generation",
+                "SDK ergonomics",
+                "Generated client limitations"
+              ],
+              "topics": [
+                "Running an OpenAPI generator for Python",
+                "How schemas and operations map to code",
+                "Customizing generation templates and naming",
+                "When to hand-write a client instead"
+              ],
+              "terms": [
+                "SDK generation",
+                "OpenAPI generator",
+                "typed client",
+                "generator template"
+              ],
+              "example": "Demo: generating a Python SDK for the ticket service and calling one endpoint through the generated class.",
+              "hands_on": "Generate an SDK, call two endpoints with it, and record two defects or awkward names to fix in the spec.",
+              "objective": "Learners will be able to generate, evaluate and use a client SDK from a specification.",
+              "outcome": "Learners deliver a working generated SDK plus a list of spec improvements found through generation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "API Security Essentials: Keys, OAuth 2.0 and JWT",
+          "hours": 3.5,
+          "description": "This chapter gives the security vocabulary every API professional needs: keys, OAuth 2.0 flows, scopes and JWTs. Learners implement the patterns from both provider and consumer perspectives and learn the failure modes of each. The focus is practical intuition rather than cryptographic depth.",
+          "understanding": "Learners understand what each authentication mechanism is for and what breaks when it is misused.",
+          "why_important": "Authentication mistakes between a customer's systems and a deployed solution are a top source of security incidents.",
+          "terms": [
+            "API key",
+            "OAuth 2.0",
+            "authorization code",
+            "scope",
+            "JWT",
+            "audience claim"
+          ],
+          "examples": [
+            "Acting out the authorization code flow with PKCE",
+            "Decoding and validating a real access token",
+            "A key leak demonstrated via query strings and logs"
+          ],
+          "applications": [
+            "Authenticating an FDE solution against a customer's SaaS tools",
+            "Reviewing a vendor's OAuth security documentation"
+          ],
+          "exercises": [
+            "Complete a sandbox OAuth flow and annotate it",
+            "Write and test a JWT validation function",
+            "Produce a key hygiene checklist for a small project"
+          ],
+          "prereq_concepts": "HTTP headers and status codes from the first module are required.",
+          "outcomes": [
+            "Authenticate API calls with keys and bearer tokens safely",
+            "Explain and complete OAuth 2.0 grant flows",
+            "Decode and validate JWTs with correct claim checks",
+            "Choose the right mechanism for a given trust scenario"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Authenticating with API Keys and Bearer Tokens",
+              "description": "Learners implement the simplest production authentication: API keys in headers and short-lived bearer tokens. The lesson covers safe transmission, key rotation and least privilege. Common key-handling mistakes and their consequences are examined.",
+              "concepts": [
+                "API key authentication",
+                "Bearer tokens",
+                "Key hygiene"
+              ],
+              "topics": [
+                "Passing keys in headers, never in URLs",
+                "Key rotation and scoping",
+                "Least-privilege key design",
+                "Why tokens in query strings leak"
+              ],
+              "terms": [
+                "API key",
+                "bearer token",
+                "key rotation",
+                "Authorization header"
+              ],
+              "example": "Demo: calling a demo API with a key in a header, then showing the same key leaking from a server access log when placed in a query string.",
+              "hands_on": "Issue two scoped demo keys and write a checklist for storing, using and rotating them safely.",
+              "objective": "Learners will be able to use and manage API keys and bearer tokens securely.",
+              "outcome": "Learners demonstrate safe key transmission and explain their rotation and scoping choices.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "OAuth 2.0 Grant Flows and Scopes in Plain Language",
+              "description": "Learners build an intuition for OAuth 2.0 by acting out its roles and grants. The lesson covers authorization code with PKCE, client credentials and refresh tokens, plus scopes as delegated permissions. Learners read real vendor OAuth documentation and predict the steps.",
+              "concepts": [
+                "Delegated authorization",
+                "Grant types",
+                "Scopes as permissions"
+              ],
+              "topics": [
+                "Resource owner, client and authorization server roles",
+                "Authorization code flow with PKCE",
+                "Client credentials for machine-to-machine access",
+                "Refresh tokens and scope design"
+              ],
+              "terms": [
+                "OAuth 2.0",
+                "authorization code",
+                "PKCE",
+                "refresh token"
+              ],
+              "example": "Demo: running the authorization code flow against a sandbox provider and capturing each redirect, code and token exchange as a sequence.",
+              "hands_on": "Draw the authorization code flow for a chosen vendor on paper, then follow the vendor docs to complete it in a notebook.",
+              "objective": "Learners will be able to explain OAuth grant flows and select the right one for a scenario.",
+              "outcome": "Learners complete a sandbox OAuth flow and annotate every step of their diagram.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Anatomy of a JWT: Claims, Signatures and Validation",
+              "description": "Learners decode a JWT, identify its header, payload and signature, and list the claims they rely on. The lesson covers signature validation, expiry and audience checks. Classic JWT mistakes, including trusting unsigned tokens, are demonstrated and fixed.",
+              "concepts": [
+                "Token structure",
+                "Signature validation",
+                "Claim verification"
+              ],
+              "topics": [
+                "Decoding and reading JWT segments",
+                "The iss, sub, aud, exp and iat claims",
+                "Verifying signatures against the right keys",
+                "Pitfalls: unsigned tokens, missing expiry, wrong audience"
+              ],
+              "terms": [
+                "JWT",
+                "claim",
+                "signature",
+                "audience"
+              ],
+              "example": "Demo: decoding a real access token on jwt.io, then rejecting a tampered token with a validation function.",
+              "hands_on": "Write a Python function that validates a token's signature, expiry and audience and refuses everything else.",
+              "objective": "Learners will be able to decode, validate and reject JWTs on explicit criteria.",
+              "outcome": "Learners' validator accepts genuine tokens and refuses tampered, expired or wrong-audience tokens.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Hardening APIs: Rate Limits, Idempotency and Deprecation",
+          "hours": 2.5,
+          "description": "This chapter covers the operational side of the contract: living with rate limits, making retries safe, proving behaviour with contract tests and retiring versions cleanly. Learners wire contract tests into CI and practise a full deprecation cycle. These are the habits that keep an API trustworthy after launch.",
+          "understanding": "Learners understand that a production API is judged by how gracefully it behaves under load, retries and change.",
+          "why_important": "Hardening and deprecation discipline is what separates a demo from a supported enterprise interface.",
+          "terms": [
+            "idempotency key",
+            "rate limit",
+            "contract test",
+            "mock server",
+            "Sunset header",
+            "deprecation"
+          ],
+          "examples": [
+            "A safe-retry demonstration with idempotency keys",
+            "A failing CI run on contract drift",
+            "A deprecation notice with Sunset headers"
+          ],
+          "applications": [
+            "Adding quota-aware behaviour to a deployed client",
+            "Retiring a legacy endpoint without customer downtime"
+          ],
+          "exercises": [
+            "Compute safe request pacing under a published quota",
+            "Wire contract tests into CI and inject drift",
+            "Draft a deprecation notice and migration guide"
+          ],
+          "prereq_concepts": "The OpenAPI specification and status-code knowledge from earlier modules are required.",
+          "outcomes": [
+            "Design idempotent writes and quota-aware clients",
+            "Run contract tests in CI and interpret drift failures",
+            "Execute a complete deprecation lifecycle"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Rate Limits, Quotas and Idempotency Keys",
+              "description": "Learners read rate-limit headers, plan for quota exhaustion and design idempotent write operations. The lesson shows how idempotency keys make retries safe on payment-style endpoints. Learners compute safe client behaviour under a published limit.",
+              "concepts": [
+                "Rate-limit semantics",
+                "Quota management",
+                "Idempotent writes"
+              ],
+              "topics": [
+                "Limit headers and 429 responses",
+                "Client and server quota strategies",
+                "Idempotency keys for POST retries",
+                "Designing safe retries for at-least-once delivery"
+              ],
+              "terms": [
+                "rate limit",
+                "quota",
+                "idempotency key",
+                "429 response"
+              ],
+              "example": "Demo: sending the same idempotent POST three times and observing only one order created, then repeating without the key.",
+              "hands_on": "Instrument a client to read limit headers and compute the next safe request time for a given quota.",
+              "objective": "Learners will be able to design rate-limit-aware clients and idempotent write endpoints.",
+              "outcome": "Learners demonstrate a retried write that creates exactly one resource.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Testing APIs with Mock Servers and Contract Tests",
+              "description": "Learners test an API before and after it is built, using mock servers generated from the spec and contract tests against the implementation. The lesson covers example-based tests, schema validation and drift detection. Learners run contract tests in CI.",
+              "concepts": [
+                "Mock-based testing",
+                "Contract verification",
+                "CI integration"
+              ],
+              "topics": [
+                "Spinning up a mock server from OpenAPI examples",
+                "Contract tests that verify spec against implementation",
+                "Schema validation of responses",
+                "Failing builds on contract drift"
+              ],
+              "terms": [
+                "mock server",
+                "contract test",
+                "schema validation",
+                "contract drift"
+              ],
+              "example": "Demo: running contract tests against a FastAPI build of the ticket service and watching one fail on an undocumented field change.",
+              "hands_on": "Add a contract test suite to the course project and run it in a simple CI pipeline.",
+              "objective": "Learners will be able to test APIs with mocks and contract tests wired into CI.",
+              "outcome": "Learners' CI run shows green contract tests and a red run on an injected drift.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Sunsetting Old Versions Without Breaking Clients",
+              "description": "Learners execute a deprecation end to end: announcing, marking, monitoring and finally removing an old API version. The lesson covers Sunset headers, usage dashboards and migration guides. Responsibilities toward existing client teams are discussed briefly.",
+              "concepts": [
+                "Deprecation lifecycle",
+                "Usage monitoring",
+                "Migration communication"
+              ],
+              "topics": [
+                "The deprecation and sunset announcement pattern",
+                "Sunset and Deprecation headers",
+                "Monitoring old-version usage before removal",
+                "Writing a migration guide"
+              ],
+              "terms": [
+                "deprecation",
+                "Sunset header",
+                "migration guide",
+                "version pinning"
+              ],
+              "example": "Demo: marking v1 endpoints deprecated in the spec and Swagger docs, with a Sunset date and a migration link.",
+              "hands_on": "Draft a deprecation notice and migration guide for one endpoint of the course project.",
+              "objective": "Learners will be able to run a deprecation lifecycle that keeps consumers informed.",
+              "outcome": "Learners publish a deprecation notice with dates, headers and a migration path.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "G1-M03",
+      "title": "Consuming Third-Party APIs Reliably from Python",
+      "hours": 8,
+      "description": "This module moves to the consumer side of the contract: calling third-party APIs from Python reliably. Learners build clients with requests and httpx, implement authentication and pagination, and harden them with timeouts, retries, backoff, rate-limit handling, caching and safe secrets. The module ends with a packaged, tested resilient client library.",
+      "purpose": "To give learners a repeatable pattern for building API clients that survive slow, throttled and unreliable services.",
+      "concepts_skills": [
+        "requests and httpx usage",
+        "Client-side authentication flows and token refresh",
+        "Robust pagination consumption",
+        "Timeouts, retries and exponential backoff",
+        "Rate-limit-aware clients",
+        "Response caching and secret management",
+        "Client library packaging and testing"
+      ],
+      "why_important": "Much of an FDE's code is client code against systems they do not control, so resilience patterns are daily tools.",
+      "prerequisites": "Learners must have completed G1-M02 and be comfortable with Python functions and exceptions from School C.",
+      "objectives": [
+        "Build structured API clients with requests and httpx",
+        "Implement authentication, token refresh and pagination",
+        "Apply timeout, retry and backoff policies",
+        "Respect rate limits and cache responses appropriately",
+        "Package a tested resilient client library"
+      ],
+      "activities": [
+        "Client-building lab against a sandbox API",
+        "Failure-injection exercises with flaky mocks",
+        "Quota-aware bulk fetch challenge",
+        "Final library packaging and peer review"
+      ],
+      "competencies": [
+        "Reliable API consumption",
+        "Resilience engineering patterns",
+        "Client library craft"
+      ],
+      "chapters": [
+        {
+          "n": 6,
+          "title": "Calling Web APIs from Python with requests and httpx",
+          "hours": 3.5,
+          "description": "This chapter moves learners to the consumer side of the contract. They build a Python client with requests and httpx, add authentication and token refresh, and consume paginated collections without data loss. Streaming and asynchronous patterns complete the everyday client toolkit.",
+          "understanding": "Learners understand the consumer's obligations under the contract and how everyday Python code meets them.",
+          "why_important": "FDEs write client code against customer and third-party APIs every week, and reliability starts here.",
+          "terms": [
+            "requests",
+            "httpx",
+            "raise_for_status",
+            "pagination cursor",
+            "token refresh",
+            "streaming response"
+          ],
+          "examples": [
+            "A five-line public API client",
+            "A token-refreshing notebook session",
+            "A generator that pages through a sandbox API"
+          ],
+          "applications": [
+            "Fetching customer data for an analysis script",
+            "Bulk-downloading records for a migration"
+          ],
+          "exercises": [
+            "Build a client module with explicit error handling",
+            "Add token refresh to the client",
+            "Write and test a paginating generator"
+          ],
+          "prereq_concepts": "Python functions, dictionaries and exception handling from School C are assumed.",
+          "outcomes": [
+            "Make structured HTTP calls with requests and httpx",
+            "Implement authenticated, token-refreshing clients",
+            "Consume paginated endpoints without data loss",
+            "Apply streaming and async patterns where justified"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Making HTTP Requests in Python: GET, POST and JSON Bodies",
+              "description": "Learners call real APIs with the requests library: building URLs, sending headers and bodies, and parsing JSON responses. The lesson covers response inspection, raising on failure and structuring calls as small functions. A tiny client for a public API is built.",
+              "concepts": [
+                "HTTP calls in Python",
+                "JSON encoding",
+                "Response handling"
+              ],
+              "topics": [
+                "requests.get and requests.post patterns",
+                "Params, headers and JSON bodies",
+                "Status codes, .json() and raise_for_status",
+                "Structuring calls as reusable functions"
+              ],
+              "terms": [
+                "requests",
+                "response object",
+                "raise_for_status",
+                "JSON body"
+              ],
+              "example": "Demo: building a five-line client for a public API that fetches, checks and parses one resource.",
+              "hands_on": "Write a small client module with a get and a post function against a sandbox API, handling at least one error path.",
+              "objective": "Learners will be able to make and structure HTTP calls to JSON APIs in Python.",
+              "outcome": "Learners' client module returns parsed data or a clear exception, never a silent failure.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Implementing Client-Side Authentication Flows",
+              "description": "Learners add authentication to their Python clients: static keys, bearer tokens and a full authorization-code flow. The lesson covers token refresh in a client and choosing the right grant for a script versus an app. Token handling mistakes are reviewed.",
+              "concepts": [
+                "Client authentication",
+                "Token refresh",
+                "Grant selection"
+              ],
+              "topics": [
+                "Passing keys and bearer tokens from configuration",
+                "Refreshing expired access tokens",
+                "Machine-to-machine client credentials",
+                "Avoiding hard-coded secrets"
+              ],
+              "terms": [
+                "access token",
+                "refresh token",
+                "client credentials",
+                "Authorization header"
+              ],
+              "example": "Demo: a notebook client that refreshes an expired token once and replays the original request automatically.",
+              "hands_on": "Extend the course client with token refresh and a configuration-driven key loader.",
+              "objective": "Learners will be able to implement authenticated, token-refreshing API clients.",
+              "outcome": "Learners' client survives token expiry without user intervention.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Paginating Through Large Collections in Client Code",
+              "description": "Learners consume paginated endpoints robustly, handling offset and cursor styles without missing records. The lesson covers detecting pagination style, loop termination and accumulating results safely. Memory and politeness trade-offs are considered.",
+              "concepts": [
+                "Pagination styles",
+                "Loop termination",
+                "Result accumulation"
+              ],
+              "topics": [
+                "Reading pagination metadata from responses",
+                "Offset loops and cursor loops",
+                "Stopping conditions and edge cases",
+                "Rate-aware fetching between pages"
+              ],
+              "terms": [
+                "cursor",
+                "next page token",
+                "offset",
+                "accumulation"
+              ],
+              "example": "Demo: fetching every open ticket from a paginated sandbox API with a generator function.",
+              "hands_on": "Write a paginating generator with tests proving it stops at the last page and collects every record.",
+              "objective": "Learners will be able to consume offset and cursor pagination without dropping or duplicating records.",
+              "outcome": "Learners' generator passes tests on empty, single-page and multi-page collections.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Streaming and Asynchronous Calls with httpx",
+              "description": "Learners switch to httpx for streaming large responses and issuing many requests concurrently. The lesson shows when async genuinely helps and when simple sync code wins. Reading a large download in chunks is demonstrated.",
+              "concepts": [
+                "Streaming responses",
+                "Async concurrency",
+                "Client selection"
+              ],
+              "topics": [
+                "httpx Client basics and requests compatibility",
+                "Streaming a large payload in chunks",
+                "Async request fan-out with asyncio",
+                "Choosing sync versus async honestly"
+              ],
+              "terms": [
+                "httpx",
+                "streaming response",
+                "asyncio",
+                "fan-out"
+              ],
+              "example": "Demo: fetching a multi-megabyte file with streaming and comparing memory use against a plain request.",
+              "hands_on": "Convert two client functions to httpx, one streaming and one async, and record when each helps.",
+              "objective": "Learners will be able to use httpx for streaming and concurrent API calls where justified.",
+              "outcome": "Learners explain and demonstrate the case where async fan-out beats sequential fetching.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Building a Resilient API Client Wrapper",
+          "hours": 4.5,
+          "description": "This chapter hardens the client into a library that survives the real network. Timeouts, retries with backoff, quota awareness, caching and clean secret handling are assembled into one tested package. The result is the course's flagship deliverable and a template for future FDE work.",
+          "understanding": "Learners understand that resilience is a set of explicit, testable policies rather than an afterthought.",
+          "why_important": "Customer environments are slow, throttled and flaky, and the client wrapper is where professionalism shows.",
+          "terms": [
+            "exponential backoff",
+            "jitter",
+            "Retry-After",
+            "cache key",
+            "exception hierarchy",
+            "mock transport"
+          ],
+          "examples": [
+            "Retry recovery against a flaky sandbox",
+            "A quota-aware bulk job",
+            "A packaged client library with fixtures"
+          ],
+          "applications": [
+            "Hardening an integration script before customer deployment",
+            "Reusing one client library across several FDE projects"
+          ],
+          "exercises": [
+            "Implement and test a retry decorator",
+            "Complete a quota-aware bulk fetch",
+            "Ship the tested client library"
+          ],
+          "prereq_concepts": "The Python client functions from the previous chapter are required.",
+          "outcomes": [
+            "Implement timeout, retry and backoff policies",
+            "Build quota-aware, cache-friendly clients",
+            "Store secrets outside the codebase",
+            "Package and test a reusable client library"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Timeouts, Retries and Exponential Backoff",
+              "description": "Learners make their clients fail fast and recover gracefully. The lesson sets explicit timeouts, classifies retryable errors and implements exponential backoff with jitter. Retry storms and their blast radius are demonstrated.",
+              "concepts": [
+                "Timeout policy",
+                "Retry classification",
+                "Backoff with jitter"
+              ],
+              "topics": [
+                "Connect versus read timeouts",
+                "Which status codes and errors are retryable",
+                "Exponential backoff and jitter formulas",
+                "Retry budgets and maximum attempts"
+              ],
+              "terms": [
+                "timeout",
+                "exponential backoff",
+                "jitter",
+                "retry storm"
+              ],
+              "example": "Demo: pointing the client at a flaky sandbox endpoint and watching retries succeed with backoff and jitter.",
+              "hands_on": "Implement a retry decorator with configurable attempts, backoff and jitter, then test it against a failing mock.",
+              "objective": "Learners will be able to implement timeout and retry policies that recover without overload.",
+              "outcome": "Learners' wrapper survives an injected outage and recovers without a retry storm.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Respecting Rate Limits and Handling 429 Responses",
+              "description": "Learners build quota-aware clients that read limit headers, back off on 429 and pace themselves proactively. The lesson covers Retry-After interpretation and fair-use behaviour. A throttled client is tested against a limited endpoint.",
+              "concepts": [
+                "Quota awareness",
+                "Reactive backoff",
+                "Proactive pacing"
+              ],
+              "topics": [
+                "Reading rate limit headers",
+                "Honouring Retry-After",
+                "Client-side pacing and request queues",
+                "Behaviour under sustained 429 responses"
+              ],
+              "terms": [
+                "429 response",
+                "Retry-After",
+                "rate limit header",
+                "throttling"
+              ],
+              "example": "Demo: running a loop against a sandbox endpoint that returns 429 after ten calls and watching the client slow down cleanly.",
+              "hands_on": "Add quota awareness to the wrapper so it never trips the sandbox limit while finishing its job.",
+              "objective": "Learners will be able to build clients that respect published rate limits.",
+              "outcome": "Learners' client completes a bulk job under a strict limit with zero 429 errors.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Caching Responses and Storing Secrets Securely",
+              "description": "Learners cut redundant traffic with response caching and keep credentials out of code with environment variables and secret files. The lesson covers cache keys, expiry and invalidation basics. Secrets handling covers ignore rules, env files and secret managers.",
+              "concepts": [
+                "Response caching",
+                "Cache invalidation",
+                "Secret management"
+              ],
+              "topics": [
+                "When caching an API response is safe",
+                "Cache keys, TTLs and explicit invalidation",
+                "Environment variables and env files",
+                "Secret managers and what never to commit"
+              ],
+              "terms": [
+                "cache key",
+                "TTL",
+                "environment variable",
+                "secret manager"
+              ],
+              "example": "Demo: caching a slow endpoint's response so a repeated call returns instantly, and moving a hard-coded key into the environment.",
+              "hands_on": "Add a TTL cache to two wrapper methods and move all credentials to environment variables with a checked example file.",
+              "objective": "Learners will be able to add safe caching and store secrets outside the codebase.",
+              "outcome": "Learners' repository contains no secrets and cached calls measurably reduce request counts.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Assembling and Testing a Resilient Client Library",
+              "description": "Learners assemble every pattern into one documented, tested client library. The lesson covers module layout, error classes, logging and a small test suite with mocked transport. The library is published as the course deliverable.",
+              "concepts": [
+                "Library structure",
+                "Custom exceptions",
+                "Test doubles"
+              ],
+              "topics": [
+                "Organizing client modules and public interfaces",
+                "Designing exception hierarchies for API failures",
+                "Testing with mocked responses and recorded fixtures",
+                "Writing a README for consumers"
+              ],
+              "terms": [
+                "client library",
+                "exception hierarchy",
+                "mock transport",
+                "fixture"
+              ],
+              "example": "Demo: assembling the final wrapper library and running its test suite, where every failure mode has a test.",
+              "hands_on": "Finish the resilient client library with tests, a README and a demo script exercising one happy path and one outage recovery.",
+              "objective": "Learners will be able to package a resilient API client as a tested, documented library.",
+              "outcome": "Learners deliver a library whose tests pass and whose README lets a peer start using it in ten minutes.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

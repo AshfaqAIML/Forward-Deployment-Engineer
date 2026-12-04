@@ -1,0 +1,1155 @@
+{
+  "code": "J2",
+  "school": "J",
+  "title": "Prompt Engineering, Structured Outputs and LLM Application Patterns",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course develops the craft that turns a model into a dependable application component. Learners practise prompt anatomy, few-shot examples and reasoning scaffolds, then iterate and version prompts like code. The reliability thread forces machine-usable JSON validated against schemas, with retries and repair when generation misbehaves. A patterns module assembles production-ready solutions for summarisation, extraction, classification, translation and multi-turn chat, closing with guardrails and evaluation practice.",
+  "studies": [
+    "Prompt anatomy, few-shot examples and chain-of-thought scaffolds",
+    "System prompts, delimiters and prompt injection defence",
+    "Iterative prompt design with version control and regression checks",
+    "JSON mode, schemas and Pydantic validation for structured outputs",
+    "Retries, repair loops and constrained generation",
+    "Application patterns: summarisation, extraction, classification, translation and chat"
+  ],
+  "why_fde": "Customers buy outcomes, and prompts are where outcomes are specified. An FDE who can iterate prompts methodically and guarantee machine-usable outputs can promise behaviour in a statement of work that a prompt-tinkerer cannot.",
+  "prerequisites": "Learners should have completed J1 and be comfortable calling LLM APIs from Python. Pydantic experience from F2 is assumed.",
+  "technologies": [
+    "OpenAI-compatible LLM APIs",
+    "Ollama",
+    "Pydantic",
+    "Python json and re",
+    "pytest",
+    "Git",
+    "Jinja2 prompt templates",
+    "structured output APIs"
+  ],
+  "outcomes": [
+    "Learners can decompose a task into a well-structured prompt with curated examples.",
+    "Learners can iterate and version prompts with documented regression checks.",
+    "Learners can obtain schema-validated JSON from a generative model reliably.",
+    "Learners can implement retry and repair strategies for failed generations.",
+    "Learners can apply guardrails against prompt injection and invalid input.",
+    "Learners can build and evaluate standard LLM application patterns."
+  ],
+  "assignments": [
+    "Prompt Library Under Version Control — evolve three prompts through documented iterations with saved before-and-after outputs.",
+    "Extraction Service — build a document-to-JSON pipeline with Pydantic validation, retries and repair, delivering a measured success rate.",
+    "Support Assistant Prototype — assemble a multi-turn assistant with guardrails, history management and a small evaluation set."
+  ],
+  "final_assessment": "A practical assessment in which learners harden a deliberately fragile LLM feature: they must achieve schema-valid output on a held-out set, document their prompt iterations, and defend their reliability and guardrail choices.",
+  "modules": [
+    {
+      "code": "J2-M01",
+      "title": "Prompt Engineering Principles and Iteration",
+      "hours": 8,
+      "description": "This module treats prompting as an engineering discipline rather than folklore. Learners study prompt anatomy, contrast zero-shot and few-shot approaches, and apply reasoning scaffolds where they measurably help. Role design, delimiters and version-controlled iteration follow, with prompt injection awareness threaded through the construction practice.",
+      "purpose": "Establish repeatable habits for designing, testing and maintaining prompts so that quality improvements survive team handover and change.",
+      "concepts_skills": [
+        "Prompt anatomy: instruction, context, input, output contract",
+        "Zero-shot and few-shot prompting",
+        "Chain-of-thought reasoning scaffolds",
+        "System prompts and role design",
+        "Delimiters and instruction-data separation",
+        "Iterative prompt design",
+        "Prompt versioning and regression checks",
+        "Prompt injection awareness"
+      ],
+      "why_important": "Prompts are executable specifications for model behaviour, and unversioned, untested prompts are the most common source of regressions in LLM products.",
+      "prerequisites": "Learners need request construction and parameter effects from module J1-M02.",
+      "objectives": [
+        "Structure prompts with instruction, context, input and output contract",
+        "Select and construct few-shot examples that change model behaviour",
+        "Apply reasoning scaffolds where they help and account for their costs",
+        "Iterate prompts with disciplined diagnosis and version control",
+        "Recognise and mitigate prompt injection risks"
+      ],
+      "activities": [
+        "Prompt rewrite laboratory on deliberately weak prompts",
+        "Few-shot example curation exercise from noisy data",
+        "Injection red-team session against a sample assistant",
+        "Versioned prompt iteration sprint with peer review"
+      ],
+      "competencies": [
+        "Can write clear, structured prompts for common business tasks",
+        "Can diagnose prompt failures systematically",
+        "Can manage prompts in version control with regression checks",
+        "Can identify injection risks in a proposed design"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Prompt Anatomy, Few-Shot Examples and Reasoning Scaffolds",
+          "hours": 4.0,
+          "description": "This chapter builds the working vocabulary of prompting. Learners decompose prompts into instruction, context, input and output contract, then study zero-shot, few-shot and chain-of-thought approaches as distinct tools. System prompts and role design are treated as first-class engineering decisions rather than decoration.",
+          "understanding": "Learners understand the parts of a prompt and which technique to reach for when a task fails, using reasoning scaffolds deliberately rather than by habit.",
+          "why_important": "Most prompt failures are structural, and structure is teachable; technique choice grounded in anatomy beats prompt magic.",
+          "terms": [
+            "instruction",
+            "context",
+            "output contract",
+            "zero-shot",
+            "few-shot",
+            "chain-of-thought",
+            "system prompt"
+          ],
+          "examples": [
+            "Rewriting a rambling single-paragraph prompt into a structured four-part prompt",
+            "Adding two examples to a failing classifier prompt and measuring the improvement",
+            "Splitting a hard multi-step question into a reasoned, checked answer"
+          ],
+          "applications": [
+            "Building a reusable prompt template for a support-email classifier",
+            "Deciding where reasoning scaffolds justify their extra output tokens"
+          ],
+          "exercises": [
+            "Prompt dissection: label the four parts in five real prompts",
+            "Few-shot curation: select examples for a noisy product-category task",
+            "Technique selection quiz with justification for six scenarios"
+          ],
+          "prereq_concepts": "API request structure and generation parameters from module J1-M02.",
+          "outcomes": [
+            "Decompose any prompt into its four working parts",
+            "Build few-shot prompts with well-chosen examples",
+            "Apply and cost chain-of-thought scaffolds deliberately",
+            "Design system prompts with explicit rules and scope"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Anatomy of a Prompt: Instruction, Context, Input and Output Contract",
+              "description": "A prompt is a small program with four named parts. Learners label instruction, context, input data and output contract on real examples, then rebuild a tangled prompt into the same structure. The vocabulary becomes the shared language for the rest of the course.",
+              "concepts": [
+                "prompt decomposition",
+                "instruction writing",
+                "output contracts"
+              ],
+              "topics": [
+                "the four prompt parts",
+                "writing imperative instructions",
+                "supplying task context",
+                "specifying the output contract",
+                "diagnosing which part is missing"
+              ],
+              "terms": [
+                "instruction",
+                "context",
+                "output contract"
+              ],
+              "example": "Demo: refactor a fifty-word rambling prompt into a labelled four-part prompt and compare the two outputs.",
+              "hands_on": "Dissect three production-style prompts, label the parts, and rebuild the weakest one.",
+              "objective": "Learners will be able to structure a prompt into instruction, context, input and output contract.",
+              "outcome": "Learners routinely write four-part prompts instead of single-paragraph instructions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Zero-Shot versus Few-Shot Prompting: Teaching the Model by Example",
+              "description": "Examples are the strongest lever after the instruction itself. Learners compare zero-shot and few-shot behaviour, curate example sets from noisy data, and learn when examples stop helping. Format consistency between examples receives special attention.",
+              "concepts": [
+                "example-based conditioning",
+                "example curation",
+                "format consistency"
+              ],
+              "topics": [
+                "what few-shot examples change",
+                "choosing diverse, representative examples",
+                "keeping example formats identical",
+                "when few-shot hurts and wastes tokens"
+              ],
+              "terms": [
+                "zero-shot",
+                "few-shot",
+                "example"
+              ],
+              "example": "Demo: measure a classifier prompt at zero, two and five examples and plot the error rate each time.",
+              "hands_on": "Curate three examples for a messy categorisation task and test whether they beat zero-shot.",
+              "objective": "Learners will be able to construct few-shot prompts with well-chosen, consistent examples.",
+              "outcome": "Learners improve a weak task prompt measurably using curated examples.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Chain-of-Thought Prompting: Reasoning Steps Before the Answer",
+              "description": "Some tasks improve when the model reasons before answering. Learners trigger step-by-step reasoning, weigh the accuracy gains against token cost and latency, and keep reasoning out of user-visible output where required. The lesson ends with when not to use the technique.",
+              "concepts": [
+                "reasoning scaffolds",
+                "accuracy versus cost",
+                "separating reasoning from the answer"
+              ],
+              "topics": [
+                "eliciting reasoning steps",
+                "verifying step quality",
+                "token and latency cost of reasoning",
+                "separating the reasoning channel from the answer channel"
+              ],
+              "terms": [
+                "chain-of-thought",
+                "reasoning step",
+                "answer channel"
+              ],
+              "example": "Demo: solve multi-step arithmetic and routing problems with and without a reasoning scaffold and compare accuracy.",
+              "hands_on": "Add a reasoning scaffold to a failing multi-step prompt and record the accuracy, cost and latency deltas.",
+              "objective": "Learners will be able to apply reasoning scaffolds deliberately and account for their costs.",
+              "outcome": "Learners decide with evidence whether a task benefits from chain-of-thought prompting.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Writing System Prompts: Persona, Rules and Scope Boundaries",
+              "description": "The system prompt is where an application's constitution lives. Learners write system prompts with persona, operating rules, refusal behaviour and topic boundaries, then test the boundaries adversarially. Consistency between stated rules and observed behaviour is the success criterion.",
+              "concepts": [
+                "persona design",
+                "operating rules",
+                "scope and refusal boundaries"
+              ],
+              "topics": [
+                "persona and tone specification",
+                "positive and negative instructions",
+                "topic and scope boundaries",
+                "testing rules with adversarial probes"
+              ],
+              "terms": [
+                "system prompt",
+                "persona",
+                "scope boundary"
+              ],
+              "example": "Demo: probe a support-assistant system prompt with off-topic and rule-breaking requests and record the outcomes.",
+              "hands_on": "Write a system prompt with at least five explicit rules and design three probes that try to break each.",
+              "objective": "Learners will be able to design system prompts that hold their boundaries under probing.",
+              "outcome": "Learners ship a system prompt that survives an adversarial probe session with violations logged and fixed.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Iterating, Versioning and Defending Prompts",
+          "hours": 4.0,
+          "description": "Prompts change constantly, and unmanaged change is how working products regress. This chapter teaches the iteration loop of draft, test, diagnose and refine, then puts prompts under version control with regression checks. It closes with prompt injection: how untrusted input hijacks instructions and how delimiters, structure and validation reduce the blast radius.",
+          "understanding": "Learners understand prompts as versioned assets under change control, and can build prompts that face untrusted input with defences designed in.",
+          "why_important": "Customer-facing prompts face adversarial users, and every prompt edit is a deployment that needs a rollback path.",
+          "terms": [
+            "iteration loop",
+            "regression check",
+            "prompt versioning",
+            "prompt injection",
+            "delimiter",
+            "untrusted input"
+          ],
+          "examples": [
+            "Diagnosing a prompt regression with a saved before-and-after output set",
+            "Wrapping user-submitted text in clear delimiters with instructions outside",
+            "Red-team attempt to override a system prompt through a support ticket"
+          ],
+          "applications": [
+            "Maintaining a prompt library across a multi-person project",
+            "Defending a public-facing assistant against hostile input"
+          ],
+          "exercises": [
+            "Iteration sprint: improve a weak prompt through three documented cycles",
+            "Version control exercise with a rollback after a regression",
+            "Injection attack and defence lab on a sample application"
+          ],
+          "prereq_concepts": "Prompt anatomy and system prompt design from chapter one.",
+          "outcomes": [
+            "Run a disciplined prompt iteration cycle with notes",
+            "Version prompts and detect regressions before release",
+            "Separate instructions from data with delimiters and structure",
+            "Recognise and mitigate prompt injection attacks"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Delimiters and Data Separation: Wrapping Variable Content Safely",
+              "description": "Whenever user or document text enters a prompt, instructions and data must be visibly separate. Learners choose delimiters unlikely to appear in content, wrap variable text, and instruct the model to treat wrapped content as data. The practice underpins both reliability and injection defence.",
+              "concepts": [
+                "instruction-data separation",
+                "delimiter choice",
+                "variable content handling"
+              ],
+              "topics": [
+                "why inline data causes failures",
+                "choosing robust delimiters",
+                "parameterised templates and escaping",
+                "instructing the model about wrapped content"
+              ],
+              "terms": [
+                "delimiter",
+                "untrusted input",
+                "template"
+              ],
+              "example": "Demo: inject a document containing instruction-like sentences and show a delimiter-wrapped version surviving it.",
+              "hands_on": "Convert a string-concatenated prompt into a parameterised template with explicit delimiters.",
+              "objective": "Learners will be able to separate instructions from variable data in prompt construction.",
+              "outcome": "Learners build prompts where data cannot silently masquerade as instructions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "The Prompt Iteration Loop: Draft, Test, Diagnose, Refine",
+              "description": "Prompt improvement is a loop, not inspiration. Learners draft against a small fixed test set, diagnose failures into categories, and refine one variable at a time. Keeping a change log and comparing against saved outputs turns guesswork into method.",
+              "concepts": [
+                "fixed test sets",
+                "failure categorisation",
+                "single-variable refinement"
+              ],
+              "topics": [
+                "building a small prompt test set",
+                "failure categories and their fixes",
+                "changing one thing at a time",
+                "recording iterations in a change log"
+              ],
+              "terms": [
+                "test set",
+                "failure category",
+                "change log"
+              ],
+              "example": "Demo: run three documented iterations on a summarisation prompt and show the error count falling each cycle.",
+              "hands_on": "Iterate a failing extraction prompt through three cycles with a written diagnosis after each.",
+              "objective": "Learners will be able to run a disciplined iteration loop with recorded evidence.",
+              "outcome": "Learners improve a prompt through logged iterations rather than untracked tweaking.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Versioning Prompts Like Code: Change Tracking and Regression Checks",
+              "description": "Prompts belong in the repository next to the code that runs them. Learners store prompts as versioned files, tag outputs to prompt versions, and run a saved test set before promoting a change. Rollback becomes a checkout instead of an archaeology exercise.",
+              "concepts": [
+                "prompt files in version control",
+                "output tagging",
+                "regression suites"
+              ],
+              "topics": [
+                "storing prompts as files rather than literals",
+                "meaningful commit messages for prompt edits",
+                "replaying saved test sets on change",
+                "linking outputs to prompt versions in logs"
+              ],
+              "terms": [
+                "version control",
+                "regression check",
+                "rollback"
+              ],
+              "example": "Demo: introduce a deliberate prompt regression, catch it with the saved test set, and roll back cleanly in Git.",
+              "hands_on": "Place a prompt library under Git with a test script and demonstrate catching a regression before release.",
+              "objective": "Learners will be able to manage prompts in version control with regression checks.",
+              "outcome": "Learners promote prompt changes only when the saved test set still passes.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Prompt Injection Attacks: How Untrusted Input Hijacks Instructions",
+              "description": "Prompt injection is the defining security risk of LLM applications. Learners study direct and indirect injection, attempt attacks against a sample assistant, and apply layered defences. The lesson sets realistic expectations: mitigation, not elimination.",
+              "concepts": [
+                "direct and indirect injection",
+                "attack surfaces",
+                "layered defence"
+              ],
+              "topics": [
+                "how injected instructions override prompts",
+                "indirect injection through documents",
+                "defence layers: delimiters, validation, output checks, least privilege",
+                "testing with an attack checklist"
+              ],
+              "terms": [
+                "prompt injection",
+                "indirect injection",
+                "least privilege"
+              ],
+              "example": "Demo: attempt three injection payloads against a support bot and observe which defence layer stops each.",
+              "hands_on": "Red-team a sample assistant with five crafted inputs, then harden it and re-run the attacks.",
+              "objective": "Learners will be able to recognise, demonstrate and mitigate prompt injection risks.",
+              "outcome": "Learners harden a prompt-based feature against a standard injection checklist.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "J2-M02",
+      "title": "Structured Outputs, Parsing and Response Reliability",
+      "hours": 8,
+      "description": "Generative text is for humans; software needs structure it can trust. This module makes models emit JSON, enforces it with schemas, and validates every response with Pydantic. Learners then engineer reliability around the residual failures: retries with backoff, repair loops that feed validation errors back to the model, and constrained generation options. The module closes by connecting schemas to the function calling covered in School L.",
+      "purpose": "Make model output a reliable interface between the LLM and the rest of the application, with every failure path owned and measured.",
+      "concepts_skills": [
+        "JSON mode and structured output options",
+        "Schema design for extraction and classification",
+        "Pydantic validation of model responses",
+        "Parse failure handling and repair loops",
+        "Retry strategies with exponential backoff",
+        "Constrained generation",
+        "Function calling bridge"
+      ],
+      "why_important": "Downstream code cannot tolerate a probability of a missing field; structured outputs and validation are what make LLM features part of real systems.",
+      "prerequisites": "Learners need prompt construction from J2-M01 and Pydantic familiarity from F2.",
+      "objectives": [
+        "Enable and use JSON mode on OpenAI-compatible endpoints",
+        "Design schemas that models can follow reliably",
+        "Validate responses with Pydantic and handle failures explicitly",
+        "Implement retry, backoff and repair strategies",
+        "Explain how schemas relate to function calling"
+      ],
+      "activities": [
+        "Schema design clinic on real documents",
+        "Repair loop laboratory with injected malformed outputs",
+        "Reliability measurement lab over one hundred generations",
+        "Bridge discussion connecting schemas to tool definitions"
+      ],
+      "competencies": [
+        "Can guarantee machine-usable model output for a given task",
+        "Can measure and report structured-output reliability",
+        "Can design repair loops that converge",
+        "Can hand a clean schema interface to downstream developers"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Structured Outputs: JSON Mode and Schema Design",
+          "hours": 3.0,
+          "description": "This chapter makes the model speak JSON. Learners examine why free-form output breaks parsers, enable JSON mode and schema enforcement on OpenAI-compatible endpoints, and design schemas that both the model and downstream code can live with. Schema design is treated as interface design for a probabilistic supplier.",
+          "understanding": "Learners understand the difference between asking politely for JSON and enforcing it, and can design a schema that raises success rates before any repair logic runs.",
+          "why_important": "The schema is the contract between model and application, and good contracts remove whole classes of failure.",
+          "terms": [
+            "JSON mode",
+            "structured output",
+            "schema",
+            "strict schema",
+            "field",
+            "type coercion"
+          ],
+          "examples": [
+            "Turning a prose extraction request into a strict JSON schema",
+            "Comparing success rates with and without schema enforcement",
+            "Iterating a schema after watching the model misfill one field"
+          ],
+          "applications": [
+            "Extracting structured data from invoices for a downstream database",
+            "Producing normalised API responses from free-text notes"
+          ],
+          "exercises": [
+            "Schema design worksheet from three sample documents",
+            "Enforcement comparison: count parse failures with and without JSON mode",
+            "Field-naming critique of a deliberately awkward schema"
+          ],
+          "prereq_concepts": "Prompt anatomy and output contracts from module J2-M01.",
+          "outcomes": [
+            "Diagnose why raw text output breaks downstream code",
+            "Enable JSON mode and schema enforcement on a compatible endpoint",
+            "Design extraction schemas with model-friendly field names and types"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Raw Model Text Breaks Downstream Code",
+              "description": "Free-form answers arrive with prose, markdown and mood. Learners watch a naive parser fail on real outputs, catalogue the failure patterns, and state the reliability requirement precisely. The lesson motivates everything that follows in the module.",
+              "concepts": [
+                "parser fragility",
+                "output variance",
+                "reliability requirements"
+              ],
+              "topics": [
+                "what parsers actually receive",
+                "cataloguing format drift",
+                "stating a machine-interface requirement",
+                "why politeness in prompts is not enough"
+              ],
+              "terms": [
+                "parser",
+                "format drift",
+                "machine-usable output"
+              ],
+              "example": "Demo: feed ten generations into a naive JSON parser and record each distinct way it fails.",
+              "hands_on": "Write a failure catalogue for one prompt across ten runs, then state the required output guarantee.",
+              "objective": "Learners will be able to identify and specify reliability problems in raw model output.",
+              "outcome": "Learners articulate a precise output contract requirement before writing prompts for it.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "JSON Mode and Schema Enforcement in OpenAI-Compatible APIs",
+              "description": "Providers offer structured output options that constrain generation itself. Learners enable JSON mode, attach a schema where supported, and compare enforcement across endpoints including local models. The lesson distinguishes guarantees from suggestions in provider documentation.",
+              "concepts": [
+                "JSON mode",
+                "schema enforcement",
+                "provider differences"
+              ],
+              "topics": [
+                "enabling JSON output formats",
+                "supplying JSON schemas to the request",
+                "what enforcement does and does not promise",
+                "support differences across providers and local models"
+              ],
+              "terms": [
+                "JSON mode",
+                "structured output",
+                "strict enforcement"
+              ],
+              "example": "Demo: run the same extraction with and without schema enforcement and count parse failures in each batch.",
+              "hands_on": "Attach a schema to a request on both a hosted endpoint and a local Ollama model and compare behaviour.",
+              "objective": "Learners will be able to enable and configure structured output options on OpenAI-compatible APIs.",
+              "outcome": "Learners achieve clean parses on a fixed test set using enforcement options.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Designing Output Schemas for Extraction and Classification Tasks",
+              "description": "Schemas are interfaces, and interfaces can be model-friendly or hostile. Learners design flat, clearly named schemas first, then add nesting only when needed, with optional fields used sparingly. Each design decision is tested against real generations.",
+              "concepts": [
+                "schema ergonomics",
+                "field naming and typing",
+                "optional versus required fields"
+              ],
+              "topics": [
+                "flat schemas first",
+                "model-friendly field names",
+                "enums for closed label sets",
+                "optional fields and partial extraction",
+                "schema iteration from observed failures"
+              ],
+              "terms": [
+                "schema",
+                "enum",
+                "required field"
+              ],
+              "example": "Demo: watch a badly named schema fail, rename two fields, and measure the immediate success-rate change.",
+              "hands_on": "Design an extraction schema from sample documents and iterate it once against live generations.",
+              "objective": "Learners will be able to design schemas that models complete accurately.",
+              "outcome": "Learners produce schemas whose fields fill correctly without repair logic.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Validation and Repair with Pydantic",
+          "hours": 2.5,
+          "description": "Enforcement is necessary but not sufficient, so every response must be validated before use. This chapter defines typed models with Pydantic, parses model output into them, and handles the failures that remain. Nested schemas handle realistic extractions, and a repair loop feeds validation errors back to the model itself.",
+          "understanding": "Learners understand validation as the boundary that makes model output safe to consume, and can close the loop by letting the model correct its own mistakes.",
+          "why_important": "A single unvalidated field can crash a production pipeline overnight, and repair loops convert silent failures into recoverable ones.",
+          "terms": [
+            "Pydantic model",
+            "validation error",
+            "type coercion",
+            "nested model",
+            "repair loop",
+            "error feedback"
+          ],
+          "examples": [
+            "Validating an extraction response against a typed model in one call",
+            "Feeding a Pydantic error message back to the model and getting a corrected response",
+            "Shaping a nested invoice schema with line items"
+          ],
+          "applications": [
+            "Guarding a database insert with a validation layer",
+            "Self-correcting document extraction in a high-volume pipeline"
+          ],
+          "exercises": [
+            "Define models for three schema designs and catch planted type errors",
+            "Repair loop build: reach ninety-five percent valid output on a fixed set",
+            "Nested schema challenge from a multi-section document"
+          ],
+          "prereq_concepts": "Schema design from chapter three; Pydantic basics from F2.",
+          "outcomes": [
+            "Define typed output models with Pydantic",
+            "Validate and reject malformed model responses",
+            "Build nested schemas for realistic documents",
+            "Implement a repair loop using validation feedback"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Validating LLM Responses with Pydantic Models",
+              "description": "Validation turns hope into a checkable guarantee. Learners define Pydantic models matching their schemas, parse responses into them, and handle validation errors explicitly rather than letting exceptions escape. Every downstream consumer now receives a typed, checked object.",
+              "concepts": [
+                "typed output models",
+                "validation at the boundary",
+                "explicit error handling"
+              ],
+              "topics": [
+                "defining models with field types",
+                "parsing raw completions into models",
+                "reading validation errors",
+                "fail fast versus default values"
+              ],
+              "terms": [
+                "Pydantic model",
+                "validation error",
+                "type coercion"
+              ],
+              "example": "Demo: pass a valid and a subtly invalid response through the same model and show the caught error details.",
+              "hands_on": "Define a model for the invoice schema and validate ten real generations, logging every failure reason.",
+              "objective": "Learners will be able to validate model responses with Pydantic models before use.",
+              "outcome": "Learners never pass raw model text into downstream code without validation.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Nested Schemas and Lists: Shaping Complex Extractions",
+              "description": "Real documents contain repeated sections and hierarchies. Learners model lists of line items and nested objects, control collection sizes, and decide between one large extraction and several focused ones. The lesson ends with a rule for when complexity stops paying.",
+              "concepts": [
+                "nested models",
+                "collections in schemas",
+                "splitting large extractions"
+              ],
+              "topics": [
+                "lists of child objects",
+                "constraining collection length",
+                "one prompt versus staged extraction",
+                "when nested schemas stop being worth it"
+              ],
+              "terms": [
+                "nested model",
+                "line item",
+                "staged extraction"
+              ],
+              "example": "Demo: extract header and line items from an invoice into a nested model and print the typed object tree.",
+              "hands_on": "Convert a flat schema into a nested one for a multi-section document and test the extraction quality.",
+              "objective": "Learners will be able to design and validate nested schemas for complex documents.",
+              "outcome": "Learners extract hierarchical documents into typed nested structures.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Repairing Malformed Output with Validation Feedback",
+              "description": "When validation fails, the error message is a repair instruction. Learners append the validator's complaint to a follow-up request and measure how often the model fixes itself. One repair attempt usually proves cheaper than a full retry.",
+              "concepts": [
+                "error feedback loops",
+                "self-correction",
+                "bounded repair attempts"
+              ],
+              "topics": [
+                "constructing a repair prompt with the error",
+                "counting repair round trips",
+                "stopping conditions for repair",
+                "logging repair rates"
+              ],
+              "terms": [
+                "repair loop",
+                "validation feedback",
+                "bounded retry"
+              ],
+              "example": "Demo: capture a validation failure, send the error text back to the model, and receive a corrected valid response.",
+              "hands_on": "Add a one-shot repair step to a validation pipeline and report the lift in valid output rate.",
+              "objective": "Learners will be able to implement a bounded repair loop around validation failures.",
+              "outcome": "Learners measurably increase the valid-output rate with a single repair attempt.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Reliability Engineering: Retries, Constraints and the Function Calling Bridge",
+          "hours": 2.5,
+          "description": "Even validated pipelines meet network errors, refusals and rare malformed generations. This chapter adds retry policies with exponential backoff, explores constrained generation options such as enums and grammars, and measures end-to-end reliability honestly. A closing bridge shows how the same schemas become tool definitions for the agent systems in School L.",
+          "understanding": "Learners understand reliability as a designed property with measured rates, and see how their schema skills transfer directly to function calling.",
+          "why_important": "A pipeline that works ninety-five percent of the time is a support ticket factory; reliability engineering is what makes the difference shippable.",
+          "terms": [
+            "retry policy",
+            "exponential backoff",
+            "jitter",
+            "constrained generation",
+            "grammar",
+            "function calling"
+          ],
+          "examples": [
+            "Adding backoff retries around a flaky endpoint and measuring recovery",
+            "Forcing a classification to one of five enum values with constrained generation",
+            "Turning an extraction schema into a tool definition for School L"
+          ],
+          "applications": [
+            "Hardening a nightly extraction job against transient provider errors",
+            "Preparing a schema for use by an agent in the next school"
+          ],
+          "exercises": [
+            "Retry policy design for stated error and latency budgets",
+            "Reliability measurement across two hundred generations with a written report",
+            "Schema-to-tool-definition conversion exercise"
+          ],
+          "prereq_concepts": "Validation and repair from chapter four; request handling from J1-M02.",
+          "outcomes": [
+            "Implement retry policies with exponential backoff and jitter",
+            "Apply constrained generation where providers support it",
+            "Measure and report end-to-end reliability",
+            "Convert schemas into function calling tool definitions"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Retry and Reprompt Strategies with Exponential Backoff",
+              "description": "Transient failures need patient, structured retries. Learners implement exponential backoff with jitter, distinguish retryable from permanent errors, and cap attempts with a clear fallback. Reprompts are treated as a separate strategy from transport retries.",
+              "concepts": [
+                "retryable versus permanent errors",
+                "backoff with jitter",
+                "fallbacks and caps"
+              ],
+              "topics": [
+                "classifying API errors",
+                "backoff schedules and jitter",
+                "reprompting after refusals",
+                "first-level circuit-breaker thinking"
+              ],
+              "terms": [
+                "exponential backoff",
+                "jitter",
+                "retry budget"
+              ],
+              "example": "Demo: wrap a rate-limited endpoint in a retrying client and log each wait before eventual success.",
+              "hands_on": "Add a configurable retry policy to an existing client and test it against an artificially failing endpoint.",
+              "objective": "Learners will be able to implement and configure robust retry behaviour for LLM calls.",
+              "outcome": "Learners survive a simulated flaky endpoint without losing requests or sleeping naively.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Constrained Generation: Enum Choices and Grammar Restrictions",
+              "description": "Sometimes the only acceptable output is one of five labels. Learners use enum constraints and grammar-based generation where providers or local runtimes support them, and fall back to prompt-and-validate otherwise. The lesson maps support across hosted and local options.",
+              "concepts": [
+                "enum constraints",
+                "grammar-restricted generation",
+                "portable fallbacks"
+              ],
+              "topics": [
+                "constraining output to closed sets",
+                "grammar and regular-expression constraints",
+                "provider and runtime support differences",
+                "prompt-plus-validation as a portable fallback"
+              ],
+              "terms": [
+                "enum",
+                "grammar constraint",
+                "constrained decoding"
+              ],
+              "example": "Demo: force a ticket classifier to emit only one of five enum values and verify zero out-of-set responses.",
+              "hands_on": "Implement constrained classification on a local Ollama model and compare violation rates with the unconstrained version.",
+              "objective": "Learners will be able to constrain generation to acceptable outputs where tooling allows.",
+              "outcome": "Learners eliminate out-of-set responses for a closed classification task.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "From Structured Schemas to Function Calling: The Bridge to Agents",
+              "description": "The schemas learners now write are the same objects agents use as tools. This short bridge lesson previews how function calling passes schemas to models and routes structured responses back to code, readying learners for School L. No agent design is covered here.",
+              "concepts": [
+                "tool definitions",
+                "schema reuse",
+                "routing structured responses"
+              ],
+              "topics": [
+                "how schemas become tool definitions",
+                "how the model emits a call instead of prose",
+                "what School L adds on top",
+                "skills that transfer directly"
+              ],
+              "terms": [
+                "function calling",
+                "tool definition",
+                "agent"
+              ],
+              "example": "Demo: register the extraction schema as a tool on an OpenAI-compatible endpoint and inspect the structured call it returns.",
+              "hands_on": "Convert one existing schema into a tool definition and record what changes in the model's response shape.",
+              "objective": "Learners will be able to convert schemas into function calling tool definitions.",
+              "outcome": "Learners arrive in School L with tool-ready schemas and vocabulary.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "J2-M03",
+      "title": "LLM Application Patterns and Production Prompting",
+      "hours": 9,
+      "description": "This module assembles the course into working applications. Learners implement the core text patterns of summarisation, extraction, classification and translation with the right controls for each. A conversational chapter covers history management, session state and guardrails, culminating in a multi-turn assistant prototype. The final chapter combines prompts with deterministic code, evaluates quality with explicit methods, and studies a case where a demo became a shipped feature.",
+      "purpose": "Move from reliable calls to shipped patterns, applying prompting, structure and evaluation together in application-shaped work.",
+      "why_important": "Customers recognise these patterns by name and expect an FDE to implement them quickly, with cost and quality under control.",
+      "prerequisites": "Learners need prompting from J2-M01 and structured outputs from J2-M02.",
+      "concepts_skills": [
+        "Summarisation, extraction, classification and translation patterns",
+        "Conversation history and session state",
+        "Guardrails for input and output",
+        "Prompt-code division of responsibility",
+        "Prompt and output evaluation",
+        "Production case study analysis"
+      ],
+      "objectives": [
+        "Implement the four core text patterns with task-appropriate controls",
+        "Manage conversation history and session state in a multi-turn application",
+        "Apply guardrails on input and output with fallbacks",
+        "Divide work between prompts and deterministic code",
+        "Evaluate output quality with explicit rubrics and small test sets"
+      ],
+      "activities": [
+        "Pattern implementation sprint across four task types",
+        "Assistant prototype build with guardrails",
+        "Evaluation clinic with a golden set",
+        "Case study debrief and architecture review"
+      ],
+      "competencies": [
+        "Can select and implement the right pattern for a stated need",
+        "Can keep an assistant inside scope, budget and guardrails",
+        "Can quantify output quality for a stakeholder",
+        "Can design the prompt-code boundary deliberately"
+      ],
+      "chapters": [
+        {
+          "n": 6,
+          "title": "Core Text Workload Patterns: Summarise, Extract, Classify, Translate",
+          "hours": 3.0,
+          "description": "Four patterns cover a large share of production LLM workloads. Learners implement summarisation with length, audience and fidelity controls; extraction into schemas; classification with confidence handling; and translation with tone and terminology consistency. Each pattern gets a reusable template and a known failure mode.",
+          "understanding": "Learners understand what each pattern needs in prompt structure, parameters and validation, and can implement any of them to a working standard quickly.",
+          "why_important": "These are the named features customers request first, and each has different cost and reliability characteristics.",
+          "terms": [
+            "summarisation",
+            "extraction",
+            "classification",
+            "translation",
+            "register",
+            "fidelity",
+            "confidence"
+          ],
+          "examples": [
+            "Executive and engineering summaries of the same incident report",
+            "Ticket triage classifier with a confidence-based escalation path",
+            "Terminology-consistent translation of product copy with a glossary"
+          ],
+          "applications": [
+            "Meeting-notes summariser for a sales team",
+            "Support ticket routing classifier feeding an operations dashboard",
+            "Multilingual product description pipeline"
+          ],
+          "exercises": [
+            "Pattern implementation lab with all four patterns in one session",
+            "Failure-mode spotting: collect one bad output per pattern and diagnose it",
+            "Cost comparison of the same task done by two different patterns"
+          ],
+          "prereq_concepts": "Prompting from J2-M01 and structured outputs from J2-M02.",
+          "outcomes": [
+            "Implement summarisation with explicit length and audience controls",
+            "Implement schema-based extraction for document data",
+            "Implement classification with enum constraints and escalation",
+            "Implement translation with tone and glossary controls"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Summarisation Patterns: Length, Audience and Fidelity Controls",
+              "description": "A summary is a specification, not a shrink button. Learners control length, target audience, format and what must never be omitted, then measure fidelity against the source. The lesson covers chunked summarisation for long documents.",
+              "concepts": [
+                "length and audience control",
+                "fidelity checking",
+                "chunked summarisation"
+              ],
+              "topics": [
+                "prompt controls for length and format",
+                "audience-specific rewriting",
+                "fidelity spot checks",
+                "map-reduce style summarisation of long texts"
+              ],
+              "terms": [
+                "fidelity",
+                "chunking",
+                "executive summary"
+              ],
+              "example": "Demo: generate a two-sentence executive summary and a technical summary from the same incident report and compare detail levels.",
+              "hands_on": "Summarise a long document in stages and verify that every named decision survives into the final summary.",
+              "objective": "Learners will be able to build summarisation prompts with explicit controls and checks.",
+              "outcome": "Learners deliver summaries that meet a stated length, audience and fidelity specification.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Extraction and Classification Patterns: Fields, Labels and Confidence",
+              "description": "These patterns turn unstructured text into rows. Learners extract typed fields into schemas, classify into closed label sets, and handle low-confidence cases with escalation instead of guessing. The two patterns share machinery but differ in guardrail design.",
+              "concepts": [
+                "typed field extraction",
+                "closed-set classification",
+                "confidence and escalation"
+              ],
+              "topics": [
+                "extraction prompt structure with schemas",
+                "classification with enum constraints",
+                "confidence signals and when to trust them",
+                "escalation to a human queue"
+              ],
+              "terms": [
+                "field extraction",
+                "label set",
+                "escalation"
+              ],
+              "example": "Demo: classify twenty support tickets into five categories and route the two least confident to a human queue.",
+              "hands_on": "Build a small extraction-plus-classification pipeline and measure accuracy against a labelled sample.",
+              "objective": "Learners will be able to implement extraction and classification with escalation paths.",
+              "outcome": "Learners produce a working text-to-rows pipeline with a defensible accuracy figure.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Translation and Rewriting Patterns: Tone, Register and Consistency",
+              "description": "Translation and rewriting change voice as well as language. Learners specify tone and register, inject glossaries for terminology consistency, and keep one voice across many pieces of content. The lesson also rewrites for audience and length as a sibling pattern.",
+              "concepts": [
+                "tone and register specification",
+                "glossary enforcement",
+                "voice consistency"
+              ],
+              "topics": [
+                "tone and register controls",
+                "glossaries and do-not-translate lists",
+                "batch consistency across content",
+                "rewriting for a different audience"
+              ],
+              "terms": [
+                "register",
+                "glossary",
+                "do-not-translate list"
+              ],
+              "example": "Demo: translate product copy with and without a glossary and show terminology drifting in the unglossed version.",
+              "hands_on": "Produce five translated paragraphs with a shared glossary and verify the terminology is identical across all five.",
+              "objective": "Learners will be able to implement translation and rewriting with consistency controls.",
+              "outcome": "Learners deliver batched rewrites that keep a consistent voice and vocabulary.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Conversational Patterns: History, State and Guardrails",
+          "hours": 3.0,
+          "description": "Chat applications carry state, and state carries surprises. This chapter covers windowing and trimming strategies for conversation history, persistent session state, and guardrails on both input and output. It ends with a multi-turn support assistant prototype that combines all of the course's skills in one small program.",
+          "understanding": "Learners understand how conversation state grows, how to trim it without losing the thread, and how guardrails wrap an LLM in a usable product boundary.",
+          "why_important": "Assistants are the default customer-facing LLM product, and history growth, cost and unsafe answers are where they fail in production.",
+          "terms": [
+            "conversation window",
+            "trimming",
+            "session state",
+            "guardrail",
+            "refusal",
+            "fallback"
+          ],
+          "examples": [
+            "Trimming a fifteen-turn conversation to a budget and showing what survives",
+            "Refusing an out-of-scope question politely and offering an alternative",
+            "Fallback behaviour when chat output fails validation"
+          ],
+          "applications": [
+            "Internal helpdesk assistant with topic boundaries",
+            "Customer-facing chat with a human handoff path"
+          ],
+          "exercises": [
+            "History management lab with a long scripted conversation",
+            "Guardrail design for a stated policy and attack list",
+            "Assistant prototype build against a short brief"
+          ],
+          "prereq_concepts": "Context window management from J1-M02 and prompting from J2-M01.",
+          "outcomes": [
+            "Manage history growth with windowing and trimming",
+            "Persist and use session state across turns",
+            "Apply input and output guardrails with fallbacks",
+            "Assemble a multi-turn assistant prototype"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Managing Conversation History: Windows, Trimming and Session State",
+              "description": "Every turn costs tokens, and old turns lose relevance. Learners implement sliding windows, keep system prompts outside the window, and preserve key facts through trimming. Session state beyond raw history is modelled explicitly.",
+              "concepts": [
+                "sliding windows",
+                "preserving system prompts and key facts",
+                "explicit session state"
+              ],
+              "topics": [
+                "why history grows into a cost problem",
+                "window sizes and trimming triggers",
+                "what must never be trimmed",
+                "storing user facts separately from raw turns"
+              ],
+              "terms": [
+                "conversation window",
+                "trimming",
+                "session state"
+              ],
+              "example": "Demo: run a fifteen-turn conversation with a token-logged window and show the trim preserving the user's stated name.",
+              "hands_on": "Implement a trimming policy that keeps a rolling window while pinning the system prompt and one user fact.",
+              "objective": "Learners will be able to manage conversation history growth deliberately.",
+              "outcome": "Learners run long conversations within budget without losing essential context.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Input and Output Guardrails: Validation, Refusals and Fallbacks",
+              "description": "Guardrails decide what enters the model and what leaves the product. Learners pre-check inputs, enforce topic and format rules, and define graceful refusals and fallbacks for when generation fails validation. Each guardrail names the failure mode it owns.",
+              "concepts": [
+                "input pre-checks",
+                "output validation gates",
+                "graceful refusal and fallback"
+              ],
+              "topics": [
+                "input length and format checks",
+                "topic boundaries and refusal phrasing",
+                "output validation gates",
+                "fallback content and human handoff"
+              ],
+              "terms": [
+                "guardrail",
+                "refusal",
+                "fallback"
+              ],
+              "example": "Demo: submit off-topic, oversized and malformed inputs to an assistant and show each guardrail responding in order.",
+              "hands_on": "Design a guardrail chain for a stated policy and attack it with ten crafted inputs.",
+              "objective": "Learners will be able to design layered guardrails around an LLM feature.",
+              "outcome": "Learners ship an assistant that fails safely and politely at its boundaries.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Building a Multi-Turn Support Assistant Prototype",
+              "description": "The module's capstone lesson assembles everything into a working assistant: system prompt, history management, guardrails and a validated final output. Learners build against a short brief and test with a scripted conversation. The prototype becomes a course deliverable.",
+              "concepts": [
+                "pattern integration",
+                "brief-driven construction",
+                "scripted testing"
+              ],
+              "topics": [
+                "assembling prompt, state and guardrails",
+                "working from a product brief",
+                "scripted conversation testing",
+                "handover notes for the prototype"
+              ],
+              "terms": [
+                "prototype",
+                "product brief",
+                "scripted test"
+              ],
+              "example": "Demo: run the finished prototype against a five-turn scripted support conversation with two guardrail-triggering turns.",
+              "hands_on": "Build the assistant to the brief, then exchange scripted test conversations with a partner and fix what breaks.",
+              "objective": "Learners will be able to assemble a complete multi-turn assistant from the course's components.",
+              "outcome": "Learners demonstrate an assistant that survives a partner's adversarial scripted conversation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Production Prompting: Code Integration, Evaluation and Case Study",
+          "hours": 3.0,
+          "description": "The closing chapter turns prompts into shipped software. Learners divide responsibility between deterministic code and model calls, using templates and small chained steps instead of giant prompts. They then evaluate quality with rubrics, spot checks and small golden sets, and finish with a case study that follows a real demo's path to production.",
+          "understanding": "Learners understand where code should replace the model, how to measure output quality honestly, and what separates a demo from a maintained production feature.",
+          "why_important": "The last ten percent of an LLM project is where FDEs earn trust: measured quality, controlled cost and a documented path from demo to deployment.",
+          "terms": [
+            "prompt template",
+            "chaining",
+            "division of responsibility",
+            "golden set",
+            "rubric",
+            "regression"
+          ],
+          "examples": [
+            "Replacing a fragile all-in-one prompt with a three-step code-coordinated chain",
+            "Building a twenty-item golden set and scoring a prompt change against it",
+            "Case study walkthrough of a summarisation feature from pilot to production"
+          ],
+          "applications": [
+            "Shipping an internal tool with a quality dashboard",
+            "Writing the evaluation section of a customer report",
+            "Deciding which parts of a pipeline stay deterministic"
+          ],
+          "exercises": [
+            "Refactor an oversized prompt into a chained code-orchestrated flow",
+            "Evaluation design for a stated feature and quality bar",
+            "Case study debrief write-up with lessons for the capstone"
+          ],
+          "prereq_concepts": "All prior modules of this course.",
+          "outcomes": [
+            "Divide a task between deterministic code and model calls deliberately",
+            "Chain prompts with templates in maintainable code",
+            "Evaluate output quality with rubrics and golden sets",
+            "Extract transferable lessons from a production case study"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Combining Prompts with Code: Templates, Chaining and Deterministic Steps",
+              "description": "Not everything belongs in the prompt. Learners identify steps better done in code, parameterise prompts with templates, and chain focused model calls into a flow. The result is cheaper, testable and easier to maintain than one giant prompt.",
+              "concepts": [
+                "prompt-code division of labour",
+                "template rendering",
+                "step chaining"
+              ],
+              "topics": [
+                "what code does better than the model",
+                "rendering prompts with templates",
+                "chaining focused calls",
+                "testing chains with stubs"
+              ],
+              "terms": [
+                "prompt template",
+                "chaining",
+                "deterministic step"
+              ],
+              "example": "Demo: split a monolithic document-to-report prompt into three code-coordinated steps and compare cost and reliability.",
+              "hands_on": "Refactor a provided oversized prompt into a chained flow with at least one deterministic step.",
+              "objective": "Learners will be able to divide work between code and prompts and chain the pieces.",
+              "outcome": "Learners deliver a chained implementation that is cheaper and more testable than the monolith.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Evaluating Prompt Quality: Rubrics, Spot Checks and Small Test Sets",
+              "description": "Quality claims need evidence. Learners build small golden sets, score outputs against explicit rubrics, and run spot checks on live traffic patterns. The lesson sets realistic expectations for evaluation effort at pilot scale.",
+              "concepts": [
+                "golden sets",
+                "explicit rubrics",
+                "spot-check sampling"
+              ],
+              "topics": [
+                "collecting a small golden set",
+                "scoring with explicit rubrics",
+                "sampling live outputs for review",
+                "tracking scores across prompt versions"
+              ],
+              "terms": [
+                "golden set",
+                "rubric",
+                "spot check"
+              ],
+              "example": "Demo: score two prompt versions against a twenty-item golden set with a shared rubric and pick a winner on evidence.",
+              "hands_on": "Build a golden set for a course feature and produce a scored comparison of two prompt variants.",
+              "objective": "Learners will be able to evaluate prompt and output quality with a repeatable method.",
+              "outcome": "Learners present quality claims backed by a scored small-scale evaluation.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Case Study: Taking an LLM Feature from Demo to Production",
+              "description": "The course closes with a realistic journey: a summarisation demo that charmed a stakeholder and then met real data, costs and edge cases. Learners trace each fix, from prompt iteration to caching and guardrails, and extract lessons for their capstone work later in the programme.",
+              "concepts": [
+                "demo-to-production gap",
+                "iteration under constraints",
+                "transferable lessons"
+              ],
+              "topics": [
+                "what the demo promised",
+                "what production exposed",
+                "the fixes in order of impact",
+                "the runbook the team finished with",
+                "mapping failures to course practices"
+              ],
+              "terms": [
+                "pilot",
+                "runbook",
+                "edge case"
+              ],
+              "example": "Demo: walk through the case artifacts, including the original prompt, the cost incident log and the final runbook.",
+              "hands_on": "Write a one-page debrief mapping each case-study failure to a course practice that prevents it.",
+              "objective": "Learners will be able to extract transferable lessons from a realistic production journey.",
+              "outcome": "Learners articulate how course practices map onto a real demo-to-production effort.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

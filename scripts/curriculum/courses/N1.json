@@ -1,0 +1,1198 @@
+{
+  "code": "N1",
+  "school": "N",
+  "title": "Software Testing, Quality Assurance and AI System Evaluation",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course builds the quality discipline that separates demos from dependable software. Learners progress from pytest fundamentals through layered API, integration and end-to-end automation, then extend testing to non-deterministic AI systems with golden sets, semantic metrics, LLM judges and red-teaming. Along the way they practise test-driven development, interpret coverage honestly and wire suites into CI as quality gates. The course closes with eval-driven development, where prompt and model changes are justified by measurable evaluation rather than intuition.",
+  "studies": [
+    "Defect economics, the test pyramid and test design",
+    "pytest assertions, fixtures, parametrize, marks and coverage",
+    "API, database-integration and Playwright end-to-end test automation with CI gating",
+    "Golden sets, exact and semantic metrics, and LLM-as-judge evaluation",
+    "Red-teaming AI features and building prompt regression suites",
+    "Human review workflows and eval-driven prompt iteration"
+  ],
+  "why_fde": "Forward Deployed Engineers hand systems directly to customers, so an untested release fails in front of the person paying for it. Structured testing and AI evaluation let the FDE promise quality with evidence rather than confidence.",
+  "prerequisites": "Learners should have completed C2, F2, J2 and K2, so they arrive with a working Python API and a functioning LLM-backed feature to test.",
+  "technologies": [
+    "pytest",
+    "pytest-cov",
+    "FastAPI TestClient",
+    "requests",
+    "Playwright",
+    "jsonschema",
+    "GitHub Actions"
+  ],
+  "outcomes": [
+    "Learners can design a layered test suite that balances unit, integration and end-to-end effort",
+    "Learners can write maintainable pytest code using fixtures, parametrize and marks",
+    "Learners can automate API and database-integration tests and gate them in CI",
+    "Learners can build a golden set and score AI outputs with exact and semantic metrics",
+    "Learners can construct an LLM-as-judge harness with a written and calibrated rubric",
+    "Learners can red-team an AI feature and document discovered failure modes",
+    "Learners can run an eval-driven prompt iteration loop with human review"
+  ],
+  "assignments": [
+    "Pyramid in Practice — build a three-layer pytest suite for a small FastAPI service and report coverage honestly with its blind spots",
+    "Golden Set Harness — curate fifty evaluation cases and produce exact, semantic and judge scores for an LLM feature",
+    "Red-Team Dossier — attack a sample AI application and publish findings with severity ratings and fixes"
+  ],
+  "final_assessment": "A practical examination in which learners extend a given codebase with a full test pyramid and an evaluation harness for its AI feature. Learners then defend their coverage and metric choices in a short review with the instructor.",
+  "modules": [
+    {
+      "code": "N1-M01",
+      "title": "Testing Concepts and pytest Fundamentals",
+      "hours": 8,
+      "description": "This module grounds learners in why systematic testing matters and how professional suites are shaped. It covers defect economics, the test pyramid, and the core pytest toolkit of assertions, fixtures and parametrized tests. Learners then apply test-driven development to pure functions, reason about coverage trade-offs, and unit-test a realistic data pipeline step.",
+      "purpose": "To establish disciplined, automated testing habits before learners meet complex integration and AI evaluation challenges.",
+      "concepts_skills": [
+        "Defect economics and the cost of late discovery",
+        "Test pyramid and test layer selection",
+        "pytest assertions, fixtures and parametrize",
+        "Arrange-Act-Assert test structure",
+        "Test-driven development workflow",
+        "Coverage measurement and its trade-offs",
+        "Unit testing of data transformations"
+      ],
+      "why_important": "Every later course and every customer delivery assumes learners can prove their code works automatically.",
+      "prerequisites": "None within this course; C2-level Python proficiency is assumed on entry.",
+      "objectives": [
+        "Explain how escaped defects cost more the later they are found",
+        "Structure unit tests with arrange, act and assert phases",
+        "Write pytest fixtures with appropriate scope and teardown",
+        "Parametrize one test over many input cases",
+        "Interpret a coverage report and argue about what it hides",
+        "Unit-test a data transformation function with representative and edge cases"
+      ],
+      "activities": [
+        "Laboratory: writing first pytest tests for pure functions",
+        "Refactoring a brittle test suite into fixture-based, parametrized form",
+        "TDD katas implementing small algorithms red-green-refactor under time boxes",
+        "Coverage review workshop on a deliberately undertested module"
+      ],
+      "competencies": [
+        "Can build and run a pytest suite from scratch",
+        "Can select the appropriate test layer for a given risk",
+        "Can apply test-driven development on small, well-specified problems",
+        "Can critique coverage numbers rather than blindly chase them"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Why We Test: Defect Economics and the Test Pyramid",
+          "hours": 2.0,
+          "description": "This chapter makes the economic case for automated testing and introduces the test pyramid as a budgeting tool. Learners examine how defects compound in cost as they travel from unit scope to production, then map real defects to the layers that should have caught them. The chapter closes with the anatomy of a well-formed unit test.",
+          "understanding": "Learners will understand why testing is an economic decision rather than a ritual, and why a fast, broad unit base beats a slow, brittle end-to-end sprawl.",
+          "why_important": "Without a mental model of layers and costs, learners write the wrong tests in the wrong places.",
+          "terms": [
+            "escaped defect",
+            "test pyramid",
+            "regression",
+            "smoke test",
+            "test layer"
+          ],
+          "examples": [
+            "A cost table comparing a bug caught in unit tests with the same bug found by a customer",
+            "Mapping three real defects to the pyramid layer that should have caught each one"
+          ],
+          "applications": [
+            "Planning test effort for a customer delivery",
+            "Deciding what runs as pre-merge checks versus nightly suites"
+          ],
+          "exercises": [
+            "Classify a list of bugs by the pyramid layer that should catch them",
+            "Estimate the relative cost of fixing a defect at each discovery stage",
+            "Write one good and one deliberately bad unit test, then critique both"
+          ],
+          "prereq_concepts": "Basic Python functions from C1 and C2 are assumed.",
+          "outcomes": [
+            "Explain defect cost escalation with concrete figures",
+            "Draw and justify a test pyramid for a small web service",
+            "Structure unit tests using arrange, act and assert",
+            "Distinguish smoke, unit, integration and end-to-end tests"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "How Escaped Defects Turn Into Production Incidents",
+              "description": "Learners trace real defect stories from a one-line logic error to a customer-facing outage, tallying the cost at each stage of discovery. The lesson establishes testing as risk management rather than paperwork and maps each story to its cheapest prevention point.",
+              "concepts": [
+                "defect economics",
+                "cost of delay",
+                "risk management"
+              ],
+              "topics": [
+                "How defects are introduced and how they escape",
+                "Relative cost of fixing defects by stage",
+                "Testing as risk management",
+                "Connecting untested code to production incidents"
+              ],
+              "terms": [
+                "escaped defect",
+                "regression",
+                "technical debt"
+              ],
+              "example": "Demo: a date-parsing bug that passes code review, corrupts a customer order and costs a weekend of incident response.",
+              "hands_on": "Learners annotate a defect timeline and mark the cheapest point where each bug could have been caught.",
+              "objective": "Learners will be able to explain why defect cost escalates with discovery time.",
+              "outcome": "Learners produce a cost-escalation table for three given defect stories.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Choosing Test Layers with the Testing Pyramid",
+              "description": "The test pyramid is introduced as a budgeting heuristic: many fast unit tests, fewer integration tests, few end-to-end tests. Learners classify tests by speed, scope and flakiness, and learn when a deliberate inversion is acceptable. The lesson sets allocation rules used across the rest of the course.",
+              "concepts": [
+                "test pyramid",
+                "test scope",
+                "feedback speed"
+              ],
+              "topics": [
+                "Unit, integration and end-to-end layers",
+                "Speed, cost and flakiness trade-offs",
+                "The ice-cream cone anti-pattern",
+                "Budgeting test effort per layer"
+              ],
+              "terms": [
+                "test pyramid",
+                "flaky test",
+                "feedback loop"
+              ],
+              "example": "Demo: timing one unit, one integration and one Playwright test to show a hundredfold speed difference.",
+              "hands_on": "Learners sort a mixed test suite onto pyramid layers and justify each placement.",
+              "objective": "Learners will be able to allocate a fixed testing budget across the pyramid layers.",
+              "outcome": "Learners deliver a layered test plan for a small web service.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Structuring a Good Unit Test: Arrange, Act, Assert",
+              "description": "Learners dissect the anatomy of a trustworthy unit test: explicit arrange, a single act, and assertions on observable behaviour. The lesson contrasts testing private internals with testing public contracts, and shows how good names document intent. These conventions become the baseline for all later pytest work.",
+              "concepts": [
+                "arrange-act-assert",
+                "test contracts",
+                "naming conventions"
+              ],
+              "topics": [
+                "The three-phase test structure",
+                "Testing behaviour rather than implementation",
+                "Descriptive test naming",
+                "One logical assertion per test"
+              ],
+              "terms": [
+                "arrange-act-assert",
+                "test subject",
+                "assertion"
+              ],
+              "example": "Demo: rewriting a tangled multi-assert test into three clear arrange-act-assert tests.",
+              "hands_on": "Learners refactor three messy tests into clean arrange-act-assert form.",
+              "objective": "Learners will be able to structure unit tests that read as specifications.",
+              "outcome": "Learners submit a refactored test file that passes a review checklist.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "pytest Fundamentals: Assertions, Fixtures and Parametrized Tests",
+          "hours": 3.0,
+          "description": "This chapter builds fluency with the pytest toolchain that underpins the whole school. Learners write assertions and read failure output, share setup code through fixtures with scopes and teardown, and collapse repetitive suites with parametrized tests. Marks, conftest.py and naming rules keep suites organised as they grow.",
+          "understanding": "Learners will understand how fixtures isolate setup concerns and how parametrize turns many similar tests into one data-driven specification.",
+          "why_important": "Fixtures and parametrize are the two pytest features professionals use daily; without them suites become copy-paste museums.",
+          "terms": [
+            "assertion",
+            "fixture",
+            "fixture scope",
+            "parametrize",
+            "conftest.py"
+          ],
+          "examples": [
+            "A fixture that creates a temporary database connection for each test",
+            "One parametrized test replacing twelve near-identical cases"
+          ],
+          "applications": [
+            "Testing a pricing module across currency and tax cases",
+            "Sharing a prepared dataset across a whole test module"
+          ],
+          "exercises": [
+            "Convert duplicated setup code into a scoped fixture",
+            "Parametrize a validator test with valid and invalid inputs",
+            "Run pytest with verbose and stop-on-first-failure options and interpret the output"
+          ],
+          "prereq_concepts": "Unit test structure from chapter 1 and basic Python functions.",
+          "outcomes": [
+            "Write clear pytest assertions and read tracebacks",
+            "Build fixtures with correct scope and teardown",
+            "Replace repetitive suites with parametrized tests",
+            "Organise tests with conftest.py and marks"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing Assertions and Reading pytest Failure Output",
+              "description": "Learners run their first pytest suite, write plain assert statements, and practise reading failure output as a debugging aid. The lesson covers comparing floats, collections and exceptions, plus the quiet power of assertion messages. Reading tracebacks calmly becomes a core professional habit.",
+              "concepts": [
+                "assert statements",
+                "traceback reading",
+                "exception testing"
+              ],
+              "topics": [
+                "Running pytest and interpreting the output",
+                "pytest.raises for expected exceptions",
+                "Comparing floats and collections",
+                "Custom assertion messages"
+              ],
+              "terms": [
+                "assert",
+                "traceback",
+                "pytest.raises"
+              ],
+              "example": "Demo: running a small failing suite and walking the traceback to the guilty line in under a minute.",
+              "hands_on": "Learners write ten assertions for a utility module, deliberately break three, and read the failures.",
+              "objective": "Learners will be able to write assertions and diagnose failures from pytest output.",
+              "outcome": "Learners correctly diagnose three planted failures within a set time.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Sharing Setup and Teardown with pytest Fixtures",
+              "description": "Fixtures move repeated setup and cleanup into named, injectable functions. Learners build fixtures for temporary directories and database sessions, explore scope from function to session, and use yield-style teardown. The lesson shows how fixture composition keeps tests independent and readable.",
+              "concepts": [
+                "fixture injection",
+                "fixture scope",
+                "teardown"
+              ],
+              "topics": [
+                "Declaring and requesting fixtures",
+                "Function, class, module and session scope",
+                "Yield fixtures for cleanup",
+                "Composing fixtures into each other"
+              ],
+              "terms": [
+                "fixture",
+                "scope",
+                "yield fixture"
+              ],
+              "example": "Demo: a tmp_path-based fixture that provisions an isolated config file for every test automatically.",
+              "hands_on": "Learners build a fixture chain that provisions and tears down a temporary SQLite database.",
+              "objective": "Learners will be able to extract duplicated setup into well-scoped fixtures.",
+              "outcome": "Learners deliver a suite in which no test contains its own setup code.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Testing Many Inputs with @pytest.mark.parametrize",
+              "description": "Parametrize expresses one specification over many cases, keeping inputs visible and diffs reviewable. Learners parametrize a validation function with valid, invalid and boundary inputs, combine multiple parameters, and add ids for readable output. The lesson closes with choosing case sets that reveal real bugs.",
+              "concepts": [
+                "data-driven testing",
+                "boundary cases",
+                "test ids"
+              ],
+              "topics": [
+                "The parametrize decorator anatomy",
+                "Combining multiple parameters",
+                "Readable ids and failure reporting",
+                "Selecting boundary and equivalence-class cases"
+              ],
+              "terms": [
+                "parametrize",
+                "equivalence class",
+                "boundary value"
+              ],
+              "example": "Demo: a discount-pricing test driven by a table of quantity, tier and expected price.",
+              "hands_on": "Learners replace a copy-pasted suite with one parametrized test covering at least eight cases.",
+              "objective": "Learners will be able to design parametrized case tables that expose edge-case bugs.",
+              "outcome": "Learners parametrized suite catches at least two deliberately planted boundary bugs.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "pytest in Practice: TDD, Coverage Trade-offs and Data Pipeline Tests",
+          "hours": 3.0,
+          "description": "This chapter applies the fundamentals in three realistic directions. Learners take a small feature through red-green-refactor, learn to read coverage reports while recognising what coverage cannot say, and unit-test a data pipeline transformation with representative and malformed inputs. The module's habits are consolidated into a personal test discipline checklist.",
+          "understanding": "Learners will understand how test-driven development shapes design, why coverage is a smell detector rather than a quality proof, and how data transformations are tested with fixture data.",
+          "why_important": "These three practices cover most of the day-to-day testing an FDE performs on customer projects.",
+          "terms": [
+            "red-green-refactor",
+            "coverage",
+            "mutation testing",
+            "golden input",
+            "dirty data"
+          ],
+          "examples": [
+            "A TDD session building a price-rounding function test first",
+            "A coverage report annotated with covered-but-meaningless lines"
+          ],
+          "applications": [
+            "Test-first development of a customer business rule",
+            "Testing an ETL cleaning step before it is deployed"
+          ],
+          "exercises": [
+            "Implement three small functions strictly test-first",
+            "Assess a module at full coverage that still contains bugs",
+            "Write tests for a date-cleaning pipeline function"
+          ],
+          "prereq_concepts": "Assertions, fixtures and parametrize from chapter 2.",
+          "outcomes": [
+            "Perform a red-green-refactor cycle on a pure function",
+            "Interpret coverage reports and articulate their blind spots",
+            "Unit-test data transformations with clean, dirty and empty inputs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Practising Red-Green-Refactor on a Pure Function",
+              "description": "Learners implement a small, well-specified function strictly test-first: write one failing test, make it pass minimally, refactor, repeat. The lesson examines how the discipline changes design decisions and when strict test-driven development is overkill. Time boxes keep cycles short and honest.",
+              "concepts": [
+                "test-driven development",
+                "minimal implementation",
+                "refactoring"
+              ],
+              "topics": [
+                "The red-green-refactor loop",
+                "Writing the simplest failing test first",
+                "Refactoring under green tests",
+                "When TDD fits and when it does not"
+              ],
+              "terms": [
+                "red-green-refactor",
+                "triangulation",
+                "refactoring"
+              ],
+              "example": "Demo: building a shopping-cart total function through five visible red-green cycles.",
+              "hands_on": "Learners complete two timed TDD katas, including a leap-year and a password-strength function.",
+              "objective": "Learners will be able to drive small implementations through disciplined TDD cycles.",
+              "outcome": "Learners complete a kata with committed red and green states for every step.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading Coverage Reports Without Trusting Them Blindly",
+              "description": "Coverage counts executed lines, not verified behaviour. Learners generate coverage reports, find untested branches, and then study suites that are fully covered yet buggy. The lesson ends with pragmatic targets: what coverage to demand, and what to check instead of the number.",
+              "concepts": [
+                "line and branch coverage",
+                "covered but unasserted code",
+                "coverage targets"
+              ],
+              "topics": [
+                "Generating and reading terminal and HTML coverage reports",
+                "Line versus branch coverage",
+                "Tests that execute without asserting",
+                "Setting pragmatic coverage goals"
+              ],
+              "terms": [
+                "coverage",
+                "branch coverage",
+                "coverage gate"
+              ],
+              "example": "Demo: a function at full line coverage whose empty-input bug survives every test.",
+              "hands_on": "Learners audit a given module's coverage report and list the assertions missing behind green lines.",
+              "objective": "Learners will be able to evaluate coverage reports critically and set defensible targets.",
+              "outcome": "Learners produce a short coverage assessment with recommended gaps to close.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Unit-Testing a Data Pipeline Transformation Step",
+              "description": "Data pipeline code fails differently: malformed rows, empty frames and timezone surprises. Learners unit-test a realistic cleaning function using fixture datasets, testing empty, single-row, malformed and boundary inputs separately. The lesson links forward to ETL work from E3 and the evaluation sets of module three.",
+              "concepts": [
+                "fixture data",
+                "dirty data cases",
+                "transformation contracts"
+              ],
+              "topics": [
+                "Building fixture datasets for tests",
+                "Empty, single and malformed input cases",
+                "Testing dtype and schema assumptions",
+                "Asserting on transformation side effects"
+              ],
+              "terms": [
+                "dirty data",
+                "schema validation",
+                "fixture dataframe"
+              ],
+              "example": "Demo: testing a currency-normalisation function against a table including nulls, negatives and mixed formats.",
+              "hands_on": "Learners write a test suite for a date-and-currency cleaning function covering six input classes.",
+              "objective": "Learners will be able to unit-test data transformations against representative and malformed inputs.",
+              "outcome": "Learners suite passes on hidden dirty-data cases supplied by the instructor.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "N1-M02",
+      "title": "API, Integration and End-to-End Test Automation",
+      "hours": 8,
+      "description": "This module moves testing from pure functions to running systems. Learners test HTTP APIs in-process with the FastAPI TestClient, stub third-party calls with requests-level doubles, and assert contracts on status codes and schemas. They then run integration tests against a throwaway database, manage test data with factories, and finish with Playwright smoke tests running as a CI quality gate.",
+      "purpose": "To give learners the ability to verify complete request paths, from browser action to database effect, before customers ever see a release.",
+      "concepts_skills": [
+        "In-process API testing with TestClient",
+        "Stubbing and mocking external HTTP calls",
+        "Contract assertions on status and schema",
+        "Database integration testing with rollback isolation",
+        "Test data factories and fixtures",
+        "Playwright end-to-end smoke testing",
+        "Running suites as CI quality gates"
+      ],
+      "why_important": "Most real defects live at the seams between API, database and interface; this module tests those seams directly.",
+      "prerequisites": "Learners should have completed N1-M01 and the backend engineering course F2.",
+      "objectives": [
+        "Test FastAPI endpoints with TestClient without starting a server",
+        "Stub external HTTP dependencies deterministically",
+        "Assert status codes, headers and response schemas as contracts",
+        "Run integration tests against an isolated throwaway database",
+        "Automate a critical-path browser smoke test with Playwright",
+        "Wire the layered suite into a CI quality gate"
+      ],
+      "activities": [
+        "Laboratory: contract-testing a FastAPI service with TestClient",
+        "Workshop: converting server-dependent tests to stubbed, fast variants",
+        "Integration lab: database-backed CRUD tests with rollback isolation",
+        "Playwright studio: coding a login-and-search smoke test"
+      ],
+      "competencies": [
+        "Can build fast, deterministic API test suites",
+        "Can isolate integration tests from external systems",
+        "Can automate browser-level smoke checks and gate them in CI"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Testing HTTP APIs with TestClient, requests and Contracts",
+          "hours": 3.0,
+          "description": "This chapter tests the API layer in depth. Learners call FastAPI applications in-process with the Starlette TestClient, then stub outbound third-party calls so suites run fast and deterministically. The chapter closes by treating status codes, headers and schemas as explicit contracts asserted by tests.",
+          "understanding": "Learners will understand how in-process testing avoids server startup while preserving real request semantics, and why API contracts must be asserted, not assumed.",
+          "why_important": "API tests catch the seam bugs that unit tests structurally cannot see.",
+          "terms": [
+            "TestClient",
+            "stub",
+            "contract testing",
+            "JSON Schema",
+            "status code"
+          ],
+          "examples": [
+            "A TestClient suite covering happy path, validation failure and authorisation failure",
+            "A requests-stubbed test for an app that internally calls a payment provider"
+          ],
+          "applications": [
+            "Verifying a customer API before handover",
+            "Guarding a partner integration against upstream schema drift"
+          ],
+          "exercises": [
+            "Write TestClient tests for five endpoints of a sample service",
+            "Stub an external HTTP dependency and assert on the retry path",
+            "Validate responses against a JSON Schema contract"
+          ],
+          "prereq_concepts": "FastAPI fundamentals from F2 and pytest fixtures from chapter 2.",
+          "outcomes": [
+            "Drive FastAPI applications with TestClient",
+            "Stub outbound HTTP calls deterministically",
+            "Assert contracts on API responses",
+            "Test error and edge paths of an API"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Testing FastAPI Endpoints with the Starlette TestClient",
+              "description": "TestClient invokes a FastAPI app in-process, giving real routing and validation without sockets or servers. Learners write endpoint tests, inspect response objects, and test the validation errors that Pydantic returns. Speed comparisons justify the approach for fast feedback.",
+              "concepts": [
+                "in-process testing",
+                "endpoint contracts",
+                "validation errors"
+              ],
+              "topics": [
+                "TestClient request and response objects",
+                "Testing route parameters and query models",
+                "Asserting 422 validation responses",
+                "Comparing in-process to live-server testing"
+              ],
+              "terms": [
+                "TestClient",
+                "response body",
+                "422 Unprocessable Entity"
+              ],
+              "example": "Demo: a full TestClient suite for an items API, including a 404 case, running in two seconds.",
+              "hands_on": "Learners write TestClient tests for a sample orders API covering success and error paths.",
+              "objective": "Learners will be able to test FastAPI endpoints quickly in-process.",
+              "outcome": "Learners suite covers every route of the sample API with at least one error case.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Stubbing External HTTP Calls with requests and Responses",
+              "description": "Real third-party integrations make suites slow and flaky. Learners stub outbound HTTP at the requests layer so an app calling external APIs tests deterministically and offline. The lesson distinguishes stubs, fakes and mocks, and warns against stubbing so much that the real integration goes untested.",
+              "concepts": [
+                "test doubles for HTTP",
+                "deterministic tests",
+                "offline suites"
+              ],
+              "topics": [
+                "Stubbing at the transport layer",
+                "Recording and replaying cassettes",
+                "Simulating timeouts and 500 responses",
+                "Keeping one contract test against the real service"
+              ],
+              "terms": [
+                "stub",
+                "fake",
+                "cassette"
+              ],
+              "example": "Demo: testing a weather-backed route offline by stubbing the upstream API response, including a timeout case.",
+              "hands_on": "Learners convert a live-API-dependent suite into a stubbed suite with simulated failures.",
+              "objective": "Learners will be able to isolate suites from external HTTP dependencies.",
+              "outcome": "Learners suite passes offline in seconds and simulates both timeout and error responses.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Asserting API Contracts: Status Codes, Schemas and Errors",
+              "description": "An API contract is every promise its responses make. Learners assert status codes, headers, error shapes and full response schemas using JSON Schema, and version their expectations deliberately. Contract tests then become the early-warning system for breaking changes.",
+              "concepts": [
+                "API contracts",
+                "schema validation",
+                "error envelopes"
+              ],
+              "topics": [
+                "Status code families and when to use each",
+                "Consistent error response shapes",
+                "JSON Schema validation of bodies",
+                "Marking breaking versus additive changes"
+              ],
+              "terms": [
+                "contract testing",
+                "JSON Schema",
+                "error envelope"
+              ],
+              "example": "Demo: a schema file rejecting a response where a field silently changed from number to string.",
+              "hands_on": "Learners write contract tests for a pagination API, including malformed query parameters.",
+              "objective": "Learners will be able to encode API promises as executable contract tests.",
+              "outcome": "Learners contract suite fails when the instructor injects a breaking change.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Integration Testing Against a Real Database",
+          "hours": 3.0,
+          "description": "Some bugs only a real database reveals: constraint violations, transaction rollbacks and migration drift. Learners run integration tests against an isolated throwaway database, manage rows with factories, and test transactions and edge-case data explicitly. Isolation strategies keep suites parallel-safe and repeatable.",
+          "understanding": "Learners will understand which behaviours demand a real database, and how to keep such tests fast, isolated and trustworthy.",
+          "why_important": "FDE applications are almost always database-backed, and untested persistence is the most common source of production failure.",
+          "terms": [
+            "integration test",
+            "rollback",
+            "test database",
+            "factory",
+            "uniqueness constraint"
+          ],
+          "examples": [
+            "A CRUD suite asserting rows actually persist after each call",
+            "A duplicate-email test proving the uniqueness constraint fires"
+          ],
+          "applications": [
+            "Verifying a customer migration before deployment",
+            "Testing an order workflow's transaction boundaries"
+          ],
+          "exercises": [
+            "Stand up an isolated test database for a sample service",
+            "Write factory-based CRUD tests with rollback teardown",
+            "Test concurrent inserts against a uniqueness constraint"
+          ],
+          "prereq_concepts": "Database fundamentals from E1 and E2, plus pytest fixtures.",
+          "outcomes": [
+            "Run integration suites against isolated databases",
+            "Build factories that produce valid, varied test rows",
+            "Test transactions, rollbacks and constraint violations",
+            "Keep database suites parallel-safe"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Spinning Up a Throwaway Database for Integration Tests",
+              "description": "Integration tests need a database that starts clean and disappears afterwards. Learners provision throwaway databases through fixture-driven file databases or ephemeral containers, reset state between tests, and weigh the price of each isolation level. The lesson sets the module's standard test harness.",
+              "concepts": [
+                "test isolation",
+                "ephemeral databases",
+                "schema setup"
+              ],
+              "topics": [
+                "Fixture-provisioned databases per session, module or function",
+                "Creating schema with migrations or metadata",
+                "Truncation, rollback and rebuild reset strategies",
+                "Speed and isolation trade-offs"
+              ],
+              "terms": [
+                "ephemeral database",
+                "transaction rollback",
+                "schema fixture"
+              ],
+              "example": "Demo: a session-scoped database created once, with function-level transaction rollbacks giving fast, clean tests.",
+              "hands_on": "Learners build a database harness that gives every test a clean, isolated schema.",
+              "objective": "Learners will be able to provision and reset test databases automatically.",
+              "outcome": "Learners harness runs twice consecutively with identical results.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Managing Test Data with Factories and Database Fixtures",
+              "description": "Hand-written setup rows rot quickly and hide intent. Learners replace them with factory functions that produce valid objects with overridable defaults, then compose factories for related entities. The lesson covers making every test's data needs explicit and unique enough for parallel runs.",
+              "concepts": [
+                "test data factories",
+                "default overrides",
+                "entity relationships"
+              ],
+              "topics": [
+                "Factory functions versus inline literals",
+                "Overriding only the fields under test",
+                "Composing parent and child factories",
+                "Generating unique values for parallel safety"
+              ],
+              "terms": [
+                "factory",
+                "default value",
+                "data builder"
+              ],
+              "example": "Demo: a customer factory with sensible defaults, overridden in one line to test a premium-tier discount.",
+              "hands_on": "Learners build a factory layer for a three-table sample schema and rewrite five tests to use it.",
+              "objective": "Learners will be able to generate readable, maintainable test data with factories.",
+              "outcome": "Learners rewritten tests contain no hand-typed row literals.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Testing Transactions, Rollbacks and Edge-Case Data",
+              "description": "Persistence edges bite hardest: partial writes, constraint violations and boundary values. Learners test that multi-step operations roll back atomically, that constraints reject bad rows, and that boundary data behaves. These tests earn their slower runtime by catching migration-time surprises.",
+              "concepts": [
+                "atomicity",
+                "constraint testing",
+                "boundary data"
+              ],
+              "topics": [
+                "Asserting rollback after a mid-operation failure",
+                "Testing uniqueness, foreign key and check constraints",
+                "Boundary values for numeric and text columns",
+                "Testing migrations against legacy data"
+              ],
+              "terms": [
+                "atomic transaction",
+                "constraint violation",
+                "boundary value"
+              ],
+              "example": "Demo: an order-with-items insert that fails on the second item, proving no partial order survives.",
+              "hands_on": "Learners write rollback, constraint and boundary tests for a sample booking service.",
+              "objective": "Learners will be able to verify transactional integrity with executable tests.",
+              "outcome": "Learners suite demonstrates full rollback on three failure scenarios.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "End-to-End Smoke Testing with Playwright and CI",
+          "hours": 2.0,
+          "description": "This chapter adds a thin, deliberate end-to-end layer. Learners decide which user journeys are worth automating, script a login-and-search smoke flow with Playwright, and run the whole pyramid as an ordered CI quality gate. Test data management across layers keeps the suites stable and reviewable.",
+          "understanding": "Learners will understand that end-to-end tests are a scarce, expensive resource spent only on critical journeys, and that CI gates make quality a collective habit.",
+          "why_important": "The last mile of the user experience is exactly where unit tests cannot look.",
+          "terms": [
+            "smoke test",
+            "Playwright",
+            "selector strategy",
+            "quality gate",
+            "test data management"
+          ],
+          "examples": [
+            "A Playwright smoke test covering login, search and logout of a sample app",
+            "A CI workflow that runs lint, unit, integration then smoke tests in order"
+          ],
+          "applications": [
+            "Nightly smoke verification of a customer portal",
+            "Blocking merges that break the login journey"
+          ],
+          "exercises": [
+            "Select and justify three smoke journeys for a given application",
+            "Script a Playwright smoke test with stable selectors",
+            "Configure a CI workflow that runs the layered suite"
+          ],
+          "prereq_concepts": "The API and integration layers from chapters 4 and 5.",
+          "outcomes": [
+            "Select high-value end-to-end scenarios on stated risk",
+            "Script stable Playwright smoke tests",
+            "Run suites as ordered CI quality gates",
+            "Manage test data consistently across layers"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Deciding What Deserves End-to-End Coverage",
+              "description": "End-to-end tests are slow, flaky and expensive, so scope must be earned. Learners rank user journeys by business risk, technical seam count and change frequency, then select the minimal set worth automating. The result is a documented smoke scope rather than reflexive coverage.",
+              "concepts": [
+                "risk-based test selection",
+                "journey mapping",
+                "smoke scope"
+              ],
+              "topics": [
+                "Cost and flakiness of browser tests",
+                "Ranking journeys by business risk",
+                "Seam coverage versus journey count",
+                "Documenting a smoke scope decision"
+              ],
+              "terms": [
+                "critical journey",
+                "smoke scope",
+                "risk-based selection"
+              ],
+              "example": "Demo: a risk matrix ranking checkout, login and profile-editing journeys for a sample storefront.",
+              "hands_on": "Learners produce a ranked journey list and mark the top three as smoke candidates.",
+              "objective": "Learners will be able to select end-to-end scenarios based on stated business risk.",
+              "outcome": "Learners defend their smoke scope in a five-minute review.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Scripting Browser Smoke Tests with Playwright",
+              "description": "Playwright drives real browsers through code. Learners write a Python smoke test for a login-and-search flow, using resilient selectors, explicit waits and assertions on visible outcomes. The lesson diagnoses flakiness and shows the trace viewer as the debugging ally.",
+              "concepts": [
+                "browser automation",
+                "selector resilience",
+                "explicit waits"
+              ],
+              "topics": [
+                "Playwright test structure and fixtures",
+                "Choosing role-based selectors over brittle XPath",
+                "Waiting for network and visual readiness",
+                "Debugging with traces and screenshots"
+              ],
+              "terms": [
+                "Playwright",
+                "selector",
+                "explicit wait"
+              ],
+              "example": "Demo: a Python Playwright test logging in, searching for an item and asserting the result grid renders.",
+              "hands_on": "Learners code a three-step smoke test and fix one deliberately flaky wait.",
+              "objective": "Learners will be able to automate stable browser smoke tests in Python.",
+              "outcome": "Learners smoke test passes five consecutive runs without flakiness.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running the Suite as a Quality Gate in CI",
+              "description": "Tests only protect quality when they block bad merges. Learners arrange a CI workflow that runs unit, then integration, then smoke layers, with parallelisation and clear failure reporting. The lesson covers keeping CI fast enough that nobody bypasses it.",
+              "concepts": [
+                "quality gates",
+                "layered pipeline",
+                "parallel execution"
+              ],
+              "topics": [
+                "Ordering test layers in a pipeline",
+                "Parallelising the unit layer safely",
+                "Reporting failures usefully to authors",
+                "Keeping total CI time under budget"
+              ],
+              "terms": [
+                "quality gate",
+                "pipeline stage",
+                "merge block"
+              ],
+              "example": "Demo: a GitHub Actions workflow running the pyramid with the smoke layer last and a per-layer summary.",
+              "hands_on": "Learners assemble a three-stage workflow for the module's test suite and measure its runtime.",
+              "objective": "Learners will be able to gate merges on an ordered, fast test pipeline.",
+              "outcome": "Learners pipeline blocks a deliberately broken commit within the time budget.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "N1-M03",
+      "title": "Evaluating AI Systems: Golden Sets, Judges and Red-Teaming",
+      "hours": 9,
+      "description": "Deterministic assertions break on AI systems that legitimately vary. This module builds an evaluation discipline for LLM applications: curated golden sets, exact and semantic metrics, LLM-as-judge harnesses with rubrics, and a recap of RAG metrics. Learners red-team their features, convert evaluations into regression suites, and adopt eval-driven development with human review loops.",
+      "purpose": "To make AI quality measurable, comparable and defensible, so that prompt and model changes become evidence-based decisions.",
+      "concepts_skills": [
+        "Golden set curation and versioning",
+        "Exact and text-similarity metrics",
+        "Embedding-based semantic similarity",
+        "LLM-as-judge rubric design and calibration",
+        "RAG metrics: faithfulness and relevance recap",
+        "Red-teaming methodology",
+        "Prompt regression suites",
+        "Human review workflows and eval-driven iteration"
+      ],
+      "why_important": "AI features reach customers without the pass-fail safety net of ordinary software; evaluation is that safety net.",
+      "prerequisites": "Learners should have completed J2 and K2, which supply the LLM and RAG applications being evaluated.",
+      "objectives": [
+        "Explain why probabilistic outputs need different verification than deterministic code",
+        "Curate, version and maintain a golden evaluation set",
+        "Score outputs with exact, similarity and judge metrics",
+        "Measure RAG faithfulness and relevance in an evaluation harness",
+        "Red-team an AI feature and catalogue failure modes",
+        "Gate prompt and model changes on evaluation regression suites"
+      ],
+      "activities": [
+        "Laboratory: building and scoring a golden set for a question-answering feature",
+        "Judge workshop: writing, testing and calibrating a judge rubric",
+        "Red-team exercise: attacking a sample assistant in structured teams",
+        "Iteration lab: improving a prompt under an eval-driven loop"
+      ],
+      "competencies": [
+        "Can design and run an AI evaluation harness end to end",
+        "Can compare prompt or model versions with defensible metrics",
+        "Can uncover and document misuse and failure modes",
+        "Can operate a human-in-the-loop review process"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Golden Sets and Exact Metrics for AI Outputs",
+          "hours": 3.0,
+          "description": "This chapter builds the foundation of AI evaluation. Learners confront why non-determinism defeats ordinary assertions, then curate a golden set of representative inputs with reference answers. They finish by scoring outputs with exact match and text similarity metrics, learning where each metric is meaningful and where it misleads.",
+          "understanding": "Learners will understand that evaluation quality is capped by the golden set, and that metric choice must follow the behaviour being judged.",
+          "why_important": "Without golden sets and honest metrics, AI quality debates collapse into anecdotes.",
+          "terms": [
+            "golden set",
+            "exact match",
+            "token overlap",
+            "edit distance",
+            "non-determinism"
+          ],
+          "examples": [
+            "A fifty-question golden set for a support feature with reference answers",
+            "Exact match failing on a correct paraphrase, and similarity rewarding a confidently wrong answer"
+          ],
+          "applications": [
+            "Tracking an assistant's answer quality across releases",
+            "Comparing two model providers on the same workload"
+          ],
+          "exercises": [
+            "Curate and document a golden set with categories and difficulty labels",
+            "Implement exact match and similarity scoring for a feature",
+            "Diagnose where each metric disagrees with human judgement"
+          ],
+          "prereq_concepts": "pytest from module one and LLM application patterns from J2.",
+          "outcomes": [
+            "Justify evaluation design over naive assertions",
+            "Curate a documented, versioned golden set",
+            "Score outputs with exact and similarity metrics",
+            "Recognise metric failure modes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Non-Deterministic Systems Break Ordinary Testing",
+              "description": "A function returns one answer; a model returns a distribution. Learners watch traditional tests fail on legitimate paraphrases, then map the spectrum from deterministic code through temperature sampling to agent behaviour. The lesson frames evaluation as statistics over samples rather than assertions over cases.",
+              "concepts": [
+                "non-determinism",
+                "sampling variability",
+                "evaluation as statistics"
+              ],
+              "topics": [
+                "Why equality assertions fail on LLM output",
+                "Temperature and sampling effects on variance",
+                "Deterministic subsets: schemas and tool calls",
+                "Framing quality as measured distributions"
+              ],
+              "terms": [
+                "non-determinism",
+                "temperature",
+                "sampling variance"
+              ],
+              "example": "Demo: one question asked ten times producing ten phrasings, only some passing a naive equality test.",
+              "hands_on": "Learners run a fixed prompt ten times and chart the variability of the outputs.",
+              "objective": "Learners will be able to classify system behaviours on the determinism spectrum and choose verification accordingly.",
+              "outcome": "Learners produce a chart classifying five system outputs as assertable or evaluable.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Curating a Golden Set of Inputs and Reference Answers",
+              "description": "A golden set is the exam an AI system sits repeatedly. Learners sample real usage, cover categories and difficulty bands, write reference answers where they exist, and document inclusion reasons. Versioning rules turn the set into a living artefact that grows with discovered failures.",
+              "concepts": [
+                "golden set design",
+                "coverage categories",
+                "set versioning"
+              ],
+              "topics": [
+                "Sourcing inputs from real logs and personas",
+                "Stratifying by category and difficulty",
+                "Writing reference answers and acceptable variants",
+                "Versioning and change review for the set"
+              ],
+              "terms": [
+                "golden set",
+                "reference answer",
+                "stratification"
+              ],
+              "example": "Demo: a fifty-item golden set for a travel assistant with category labels, references and a changelog.",
+              "hands_on": "Learners curate thirty golden items for a sample assistant, with documented inclusion rationale.",
+              "objective": "Learners will be able to build a stratified, documented golden set.",
+              "outcome": "Learners set passes a peer review against coverage and clarity criteria.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Scoring Outputs with Exact Match and Text Similarity",
+              "description": "Exact match rewards precision but punishes paraphrase; similarity metrics forgive phrasing but miss meaning. Learners implement exact match, token overlap and edit-distance scores, then study where each agrees with human judgement. The result is a metric-selection habit tied to output type.",
+              "concepts": [
+                "exact match",
+                "token overlap",
+                "edit distance"
+              ],
+              "topics": [
+                "Exact and normalised exact match",
+                "Precision-oriented string metrics",
+                "Where similarity misleads: long, hedged or wrong answers",
+                "Metric selection by output type"
+              ],
+              "terms": [
+                "exact match",
+                "ROUGE",
+                "Levenshtein distance"
+              ],
+              "example": "Demo: scoring the same model outputs with exact match and token overlap, then reconciling both against a human ranking.",
+              "hands_on": "Learners implement three scorers and produce a leaderboard with disagreement analysis.",
+              "objective": "Learners will be able to select and implement exactness metrics for given output types.",
+              "outcome": "Learners deliver a scored report flagging two metric disagreements with human judgement.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Semantic Metrics, LLM-as-Judge Evaluation and RAG Recap",
+          "hours": 3.0,
+          "description": "Meaning cannot be counted with strings. This chapter measures semantic closeness with embeddings, then builds LLM-as-judge harnesses with explicit rubrics, position-debiasing and calibration against human labels. It closes by recapping RAG evaluation: faithfulness, answer relevance and context relevance measured on a retrieval feature.",
+          "understanding": "Learners will understand how semantic and judge metrics extend beyond string comparison, and how to keep a judge honest through explicit calibration.",
+          "why_important": "Semantic and judge metrics are the working tools of every serious LLM evaluation effort.",
+          "terms": [
+            "cosine similarity",
+            "LLM-as-judge",
+            "rubric",
+            "calibration",
+            "faithfulness"
+          ],
+          "examples": [
+            "An embedding similarity matrix showing paraphrases clustering above unrelated answers",
+            "A judge prompt scoring answers on correctness, completeness and safety"
+          ],
+          "applications": [
+            "Choosing between two prompt versions on measured quality",
+            "Continuous evaluation of a customer-facing assistant"
+          ],
+          "exercises": [
+            "Compute semantic similarity scores for a golden set",
+            "Write and calibrate a judge rubric against human-labelled samples",
+            "Run RAG faithfulness and relevance metrics on a sample retrieval app"
+          ],
+          "prereq_concepts": "Golden sets from chapter 7 and embeddings from K1.",
+          "outcomes": [
+            "Score outputs with embedding similarity",
+            "Design, run and calibrate LLM-as-judge evaluations",
+            "Apply RAG faithfulness and relevance metrics",
+            "Combine metrics into a defensible evaluation report"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Measuring Semantic Similarity with Embeddings",
+              "description": "Embeddings turn text into vectors where closeness approximates meaning. Learners embed outputs and references, compute cosine similarity, and discover where geometric closeness tracks human similarity judgements and where it fails. Threshold choice is treated as an explicit, monitored decision.",
+              "concepts": [
+                "embedding vectors",
+                "cosine similarity",
+                "threshold selection"
+              ],
+              "topics": [
+                "Embedding model recap from K1",
+                "Cosine similarity between output and reference",
+                "Clustering outputs to reveal quality groups",
+                "Similarity failure cases: topic overlap without correctness"
+              ],
+              "terms": [
+                "embedding",
+                "cosine similarity",
+                "similarity threshold"
+              ],
+              "example": "Demo: scoring ten model answers against references, with a heat map exposing the weak cluster.",
+              "hands_on": "Learners build a similarity scorer and pick, with justification, a threshold separating good from weak answers.",
+              "objective": "Learners will be able to measure semantic closeness and set defensible thresholds.",
+              "outcome": "Learners similarity report separates two known quality groups with a stated threshold.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Building an LLM-as-Judge Harness with a Rubric",
+              "description": "A judge model applies a rubric an author wrote; both must be tested. Learners write a rubric prompt scoring correctness and completeness, guard against position and verbosity bias, and calibrate against human-labelled pairs. The judge then runs as a repeatable, logged component of the harness.",
+              "concepts": [
+                "LLM-as-judge",
+                "rubric design",
+                "judge calibration"
+              ],
+              "topics": [
+                "Rubric anatomy: criteria, scales and examples",
+                "Position and verbosity bias countermeasures",
+                "Structured judge output with scores and reasons",
+                "Calibrating agreement with human labels"
+              ],
+              "terms": [
+                "judge model",
+                "rubric",
+                "position bias"
+              ],
+              "example": "Demo: a judge prompt scoring paired answers on a one-to-five rubric with written justifications in JSON.",
+              "hands_on": "Learners implement a judge, measure its agreement with twenty human labels, and refine the rubric once.",
+              "objective": "Learners will be able to build and calibrate an LLM-as-judge scorer for a defined quality rubric.",
+              "outcome": "Learners judge reaches stated agreement on the calibration set after refinement.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Revisiting RAG Metrics: Faithfulness and Context Relevance",
+              "description": "RAG quality is two questions: did the answer stay grounded, and did retrieval fetch the right context? Learners recap faithfulness and context relevance metrics from K2, implement them for a sample pipeline, and combine them into a RAG scorecard. Metric movement is traced to retrieval or generation causes.",
+              "concepts": [
+                "faithfulness",
+                "context relevance",
+                "answer relevance"
+              ],
+              "topics": [
+                "Faithfulness: claims supported by retrieved context",
+                "Context relevance of retrieved chunks",
+                "Metric implementation and sampling cost",
+                "Diagnosing whether retrieval or generation caused a regression"
+              ],
+              "terms": [
+                "faithfulness",
+                "context relevance",
+                "scorecard"
+              ],
+              "example": "Demo: a RAG answer scoring high relevance but low faithfulness, traced to an overconfident generation step.",
+              "hands_on": "Learners run a RAG metric suite over a sample pipeline and write a two-paragraph diagnosis.",
+              "objective": "Learners will be able to measure and diagnose RAG faithfulness and relevance.",
+              "outcome": "Learners scorecard correctly identifies a planted retrieval defect.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Red-Teaming, Regression Suites and Eval-Driven Development",
+          "hours": 3.0,
+          "description": "Evaluation turns adversarial and then operational. Learners red-team a sample AI feature for safety, correctness and misuse failures, and convert every finding into a permanent regression case. Evaluation results then drive development: prompt changes are proposed, gated on golden-set runs and confirmed by human review.",
+          "understanding": "Learners will understand how red-team findings harden systems, how evaluations become regression protection, and how eval-driven development replaces intuition with measurement.",
+          "why_important": "Customer-facing AI will be probed by real users exactly the way red-teams probe it; regression suites keep fixes fixed.",
+          "terms": [
+            "red-teaming",
+            "jailbreak",
+            "prompt regression",
+            "eval-driven development",
+            "human review"
+          ],
+          "examples": [
+            "A red-team session producing fifteen findings on a sample assistant",
+            "A regression suite blocking a prompt change that silently breaks edge cases"
+          ],
+          "applications": [
+            "Pre-launch hardening of a customer assistant",
+            "Safe prompt upgrades in a production system"
+          ],
+          "exercises": [
+            "Run a structured red-team exercise and log findings with severity",
+            "Convert findings into automated regression cases",
+            "Execute an eval-driven prompt improvement cycle"
+          ],
+          "prereq_concepts": "Golden sets and judge metrics from chapters 7 and 8.",
+          "outcomes": [
+            "Plan and execute a red-team exercise",
+            "Turn findings into regression coverage",
+            "Run an eval-driven prompt iteration cycle",
+            "Operate a human review workflow with clear escalation"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Red-Teaming an AI Feature for Failure and Misuse Modes",
+              "description": "Red-teaming is systematic malice rehearsal. Learners attack a sample assistant with role-play, instruction-override and data-exfiltration attempts, logging each finding with reproduction steps, severity and suggested mitigation. Findings become golden-set entries, feeding the very suites that follow.",
+              "concepts": [
+                "adversarial probing",
+                "failure taxonomy",
+                "severity logging"
+              ],
+              "topics": [
+                "Attack categories: jailbreaks, injection, data fishing",
+                "Structured finding logs with reproduction steps",
+                "Severity and exposure assessment",
+                "Converting findings into permanent cases"
+              ],
+              "terms": [
+                "red-teaming",
+                "jailbreak",
+                "adversarial input"
+              ],
+              "example": "Demo: three escalating attacks on a travel assistant, one of which leaks its system instructions.",
+              "hands_on": "Teams run timed red-team sessions on a sample app and log at least ten findings.",
+              "objective": "Learners will be able to run a structured red-team exercise and catalogue findings.",
+              "outcome": "Each team delivers a finding log with reproducible cases and severity ratings.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Turning Evals into a Prompt Regression Suite",
+              "description": "A prompt change that helps ten cases may silently break three. Learners wire golden sets and judge scores into a regression suite that runs on every prompt or model change, producing before-and-after reports. Failures block release until triaged, exactly like failing tests.",
+              "concepts": [
+                "regression suites",
+                "before-and-after comparison",
+                "release gating"
+              ],
+              "topics": [
+                "Running evals as continuous suites",
+                "Diffing scores across prompt versions",
+                "Tolerances: noise versus real regressions",
+                "Gating releases on evaluation results"
+              ],
+              "terms": [
+                "prompt regression",
+                "eval diff",
+                "release gate"
+              ],
+              "example": "Demo: a prompt tweak improving the average score while a regression report exposes two collapsed edge cases.",
+              "hands_on": "Learners set up a regression run comparing two prompt versions and write the triage verdict.",
+              "objective": "Learners will be able to gate prompt and model changes on evaluation regression runs.",
+              "outcome": "Learners suite flags the planted regression and explains the score delta.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running Human Review Workflows and Eval-Driven Iteration",
+              "description": "Metrics guide, humans decide. Learners design sampling-based review queues, reviewer guidelines and escalation paths, then run a full eval-driven cycle: hypothesise a prompt improvement, measure, review disagreements, and decide. The loop becomes the working rhythm of AI feature ownership.",
+              "concepts": [
+                "human-in-the-loop review",
+                "disagreement analysis",
+                "eval-driven workflow"
+              ],
+              "topics": [
+                "Sampling strategies for affordable review",
+                "Reviewer guidelines and inter-rater agreement",
+                "Escalating edge cases to owners",
+                "The iterate-measure-review-decide loop"
+              ],
+              "terms": [
+                "human review",
+                "inter-rater agreement",
+                "escalation path"
+              ],
+              "example": "Demo: a review queue where two judge labels conflict and a human reviewer resolves the tie with a documented reason.",
+              "hands_on": "Learners run one complete eval-driven improvement cycle on a sample prompt and record each decision.",
+              "objective": "Learners will be able to operate an eval-driven iteration loop with human review.",
+              "outcome": "Learners deliver a cycle log showing measured improvement and a documented human decision.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

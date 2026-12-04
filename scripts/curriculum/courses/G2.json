@@ -1,0 +1,919 @@
+{
+  "code": "G2",
+  "school": "G",
+  "title": "Enterprise System Integration and Middleware Patterns",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course moves from single APIs to connected enterprises. Learners compare integration styles, work with queues, pub-sub and event design, and survey middleware and iPaaS platforms. They then tour CRM, ERP and legacy interfaces, build webhook and batch integrations, and finish with a complete CRM-to-ERP synchronization project.",
+  "studies": [
+    "Integration styles and decision frameworks",
+    "Queues, pub-sub and event design",
+    "Middleware categories and iPaaS evaluation",
+    "CRM, ERP, HR and ITSM system landscapes",
+    "Webhooks, SOAP and SFTP interfaces",
+    "A complete CRM-to-ERP synchronization project"
+  ],
+  "why_fde": "FDE engagements are integration engagements: the solution must read and write the customer's existing systems. This course supplies the patterns, vocabulary and project experience to do that credibly.",
+  "prerequisites": "Learners should have completed G1, plus E3 Data Processing and Engineering with Python for data-handling fluency.",
+  "technologies": [
+    "RabbitMQ",
+    "Webhooks",
+    "SFTP",
+    "SOAP (zeep)",
+    "CSV",
+    "iPaaS platforms",
+    "FastAPI",
+    "cron"
+  ],
+  "outcomes": [
+    "Learners can select integration styles with explicit trade-off reasoning",
+    "Learners can operate queues and pub-sub flows with correct error handling",
+    "Learners can design versioned events and idempotent consumers",
+    "Learners can navigate CRM and ERP object models and constraints",
+    "Learners can receive webhooks securely and idempotently",
+    "Learners can work with SOAP and SFTP batch interfaces",
+    "Learners can deliver and harden a CRM-to-ERP synchronization project"
+  ],
+  "assignments": [
+    "Messaging Lab Portfolio — queue, pub-sub and local broker exercises with poison-message handling",
+    "Webhook Integration — a verified, idempotent webhook receiver with duplicate-delivery tests",
+    "CRM-to-ERP Sync Project — a designed, implemented and hardened synchronization service with runbook"
+  ],
+  "final_assessment": "A graded walkthrough of the CRM-to-ERP sync project in which learners defend their design decisions, demonstrate recovery from injected failures and answer operational questions from their runbook.",
+  "modules": [
+    {
+      "code": "G2-M01",
+      "title": "Integration Styles, Messaging and Middleware Patterns",
+      "hours": 10,
+      "description": "This module builds the theory and practice of enterprise integration. Learners compare the four classic integration styles, work with queues, pub-sub and event design, and situate brokers and iPaaS platforms in the middleware landscape. Hands-on labs use a local broker and low-code tooling throughout.",
+      "purpose": "To give learners the vocabulary, patterns and hands-on grounding to design reliable integrations and discuss them with enterprise IT teams.",
+      "concepts_skills": [
+        "The four integration styles and their trade-offs",
+        "Point-to-point queues and competing consumers",
+        "Publish-subscribe topics and fan-out",
+        "Event payload design and delivery guarantees",
+        "Idempotent consumers",
+        "Middleware and iPaaS categories",
+        "Batch versus streaming decisions"
+      ],
+      "why_important": "Almost every enterprise engagement is an integration problem in disguise, and messaging is how mature ones are built.",
+      "prerequisites": "Learners must have completed G1, including resilient client construction.",
+      "objectives": [
+        "Compare integration styles on coupling, latency and reliability",
+        "Operate queues and pub-sub flows with correct error handling",
+        "Design versioned events and idempotent consumers",
+        "Categorize middleware and evaluate iPaaS options",
+        "Run a messaging flow on a local broker"
+      ],
+      "activities": [
+        "Local broker labs with poison messages",
+        "Pub-sub fan-out build",
+        "Low-code iPaaS rebuild exercise",
+        "Decision-matrix workshop with defended recommendations"
+      ],
+      "competencies": [
+        "Integration pattern selection",
+        "Messaging fundamentals",
+        "Middleware and iPaaS literacy"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Four Integration Styles and When to Use Each",
+          "hours": 3.5,
+          "description": "This chapter frames enterprise integration as a set of classic styles: file transfer, shared database, API calls and messaging. Learners examine each style's coupling, latency and failure behaviour, then finish with a decision matrix they can defend. Realistic scenarios keep the trade-offs concrete throughout.",
+          "understanding": "Learners understand that every integration style is a trade-off between coupling, latency, reliability and operational burden.",
+          "why_important": "Choosing the wrong style is the most expensive early mistake in an enterprise integration project.",
+          "terms": [
+            "file transfer",
+            "shared database",
+            "synchronous integration",
+            "coupling",
+            "decision matrix",
+            "reconciliation"
+          ],
+          "examples": [
+            "A nightly CSV exchange between two toy systems",
+            "A degraded-dependency checkout demonstration",
+            "A scored decision for a price-sync scenario"
+          ],
+          "applications": [
+            "Deciding how to connect a customer's CRM to a new solution",
+            "Auditing an existing point-to-point integration estate"
+          ],
+          "exercises": [
+            "Enterprise landscape mapping exercise",
+            "Batch CSV importer with row-level errors",
+            "Decision matrix with defended recommendations"
+          ],
+          "prereq_concepts": "REST API design and consumption skills from G1 are assumed.",
+          "outcomes": [
+            "Map enterprise landscapes and integration points",
+            "Implement file-based integration with honest error reporting",
+            "Analyse API integration failure modes",
+            "Select and justify integration styles with explicit trade-offs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Enterprise Systems Need Integration",
+              "description": "Learners map a realistic company's systems and see why information must flow between them. The lesson introduces coupling, latency and ownership as the axes of integration decisions. The classic styles are named and previewed.",
+              "concepts": [
+                "Enterprise system landscape",
+                "Coupling and latency",
+                "Integration drivers"
+              ],
+              "topics": [
+                "A day in a company's systems: sales, billing, fulfilment",
+                "Why point solutions multiply integration work",
+                "Coupling, latency and data-ownership trade-offs",
+                "Preview of the four classic integration styles"
+              ],
+              "terms": [
+                "system integration",
+                "coupling",
+                "data ownership",
+                "point-to-point"
+              ],
+              "example": "Demo: whiteboarding the systems of a mid-size company and marking every place the same customer record appears.",
+              "hands_on": "Draw an integration landscape diagram for a fictional company and list the data each system owns.",
+              "objective": "Learners will be able to map an enterprise landscape and identify where integration is needed.",
+              "outcome": "Learners produce a landscape diagram with ownership boundaries and named integration points.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "File Transfer and Shared Database Integration",
+              "description": "Learners study the two oldest styles: exchanging files on a schedule and reading another system's database directly. The lesson covers strengths, hidden costs and failure modes of each. When each style is still the right answer is discussed honestly.",
+              "concepts": [
+                "File-based integration",
+                "Shared database coupling",
+                "Batch semantics"
+              ],
+              "topics": [
+                "Scheduled CSV and file drops",
+                "SFTP conventions and naming discipline",
+                "The shared-database temptation and its costs",
+                "Batch windows, staleness and reconciliation"
+              ],
+              "terms": [
+                "file transfer",
+                "shared database",
+                "batch window",
+                "reconciliation"
+              ],
+              "example": "Demo: two toy systems exchanging a nightly CSV and colliding on a customer record that changed in both.",
+              "hands_on": "Write an import script that consumes a messy CSV batch and reports rows that fail validation.",
+              "objective": "Learners will be able to implement file-based integration and reason about shared-database risks.",
+              "outcome": "Learners' batch importer reports precise row-level failures instead of crashing.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "API Integration and Its Failure Modes",
+              "description": "Learners review synchronous API integration as the modern default, then study its failure modes: cascading slowness, tight coupling and unavailable dependencies. The lesson contrasts synchronous with asynchronous coupling. Mitigations are previewed for later lessons.",
+              "concepts": [
+                "Synchronous coupling",
+                "Failure propagation",
+                "Availability reasoning"
+              ],
+              "topics": [
+                "Request-response integration patterns",
+                "Latency addition and cascading failures",
+                "When the dependency is down: timeouts and fallbacks",
+                "Loosening coupling with asynchrony"
+              ],
+              "terms": [
+                "synchronous integration",
+                "cascading failure",
+                "fallback",
+                "loose coupling"
+              ],
+              "example": "Demo: an order page whose checkout slows to a crawl because one downstream API is degraded, then a fallback response.",
+              "hands_on": "Break a sandbox integration on purpose and document the observed failure behaviour and recovery.",
+              "objective": "Learners will be able to identify API integration failure modes and their mitigations.",
+              "outcome": "Learners write a failure-mode analysis for one sandbox integration.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Choosing an Integration Style with a Decision Matrix",
+              "description": "Learners consolidate the styles into a decision framework covering coupling, latency, reliability and ownership. The lesson applies the matrix to realistic scenarios and defends each choice. Trade-off articulation is the graded skill.",
+              "concepts": [
+                "Decision framework",
+                "Trade-off analysis",
+                "Justified selection"
+              ],
+              "topics": [
+                "Axes: coupling, latency, reliability, operational burden",
+                "Scoring scenarios against the axes",
+                "Presenting and defending a choice",
+                "Documenting the decision for later teams"
+              ],
+              "terms": [
+                "decision matrix",
+                "trade-off",
+                "architecture decision record"
+              ],
+              "example": "Demo: scoring two candidate styles for a nightly price-sync scenario and picking the winner on explicit criteria.",
+              "hands_on": "Complete a decision matrix for two assigned scenarios and present each recommendation in three sentences.",
+              "objective": "Learners will be able to select and justify an integration style for a given scenario.",
+              "outcome": "Learners' recommendations cite explicit trade-offs rather than habit or preference.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Messaging Patterns: Queues, Pub-Sub and Events",
+          "hours": 3.5,
+          "description": "This chapter is the messaging core: point-to-point queues, publish-subscribe topics and event design. Learners run real brokers locally, handle poison messages and redelivery, and design events as versioned contracts. The batch-versus-streaming decision closes the chapter.",
+          "understanding": "Learners understand how asynchronous messaging decouples systems and what guarantees and duties come with it.",
+          "why_important": "Queues and events are the backbone of reliable enterprise integration and of most workflow automation.",
+          "terms": [
+            "queue",
+            "topic",
+            "dead-letter queue",
+            "fan-out",
+            "at-least-once delivery",
+            "idempotent consumer"
+          ],
+          "examples": [
+            "Fifty orders through a competing-consumer queue",
+            "One event fanned out to three subscribers",
+            "An event payload evolved without breaking consumers"
+          ],
+          "applications": [
+            "Order processing behind a web store",
+            "Notifying multiple systems of a customer record change"
+          ],
+          "exercises": [
+            "Poison-message lab with dead-lettering",
+            "Three-subscriber pub-sub build",
+            "Idempotent consumer test against redelivery"
+          ],
+          "prereq_concepts": "Integration style trade-offs from the previous chapter are required context.",
+          "outcomes": [
+            "Operate queues with acknowledgement and dead-letter handling",
+            "Design pub-sub flows with topics and fan-out",
+            "Design versioned, idempotent event consumers",
+            "Choose between batch and streaming on explicit criteria"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Point-to-Point Queues and Competing Consumers",
+              "description": "Learners work with point-to-point queues: one message, one consumer, with competing workers for scale. The lesson covers enqueue, dequeue, acknowledgement and poison messages. A local queue is used hands-on throughout.",
+              "concepts": [
+                "Point-to-point messaging",
+                "Acknowledgement",
+                "Competing consumers"
+              ],
+              "topics": [
+                "Queue anatomy: enqueue, dequeue, acknowledge",
+                "Competing consumers for horizontal scale",
+                "Poison messages and dead-letter queues",
+                "At-least-once delivery and its consequences"
+              ],
+              "terms": [
+                "queue",
+                "acknowledgement",
+                "dead-letter queue",
+                "competing consumers"
+              ],
+              "example": "Demo: pushing fifty orders through a local queue processed by two competing worker processes.",
+              "hands_on": "Run a local queue with two workers, inject a poison message, and route it to a dead-letter queue.",
+              "objective": "Learners will be able to use point-to-point queues with acknowledgement and dead-letter handling.",
+              "outcome": "Learners' queue demo processes all valid messages and quarantines the poison one.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Publish-Subscribe, Topics and Fan-Out Delivery",
+              "description": "Learners contrast queues with pub-sub, where one event reaches many independent subscribers. The lesson covers topics, fan-out and independent failure of subscribers. When to broadcast rather than command is debated.",
+              "concepts": [
+                "Publish-subscribe",
+                "Topic design",
+                "Fan-out semantics"
+              ],
+              "topics": [
+                "Topics and subscriptions",
+                "Fan-out to multiple consumers",
+                "Independent subscriber failure and retry",
+                "Commands versus events as messages"
+              ],
+              "terms": [
+                "publish-subscribe",
+                "topic",
+                "fan-out",
+                "event notification"
+              ],
+              "example": "Demo: publishing one order-created event to a topic and watching billing, email and analytics subscribers each receive it.",
+              "hands_on": "Build a pub-sub flow on a local broker where three subscribers react to one event independently.",
+              "objective": "Learners will be able to design pub-sub flows with topics and multiple subscribers.",
+              "outcome": "Learners demonstrate one event driving three independent, separately failing subscribers.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Event Design: Payloads, Schemas and Delivery Guarantees",
+              "description": "Learners design events as mini-contracts: named facts with versioned payloads. The lesson covers fat versus thin events, schema registry ideas and delivery guarantees. Consumers are designed to be idempotent.",
+              "concepts": [
+                "Event contracts",
+                "Schema evolution",
+                "Delivery guarantees"
+              ],
+              "topics": [
+                "Event naming and payload design",
+                "Fat events versus event notifications",
+                "Schema versioning and compatibility",
+                "At-least-once, at-most-once and effectively-once processing"
+              ],
+              "terms": [
+                "event payload",
+                "schema versioning",
+                "at-least-once delivery",
+                "idempotent consumer"
+              ],
+              "example": "Demo: evolving an order event's payload and showing old consumers still working through additive fields.",
+              "hands_on": "Define two event schemas with version fields and write an idempotent consumer that survives a redelivery.",
+              "objective": "Learners will be able to design versioned events and idempotent consumers.",
+              "outcome": "Learners' consumer processes a redelivered event exactly once in effect.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Comparing Batch ETL with Event Streaming",
+              "description": "Learners place messaging on the data-plane spectrum, contrasting nightly ETL with continuous event streams. The lesson covers when near-real-time is worth its complexity. A simple decision checklist is produced.",
+              "concepts": [
+                "Batch versus streaming",
+                "Latency requirements",
+                "Complexity budget"
+              ],
+              "topics": [
+                "ETL pipelines and batch windows",
+                "Event streams and near-real-time flow",
+                "The operational cost of streaming",
+                "A latency-versus-complexity checklist"
+              ],
+              "terms": [
+                "ETL",
+                "event stream",
+                "latency budget",
+                "watermark"
+              ],
+              "example": "Demo: the same data movement done as a nightly batch and then as a stream, with arrival-time comparison.",
+              "hands_on": "Classify five business needs as batch or streaming and write the checklist question that decided each.",
+              "objective": "Learners will be able to decide between batch and streaming approaches from requirements.",
+              "outcome": "Learners justify each classification with explicit latency and complexity reasoning.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Middleware, Brokers and the iPaaS Category",
+          "hours": 3.0,
+          "description": "This chapter situates messaging tools in the wider middleware landscape and puts them into practice. Learners categorize brokers, buses, gateways and iPaaS platforms, then run a real flow on a local broker from Python. The chapter ends with a build-versus-subscribe recommendation exercise.",
+          "understanding": "Learners understand where each middleware category fits and can run a broker-based flow themselves.",
+          "why_important": "FDEs must speak this vocabulary with customer IT teams and often choose between iPaaS and code.",
+          "terms": [
+            "message broker",
+            "API gateway",
+            "iPaaS",
+            "connector",
+            "exchange",
+            "binding"
+          ],
+          "examples": [
+            "An integration drawn with and without a broker",
+            "A low-code rebuild of the CSV exchange",
+            "A local producer-consumer pair with inspection"
+          ],
+          "applications": [
+            "Assessing a customer's existing middleware estate",
+            "Proposing an iPaaS-based quick integration during discovery"
+          ],
+          "exercises": [
+            "Middleware annotation exercise",
+            "Build-versus-subscribe recommendation",
+            "Local broker flow with message inspection"
+          ],
+          "prereq_concepts": "Queue and pub-sub patterns from the previous chapter are required.",
+          "outcomes": [
+            "Identify middleware categories and their duties",
+            "Evaluate iPaaS platforms against custom code",
+            "Run and inspect messaging flows on a local broker"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Message Brokers and Middleware Categories",
+              "description": "Learners tour the middleware toolbox: brokers, enterprise service buses, API gateways and workflow engines. The lesson places each category on the landscape and explains its job in one sentence. The danger of over-engineering is discussed.",
+              "concepts": [
+                "Broker role",
+                "Middleware categories",
+                "Landscape orientation"
+              ],
+              "topics": [
+                "Message brokers versus service buses",
+                "API gateways and their traffic duties",
+                "Workflow engines and orchestration",
+                "When middleware becomes accidental complexity"
+              ],
+              "terms": [
+                "message broker",
+                "enterprise service bus",
+                "API gateway",
+                "orchestration"
+              ],
+              "example": "Demo: drawing the same integration with and without a broker, then counting the failure cases each version has.",
+              "hands_on": "Annotate a given architecture diagram with every middleware component and its one-sentence job.",
+              "objective": "Learners will be able to identify middleware categories and their roles in an architecture.",
+              "outcome": "Learners correctly label an unfamiliar architecture's middleware and explain its purpose.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Integration Platforms as a Service: iPaaS and Connectors",
+              "description": "Learners survey the iPaaS category: hosted platforms with pre-built connectors for common SaaS systems. The lesson covers what connectors do, where they stop working and when iPaaS beats custom code. Licensing and operational implications are covered.",
+              "concepts": [
+                "iPaaS capabilities",
+                "Connector limitations",
+                "Build versus subscribe"
+              ],
+              "topics": [
+                "What an iPaaS provides: connectors, mapping, monitoring",
+                "Where pre-built connectors stop working",
+                "iPaaS versus custom code decision factors",
+                "Costs, lock-in and operational ownership"
+              ],
+              "terms": [
+                "iPaaS",
+                "connector",
+                "low-code integration",
+                "lock-in"
+              ],
+              "example": "Demo: rebuilding the earlier CSV exchange as a five-step low-code flow in an iPaaS-style sandbox tool.",
+              "hands_on": "Rebuild one previous exercise as a low-code flow and write a build-versus-subscribe recommendation for it.",
+              "objective": "Learners will be able to evaluate iPaaS platforms against custom integration code.",
+              "outcome": "Learners deliver a recommendation with explicit criteria for cost, control and maintainability.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running a Messaging Flow on a Local Broker",
+              "description": "Learners install a lightweight local broker and run a complete flow: publish, route, transform and consume. The lesson covers broker admin basics: queues, exchanges and inspection. This grounds all previous patterns in running software.",
+              "concepts": [
+                "Broker operation",
+                "Message routing",
+                "Local development"
+              ],
+              "topics": [
+                "Installing and running a lightweight broker",
+                "Declaring queues, exchanges and bindings",
+                "Publishing and consuming from Python",
+                "Inspecting message flow and handling stuck messages"
+              ],
+              "terms": [
+                "exchange",
+                "binding",
+                "consumer",
+                "broker administration"
+              ],
+              "example": "Demo: a Python producer and consumer chatting over a local broker with live message inspection.",
+              "hands_on": "Stand up a local broker and run a producer-consumer pair, including inspecting one stuck message.",
+              "objective": "Learners will be able to operate a local broker end to end from Python.",
+              "outcome": "Learners' broker runs a flow they can inspect, restart and debug unaided.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "G2-M02",
+      "title": "Integrating Enterprise Systems: CRM, ERP and Legacy Interfaces",
+      "hours": 10,
+      "description": "This module walks the systems a real enterprise runs and the interfaces they expose. Learners tour CRM, ERP, HR and ticketing platforms, then build webhook receivers, SOAP wrappers and SFTP batch jobs. The module closes with a complete CRM-to-ERP synchronization project.",
+      "purpose": "To give learners hands-on experience with the systems and interface styles they will meet on enterprise engagements.",
+      "concepts_skills": [
+        "CRM and ERP object models",
+        "Webhook reception, verification and idempotency",
+        "SOAP and WSDL literacy",
+        "SFTP and CSV batch conventions",
+        "Sync design: triggers, mappings, failure paths",
+        "Reconciliation and operational runbooks"
+      ],
+      "why_important": "Customer engagements live inside these systems, and an FDE who knows them earns instant credibility.",
+      "prerequisites": "Learners must have completed G2-M01 and G1's client and idempotency work.",
+      "objectives": [
+        "Navigate CRM and ERP object models",
+        "Receive webhooks securely and idempotently",
+        "Call SOAP services and run SFTP batches",
+        "Design a sync integration with explicit failure paths",
+        "Deliver a hardened CRM-to-ERP synchronization project"
+      ],
+      "activities": [
+        "Sandbox CRM and ERP exploration labs",
+        "Webhook receiver build with forgery tests",
+        "SOAP wrapping exercise",
+        "Capstone CRM-to-ERP sync project"
+      ],
+      "competencies": [
+        "Enterprise system literacy",
+        "Webhook engineering",
+        "Legacy interface handling",
+        "End-to-end integration delivery"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "A Tour of Enterprise Systems: CRM, ERP, HR and Ticketing",
+          "hours": 3.0,
+          "description": "This chapter tours the systems a real enterprise runs: CRM, ERP, HR and ITSM. Learners map each system's core objects and integration touchpoints, and study why master data and audit rules make ERPs resist change. The tour ends with an onboarding flow that ties the landscape together.",
+          "understanding": "Learners understand what each enterprise system is for, what data it owns and where integration plugs in.",
+          "why_important": "An FDE cannot integrate systems whose object models and rules they do not understand.",
+          "terms": [
+            "CRM",
+            "opportunity",
+            "ERP",
+            "master data",
+            "ITSM",
+            "single sign-on"
+          ],
+          "examples": [
+            "Tracing one deal through CRM objects",
+            "A purchase order's journey through ERP modules",
+            "An employee onboarding across five SaaS tools"
+          ],
+          "applications": [
+            "Discovery interviews with a customer's IT team",
+            "Planning an integration around ERP posting rules"
+          ],
+          "exercises": [
+            "CRM deal-chain documentation",
+            "ERP module-journey mapping",
+            "SaaS onboarding flow design"
+          ],
+          "prereq_concepts": "Integration style vocabulary from the first module is required.",
+          "outcomes": [
+            "Navigate CRM object models and touchpoints",
+            "Explain ERP structure and integration constraints",
+            "Map HR, ITSM and SaaS integration needs",
+            "Design cross-system onboarding flows"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "CRM Systems: Leads, Contacts and the Pipeline",
+              "description": "Learners tour the CRM: accounts, contacts, leads, opportunities and custom fields. The lesson maps the core objects to a sales process and shows where integrations typically plug in. Duplicate and merge semantics are introduced.",
+              "concepts": [
+                "CRM object model",
+                "Sales pipeline stages",
+                "Integration touchpoints"
+              ],
+              "topics": [
+                "Core CRM objects and their relationships",
+                "Pipeline stages and their automation hooks",
+                "Custom fields and picklists",
+                "Duplicates, merges and record ownership"
+              ],
+              "terms": [
+                "CRM",
+                "opportunity",
+                "lead",
+                "custom field"
+              ],
+              "example": "Demo: tracing one deal through CRM objects from lead to closed-won and marking where an integration would fire.",
+              "hands_on": "Explore a sandbox CRM, create the core record chain for one deal, and sketch two integration touchpoints.",
+              "objective": "Learners will be able to navigate a CRM data model and locate integration touchpoints.",
+              "outcome": "Learners document the object chain for one deal and defend two integration points.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "ERP Systems: Modules, Master Data and Pain Points",
+              "description": "Learners tour ERP concepts: finance, inventory, orders and master data such as items and customers. The lesson explains why ERPs are integration hubs and why they resist change. Common integration patterns around ERPs are named.",
+              "concepts": [
+                "ERP module map",
+                "Master data",
+                "Change resistance"
+              ],
+              "topics": [
+                "Finance, inventory, order and procurement modules",
+                "Master data versus transactional data",
+                "Why ERPs resist change: audits and postings",
+                "Integration patterns: IDOCs, flat files and APIs"
+              ],
+              "terms": [
+                "ERP",
+                "master data",
+                "general ledger",
+                "IDOC"
+              ],
+              "example": "Demo: following one purchase through ERP modules from order to journal entry and seeing where data is duplicated.",
+              "hands_on": "Map a purchase order's journey across ERP modules and mark the master data it depends on.",
+              "objective": "Learners will be able to explain ERP structure and its integration constraints.",
+              "outcome": "Learners produce a module-journey map showing master data dependencies.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "HR Platforms, Ticketing and the Wider SaaS Landscape",
+              "description": "Learners survey HR systems, IT ticketing and the broader SaaS estate a modern company runs. The lesson identifies common integration needs like identity provisioning and case escalation. It also covers app sprawl and its integration cost.",
+              "concepts": [
+                "SaaS category map",
+                "Identity provisioning",
+                "Case escalation flows"
+              ],
+              "topics": [
+                "HR systems: employees, org structure and payroll edges",
+                "ITSM ticketing: incidents, requests and SLAs",
+                "Identity and single sign-on as the universal integration",
+                "SaaS sprawl and integration debt"
+              ],
+              "terms": [
+                "HRIS",
+                "ITSM",
+                "service level agreement",
+                "single sign-on"
+              ],
+              "example": "Demo: an employee onboarding that must create accounts in five systems, automated through one identity event.",
+              "hands_on": "List the SaaS systems of a fictional company and design the onboarding flow that provisions them all.",
+              "objective": "Learners will be able to map the wider SaaS landscape and its integration needs.",
+              "outcome": "Learners' onboarding design touches every listed system exactly once.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Webhooks and Legacy Interfaces: SOAP, SFTP and CSV Batches",
+          "hours": 4.0,
+          "description": "This chapter covers the interfaces real integrations actually use: webhooks with signature verification and idempotent processing, SOAP services hidden behind clean wrappers, and disciplined SFTP batch conventions. Learners build, break and fix each interface type. Reliability patterns from earlier modules are applied throughout.",
+          "understanding": "Learners understand how modern webhooks and legacy protocols both deliver events and data, and how to make each trustworthy.",
+          "why_important": "Customer estates mix modern SaaS webhooks with decades-old batch and SOAP interfaces, and FDEs must handle both.",
+          "terms": [
+            "webhook",
+            "HMAC signature",
+            "idempotency key",
+            "SOAP",
+            "WSDL",
+            "SFTP"
+          ],
+          "examples": [
+            "A verified webhook receiver rejecting forgeries",
+            "Duplicate deliveries processed once",
+            "A wrapped SOAP operation with zeep"
+          ],
+          "applications": [
+            "Receiving CRM change events into a deployed solution",
+            "Connecting to an ERP's SOAP interface during a migration"
+          ],
+          "exercises": [
+            "Webhook signature verification lab",
+            "Duplicate-delivery idempotency test",
+            "Nightly SFTP batch round-trip"
+          ],
+          "prereq_concepts": "Idempotency concepts and Python client skills from G1 are required.",
+          "outcomes": [
+            "Receive and verify webhooks securely",
+            "Build idempotent, replayable webhook pipelines",
+            "Call SOAP services from Python with clean wrappers",
+            "Implement disciplined SFTP batch synchronization"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Receiving Webhooks: Endpoints, Signatures and Verification",
+              "description": "Learners build a receiving endpoint for third-party webhooks and verify what arrives. The lesson covers signature verification with shared secrets, replay windows and immediate acknowledgement. Rejecting forged or replayed deliveries is practised.",
+              "concepts": [
+                "Webhook reception",
+                "Signature verification",
+                "Fast acknowledgement"
+              ],
+              "topics": [
+                "Exposing an HTTPS endpoint for events",
+                "HMAC signature verification",
+                "Timestamps and replay windows",
+                "Returning quickly: acknowledge first, process after"
+              ],
+              "terms": [
+                "webhook",
+                "HMAC signature",
+                "replay window",
+                "receipt confirmation"
+              ],
+              "example": "Demo: receiving a sandbox provider's webhook, verifying its HMAC signature in Python, and rejecting a forged one.",
+              "hands_on": "Build a FastAPI endpoint that verifies a webhook signature, rejects forgeries and acknowledges in under a second.",
+              "objective": "Learners will be able to receive webhooks securely and verify their authenticity.",
+              "outcome": "Learners' endpoint accepts genuine deliveries, rejects forged ones and never processes twice.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Making Webhook Processing Reliable and Idempotent",
+              "description": "Learners design webhook processing that survives duplicates, outages and poison payloads. The lesson covers idempotency keys, durable queues for processing and replay from the provider's logs. Retries and dead-lettering are applied.",
+              "concepts": [
+                "Duplicate handling",
+                "Durable processing",
+                "Provider replay"
+              ],
+              "topics": [
+                "The at-least-once delivery reality",
+                "Idempotency keys and processed-event stores",
+                "Queueing work behind the endpoint",
+                "Replaying missed events after downtime"
+              ],
+              "terms": [
+                "idempotency key",
+                "event store",
+                "replay",
+                "dead-letter queue"
+              ],
+              "example": "Demo: delivering the same webhook three times and showing only one processed effect thanks to idempotency.",
+              "hands_on": "Add an idempotent processing pipeline behind the webhook endpoint and test duplicate delivery behaviour.",
+              "objective": "Learners will be able to build idempotent, replayable webhook processing pipelines.",
+              "outcome": "Learners' pipeline processes duplicates once and recovers lost events by replay.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Reading SOAP Services and Legacy Protocols",
+              "description": "Learners learn to read WSDL contracts and call SOAP services with Python, treating them as heritage rather than fashion. The lesson covers envelopes, namespaces and common quirks like custom auth headers. Respectful wrapping of legacy services is practised.",
+              "concepts": [
+                "SOAP structure",
+                "WSDL contracts",
+                "Legacy wrapping"
+              ],
+              "topics": [
+                "The SOAP envelope and XML namespaces",
+                "Reading a WSDL to find operations",
+                "Calling SOAP from Python with zeep",
+                "Quirks: custom headers, attachments and error formats"
+              ],
+              "terms": [
+                "SOAP",
+                "WSDL",
+                "XML envelope",
+                "zeep client"
+              ],
+              "example": "Demo: calling a public SOAP test service with zeep and printing the parsed response object.",
+              "hands_on": "Invoke two operations of a sandbox SOAP service and wrap them in clean Python functions.",
+              "objective": "Learners will be able to read a WSDL and call SOAP services from Python.",
+              "outcome": "Learners' wrapper hides the SOAP details behind one clean function per operation.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Batch Synchronization over SFTP and CSV",
+              "description": "Learners implement disciplined batch integration over SFTP: agreed file layouts, naming, checksums and rejection files. The lesson covers scheduling, partial loads and reconciliation. This remains the lingua franca of many enterprises.",
+              "concepts": [
+                "Batch conventions",
+                "SFTP discipline",
+                "Reconciliation"
+              ],
+              "topics": [
+                "File naming, headers and control records",
+                "Checksums and transfer verification",
+                "Partial loads and rejection reporting",
+                "Scheduling with cron and monitoring failures"
+              ],
+              "terms": [
+                "SFTP",
+                "control record",
+                "checksum",
+                "rejection file"
+              ],
+              "example": "Demo: generating a daily export with a control record and checksum, then validating it on import.",
+              "hands_on": "Write producer and consumer scripts for a nightly CSV batch with control records and a rejection report.",
+              "objective": "Learners will be able to implement disciplined SFTP batch synchronization.",
+              "outcome": "Learners' batch round-trip validates checksums and reports rejected rows clearly.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Project: Keeping a CRM and an ERP in Sync",
+          "hours": 3.0,
+          "description": "This chapter is the school's capstone: a working sync integration between sandbox CRM and ERP systems. Learners design triggers, mappings and failure paths, implement the incremental service, then harden it with retries, reconciliation and a runbook. The finished project is a portfolio-grade deliverable.",
+          "understanding": "Learners understand how analysis, design and reliability patterns combine in one end-to-end integration.",
+          "why_important": "This is the closest a course gets to a real customer integration engagement.",
+          "terms": [
+            "one-way sync",
+            "field mapping",
+            "upsert",
+            "reconciliation report",
+            "runbook",
+            "drift"
+          ],
+          "examples": [
+            "A reviewed sync design document",
+            "An incremental sync run transferring only changes",
+            "A recovery demo after an injected mid-run failure"
+          ],
+          "applications": [
+            "A CRM-to-ERP customer sync engagement",
+            "Migrating a legacy batch sync to an event-driven flow"
+          ],
+          "exercises": [
+            "Design document review workshop",
+            "End-to-end sync implementation",
+            "Failure-recovery demonstration and runbook"
+          ],
+          "prereq_concepts": "All prior G2 content, plus resilient client patterns from G1, feeds this project.",
+          "outcomes": [
+            "Design synchronization integrations with explicit failure paths",
+            "Implement incremental, mapped sync services",
+            "Harden syncs with retries, reconciliation and runbooks"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Designing the Sync: Triggers, Mappings and Failure Paths",
+              "description": "Learners design a realistic one-way sync between sandbox CRM and ERP systems. The lesson covers trigger choice, field mapping tables and failure-path enumeration before any coding. The design document is the graded artifact.",
+              "concepts": [
+                "Sync architecture",
+                "Field mapping",
+                "Failure enumeration"
+              ],
+              "topics": [
+                "One-way versus bidirectional sync and their dangers",
+                "Trigger options: webhooks, polling, batches",
+                "Mapping tables and transformation rules",
+                "Enumerating failure paths before writing code"
+              ],
+              "terms": [
+                "one-way sync",
+                "field mapping",
+                "transformation rule",
+                "failure path"
+              ],
+              "example": "Demo: reviewing a completed sync design document for the same scenario and critiquing its failure list.",
+              "hands_on": "Write the sync design document: trigger, mapping table and at least six enumerated failure paths.",
+              "objective": "Learners will be able to design a synchronization integration on paper before code.",
+              "outcome": "Learners' design document survives a review that tries to find an unhandled failure.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Building the CRM-to-ERP Synchronization Service",
+              "description": "Learners implement their design: a Python sync service moving customer and order data from the sandbox CRM to the ERP. The lesson covers incremental fetch, transformation and create-or-update logic. All code respects the design's mapping table.",
+              "concepts": [
+                "Incremental sync",
+                "Transformation code",
+                "Upsert logic"
+              ],
+              "topics": [
+                "Fetching only changed records since the last run",
+                "Applying mapping and transformation rules",
+                "Create-or-update against the target system",
+                "Logging every decision for audit"
+              ],
+              "terms": [
+                "incremental fetch",
+                "watermark",
+                "upsert",
+                "sync window"
+              ],
+              "example": "Demo: running the sync twice and showing the second run transfers only the changed records.",
+              "hands_on": "Implement the sync service end to end against sandbox systems, including a dry-run mode.",
+              "objective": "Learners will be able to implement a mapped, incremental synchronization service.",
+              "outcome": "Learners' service moves the agreed data correctly and reports every action taken.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Hardening the Sync: Conflicts, Retries and Reconciliation",
+              "description": "Learners harden the sync against the real world: conflicts, partial failures and drift. The lesson adds retries, a reconciliation report and a runbook for operators. The project is then presented as a portfolio deliverable.",
+              "concepts": [
+                "Conflict handling",
+                "Reconciliation reporting",
+                "Operational runbook"
+              ],
+              "topics": [
+                "Detecting and reporting conflicting records",
+                "Retry and resume after partial failure",
+                "Reconciliation reports and drift detection",
+                "Writing the operator runbook"
+              ],
+              "terms": [
+                "conflict detection",
+                "reconciliation report",
+                "runbook",
+                "drift"
+              ],
+              "example": "Demo: injecting a mid-run failure and showing the service resume without duplicates or gaps.",
+              "hands_on": "Add retry, reconciliation reporting and a runbook, then demonstrate recovery from an injected failure.",
+              "objective": "Learners will be able to harden a sync service for safe unattended operation.",
+              "outcome": "Learners present a sync that recovers from failure and produces a reconciliation report.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

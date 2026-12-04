@@ -1,0 +1,37 @@
+{
+  "code": "L",
+  "title": "School L — AI Agents, Tool Use and Workflow Automation",
+  "description": "School L turns LLMs from text generators into systems that act. Learners build the agent loop in which a model plans, calls external tools, inspects results and iterates, and they define the typed tool schemas and function-calling contracts that make those calls reliable. The first course adds the engineering that separates a demo from a product: planning patterns, memory, guardrails, sandboxed execution, human approvals and tracing. The second course scales single agents into stateful, graph-orchestrated workflows and multi-agent teams, with checkpoints, resume and streamed progress. The school closes with enterprise automation case studies and the judgement to recommend against an agent when a workflow would serve the customer better.",
+  "purpose": "Customer AI deployments fail at the plumbing between the model and the customer's systems far more often than at the model itself. This school teaches learners to build that plumbing: dependable tool-using agents and orchestrated automations that respect budgets, approvals and audit trails. It converts the prompting, API and retrieval skills from Schools G, J and K into systems that take actions safely.",
+  "skills": [
+    "Designing typed tool schemas and function-calling contracts",
+    "Implementing and debugging agent loops with ReAct-style reasoning",
+    "Adding planning, reflection and layered memory to agents",
+    "Engineering guardrails, sandboxing and human-in-the-loop approvals",
+    "Tracing, evaluating and cost-accounting agent behaviour",
+    "Modelling workflows as stateful graphs with checkpoints and resume",
+    "Streaming live progress to user-facing interfaces",
+    "Composing router, team and hierarchical multi-agent systems",
+    "Applying safety, compliance and auditability requirements to automations",
+    "Deciding when a problem should not be solved with an agent"
+  ],
+  "prerequisites": "Learners should have completed School G (API engineering and enterprise integration), School J (generative AI and LLM engineering) and School K (embeddings, vector databases and RAG), because agents combine those API, LLM and retrieval skills.",
+  "outcomes": [
+    "Explain what an agent is and where it sits on the autonomy spectrum.",
+    "Design typed tool schemas and implement reliable function calling.",
+    "Build, trace and debug a complete tool-using agent.",
+    "Harden agents with planning, memory, guardrails and human approval gates.",
+    "Model business processes as stateful graphs with checkpoints and resume.",
+    "Compose router, team and hierarchical multi-agent systems.",
+    "Evaluate, monitor and cost agent systems with evidence.",
+    "Recommend for or against agentic designs with structured justification."
+  ],
+  "deliverables": [
+    "A working tool-using agent with typed tools, traces and a step budget",
+    "A guardrailed agent with memory, sandboxed execution and an approval gate",
+    "A stateful multi-step workflow graph with checkpoint resume and a live progress dashboard",
+    "A multi-agent automation prototype for an enterprise case study",
+    "An evaluation report and a workflow-versus-agent decision memo for a customer scenario"
+  ],
+  "fde_relationship": "Forward Deployed Engineers are the people who wire a customer's systems to an AI platform, and agents are increasingly the shape that wiring takes. FDEs must prototype tool-using agents on customer data within days, then harden them with guardrails, approvals and audit trails until they can survive production. This school provides both the fast prototyping loop and the reliability discipline, along with the judgement to talk a customer out of an agent when a simpler workflow would serve them better."
+}

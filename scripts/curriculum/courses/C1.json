@@ -1,0 +1,1104 @@
+{
+  "code": "C1",
+  "school": "C",
+  "title": "Python Programming from Beginner to Intermediate",
+  "hours": 55,
+  "tag": "core",
+  "description": "C1 is the programme's flagship language course, taking learners from a blank laptop to confident intermediate Python across five modules. It begins with environment setup, syntax and error literacy, then builds core data types, collections, control flow and functions. Files, exceptions, imports, pip and virtual environments follow, so that programs survive real data and other machines. The course closes with intermediate patterns, including comprehensions, generators, datetime, json, csv, argparse and logging, applied in three guided mini-projects.",
+  "studies": [
+    "Installing Python and building a VS Code working environment",
+    "Core data types, strings and collection structures",
+    "Control flow, functions and program organisation",
+    "Files, exceptions, modules, pip and virtual environments",
+    "Intermediate patterns: comprehensions, generators and standard-library tooling",
+    "Three guided mini-projects delivered as command-line tools"
+  ],
+  "why_fde": "Forward Deployed Engineers prototype, integrate and automate in Python on customer machines. Fluency in this course underpins every later school, from databases and data engineering to backend development and AI applications.",
+  "prerequisites": "None within School C. Learners should have completed A1, A2 and B2 before starting this course.",
+  "technologies": [
+    "Python 3.12",
+    "Visual Studio Code with the Python extension",
+    "pip and PyPI",
+    "venv virtual environments",
+    "pathlib",
+    "datetime, json and csv standard-library modules",
+    "argparse",
+    "logging and pdb"
+  ],
+  "outcomes": [
+    "Learners can set up, run and troubleshoot Python programs on any major operating system",
+    "Learners can choose and manipulate the correct built-in collection for a data task",
+    "Learners can structure programs with functions, modules and clear naming",
+    "Learners can process files and handle exceptions robustly on imperfect data",
+    "Learners can manage dependencies with pip and virtual environments",
+    "Learners can apply comprehensions, generators and core standard-library modules",
+    "Learners can deliver a documented command-line tool end to end"
+  ],
+  "assignments": [
+    "Environment Setup Runbook — a written, verified guide that reproduces the learner's Python setup in three commands",
+    "Broken-Program Repair Clinic — six faulty programs diagnosed and fixed with written root causes",
+    "Three Mini-Projects — a word-frequency counter, a CSV-to-JSON converter and a persistent task tracker delivered as CLIs"
+  ],
+  "final_assessment": "Learners deliver the three mini-projects from a fresh project folder in a timed practical, demonstrating each tool on supplied data and answering structure questions. The task tracker must run, persist state between invocations and recover from a corrupted store.",
+  "modules": [
+    {
+      "code": "C1-M01",
+      "title": "Python Environment, Syntax and First Programs",
+      "hours": 11,
+      "description": "Learners install Python on their own operating system, configure Visual Studio Code as a working editor, and run their first programs from both the terminal and the interactive interpreter. The module establishes the habits of careful syntax, deliberate comments and reading error messages instead of fearing them. By the end, learners troubleshoot common first-program problems such as wrong interpreter paths, indentation mistakes and missing files. Everything later in the programme assumes this environment works.",
+      "purpose": "To remove every environmental obstacle between a learner and running Python code, and to make error messages a tool rather than a threat.",
+      "concepts_skills": [
+        "Installing and verifying Python 3 interpreters",
+        "Configuring VS Code with the Python extension",
+        "Running scripts and REPL sessions from a terminal",
+        "Python syntax, indentation and comments",
+        "Statements, expressions and step-by-step evaluation",
+        "Reading tracebacks and error messages",
+        "Troubleshooting first-program environment and syntax errors"
+      ],
+      "why_important": "A reliable, reproducible local setup is the foundation on which all later coding confidence is built.",
+      "prerequisites": "None within this course; school-level entry requirements only.",
+      "objectives": [
+        "Install Python 3 and verify the version from a terminal",
+        "Configure VS Code to run and edit a Python file",
+        "Execute scripts and REPL expressions and explain the difference",
+        "Write syntactically correct programs with clean indentation",
+        "Interpret a traceback and locate the failing line",
+        "Diagnose and fix common first-program errors"
+      ],
+      "activities": [
+        "Guided installation laboratory with verification commands",
+        "Paired troubleshooting session on a set of deliberately broken first programs",
+        "REPL exploration exercises with arithmetic, strings and help()"
+      ],
+      "competencies": [
+        "Prepares a working Python environment on any major operating system",
+        "Runs and edits Python programs confidently in VS Code and the terminal",
+        "Reads error messages and isolates the failing line before asking for help"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Setting Up Python and the VS Code Workspace",
+          "hours": 5.5,
+          "description": "Learners install the Python 3 interpreter on Windows, macOS or Linux, add it to the terminal PATH, and configure Visual Studio Code with the Python extension. They run their first programs both as saved scripts and as interactive REPL expressions. The chapter ends with each learner verifying a fully working environment and documenting the setup for later reproducibility.",
+          "understanding": "After this chapter learners understand what the interpreter does with their code, why the PATH matters, and how the editor, the terminal and the REPL divide the work of programming.",
+          "why_important": "A reproducible, verified environment prevents weeks of lost time later in the programme.",
+          "terms": ["interpreter", "PATH environment variable", "REPL", "integrated development environment", "interpreter selection"],
+          "examples": [
+            "Verifying an installation with python --version and where python",
+            "Running hello_customer.py from both the VS Code Run button and the terminal"
+          ],
+          "applications": [
+            "Setting up a new engineer's laptop on day one at a customer site",
+            "Verifying Python exists before deploying a script to a client workstation"
+          ],
+          "exercises": [
+            "Install and verify Python on your own machine and record the outputs",
+            "Fix three deliberately broken setups: wrong PATH, Windows store alias, missing editor extension",
+            "REPL scratchpad drills with arithmetic, strings and help()"
+          ],
+          "prereq_concepts": "Basic familiarity with files, folders and an operating system from School B.",
+          "outcomes": [
+            "Install and verify a Python 3 interpreter on any major operating system",
+            "Configure VS Code with the Python extension and select the correct interpreter",
+            "Run programs as saved scripts and as REPL expressions",
+            "Document a personal environment setup for troubleshooting"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Installing Python 3 on Windows, macOS and Linux",
+              "description": "Learners download and install the current Python 3 release on their own operating system, add it to the PATH, and verify the installation from a terminal. Common installer pitfalls such as the Windows store alias and conflicting versions are diagnosed and resolved.",
+              "concepts": ["Python interpreter installation", "PATH environment variable", "Version conflicts"],
+              "topics": ["Downloading installers from python.org", "Windows PATH checkbox and store alias pitfalls", "macOS Homebrew and Linux package managers", "Verifying with python --version", "Managing multiple installed versions"],
+              "terms": ["interpreter", "PATH", "installer", "Homebrew"],
+              "example": "Demo: running python --version and where python on Windows to confirm the interpreter is installed and reachable from any terminal.",
+              "hands_on": "Install Python 3 on your own machine, run the version checks in a terminal, and record the exact outputs in a setup note.",
+              "objective": "Learners will be able to install Python 3, add it to PATH, and verify the interpreter version from any terminal.",
+              "outcome": "Every learner has a verified Python 3 installation and a written record of the version and install path.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Configuring VS Code with the Python Extension",
+              "description": "Learners turn Visual Studio Code into a working Python environment by installing the Python extension, selecting the interpreter, and using the integrated terminal. Files, folders, run buttons and essential settings are explored until a first program runs with one click.",
+              "concepts": ["Editor configuration", "Interpreter selection", "Integrated terminal"],
+              "topics": ["Installing the Python and Pylance extensions", "Choosing the interpreter in VS Code", "Creating and saving .py files", "Running with the Run button versus the terminal", "Essential settings for a productive workspace"],
+              "terms": ["Python extension", "Pylance", "interpreter selection", "integrated terminal"],
+              "example": "Demo: creating hello_customer.py in VS Code, selecting the right interpreter, and running it with both the Run button and the integrated terminal.",
+              "hands_on": "Configure VS Code on your machine, create a project folder, and run a two-line program that prints your name and today's goal.",
+              "objective": "Learners will be able to configure VS Code, select the correct interpreter, and run a saved Python file.",
+              "outcome": "A working VS Code workspace in which learners create, edit and run Python files without leaving the editor.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Running Scripts and the REPL from the Terminal",
+              "description": "Learners contrast the interactive read-evaluate-print loop with running saved scripts, and practise both from a terminal. Simple expressions, the help browser and exiting cleanly are covered so the REPL becomes a scratchpad for quick experiments.",
+              "concepts": ["REPL interaction", "Script execution", "Interactive help"],
+              "topics": ["Starting and exiting the REPL", "Evaluating expressions interactively", "Running python script.py from a terminal", "Using help() and dir() for discovery", "When to use the REPL versus a file"],
+              "terms": ["REPL", "script", "prompt", "help()"],
+              "example": "Demo: computing 19 * 37 in the REPL, then running the same calculation saved in total.py from the terminal.",
+              "hands_on": "Complete ten quick arithmetic and print experiments in the REPL, then save one of them as a runnable script file.",
+              "objective": "Learners will be able to run Python both interactively in the REPL and as saved scripts from the terminal.",
+              "outcome": "Learners choose confidently between the REPL for experiments and files for reusable programs.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Python Syntax, Statements and First Error Messages",
+          "hours": 5.5,
+          "description": "With the environment working, learners study the rules of Python syntax: indentation blocks, comments, statements and expressions. They read their first tracebacks and learn to fix the classic beginner errors calmly and methodically. The chapter closes with a debugging clinic on deliberately broken programs.",
+          "understanding": "Learners understand that syntax is the grammar the interpreter enforces, that indentation carries meaning, and that a traceback is a map to the failure rather than a verdict.",
+          "why_important": "Reading errors confidently is the single habit that most accelerates early progress.",
+          "terms": ["syntax", "indentation", "statement", "expression", "traceback", "NameError"],
+          "examples": [
+            "Contrasting a correctly indented block with one that raises IndentationError",
+            "Walking through a NameError traceback line by line to the missing name"
+          ],
+          "applications": [
+            "Interpreting error output when a customer's script fails on site",
+            "Writing self-explanatory code with comments where intent is not obvious"
+          ],
+          "exercises": [
+            "Repair five broken one-screen programs that each raise a different common error",
+            "Annotate a program with comments explaining each statement's purpose",
+            "REPL evaluation drills on expressions of increasing complexity"
+          ],
+          "prereq_concepts": "A working Python environment from the previous chapter.",
+          "outcomes": [
+            "Write programs that follow Python's syntax and indentation rules",
+            "Distinguish statements from expressions",
+            "Read a traceback and identify the error type, line and cause",
+            "Fix common first-program errors without assistance"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Indentation, Comments and the Shape of a Program",
+              "description": "Learners study how Python uses four-space indentation to define blocks instead of braces, and how comments document intent. They write short programs whose visual structure mirrors their logical structure. Style rules are introduced early so good habits form in the first week.",
+              "concepts": ["Block indentation", "Comments", "Program layout"],
+              "topics": ["Indentation levels and the four-space convention", "Line comments versus block notes", "Blank lines and readable layout", "Beginner-level PEP 8 in daily practice", "Naming and layout of a small script"],
+              "terms": ["block", "indentation level", "comment", "PEP 8"],
+              "example": "Demo: rewriting a flat, confusing script into an indented, commented version so its logic is visible at a glance.",
+              "hands_on": "Take a deliberately misindented ten-line program, fix every indentation error, and add comments explaining each block.",
+              "objective": "Learners will be able to write correctly indented, commented programs that follow beginner-level PEP 8 layout.",
+              "outcome": "Programs run first time because indentation is deliberate, and comments explain intent.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Expressions, Statements and Step-by-Step Evaluation",
+              "description": "Learners separate expressions, which produce values, from statements, which perform actions. They trace short programs on paper, one evaluation at a time, predicting output before running the code. This habit of manual tracing becomes their first debugging technique.",
+              "concepts": ["Expression evaluation", "Statement execution", "Manual tracing"],
+              "topics": ["Arithmetic and comparison expressions", "Operator precedence and parentheses", "Assignment statements", "Chained evaluations in the REPL", "Predicting output before running"],
+              "terms": ["expression", "statement", "operator precedence", "assignment"],
+              "example": "Demo: evaluating 2 + 3 * 4 ** 2 // 5 step by step on paper, then confirming the answer in the REPL.",
+              "hands_on": "Trace three short programs on paper, writing the value of every expression in order, then run them and compare results.",
+              "objective": "Learners will be able to distinguish expressions from statements and trace short programs by hand.",
+              "outcome": "Learners predict program output before running it and can explain any surprise.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Decoding Tracebacks and Fixing First-Program Bugs",
+              "description": "Learners meet the three most common beginner errors, SyntaxError, NameError and IndentationError, and learn the anatomy of a traceback. They practise a calm four-step method: read the last line, find the numbered line, form a hypothesis, test the fix.",
+              "concepts": ["Traceback anatomy", "Common beginner errors", "Fix-and-verify cycles"],
+              "topics": ["Reading the traceback bottom-up", "SyntaxError causes and fixes", "NameError and misspelled or unassigned names", "IndentationError diagnosis", "Forming and testing a fix hypothesis"],
+              "terms": ["traceback", "SyntaxError", "NameError", "IndentationError"],
+              "example": "Demo: causing each of the three errors live in the REPL, reading the traceback, and fixing each one in turn.",
+              "hands_on": "Repair a worksheet of six broken mini-programs using the four-step traceback method, logging each root cause.",
+              "objective": "Learners will be able to read a traceback, classify the error and apply a verified fix.",
+              "outcome": "Learners fix standard first-program errors independently instead of restarting from scratch.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C1-M02",
+      "title": "Core Data Types and Collection Structures",
+      "hours": 11,
+      "description": "Learners meet Python's core data types: integers, floats, strings, booleans and None. They then build the workhorse collections: lists, tuples, dictionaries and sets. Indexing, slicing, mutability and nesting are practised on realistic small datasets such as contact records and product lines. The module ends with learners justifying a collection choice for a given task rather than defaulting to lists, and with f-strings producing readable output.",
+      "purpose": "To give learners a complete mental map of Python's built-in data model so later logic lessons are about problems, not syntax.",
+      "concepts_skills": [
+        "Integers, floats and arithmetic pitfalls",
+        "String methods, slicing and f-strings",
+        "Booleans, None and truthiness",
+        "Lists and tuples",
+        "Dictionaries and sets",
+        "Indexing, slicing and mutability",
+        "Nesting collections for real records",
+        "Choosing a collection for a task"
+      ],
+      "why_important": "Choosing the right collection is the first daily design decision every Python programmer makes.",
+      "prerequisites": "C1-M01 environment, syntax and REPL fluency.",
+      "objectives": [
+        "Perform arithmetic safely and explain floating-point surprises",
+        "Manipulate strings with methods, slicing and f-strings",
+        "Choose between list, tuple, dict and set with reasons",
+        "Read and modify nested collections such as lists of dictionaries",
+        "Explain mutability and avoid shared-reference bugs"
+      ],
+      "activities": [
+        "Contact-card laboratory building nested dictionaries step by step",
+        "Collection-choice clinic: one dataset, four candidate structures",
+        "String formatting drills producing a formatted invoice line"
+      ],
+      "competencies": [
+        "Models small real-world datasets in the correct built-in collection",
+        "Formats output readably with f-strings",
+        "Predicts when mutability will cause aliasing bugs"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Numbers, Strings, Booleans and None in Practice",
+          "hours": 5.5,
+          "description": "Learners work with the scalar types first: integers and floats, including floating-point rounding surprises and how to handle them. Strings are treated thoroughly, covering methods, slicing, escape sequences and f-strings, because string handling dominates real scripts. The chapter closes with booleans, None and truthiness, the quiet foundation of every condition to come.",
+          "understanding": "Learners understand that every value in Python has a type, that operations behave differently per type, and that float arithmetic is approximate by design.",
+          "why_important": "Most bugs in beginner scripts are type confusion, not logic errors.",
+          "terms": ["int", "float", "string immutability", "f-string", "truthiness", "None"],
+          "examples": [
+            "Demonstrating that 0.1 + 0.2 does not equal 0.3 and fixing a money calculation with rounding",
+            "Formatting a customer invoice line with an f-string including currency and column width"
+          ],
+          "applications": [
+            "Cleaning and formatting customer names and codes in a data file",
+            "Guarding a division against a zero denominator with a boolean check"
+          ],
+          "exercises": [
+            "Write a temperature converter between Celsius and Fahrenheit",
+            "Fix five type-confusion bugs in a supplied broken script",
+            "Produce a formatted receipt using only strings and numbers"
+          ],
+          "prereq_concepts": "Expressions, statements and REPL familiarity from module one.",
+          "outcomes": [
+            "Use ints, floats, strings and booleans correctly together",
+            "Explain and mitigate floating-point rounding",
+            "Slice and format strings with f-strings",
+            "Evaluate the truthiness of common values"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Integers, Floats and the Limits of Arithmetic",
+              "description": "Learners practise integer and float arithmetic and meet the classic rounding surprises of binary floating point. They learn when to round, when to work in integer cents, and how integer division and modulo solve real problems. The goal is healthy suspicion of naive decimal maths.",
+              "concepts": ["Integer and float operations", "Floating-point precision", "Integer division and modulo"],
+              "topics": ["int and float literals and conversion", "Rounding errors such as 0.1 + 0.2", "Integer division with // and remainder with %", "Working in cents to avoid float money bugs", "Converting between int, float and str"],
+              "terms": ["floating-point precision", "integer division", "modulo", "type conversion"],
+              "example": "Demo: computing a 10% discount on 19.99 twice, naively and in integer cents, and comparing the two receipts.",
+              "hands_on": "Write a change calculator that takes a price and money paid and returns coin denominations using integer division and modulo.",
+              "objective": "Learners will be able to perform arithmetic with ints and floats and explain when float rounding must be avoided.",
+              "outcome": "Money calculations produced by learners are exact, using rounding or integer cents deliberately.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "String Methods, Slicing and f-String Formatting",
+              "description": "Learners manipulate text with the core string methods and extract substrings with slicing. f-strings are used for every kind of formatted output, from aligned tables to fixed-width codes. String immutability is demonstrated so that methods returning new strings is no surprise.",
+              "concepts": ["String methods", "Slicing syntax", "f-string formatting"],
+              "topics": ["strip, lower, upper, replace, split and join", "Indexing and slicing with start, stop and step", "Format specs for width, precision and alignment", "Escape sequences and raw strings", "Why strings are immutable"],
+              "terms": ["slicing", "f-string", "format specifier", "immutability"],
+              "example": "Demo: turning ' Garcia, ANA ' into 'Ana Garcia' and printing her balance in a right-aligned currency column twelve characters wide.",
+              "hands_on": "Build a name normaliser and a mini invoice that prints aligned product rows using slices and f-strings.",
+              "objective": "Learners will be able to clean, slice and format strings for readable program output.",
+              "outcome": "Learners transform messy input text into clean, consistently formatted output.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Booleans, None and Truthiness in Conditions",
+              "description": "Learners meet True, False and None as first-class values and learn Python's truthiness rules for other types. They write simple conditions with comparison and logical operators and see how None signals a missing value. Short-circuit evaluation is demonstrated with a guard clause.",
+              "concepts": ["Boolean logic", "None as a sentinel", "Truthiness rules"],
+              "topics": ["Comparison operators and chaining", "and, or, not and short-circuiting", "Truthiness of 0, empty strings and empty collections", "Testing None with is", "Guard clauses in practice"],
+              "terms": ["boolean", "truthiness", "None", "short-circuit evaluation"],
+              "example": "Demo: writing a discount guard that checks a value is None before comparing, then testing whether a cart list is empty via truthiness.",
+              "hands_on": "Complete a truthiness quiz on a dozen values, then refactor three nested checks into one clear condition.",
+              "objective": "Learners will be able to evaluate boolean expressions and use None and truthiness correctly in conditions.",
+              "outcome": "Learners write conditions that handle missing values without crashing.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Lists, Tuples, Dictionaries and Sets",
+          "hours": 5.5,
+          "description": "Learners move from single values to collections: ordered lists, immutable tuples, key-based dictionaries and membership-testing sets. Each structure is built, indexed, sliced, updated and nested into records such as a list of customer dictionaries. A decision guide closes the chapter: which structure fits which task, and why.",
+          "understanding": "Learners understand how each collection is indexed and mutated, when tuples protect data better than lists, and how dict and set give near-instant lookup by key.",
+          "why_important": "Almost every real dataset an FDE handles arrives as one of these four structures.",
+          "terms": ["list", "tuple", "dictionary", "set", "mutability", "nesting", "hashable key"],
+          "examples": [
+            "Building a contact book as a list of dictionaries and updating one field safely",
+            "Using a set to deduplicate a customer email export in one expression"
+          ],
+          "applications": [
+            "Representing order lines from a customer's export file",
+            "Deduplicating user identifiers before a data migration"
+          ],
+          "exercises": [
+            "Extend a product catalogue program with list and dict operations",
+            "Convert a nested list structure into dictionaries and back",
+            "Choose and defend a collection for three short scenarios"
+          ],
+          "prereq_concepts": "Scalar types, truthiness and slicing from the previous chapter.",
+          "outcomes": [
+            "Create, read, update and remove items in lists, dicts and sets",
+            "Explain mutability and aliasing between two variables",
+            "Access and modify data nested inside other collections",
+            "Select the appropriate collection for a described task"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Lists and Tuples: Ordered Data and Mutability",
+              "description": "Learners build ordered collections with lists and master append, insert, remove and sort. Tuples are introduced as immutable records for fixed-shape data. The aliasing surprise, two names sharing one list, is demonstrated and resolved with copy.",
+              "concepts": ["List operations", "Tuple immutability", "Aliasing and copying"],
+              "topics": ["append, insert, remove, pop and sort", "Indexing, slicing and negative indices", "Membership tests with in", "Tuples for fixed records", "Aliasing versus copying a list"],
+              "terms": ["mutable sequence", "tuple unpacking", "aliasing", "shallow copy"],
+              "example": "Demo: a shared shopping-list bug where two variables modify the same list, fixed with a copy and a tuple for the fixed menu.",
+              "hands_on": "Write a task-queue simulator using list methods, then convert the frozen task template to a tuple to prove immutability.",
+              "objective": "Learners will be able to create and manipulate lists and tuples and explain aliasing versus copying.",
+              "outcome": "Learners use the right sequence type and avoid accidental shared-list bugs.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Dictionaries as Key-Value Lookup Tables",
+              "description": "Learners model records with dictionaries: reading, writing and deleting keys safely, and iterating over keys, values and items. Access with get and default values prepares them for real data. Nested dictionaries represent one full customer record end to end.",
+              "concepts": ["Key-value mapping", "Safe access patterns", "Nested records"],
+              "topics": ["Creating and updating dicts", "Access with brackets versus get", "KeyError causes and defaults", "Iterating keys, values and items", "Dicts nested inside lists for record collections"],
+              "terms": ["key", "value", "KeyError", "items()"],
+              "example": "Demo: building a customer record as a nested dict, updating the phone field with get, and printing a summary line.",
+              "hands_on": "Create a three-contact contact book as a list of dictionaries with a simple lookup by email.",
+              "objective": "Learners will be able to store, retrieve and update keyed records in dictionaries without KeyErrors.",
+              "outcome": "Learners represent realistic records as nested dictionaries and read them fluently.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Sets, Nesting and Choosing the Right Collection",
+              "description": "Learners use sets for uniqueness, membership tests and operations like union and intersection. They then combine structures, such as a list of dictionaries or a dict of lists, into small realistic data models. The chapter's decision guide is applied to three scenario tasks.",
+              "concepts": ["Set semantics", "Nested data models", "Collection selection"],
+              "topics": ["Adding to sets and deduplicating a list", "Union, intersection and difference", "Hashability and why lists cannot be keys", "Nesting dicts in lists and lists in dicts", "A decision table for choosing structures"],
+              "terms": ["set", "union", "intersection", "nested collection"],
+              "example": "Demo: finding customers who appear in both the email export and the billing export using set intersection.",
+              "hands_on": "Model a small order with a customer dict and a list of line-item dicts, then answer three new scenarios from the decision table.",
+              "objective": "Learners will be able to use sets for deduplication and membership and choose the correct collection for a task.",
+              "outcome": "Learners justify collection choices out loud using structure, mutability and lookup needs.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C1-M03",
+      "title": "Control Flow, Functions and Program Organisation",
+      "hours": 11,
+      "description": "Learners write programs that decide and repeat: if, elif and else chains, for and while loops, break, continue and the range family. They then package logic into functions with parameters, return values, docstrings and controlled scope. The module ends with a refactor of a long flat script into clean, named, reusable functions.",
+      "purpose": "To move learners from following code to directing it, and from copy-paste repetition to reusable functions.",
+      "concepts_skills": [
+        "Branching with if, elif and else",
+        "for loops, while loops and range",
+        "break, continue and loop patterns",
+        "Function definition and calling",
+        "Parameters, defaults and returns",
+        "Local and global scope",
+        "Docstrings and naming",
+        "Decomposing a script into functions"
+      ],
+      "why_important": "Control flow and functions are the two constructs that turn scripts into software.",
+      "prerequisites": "C1-M02 data types and collections.",
+      "objectives": [
+        "Implement multi-way decisions with correctly ordered conditions",
+        "Choose and write the right loop for a repetition task",
+        "Define functions with positional, default and keyword parameters",
+        "Return values and use them at call sites",
+        "Refactor a flat script into well-named functions"
+      ],
+      "activities": [
+        "Loop-pattern laboratory on a numeric order dataset",
+        "Function-extraction refactor clinic on a long flat script",
+        "Menu-driven program exercise combining branching, loops and functions"
+      ],
+      "competencies": [
+        "Implements branching and looping logic without off-by-one errors",
+        "Decomposes a task into functions before typing code",
+        "Traces variable scope and predicts values across functions"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Branching and Looping: Controlling Program Flow",
+          "hours": 5.5,
+          "description": "Learners direct program execution with if, elif and else, including nested decisions and guard clauses. They repeat work with for over sequences and range, control loops with break and continue, and write while loops with explicit exit conditions. Classic loop patterns such as accumulate, search and count are practised on order data.",
+          "understanding": "Learners understand that every program is a tree of decisions and repetitions, and that loop conditions must make progress toward termination.",
+          "why_important": "Every data-processing task an FDE automates is a decision followed by a loop.",
+          "terms": ["condition", "elif chain", "for loop", "while loop", "break", "continue", "accumulator"],
+          "examples": [
+            "Grading a score into bands with elif and explaining why order matters",
+            "Accumulating a total from a list of order lines with a for loop"
+          ],
+          "applications": [
+            "Validating customer input until it is acceptable",
+            "Iterating a file of records to sum and filter values"
+          ],
+          "exercises": [
+            "Write an input validator loop that only exits on a valid ID",
+            "Implement count, sum, min and max with loops, then with built-ins",
+            "Refactor nested ifs into guard clauses"
+          ],
+          "prereq_concepts": "Booleans, comparisons and collections from module two.",
+          "outcomes": [
+            "Write correctly ordered decision chains",
+            "Select for or while for a given repetition task",
+            "Terminate loops safely with break and progress conditions",
+            "Implement accumulator and search loop patterns"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing Decision Chains with if, elif and else",
+              "description": "Learners translate business rules into if, elif and else structures, ordering conditions so bands and exceptions work correctly. Guard clauses replace deep nesting. They trace decision trees by hand and test boundary values at every edge.",
+              "concepts": ["Condition ordering", "Guard clauses", "Boundary testing"],
+              "topics": ["if, elif and else syntax and evaluation", "Nested conditions and their readability cost", "Guard clauses for early exit", "Combining conditions with and, or and not", "Testing boundary values deliberately"],
+              "terms": ["branch", "guard clause", "boundary value", "condition order"],
+              "example": "Demo: shipping-fee rules, free above 100 and tiered below, implemented twice, nested and guard-clause, then tested at the boundaries.",
+              "hands_on": "Implement a loyalty-discount decision chain with five rules and a table of boundary tests proving each branch fires.",
+              "objective": "Learners will be able to translate written business rules into correctly ordered decision chains.",
+              "outcome": "Decision logic passes boundary tests at every rule edge.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Looping with for, range, break and continue",
+              "description": "Learners iterate over lists, strings, dictionaries and the range family, steering loops with break and continue. They learn when enumerate improves indexed access. Loop patterns such as accumulation, filtering and search-with-early-exit are drilled on order and sales data.",
+              "concepts": ["Iteration over sequences", "range and enumerate", "Loop control statements"],
+              "topics": ["for over list, string, dict and file lines", "range with start, stop and step", "break and continue semantics", "enumerate for index plus value", "Accumulator and filter patterns"],
+              "terms": ["iterable", "range", "enumerate", "early exit"],
+              "example": "Demo: summing a sales list with an accumulator, then finding the first order over 500 with a break-based search.",
+              "hands_on": "Write a loop toolkit with count matches, sum values, filter by predicate and find-first, each as a short for loop over a shared dataset.",
+              "objective": "Learners will be able to iterate Python collections with for and control iteration with break and continue.",
+              "outcome": "Learners implement standard loop patterns over mixed collections without off-by-one errors.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "while Loops and Designing Loop Exit Conditions",
+              "description": "Learners write while loops for repetition with an unknown number of steps: input validation, retrying an action and processing until a sentinel value. They design exit conditions that guarantee termination and debug accidental infinite loops.",
+              "concepts": ["Condition-driven repetition", "Sentinel values", "Infinite-loop diagnosis"],
+              "topics": ["while syntax and making progress", "Sentinel-controlled input loops", "Retries and attempt counters", "Infinite loops and interrupting with Ctrl-C", "Choosing while versus for"],
+              "terms": ["while loop", "sentinel value", "infinite loop", "attempt counter"],
+              "example": "Demo: an input loop that asks for a customer ID until a non-empty six-character value arrives, with an attempt limit.",
+              "hands_on": "Build a number-guessing game with attempt counting, then deliberately create and interrupt an infinite loop.",
+              "objective": "Learners will be able to write while loops that always make progress and terminate.",
+              "outcome": "Loops have explicit, tested exit conditions and no runaway iterations.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Functions, Scope and Readable Program Structure",
+          "hours": 5.5,
+          "description": "Learners package logic into functions: defining, calling, passing arguments and returning values. They study positional, keyword, default and variable-length parameters, then local versus global scope and how Python resolves names. The chapter finishes with a refactor of a long flat script into small, documented, single-purpose functions.",
+          "understanding": "Learners understand a function as a named, parameterised contract of inputs, transformation and output, and understand that scope isolates names inside it.",
+          "why_important": "Functions are the first unit of reuse, testing and teamwork.",
+          "terms": ["function", "parameter", "argument", "return value", "scope", "docstring", "call stack"],
+          "examples": [
+            "Extracting a pricing calculation into a function with defaults and a docstring",
+            "Demonstrating a NameError when a local variable is used globally"
+          ],
+          "applications": [
+            "Wrapping a repeated validation rule as one shared function",
+            "Splitting a customer report script into reusable steps"
+          ],
+          "exercises": [
+            "Convert six copy-pasted blocks into one parameterised function",
+            "Write and call a mini function library for string cleaning",
+            "Trace a call stack through three levels of function calls"
+          ],
+          "prereq_concepts": "Control flow and collections from the previous chapter.",
+          "outcomes": [
+            "Define functions with clear parameters, returns and docstrings",
+            "Choose positional, keyword or default arguments deliberately",
+            "Predict scope and variable lifetime in a multi-function program",
+            "Refactor a flat script into well-named single-purpose functions"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Defining Functions with Parameters and return",
+              "description": "Learners define their own functions with positional and keyword parameters and explicit return values. They practise the mental model of arguments flowing in and one result flowing out, including returning multiple values as a tuple. Naming and docstrings are treated as part of the function, not decoration.",
+              "concepts": ["Function definition and calling", "Parameters versus arguments", "Returning values"],
+              "topics": ["def and call syntax with parameter order", "return and implicit None returns", "Multiple return values with tuples", "Writing useful docstrings", "Naming functions as verbs"],
+              "terms": ["def", "parameter", "return", "docstring"],
+              "example": "Demo: extracting a net_price function with rate and quantity parameters that returns a rounded total and a breakdown tuple.",
+              "hands_on": "Write a five-function library with normalise, validate, format, sum and report, and call each from a small driver script.",
+              "objective": "Learners will be able to define functions that accept parameters and return usable results.",
+              "outcome": "Repeated logic disappears into named, documented functions with clear returns.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Default, Keyword and Variable-Length Arguments",
+              "description": "Learners make functions flexible with default parameter values, keyword calls and variable-length input. They meet the mutable-default pitfall and the rule that positional parameters precede defaults. Optional parameters are designed for realistic report options.",
+              "concepts": ["Default values", "Keyword arguments", "Packing and unpacking"],
+              "topics": ["Default parameter values and when they bind", "Keyword-only readability at call sites", "args and kwargs basics", "The mutable default argument trap", "Unpacking a list or dict into a call"],
+              "terms": ["default argument", "keyword argument", "args", "kwargs", "mutable default"],
+              "example": "Demo: a report function with a title, rows, currency and uppercase flag called three ways, plus a mutable-default bug reproduced and fixed.",
+              "hands_on": "Extend a formatting function with three optional keyword flags and call it with unpacked argument tuples and dictionaries.",
+              "objective": "Learners will be able to design function signatures with defaults, keyword arguments and variable-length parameters.",
+              "outcome": "Call sites read clearly, and optional behaviour no longer needs duplicate functions.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Scope, Docstrings and Organising Code into Units",
+              "description": "Learners trace name resolution through local, enclosing and global scope and see the call stack in a traceback. They organise a script into an importable function library plus a main driver. Docstrings and naming conventions make the module's purpose obvious to a teammate.",
+              "concepts": ["Name resolution", "Call stack", "Module organisation"],
+              "topics": ["Local, enclosing, global and built-in scope", "The call stack visible in tracebacks", "Functions as importable units", "Docstring conventions for readers", "Structuring library and main sections"],
+              "terms": ["local scope", "global scope", "call stack", "LEGB rule"],
+              "example": "Demo: a three-level call chain failing with a NameError, and the traceback read as a stack of frames to locate the missing name.",
+              "hands_on": "Refactor a sixty-line flat script into functions in one file, with a docstring per function and a clear main entry point.",
+              "objective": "Learners will be able to predict variable scope and reorganise scripts into documented, reusable function units.",
+              "outcome": "A script that a teammate can open, read top to bottom and understand in one minute.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C1-M04",
+      "title": "Files, Exceptions, Modules and the Python Ecosystem",
+      "hours": 11,
+      "description": "Learners persist and share data: reading and writing text files with pathlib, handling missing and malformed input with exceptions, and debugging systematically with print and pdb. They then step into the wider ecosystem of imports, the standard library, pip, PyPI and virtual environments, and lay out a small project that others can run. The module ends with a reproducible project structure.",
+      "purpose": "To make programs that survive contact with real files, bad input and other machines, which is the everyday reality of FDE scripts.",
+      "concepts_skills": [
+        "Reading and writing text files",
+        "pathlib paths and the working directory",
+        "try, except and finally",
+        "Raising and choosing exceptions",
+        "Importing modules and the standard library",
+        "pip, PyPI and virtual environments",
+        "requirements.txt and project layout",
+        "Print-debugging and pdb basics"
+      ],
+      "why_important": "Field scripts read customer files, tolerate bad data and must run on a laptop that is not yours.",
+      "prerequisites": "C1-M03 functions and program organisation.",
+      "objectives": [
+        "Read, write and append text files safely with context managers",
+        "Build and navigate filesystem paths with pathlib",
+        "Catch, raise and document exceptions with correct granularity",
+        "Create a virtual environment and install pinned dependencies",
+        "Debug a failing script methodically with print and pdb",
+        "Structure a small project that another learner can run"
+      ],
+      "activities": [
+        "File-processing laboratory on a folder of sample customer exports",
+        "venv and pip installation clinic starting from a clean shell",
+        "Debugging dojo on scripts with planted faults"
+      ],
+      "competencies": [
+        "Writes file-processing code that survives missing and malformed input",
+        "Creates reproducible environments from a requirements file",
+        "Debugs methodically instead of randomly editing code"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Reading and Writing Files with pathlib",
+          "hours": 4.0,
+          "description": "Learners read text files whole and line by line, and write and append output using with-blocks that close files reliably. pathlib Path objects replace string concatenation for locating files. The chapter's project ingests a folder of sample exports and writes a cleaned summary file.",
+          "understanding": "Learners understand files as streams that must be opened and closed, encodings as an explicit choice, and paths as objects rather than strings.",
+          "why_important": "Nearly every FDE task begins with reading the customer's file and ends with writing a result.",
+          "terms": ["file object", "context manager", "encoding", "pathlib", "working directory", "newline"],
+          "examples": [
+            "Reading a log line by line with a with-block and stripping whitespace as you go",
+            "Writing a summary report with a joined Path and utf-8 encoding"
+          ],
+          "applications": [
+            "Ingesting a daily export folder and producing a cleaned aggregate file",
+            "Generating a report artefact in a known location relative to the script"
+          ],
+          "exercises": [
+            "Count lines, words and characters of three sample files and write a report",
+            "Fix a garbled-text bug by setting encoding explicitly",
+            "Survey a folder with pathlib and list files by extension"
+          ],
+          "prereq_concepts": "Strings, loops and functions from modules two and three.",
+          "outcomes": [
+            "Read files line by line and whole with correct encodings",
+            "Write and append files using context managers",
+            "Locate and build paths with pathlib",
+            "Explain the difference between absolute and relative paths"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Opening and Reading Text Files Line by Line",
+              "description": "Learners open text files with open in read mode, iterate them line by line and process content with strip and split. A missing file is met honestly for the first time and guarded against. Encoding is declared explicitly on every open.",
+              "concepts": ["File opening and iteration", "Encoding", "Missing-file handling"],
+              "topics": ["open modes and the file object", "Iterating lines and stripping newlines", "Why utf-8 encoding is stated", "read and readlines and their memory trade-offs", "Closing files and why with is better"],
+              "terms": ["file object", "mode", "encoding", "FileNotFoundError"],
+              "example": "Demo: reading a four-line sales file line by line, stripping whitespace and splitting each line into fields for a total.",
+              "hands_on": "Write a line-count and word-count reporter for three sample files, guarding the missing-file case with a friendly message.",
+              "objective": "Learners will be able to open, iterate and close text files explicitly and safely.",
+              "outcome": "File input code handles missing files without crashing.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Writing and Appending with Context Managers",
+              "description": "Learners write text out in write mode and append in append mode, wrapping every operation in a with-block that guarantees closure. They see how write mode silently truncates an existing file and practise safe overwrite habits. Output files are validated by reading them back.",
+              "concepts": ["Write and append modes", "with-block lifecycle", "Truncation safety"],
+              "topics": ["write and writelines methods", "Modes w, a and x and their risks", "The with statement and guaranteed close", "Flushing and buffering basics", "Reading output back to verify"],
+              "terms": ["write mode", "append mode", "truncation", "with statement"],
+              "example": "Demo: writing an invoice file with a with-block, then accidentally truncating it with write mode and recovering from a backup copy.",
+              "hands_on": "Build a log-append function that adds timestamped lines to a run log and never destroys previous entries.",
+              "objective": "Learners will be able to write and append files reliably with context managers.",
+              "outcome": "Output files are created or extended without data loss and verified by reading back.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Locating Files with pathlib and the Working Directory",
+              "description": "Learners replace string paths with pathlib Path objects: joining, checking existence, listing directories and resolving relative paths against the current working directory. They learn why path bugs that work on one machine fail on another and how anchored paths prevent them.",
+              "concepts": ["Path objects", "Working directory", "Existence checks"],
+              "topics": ["Path construction and the slash operator", "exists, is_file and is_dir checks", "cwd, resolve and relative paths", "Listing a directory with iterdir and glob", "Path anchors versus string concatenation"],
+              "terms": ["Path object", "working directory", "glob pattern", "relative path"],
+              "example": "Demo: locating all CSV exports in a data folder with Path-glob and printing their resolved absolute paths.",
+              "hands_on": "Write a folder surveyor that reports counts and sizes of files by extension under a given Path, using only pathlib.",
+              "objective": "Learners will be able to build, inspect and navigate filesystem paths with pathlib.",
+              "outcome": "Scripts locate their files relative to themselves, not to whoever ran them.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Exceptions and Debugging with print and pdb",
+          "hours": 3.5,
+          "description": "Learners handle failure deliberately: catching specific exceptions with try and except, cleaning up with finally, and raising their own errors with clear messages. They then learn systematic debugging, reproducing, isolating and confirming, first with strategic prints and then with breakpoints in pdb. A debugging clinic on planted bugs closes the chapter.",
+          "understanding": "Learners understand that exceptions are control flow for failure, that broad except clauses hide bugs, and that debugging is a repeatable method rather than luck.",
+          "why_important": "The difference between a demo and a deliverable is what happens when the file is missing or malformed.",
+          "terms": ["exception", "try and except", "finally", "raise", "traceback", "breakpoint", "pdb"],
+          "examples": [
+            "Wrapping a file parse in try and except ValueError to skip and log bad lines",
+            "Setting a pdb breakpoint and inspecting variables step by step"
+          ],
+          "applications": [
+            "Tolerating malformed rows in a customer export while processing the rest",
+            "Diagnosing a script that works locally but fails on another machine"
+          ],
+          "exercises": [
+            "Convert a crashing script into one that logs and skips bad records",
+            "Fix four planted bugs using pdb, documenting each hypothesis",
+            "Write precise exceptions for a validation function"
+          ],
+          "prereq_concepts": "File reading from the previous chapter and functions from module three.",
+          "outcomes": [
+            "Catch specific exceptions without hiding real bugs",
+            "Raise exceptions with actionable messages",
+            "Clean up resources with finally",
+            "Debug a failing script methodically with print and pdb"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Catching Errors with try, except and finally",
+              "description": "Learners catch specific exception types, avoid bare except, and add finally for cleanup that must always run. They implement the pattern of processing good records while logging bad ones on a mixed-quality data file. Granularity is tuned so real bugs still crash loudly.",
+              "concepts": ["Targeted exception handling", "Cleanup guarantees", "Fail loud versus tolerate"],
+              "topics": ["try and except syntax with exception types", "Catching multiple types in order", "else and finally clauses", "Accessing the exception object", "Why bare except is dangerous"],
+              "terms": ["except clause", "finally", "ValueError", "exception object"],
+              "example": "Demo: parsing ten mixed lines with try and except ValueError, logging the two bad lines and counting the good ones.",
+              "hands_on": "Harden a record processor so bad lines are logged with their line numbers and good lines still total correctly.",
+              "objective": "Learners will be able to catch specific exceptions, clean up with finally and keep programs running on bad input.",
+              "outcome": "Robust processors report what failed instead of dying on the first bad row.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Raising Exceptions and Reading the Exception Hierarchy",
+              "description": "Learners raise built-in exceptions themselves with clear messages and meet the exception class hierarchy in the traceback. They choose the most accurate type, such as ValueError, TypeError or KeyError, and learn to re-raise caught errors after logging.",
+              "concepts": ["Raising exceptions", "Exception types and hierarchy", "Re-raising"],
+              "topics": ["raise with a helpful message", "Built-in exception families and inheritance", "Choosing the right exception type", "Re-raising with a bare raise after logging", "When to fail fast"],
+              "terms": ["raise", "exception hierarchy", "BaseException", "re-raise"],
+              "example": "Demo: a validate_id function that raises ValueError with a message naming the expected length and what was received.",
+              "hands_on": "Write validation functions that raise precise exceptions, then test each by catching and printing the message.",
+              "objective": "Learners will be able to raise accurate, well-messaged exceptions and read the hierarchy in a traceback.",
+              "outcome": "Errors raised by learners' functions tell the caller exactly what to fix.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Print-Debugging and First Steps with pdb",
+              "description": "Learners adopt a methodical debug loop: reproduce, isolate with strategic prints, fix and confirm. They then set breakpoints with breakpoint and step through code in pdb, inspecting variables at each stop. The same bug is solved twice, once with prints and once with pdb.",
+              "concepts": ["Reproduce-isolate-fix loop", "Breakpoints and stepping", "Variable inspection"],
+              "topics": ["Strategic placement of temporary prints", "breakpoint and the pdb prompt", "Commands next, step, continue, print and list", "Inspecting state at a stop", "Removing debug output afterwards"],
+              "terms": ["breakpoint", "step over", "step into", "pdb prompt"],
+              "example": "Demo: chasing an off-by-one in a totals function with two prints, then again with a pdb breakpoint inspecting the loop variable.",
+              "hands_on": "Fix three planted bugs, one with prints and two with pdb, and write up the hypothesis tested at each step.",
+              "objective": "Learners will be able to debug systematically with print statements and pdb breakpoints.",
+              "outcome": "Learners stop guessing, and every fix follows a reproduced, isolated and confirmed bug.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Imports, pip, Virtual Environments and Project Layout",
+          "hours": 3.5,
+          "description": "Learners organise code across files with imports and explore the standard library's highlights. They then join the wider ecosystem: installing packages from PyPI with pip inside isolated virtual environments. They pin dependencies in a requirements file and adopt a small project layout that any engineer can clone and run.",
+          "understanding": "Learners understand that Python projects are trees of modules, that each project deserves its own environment, and that pinned dependencies make behaviour reproducible.",
+          "why_important": "Customer machines differ; virtual environments and requirements files are how FDEs make installs work first time.",
+          "terms": ["import", "module", "package", "PyPI", "pip", "virtual environment", "requirements.txt"],
+          "examples": [
+            "Creating a venv, pip installing a package, and proving isolation by listing installed packages",
+            "Splitting a long script into modules with a clear package layout"
+          ],
+          "applications": [
+            "Shipping a script to a customer laptop with a one-page install runbook",
+            "Setting up a fresh project environment before a proof of concept"
+          ],
+          "exercises": [
+            "Create a venv, install three pinned packages and export requirements.txt",
+            "Refactor a monolithic script into modules with an entry-point script",
+            "Diagnose an import that fails because the venv was not activated"
+          ],
+          "prereq_concepts": "Functions, docstrings and file handling from earlier modules.",
+          "outcomes": [
+            "Import their own modules and standard-library modules correctly",
+            "Create and activate virtual environments on their operating system",
+            "Install, upgrade and pin packages with pip",
+            "Lay out a small project with a runnable structure"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Importing Modules and Exploring the Standard Library",
+              "description": "Learners import their own modules and standard-library ones such as math, random and datetime. They distinguish import styles, whole module, single name and alias, and understand what Python searches when an import runs. The standard library tour focuses on what they will use weekly.",
+              "concepts": ["Import mechanics", "Module namespace", "Standard library tour"],
+              "topics": ["Import forms: module, name and alias", "Owning modules in the same folder", "The import search path", "Batteries included: math, random, datetime, os", "Avoiding name collisions with aliases"],
+              "terms": ["import statement", "namespace", "standard library", "alias"],
+              "example": "Demo: moving price calculations into prices.py and importing net_price from it into main.py.",
+              "hands_on": "Split a two-function script into two modules, import between them, and use math and random from the standard library.",
+              "objective": "Learners will be able to import their own and standard-library modules using the appropriate import form.",
+              "outcome": "Code is organised into modules instead of ever-growing single files.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Creating Virtual Environments and Installing with pip",
+              "description": "Learners create a virtual environment with venv, activate it on their operating system, and install packages from PyPI with pip. They verify isolation by comparing installed packages inside and outside the environment. Common failures, such as an unactivated venv, are diagnosed.",
+              "concepts": ["Environment isolation", "Package installation", "Activation and verification"],
+              "topics": ["python -m venv and activation per operating system", "pip install, pip list and pip show", "Installing from PyPI with version pins", "Where packages actually live", "Fixing the classic module-not-found-after-install case"],
+              "terms": ["venv", "pip", "PyPI", "activation"],
+              "example": "Demo: creating .venv, activating it, installing rich, then proving that importing rich outside the environment fails.",
+              "hands_on": "Create a project venv, install two pinned packages, and record pip list inside and outside it as proof of isolation.",
+              "objective": "Learners will be able to create, activate and populate isolated virtual environments with pip.",
+              "outcome": "Each project installs exactly what it needs, with no global package pollution.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Laying Out a Small Project with requirements.txt",
+              "description": "Learners assemble a small but professional layout: a package folder, an entry-point script, a README and a requirements file generated with pip freeze. They practise a runbook that lets a teammate reproduce the environment in three commands. The layout becomes the template for the course mini-projects.",
+              "concepts": ["Project structure", "Dependency pinning", "Reproducible setup"],
+              "topics": ["A minimal layout for this course", "requirements.txt and pip freeze", "README with install and run instructions", "The three-command reproducible setup", "What not to commit: caches and venvs"],
+              "terms": ["requirements.txt", "entry point", "README", "pip freeze"],
+              "example": "Demo: exporting requirements.txt from a working project, then deleting the venv and rebuilding it from the file in three commands.",
+              "hands_on": "Repackage an earlier exercise into the course layout with a README and pinned requirements, then have a peer rebuild and run it.",
+              "objective": "Learners will be able to lay out a small project with pinned dependencies that others can reproduce.",
+              "outcome": "A peer can rebuild the learner's environment and run their project with three commands.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C1-M05",
+      "title": "Practical Python Projects and Intermediate Patterns",
+      "hours": 11,
+      "description": "The capstone module pushes into intermediate patterns: comprehensions for transforming collections, iterators and generator functions for lazy processing, and the everyday standard library of datetime, json and csv. Learners then build three guided mini-projects as command-line tools with argparse and logging. The module ends with a portfolio of working tools built from scratch.",
+      "purpose": "To consolidate four modules of skills into shipped, runnable artefacts and to introduce the patterns used daily in professional Python.",
+      "concepts_skills": [
+        "List, set and dict comprehensions",
+        "Iterator protocol basics",
+        "Generator functions with yield",
+        "datetime parsing and formatting",
+        "json reading and writing",
+        "csv processing",
+        "argparse command-line interfaces",
+        "logging configuration and levels"
+      ],
+      "why_important": "Employers and customers judge engineers on delivered tools, not completed exercises.",
+      "prerequisites": "All previous C1 modules; this module integrates them.",
+      "objectives": [
+        "Rewrite loops as comprehensions where they improve clarity",
+        "Write generator functions for memory-friendly processing",
+        "Parse, convert and format timestamps with datetime",
+        "Load and dump JSON and CSV data robustly",
+        "Build a command-line interface with argparse and help text",
+        "Add levelled logging to a tool",
+        "Deliver three mini-projects from an empty folder"
+      ],
+      "activities": [
+        "Comprehension conversion clinic on ten loop exercises",
+        "JSON and CSV round-trip laboratories",
+        "Three guided mini-projects with peer demonstrations"
+      ],
+      "competencies": [
+        "Chooses comprehensions and generators appropriately",
+        "Builds command-line tools that others can run",
+        "Applies standard-library modules to real data formats"
+      ],
+      "chapters": [
+        {
+          "n": 10,
+          "title": "Comprehensions and Lazy Iteration with Generators",
+          "hours": 3.0,
+          "description": "Learners replace transformation loops with list, set and dict comprehensions, with and without conditions. They then look under the hood at the iterator protocol and write generator functions that produce values lazily. Memory behaviour is compared on a large-range example to make laziness concrete.",
+          "understanding": "Learners understand a comprehension as a loop rebuilt as an expression, and a generator as a paused function that resumes on demand.",
+          "why_important": "Comprehensions and generators are the signature of idiomatic intermediate Python.",
+          "terms": ["list comprehension", "set comprehension", "dict comprehension", "iterator", "generator", "yield"],
+          "examples": [
+            "Converting a filter-and-transform loop into one comprehension with a condition",
+            "Writing a generator that yields squared numbers without materialising a list"
+          ],
+          "applications": [
+            "Transforming a customer export in one readable expression",
+            "Streaming a large file through a memory-light generator pipeline"
+          ],
+          "exercises": [
+            "Rewrite eight loop exercises as comprehensions, keeping only the ones that stay readable",
+            "Build a number-squaring generator and consume it with a for loop and next",
+            "Compare the size of a large list against its generator counterpart"
+          ],
+          "prereq_concepts": "Loops, collections and functions from modules two and three.",
+          "outcomes": [
+            "Write list, set and dict comprehensions with conditions",
+            "Decide when a comprehension hurts readability",
+            "Explain the iterator protocol and next",
+            "Write generator functions with yield"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Transforming Sequences with List Comprehensions",
+              "description": "Learners rewrite filter-and-transform loops as list comprehensions, learning to read them left to right. Readability rules are enforced: no nested comprehensions and a line-width limit. The lesson drills conversion in both directions so learners keep the judgement, not just the syntax.",
+              "concepts": ["Comprehension syntax", "Filter conditions", "Readability limits"],
+              "topics": ["The anatomy of a list comprehension", "Adding if filters", "Comprehension versus explicit loop trade-offs", "When to keep the loop for complex bodies", "Formatting long comprehensions"],
+              "terms": ["list comprehension", "filter clause", "iteration variable"],
+              "example": "Demo: converting a strip-and-keep-nonempty loop over user input lines into a single comprehension, then rejecting a deliberately unreadable double comprehension.",
+              "hands_on": "Convert ten supplied loops to comprehensions, keep the six that stay clear, and defend the four you left as loops.",
+              "objective": "Learners will be able to replace simple transformation loops with readable list comprehensions.",
+              "outcome": "Learners' code shows comprehensions where they clarify and loops where they do not.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Dict and Set Comprehensions with Conditions",
+              "description": "Learners build dictionaries and sets in one expression: key-mapping comprehensions, conditional values and set filters for deduplication. They choose the comprehension type from the output shape they need. Examples come from a product and customer dataset.",
+              "concepts": ["Dict comprehension mapping", "Set comprehension deduplication", "Output-shaped choice"],
+              "topics": ["Dict comprehension syntax", "Set comprehension syntax", "Conditional key and value expressions", "Deduplicating with a set comprehension", "Chaining a comprehension with sorted"],
+              "terms": ["dict comprehension", "set comprehension", "mapping", "deduplication"],
+              "example": "Demo: building an id-to-name dictionary from a customer list in one comprehension and deduplicating emails in a second.",
+              "hands_on": "Produce unique categories, a name-to-price mapping and a filtered high-value set from a product dataset, each via one comprehension.",
+              "objective": "Learners will be able to construct dict and set comprehensions with conditions for mapping and deduplication tasks.",
+              "outcome": "Record transformations collapse to single clear expressions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Iterators and Generator Functions with yield",
+              "description": "Learners meet the iterator protocol with iter, next and StopIteration, and then write generator functions that yield values one at a time. They measure the difference between building a million-item list and generating values lazily. Generator expressions round out the lesson.",
+              "concepts": ["Iterator protocol", "yield and lazy generation", "Memory trade-offs"],
+              "topics": ["iter and next mechanics", "StopIteration and loop exhaustion", "Writing a generator with yield", "Generator expressions versus list comprehensions", "When laziness saves memory"],
+              "terms": ["iterator", "yield", "StopIteration", "generator expression"],
+              "example": "Demo: a countdown generator consumed with next, then comparing the size of a million-item list against its generator counterpart with sys.getsizeof.",
+              "hands_on": "Write a fibonacci generator, consume the first fifteen values with a loop, and report the size difference from the equivalent list.",
+              "objective": "Learners will be able to explain the iterator protocol and write generator functions with yield.",
+              "outcome": "Learners produce memory-light pipelines instead of materialising huge lists.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "Practical Standard Library: datetime, json and csv",
+          "hours": 3.0,
+          "description": "Learners work with the three standard-library modules they will meet most in the field. datetime parses, converts and formats timestamps; json reads and writes structured data with proper types; csv ingests and emits tabular files with correct quoting. Each lesson is a round trip: messy input in, validated output out.",
+          "understanding": "Learners understand how Python represents time, how JSON maps onto Python types, and how the csv module preserves structure that naive splitting destroys.",
+          "why_important": "Timestamps, JSON APIs and CSV exports are the currency of enterprise integration work.",
+          "terms": ["datetime", "strftime", "strptime", "JSON serialisation", "csv reader", "delimiter", "DictReader"],
+          "examples": [
+            "Parsing an order timestamp and reformatting it for a report",
+            "Round-tripping a list of dictionaries through a JSON file and a CSV file"
+          ],
+          "applications": [
+            "Normalising timestamps from two customer systems into one format",
+            "Converting a CSV export into JSON for an API payload"
+          ],
+          "exercises": [
+            "Convert a column of string dates to datetime and back into ISO format",
+            "Load a JSON config, update a value and save it with indentation",
+            "Read a messy CSV with quoted fields and write a cleaned copy"
+          ],
+          "prereq_concepts": "File reading and writing from module four, dictionaries from module two.",
+          "outcomes": [
+            "Parse, manipulate and format timestamps with datetime",
+            "Load and dump JSON with correct types in both directions",
+            "Read and write CSV files with headers and quoting",
+            "Convert between JSON and CSV representations of the same data"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Parsing and Formatting Timestamps with datetime",
+              "description": "Learners create date, datetime and timedelta values, parse timestamps with strptime and format them with strftime. They compute differences between timestamps and output ISO format for interchange. Naive-versus-aware timezone pitfalls are flagged honestly for later study.",
+              "concepts": ["datetime construction", "Parsing and formatting", "Timedelta arithmetic"],
+              "topics": ["date, datetime and timedelta objects", "strptime patterns for common inputs", "strftime and isoformat output", "Subtracting datetimes for durations", "Naive versus aware datetimes, briefly"],
+              "terms": ["datetime", "strptime", "strftime", "timedelta", "ISO 8601"],
+              "example": "Demo: parsing a customer timestamp string, computing the hours remaining to a deadline, and printing an ISO-formatted result.",
+              "hands_on": "Convert five messy timestamp strings into ISO 8601 and compute the day gap between the first and the last.",
+              "objective": "Learners will be able to parse, manipulate and format timestamps with the datetime module.",
+              "outcome": "Timestamps from any source become comparable, sortable ISO strings.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading and Writing JSON with the json Module",
+              "description": "Learners load JSON from strings and files with json.load and json.loads, and dump Python structures back with control over indentation and key order. They map JSON types to Python types, handle missing keys, and diagnose serialisation failures on non-JSON types. Nested access is practised on a realistic config file.",
+              "concepts": ["JSON type mapping", "Load versus loads", "Serialisation control"],
+              "topics": ["json.load from a file and json.loads from a string", "dump and dumps with indentation", "Type mapping including nested objects and arrays", "Key-safe access into loaded data", "Why sets and datetimes fail and how to pre-convert them"],
+              "terms": ["JSON object", "serialisation", "deserialisation", "json.dumps"],
+              "example": "Demo: loading a nested settings file, updating one nested value and saving it back with indentation and sorted keys.",
+              "hands_on": "Round-trip a customer record from dict to JSON file and back, and fix the datetime field that initially breaks dumping.",
+              "objective": "Learners will be able to read and write JSON files and map types accurately in both directions.",
+              "outcome": "Structured data moves between Python and JSON files without type surprises.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Processing CSV Files with the csv Module",
+              "description": "Learners read CSV with csv.reader and the dictionary-based DictReader, and write with writer and DictWriter. Delimiters, quoting and header rows are handled explicitly, avoiding the traps of naive splitting. The lesson closes by converting a CSV export into JSON records.",
+              "concepts": ["Reader and DictReader", "Writing with headers", "Delimiter and quoting"],
+              "topics": ["csv.reader row lists versus DictReader keyed rows", "DictWriter with fieldnames", "Handling commas and quotes inside fields", "Delimiter options such as semicolons", "A CSV to JSON conversion pipeline"],
+              "terms": ["DictReader", "DictWriter", "header row", "quoting"],
+              "example": "Demo: reading an export where one product name contains a comma, showing why naive splitting corrupts the row and csv.reader does not.",
+              "hands_on": "Convert a three-column expenses CSV into a list of dictionaries and write it out as formatted JSON.",
+              "objective": "Learners will be able to read and write CSV files correctly, including quoted and delimited fields.",
+              "outcome": "Tabular exports are processed without corruption, whatever they contain.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "Guided Mini-Projects with Command-Line Interfaces",
+          "hours": 5.0,
+          "description": "The flagship chapter: learners build and deliver three guided mini-projects, each a command-line tool using argparse and the patterns from earlier chapters. Projects are built incrementally with logging, exercised on real sample data, and demonstrated to a peer. The demonstration is the deliverable.",
+          "understanding": "Learners understand how a tool's interface, logging and data handling combine into an artefact someone else can run and trust.",
+          "why_important": "These three tools become the learner's first portfolio evidence of end-to-end delivery.",
+          "terms": ["argument parser", "positional argument", "option flag", "log level", "log record", "exit status"],
+          "examples": [
+            "A word-frequency tool run with a file argument plus top-N and JSON options",
+            "A task tracker persisting to a JSON store between runs"
+          ],
+          "applications": [
+            "Quick text analytics over a customer's document set",
+            "Recurring file-format conversion and small record-keeping tools on site"
+          ],
+          "exercises": [
+            "Build the word-frequency counter with top-N and JSON output options",
+            "Build the CSV-to-JSON expense converter with logging and skip reporting",
+            "Build the persistent task tracker with add, list and done commands"
+          ],
+          "prereq_concepts": "All C1 modules: files, exceptions, stdlib formats, functions and comprehensions.",
+          "outcomes": [
+            "Define command-line interfaces with argparse",
+            "Add levelled logging with console and file output",
+            "Deliver three working tools in a reproducible layout",
+            "Demonstrate a tool to a peer and answer questions about its code"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Defining Command-Line Interfaces with argparse",
+              "description": "Learners build command-line interfaces with argparse: positional arguments, options with defaults, type conversion and help text. They run their tool with the help flag and treat the usage message as documentation. Exit behaviour on bad arguments is observed and understood.",
+              "concepts": ["Argument parsing", "Options and defaults", "Help text design"],
+              "topics": ["ArgumentParser construction and description", "add_argument: positional, options, type and default", "choices and required flags", "Automatic help generation", "Interpreting usage errors"],
+              "terms": ["ArgumentParser", "positional argument", "flag", "usage message"],
+              "example": "Demo: building wordfreq.py with a file argument plus top-N and JSON flags, then running it with the help flag and with bad input.",
+              "hands_on": "Give an earlier exercise a full command-line interface: at least one positional path argument and two optional flags with types and help.",
+              "objective": "Learners will be able to define and parse a command-line interface with argparse.",
+              "outcome": "Tools accept documented arguments and produce clear usage messages instead of tracebacks.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Replacing print Statements with the logging Module",
+              "description": "Learners replace diagnostic prints with the logging module: levels from DEBUG to ERROR, a module logger, and a file handler for run records. They configure a simple format with timestamps and practise level discipline in their mini-projects. Console output for users stays separate from logs for engineers.",
+              "concepts": ["Logger configuration", "Log levels", "File handlers"],
+              "topics": ["basicConfig with level and format", "debug, info, warning and error calls", "Adding a file handler for a run log", "Choosing levels for each message", "Keeping user output separate from logs"],
+              "terms": ["logger", "log level", "handler", "log format"],
+              "example": "Demo: converting a print-heavy converter script to logging, then running at DEBUG level to watch each processing step appear in the run log.",
+              "hands_on": "Add levelled logging with a file handler to an existing tool, then answer three questions about a run using only the log file.",
+              "objective": "Learners will be able to configure and use levelled logging with console and file output.",
+              "outcome": "Tools leave timestamped evidence of what they did, ready for support conversations.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Mini-Project: A Word-Frequency Counter for Text Files",
+              "description": "Learners build the first guided mini-project: a CLI that reads a text file, counts word frequencies case-insensitively and reports a top-N table or JSON. The project integrates file reading, comprehensions, dictionaries and argparse. It is demonstrated to a peer on a real document.",
+              "concepts": ["Text ingestion", "Counting with dicts", "CLI integration"],
+              "topics": ["Normalising case and stripping punctuation", "Counting with a plain dict and get", "Sorting by count with a key function", "Top-N selection and JSON output", "Packaging as a single-file tool"],
+              "terms": ["frequency table", "normalisation", "top-N", "JSON output"],
+              "example": "Demo: running the finished tool on a real document with a top-ten option, then switching the output to JSON.",
+              "hands_on": "Build the word-frequency tool end to end in the course project layout, with logging and a README, and demo it on a supplied document.",
+              "objective": "Learners will be able to deliver a working text-analysis CLI from an empty folder.",
+              "outcome": "A demonstrated, documented word-frequency tool runs on any supplied text file.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Mini-Project: A CSV-to-JSON Expense Converter",
+              "description": "Learners build the second mini-project: a converter CLI that ingests a CSV expense export, validates and normalises rows with dates and amounts, and writes clean JSON. Bad rows are logged and skipped, following the tolerate-and-log pattern from module four. Output is verified by re-loading it.",
+              "concepts": ["Format conversion", "Row validation", "Error tolerance"],
+              "topics": ["Reading the input with DictReader", "Parsing amounts and dates", "Logging and skipping invalid rows", "Writing structured JSON output", "Verifying output by re-loading"],
+              "terms": ["row validation", "conversion pipeline", "error tolerance", "output verification"],
+              "example": "Demo: converting a twenty-row expenses CSV containing two malformed rows, producing a clean JSON file and a log explaining both skips.",
+              "hands_on": "Build the expense converter in the project layout with logging and a validation report, and demo it on a messy sample file.",
+              "objective": "Learners will be able to build a tolerant data-conversion CLI that reports what it rejected.",
+              "outcome": "A converter that produces trustworthy JSON from imperfect CSV, with a full audit log.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Mini-Project: A Persistent Task Tracker CLI",
+              "description": "Learners build the third mini-project: a task tracker with add, list and done commands that persists state in a JSON file between runs. The project ties together argparse subcommands, file handling and recovery when the store is corrupted. The tracker remains each learner's personal tool after the course.",
+              "concepts": ["Persistent state", "Subcommands", "Graceful recovery"],
+              "topics": ["Defining subcommands with add_subparsers", "Loading and saving the JSON store safely", "Marking tasks done and listing filters", "Recovering from a missing or corrupt store", "Keeping the store format simple and documented"],
+              "terms": ["subcommand", "persistence", "store file", "corruption recovery"],
+              "example": "Demo: adding three tasks, listing open ones, completing one, and re-listing to show the store survived between invocations.",
+              "hands_on": "Build the task tracker with add, list and done commands plus a store path option and corrupted-store recovery, then demo the full cycle.",
+              "objective": "Learners will be able to deliver a multi-command CLI with persistent JSON state.",
+              "outcome": "A demonstrated task tracker that survives restarts and corrupted stores.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "code": "D",
+  "title": "School D — Linux Systems, Git and the Developer Toolchain",
+  "description": "This school takes learners from zero command-line experience to confident daily work on Linux systems and in Git-based development teams. Learners first build genuine shell fluency: navigating the filesystem, managing files, controlling permissions, monitoring processes, installing packages and connecting to remote machines. A scripting module turns that fluency into leverage through bash scripts, pipelines, grep, find and scheduled cron jobs. The second course grounds version control from first principles: repositories, commits, history, branching and remotes. Learners then practise the collaborative GitHub workflows that professional teams run on: pull requests, code review, issues, project boards and tagged releases. By the end, learners can operate comfortably inside the terminal environments where deployed software is actually built, shipped and debugged.",
+  "purpose": "Nearly every server, container and deployment pipeline an engineer touches runs Linux, and nearly every professional codebase is managed in Git. This school builds the terminal fluency, automation habits and collaborative version-control discipline that forward deployed engineers rely on every working day.",
+  "skills": [
+    "Navigating and administering Linux systems entirely from the shell",
+    "Managing users, groups, permissions and file ownership",
+    "Inspecting and controlling processes and services",
+    "Installing and maintaining software with the apt package manager",
+    "Writing and debugging bash automation scripts",
+    "Searching and transforming text with grep, find and pipelines",
+    "Recording clean history with Git commits and messages",
+    "Branching, merging and resolving conflicts",
+    "Collaborating through pull requests, code review and tagged releases"
+  ],
+  "prerequisites": "None — this school starts from zero command-line experience. It runs in Stage 1 alongside Schools A, B and C; only everyday computer literacy is assumed.",
+  "outcomes": [
+    "Navigate, inspect and manage a Linux filesystem entirely from the terminal",
+    "Configure users, groups and permissions for safe multi-user collaboration",
+    "Monitor processes, check services and install software with apt",
+    "Automate repetitive work with bash scripts, pipelines and cron",
+    "Connect to remote machines securely with SSH",
+    "Initialise Git repositories and record clean, well-messaged history",
+    "Branch, merge and resolve conflicts in a shared repository",
+    "Move work forward through pull requests, reviews and tagged releases"
+  ],
+  "deliverables": [
+    "A hardened bash backup script with timestamped archives, a dry-run flag and strict mode",
+    "A crontab schedule running the backup nightly with logged output",
+    "A personal GitHub portfolio repository with at least ten clean, descriptive commits",
+    "A merged team feature delivered through a reviewed pull request",
+    "A tagged v1.0 release of the simulated team project with release notes",
+    "A personal command-line cheat sheet written from man-page research"
+  ],
+  "fde_relationship": "Forward deployed engineers arrive at customer environments where Linux servers are the default and the terminal is often the only interface available. They must diagnose processes, adjust permissions, install dependencies and inspect logs without a GUI, frequently under time pressure on site. Git is equally central: FDEs work from shared repositories, adapt example code to customer needs and hand results back through reviewed pull requests. Terminal fluency and disciplined version control are therefore baseline professional skills for this role, not optional extras."
+}

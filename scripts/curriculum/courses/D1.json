@@ -1,0 +1,1322 @@
+{
+  "code": "D1",
+  "school": "D",
+  "title": "Linux Systems and the Command Line for Engineers",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course builds command-line competence on Linux from absolute zero. Learners start with why Linux dominates servers and devices, how distributions differ, and how a shell command is put together. The second module covers users, groups, permissions, processes, systemd services, the apt package manager, environment variables and SSH access. The final module converts fluency into leverage: bash scripting with variables, conditionals, loops and functions, pipelines built on grep, find and redirection, and scheduled automation with cron.",
+  "studies": [
+    "The Linux ecosystem: kernel, distributions, shells and the terminal",
+    "The filesystem hierarchy, navigation, file management and manual pages",
+    "Users, groups, permissions, processes, services and SSH access",
+    "Package management with apt and persistent environment configuration",
+    "Bash scripting: variables, conditionals, loops, functions and arguments",
+    "Text-processing pipelines, grep, find and cron-scheduled automation"
+  ],
+  "why_fde": "Forward deployed engineers spend much of their time on customer Linux servers where the terminal is the only tool available. Diagnosing a slow process, fixing permissions or installing a dependency from a shell prompt is routine on-site work, and scripted automation multiplies what one engineer can deliver.",
+  "prerequisites": "No prior Linux experience is required — the course starts from zero. Learners benefit from the computer-literacy concepts of B1, but every topic is introduced from first principles.",
+  "technologies": [
+    "Ubuntu Linux (LTS)",
+    "GNU Bash",
+    "GNU coreutils (ls, cp, mv, cat, sort, uniq)",
+    "chmod, chown and sudo",
+    "apt package manager",
+    "systemctl and journalctl",
+    "OpenSSH (ssh, scp, ssh-keygen, ssh-copy-id)",
+    "cron, tar and gzip"
+  ],
+  "outcomes": [
+    "Learners can navigate, inspect and manage a Linux filesystem entirely from the shell",
+    "Learners can read, set and troubleshoot file permissions and ownership",
+    "Learners can inspect running processes, send signals and check service status",
+    "Learners can install, search for and remove software with apt",
+    "Learners can configure environment variables and connect to remote hosts with SSH",
+    "Learners can write, debug and safely execute bash scripts",
+    "Learners can build text-processing pipelines with grep, find and redirection",
+    "Learners can schedule reliable recurring jobs with cron"
+  ],
+  "assignments": [
+    "Server Onboarding Checklist — complete a timed series of terminal tasks on a fresh VM: create a user, set permissions, install packages and verify a service",
+    "Log Investigation — locate a planted failure inside a system log using grep, tail and pipelines, and write a short findings report",
+    "Automated Backup Toolkit — write, harden and schedule a bash backup script with a dry-run flag and timestamped archives"
+  ],
+  "final_assessment": "A practical lab exam on a clean Linux machine: learners must configure users and permissions, diagnose a misbehaving process, install a required package and hand in a working cron-scheduled script, all from the terminal.",
+  "modules": [
+    {
+      "code": "D1-M01",
+      "title": "Linux Concepts, Shells and Essential Commands",
+      "hours": 8,
+      "description": "Learners meet the Linux world and the shell environment in which they will work for the rest of the programme. The module explains where Linux came from, why it runs most of the internet, how distributions differ and how a command line differs from a graphical desktop. It then builds the indispensable everyday skills: reading the filesystem hierarchy, navigating directories, and creating, moving and inspecting files, with the manual pages always within reach.",
+      "purpose": "To give absolute beginners a working mental model of Linux and the everyday commands that every later skill in the programme depends on.",
+      "concepts_skills": [
+        "Kernel versus userland and the role of GNU coreutils",
+        "Distributions: Ubuntu, Debian, Fedora and their trade-offs",
+        "Terminal, shell, prompt and command anatomy",
+        "The Filesystem Hierarchy Standard",
+        "Absolute and relative paths",
+        "File management commands: touch, cp, mv, rm, mkdir",
+        "Reading man pages and --help output",
+        "Command syntax: options, arguments and wildcards"
+      ],
+      "why_important": "Every subsequent course and nearly every professional deployment assumes comfort with these commands; without this foundation nothing else can be practised efficiently.",
+      "prerequisites": "None within this course — the module starts from zero.",
+      "objectives": [
+        "Explain why Linux dominates servers, clouds and embedded devices",
+        "Distinguish kernel, distribution, shell and terminal emulator",
+        "Navigate the filesystem using absolute and relative paths",
+        "Create, copy, move, rename and delete files and directories safely",
+        "Look up any command's usage with man, --help and apropos",
+        "Dissect an unfamiliar command into program, options and arguments"
+      ],
+      "activities": [
+        "Terminal scavenger hunt: locate named configuration files across the filesystem hierarchy",
+        "Guided lab rebuilding a cluttered project directory using only shell commands",
+        "Man-page relay: answer ten questions about unfamiliar commands without leaving the terminal"
+      ],
+      "competencies": [
+        "Confident daily navigation of any Linux system",
+        "Safe file manipulation without a file manager",
+        "Self-sufficiency with built-in documentation",
+        "Correct reading and prediction of command syntax"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Why Linux Is Everywhere: Kernel, Distributions and the Shell",
+          "hours": 2.5,
+          "description": "Learners discover what Linux actually is, where it came from and why it powers most servers and devices on the internet. They compare major distributions, understand the difference between kernel and userland, and take their first steps in a terminal. The anatomy of a command — program, options, arguments — is established as the template for everything that follows.",
+          "understanding": "Learners will understand that a Linux system is a kernel plus a curated set of userland tools, and that the shell is a precise, composable interface to all of it.",
+          "why_important": "Knowing what the pieces are removes fear and makes every later command meaningful rather than memorised.",
+          "terms": [
+            "kernel",
+            "distribution",
+            "shell",
+            "terminal emulator",
+            "GNU userland",
+            "package manager",
+            "command prompt"
+          ],
+          "examples": [
+            "Demonstrate the same file copy performed in a GUI file manager and with cp notes.txt backup/",
+            "Show uname -r and cat /etc/os-release identifying the kernel and distribution on a lab VM",
+            "Dissect tar -xzvf backup.tar.gz into program, options and arguments on a whiteboard"
+          ],
+          "applications": [
+            "Understanding why nearly every cloud server a company rents runs Linux",
+            "Choosing between Ubuntu LTS and Fedora when picking a server image or work laptop"
+          ],
+          "exercises": [
+            "Quiz matching kernel, distribution, shell and terminal emulator to their definitions",
+            "Identify the distribution, kernel version and default shell of the lab VM using three commands",
+            "Rewrite three vague instructions as precise shell commands"
+          ],
+          "prereq_concepts": "Basic computer literacy — files, folders and what an operating system does.",
+          "outcomes": [
+            "Describe what the Linux kernel provides and how distributions extend it",
+            "Compare Ubuntu, Debian and Fedora for servers versus desktops",
+            "Break any command line into program, options and arguments"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "How the Linux Kernel Became the Operating System of the Internet",
+              "description": "Learners trace Linux from a hobby kernel to the system running most servers, phones and cloud workloads. The lesson separates kernel from userland and shows why a free, modular kernel won the data centre. Windows and macOS are positioned for comparison.",
+              "concepts": [
+                "kernel versus userland",
+                "where Linux runs today",
+                "open source development"
+              ],
+              "topics": [
+                "The kernel's job: memory, processes, drivers",
+                "GNU tools completing the operating system",
+                "Linux in servers, Android and embedded devices",
+                "Open versus closed source development models"
+              ],
+              "terms": [
+                "kernel",
+                "userland",
+                "open source",
+                "cloud computing"
+              ],
+              "example": "Demo: run uname -r, cat /etc/os-release and neofetch on the lab VM to reveal the kernel version and distribution underneath an ordinary desktop session.",
+              "hands_on": "Learners boot a live Ubuntu VM, open a terminal and record the kernel version, distribution and default shell in a short worksheet.",
+              "objective": "Learners will be able to explain what the Linux kernel provides and identify the distribution and kernel version of any machine from the command line.",
+              "outcome": "Learners can run uname and cat /etc/os-release and state what kernel and distribution a system is running.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Comparing Ubuntu, Debian, Fedora and Other Major Distributions",
+              "description": "Learners tour the distribution landscape: Ubuntu, Debian, Fedora, openSUSE and Arch. The lesson explains release cycles, LTS support windows, packaging ecosystems and why enterprises standardise on one or two choices. Learners finish able to pick sensible defaults for servers and workstations.",
+              "concepts": [
+                "release cycles and support windows",
+                "package ecosystems",
+                "enterprise standardisation"
+              ],
+              "topics": [
+                "Ubuntu LTS versus interim releases",
+                "Debian's stability philosophy",
+                "Fedora as an upstream testbed",
+                "Choosing a distribution for a given project"
+              ],
+              "terms": [
+                "LTS release",
+                "rolling release",
+                "upstream",
+                "repository"
+              ],
+              "example": "Demo: compare cat /etc/os-release output from an Ubuntu VM and a Fedora container side by side, highlighting version and support differences.",
+              "hands_on": "Learners complete a selection matrix choosing a distribution for three scenarios: a startup web server, a data science workstation and an embedded router.",
+              "objective": "Learners will be able to select and justify a Linux distribution for a given engineering scenario.",
+              "outcome": "Learners can state two concrete criteria, such as support window and packaging, that distinguish distributions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Working in the Terminal: Shell vs GUI and Command Anatomy",
+              "description": "Learners distinguish terminal emulator, shell and prompt, and learn the universal anatomy of a command: program, options and arguments. Tab completion and history shortcuts turn typing from a chore into a habit. The lesson sets the pattern for every command used later in the course.",
+              "concepts": [
+                "shell as command interpreter",
+                "command anatomy: program, options, arguments",
+                "interactive efficiency habits"
+              ],
+              "topics": [
+                "Terminal emulator versus shell versus prompt",
+                "Long and short option forms (-h vs --help)",
+                "Tab completion and command history",
+                "Case sensitivity and quoting basics"
+              ],
+              "terms": [
+                "prompt",
+                "option flag",
+                "argument",
+                "tab completion"
+              ],
+              "example": "Demo: type ls --human-readable --almost-all /var and then ls -hA /var to show long and short option forms producing identical results.",
+              "hands_on": "Learners complete a timed mini-drill: run ten given commands using only tab completion and history, never retyping a full path.",
+              "objective": "Learners will be able to dissect an unfamiliar command line into program, options and arguments and run it efficiently with completion.",
+              "outcome": "Learners can execute a provided command line correctly and explain what each part asks the shell to do.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Reading and Navigating the Linux Filesystem Hierarchy",
+          "hours": 3.0,
+          "description": "The single-tree model of Linux — where /, /etc, /var, /home and /usr live and why — forms the core of this chapter. Learners drill pwd, ls and cd until navigation is reflexive, then learn to interrogate files with file, stat, du and tree. Hidden files and path shortcuts are demystified along the way.",
+          "understanding": "Learners will understand that Linux exposes one unified tree from a single root, with conventional locations for configuration, variable data and user files, and can move within it without hesitation.",
+          "why_important": "Configuration, logs and deployment targets all live at known paths; navigating confidently is the price of admission to systems work.",
+          "terms": [
+            "root directory",
+            "absolute path",
+            "relative path",
+            "home directory",
+            "hidden file",
+            "inode metadata"
+          ],
+          "examples": [
+            "Trace a full path from / down to /var/log/syslog while narrating each hop",
+            "Show ls -la /home/student revealing hidden dotfiles such as .bashrc",
+            "Compare the byte size reported by stat with the disk usage reported by du -sh"
+          ],
+          "applications": [
+            "Finding a service's configuration under /etc before making an on-site change",
+            "Locating and sizing log directories under /var/log during an incident"
+          ],
+          "exercises": [
+            "Name-that-directory quiz mapping descriptions to filesystem hierarchy locations",
+            "Blind-navigation drill: reach five named directories using only relative paths",
+            "Produce a two-level diagram of a sample project using tree -L 2"
+          ],
+          "prereq_concepts": "Command anatomy from Chapter 1 — programs, options and arguments.",
+          "outcomes": [
+            "Name the purpose of the principal filesystem hierarchy directories",
+            "Navigate with pwd, ls and cd using absolute and relative paths",
+            "Inspect file type, size and metadata with file, stat and du"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Filesystem Hierarchy Standard: What Lives in /etc, /var and /home",
+              "description": "Learners map the standard Linux tree: /etc for configuration, /var for variable data and logs, /home for users, /usr for installed software and /tmp for scratch space. The single-root model is contrasted with Windows drive letters. Conventions that later courses depend on are made explicit.",
+              "concepts": [
+                "single-root tree model",
+                "conventional directory purposes",
+                "configuration versus variable data"
+              ],
+              "topics": [
+                "/etc configuration files",
+                "/var logs and spool data",
+                "/home and /root",
+                "/usr, /opt and /tmp",
+                "The everything-is-a-file philosophy"
+              ],
+              "terms": [
+                "FHS",
+                "root directory",
+                "mount point",
+                "configuration file"
+              ],
+              "example": "Demo: cat /etc/hostname and tail /var/log/syslog to show two hierarchy locations doing exactly what the standard says they do.",
+              "hands_on": "Learners build a Markdown map of the filesystem hierarchy, annotating each major directory with one real file found on the lab VM.",
+              "objective": "Learners will be able to predict where a given kind of file — configuration, log, user data or binary — belongs in the tree.",
+              "outcome": "Learners can list five top-level directories and give a correct example file for each.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Moving Around with pwd, ls, cd and Tab Completion",
+              "description": "Learners drill the three navigation commands until movement in the tree is reflexive. Absolute and relative paths, the . and .. shortcuts, and the -l, -a and -h flags of ls are practised in sequence. Tab completion becomes the default habit rather than a trick.",
+              "concepts": [
+                "absolute versus relative paths",
+                "directory listing options",
+                "navigation shortcuts"
+              ],
+              "topics": [
+                "pwd and the current working directory",
+                "ls flags: -l, -a, -h, -d",
+                "cd with absolute paths",
+                "cd with .., ~ and -",
+                "Tab completion of paths"
+              ],
+              "terms": [
+                "working directory",
+                "parent directory",
+                "tilde expansion",
+                "long listing"
+              ],
+              "example": "Demo: from /var/log, reach /etc/nginx with a relative path (cd ../../etc/nginx), then jump straight back with cd -.",
+              "hands_on": "Learners complete a twenty-step navigation course on the VM, logging each target directory with pwd after every hop.",
+              "objective": "Learners will be able to move to any directory efficiently using relative paths, shortcuts and tab completion.",
+              "outcome": "Learners reach ten specified directories without errors and explain their path choices aloud.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Inspecting Files with file, stat, du and tree",
+              "description": "Learners learn to interrogate files before opening them: what type a file is, how large it is, when it changed and how a directory is structured. The distinction between apparent size and disk usage is introduced. These commands become the standard pre-flight check before any operation.",
+              "concepts": [
+                "file type detection",
+                "metadata inspection",
+                "disk usage versus apparent size"
+              ],
+              "topics": [
+                "file: identifying text, binaries and archives",
+                "stat: permissions, timestamps and inode basics",
+                "du -sh for directories",
+                "tree for visualising structure",
+                "ls -lh quick checks"
+              ],
+              "terms": [
+                "inode",
+                "timestamp",
+                "block size",
+                "directory tree"
+              ],
+              "example": "Demo: run file mystery_download and stat mystery_download to reveal a gzip archive and its timestamps without extracting anything.",
+              "hands_on": "Learners audit a supplied downloads folder: classify every file by type, flag the five largest disk consumers and print the structure with tree.",
+              "objective": "Learners will be able to determine a file's type, size, timestamps and place in the tree before touching its contents.",
+              "outcome": "Learners produce a short audit table of a supplied directory using only file, stat, du and tree.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Managing Files and Finding Help from the Command Line",
+          "hours": 2.5,
+          "description": "Learners create, copy, move, rename and delete files and directories, with wildcards accelerating bulk operations and safety habits preventing irreversible mistakes. The chapter closes the loop on self-sufficiency: man pages, --help output and apropos mean no command is ever a dead end. A graded lab has learners reorganise a realistic messy project directory end to end.",
+          "understanding": "Learners will understand that file management commands compose with wildcards into powerful bulk operations, and that the manual system makes every installed command learnable on the spot.",
+          "why_important": "Reorganising, cleaning and investigating files is a large fraction of real engineering time; doing it safely and quickly is a visible mark of competence.",
+          "terms": [
+            "wildcard expansion",
+            "recursive operation",
+            "manual page",
+            "confirmation habit",
+            "irreversible deletion"
+          ],
+          "examples": [
+            "Create a project skeleton in one command with mkdir -p src/assets docs",
+            "Bulk-move logs with mv *.log archive/ while discussing the risks",
+            "Look up unfamiliar options with man ls, then answer three questions from the page"
+          ],
+          "applications": [
+            "Setting up a clean project structure on a customer's server in seconds",
+            "Archiving and tidying log directories before a handover"
+          ],
+          "exercises": [
+            "Wildcard worksheet: match glob patterns to described file sets",
+            "Man-page quiz on tar, grep and find using only the built-in documentation",
+            "Graded lab: reorganise a chaotic directory tree to a specified layout"
+          ],
+          "prereq_concepts": "Navigation and inspection commands from Chapters 1 and 2.",
+          "outcomes": [
+            "Create, copy, move and delete files and directories safely",
+            "Use wildcards for bulk file operations",
+            "Answer questions about any command using man, --help and apropos"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Creating, Copying, Moving and Deleting Files and Directories",
+              "description": "Learners practise touch, mkdir, cp, mv, rm and rmdir on a scratch tree, including recursive flags for directories. Wildcard patterns select groups of files for bulk operations. The lesson stresses that rm has no undo and builds the confirm-before-destructive-command habit.",
+              "concepts": [
+                "file creation and removal",
+                "recursive directory operations",
+                "wildcard selection"
+              ],
+              "topics": [
+                "touch and mkdir -p",
+                "cp and mv with -r",
+                "rm -r and its dangers",
+                "Globs: *, ?, [abc]",
+                "Safe patterns before destructive commands"
+              ],
+              "terms": [
+                "glob",
+                "recursive flag",
+                "overwrite prompt",
+                "scratch directory"
+              ],
+              "example": "Demo: build the tree project/{src,docs,tests} with mkdir -p, populate it with touch, then move all text files at once with mv *.txt docs/.",
+              "hands_on": "Learners construct a supplied project layout from an empty directory using at most ten commands, then destroy a copy of it safely with rm -r.",
+              "objective": "Learners will be able to create, copy, move and delete files and directories individually or in bulk using wildcards.",
+              "outcome": "Learners can reproduce a target directory layout exactly and explain which commands are irreversible.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading Manual Pages with man, --help and apropos",
+              "description": "Learners unlock self-service documentation: navigating man pages by section, searching within pages and interpreting SYNOPSIS notation. The --help flag gives the fast version and apropos finds commands by keyword. The lesson proves that no learner needs to memorise flags.",
+              "concepts": [
+                "manual page structure",
+                "SYNOPSIS notation",
+                "keyword search for commands"
+              ],
+              "topics": [
+                "Man sections and man man",
+                "Navigating with /, n, G and q",
+                "--help and -h conventions",
+                "apropos and man -k",
+                "Reading SYNOPSIS brackets and ellipses"
+              ],
+              "terms": [
+                "man page",
+                "SYNOPSIS",
+                "keyword search",
+                "section number"
+              ],
+              "example": "Demo: use man grep, search within the page with /recursive, then use man -k 'find files' to discover find and locate.",
+              "hands_on": "Learners complete a documentation relay: answer ten questions about unfamiliar commands using only man pages and --help, with no internet allowed.",
+              "objective": "Learners will be able to extract usage information for any installed command from its built-in documentation.",
+              "outcome": "Learners answer a set of documentation questions correctly without external resources.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Lab: Rebuilding a Messy Project Folder from the Terminal",
+              "description": "A timed, graded lab consolidates the module. Learners receive a deliberately messy directory of misnamed, misplaced and duplicate files, plus a target layout specification. Only shell commands from Chapters 1 to 3 may be used, and every destructive step must be justified in a log.",
+              "concepts": [
+                "planning file operations",
+                "combining navigation and management commands",
+                "verifying results"
+              ],
+              "topics": [
+                "Reading a target specification",
+                "Sequencing mv and cp operations",
+                "Verifying with tree and ls -R",
+                "Writing an operations log"
+              ],
+              "terms": [
+                "target layout",
+                "operations log",
+                "verification pass"
+              ],
+              "example": "Demo: the instructor walks the first three moves of the lab — cd downloads, then mv *.jpg assets/ — narrating the verification after each step.",
+              "hands_on": "Learners perform the full reorganisation on the VM and submit their command log alongside the resulting tree output.",
+              "objective": "Learners will be able to transform a disordered directory into a specified layout using only the terminal, verifying as they go.",
+              "outcome": "Learners' final directory matches the specification exactly and their command log justifies each destructive operation.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D1-M02",
+      "title": "Permissions, Processes, Packages and Environments",
+      "hours": 9,
+      "description": "This module covers what separates a user from an operator on a Linux system. Learners manage users, groups and permission bits with chmod and chown, then watch and control running processes with ps, top and signals. The systemd service model is introduced conceptually, software is installed with apt, environment variables are made persistent, and SSH connects learners to remote machines.",
+      "purpose": "To make learners safe, capable operators of a multi-user Linux system and comfortable guests on any remote server they are handed.",
+      "concepts_skills": [
+        "Users, groups and the root account",
+        "Permission bits and chmod in symbolic and octal modes",
+        "Ownership with chown and chgrp",
+        "Process listing, PIDs, parents and signals",
+        "Service awareness with systemctl status",
+        "Installing and removing packages with apt",
+        "Persistent environment variables in .bashrc",
+        "SSH keys, ssh and scp for remote work"
+      ],
+      "why_important": "Permission errors, hung processes and missing packages are the three most common on-site blockers an engineer meets; handling them independently is core professional credibility.",
+      "prerequisites": "Learners should have completed D1-M01 — the module assumes fluent navigation and file management.",
+      "objectives": [
+        "Read and set permission bits in symbolic and octal form",
+        "Change file ownership for shared project directories",
+        "Locate processes, inspect their state and send them signals",
+        "Check whether a service is running using systemctl",
+        "Install, search for and remove software with apt",
+        "Persist environment variables and connect to a remote host with SSH"
+      ],
+      "activities": [
+        "Permission repair lab: fix a broken shared project directory as a pair of users",
+        "Process hunt: identify the busiest process on a loaded VM and stop it cleanly",
+        "Remote setup: generate an SSH key pair, copy it to a partner VM and transfer files both ways"
+      ],
+      "competencies": [
+        "Confident multi-user file collaboration",
+        "Safe process and service management",
+        "Reproducible environment configuration",
+        "Passwordless remote access setup"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Users, Groups and File Permissions",
+          "hours": 3.0,
+          "description": "Linux grants access through a simple, strict model: every file has an owner, a group and nine permission bits. Learners read ls -l output fluently, set permissions with symbolic and octal chmod, and transfer ownership with chown and chgrp. The classic permission-denied error stops being mysterious.",
+          "understanding": "Learners will understand that every permission-denied message can be decoded into owner, group and mode, and that fixing access means editing exactly those fields — never working around them.",
+          "why_important": "Shared servers are the norm in engineering; correct permissions are what let teammates — and only teammates — into shared work.",
+          "terms": [
+            "permission bits",
+            "owner, group, other",
+            "symbolic mode",
+            "octal mode",
+            "root user",
+            "sudo"
+          ],
+          "examples": [
+            "Decode ls -l /usr/bin/passwd showing the setuid bit in the -rwsr-xr-x string",
+            "Repair a shared directory with chmod -R g+rwX team-project/",
+            "Transfer a project to the developers group with sudo chown -R :developers project/"
+          ],
+          "applications": [
+            "Granting a colleague access to a shared deployment directory",
+            "Locking down a directory of credentials so only a service account can read it"
+          ],
+          "exercises": [
+            "Translation drill between symbolic and octal permission modes",
+            "Break-and-fix pair exercise: one learner breaks permissions, the partner repairs them",
+            "Permission-denied diagnosis worksheet with five real ls -l outputs"
+          ],
+          "prereq_concepts": "File inspection with ls -l and stat from Module 1.",
+          "outcomes": [
+            "Interpret every character of ls -l permission output",
+            "Set exact permission sets with octal and symbolic chmod",
+            "Change owner and group of files, including recursively"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Understanding Users, Groups and the Root Account",
+              "description": "Learners meet the actors in the permission model: regular users, groups and root. The commands whoami, id and groups reveal identity, and /etc/passwd and /etc/group are read as plain text. sudo is introduced as the controlled path to administrative power.",
+              "concepts": [
+                "user identity and UID",
+                "group membership",
+                "privilege elevation with sudo"
+              ],
+              "topics": [
+                "whoami, id and groups",
+                "Reading /etc/passwd and /etc/group",
+                "Root's unlimited access",
+                "sudo and the sudoers concept",
+                "The home directory as a boundary"
+              ],
+              "terms": [
+                "UID",
+                "GID",
+                "root",
+                "sudo"
+              ],
+              "example": "Demo: run id and groups to show memberships, then compare whoami with sudo whoami to show the identity switch that sudo performs.",
+              "hands_on": "Learners create a second user on their VM with sudo adduser partner, log in as that user in a second terminal and attempt to read the first user's files.",
+              "objective": "Learners will be able to determine who they are on a system, which groups grant access and when sudo is required.",
+              "outcome": "Learners can predict, before running a command, whether it will succeed or hit permission denied.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading Permission Bits and Changing Them with chmod",
+              "description": "The nine permission bits for user, group and other are decoded from ls -l output, then set both symbolically and in octal. Learners practise translating between u+rwx,g+rx,o-rwx and 750. Common targets such as private keys at 600 and shared directories at 775 are drilled.",
+              "concepts": [
+                "read, write and execute per audience",
+                "symbolic mode expressions",
+                "octal mode arithmetic"
+              ],
+              "topics": [
+                "The -rwxr-xr-x string",
+                "Symbolic operations: u+, g-, o=",
+                "Octal digits 0 to 7",
+                "Execute on directories versus files",
+                "Recursive chmod and the X option"
+              ],
+              "terms": [
+                "mode",
+                "symbolic mode",
+                "octal notation",
+                "execute bit"
+              ],
+              "example": "Demo: chmod 600 id_ed25519 on an SSH private key, show the resulting ls -l line, and explain why SSH refuses keys with looser modes.",
+              "hands_on": "Learners set up a role-played scenario directory: a private area at 700, a group workspace at 775 and a public read-only area at 755, then verify each as the partner user.",
+              "objective": "Learners will be able to translate between ls -l output and chmod commands in both symbolic and octal notation.",
+              "outcome": "Learners can set any described permission pattern in one command and verify the result.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Changing File Ownership with chown and chgrp",
+              "description": "Permissions only matter together with ownership. Learners hand files between users and groups with chown and chgrp, including the recursive form for project directories. The lesson defines when sudo is required and how shared group ownership enables clean collaboration.",
+              "concepts": [
+                "ownership transfer",
+                "group-based collaboration",
+                "recursive ownership changes"
+              ],
+              "topics": [
+                "chown user:group file",
+                "chgrp group file",
+                "Recursive -R changes on directories",
+                "When sudo is required",
+                "Shared-group project patterns"
+              ],
+              "terms": [
+                "chown",
+                "chgrp",
+                "recursive change",
+                "group ownership"
+              ],
+              "example": "Demo: sudo chown -R :developers /srv/app, then show a member of developers gaining write access without any chmod call.",
+              "hands_on": "Learners run the two-user collaboration drill: create a shared project as one user, transfer group ownership to a partner, and confirm both can edit while a third user cannot.",
+              "objective": "Learners will be able to transfer ownership and group access of files and directories to enable safe multi-user collaboration.",
+              "outcome": "Learners can set up a directory in which exactly the intended users can read and write.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Watching and Controlling Running Processes",
+          "hours": 2.5,
+          "description": "A process is any running program, and Linux exposes all of them. Learners list processes with ps, read PID, parent and state columns, and watch live load with top. The chapter finishes with signals — Ctrl+C in the terminal and kill from the shell — plus the exit codes that scripts and services read.",
+          "understanding": "Learners will understand that every running thing has a PID, a parent and a state, and that starting, checking and stopping processes deliberately is a basic supervisory skill.",
+          "why_important": "A slow server or a dead process is an everyday incident; process literacy is how engineers see what a machine is actually doing.",
+          "terms": [
+            "PID",
+            "parent process",
+            "process state",
+            "signal",
+            "exit code",
+            "load average"
+          ],
+          "examples": [
+            "Find a stuck process with ps aux | grep python and terminate it gracefully with kill 12345",
+            "Watch a CPU-burning loop climb to the top of top's list, then stop it with Ctrl+C",
+            "Echo $? after failed and successful commands to read their exit codes"
+          ],
+          "applications": [
+            "Identifying the process consuming a customer server's CPU during an incident",
+            "Stopping and restarting a stuck build or service cleanly"
+          ],
+          "exercises": [
+            "Process table scavenger hunt on a prepared VM",
+            "Signal experiment worksheet mapping SIGTERM, SIGINT and SIGKILL to observed outcomes",
+            "Exit-code quiz after a sequence of successful and failing commands"
+          ],
+          "prereq_concepts": "Users and permissions from Chapter 4, since process visibility and signals follow user identity.",
+          "outcomes": [
+            "List and filter processes with ps",
+            "Interpret top output to find resource hogs",
+            "Send appropriate signals to interrupt and kill processes",
+            "Read and use exit codes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Listing Processes with ps: PIDs, Parents and States",
+              "description": "Learners survey every running program with ps aux and ps -ef, learning what each column reports. Parent-child relationships explain how terminals launch commands, and state letters such as R, S and Z are decoded. Filtering with grep narrows the table to a single process of interest.",
+              "concepts": [
+                "the process table",
+                "parent and child processes",
+                "process states"
+              ],
+              "topics": [
+                "ps aux versus ps -ef",
+                "PID and PPID columns",
+                "R, S, D and Z states",
+                "Filtering with ps aux | grep",
+                "Why zombies cannot be killed"
+              ],
+              "terms": [
+                "PID",
+                "PPID",
+                "process state",
+                "zombie process"
+              ],
+              "example": "Demo: launch sleep 300 in the background, find it with ps aux | grep 'sleep 300', and show its PPID pointing at the shell that spawned it.",
+              "hands_on": "Learners run a process scavenger hunt on a prepared VM: find a process by name, identify its parent and list every process owned by a given user.",
+              "objective": "Learners will be able to locate a specific process in the full process table and describe its parent and state.",
+              "outcome": "Learners can find any named or numbered process and report its PID, PPID and state.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Monitoring System Load in Real Time with top and htop",
+              "description": "Learners switch from snapshots to live views with top: load average, CPU and memory bars and the re-sortable process list. htop is introduced as the friendlier default where available. The lesson builds the habit of glancing at load before blaming an application.",
+              "concepts": [
+                "real-time system monitoring",
+                "load average",
+                "memory versus swap pressure"
+              ],
+              "topics": [
+                "Reading the top header: load, tasks, CPU",
+                "The %CPU and %MEM columns",
+                "Sorting with the M and P keys",
+                "Installing and using htop",
+                "When load average signals trouble"
+              ],
+              "terms": [
+                "load average",
+                "swap",
+                "CPU utilisation",
+                "resident memory"
+              ],
+              "example": "Demo: run a CPU-burning while loop in one terminal and watch its %CPU climb to the top of top's sorted list in another.",
+              "hands_on": "Learners start three workloads (CPU, memory and disk) on the VM, then use top to rank the culprits and record the evidence in a screenshot.",
+              "objective": "Learners will be able to read a live system dashboard and identify which processes are driving load.",
+              "outcome": "Learners can state load average, top CPU consumer and top memory consumer from a live top display.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Stopping Runaway Processes: signals, kill and Exit Codes",
+              "description": "Learners stop processes politely and, if necessary, forcibly. The lesson maps Ctrl+C to SIGINT, kill to SIGTERM and kill -9 to SIGKILL, and explains why polite comes first. Exit codes read from $? are introduced as the way programs report success or failure.",
+              "concepts": [
+                "signals and their precedence",
+                "graceful versus forced termination",
+                "exit status reporting"
+              ],
+              "topics": [
+                "Ctrl+C and SIGINT",
+                "kill PID and SIGTERM",
+                "kill -9 as the last resort",
+                "Reading $? with echo $?",
+                "SIGSTOP and SIGCONT for pausing"
+              ],
+              "terms": [
+                "signal",
+                "SIGTERM",
+                "SIGKILL",
+                "exit code"
+              ],
+              "example": "Demo: send a runaway process SIGTERM first, observe it clean up and exit, and contrast with kill -9 leaving no chance to tidy up.",
+              "hands_on": "Learners start three processes, terminate each with the least force that works, and log the exit code observed after each kill.",
+              "objective": "Learners will be able to stop a misbehaving process using the gentlest effective signal and interpret its exit code.",
+              "outcome": "Learners can choose correctly between Ctrl+C, kill and kill -9 and explain what $? reported.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Installing Packages, Configuring Environments and Connecting with SSH",
+          "hours": 3.5,
+          "description": "Learners complete the operator's toolkit. Software arrives through the apt package manager with update, install, search and remove. Environment variables and the PATH are set persistently in .bashrc, the systemd service model is surveyed with systemctl status, and SSH keys open the door to remote machines for shell sessions and file transfers.",
+          "understanding": "Learners will understand that a working environment is something they can rebuild from scratch on any machine — packages, settings and secure remote access included.",
+          "why_important": "A reproducible environment and a secure remote connection are prerequisites for nearly every task on a customer's infrastructure.",
+          "terms": [
+            "package manager",
+            "repository",
+            "environment variable",
+            "PATH",
+            "systemd service",
+            "SSH key pair",
+            "scp"
+          ],
+          "examples": [
+            "Install htop with sudo apt update followed by sudo apt install htop",
+            "Add ~/bin to PATH permanently with export PATH=\"$HOME/bin:$PATH\" in .bashrc",
+            "Generate a key with ssh-keygen -t ed25519 and log in with ssh user@host"
+          ],
+          "applications": [
+            "Provisioning a fresh server with exactly the tools a task needs",
+            "Reaching a customer's machine remotely without passwords"
+          ],
+          "exercises": [
+            "Environment rebuild lab: set up a plain VM to a full working specification",
+            "Pair SSH exercise: exchange public keys and transfer files in both directions",
+            "Service inspection: find which services are running and where one of them logs"
+          ],
+          "prereq_concepts": "Users, permissions and process handling from Chapters 4 and 5.",
+          "outcomes": [
+            "Install, query and remove packages with apt",
+            "Set and persist environment variables, including PATH",
+            "Check the status of a service with systemctl",
+            "Generate SSH keys and log in to a remote host without a password"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Installing, Searching and Removing Software with apt",
+              "description": "Learners install software the Linux way: through a repository and a package manager. The apt update-then-install rhythm, search, show and remove are practised, and the warning about skipping update is made concrete. htop is installed as the worked example.",
+              "concepts": [
+                "centralised repositories",
+                "the update-before-install rhythm",
+                "package metadata"
+              ],
+              "topics": [
+                "sudo apt update and sudo apt install htop",
+                "apt search and apt show",
+                "Removing with apt remove versus purge",
+                "Why skipping update causes failures",
+                "Repositories and sources.list awareness"
+              ],
+              "terms": [
+                "package manager",
+                "repository",
+                "dependency",
+                "package cache"
+              ],
+              "example": "Demo: run apt install without updating first to show the failure, then run sudo apt update && sudo apt install htop and compare the two outcomes.",
+              "hands_on": "Learners install three utilities chosen from a task list, inspect each with apt show, then remove one cleanly and confirm its command no longer exists.",
+              "objective": "Learners will be able to find, install, inspect and remove software on any Debian-family system using apt.",
+              "outcome": "Learners can take a bare VM and install the exact tools a task requires without browsing the web.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Environment Variables and PATH: export, printenv and .bashrc",
+              "description": "Learners make settings stick. Environment variables are read with printenv and set with export, and the PATH variable is explained as the shell's search path for programs. The difference between a session variable and a persistent one is settled by editing .bashrc and reloading it.",
+              "concepts": [
+                "environment variables as process settings",
+                "PATH lookup",
+                "persistence through startup files"
+              ],
+              "topics": [
+                "printenv and echo $VAR",
+                "export EDITOR=nano",
+                "Inspecting PATH with echo $PATH",
+                "Appending to PATH correctly",
+                "Editing and sourcing .bashrc"
+              ],
+              "terms": [
+                "environment variable",
+                "PATH",
+                "export",
+                "startup file",
+                "sourcing"
+              ],
+              "example": "Demo: place a script in ~/bin, add export PATH=\"$HOME/bin:$PATH\" to .bashrc, source it, and run the script from anywhere by bare name.",
+              "hands_on": "Learners create a bin directory, add a greeting script to it, extend PATH persistently and verify from a brand-new terminal that the script runs by name.",
+              "objective": "Learners will be able to set variables for a session, persist them across sessions and safely extend PATH.",
+              "outcome": "Learners' custom scripts run by name in any new terminal after a single .bashrc edit.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "A First Look at systemd Services and systemctl status",
+              "description": "Long-running programs on Linux are usually services managed by systemd. This conceptual lesson shows systemctl status and systemctl list-units, teaches the vocabulary of unit files and demonstrates starting and enabling a service. Recognition and status checks are the goal; deep administration is out of scope.",
+              "concepts": [
+                "the service (daemon) concept",
+                "the init system's role",
+                "unit files"
+              ],
+              "topics": [
+                "What systemd starts and supervises",
+                "systemctl status ssh",
+                "start, stop, enable and disable",
+                "Where unit files live",
+                "Reading recent logs with journalctl -u"
+              ],
+              "terms": [
+                "daemon",
+                "unit file",
+                "systemctl",
+                "journal"
+              ],
+              "example": "Demo: systemctl status ssh shows active (running) with its PID, while journalctl -u ssh -n 5 prints the service's last five log lines.",
+              "hands_on": "Learners list the running services on their VM with systemctl list-units --type=service --state=running and record two with their states.",
+              "objective": "Learners will be able to check whether a named service is running and read its recent log lines.",
+              "outcome": "Learners can report a service's active or inactive state and its last log entries using systemctl and journalctl.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Connecting to Remote Machines with ssh, scp and ssh-keygen",
+              "description": "Learners generate a key pair with ssh-keygen, install the public key on a partner machine with ssh-copy-id and log in without a password. Remote commands run as one-liners, and files move both ways with scp. Private key rules — never shared, mode 600 — are enforced.",
+              "concepts": [
+                "asymmetric key authentication",
+                "passwordless login",
+                "secure file transfer"
+              ],
+              "topics": [
+                "ssh-keygen -t ed25519",
+                "ssh-copy-id and authorized_keys",
+                "Running remote commands with ssh user@host 'command'",
+                "Copying files with scp file user@host:/path",
+                "Private key safety and permissions"
+              ],
+              "terms": [
+                "key pair",
+                "public key",
+                "authorized_keys",
+                "scp"
+              ],
+              "example": "Demo: ssh-keygen -t ed25519, then ssh-copy-id partner@192.168.1.20, then scp report.tar.gz partner@192.168.1.20:/tmp/ — three commands, zero passwords.",
+              "hands_on": "Learners pair up, exchange public keys, each logs into the other's VM, and both transfer a file in each direction, recording host fingerprints in a worksheet.",
+              "objective": "Learners will be able to set up key-based SSH access to a remote host and copy files in both directions.",
+              "outcome": "Learners reach a partner's machine with ssh and move files with scp using no passwords.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D1-M03",
+      "title": "Shell Scripting and Environment Automation",
+      "hours": 8,
+      "description": "The final module converts command-line fluency into leverage. Learners first master the pipes and redirection that turn single commands into pipelines, with grep and find as the searching backbone. Bash scripting follows: variables, conditionals, loops and functions assembled into real automation scripts. The module ends with safety habits and cron scheduling so finished scripts run reliably without supervision.",
+      "purpose": "To enable learners to automate the repetitive setup, checking and maintenance tasks that dominate real deployments — and to do it safely.",
+      "concepts_skills": [
+        "stdin, stdout, stderr and redirection",
+        "Pipelines connecting commands",
+        "grep patterns and useful flags",
+        "find expressions and -exec",
+        "Bash variables and quoting",
+        "Conditionals with if and test",
+        "for and while loops",
+        "Functions and script arguments",
+        "Strict mode and safe patterns",
+        "cron scheduling with crontab"
+      ],
+      "why_important": "Automation is the difference between doing a task once and delivering a tool that does it forever — the highest-leverage skill a junior engineer offers a customer.",
+      "prerequisites": "Learners should have completed D1-M01 and D1-M02; scripting assumes fluent navigation, permissions and process handling.",
+      "objectives": [
+        "Redirect streams and build multi-command pipelines",
+        "Search text and file systems precisely with grep and find",
+        "Write, run and debug bash scripts with variables, conditionals and loops",
+        "Package script logic into functions consuming arguments",
+        "Apply strict-mode safety and dry-run patterns",
+        "Schedule scripts to run automatically with cron"
+      ],
+      "activities": [
+        "Log-mining lab: extract the top ten error types from an access log using a pipeline",
+        "Build and harden a backup script that archives a project to a timestamped tar.gz",
+        "Deploy a cron schedule that runs the backup nightly and logs its results"
+      ],
+      "competencies": [
+        "Composable pipeline thinking",
+        "Practical bash authorship",
+        "Defensive scripting habits",
+        "Unattended automation through cron"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Pipes, Redirection and Text-Processing Power Tools",
+          "hours": 2.5,
+          "description": "Learners learn how commands talk: standard input, standard output and standard error, redirected to files with > and >> and chained with pipes. grep searches inside text, find searches the tree, and head, tail, sort and uniq finish the classic pipeline toolkit. These are the muscles behind every later script.",
+          "understanding": "Learners will understand that every command reads a stream and writes streams, so any command's output can become another's input — the idea that makes the Linux toolkit composable.",
+          "why_important": "Most real automation is finding the right lines in the right files and counting them; pipelines do exactly that.",
+          "terms": [
+            "standard streams",
+            "redirection",
+            "pipe",
+            "regular expression",
+            "filter",
+            "glob"
+          ],
+          "examples": [
+            "Count today's errors with grep ERROR app.log | wc -l",
+            "List week-old compressed logs with find /var/log -name '*.gz' -mtime +7",
+            "Save and append output with ls -l > listing.txt followed by echo done >> listing.txt"
+          ],
+          "applications": [
+            "Mining a customer's web-server logs for errors during an incident",
+            "Finding and listing oversized or stale files before a disk fills"
+          ],
+          "exercises": [
+            "Pipeline worksheet: assemble four described pipelines from given commands",
+            "grep flag quiz matching -i, -v, -r and -n to described needs",
+            "Find-and-report exercise on a prepared directory tree"
+          ],
+          "prereq_concepts": "Command anatomy and navigation from Module 1.",
+          "outcomes": [
+            "Redirect any command's output and errors to files",
+            "Chain commands into correct pipelines",
+            "Locate text with grep and files with find precisely"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Redirecting stdout and stderr to Files and Pipes",
+              "description": "Learners take control of the three standard streams. Output goes to files with > and >>, input arrives from files with <, and stderr is captured with 2>. The lesson explains why 2>/dev/null is the classic way to silence expected noise while keeping real results.",
+              "concepts": [
+                "standard streams",
+                "file redirection",
+                "stream numbering"
+              ],
+              "topics": [
+                "stdout with > and >>",
+                "stderr with 2> and 2>&1",
+                "stdin with <",
+                "Appending versus overwriting",
+                "Discarding with /dev/null"
+              ],
+              "terms": [
+                "stdout",
+                "stderr",
+                "stdin",
+                "file descriptor"
+              ],
+              "example": "Demo: run ls /present /missing > out.txt 2> err.txt to show results and errors landing in two different files, then merge both with 2>&1.",
+              "hands_on": "Learners run a command suite that deliberately produces output and errors, then capture each stream separately, merged, and fully discarded into /dev/null.",
+              "objective": "Learners will be able to route a command's output and error streams to chosen destinations, including merging or discarding them.",
+              "outcome": "Learners can explain where each stream went for any redirection example they are shown.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Searching Text with grep: Patterns, Flags and Exit Codes",
+              "description": "grep becomes the learner's search engine for files and streams. Literal and basic patterns, case-insensitive and recursive flags, and line numbering are practised. The lesson notes that grep's exit code makes it a building block for later if conditions.",
+              "concepts": [
+                "pattern matching over lines",
+                "recursive search",
+                "exit codes as signals"
+              ],
+              "topics": [
+                "grep ERROR app.log",
+                "Flags: -i, -n, -r, -v, -c",
+                "Piping into grep with ps aux | grep bash",
+                "Anchors ^ and $ as a first taste",
+                "Using grep inside if statements"
+              ],
+              "terms": [
+                "pattern",
+                "recursive search",
+                "invert match",
+                "exit status"
+              ],
+              "example": "Demo: grep -rn TODO ~/project/ lists every TODO with file and line number across the whole tree in one command.",
+              "hands_on": "Learners interrogate a supplied log file: count ERROR lines, extract unique error types with sort and uniq, and find one specific user's failures.",
+              "objective": "Learners will be able to search files and command output for lines matching patterns with the appropriate grep flags.",
+              "outcome": "Learners can produce counts, line numbers and filtered views of any text file using grep.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Finding Files by Name, Size and Age with find",
+              "description": "While grep searches inside files, find searches the tree itself. Learners filter by name, size and modification time, and act on results with -exec. The lesson closes with the classic combination of find piped into grep or wc for reporting.",
+              "concepts": [
+                "search predicate expressions",
+                "acting on results with -exec",
+                "combining find with pipes"
+              ],
+              "topics": [
+                "find . -name '*.log'",
+                "Size filters with -size +10M",
+                "Age filters with -mtime -1",
+                "Acting on results with -exec",
+                "Piping find output into grep or wc"
+              ],
+              "terms": [
+                "predicate",
+                "mtime",
+                "exec action",
+                "file search"
+              ],
+              "example": "Demo: find /var/log -name '*.gz' -mtime +7 -exec ls -lh {} \\; lists every archived log older than a week with its size.",
+              "hands_on": "Learners audit a supplied tree: find every file over 10 MB and every file modified in the last day, and pipe the results into a report file.",
+              "objective": "Learners will be able to locate files matching name, size or age criteria and act on the results safely.",
+              "outcome": "Learners can answer which files match a given criterion with one find command instead of manual browsing.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Writing Bash Scripts: Variables, Conditionals, Loops and Functions",
+          "hours": 3.5,
+          "description": "Learners now author scripts rather than type commands. From the shebang line and chmod +x through variables and quoting to if, test and case decisions, the chapter builds the core constructs. Loops repeat work over lists and file lines, and functions with arguments package reusable logic. The result is a set of small, readable, purposeful tools.",
+          "understanding": "Learners will understand a script as a saved, parameterised, testable terminal session — the bridge between command-line skill and delivered software.",
+          "why_important": "Scripts are the currency of operational work: setup, checking and maintenance are all delivered as small tools a customer can run themselves.",
+          "terms": [
+            "shebang",
+            "shell variable",
+            "positional parameter",
+            "exit status",
+            "function",
+            "quoting"
+          ],
+          "examples": [
+            "A deploy-check script that prints OK or FAIL based on a command's exit code",
+            "A for loop that archives each subdirectory into its own tar.gz",
+            "A usage function that prints help whenever arguments are missing"
+          ],
+          "applications": [
+            "A health-check script a customer can run before calling support",
+            "A bulk-rename script written for a one-off directory cleanup"
+          ],
+          "exercises": [
+            "Variable and quoting warm-up worksheet",
+            "Fix-the-broken-script exercises with three failing scripts",
+            "Write a script satisfying a written specification, graded on output and readability"
+          ],
+          "prereq_concepts": "Pipeline fluency from Chapter 7 plus the execute permission from Chapter 4.",
+          "outcomes": [
+            "Write and execute bash scripts with correct shebangs and permissions",
+            "Branch behaviour with if, test and case",
+            "Iterate over lists and file contents",
+            "Encapsulate logic in functions and consume arguments"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Your First Bash Script: Shebang, Variables and Comments",
+              "description": "Learners write and run their first script: a file with a shebang line, comments, variables and echo output. Making it executable with chmod +x and invoking it by name demystifies running a program. Quoting variables becomes the first reflex.",
+              "concepts": [
+                "script file structure",
+                "variables and expansion",
+                "making files executable"
+              ],
+              "topics": [
+                "The #!/usr/bin/env bash line",
+                "NAME=value and $NAME",
+                "echo and printf basics",
+                "chmod +x and running ./script.sh",
+                "Comments and script headers"
+              ],
+              "terms": [
+                "shebang",
+                "variable expansion",
+                "double versus single quotes",
+                "executable bit"
+              ],
+              "example": "Demo: write hello.sh containing #!/usr/bin/env bash and echo \"Welcome, $1\", make it executable and run ./hello.sh Ada.",
+              "hands_on": "Learners author a greeting script that accepts a name argument, falls back to a default name and greets the caller, then run it three ways.",
+              "objective": "Learners will be able to write, make executable and run a bash script that uses variables and arguments.",
+              "outcome": "Learners can produce and run a working script file without invoking bash explicitly each time.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Making Decisions with if, test and case",
+              "description": "Scripts must react to reality. Learners branch on file existence, argument count and command success using if with test and its [ ] shorthand, and dispatch multiple cases with case. Exit codes from earlier commands become decision inputs.",
+              "concepts": [
+                "conditional execution",
+                "testing files, strings and numbers",
+                "multi-way dispatch"
+              ],
+              "topics": [
+                "if [ -f \"$file\" ]; then",
+                "Test operators: -f, -d, -z, -eq",
+                "elif and else chains",
+                "case \"$1\" in patterns",
+                "Combining conditions with exit codes"
+              ],
+              "terms": [
+                "condition",
+                "test operator",
+                "branch",
+                "case pattern"
+              ],
+              "example": "Demo: a check-config script warns with if [ ! -f /etc/app.conf ] and exits 1, printing exactly which file is missing.",
+              "hands_on": "Learners build an argument validator: the script prints usage help and exits 1 when invoked with no arguments or a missing directory.",
+              "objective": "Learners will be able to write scripts that choose between actions based on files, arguments and command outcomes.",
+              "outcome": "Learners can add a validation block to any script that fails safely with a clear message.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Repeating Work with for and while Loops",
+              "description": "Loops remove copy-paste from engineering. Learners iterate over argument lists and command output with for, read files line by line with while read, and control loops with break and continue. Counters and accumulation patterns are practised on real files.",
+              "concepts": [
+                "iteration over lists",
+                "line-by-line file reading",
+                "loop control"
+              ],
+              "topics": [
+                "for f in *.log; do ... done",
+                "while read -r line",
+                "break and continue",
+                "Nested loop caution",
+                "Counting and summing inside loops"
+              ],
+              "terms": [
+                "for loop",
+                "while loop",
+                "iteration",
+                "loop body"
+              ],
+              "example": "Demo: for d in */; do tar -czf \"${d%/}.tar.gz\" \"$d\"; done compresses every subdirectory into its own archive in one line.",
+              "hands_on": "Learners write a line-count reporter: for each log file, the script prints the filename and its line count in a tidy table using a for loop and wc -l.",
+              "objective": "Learners will be able to automate repetitive operations across many files or lines using for and while loops.",
+              "outcome": "Learners can replace a sequence of repeated commands with a single correct loop.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Packaging Logic into Functions and Script Arguments",
+              "description": "Long scripts become readable when logic lives in named functions. Learners define functions, pass them arguments and return status for the caller to check. Positional parameters, $# and a usage function give scripts a professional interface.",
+              "concepts": [
+                "function definition and invocation",
+                "argument passing",
+                "status returns"
+              ],
+              "topics": [
+                "Defining usage() and exit codes",
+                "Positional parameters $1, $2 and $@",
+                "Checking argument count with $#",
+                "local variables inside functions",
+                "Composing scripts from small functions"
+              ],
+              "terms": [
+                "function",
+                "positional parameter",
+                "argument count",
+                "usage message"
+              ],
+              "example": "Demo: refactor a working flat script into usage(), parse_args() and run_backup() functions, showing the before and after side by side.",
+              "hands_on": "Learners refactor their line-count reporter into at least two functions and add a usage() function triggered by a -h flag.",
+              "objective": "Learners will be able to structure scripts with functions, validate arguments and provide help output.",
+              "outcome": "Learners' scripts expose a -h usage message and fail with clear errors on bad arguments.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Real Automation: Safe Backup Scripts and cron Scheduling",
+          "hours": 2.0,
+          "description": "The module culminates in automation that runs without a person. Learners build a backup script with timestamped tar archives and a dry-run flag, then harden it with strict mode and defensive quoting. Finally, crontab schedules it nightly, with output logged so the morning after is never a surprise.",
+          "understanding": "Learners will understand that trustworthy automation comes from three habits — test before trusting, fail loudly and log everything — and that cron simply runs what they have already proven.",
+          "why_important": "Scheduled scripts are how one engineer maintains dozens of machines; safety habits are what stop a 2 a.m. bug from becoming a data-loss incident.",
+          "terms": [
+            "timestamped archive",
+            "strict mode",
+            "dry run",
+            "cron schedule",
+            "job log",
+            "command substitution"
+          ],
+          "examples": [
+            "backup.sh ~/documents backup/ producing documents-2025-06-01.tar.gz",
+            "set -euo pipefail explained line by line on the backup script",
+            "A crontab entry 0 2 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1"
+          ],
+          "applications": [
+            "Nightly configuration backup on a customer's server before a migration",
+            "A weekly log-rotation job that archives and prunes old files"
+          ],
+          "exercises": [
+            "Timestamp and dry-run worksheet predicting script output",
+            "Break-the-backup lab: three sabotaged scripts must be diagnosed and fixed",
+            "Cron drill: translate five written schedules into crontab lines and back"
+          ],
+          "prereq_concepts": "All scripting constructs from Chapter 8 and permissions from Chapter 4.",
+          "outcomes": [
+            "Write a timestamped backup script with a dry-run flag",
+            "Apply strict mode and defensive patterns",
+            "Schedule jobs with crontab and verify their logs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Building a Backup Script with Timestamped tar Archives",
+              "description": "Learners build the module's flagship script: backup.sh takes a source directory and a destination, then creates a compressed, date-stamped archive using tar -czf with $(date +%F) substitution. Success and failure paths print clear messages and correct exit codes.",
+              "concepts": [
+                "command substitution for timestamps",
+                "archive creation with tar",
+                "exit status reporting"
+              ],
+              "topics": [
+                "tar -czf and -tzf basics",
+                "Substituting $(date +%F) into names",
+                "Validating arguments before acting",
+                "Testing the archive afterwards",
+                "Naming conventions for archives"
+              ],
+              "terms": [
+                "tar archive",
+                "command substitution",
+                "date format string",
+                "exit code"
+              ],
+              "example": "Demo: ./backup.sh ~/projects /mnt/backups produces projects-2025-06-01.tar.gz, and the script verifies it with tar -tzf before reporting success.",
+              "hands_on": "Learners write backup.sh from a specification, run it on a scratch directory, extract the archive into a temp folder and diff to prove the backup is faithful.",
+              "objective": "Learners will be able to write a backup script that creates verifiable timestamped archives from its arguments.",
+              "outcome": "Learners' script round-trips a directory through an archive and restores identical content.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Script Safety: set -euo pipefail, Quoting and Dry Runs",
+              "description": "Scripts that run unattended need seatbelts. Learners add set -euo pipefail, quote every variable expansion and implement a --dry-run flag that prints actions instead of performing them. The lesson demonstrates one silent-failure disaster and its strict-mode prevention.",
+              "concepts": [
+                "strict mode effects",
+                "quoting for spaces and empty values",
+                "the dry-run pattern"
+              ],
+              "topics": [
+                "set -e, -u and -o pipefail individually",
+                "Quoting \"$var\" everywhere",
+                "Parsing a --dry-run flag",
+                "Intended exceptions with || true",
+                "Readable error messages to stderr"
+              ],
+              "terms": [
+                "strict mode",
+                "unset variable",
+                "dry run",
+                "stderr message"
+              ],
+              "example": "Demo: a script with an unquoted $FILE fails silently on a path containing spaces; strict mode plus quoting exposes and fixes the same bug.",
+              "hands_on": "Learners take the previous lesson's backup script, add strict mode, quote all expansions, add --dry-run, and demonstrate both modes to a partner.",
+              "objective": "Learners will be able to harden a script so it fails loudly on errors, handles spaces and can be previewed safely.",
+              "outcome": "Learners can convert any working script into a defensible one with strict mode, quoting and a dry-run mode.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Scheduling Recurring Jobs with crontab",
+              "description": "cron runs commands on a schedule the learner defines. The five-field crontab syntax is decoded minute by minute, jobs are added with crontab -e and listed with crontab -l, and output is redirected to a log. The lesson ends by scheduling the finished backup script for real.",
+              "concepts": [
+                "cron schedule fields",
+                "editing and listing crontabs",
+                "logging scheduled output"
+              ],
+              "topics": [
+                "The five time fields",
+                "0 2 * * * meaning nightly at 02:00",
+                "crontab -e, -l and the danger of -r",
+                "Redirecting job output to a log",
+                "Testing with a per-minute schedule first"
+              ],
+              "terms": [
+                "crontab",
+                "cron job",
+                "schedule expression",
+                "job log"
+              ],
+              "example": "Demo: add * * * * * echo \"tick $(date)\" >> /tmp/cron-test.log, watch it append every minute, then replace it with the real nightly backup line.",
+              "hands_on": "Learners schedule their hardened backup script nightly, force or await the first run, and verify that the archive and log entries both exist.",
+              "objective": "Learners will be able to schedule a script to run automatically on a defined timetable and confirm it ran from logs.",
+              "outcome": "Learners' crontab runs their backup unattended and leaves evidence in a log file.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

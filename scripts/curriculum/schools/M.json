@@ -1,0 +1,37 @@
+{
+  "code": "M",
+  "title": "School M — Cloud Computing, Docker and Deployment Engineering",
+  "description": "This school takes learners from cloud literacy to deployed, automated software. Course M1 builds vendor-neutral cloud fluency on Amazon Web Services as the lab platform: service models, global infrastructure, identity and access management, the core compute, storage and networking services, and the economics of running — and not overspending on — cloud workloads, including managed AI services such as Amazon Bedrock. Course M2 teaches Docker containerisation end to end, from images and Dockerfiles through Compose, registries and a public deployment behind Nginx with TLS certificates. Course M3 automates the whole path with GitHub Actions CI/CD pipelines and closes with MLOps foundations: experiment tracking, data and model versioning, model serving and drift awareness. Every course runs inside the AWS Free Tier under strict cost guardrails, and the framing stays vendor-neutral so the concepts transfer to any provider.",
+  "purpose": "Cloud platforms, containers and pipelines are where code becomes a running product. This school gives learners the practical deployment skills to provision infrastructure safely, ship software reproducibly and automate delivery — the difference between writing code and delivering working systems.",
+  "skills": [
+    "Navigate a cloud provider's console and CLI and manage resources safely under free-tier discipline",
+    "Apply IAM users, groups, roles and least-privilege policies",
+    "Provision compute, object storage, networking and managed databases and wire them into one architecture",
+    "Estimate, monitor and control cloud spending with budgets, alerts and tagging",
+    "Build, tag, run and debug containerised applications with Docker",
+    "Orchestrate multi-service applications with Docker Compose and publish images to registries",
+    "Deploy containerised applications behind a reverse proxy with TLS and health checks",
+    "Automate build, test and deployment with GitHub Actions workflows",
+    "Track ML experiments, version data and models, and serve models reproducibly"
+  ],
+  "prerequisites": "Learners should have completed School F course F2 (Backend Engineering with Python and FastAPI), since the school deploys real applications to cloud infrastructure. Comfort with the Linux command line and Git from Schools D1 and D2 is assumed; no prior cloud experience is required.",
+  "outcomes": [
+    "Provision and secure a small cloud deployment end to end within the AWS Free Tier",
+    "Manage identity and access with least-privilege IAM policies and the shared responsibility model",
+    "Estimate, tag and control the monthly cost of a cloud workload",
+    "Containerise an application with a production-quality Dockerfile and run multi-service stacks with Compose",
+    "Deploy containerised applications to a cloud VM with a reverse proxy, TLS certificates and health checks",
+    "Automate build, test and deployment with GitHub Actions pipelines and protected environments",
+    "Track, version and serve machine-learning models reproducibly with MLflow and DVC",
+    "Troubleshoot broken deployments and cloud resources methodically"
+  ],
+  "deliverables": [
+    "A working AWS account with IAM groups, roles and free-tier budget guardrails",
+    "A secured three-tier reference stack of EC2, S3 and RDS wired together with security groups",
+    "An architecture cost review with a written savings and portability report",
+    "A containerised multi-service application run locally with Docker Compose",
+    "A public deployment of the compose stack with Nginx, a Let's Encrypt TLS certificate and a troubleshooting runbook",
+    "A GitHub Actions pipeline that tests, builds and deploys on merge, plus a served ML model with tracked lineage"
+  ],
+  "fde_relationship": "Forward Deployed Engineers ship software into customers' environments, and that work is cloud work: provisioning accounts, respecting IAM boundaries, deploying containers behind TLS and automating delivery. An FDE who can stand up secure infrastructure in a day, explain the bill to a customer and leave behind a pipeline the customer's team can run creates immediate, visible value. This school supplies exactly that operating capability, together with the cost discipline that makes customers trust the engineer with their accounts."
+}

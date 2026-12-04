@@ -1,0 +1,986 @@
+{
+  "code": "K1",
+  "school": "K",
+  "title": "Embeddings, Semantic Search and Vector Databases",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course explains how machines measure meaning. Learners generate embeddings for words, sentences and whole documents with open-source and hosted models, compute cosine similarity by hand and in NumPy, and visualise embedding space to audit what models really encode. They then build real semantic search systems: approximate nearest neighbour indexes, vector storage in pgvector, Chroma and FAISS, metadata filtering, and hybrid search that fuses BM25 keyword ranking with vector similarity. The course closes with a search service over a real corpus that measurably beats a keyword-only baseline.",
+  "studies": [
+    "What embeddings are and how embedding models are trained",
+    "Word (word2vec, GloVe), sentence (Sentence Transformers) and API-based embedding models",
+    "Cosine similarity, dot product and Euclidean distance; dimensionality and normalisation",
+    "Visualising embedding space with PCA and t-SNE",
+    "Vector databases and ANN indexes: HNSW and IVF in pgvector, Chroma and FAISS",
+    "Metadata filtering and hybrid keyword-plus-semantic search with BM25 and reciprocal rank fusion"
+  ],
+  "why_fde": "Customers rarely ask for embeddings; they ask why search cannot find their document. The Forward Deployed Engineer who can turn a pile of PDFs into working semantic search on site, and explain the recall and latency trade-offs, closes the gap between a demo and a deployed system.",
+  "prerequisites": "Learners should have completed E2 (PostgreSQL and Python connectivity), H1 (vectors, dot products and NumPy) and J1 (tokens, model landscape and LLM APIs) before starting this course.",
+  "technologies": [
+    "sentence-transformers",
+    "NumPy",
+    "pgvector on PostgreSQL",
+    "Chroma",
+    "FAISS",
+    "scikit-learn (PCA, t-SNE, CountVectorizer)",
+    "OpenAI and Cohere embedding APIs",
+    "rank_bm25"
+  ],
+  "outcomes": [
+    "Learners can generate embeddings for words, sentences and documents with local and hosted models",
+    "Learners can compute and interpret cosine similarity between text pairs",
+    "Learners can visualise and reason about embedding space with PCA and t-SNE",
+    "Learners can choose an embedding model using dimensions, cost, speed and language criteria",
+    "Learners can build semantic search with pgvector, Chroma and FAISS",
+    "Learners can tune ANN indexes for the recall and latency balance a use case needs",
+    "Learners can design metadata filtering and hybrid BM25-plus-vector search"
+  ],
+  "assignments": [
+    "Semantic Search over a Real Corpus — index a few hundred real documents in Chroma and pgvector and compare search quality against a keyword baseline",
+    "ANN Tuning Lab — build HNSW and IVF indexes over the same vectors in FAISS and report recall versus latency curves with a chosen operating point",
+    "Hybrid Search Endpoint — combine BM25 keyword ranking with vector similarity through reciprocal rank fusion and measure improvement on an ambiguous query set"
+  ],
+  "final_assessment": "Learners deliver a semantic search service over a real corpus together with a written report defending the chosen embedding model, index parameters and hybrid weighting against measured keyword baselines.",
+  "modules": [
+    {
+      "code": "K1-M01",
+      "title": "Embedding Models and the Geometry of Meaning",
+      "hours": 12,
+      "description": "This module builds the mental model and practical skill of turning language into vectors. Learners meet the embedding idea, trace how models from word2vec to Sentence Transformers learn meaning, compute similarity between vectors by hand and in NumPy, visualise whole corpora in two dimensions, and finish by selecting an embedding model for a project.",
+      "purpose": "To make learners fluent in the representation layer on which every vector search and RAG system is built.",
+      "concepts_skills": [
+        "Dense vector representations of meaning",
+        "Embedding model families: word2vec, GloVe, Sentence Transformers, hosted APIs",
+        "Cosine similarity, dot product and Euclidean distance",
+        "Dimensionality, normalisation and vector norms",
+        "Word, sentence and document embedding granularity",
+        "Visualising embedding space with PCA and t-SNE",
+        "Model selection criteria: dimensions, cost, speed, language coverage"
+      ],
+      "why_important": "Every retrieval decision downstream — chunking strategy, index choice, ranking — depends on what the embedding actually encodes.",
+      "prerequisites": "Learners should have completed H1 (vectors and dot products) and J1 (tokenisation and the LLM stack).",
+      "objectives": [
+        "Explain what an embedding is and why dense vectors beat one-hot and keyword matching",
+        "Generate word, sentence and document embeddings in Python",
+        "Compute cosine similarity and distance between vectors without libraries and with NumPy",
+        "Project a corpus into two dimensions and interpret the resulting map",
+        "Select and justify an embedding model for a given corpus and budget"
+      ],
+      "activities": [
+        "Laboratory: embedding a corpus of product descriptions with three different models and comparing nearest neighbours",
+        "NumPy workshop: implementing cosine similarity, dot product and Euclidean distance from scratch and validating against library results",
+        "Visualisation lab: rendering a two-dimensional map of a labelled corpus with PCA and t-SNE and interpreting clusters",
+        "Model selection exercise: scoring candidate embedding models on dimensions, cost, speed and language coverage for a customer scenario"
+      ],
+      "competencies": [
+        "Can generate and manipulate embeddings for any unit of text",
+        "Can choose appropriate similarity metrics and explain the choice",
+        "Can diagnose whether an embedding model fits a domain from visual inspection",
+        "Can justify model selection to a technical customer"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What Embeddings Are and How Embedding Models Learn",
+          "hours": 4.0,
+          "description": "This chapter introduces the core representation of the school: text mapped to dense vectors of real numbers. Learners contrast one-hot and bag-of-words encodings with dense embeddings, see how models such as word2vec and Sentence Transformers learn meaning from co-occurrence and context, and build the dimensionality intuition that everything later depends on.",
+          "understanding": "Learners understand that an embedding places each unit of text at a point in high-dimensional space where semantic neighbours sit close together, and that models learn these positions from context statistics in large corpora.",
+          "why_important": "Every downstream system in this school consumes embeddings, so a precise mental model here prevents wasted weeks later.",
+          "terms": [
+            "dense vector",
+            "one-hot encoding",
+            "bag of words",
+            "co-occurrence statistics",
+            "embedding model",
+            "latent dimension",
+            "contextual embedding"
+          ],
+          "examples": [
+            "Demo: embedding 'bank transfer' and 'river bank' with word2vec and a sentence encoder to show context-dependent neighbours",
+            "Worked example: counting the dimensions of common models (384, 768, 1536) and what each budget buys",
+            "Mini-study: one-hot versus dense vectors retrieving synonyms for the same search query"
+          ],
+          "applications": [
+            "Product search where customers type words that never appear in catalogue text",
+            "Duplicate-ticket detection in customer support systems"
+          ],
+          "exercises": [
+            "Quiz: match each encoding scheme (one-hot, bag-of-words, dense embedding) to its failure case",
+            "Lab: encode a set of sentences with bag-of-words and a sentence-transformer model and compare nearest-neighbour lists",
+            "Short report: explain in one page why a 384-dimension model might be enough for a small corpus"
+          ],
+          "prereq_concepts": "Requires vectors and dot products from H1 plus tokenisation intuition from J1.",
+          "outcomes": [
+            "Define an embedding as a learned dense vector representation",
+            "Contrast one-hot, bag-of-words and dense encodings with concrete failure cases",
+            "Describe how word2vec and Sentence Transformers learn meaning from context",
+            "Explain what a model's dimension count means for storage and quality"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Representing Meaning as Points in High-Dimensional Space",
+              "description": "Learners meet the central idea of the school: mapping text to vectors so that meaning becomes geometry. The lesson defines an embedding formally, walks through a small hand-worked example, and previews the systems the representation enables, from search to RAG.",
+              "concepts": [
+                "Dense vector representations",
+                "Semantic similarity as geometric proximity",
+                "Units of text: word, sentence, document"
+              ],
+              "topics": [
+                "What an embedding is: definition and notation",
+                "Hand-worked 2-D and 3-D examples of meaning as points",
+                "Why sparse encodings fail on synonyms and paraphrase",
+                "Preview: search, clustering and RAG as geometry problems"
+              ],
+              "terms": [
+                "embedding",
+                "dense vector",
+                "semantic similarity",
+                "vector space"
+              ],
+              "example": "Demo: plotting twelve toy sentences in 3-D and watching 'how do I reset my password' land next to 'password recovery steps'.",
+              "hands_on": "Hand-compute distances between four 3-D vectors on paper, then plot the same points in a notebook.",
+              "objective": "Learners will be able to explain what an embedding is and sketch why nearby points mean similar things.",
+              "outcome": "Learners can describe embeddings in their own words and correctly interpret a plotted vector space.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "From One-Hot to Dense Vectors: Why Keyword Matching Misses Meaning",
+              "description": "This lesson dissects why literal keyword matching fails on real language — synonyms, paraphrase, polysemy — and how dense vectors solve the problem. Learners build a one-hot baseline, watch it miss a synonym query, then see the same query succeed with embeddings.",
+              "concepts": [
+                "One-hot and bag-of-words encodings",
+                "The vocabulary mismatch problem",
+                "Dense vectors as the remedy"
+              ],
+              "topics": [
+                "Building a one-hot vectoriser in scikit-learn",
+                "The vocabulary mismatch problem with synonyms and paraphrase",
+                "Polysemy: 'bank', 'light' and 'run' and why context matters",
+                "How dense vectors place synonyms near each other"
+              ],
+              "terms": [
+                "vocabulary mismatch",
+                "polysemy",
+                "bag of words",
+                "sparse vector"
+              ],
+              "example": "Coding demo: searching 'affordable laptop' against a one-hot index that misses 'budget notebook', then an embedding index that hits it.",
+              "hands_on": "Learners implement keyword search over ten product descriptions with CountVectorizer and record every miss.",
+              "objective": "Learners will be able to demonstrate two concrete failure cases of keyword matching and explain why embeddings fix them.",
+              "outcome": "Learners can articulate the vocabulary mismatch problem and defend embeddings as its remedy.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "How Embedding Models Learn Meaning from Context",
+              "description": "Learners trace how embedding models are actually trained: word2vec's skip-gram objective, GloVe's co-occurrence counts and modern transformer encoders producing contextual vectors. The lesson connects each training objective to the nearest-neighbour behaviour learners will observe in practice.",
+              "concepts": [
+                "Word2vec skip-gram training",
+                "GloVe co-occurrence matrices",
+                "Transformer encoders and contextual embeddings"
+              ],
+              "topics": [
+                "Skip-gram: predicting context words from a target word",
+                "GloVe: factorising co-occurrence statistics",
+                "From static word vectors to contextual sentence encoders",
+                "Contrastive learning in modern sentence embedding models"
+              ],
+              "terms": [
+                "skip-gram",
+                "co-occurrence matrix",
+                "contextual embedding",
+                "contrastive learning"
+              ],
+              "example": "Demo: comparing the neighbours of 'bank' in word2vec against a Sentence Transformer encoding of 'bank transfer' and 'river bank'.",
+              "hands_on": "Load GloVe vectors and a MiniLM model in a notebook and compare nearest neighbours for the word 'java'.",
+              "objective": "Learners will be able to outline how each model family is trained and predict its failure modes.",
+              "outcome": "Learners can attribute a bad nearest-neighbour result to the correct model-family limitation.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Word, Sentence and Document Embeddings in Practice",
+          "hours": 4.0,
+          "description": "Learners generate real embeddings with three families of model: static word vectors, local Sentence Transformers and hosted embedding APIs. The chapter compares granularity — word versus sentence versus document — and closes with a benchmark that picks the best model for a specific corpus on evidence.",
+          "understanding": "Learners understand that the unit embedded (word, sentence, document) and the model family chosen change every downstream query result, and that a small benchmark on the target corpus is the only honest way to choose.",
+          "why_important": "Model and granularity choices are locked in early and quietly determine retrieval quality for the life of the system.",
+          "terms": [
+            "Sentence Transformers",
+            "MiniLM",
+            "mean pooling",
+            "embedding API",
+            "token budget",
+            "model dimension",
+            "model card"
+          ],
+          "examples": [
+            "Worked example: one support ticket embedded as words, as a sentence and as a whole document, with neighbours compared",
+            "Demo: calling a hosted embedding API from Python with batching and retries",
+            "Benchmark: three models scored on nearest-neighbour precision over a labelled corpus"
+          ],
+          "applications": [
+            "Support-ticket routing by similarity to historical cases",
+            "Deduplicating a document archive before ingestion into a RAG system"
+          ],
+          "exercises": [
+            "Lab: generate and persist embeddings for 500 corpus documents with sentence-transformers",
+            "Exercise: batch-call a hosted embedding API with error handling and rate limiting",
+            "Benchmark write-up: recommend a model for the course corpus with numbers that justify it"
+          ],
+          "prereq_concepts": "Builds on the model families and dimensionality intuition from Chapter 1.",
+          "outcomes": [
+            "Generate word, sentence and document embeddings in Python",
+            "Call hosted embedding APIs with batching, retries and cost control",
+            "Compare embedding granularity trade-offs on real text",
+            "Run a defensible model-selection benchmark on a target corpus"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Static Word Embeddings with word2vec and GloVe",
+              "description": "Learners load pre-trained word vectors, query them and probe their limits. The lesson covers vector arithmetic on words, the famous king minus man plus woman example, and the failure cases — polysemy and out-of-vocabulary words — that motivate sentence encoders.",
+              "concepts": [
+                "Pre-trained word vectors",
+                "Vector arithmetic on embeddings",
+                "Out-of-vocabulary failures"
+              ],
+              "topics": [
+                "Loading GloVe and word2vec vectors in Python",
+                "Nearest-neighbour queries over word vectors",
+                "Analogy arithmetic: king minus man plus woman equals queen",
+                "Out-of-vocabulary words and subword tokenisation"
+              ],
+              "terms": [
+                "word2vec",
+                "GloVe",
+                "analogy task",
+                "out-of-vocabulary"
+              ],
+              "example": "Demo: solving the analogy 'Paris is to France as Berlin is to what' with vector arithmetic, then breaking it with domain jargon.",
+              "hands_on": "Learners load GloVe 100-dimension vectors and answer five analogy and five nearest-neighbour queries.",
+              "objective": "Learners will be able to query pre-trained word vectors and explain when static embeddings break down.",
+              "outcome": "Learners can run word-vector queries and name polysemy and vocabulary gaps as the failure modes.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Sentence and Document Embeddings with Sentence Transformers",
+              "description": "The workhorse lesson of the module: encoding whole sentences and documents with local Sentence Transformer models such as MiniLM. Learners practise batch encoding of a corpus, understand mean pooling and persist embedding matrices to disk for reuse.",
+              "concepts": [
+                "Sentence Transformer encoders",
+                "Mean pooling over token embeddings",
+                "Batched corpus encoding"
+              ],
+              "topics": [
+                "Why pooling produces one vector per sentence",
+                "Batch-encoding a corpus with progress tracking",
+                "Saving and reloading embeddings with NumPy",
+                "Choosing model size: MiniLM versus larger encoders"
+              ],
+              "terms": [
+                "mean pooling",
+                "MiniLM",
+                "batch encoding",
+                "normalised embeddings"
+              ],
+              "example": "Coding demo: encoding 500 support tickets with all-MiniLM-L6-v2 in under a minute and caching the matrix to disk.",
+              "hands_on": "Learners batch-embed the course corpus, save vectors as .npy files and verify reload integrity.",
+              "objective": "Learners will be able to embed a whole corpus locally and cache the resulting vectors for later search labs.",
+              "outcome": "Learners produce a reusable embedding matrix for the course corpus that later chapters will index.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Calling Hosted Embedding APIs from Python",
+              "description": "Learners call hosted embedding APIs with correct batching, retries and cost arithmetic. The lesson covers token limits, pricing maths and latency, and ends with clear criteria for when a hosted API beats a local model and when it does not.",
+              "concepts": [
+                "Hosted embedding APIs",
+                "Batching and rate limits",
+                "Cost and latency arithmetic"
+              ],
+              "topics": [
+                "API request structure for embedding endpoints",
+                "Batch sizes, tokens-per-request ceilings and pagination",
+                "Retries with exponential backoff on rate-limit responses",
+                "Pricing maths: cost per million tokens versus local compute"
+              ],
+              "terms": [
+                "embedding endpoint",
+                "rate limit",
+                "exponential backoff",
+                "cost per million tokens"
+              ],
+              "example": "Demo: embedding 200 chunks through a hosted API with batching and a retry decorator, then computing the total bill.",
+              "hands_on": "Learners write a resilient embed_text function with batching, retries and a printed cost estimate.",
+              "objective": "Learners will be able to integrate a hosted embedding API with production-grade error handling.",
+              "outcome": "Learners can compute the real cost of embedding a corpus and keep the code running under rate limits.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Benchmarking Models on the Target Corpus",
+              "description": "A focused lab that settles the chapter's open question: which model and granularity fit the course corpus? Learners score candidate models against a labelled neighbour set and record precision, dimensionality and speed in a decision table.",
+              "concepts": [
+                "Model comparison on target data",
+                "Neighbour precision as a quick metric",
+                "Decision documentation"
+              ],
+              "topics": [
+                "Building a small gold-standard neighbour set",
+                "Scoring each model's top-k neighbours",
+                "Recording dimensions, speed and cost side by side",
+                "Writing a one-page model recommendation"
+              ],
+              "terms": [
+                "gold-standard neighbours",
+                "top-k precision",
+                "decision table",
+                "baseline comparison"
+              ],
+              "example": "Worked example: a filled-in comparison table for three models on the course corpus showing precision and embedding time.",
+              "hands_on": "Learners run the benchmark script over the course corpus and complete the model-selection decision table.",
+              "objective": "Learners will be able to run a fair model comparison on real data and defend the recommendation.",
+              "outcome": "Learners deliver a completed decision table naming the embedding model used for the rest of the course.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Similarity Metrics, Embedding Space Maps and Model Choice",
+          "hours": 4.0,
+          "description": "With embeddings in hand, learners quantify similarity: cosine similarity, dot product and Euclidean distance, each implemented from scratch and in NumPy and matched to its use case. The chapter then visualises whole corpora with PCA and t-SNE to audit what a model actually encodes, and closes with a structured model-selection rubric.",
+          "understanding": "Learners understand which similarity metric fits which embedding type, and can read a two-dimensional projection of a corpus as a debugging instrument rather than a decoration.",
+          "why_important": "Choosing the wrong metric silently destroys ranking quality, and visual audits catch domain mismatches before a customer does.",
+          "terms": [
+            "cosine similarity",
+            "dot product",
+            "Euclidean distance",
+            "L2 normalisation",
+            "PCA",
+            "t-SNE",
+            "anisotropy"
+          ],
+          "examples": [
+            "Worked example: computing cosine similarity for three sentence pairs by hand",
+            "Demo: projecting a labelled support-ticket corpus with t-SNE and spotting a mislabelled cluster",
+            "Model selection matrix scored for three candidate models on a realistic scenario"
+          ],
+          "applications": [
+            "Auditing whether an off-the-shelf model fits a niche domain before committing to it",
+            "Explaining ranking decisions to a customer with a corpus map"
+          ],
+          "exercises": [
+            "Lab: implement all three similarity metrics from scratch and validate against NumPy and scikit-learn",
+            "Visual audit: produce and annotate PCA and t-SNE maps of the course corpus",
+            "Exercise: score three models against a selection rubric and justify the winner in a stand-up pitch"
+          ],
+          "prereq_concepts": "Requires the embedding generation skills and model knowledge from Chapters 1 and 2.",
+          "outcomes": [
+            "Compute cosine similarity, dot product and Euclidean distance from scratch",
+            "Select the correct metric for normalised and unnormalised vectors",
+            "Produce and interpret PCA and t-SNE maps of a corpus",
+            "Apply a structured rubric to choose an embedding model"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Computing Cosine Similarity, Dot Product and Distance in NumPy",
+              "description": "Learners implement the three workhorse similarity measures first on paper and then in NumPy, learning when each is appropriate. The lesson proves why cosine similarity dominates text work and what vector normalisation has to do with it.",
+              "concepts": [
+                "Cosine similarity",
+                "Dot product",
+                "Euclidean distance and norms"
+              ],
+              "topics": [
+                "Hand computation: cosine similarity of two 4-dimension vectors",
+                "NumPy implementations with np.dot and np.linalg.norm",
+                "Why normalised vectors make dot product equal cosine similarity",
+                "Failure case: Euclidean distance on vectors of different magnitudes"
+              ],
+              "terms": [
+                "cosine similarity",
+                "norm",
+                "normalisation",
+                "rank order"
+              ],
+              "example": "Coding demo: a three-line NumPy similarity function validated against a hand-worked example on the board.",
+              "hands_on": "Learners implement all three metrics from scratch and assert equality with NumPy against random vectors.",
+              "objective": "Learners will be able to compute all three similarity measures correctly and choose the right one for a given index.",
+              "outcome": "Learners can explain why cosine similarity is the default for text embeddings and prove it numerically.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Visualising Embedding Space with PCA and t-SNE",
+              "description": "Embeddings live in hundreds of dimensions; humans see two. Learners project corpora to two dimensions with PCA and t-SNE, learn what each method preserves and distorts, and practise reading cluster maps as a diagnostic for domain fit and data problems.",
+              "concepts": [
+                "Dimensionality reduction",
+                "PCA versus t-SNE",
+                "Cluster interpretation"
+              ],
+              "topics": [
+                "PCA: linear projection and explained variance",
+                "t-SNE: neighbourhood preservation and its traps",
+                "Reading clusters, outliers and mixed categories",
+                "Anisotropy: why raw embedding space is not uniformly spread"
+              ],
+              "terms": [
+                "dimensionality reduction",
+                "explained variance",
+                "perplexity",
+                "outlier detection"
+              ],
+              "example": "Demo: a t-SNE map of 1,000 support tickets coloured by department, revealing one mislabelled cluster.",
+              "hands_on": "Learners generate PCA and t-SNE maps of the course corpus and annotate three findings on each map.",
+              "objective": "Learners will be able to produce and interpret two-dimensional projections of an embedding corpus.",
+              "outcome": "Learners can spot a domain-mismatched model or mislabelled data from a corpus map alone.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Choosing an Embedding Model for a Real Project",
+              "description": "Model choice is an engineering decision with real constraints. Learners work through a structured rubric — dimensions, language coverage, licensing, cost, latency and benchmark quality — applied to a realistic customer scenario with a fixed budget and privacy rules.",
+              "concepts": [
+                "Model selection criteria",
+                "Dimensionality versus storage cost",
+                "Licensing and data residency"
+              ],
+              "topics": [
+                "The selection rubric: dimensions, languages, licence, cost, speed, quality",
+                "Storage maths: corpus size times dimensions times bytes per vector",
+                "Open weights versus hosted APIs and data-residency concerns",
+                "Documenting the decision for a customer"
+              ],
+              "terms": [
+                "storage footprint",
+                "licence",
+                "data residency",
+                "selection rubric"
+              ],
+              "example": "Worked scenario: choosing between local MiniLM and a hosted 1536-dimension model for a 50,000-document corpus with a privacy constraint.",
+              "hands_on": "Learners fill in the selection rubric for the scenario corpus and defend their choice in a two-minute pitch.",
+              "objective": "Learners will be able to apply a structured rubric to pick an embedding model under budget and privacy constraints.",
+              "outcome": "Learners produce a documented, defensible model-selection decision for a realistic scenario.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Quick Quality Checks Before You Commit",
+              "description": "A short, practical close to the module: five fast checks — neighbour sanity, cluster coherence, metric agreement, speed and cost — that learners run before locking in a model and moving to the indexing work of the next module.",
+              "concepts": [
+                "Sanity-check heuristics",
+                "Neighbour inspection",
+                "Go and no-go decisions"
+              ],
+              "topics": [
+                "Neighbour sanity checks on known query pairs",
+                "Cluster coherence checks on labelled subsets",
+                "Speed and cost smoke tests",
+                "Recording a go or no-go decision with reasons"
+              ],
+              "terms": [
+                "sanity check",
+                "neighbour inspection",
+                "smoke test",
+                "go/no-go gate"
+              ],
+              "example": "Worked example: a five-point pre-flight checklist run against the chosen model before module sign-off.",
+              "hands_on": "Learners run the pre-flight checklist on their chosen model and record a go or no-go verdict with reasons.",
+              "objective": "Learners will be able to run fast quality gates before committing to an embedding model.",
+              "outcome": "Learners complete a signed-off pre-flight checklist that gates entry to the vector database module.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "K1-M02",
+      "title": "Vector Databases and Semantic Search Systems",
+      "hours": 13,
+      "description": "This module turns stored vectors into production search. Learners meet the vector database as a system — indexes, metadata, persistence and query planning — then build the same semantic search service three ways: in PostgreSQL with pgvector, locally with FAISS and with Chroma. The module closes with metadata filtering and hybrid search that combines BM25 keyword ranking with vector similarity through reciprocal rank fusion.",
+      "purpose": "To give learners hands-on fluency in the three vector stores they will most often deploy and the ranking techniques that make semantic search genuinely usable.",
+      "concepts_skills": [
+        "Vector database responsibilities: indexing, metadata, persistence, querying",
+        "Exact k-NN versus approximate nearest neighbour search",
+        "HNSW and IVF index internals and tuning",
+        "pgvector: tables, vector columns, index types and SQL search",
+        "FAISS: flat, IVF and HNSW indexes from Python",
+        "Chroma: collections, metadata and persistence",
+        "Metadata filtering: pre-filter and post-filter strategies",
+        "Hybrid search: BM25 plus vector similarity with reciprocal rank fusion"
+      ],
+      "why_important": "Customers judge AI systems by whether search finds the right document, and index and ranking choices are where that judgement is won or lost.",
+      "prerequisites": "Requires K1-M01: learners must be able to generate and cache embeddings before indexing them.",
+      "objectives": [
+        "Explain what a vector database provides over a brute-force scan",
+        "Build and tune ANN indexes in FAISS and pgvector",
+        "Implement identical semantic search in pgvector, Chroma and FAISS",
+        "Design metadata schemas that support filtered vector queries",
+        "Fuse keyword and vector rankings into a hybrid search endpoint"
+      ],
+      "activities": [
+        "Laboratory: building and querying HNSW and IVF indexes in FAISS with recall and latency measurement",
+        "Workshop: implementing the same search service in pgvector, Chroma and FAISS and comparing behaviour",
+        "Hybrid search lab: wiring BM25 and vector scores together with reciprocal rank fusion on an ambiguous query set",
+        "Metadata filtering exercise: designing filters for a multi-department corpus"
+      ],
+      "competencies": [
+        "Can select and tune an ANN index for a given scale and recall target",
+        "Can deploy semantic search in three common vector stores",
+        "Can implement hybrid search tuned for ambiguous queries",
+        "Can design metadata schemas for filtered retrieval"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Vector Database Concepts and Approximate Nearest Neighbour Indexes",
+          "hours": 4.5,
+          "description": "Before the tools, the mechanics. Learners implement brute-force search and measure where it dies, then study the two index families behind every vector database: graph-based HNSW and cluster-based IVF. The chapter ends with a measured recall and latency tuning session, the trade-off that governs all vector search.",
+          "understanding": "Learners understand that ANN indexes trade a small, tunable amount of recall for orders-of-magnitude speed, and can name the parameters that control the trade in HNSW and IVF.",
+          "why_important": "Every vector store conversation with a customer — latency targets, index memory, rebuilds — is really a conversation about ANN trade-offs.",
+          "terms": [
+            "k-nearest neighbours",
+            "brute-force search",
+            "HNSW",
+            "IVF",
+            "nprobe",
+            "ef_search",
+            "recall@k"
+          ],
+          "examples": [
+            "Worked example: brute-force scanning 100 vectors in pure Python, then one million with NumPy",
+            "Demo: watching recall climb as nprobe increases on an IVF index",
+            "Measured latency curves for HNSW versus flat search at three corpus sizes"
+          ],
+          "applications": [
+            "Product search that must answer in fifty milliseconds over millions of items",
+            "Duplicate detection at scale in a content platform"
+          ],
+          "exercises": [
+            "Lab: implement exact k-NN in NumPy and verify against FAISS flat search",
+            "Tuning lab: sweep HNSW ef_search and IVF nprobe and plot recall against latency",
+            "Exercise: choose index parameters for a stated latency budget and defend the recall loss"
+          ],
+          "prereq_concepts": "Requires embedding vectors and cosine similarity skills from the first module.",
+          "outcomes": [
+            "Implement exact k-NN search and know its scaling limits",
+            "Explain HNSW graphs and IVF partitions at a whiteboard level",
+            "Tune ANN parameters to hit a recall or latency target",
+            "Read and produce recall and latency trade-off curves"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What a Vector Database Does That a NumPy Matrix Does Not",
+              "description": "Learners articulate the gap between a cached embedding matrix and a real vector database: indexed search, metadata, persistence, concurrent access and operational tooling. The lesson frames the responsibilities before any specific product appears.",
+              "concepts": [
+                "Vector database responsibilities",
+                "Indexed versus scanned search",
+                "Persistence and concurrency"
+              ],
+              "topics": [
+                "Search, storage, metadata, filtering and CRUD in one system",
+                "Concurrency, transactions and operational concerns",
+                "Managed services versus embedded libraries",
+                "A positioning tour of pgvector, Chroma, FAISS, Pinecone and Weaviate"
+              ],
+              "terms": [
+                "vector database",
+                "CRUD",
+                "managed service",
+                "embedded library"
+              ],
+              "example": "Demo: serving search from a NumPy matrix in one process, then showing what breaks with two writers and a restart.",
+              "hands_on": "Learners write a responsibility checklist for a vector store and mark which items their NumPy prototype lacks.",
+              "objective": "Learners will be able to enumerate what a vector database provides beyond storing and scanning vectors.",
+              "outcome": "Learners can justify when a plain matrix suffices and when a real vector store is required.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Exact k-NN Search and the Scaling Wall",
+              "description": "Learners implement exact nearest-neighbour search and find its limits empirically. The lesson measures brute-force latency growing linearly with corpus size and explains why approximation becomes mandatory, not optional, at enterprise scale.",
+              "concepts": [
+                "Exact k-NN",
+                "Linear scan complexity",
+                "The approximation imperative"
+              ],
+              "topics": [
+                "Implementing exact k-NN with matmul and argpartition",
+                "Latency growth: doubling the corpus doubles the time",
+                "Memory maths: vectors times dimensions times four bytes",
+                "When exact search is genuinely fine: small, static corpora"
+              ],
+              "terms": [
+                "exact search",
+                "linear scan",
+                "argpartition",
+                "memory footprint"
+              ],
+              "example": "Benchmark demo: exact search over 10k, 100k and 1M synthetic vectors with timing printed for each size.",
+              "hands_on": "Learners implement exact k-NN in NumPy and record latency at three corpus sizes in a results table.",
+              "objective": "Learners will be able to implement exact search and predict when it will fail a latency budget.",
+              "outcome": "Learners can compute a corpus memory footprint and identify the point where exact search breaks down.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "How HNSW and IVF Indexes Trade Recall for Speed",
+              "description": "The two dominant ANN families explained honestly. Learners walk a small HNSW graph by hand and a small IVF partitioning by diagram, then see how ef_search and nprobe control how much of the corpus is examined — and how accurate results are.",
+              "concepts": [
+                "Graph-based ANN (HNSW)",
+                "Partition-based ANN (IVF)",
+                "Search-time tuning parameters"
+              ],
+              "topics": [
+                "HNSW: hierarchical layers, greedy search and why it works",
+                "IVF: k-means coarse quantiser, inverted lists and probing",
+                "ef_search and nprobe as accuracy dials",
+                "Build cost, memory and update behaviour of each index type"
+              ],
+              "terms": [
+                "HNSW",
+                "IVF",
+                "nlist",
+                "ef_search",
+                "inverted file index"
+              ],
+              "example": "Whiteboard-plus-notebook demo: searching a 20-node hand-drawn HNSW graph, then the same corpus in FAISS with ef_search set to 1 and to 50.",
+              "hands_on": "Learners build HNSW and IVF indexes over the course corpus and inspect index statistics and build times.",
+              "objective": "Learners will be able to explain both index families and set their search-time parameters deliberately.",
+              "outcome": "Learners can describe, in customer-friendly language, how HNSW and IVF trade recall for speed.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Measuring Recall and Latency Like an Engineer",
+              "description": "Approximation without measurement is gambling. Learners build a recall harness that compares ANN results with exact ground truth, sweep parameters systematically and produce the recall and latency curves that support a defensible production choice.",
+              "concepts": [
+                "Recall@k against ground truth",
+                "Parameter sweeps",
+                "Trade-off curves and budget decisions"
+              ],
+              "topics": [
+                "Computing recall@k by comparing ANN with exact results",
+                "Sweeping ef_search and nprobe systematically",
+                "Plotting and reading recall and latency curves",
+                "Writing a tuning recommendation against a latency budget"
+              ],
+              "terms": [
+                "recall@k",
+                "ground truth",
+                "parameter sweep",
+                "latency budget"
+              ],
+              "example": "Demo: a completed parameter sweep table for the course corpus with the chosen operating point circled.",
+              "hands_on": "Learners run the sweep harness, plot recall against latency and circle their recommended operating point.",
+              "objective": "Learners will be able to measure ANN recall honestly and pick parameters against a stated budget.",
+              "outcome": "Learners deliver a tuning report with curves and a justified operating point for their search service.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Building the Same Search Three Ways: pgvector, Chroma and FAISS",
+          "hours": 4.5,
+          "description": "Learners build identical semantic search over the course corpus in the three stores they are most likely to meet: PostgreSQL with pgvector for transactional strength, FAISS for raw local speed and Chroma for developer velocity. The chapter closes by porting one application between all three and documenting the differences that matter.",
+          "understanding": "Learners understand the real differences between vector stores — SQL joins and transactions versus standalone speed versus convenience — and can choose one from evidence rather than fashion.",
+          "why_important": "Forward Deployed Engineers inherit whatever stack the customer already runs, so fluency in multiple stores is the difference between fitting in and forcing a migration.",
+          "terms": [
+            "pgvector",
+            "vector column",
+            "Chroma collection",
+            "FAISS index",
+            "cosine distance operator",
+            "embedding table",
+            "store migration"
+          ],
+          "examples": [
+            "Worked example: creating a pgvector table with a 384-dimension column and querying it in SQL",
+            "Demo: the same corpus indexed in FAISS with an HNSW index answering queries in microseconds",
+            "Porting exercise: one search function, three backends, one comparison table"
+          ],
+          "applications": [
+            "Adding semantic search to an existing PostgreSQL application without new infrastructure",
+            "A local proof-of-concept search running on a laptop during a customer visit"
+          ],
+          "exercises": [
+            "Lab: build pgvector search over the course corpus with SQL queries and a cosine index",
+            "Lab: index and search the same corpus in FAISS and Chroma from Python",
+            "Comparison write-up: latency, ergonomics, persistence and filter support for the three stores"
+          ],
+          "prereq_concepts": "Requires the chunked embedding matrix from the first module and ANN concepts from Chapter 4.",
+          "outcomes": [
+            "Implement semantic search with pgvector inside PostgreSQL",
+            "Implement the same search with FAISS locally and Chroma as a service",
+            "Compare the three stores on latency, persistence and filtering",
+            "Port a search application between stores with minimal code change"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Semantic Search Inside PostgreSQL with pgvector",
+              "description": "Learners install the pgvector extension, create tables with vector columns, insert embeddings and run cosine similarity queries in plain SQL. The lesson covers the cosine distance operator, HNSW index creation and when keeping vectors beside relational data is the winning design.",
+              "concepts": [
+                "pgvector extension",
+                "Vector columns and SQL search",
+                "Embeddings beside relational data"
+              ],
+              "topics": [
+                "Creating the extension and the vector column type",
+                "Inserting embeddings with parameterised psycopg queries",
+                "The cosine and L2 distance operators and ordering by similarity",
+                "Building an HNSW index in Postgres and joining results with relational tables"
+              ],
+              "terms": [
+                "pgvector",
+                "vector column",
+                "cosine distance operator",
+                "HNSW index"
+              ],
+              "example": "Demo: a SQL query finding the five most similar support tickets to a new ticket and joining their customer and status columns.",
+              "hands_on": "Learners create a documents table with a vector column, load the course embeddings and run ranked similarity queries with joins.",
+              "objective": "Learners will be able to build semantic search directly inside PostgreSQL with pgvector.",
+              "outcome": "Learners can run SQL queries returning ranked, joined results from an indexed vector column.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Fast Local Search with FAISS Indexes",
+              "description": "FAISS is the speed benchmark of the field. Learners build flat and HNSW indexes, persist them to disk, search with normalised vectors and measure query latency, while learning what the library deliberately leaves to the application.",
+              "concepts": [
+                "FAISS index types",
+                "Index persistence",
+                "Library versus database"
+              ],
+              "topics": [
+                "Building IndexFlatIP and IndexHNSWFlat from a NumPy matrix",
+                "Normalising vectors so inner product equals cosine similarity",
+                "Saving, loading and searching persisted indexes",
+                "What FAISS does not provide: metadata, documents and access control"
+              ],
+              "terms": [
+                "IndexFlatIP",
+                "IndexHNSWFlat",
+                "index serialisation",
+                "inner product search"
+              ],
+              "example": "Demo: building an HNSW index over the course corpus, writing it to disk and answering queries in under two milliseconds.",
+              "hands_on": "Learners build, persist and reload a FAISS index and benchmark end-to-end query latency.",
+              "objective": "Learners will be able to build and persist FAISS indexes and use them for fast local search.",
+              "outcome": "Learners can implement a fast FAISS search layer and articulate what it leaves to the application.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Chroma Collections for Rapid Prototyping",
+              "description": "Chroma wraps vectors, documents and metadata in one convenient store. Learners create collections, upsert documents with embeddings and metadata, query with filters and persistence, and form a view of when Chroma's development velocity wins.",
+              "concepts": [
+                "Collections as the unit of storage",
+                "Documents plus embeddings plus metadata",
+                "Client persistence modes"
+              ],
+              "topics": [
+                "Creating and naming collections; add, upsert and delete semantics",
+                "Querying with documents, metadatas and distances included",
+                "Persistent client versus in-memory client",
+                "Where Chroma fits: prototypes, local development and small services"
+              ],
+              "terms": [
+                "collection",
+                "upsert",
+                "persistent client",
+                "query filter"
+              ],
+              "example": "Demo: a persistent Chroma collection of the course corpus answering filtered queries in five lines of Python.",
+              "hands_on": "Learners load the corpus into a persistent Chroma collection and run filtered and unfiltered queries.",
+              "objective": "Learners will be able to stand up Chroma-backed search with metadata in a single session.",
+              "outcome": "Learners can decide when Chroma's speed of development justifies it for a project stage.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Porting One Search App Across All Three Stores",
+              "description": "The capstone of the chapter: one interface, three backends. Learners write a small abstraction layer over pgvector, Chroma and FAISS, port the search service to each and record measured differences in a comparison table for the module deliverable.",
+              "concepts": [
+                "Backend abstraction",
+                "Store comparison criteria",
+                "Evidence-based store choice"
+              ],
+              "topics": [
+                "Designing a SearchBackend interface: index, search, filter",
+                "Porting the service to each store behind the interface",
+                "Measuring latency, persistence, filtering and operational effort",
+                "Writing the comparison table and recommendation"
+              ],
+              "terms": [
+                "abstraction layer",
+                "backend interface",
+                "comparison criterion",
+                "portability"
+              ],
+              "example": "Demo: the same twelve-line search script run against pgvector, Chroma and FAISS backends with timings printed.",
+              "hands_on": "Learners implement the SearchBackend interface for all three stores and complete the measured comparison table.",
+              "objective": "Learners will be able to port a search service between vector stores behind a clean abstraction.",
+              "outcome": "Learners deliver a three-column measured comparison of the stores and a justified recommendation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Metadata Filtering and Hybrid Keyword-plus-Semantic Search",
+          "hours": 4.0,
+          "description": "Pure vector search answers vague queries well and precise queries badly. This chapter adds the two missing layers: metadata filtering for scope — department, date, tenant — and hybrid ranking that fuses BM25 keyword scores with vector similarity. Learners finish by building and tuning a hybrid search endpoint on a deliberately ambiguous query set.",
+          "understanding": "Learners understand that keyword and vector signals fail in complementary ways, and that reciprocal rank fusion combines them more robustly than any weighted score blending.",
+          "why_important": "The gap between demo-grade and usable search is almost always filtered hybrid ranking, and customers notice the gap immediately.",
+          "terms": [
+            "metadata filtering",
+            "pre-filter",
+            "post-filter",
+            "BM25",
+            "lexical signal",
+            "reciprocal rank fusion",
+            "fusion weight"
+          ],
+          "examples": [
+            "Worked example: filtering search to a single department and date range before ranking",
+            "Demo: queries where BM25 beats vectors — exact codes, rare names and identifiers",
+            "Reciprocal rank fusion: merging two ranked lists with k=60 and inspecting the rank changes"
+          ],
+          "applications": [
+            "Enterprise search scoped by access rights, department and freshness",
+            "E-commerce search balancing exact SKU matches with semantic similarity"
+          ],
+          "exercises": [
+            "Lab: design a metadata schema and implement filtered search in Chroma and pgvector",
+            "Lab: implement BM25 with rank_bm25 and fuse it with vector ranking",
+            "Tuning exercise: adjust fusion parameters and measure improvement on the ambiguous query set"
+          ],
+          "prereq_concepts": "Requires the search services from Chapter 5 and similarity ranking from Chapter 4.",
+          "outcomes": [
+            "Design metadata schemas that support filtered vector queries",
+            "Explain and choose between pre-filtering and post-filtering",
+            "Implement BM25 keyword ranking alongside vector search",
+            "Fuse rankings with reciprocal rank fusion and tune the mix"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Designing Metadata Schemas for Filtered Vector Search",
+              "description": "Vectors find meaning; metadata scopes it. Learners design metadata for real retrieval needs — department, tenant, date, author, status — and learn which fields belong at index time and how schema mistakes surface later as unusable query results.",
+              "concepts": [
+                "Metadata schema design",
+                "Index-time versus query-time fields",
+                "Schema evolution"
+              ],
+              "topics": [
+                "Choosing filterable fields from realistic query patterns",
+                "Type choices: strings, enums, booleans and timestamps",
+                "Storing metadata in pgvector columns and Chroma metadata maps",
+                "Common mistakes: overloaded fields, missing tenant keys and unusable date formats"
+              ],
+              "terms": [
+                "filterable field",
+                "tenant key",
+                "enum field",
+                "query pattern"
+              ],
+              "example": "Worked example: the metadata map for a multi-department corpus where every query carries department and date filters.",
+              "hands_on": "Learners write the metadata schema for the course corpus as a table of fields, types and example values.",
+              "objective": "Learners will be able to design a metadata schema that anticipates real filtered queries.",
+              "outcome": "Learners produce a reviewed schema document that the next lessons' filters implement directly.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Pre-filtering and Post-filtering Vector Queries",
+              "description": "Filters can cut results before or after the vector search, and the difference matters. Learners implement both in Chroma and pgvector, observe the empty-result and slow-query failure modes, and learn rules for choosing per filter selectivity.",
+              "concepts": [
+                "Pre-filter strategies",
+                "Post-filter strategies",
+                "Filter selectivity"
+              ],
+              "topics": [
+                "Pre-filter: restricting candidates before vector search",
+                "Post-filter: ranking first, then dropping what fails the filter",
+                "Failure modes: empty results after aggressive post-filtering; slow pre-filters on huge scopes",
+                "Store support: how Chroma where clauses and pgvector WHERE clauses execute"
+              ],
+              "terms": [
+                "pre-filter",
+                "post-filter",
+                "selectivity",
+                "where clause"
+              ],
+              "example": "Demo: the same department-filtered query post-filtered to zero results, then pre-filtered to a healthy top-k.",
+              "hands_on": "Learners implement both strategies for two filters and record where each fails on a stress query set.",
+              "objective": "Learners will be able to choose and implement pre- or post-filtering per query pattern.",
+              "outcome": "Learners can predict filter failure modes and implement the safer strategy for a given case.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Adding BM25 Keyword Ranking to Vector Search",
+              "description": "Some queries are best served by exact words: error codes, product names, rare terms. Learners implement BM25 with the rank_bm25 library, verify it wins on keyword-heavy queries, and assemble the two ranked lists that the next lesson fuses.",
+              "concepts": [
+                "BM25 scoring",
+                "Lexical versus semantic signal strengths",
+                "Running two retrievers"
+              ],
+              "topics": [
+                "TF-IDF intuition and the BM25 formula in plain language",
+                "Tokenisation choices that change BM25 results",
+                "Where lexical wins: codes, exact names and rare vocabulary",
+                "Where vectors win: paraphrase, synonyms and cross-lingual queries"
+              ],
+              "terms": [
+                "BM25",
+                "term frequency",
+                "inverse document frequency",
+                "lexical signal"
+              ],
+              "example": "Coding demo: a set of ten lookups split cleanly between BM25 winners and vector winners, run side by side.",
+              "hands_on": "Learners implement BM25 over the corpus and produce paired ranked lists for the ambiguous query set.",
+              "objective": "Learners will be able to implement BM25 retrieval and characterise when it beats vector search.",
+              "outcome": "Learners can demonstrate complementary strengths of keyword and vector retrieval on the same queries.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Fusing Rankings with Reciprocal Rank Fusion",
+              "description": "A compact closing technique: reciprocal rank fusion merges ranked lists without fragile score normalisation. Learners implement RRF, tune its k parameter and per-retriever weights, and measure improvement on the deliberately ambiguous query set.",
+              "concepts": [
+                "Reciprocal rank fusion",
+                "Score-free list merging",
+                "Fusion tuning"
+              ],
+              "topics": [
+                "The RRF formula: rank-weighted merging without comparing raw scores",
+                "Choosing k and adding per-retriever weights",
+                "Alternatives: weighted score blending and why it is brittle",
+                "Measuring fused results against keyword-only and vector-only baselines"
+              ],
+              "terms": [
+                "reciprocal rank fusion",
+                "fusion weight",
+                "score normalisation",
+                "baseline comparison"
+              ],
+              "example": "Demo: reciprocal rank fusion lifting a half-right query from rank 7 to rank 1 by combining both retrievers' opinions.",
+              "hands_on": "Learners implement RRF fusion, tune k and weights, and report wins and losses on the ambiguous query set.",
+              "objective": "Learners will be able to merge multiple ranked result lists with reciprocal rank fusion.",
+              "outcome": "Learners deliver a tuned hybrid endpoint that beats both single-signal baselines on the ambiguous queries.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

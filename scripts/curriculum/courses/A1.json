@@ -1,0 +1,1159 @@
+{
+  "code": "A1",
+  "school": "A",
+  "title": "The Forward Deployed Engineer: Role, Industry and Delivery Model",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course introduces the forward deployed engineer as a professional role: where it came from, what its practitioners do all day, and how they deliver value at customer sites. Learners map the AI solutions industry, from foundation model providers to consultancies, and study how enterprises adopt AI in practice. The course closes with a tour of the programme itself and the construction of a personal study system. No prior engineering experience is assumed; the course builds context, vocabulary and direction rather than technical skill.",
+  "studies": [
+    "The definition, origins and daily responsibilities of the forward deployed engineer role",
+    "Deliverable types produced on customer engagements and how FDE work differs from software engineering, data science and consulting",
+    "The AI solutions industry map: model providers, platforms, SaaS vendors, consultancies and system integrators",
+    "Enterprise AI adoption stages, adoption barriers, buyer and user personas, and where value concentrates",
+    "The programme's stages, assessment model and portfolio-first learning method",
+    "Personal study workflow, learning environment setup and personal learning plan drafting"
+  ],
+  "why_fde": "An FDE who cannot explain their own role, industry and working method cannot inspire customer confidence. This course gives learners the professional context that makes every later technical course meaningful. It also installs the study system that keeps 1,130 hours of learning on track.",
+  "prerequisites": "None — this is the first course of the programme.",
+  "technologies": [
+    "Slack (channel-based team communication)",
+    "Notion or Obsidian (personal knowledge base)",
+    "Trello or GitHub Projects (kanban study boards)",
+    "Google Workspace (Docs and Sheets)",
+    "Markdown (basic writing syntax)",
+    "Zoom (video meetings and recordings)",
+    "GitHub Pages (portfolio publishing)"
+  ],
+  "outcomes": [
+    "Learners can describe the FDE role, its origins and its core responsibilities",
+    "Learners can walk through a typical FDE working day and name the artefacts it produces",
+    "Learners can contrast FDE work with software engineering, data science and consulting work",
+    "Learners can map the AI solutions industry and its main player categories",
+    "Learners can describe enterprise AI adoption stages, barriers, buyer personas and user personas",
+    "Learners can explain the programme's structure, hours and assessment model",
+    "Learners can set up a personal study system and draft a personal learning plan"
+  ],
+  "assignments": [
+    "Role Analysis Brief — write a two-page description of the FDE role including a day-in-the-life narrative and deliverable examples",
+    "Industry Map Poster — build a one-page map of the AI solutions industry with named companies in at least five segments",
+    "Personal Learning Plan — produce a stage-by-stage study plan with weekly workflow, portfolio targets and checkpoint reviews"
+  ],
+  "final_assessment": "A written assessment combining short-answer questions on the FDE role and industry landscape with submission of the personal learning plan, reviewed against the course outcomes.",
+  "modules": [
+    {
+      "code": "A1-M01",
+      "title": "The Forward Deployed Engineer: Role, Origins and Delivery Model",
+      "hours": 9,
+      "description": "This module defines the forward deployed engineer from first principles: the origins of the role, the responsibilities it carries and the delivery model that places engineers directly at customer sites. Learners follow a realistic day in the life of an FDE, examine the deliverables they produce, and compare the role with software engineering, data science and consulting. The module closes by connecting the role to the outcomes of this programme.",
+      "purpose": "To give absolute beginners a clear, concrete and motivating picture of the job they are training for before any technical study begins.",
+      "concepts_skills": [
+        "Forward deployed engineering as a role and a delivery model",
+        "Origins of the FDE role in field engineering and forward-deployed software",
+        "FDE responsibilities across the engagement lifecycle",
+        "Day-in-the-life routines and time allocation",
+        "Deliverable types: integrations, configurations, analyses, runbooks and enablement material",
+        "Role boundaries versus SWE, data scientist and consultant",
+        "Connecting role expectations to programme outcomes"
+      ],
+      "why_important": "Learners who understand the destination learn faster and choose better throughout the programme; this module sets that destination.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Define the forward deployed engineer role in plain language",
+        "Trace the origins of the role and the reasons AI companies created it",
+        "Describe a representative FDE working day and its main activities",
+        "Identify the deliverable types FDEs produce and who consumes them",
+        "Distinguish FDE work from software engineering, data science and consulting",
+        "Relate programme outcomes to real FDE job requirements"
+      ],
+      "activities": [
+        "Guided reading and discussion of published FDE job descriptions and role interviews",
+        "Timeline workshop reconstructing a full FDE working day from case materials",
+        "Deliverable sorting exercise matching artefacts to engagement phases",
+        "Role comparison matrix completed in pairs and reviewed by the facilitator"
+      ],
+      "competencies": [
+        "Can explain the FDE role accurately to a non-technical listener",
+        "Can identify which role on a delivery team owns a given task",
+        "Can name the typical deliverables of a customer engagement",
+        "Can self-assess current strengths against the FDE profile"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Defining the Forward Deployed Engineer Role and Its Origins",
+          "hours": 3.0,
+          "description": "This chapter establishes a working definition of the forward deployed engineer and traces where the role came from. Learners study how field engineering traditions evolved into forward deployment at modern AI companies. The chapter ends with where FDEs sit in organisational charts and when companies choose to hire them.",
+          "understanding": "Learners understand that the FDE exists to make powerful software succeed inside specific customer environments, and that the role combines engineering depth with direct customer presence.",
+          "why_important": "Every later skill in the programme is calibrated against this role definition.",
+          "terms": [
+            "forward deployed engineer",
+            "field engineering",
+            "deployment model",
+            "customer site",
+            "product engineering",
+            "professional services"
+          ],
+          "examples": [
+            "Palantir forward-deployed engineers configuring an analytics platform for government analysts",
+            "An enterprise AI team helping a bank pilot a document assistant on real loan files",
+            "A startup FDE wiring a manufacturing dashboard into factory systems on site"
+          ],
+          "applications": [
+            "Deciding when an AI company staffs a deal with FDEs instead of support staff",
+            "Explaining the role to a customer's project manager on a first call",
+            "Choosing between an FDE and a solutions architect when scoping a sales team"
+          ],
+          "exercises": [
+            "Write a three-sentence definition of the FDE role for a non-technical friend",
+            "Compare two published FDE job postings and list five shared responsibilities",
+            "Mark up an org chart to show where FDE teams typically report"
+          ],
+          "prereq_concepts": "None — this is the first chapter of the programme.",
+          "outcomes": [
+            "Define the forward deployed engineer role in clear language",
+            "Trace the role's origins from field engineering to modern AI companies",
+            "Explain when and why AI companies deploy FDEs to customers",
+            "Locate FDE teams on a typical AI company org chart"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Does a Forward Deployed Engineer Actually Do?",
+              "description": "Learners encounter the FDE role through real job postings, short interviews and case vignettes. The lesson builds a plain-language definition and a first list of responsibilities. It sets expectations for everything that follows in the programme.",
+              "concepts": [
+                "forward deployed engineering",
+                "role definition",
+                "responsibility spectrum"
+              ],
+              "topics": [
+                "What 'forward deployed' means in practice",
+                "Core responsibilities: build, integrate and advise",
+                "Where FDEs sit between product and customer",
+                "First-person accounts of FDE work"
+              ],
+              "terms": [
+                "forward deployed engineer",
+                "customer engagement",
+                "integration",
+                "use case"
+              ],
+              "example": "Watch a recorded interview with an FDE describing a hospital deployment and list every responsibility they mention.",
+              "hands_on": "Highlight responsibilities in two printed job postings and sort them into building, integrating and advising categories.",
+              "objective": "Learners will be able to define the forward deployed engineer role and list its core responsibilities.",
+              "outcome": "Each learner produces a personal three-sentence definition plus a ten-item responsibility list.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "From Field Engineering to Forward Deployment: Origins of the Role",
+              "description": "The lesson traces the FDE role from traditional field engineering and professional services through the forward-deployed software model to today's AI companies. Learners see why the model re-emerged as AI products needed heavy customer-side integration work.",
+              "concepts": [
+                "field engineering traditions",
+                "forward-deployed software model",
+                "role re-emergence in AI"
+              ],
+              "topics": [
+                "Field engineers in industrial and enterprise eras",
+                "Palantir and the forward-deployed software thesis",
+                "Why AI products need customer-site engineers",
+                "The FDE label across today's AI companies"
+              ],
+              "terms": [
+                "field engineer",
+                "forward deployment",
+                "professional services",
+                "last mile"
+              ],
+              "example": "Case walkthrough of how Palantir's deployment playbook describes engineers embedded with government and finance customers.",
+              "hands_on": "Build a timeline poster that places five milestones in the evolution of the FDE role.",
+              "objective": "Learners will be able to trace the historical origins of the forward deployed engineer role.",
+              "outcome": "Learners present a five-milestone timeline linking field engineering to today's AI deployments.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Where FDEs Sit: Org Charts, Teams and Triggering Conditions",
+              "description": "A compact lesson on organisational placement: which teams FDEs report into and the conditions that make a company spin up an FDE function. Learners finish with a clear map of when companies deploy FDEs and how those teams are shaped.",
+              "concepts": [
+                "organisational placement",
+                "deployment triggers"
+              ],
+              "topics": [
+                "FDEs under sales, product or services organisations",
+                "Team shapes: pods, theatres and overlay teams",
+                "Signals that trigger FDE staffing",
+                "FDE team size and seniority mix"
+              ],
+              "terms": [
+                "org chart",
+                "overlay team",
+                "pre-sales",
+                "post-sales"
+              ],
+              "example": "Annotate an org chart from a case study to mark where an FDE pod reports and which teams it touches.",
+              "hands_on": "Mark two AI company org charts with FDE placement and defend each choice in one written paragraph.",
+              "objective": "Learners will be able to explain where FDE teams sit in AI companies and when they are deployed.",
+              "outcome": "Learners submit annotated org charts with a short justification note.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "A Day in the Life of a Forward Deployed Engineer",
+          "hours": 3.0,
+          "description": "This chapter walks hour by hour through a realistic FDE day at a customer site, from morning stand-up to evening status report. Learners practise reconstructing the day from case materials and connect each activity to the deliverables it feeds. The chapter makes the role concrete rather than abstract.",
+          "understanding": "Learners understand how FDEs allocate time across customer calls, technical work, internal coordination and written reporting, and why written artefacts anchor every working day.",
+          "why_important": "Concrete daily routines turn an abstract job title into a practice learners can prepare for and rehearse.",
+          "terms": [
+            "stand-up",
+            "status report",
+            "working session",
+            "demo",
+            "blocker",
+            "internal escalation"
+          ],
+          "examples": [
+            "A deployment day at a regional bank: pilot review, data investigation and a demo prep block",
+            "A remote FDE day: three customer calls, an integration fix and a weekly update email",
+            "A travel day at a manufacturing plant ending with evening report writing"
+          ],
+          "applications": [
+            "Planning a personal workday around customer time zones and focus blocks",
+            "Choosing what belongs in a daily status note versus a weekly report",
+            "Balancing on-site presence with remote coordination duties"
+          ],
+          "exercises": [
+            "Reconstruct a full FDE day from a case timeline and label every activity",
+            "Draft the evening status email for the case day studied",
+            "Allocate 40 hours across a realistic week of engagement work"
+          ],
+          "prereq_concepts": "Definition of the FDE role from Chapter 1.",
+          "outcomes": [
+            "Describe a representative FDE working day in detail",
+            "Match daily activities to the deliverables they feed",
+            "Draft a simple end-of-day status note",
+            "Estimate how FDEs split time between customers, code and coordination"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning",
+              "description": "Learners study how an FDE morning is structured: internal stand-up, customer check-in and a written plan for the day. The lesson shows how the first hour sets delivery direction. Learners draft a daily plan template they will reuse.",
+              "concepts": [
+                "stand-up meeting",
+                "daily planning",
+                "customer check-in"
+              ],
+              "topics": [
+                "Internal stand-up: what to say in 90 seconds",
+                "Customer morning check-in etiquette",
+                "Writing a three-line daily plan",
+                "Handling early blockers and escalations"
+              ],
+              "terms": [
+                "stand-up",
+                "check-in",
+                "blocker",
+                "daily plan"
+              ],
+              "example": "Watch a recorded stand-up in which an FDE reports a data-access blocker and negotiates help from a product engineer.",
+              "hands_on": "Write a three-line stand-up update and a three-line daily plan for the case study day.",
+              "objective": "Learners will be able to structure an FDE morning with a stand-up, a customer check-in and a written plan.",
+              "outcome": "Learners produce a daily plan template they will reuse throughout the programme.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving",
+              "description": "The middle of the FDE day is technical: wiring systems together, investigating data issues and solving customer-specific problems. Learners follow worked examples of each activity. The lesson previews which later programme courses teach these skills in depth.",
+              "concepts": [
+                "deep work",
+                "integration task",
+                "data investigation"
+              ],
+              "topics": [
+                "What an integration task looks like at a customer site",
+                "Investigating data quality complaints",
+                "Debugging with customer stakeholders watching",
+                "Pairing with customer engineers"
+              ],
+              "terms": [
+                "integration",
+                "data quality",
+                "debugging",
+                "pairing"
+              ],
+              "example": "Walk through a ticket in which an FDE traces a failing nightly import to a mislabelled column.",
+              "hands_on": "Trace a simplified data problem across three clues and write a one-paragraph explanation for the customer.",
+              "objective": "Learners will be able to describe the technical activities that fill an FDE's working midday.",
+              "outcome": "Learners deliver a short written root-cause explanation of the practice data issue.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Afternoon Demos, Handovers and the End-of-Day Status Report",
+              "description": "Afternoons bring demos to customers, internal handovers and the written status report that closes the day. Learners observe a demo script and write their first status report. The lesson stresses written closure of every working day.",
+              "concepts": [
+                "demonstration",
+                "handover",
+                "status reporting"
+              ],
+              "topics": [
+                "Running a 15-minute customer demo",
+                "Handover notes for teammates in other time zones",
+                "Writing the end-of-day status report",
+                "Flagging risks before they become surprises"
+              ],
+              "terms": [
+                "demo",
+                "handover",
+                "status report",
+                "risk flag"
+              ],
+              "example": "Study a real end-of-day status email and mark its progress, plan, risks and asks sections.",
+              "hands_on": "Write a five-sentence status report for the case study day covering progress, next steps and one risk.",
+              "objective": "Learners will be able to run a short demo and write a structured end-of-day status report.",
+              "outcome": "Learners submit a status report that a facilitator reviews against a four-part rubric.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "FDE Deliverables and Adjacent Roles: SWE, Data Scientist and Consultant",
+          "hours": 3.0,
+          "description": "This chapter inventories the artefacts FDEs deliver — working integrations, configurations, analyses, runbooks and enablement material — and then compares the role with software engineering, data science and consulting. Learners build a comparison matrix that clarifies boundaries. The chapter ends by mapping programme outcomes to real role requirements.",
+          "understanding": "Learners understand that FDEs are judged by artefacts that make customers successful, and that the role blends the neighbouring skills of builder, analyst and advisor.",
+          "why_important": "Clear role boundaries prevent both career confusion and on-the-job scope errors.",
+          "terms": [
+            "runbook",
+            "integration",
+            "configuration",
+            "enablement",
+            "deliverable",
+            "scope"
+          ],
+          "examples": [
+            "A runbook that lets a customer operations team restart a nightly job safely",
+            "A configuration package that adapts a generic AI product to one retailer's workflow",
+            "A findings deck that explains a data investigation to non-technical executives"
+          ],
+          "applications": [
+            "Choosing the right artefact for a given customer request",
+            "Deciding when to pull in a product SWE instead of building locally",
+            "Setting expectations with a customer about what FDEs will and will not build"
+          ],
+          "exercises": [
+            "Sort twenty engagement artefacts into deliverable categories",
+            "Complete a role comparison matrix for FDE, SWE, data scientist and consultant",
+            "Map eight programme outcomes to FDE job requirements in a table"
+          ],
+          "prereq_concepts": "Chapters 1 and 2: the FDE role definition and the daily workflow.",
+          "outcomes": [
+            "Name and describe the main FDE deliverable types",
+            "Differentiate FDE work from SWE, data scientist and consultant work",
+            "Select appropriate deliverables for given customer scenarios",
+            "Connect programme outcomes to real FDE role requirements"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement",
+              "description": "Learners tour the five deliverable families an FDE produces and who consumes each one. Real artefacts are inspected and sorted. The lesson builds a personal reference sheet of deliverable patterns for later use.",
+              "concepts": [
+                "deliverable taxonomy",
+                "artefact consumers"
+              ],
+              "topics": [
+                "Working integrations and configurations",
+                "Analyses and findings documents",
+                "Runbooks and operational handoffs",
+                "Enablement material and training sessions"
+              ],
+              "terms": [
+                "deliverable",
+                "runbook",
+                "enablement",
+                "findings document"
+              ],
+              "example": "Inspect a redacted runbook from a logistics deployment and identify its audience and maintenance owner.",
+              "hands_on": "Sort fifteen anonymised artefacts into the five deliverable families and justify three choices aloud.",
+              "objective": "Learners will be able to name the five FDE deliverable families and describe when each is appropriate.",
+              "outcome": "Learners produce a one-page deliverable reference sheet with example artefacts.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "FDE versus Software Engineer: Product Code versus Site Code",
+              "description": "The lesson contrasts product software engineers, who build for thousands of users, with FDEs who build once for one customer environment. Learners examine trade-offs in speed, quality and ownership. The comparison sets realistic career expectations for both paths.",
+              "concepts": [
+                "product engineering",
+                "site-specific engineering",
+                "ownership models"
+              ],
+              "topics": [
+                "Product SWE goals: scale, maintainability and roadmaps",
+                "FDE goals: time-to-value at a single site",
+                "Code ownership and handback to product",
+                "Career movement between the two roles"
+              ],
+              "terms": [
+                "product engineering",
+                "technical debt",
+                "time-to-value",
+                "generalisation"
+              ],
+              "example": "Compare a product team's six-month feature cycle with an FDE's two-week site solution for the same need.",
+              "hands_on": "Fill the FDE and SWE columns of the role comparison matrix with goals, cadence and quality bars.",
+              "objective": "Learners will be able to explain how FDE work differs from product software engineering.",
+              "outcome": "Learners complete the SWE column of the comparison matrix with accurate contrasts.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "FDE versus Data Scientist, ML Engineer and Implementation Consultant",
+              "description": "Learners finish the comparison matrix by placing FDE work against data science, ML engineering and implementation consulting. The lesson isolates the hybrid nature of the FDE profile. Learners self-assess their own strengths against that hybrid profile.",
+              "concepts": [
+                "role boundaries",
+                "hybrid profile",
+                "consulting dimension"
+              ],
+              "topics": [
+                "Data scientist and ML engineer focus areas",
+                "Implementation consultant strengths and limits",
+                "The FDE hybrid: technical depth plus customer presence",
+                "Self-assessment against the FDE profile"
+              ],
+              "terms": [
+                "data scientist",
+                "ML engineer",
+                "implementation consultant",
+                "hybrid role"
+              ],
+              "example": "Trace one customer request — 'make the model work on our data' — through how a data scientist, a consultant and an FDE would each respond.",
+              "hands_on": "Complete the full role matrix and mark which two cells best match the learner's current strengths.",
+              "objective": "Learners will be able to position the FDE against data science, ML engineering and consulting roles.",
+              "outcome": "Learners submit a completed four-role matrix with a written self-assessment paragraph.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "A1-M02",
+      "title": "The AI Solutions Industry and Enterprise Adoption Landscape",
+      "hours": 9,
+      "description": "This module maps the industry that employs FDEs: foundation model providers, AI platform and SaaS vendors, consultancies and system integrators. Learners then study how enterprises adopt AI in stages, who buys and who uses, and where economic value concentrates. The module turns scattered industry news into an organised mental model.",
+      "purpose": "To give learners a stable map of the AI solutions market so that later technical schools have business context and customer conversations have grounding.",
+      "concepts_skills": [
+        "Industry segmentation: model providers, platforms, SaaS and services",
+        "Enterprise AI adoption stages from pilot to production",
+        "Adoption barriers: data readiness, trust, skills and compliance",
+        "Buyer and user persona analysis",
+        "Value concentration across the AI stack",
+        "Stakeholder mapping for customer engagements"
+      ],
+      "why_important": "FDEs operate inside a fast-moving industry with layered players; a durable map prevents disorientation in both customer and internal conversations.",
+      "prerequisites": "None within this course; A1-M01 provides useful context.",
+      "objectives": [
+        "Segment the AI solutions industry into coherent player categories",
+        "Describe enterprise AI adoption from first pilot to production scale",
+        "Identify common adoption barriers and their standard mitigations",
+        "Build buyer and user personas for enterprise AI purchases",
+        "Explain where value concentrates in the AI stack",
+        "Map stakeholders on a realistic customer engagement"
+      ],
+      "activities": [
+        "Guided research sprint classifying ten named AI companies into industry segments",
+        "Adoption-stage sorting of anonymised enterprise case cards",
+        "Persona workshop drafting buyer and user profiles from job ads and interviews",
+        "Stakeholder mapping lab on a sample banking engagement"
+      ],
+      "competencies": [
+        "Can explain the AI industry's structure to a newcomer",
+        "Can classify an AI vendor into the correct segment",
+        "Can draft usable buyer and user personas",
+        "Can anticipate adoption barriers in a given enterprise"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Mapping the AI Solutions Industry: Providers, Platforms and Services",
+          "hours": 3.0,
+          "description": "This chapter segments the AI industry into model providers, platform and SaaS vendors, and the services layer of consultancies and system integrators. Learners classify real companies and examine what each layer sells. The chapter also locates where FDE hiring happens across the segments.",
+          "understanding": "Learners understand the layered structure of the AI solutions market and which layers hire forward deployed engineers.",
+          "why_important": "An accurate industry map is the background knowledge behind every customer conversation an FDE holds.",
+          "terms": [
+            "foundation model provider",
+            "AI platform",
+            "SaaS",
+            "system integrator",
+            "managed services",
+            "GPU cloud"
+          ],
+          "examples": [
+            "Foundation layer: OpenAI, Anthropic and Google selling model access by token",
+            "SaaS layer: an AI writing assistant embedded inside a sales tool",
+            "Services layer: a global consultancy or boutique AI firm staffing a transformation"
+          ],
+          "applications": [
+            "Identifying who an FDE's employer competes with on a given deal",
+            "Choosing the right vocabulary for each industry segment",
+            "Explaining an employer's position in the stack to a new customer"
+          ],
+          "exercises": [
+            "Place ten named companies on the industry map and justify each placement",
+            "Write one sentence describing what each layer sells and to whom",
+            "Mark which segments hire FDEs and in what numbers"
+          ],
+          "prereq_concepts": "The FDE role definition from Module One.",
+          "outcomes": [
+            "Segment the AI solutions industry into its main layers",
+            "Classify real companies into the correct segment",
+            "Describe what each layer sells and to whom",
+            "Locate FDE hiring within the industry map"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Foundation Layer: Model Providers and GPU Infrastructure",
+              "description": "Learners study the companies that train and serve foundation models and the infrastructure beneath them. The lesson explains APIs, tokens and pricing basics. Learners classify the major providers onto their personal industry map.",
+              "concepts": [
+                "foundation models",
+                "model serving",
+                "API access"
+              ],
+              "topics": [
+                "What foundation model providers sell",
+                "Model APIs and token pricing",
+                "GPU clouds and inference infrastructure",
+                "Open-weight versus proprietary models"
+              ],
+              "terms": [
+                "foundation model",
+                "inference API",
+                "token",
+                "GPU cloud"
+              ],
+              "example": "Compare the pricing pages of two model providers for the same 1,000-request workload.",
+              "hands_on": "Place six model providers on the industry map and note each one's flagship offering.",
+              "objective": "Learners will be able to describe the foundation model layer and its main players.",
+              "outcome": "Learners complete the model provider section of the industry map with six companies.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Platforms and SaaS: Applied AI Products for Business Users",
+              "description": "The lesson covers AI platforms and SaaS products that package models for specific business jobs. Learners examine how these products reach customers and where FDEs support them. Vertical AI and copilot patterns are introduced with real examples.",
+              "concepts": [
+                "AI platform",
+                "vertical SaaS",
+                "copilot pattern"
+              ],
+              "topics": [
+                "AI platform capabilities: search, agents and tooling",
+                "Horizontal SaaS with embedded AI",
+                "Vertical AI for legal, health and finance",
+                "How SaaS vendors deploy customer-facing engineers"
+              ],
+              "terms": [
+                "AI platform",
+                "vertical SaaS",
+                "copilot",
+                "enterprise tier"
+              ],
+              "example": "Walk through an enterprise AI assistant product page and list what is sold, who buys it and who configures it.",
+              "hands_on": "Annotate three SaaS product pages to extract the target buyer, the user and the deployment needs.",
+              "objective": "Learners will be able to distinguish AI platforms from applied SaaS products and describe their buyers.",
+              "outcome": "Learners add a platform and SaaS layer to the industry map with three products each.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "The Services Layer: Consultancies, Integrators and Managed Services",
+              "description": "Learners study how consultancies and system integrators implement AI for enterprises, and how managed service providers operate what others build. The lesson compares these staffing models with in-house FDE teams. Learners finish the full three-layer industry map.",
+              "concepts": [
+                "consulting models",
+                "system integration",
+                "managed services"
+              ],
+              "topics": [
+                "Large consultancies versus boutique AI firms",
+                "System integrators and reseller ecosystems",
+                "Managed service operations",
+                "In-house FDE teams versus hired services"
+              ],
+              "terms": [
+                "system integrator",
+                "managed service",
+                "boutique consultancy",
+                "statement of work"
+              ],
+              "example": "Compare a big-four AI transformation offer with a startup's embedded FDE service on scope, staffing and price.",
+              "hands_on": "Complete the services layer of the industry map and write one line on where FDEs appear in each model.",
+              "objective": "Learners will be able to explain the services layer and where FDEs fit within it.",
+              "outcome": "Learners deliver a complete three-layer industry map with named companies in every segment.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "How Enterprises Adopt AI: Stages, Barriers and Value",
+          "hours": 3.0,
+          "description": "This chapter follows the enterprise adoption journey from first awareness to production scale, examining the barriers that stall projects and where value actually concentrates. Learners sort anonymised case cards along the adoption curve. The chapter builds realistic expectations for FDE work inside enterprises.",
+          "understanding": "Learners understand that enterprises adopt AI through recognisable stages, that predictable barriers stall progress, and that value concentrates where AI touches core workflows and proprietary data.",
+          "why_important": "FDEs are hired to move customers along this curve; misreading the stage wastes effort and credibility.",
+          "terms": [
+            "pilot",
+            "proof of concept",
+            "production",
+            "data readiness",
+            "change management",
+            "ROI case"
+          ],
+          "examples": [
+            "A retailer stuck at pilot stage because of messy product data",
+            "A bank that scaled document automation only after compliance sign-off",
+            "A hospital network where adoption succeeded through nurse champions"
+          ],
+          "applications": [
+            "Diagnosing which adoption stage a customer occupies",
+            "Choosing success metrics that match the customer's stage",
+            "Planning engagement activities that unblock stalled adoption"
+          ],
+          "exercises": [
+            "Sort ten anonymised enterprise case cards along the adoption curve",
+            "Match five common barriers to their standard mitigations",
+            "Rank four AI use cases by value concentration and defend the ranking"
+          ],
+          "prereq_concepts": "The industry map from Chapter 4 of this module.",
+          "outcomes": [
+            "Describe the stages of enterprise AI adoption",
+            "Diagnose a customer's current adoption stage",
+            "Identify barriers and select appropriate mitigations",
+            "Explain where value concentrates across AI use cases"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Adoption Curve: Awareness, Pilot, Proof and Production Scale",
+              "description": "Learners walk the full adoption curve using named and anonymised enterprise stories. Each stage gets its goals, actors and typical duration. The lesson ends with stage-diagnosis practice on real case cards.",
+              "concepts": [
+                "adoption stages",
+                "proof of concept",
+                "scale-up"
+              ],
+              "topics": [
+                "Awareness and vendor scanning",
+                "Pilot projects and their success criteria",
+                "Proof-of-value and procurement",
+                "Production rollout and change management"
+              ],
+              "terms": [
+                "pilot",
+                "proof of value",
+                "rollout",
+                "change management"
+              ],
+              "example": "Follow a European insurer's document AI journey from first demo to a 400-user rollout across four quarters.",
+              "hands_on": "Place ten case cards on the adoption curve and write a one-line stage justification for each.",
+              "objective": "Learners will be able to describe and diagnose the four main stages of enterprise AI adoption.",
+              "outcome": "Learners submit a completed adoption-curve board with justified placements.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance",
+              "description": "Most enterprise AI effort dies between pilot and production. Learners examine the four recurring barriers — data readiness, trust and governance, internal skills and compliance — and their standard mitigations. Each barrier is paired with mitigation plays an FDE can support.",
+              "concepts": [
+                "adoption barriers",
+                "mitigation plays"
+              ],
+              "topics": [
+                "Data readiness and quality debt",
+                "Trust, governance and model risk review",
+                "Skills gaps in customer teams",
+                "Regulatory and compliance gates",
+                "Mitigation plays FDEs can execute"
+              ],
+              "terms": [
+                "data readiness",
+                "model governance",
+                "compliance gate",
+                "mitigation play"
+              ],
+              "example": "Trace how a pharmaceutical company's pilot stalled at the compliance gate and what evidence unblocked it.",
+              "hands_on": "Match five barrier scenarios to mitigation plays and draft the first email proposing one mitigation.",
+              "objective": "Learners will be able to identify the four common adoption barriers and propose mitigations.",
+              "outcome": "Learners submit a barrier-mitigation matching sheet plus one drafted mitigation email.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Where Value Concentrates: Use Cases That Reach Production",
+              "description": "A focused lesson on value concentration: which AI use cases reliably create measurable enterprise value. Learners rank use cases and learn the pattern behind winners. The lesson sharpens judgement about what FDEs should help their customers build.",
+              "concepts": [
+                "value concentration",
+                "use case patterns"
+              ],
+              "topics": [
+                "High-frequency document workflows",
+                "Customer support automation",
+                "Code and developer productivity",
+                "Proprietary data advantage",
+                "Why showcase demos rarely scale"
+              ],
+              "terms": [
+                "use case",
+                "workflow automation",
+                "proprietary data",
+                "measurable value"
+              ],
+              "example": "Rank four real use cases by production success rate and compare the ranking with published survey data.",
+              "hands_on": "Rank six use case cards by value concentration and defend the top two picks in writing.",
+              "objective": "Learners will be able to explain which AI use case patterns concentrate durable value.",
+              "outcome": "Learners produce a ranked use case list with a two-sentence rationale for the top pick.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Buyers, Users and Stakeholders in Enterprise AI Purchases",
+          "hours": 3.0,
+          "description": "This chapter separates the people who buy enterprise AI from those who use it. Learners draft buyer and user personas, then map stakeholders for a realistic engagement. The chapter closes the module with a full stakeholder mapping lab on a sample banking case.",
+          "understanding": "Learners understand that enterprise AI success depends on satisfying distinct buyer and user groups, and that FDEs must identify and serve every stakeholder on the map.",
+          "why_important": "Serving the wrong stakeholder well is how technically successful deployments still fail commercially.",
+          "terms": [
+            "buyer persona",
+            "user persona",
+            "champion",
+            "decision maker",
+            "stakeholder map",
+            "RACI"
+          ],
+          "examples": [
+            "A CIO buyer who needs governance evidence before signature",
+            "An operations analyst user who needs faster case handling, not dashboards",
+            "A middle manager whose team's daily workload the AI changes"
+          ],
+          "applications": [
+            "Preparing personas before a first customer workshop",
+            "Planning communication per stakeholder group on an engagement",
+            "Finding the hidden opponent of an AI rollout before it blocks delivery"
+          ],
+          "exercises": [
+            "Draft one buyer persona and one user persona from job ads and interviews",
+            "Complete a stakeholder map for the sample banking engagement",
+            "Assign RACI roles to eight named engagement stakeholders"
+          ],
+          "prereq_concepts": "Adoption stages and barriers from Chapter 5.",
+          "outcomes": [
+            "Distinguish buyers from users in enterprise AI purchases",
+            "Draft usable buyer and user personas",
+            "Map engagement stakeholders by influence and interest",
+            "Apply RACI to clarify engagement responsibilities"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Buyer Personas: Who Signs and What They Fear",
+              "description": "Learners study the executives who sign AI purchase orders — CIOs, innovation leads, operations VPs — and their motivations and fears. Each persona is drafted from real job ads and published interviews. The lesson builds empathy for the signing side of the table.",
+              "concepts": [
+                "buyer persona",
+                "procurement psychology"
+              ],
+              "topics": [
+                "CIO and CTO concerns: governance, security and spend",
+                "Innovation leads and proof-seeking",
+                "Line-of-business VPs and workflow outcomes",
+                "Procurement and legal reviewers"
+              ],
+              "terms": [
+                "CIO",
+                "procurement",
+                "budget owner",
+                "innovation lead"
+              ],
+              "example": "Draft the CIO persona for a mid-size bank using a real job ad and a published interview quote.",
+              "hands_on": "Complete a persona card for two buyer types including goals, fears and the evidence they require.",
+              "objective": "Learners will be able to describe the main buyer personas and the evidence each requires.",
+              "outcome": "Learners submit two completed buyer persona cards.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "User Personas: The People Who Actually Touch the System",
+              "description": "The lesson profiles the daily users of enterprise AI — analysts, support agents, clinicians and back-office staff — and what makes them adopt or reject tools. Learners draft user personas and contrast them with buyers. Adoption messaging is practised for each persona.",
+              "concepts": [
+                "user persona",
+                "adoption drivers",
+                "workflow fit"
+              ],
+              "topics": [
+                "Frontline knowledge workers and time pressure",
+                "Specialist users in legal, clinical and finance roles",
+                "The adoption versus sabotage spectrum",
+                "Designing for trust: explanations and overrides"
+              ],
+              "terms": [
+                "end user",
+                "workflow fit",
+                "adoption rate",
+                "human in the loop"
+              ],
+              "example": "Build the persona of a claims analyst who handles 60 cases a day and resists any tool that adds clicks.",
+              "hands_on": "Draft one user persona card and write the two-sentence pitch that would win that persona over.",
+              "objective": "Learners will be able to build user personas and tailor communication to them.",
+              "outcome": "Learners deliver a user persona card with a matching adoption pitch.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Stakeholder Mapping for a Live Engagement",
+              "description": "Learners consolidate personas into a full stakeholder map for the Meridian Bank sample engagement, plotting influence against interest and assigning RACI roles. The lab rehearses the stakeholder thinking FDEs do before kickoff. The module closes with peer review of the maps.",
+              "concepts": [
+                "stakeholder mapping",
+                "influence-interest grid",
+                "RACI"
+              ],
+              "topics": [
+                "Listing every stakeholder group on an engagement",
+                "Plotting influence versus interest",
+                "RACI assignments for engagement tasks",
+                "Communication cadences per stakeholder tier",
+                "Peer review of stakeholder maps"
+              ],
+              "terms": [
+                "stakeholder map",
+                "influence-interest grid",
+                "RACI",
+                "communication cadence"
+              ],
+              "example": "Map the eleven stakeholders of the Meridian Bank document automation pilot on an influence-interest grid.",
+              "hands_on": "Complete the full stakeholder map and RACI table for the sample engagement, then trade maps for peer review.",
+              "objective": "Learners will be able to build a stakeholder map and RACI table for a real engagement.",
+              "outcome": "Learners submit a reviewed stakeholder map with RACI assignments and communication cadences.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "A1-M03",
+      "title": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "hours": 7,
+      "description": "This module orients learners inside the programme itself. It tours the four stages and their schools, explains the assessment and progression model, and introduces portfolio-first learning as the programme's core method. Learners then design a personal study system and draft a learning plan for the 48 weeks ahead.",
+      "purpose": "To convert motivation into a concrete, sustainable study plan so that learners start the technical schools with a working personal operating system.",
+      "concepts_skills": [
+        "Programme structure: stages, schools, courses and modules",
+        "Assessment model and progression gates",
+        "Portfolio-first learning method",
+        "Weekly study workflow design",
+        "Learning environment and tool setup",
+        "Personal learning plan drafting and review"
+      ],
+      "why_important": "A 1,130-hour programme succeeds or fails on study systems rather than content quality; this module installs those systems on day one.",
+      "prerequisites": "None within this course; A1-M01 and A1-M02 provide context.",
+      "objectives": [
+        "Describe the programme's stages, schools and hour allocation",
+        "Explain the assessment model and what progression requires",
+        "Apply portfolio-first principles to personal study choices",
+        "Design a repeatable weekly study workflow",
+        "Set up a learning environment with notes, tasks and references",
+        "Draft and critique a personal learning plan"
+      ],
+      "activities": [
+        "Guided tour of the programme map with annotation of personal interest points",
+        "Portfolio teardown studying three exemplar junior portfolios",
+        "Study workflow design studio with calendar blocking",
+        "Personal learning plan drafting workshop with peer critique"
+      ],
+      "competencies": [
+        "Can navigate the full programme map unaided",
+        "Can explain assessments and progression to a peer",
+        "Can run a weekly study workflow with review and reflection",
+        "Can maintain a personal learning plan as a living document"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
+          "hours": 4.0,
+          "description": "This chapter walks through the programme architecture: four stages from computing foundations to customer delivery, the schools inside each stage, and how courses and modules stack into competencies. Learners study the assessment model and the portfolio-first method that ties all coursework to public evidence. The chapter turns the syllabus from a wall of text into a personal map.",
+          "understanding": "Learners understand the programme as a staged system that accumulates portfolio evidence, and can navigate its structure without help.",
+          "why_important": "Learners who see the whole map make better daily choices and persist longer when individual courses feel hard.",
+          "terms": [
+            "stage",
+            "school",
+            "module",
+            "progression gate",
+            "portfolio",
+            "capstone"
+          ],
+          "examples": [
+            "Stage one: how computing foundations feed the later AI engineering schools",
+            "An exemplar graduate portfolio showing what was added at each stage",
+            "A progression gate scenario: retaking a module after a failed final assessment"
+          ],
+          "applications": [
+            "Planning capstone direction from the first weeks of study",
+            "Explaining the programme to family, employers or sponsors",
+            "Using the map to locate prerequisites when stuck"
+          ],
+          "exercises": [
+            "Annotate the programme map with three personal interest points per stage",
+            "Write teardown notes on one exemplar junior portfolio",
+            "Complete a quiz on stage, school and hour allocation facts",
+            "Write a paragraph on what the capstone might become"
+          ],
+          "prereq_concepts": "General orientation from Modules One and Two.",
+          "outcomes": [
+            "Describe all four programme stages and their schools",
+            "Explain the assessment model and progression gates",
+            "Apply portfolio-first principles to course selection",
+            "Navigate the programme map and syllabus documents"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Programme Architecture: Stages, Schools and the Hour Map",
+              "description": "Learners tour the programme from above: its four stages, the schools inside them and how the 1,130 hours spread across 48 weeks. The lesson explains how courses, modules, chapters and lessons stack. Learners annotate their own copy of the programme map.",
+              "concepts": [
+                "programme architecture",
+                "stage progression",
+                "hour distribution"
+              ],
+              "topics": [
+                "The four stages and their missions",
+                "Schools inside each stage",
+                "Courses, modules, chapters and lessons",
+                "How the 1,130 hours spread across 48 weeks"
+              ],
+              "terms": [
+                "stage",
+                "school",
+                "course",
+                "module"
+              ],
+              "example": "Walk the programme map and mark where Python, SQL and RAG each appear across the stages.",
+              "hands_on": "Annotate a printed programme map with three personal interest points per stage.",
+              "objective": "Learners will be able to describe the programme's structure and locate any course within it.",
+              "outcome": "Learners submit a personally annotated programme map.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Stage-by-Stage Tour: From Computing Foundations to Customer Delivery",
+              "description": "The lesson walks each of the four stages in order, naming its schools and what changes in the learner's abilities. Transitions between stages are highlighted along the way. Learners preview the capstone journey that ends the programme.",
+              "concepts": [
+                "stage transitions",
+                "capability growth",
+                "capstone"
+              ],
+              "topics": [
+                "Stage one: computing and software foundations",
+                "Stage two: data, web and API engineering",
+                "Stage three: AI application engineering and cloud deployment",
+                "Stage four: customer-facing delivery, capstone and career",
+                "What job-ready means at graduation"
+              ],
+              "terms": [
+                "capstone",
+                "job-ready",
+                "stage transition"
+              ],
+              "example": "Follow one fictional learner's progress note from each stage to see the growth arc end to end.",
+              "hands_on": "Write a letter from graduation describing what the learner can build after each stage.",
+              "objective": "Learners will be able to explain what each programme stage adds to their capabilities.",
+              "outcome": "Learners draft a stage-by-stage capability summary in their own words.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "The Assessment Model: Quizzes, Assignments, Projects and Gates",
+              "description": "Learners study how the programme assesses work: lesson checks, module exercises, course assignments and final assessments, plus the progression gates between stages. Policies on retakes and honest work are covered. The lesson removes mystery from grading.",
+              "concepts": [
+                "assessment types",
+                "progression gates",
+                "academic honesty"
+              ],
+              "topics": [
+                "Where assessments appear in the structure",
+                "How final assessments differ from quizzes",
+                "Progression gates and the retake policy",
+                "Honest work in a portfolio-based programme"
+              ],
+              "terms": [
+                "final assessment",
+                "progression gate",
+                "rubric",
+                "retake"
+              ],
+              "example": "Read one course syllabus and mark every assessment with its weight and format.",
+              "hands_on": "Complete an assessment-finding exercise on a sample course file and list the gate requirements.",
+              "objective": "Learners will be able to explain the assessment model and what each progression gate requires.",
+              "outcome": "Learners submit an annotated assessment map for one sample course.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Portfolio-First Learning: Evidence over Certificates",
+              "description": "The lesson presents the portfolio-first method: every course contributes public, inspectable evidence of ability. Learners study three exemplar junior portfolios and reverse-engineer their structure. Portfolio principles are connected to real hiring decisions.",
+              "concepts": [
+                "portfolio-first learning",
+                "evidence of ability",
+                "hiring signals"
+              ],
+              "topics": [
+                "Why portfolios beat certificates in engineering hiring",
+                "Portfolio artefact types: projects, write-ups and demos",
+                "Reverse-engineering three exemplar portfolios",
+                "Portfolio-first habits during coursework"
+              ],
+              "terms": [
+                "portfolio",
+                "artefact",
+                "write-up",
+                "GitHub Pages"
+              ],
+              "example": "Teardown of an exemplar junior portfolio showing projects, reflection posts and a clear about page.",
+              "hands_on": "Write teardown notes on one exemplar portfolio and list five reusable patterns.",
+              "objective": "Learners will be able to explain portfolio-first learning and identify strong portfolio patterns.",
+              "outcome": "Learners produce teardown notes with five patterns to adopt in their own portfolio.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Building a Personal Study System That Survives 48 Weeks",
+          "hours": 3.0,
+          "description": "This chapter turns learning theory into a personal operating system. Learners design a weekly study workflow, set up a notes and task environment, and draft a personal learning plan for the programme. The chapter ends with peer critique and a commitment device.",
+          "understanding": "Learners understand that consistent weekly systems, not bursts of motivation, carry a 48-week programme, and they own a concrete plan and workflow as proof.",
+          "why_important": "Most attrition comes from broken study systems rather than hard content; installing the system now protects every later course.",
+          "terms": [
+            "study workflow",
+            "spaced repetition",
+            "time blocking",
+            "learning plan",
+            "reflection log",
+            "commitment device"
+          ],
+          "examples": [
+            "A working weekly template: plan, learn, build, reflect, publish",
+            "A notes setup combining a knowledge base with a task board",
+            "A failed study week diagnosed and repaired in a reflection log"
+          ],
+          "applications": [
+            "Planning study around a full-time job or caregiving duties",
+            "Recovering a missed week without abandoning the programme",
+            "Using the reflection log in weekly self-reviews"
+          ],
+          "exercises": [
+            "Design a personal weekly study template with time blocks",
+            "Set up a notes and task environment and capture five programme notes",
+            "Draft the personal learning plan and receive peer critique"
+          ],
+          "prereq_concepts": "The programme roadmap and portfolio method from Chapter 7.",
+          "outcomes": [
+            "Design a personal weekly study workflow",
+            "Configure a working notes and task environment",
+            "Draft a complete personal learning plan",
+            "Apply reflection habits that repair broken study weeks"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish",
+              "description": "Learners design the loop that structures every study week: plan the week, learn the material, build the artefact, reflect in a log and publish evidence. The workflow is tested on this school's own remaining work. Time blocking converts the loop into calendar reality.",
+              "concepts": [
+                "study loop",
+                "time blocking",
+                "publishing habit"
+              ],
+              "topics": [
+                "The five-step weekly loop",
+                "Blocking 24 weekly hours around life constraints",
+                "Building artefacts while learning",
+                "Reflection logs and weekly review",
+                "Publishing evidence to the portfolio"
+              ],
+              "terms": [
+                "study loop",
+                "time block",
+                "reflection log",
+                "weekly review"
+              ],
+              "example": "Run the full loop on one real School A assignment and publish the result to the portfolio.",
+              "hands_on": "Design a personal weekly template with named time blocks for each loop step.",
+              "objective": "Learners will be able to design and run a five-step weekly study workflow.",
+              "outcome": "Learners submit a personal weekly template ready to apply from week one.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Your Learning Environment: Notes, Tasks and Reference Tracking",
+              "description": "The lesson sets up the tools that support the workflow: a knowledge base for notes, a task board for work in flight and a reference manager for sources. Learners configure their own environment during class. Habits for keeping the environment clean are rehearsed.",
+              "concepts": [
+                "knowledge base",
+                "task board",
+                "reference management"
+              ],
+              "topics": [
+                "Choosing and configuring a notes tool",
+                "Kanban boards for study tasks",
+                "Tracking sources and citations",
+                "Weekly maintenance of the environment",
+                "Backups and simple version habits"
+              ],
+              "terms": [
+                "knowledge base",
+                "kanban board",
+                "reference manager",
+                "versioning"
+              ],
+              "example": "Configure a three-board study setup and capture five notes from earlier lessons into it.",
+              "hands_on": "Create the notes, tasks and references setup and enter this week's study tasks into it.",
+              "objective": "Learners will be able to configure a personal learning environment for notes, tasks and references.",
+              "outcome": "Learners demonstrate a working environment seeded with programme tasks and notes.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Drafting the Personal Learning Plan",
+              "description": "Learners draft a personal learning plan covering goals, weekly schedule, portfolio targets and checkpoint reviews for the whole programme. Peer critique improves the draft before it is committed. The plan becomes a living document with scheduled reviews.",
+              "concepts": [
+                "learning plan",
+                "goal setting",
+                "checkpoint review"
+              ],
+              "topics": [
+                "Stating goals for each programme stage",
+                "Scheduling around real life constraints",
+                "Portfolio targets per stage",
+                "Monthly checkpoint self-reviews",
+                "Updating the plan when circumstances change"
+              ],
+              "terms": [
+                "learning plan",
+                "SMART goal",
+                "checkpoint",
+                "living document"
+              ],
+              "example": "Study one strong and one weak learning plan and identify the differences that matter most.",
+              "hands_on": "Draft the full personal learning plan and revise it after structured peer critique.",
+              "objective": "Learners will be able to draft and maintain a personal learning plan for the programme.",
+              "outcome": "Learners submit a critiqued personal learning plan with monthly checkpoint dates.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

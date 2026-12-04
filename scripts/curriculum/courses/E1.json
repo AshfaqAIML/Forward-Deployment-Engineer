@@ -1,0 +1,911 @@
+{
+  "code": "E1",
+  "school": "E",
+  "title": "Relational Databases and SQL from First Principles",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course builds relational database and SQL skills from absolute first principles. Learners study why databases exist, how tables, rows and keys express business facts, and how to design a first normalised schema. They then practise SELECT queries, filtering, aggregation, joins, subqueries, CTEs and window functions against realistic order and invoice data, before closing with data definition, constraints, transactions and indexes. The engine used is lightweight SQLite so that standard SQL itself, not a specific product, is the focus.",
+  "studies": [
+    "The relational model, keys and entity-relationship modelling",
+    "Normalisation intuition through third normal form",
+    "SELECT, WHERE, ORDER BY, LIMIT and operators",
+    "Aggregate functions, GROUP BY, HAVING and NULL handling",
+    "Inner, left, right and full joins, plus set operations",
+    "Subqueries, common table expressions and window function basics",
+    "CREATE, ALTER and DROP with constraints, views and privileges",
+    "Transactions, ACID properties and index fundamentals"
+  ],
+  "why_fde": "FDEs constantly need to read customer data to scope AI solutions, build demos and diagnose issues. SQL is the universal language for that work, and writing correct, safe queries is a daily activity at customer sites.",
+  "prerequisites": "Learners should have completed C1 (Python from beginner to intermediate) and B3 (data formats); no prior database experience is required.",
+  "technologies": [
+    "SQL",
+    "SQLite",
+    "sqlite3 command-line shell",
+    "DB Browser for SQLite",
+    "draw.io ER diagrams",
+    "CSV seed datasets"
+  ],
+  "outcomes": [
+    "Learners can design a normalised relational schema for a small business domain",
+    "Learners can write single-table SELECT queries with filtering, sorting and limiting",
+    "Learners can aggregate data with GROUP BY and HAVING and handle NULLs correctly",
+    "Learners can answer multi-table questions with joins, subqueries, CTEs and window functions",
+    "Learners can create and modify tables with appropriate constraints and views",
+    "Learners can explain transactions, ACID properties and how indexes speed up lookups",
+    "Learners can seed realistic test data and verify data integrity"
+  ],
+  "assignments": [
+    "Retail Schema Design — design and defend a normalised schema for customers, orders, products and invoices, with an ER diagram",
+    "SQL Business Query Workbook — answer ten business questions about order data using joins, aggregates and CTEs",
+    "Integrity Build-Out — add constraints, views and indexes to the course schema and demonstrate a safe transaction"
+  ],
+  "final_assessment": "A practical exam in which learners design a small schema from a written business brief, then write and debug a set of SQL queries answering multi-table business questions under time constraints.",
+  "modules": [
+    {
+      "code": "E1-M01",
+      "title": "Relational Concepts and Database Design",
+      "hours": 7,
+      "description": "This module introduces what problems databases solve and how the relational model stores business facts. Learners map entities such as customers, orders, products and invoices onto tables, rows and keys, and learn how primary and foreign keys create structure. They then work through entity-relationship modelling, cardinality and normalisation intuition up to third normal form, finishing with a first complete schema design.",
+      "purpose": "To give learners a sound mental model of structured data before touching SQL syntax, so later query work rests on solid design foundations.",
+      "concepts_skills": [
+        "Tables, rows, columns and data types",
+        "Primary, foreign, natural, surrogate and composite keys",
+        "Entity-relationship modelling and cardinality",
+        "Normalisation to third normal form",
+        "Translating business rules into schema design",
+        "Anomalies caused by redundant data"
+      ],
+      "why_important": "Almost every enterprise system stores its data relationally; FDEs must read and reason about schemas long before they are allowed to change them.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Explain what problems databases solve compared with spreadsheets",
+        "Map a business scenario onto tables, rows and keys",
+        "Draw an entity-relationship diagram with correct cardinality",
+        "Normalise a redundant spreadsheet-style dataset to third normal form",
+        "Design and defend a first complete schema"
+      ],
+      "activities": [
+        "Analysing a flawed invoice spreadsheet as a class",
+        "Drawing an ER diagram for a retail store domain",
+        "Normalising a messy order sheet into linked tables",
+        "Presenting and defending a first schema design"
+      ],
+      "competencies": [
+        "Can describe the relational model in plain language",
+        "Can identify keys and relationships in an unfamiliar schema",
+        "Can produce a normalised design for a small business domain"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Tables, Rows and Keys: How a Relational Database Stores Facts",
+          "hours": 3.5,
+          "description": "This chapter grounds learners in the relational model using the familiar pain of spreadsheet-based order tracking. Learners examine how databases organise facts into tables with typed columns, and how keys identify rows and connect tables to one another. By the end they can read a small schema and explain what each key protects.",
+          "understanding": "Learners understand that a relational database stores one kind of fact per table, linked by keys, and that key discipline is what keeps the data trustworthy.",
+          "why_important": "Reading keys and relationships correctly is the precondition for every query, migration and integration task an FDE performs.",
+          "terms": ["table", "row", "primary key", "foreign key", "data type", "candidate key"],
+          "examples": [
+            "A customers table with surrogate primary keys",
+            "An orders table referencing customers by foreign key",
+            "A spreadsheet invoice sheet that repeats customer details on every row"
+          ],
+          "applications": [
+            "Reading an unfamiliar customer database schema on arrival at a deployment",
+            "Deciding which columns can safely identify records during data migration",
+            "Explaining table structure to non-technical stakeholders"
+          ],
+          "exercises": [
+            "Label the keys and relationships in a supplied order-management schema",
+            "Rewrite a repeated customer detail sheet as separate linked tables",
+            "Terminology quiz on tables, keys and data types"
+          ],
+          "prereq_concepts": "Basic familiarity with files, CSV structure and spreadsheet use.",
+          "outcomes": [
+            "Explain the relational model in plain language",
+            "Identify primary and foreign keys in a schema",
+            "Choose appropriate data types for business columns",
+            "Describe why duplicated data causes update anomalies"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Spreadsheets Break Down: The Problems Databases Solve",
+              "description": "Learners examine a shared order-tracking spreadsheet that has developed duplicated customer rows, conflicting totals and lost updates. The class identifies the failure modes of file-based data management, then maps each failure to the database feature that prevents it.",
+              "concepts": ["Data integrity", "Concurrent access", "Redundancy and anomalies"],
+              "topics": [
+                "Failure modes of spreadsheet data management",
+                "Duplication, update and deletion anomalies",
+                "Concurrency and lost updates",
+                "What a database management system provides"
+              ],
+              "terms": ["data integrity", "anomaly", "DBMS"],
+              "example": "The instructor demonstrates two editors opening the same invoice workbook simultaneously and silently overwriting each other's totals.",
+              "hands_on": "Learners audit a supplied invoice spreadsheet and list every integrity problem they can find in ten minutes.",
+              "objective": "Learners will be able to explain why file-based order tracking fails and which database features prevent each failure.",
+              "outcome": "Learners produce a written list of at least five concrete integrity problems in the sample spreadsheet.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Tables, Rows, Columns and SQL Data Types for Order Data",
+              "description": "Learners translate the audited spreadsheet into a first pair of tables, choosing column names and SQL data types for customer and order records. The lesson introduces INTEGER, TEXT, DECIMAL, DATE and BOOLEAN columns and the discipline of storing one fact per column.",
+              "concepts": ["Table structure", "SQL data types", "Column design"],
+              "topics": [
+                "Tables as collections of similar rows",
+                "Choosing INTEGER, TEXT, DECIMAL, DATE and BOOLEAN",
+                "Naming columns clearly and consistently",
+                "The one-fact-per-column rule"
+              ],
+              "terms": ["column", "row", "DECIMAL type"],
+              "example": "Demo of turning the invoice sheet into a typed customers table and orders table inside DB Browser for SQLite.",
+              "hands_on": "Learners write typed column definitions for a customers table and an orders table on paper before typing them.",
+              "objective": "Learners will be able to define typed columns for a business table and justify each type choice.",
+              "outcome": "Learners produce a typed table definition for orders with a correct type for every column.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Primary and Foreign Keys: Connecting Customers to Their Orders",
+              "description": "Learners add primary keys to their tables and a foreign key from orders to customers, then test what happens when the connection is violated. The lesson covers natural versus surrogate keys and composite keys, using realistic customer and order identifiers throughout.",
+              "concepts": ["Primary keys", "Foreign keys", "Surrogate versus natural keys"],
+              "topics": [
+                "How a primary key identifies a row",
+                "Foreign keys as references between tables",
+                "Natural, surrogate and composite key choices",
+                "What happens when a reference is broken"
+              ],
+              "terms": ["surrogate key", "natural key", "referential integrity"],
+              "example": "Demo of inserting an order that points at a non-existent customer and watching the database reject it.",
+              "hands_on": "Learners create customers and orders tables in SQLite with keys, then attempt three inserts that should fail.",
+              "objective": "Learners will be able to add primary and foreign keys to tables and explain what referential integrity prevents.",
+              "outcome": "Learners demonstrate a working pair of key-linked tables and two correctly rejected bad inserts.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "From Business Rules to ER Diagrams and Third Normal Form",
+          "hours": 3.5,
+          "description": "This chapter moves from single tables to whole domains. Learners translate written business rules into an entity-relationship diagram, decide cardinalities between customers, orders, products and invoices, and then apply normalisation reasoning to remove redundancy. The chapter closes with each learner designing and defending a first complete schema.",
+          "understanding": "Learners understand how to move methodically from a business narrative to a diagram and then to normalised tables that protect data quality.",
+          "why_important": "Schema design mistakes are expensive to fix after data arrives, so the first draft must be defensible.",
+          "terms": ["entity", "cardinality", "many-to-many", "normalisation", "third normal form", "junction table"],
+          "examples": [
+            "An ER diagram for a retail store with customers, orders, products and invoices",
+            "Normalising an invoice sheet that stores product names on each line",
+            "A many-to-many relationship between orders and products resolved with order lines"
+          ],
+          "applications": [
+            "Scoping the data landscape during customer discovery",
+            "Reviewing a proposed vendor schema before import",
+            "Designing a tracking database for a small pilot deployment"
+          ],
+          "exercises": [
+            "Draw an ER diagram from a one-page business brief",
+            "Normalise a supplied invoice sheet to third normal form",
+            "Peer review of first schema designs"
+          ],
+          "prereq_concepts": "Tables, rows, primary and foreign keys from Chapter 1.",
+          "outcomes": [
+            "Draw an ER diagram with correct cardinality",
+            "Resolve many-to-many relationships with junction tables",
+            "Normalise redundant data to third normal form",
+            "Present and defend a schema design decision"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "One-to-One, One-to-Many, Many-to-Many: Cardinality in the Order Domain",
+              "description": "Learners classify the relationships in a retail narrative: a customer places many orders, an order contains many products, an invoice belongs to one order. They learn to read and write crow's-foot notation and to spot many-to-many situations that need junction tables.",
+              "concepts": ["Relationship cardinality", "Crow's-foot notation", "Junction tables"],
+              "topics": [
+                "One-to-one, one-to-many and many-to-many relationships",
+                "Reading crow's-foot notation",
+                "Spotting hidden many-to-many cases",
+                "Why junction tables exist"
+              ],
+              "terms": ["cardinality", "crow's-foot notation", "junction table"],
+              "example": "Demo mapping the sentence customers buy many products many times onto an orders-plus-order-lines diagram.",
+              "hands_on": "Learners sort ten printed relationship cards into one-to-one, one-to-many and many-to-many piles, then justify two of each.",
+              "objective": "Learners will be able to classify a business relationship and state which table structure implements it.",
+              "outcome": "Learners correctly classify at least nine of ten sample relationships and identify the needed junction tables.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Drawing an ER Diagram for Customers, Orders and Products",
+              "description": "Learners build a complete entity-relationship diagram for a small retail business, marking primary keys, foreign keys and cardinality on every relationship. The lesson emphasises naming conventions and the discipline of showing every attribute before any table is created.",
+              "concepts": ["Entity-relationship modelling", "Attributes and keys on diagrams", "Naming conventions"],
+              "topics": [
+                "Entities, attributes and relationships on one canvas",
+                "Naming entities and columns consistently",
+                "Annotating keys and cardinality",
+                "Walking a stakeholder through the diagram"
+              ],
+              "terms": ["entity", "attribute", "relationship"],
+              "example": "Demo of drawing the full customers-orders-products-invoices diagram in draw.io, narrating each decision.",
+              "hands_on": "Learners draw the complete retail ER diagram in draw.io from a one-page written business brief.",
+              "objective": "Learners will be able to draw a complete ER diagram from a written business brief with keys and cardinalities marked.",
+              "outcome": "Each learner produces an ER diagram covering at least five related entities with keys marked.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Normalising a Messy Invoice Sheet into Third Normal Form",
+              "description": "Working from an invoice export that repeats customer and product details on every line, learners apply first, second and third normal form rules step by step. They finish with linked tables and a short explanation of which anomaly each step removes.",
+              "concepts": ["Normal forms", "Update anomalies", "Functional dependency intuition"],
+              "topics": [
+                "Why repeated groups break first normal form",
+                "Partial dependency problems in second normal form",
+                "Transitive dependency problems in third normal form",
+                "When to stop normalising"
+              ],
+              "terms": ["first normal form", "transitive dependency", "update anomaly"],
+              "example": "Demo of splitting one wide invoice sheet into customers, invoices and invoice lines in three passes.",
+              "hands_on": "Learners normalise a supplied invoice export into third normal form tables and label each anomaly removed.",
+              "objective": "Learners will be able to normalise a redundant spreadsheet-style table into third normal form.",
+              "outcome": "Learners hand in a normalised table set with a one-line justification for each split.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E1-M02",
+      "title": "SQL Querying Fundamentals: SELECT, Filtering and Aggregation",
+      "hours": 8,
+      "description": "This module is the learner's first sustained SQL practice. Starting from a seeded database of customers, orders and invoices, learners write single-table SELECT queries, filter with operators and pattern matching, sort and limit results, then progress to aggregate functions and grouped reports with GROUP BY and HAVING. Careful attention is given to NULL semantics, which silently break naive business queries. Every exercise uses realistic business questions drawn from order data.",
+      "purpose": "To make learners fluent and confident writing everyday single-table queries and aggregations before joins are introduced.",
+      "concepts_skills": [
+        "SELECT, column aliases and expressions",
+        "WHERE with comparison, logical, range and pattern operators",
+        "ORDER BY, LIMIT and paging",
+        "Aggregate functions",
+        "GROUP BY and HAVING",
+        "NULL handling with IS NULL and COALESCE"
+      ],
+      "why_important": "Most questions an FDE is asked in a first customer meeting are answered by exactly these query shapes.",
+      "prerequisites": "Learners must have completed E1-M01.",
+      "objectives": [
+        "Write SELECT queries with chosen columns and aliases",
+        "Filter rows with comparison, logical, range and pattern operators",
+        "Sort and limit results for reports",
+        "Aggregate data with COUNT, SUM, AVG, MIN and MAX",
+        "Build grouped reports with GROUP BY and HAVING",
+        "Handle NULLs correctly in filters and output"
+      ],
+      "activities": [
+        "Guided query drills against a seeded order database",
+        "Translating business email requests into SQL",
+        "Building a monthly sales summary report",
+        "A NULL-hunting exercise on customer records"
+      ],
+      "competencies": [
+        "Can translate a plain-English business question into a correct single-table query",
+        "Can produce grouped aggregate reports",
+        "Can predict which rows a NULL-aware filter will return"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Writing Your First SELECT Queries Against Real Order Tables",
+          "hours": 4.0,
+          "description": "Learners connect to a seeded SQLite database of customers, orders and invoices and begin querying. The chapter covers the anatomy of SELECT, computed columns and aliases, then layers on WHERE filtering with comparison, logical, range and pattern operators. It closes with ORDER BY and LIMIT for producing tidy report output.",
+          "understanding": "Learners understand how a query moves from table to filtered, sorted result and can predict what a written query returns before running it.",
+          "why_important": "Reading and writing basic queries quickly is the most-used practical skill in data work at customer sites.",
+          "terms": ["SELECT statement", "WHERE clause", "LIKE pattern", "ORDER BY", "LIMIT", "expression"],
+          "examples": [
+            "Selecting and renaming columns from the customers table",
+            "Filtering orders by value and date range",
+            "Listing the five most recent invoices"
+          ],
+          "applications": [
+            "Answering an account manager's question about a customer's orders",
+            "Checking whether a data import produced the expected rows",
+            "Producing a quick shortlist for a report"
+          ],
+          "exercises": [
+            "A fifteen-query drill set on the seeded database",
+            "Translate five email requests into SQL",
+            "A spot-the-error quiz on broken WHERE clauses"
+          ],
+          "prereq_concepts": "Familiarity with tables, rows and columns from E1-M01.",
+          "outcomes": [
+            "Write SELECT queries with explicit column lists and aliases",
+            "Filter with AND, OR, NOT, BETWEEN, IN and LIKE",
+            "Sort results on one or more columns",
+            "Limit output to a fixed number of rows"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Anatomy of SELECT: Column Lists, Aliases and FROM",
+              "description": "Learners run their first queries against the customers and orders tables, selecting specific columns, renaming them with aliases and computing simple expressions such as order totals with tax added. They practise reading query text from top to bottom before executing it.",
+              "concepts": ["SELECT and FROM", "Column aliases", "Computed expressions"],
+              "topics": [
+                "Selecting all columns versus named columns",
+                "AS aliases for readable output",
+                "Arithmetic expressions on numeric columns",
+                "Literals and NULL in select lists"
+              ],
+              "terms": ["alias", "expression", "result set"],
+              "example": "Demo query selecting customer name, city and a computed total_with_tax column from the orders table.",
+              "hands_on": "Learners write five queries that produce named business columns such as invoice_value and order_month.",
+              "objective": "Learners will be able to write SELECT queries with named columns, aliases and computed values.",
+              "outcome": "Learners run five queries that produce correctly aliased business output columns.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Filtering Rows with WHERE: Comparisons, AND, OR and NOT",
+              "description": "Learners narrow results to the rows that matter using comparison operators and boolean logic. The lesson stresses bracketing OR conditions, comparing dates and text safely, and why equality never matches NULL. Examples filter orders by value, status and customer.",
+              "concepts": ["Comparison operators", "Boolean logic in SQL", "Operator precedence"],
+              "topics": [
+                "Equality, inequality and range comparisons",
+                "Combining conditions with AND, OR and NOT",
+                "Bracketing compound conditions",
+                "Comparing dates and text values"
+              ],
+              "terms": ["comparison operator", "predicate", "operator precedence"],
+              "example": "Demo filtering to cancelled orders over 500 in the last quarter using a bracketed OR across two statuses.",
+              "hands_on": "Learners write ten WHERE clauses, including two that must bracket OR inside AND correctly.",
+              "objective": "Learners will be able to write WHERE clauses that combine comparison operators with correct boolean logic.",
+              "outcome": "Learners produce correctly filtered result sets for ten specified business conditions.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Sorting and Limiting: ORDER BY and Top-N Invoices",
+              "description": "Learners control result order with single and multi-column sorts, ascending and descending, and then limit output for Top-N reports. The lesson closes with classic questions such as the five largest invoices and the ten most recent orders per status.",
+              "concepts": ["ORDER BY", "Ascending and descending sorts", "LIMIT for Top-N results"],
+              "topics": [
+                "Sorting on one and multiple columns",
+                "Secondary sort keys",
+                "DESC for largest-first reports",
+                "LIMIT and OFFSET for paging"
+              ],
+              "terms": ["sort key", "DESC", "OFFSET"],
+              "example": "Demo producing the five largest invoices per customer with a two-column sort on customer and value.",
+              "hands_on": "Learners build a Top-Ten board of customers by order count and by total order value.",
+              "objective": "Learners will be able to sort query output on multiple keys and limit it to produce Top-N business reports.",
+              "outcome": "Learners deliver two Top-N report queries that sort correctly on multiple columns.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Aggregating Business Data with GROUP BY, HAVING and NULL Logic",
+          "hours": 4.0,
+          "description": "This chapter turns row-level querying into business reporting. Learners aggregate orders and invoices with COUNT, SUM, AVG, MIN and MAX, group results by customer, category and month, and filter groups with HAVING. A dedicated lesson on NULL semantics shows why customers with missing regions quietly disappear from reports, and how to fix it.",
+          "understanding": "Learners understand how aggregates collapse rows into groups and how NULL values change the meaning of filters and counts.",
+          "why_important": "Management reporting questions are aggregation questions, and getting NULL logic wrong produces confidently wrong numbers.",
+          "terms": ["aggregate function", "GROUP BY", "HAVING", "NULL", "COALESCE", "three-valued logic"],
+          "examples": [
+            "Total revenue per customer for the current year",
+            "Average order value by product category",
+            "Customers with more than ten orders in a month"
+          ],
+          "applications": [
+            "Monthly revenue reporting for a business review",
+            "Finding customers with incomplete records before a mailing",
+            "Checking data quality by counting empty fields"
+          ],
+          "exercises": [
+            "Build five grouped reports from business questions",
+            "A predict-the-output quiz on NULL comparisons",
+            "Fix a report that silently drops NULL rows"
+          ],
+          "prereq_concepts": "Confidence with SELECT, WHERE and ORDER BY from Chapter 3.",
+          "outcomes": [
+            "Aggregate data with the five core functions",
+            "Group rows and filter groups correctly",
+            "Predict and test NULL behaviour in filters and counts",
+            "Assemble a multi-step monthly summary report"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Counting and Summing Revenue: COUNT, SUM, AVG, MIN and MAX",
+              "description": "Learners collapse thousands of order rows into single business figures using the five core aggregate functions. The lesson contrasts COUNT(*) with COUNT(column), which silently excludes NULLs, and shows aggregates mixed with expressions such as average order value.",
+              "concepts": ["Aggregate functions", "COUNT variants", "Aggregates over expressions"],
+              "topics": [
+                "COUNT, SUM, AVG, MIN and MAX in practice",
+                "COUNT(*) versus COUNT(column) with NULLs",
+                "Averaging computed expressions",
+                "When aggregates return a single row"
+              ],
+              "terms": ["aggregate function", "COUNT", "NULL exclusion"],
+              "example": "Demo computing total invoice revenue, average order value and earliest order date in three queries.",
+              "hands_on": "Learners answer eight numeric questions about the order database using single aggregate queries.",
+              "objective": "Learners will be able to compute business figures with the five core aggregate functions.",
+              "outcome": "Learners produce correct figures for eight supplied business questions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Grouping Sales by Category: GROUP BY and HAVING Filters",
+              "description": "Learners split rows into groups and compute per-group figures such as revenue by customer and order count by status. The lesson then filters groups with HAVING, contrasting it clearly with WHERE, and builds reports that group on computed month expressions.",
+              "concepts": ["GROUP BY", "HAVING versus WHERE", "Grouping on expressions"],
+              "topics": [
+                "Grouping by one and several columns",
+                "Filtering groups with HAVING",
+                "WHERE versus HAVING order of operations",
+                "Grouping by computed month or year"
+              ],
+              "terms": ["GROUP BY", "HAVING", "grouping column"],
+              "example": "Demo of monthly revenue by product category with a HAVING filter keeping only categories above a sales threshold.",
+              "hands_on": "Learners build a grouped revenue report by customer and month, then filter it to active customers only.",
+              "objective": "Learners will be able to build grouped reports and filter groups with HAVING.",
+              "outcome": "Learners deliver a grouped monthly revenue report with a working HAVING filter.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Handling NULLs in Customer Records: IS NULL, COALESCE and Three-Valued Logic",
+              "description": "Learners investigate a customer table where missing emails, phone numbers and regions break naive queries. They learn three-valued logic, IS NULL and IS NOT NULL tests, and COALESCE for fallback values, then repair a report that silently drops customers without regions.",
+              "concepts": ["Three-valued logic", "IS NULL tests", "COALESCE defaults"],
+              "topics": [
+                "What NULL means and does not mean",
+                "NULL in comparisons and boolean logic",
+                "IS NULL and IS NOT NULL",
+                "COALESCE for fallback values",
+                "NOT IN traps with NULLs"
+              ],
+              "terms": ["three-valued logic", "COALESCE", "IS NULL"],
+              "example": "Demo showing customers without a region vanishing from a grouped report until COALESCE assigns them an Unspecified group.",
+              "hands_on": "Learners repair a supplied broken regional report so that every customer appears exactly once.",
+              "objective": "Learners will be able to write NULL-safe filters and present fallback values with COALESCE.",
+              "outcome": "Learners fix the regional report so it accounts for every customer row in the table.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E1-M03",
+      "title": "Joins, Subqueries, CTEs and Multi-Table Questions",
+      "hours": 8,
+      "description": "Real business questions span tables, and this module teaches the techniques that answer them. Learners practise inner and outer joins between customers, orders and invoices, combine result sets with set operations, and break complex questions into subqueries and common table expressions. The module closes with window function basics for ranking and running totals. All work uses a multi-table order-processing database.",
+      "purpose": "To equip learners to answer realistic cross-table business questions accurately rather than guessing at query shapes.",
+      "concepts_skills": [
+        "Inner, left, right and full joins",
+        "Joining three or more tables",
+        "UNION, INTERSECT and EXCEPT",
+        "Scalar, list and correlated subqueries",
+        "Common table expressions",
+        "Window functions for ranking and running totals"
+      ],
+      "why_important": "Customer data is always spread across tables, and joins and CTEs are how an FDE reassembles the business picture.",
+      "prerequisites": "Learners must have completed E1-M02.",
+      "objectives": [
+        "Join two and three tables with inner and outer joins",
+        "Choose the correct join type for a stated question",
+        "Combine result sets with set operations",
+        "Nest subqueries and use correlated subqueries deliberately",
+        "Structure multi-step questions as common table expressions",
+        "Rank rows and compute running totals with window functions"
+      ],
+      "activities": [
+        "Join drills across customers, orders, invoices and products",
+        "Set-operation exercises on overlapping customer lists",
+        "Refactoring a nested subquery into a readable CTE",
+        "A revenue ranking lab with window functions"
+      ],
+      "competencies": [
+        "Can pick the right join for the question asked",
+        "Can break a complex question into named CTE steps",
+        "Can verify join output row counts by hand"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Joining Tables: Inner, Outer and Combined Result Sets",
+          "hours": 4.0,
+          "description": "Learners connect customers to their orders and invoices with inner and outer joins, learning to predict exactly which rows survive each join type. A dedicated lesson on set operations combines and compares customer lists from two systems. The chapter stresses a question-first method: decide what must appear in the result, then choose the join.",
+          "understanding": "Learners understand which rows each join type keeps and drops, and can verify their choice against expected row counts.",
+          "why_important": "Wrong join choices silently drop or multiply rows, and both errors end up in front of customers.",
+          "terms": ["inner join", "left join", "right join", "full outer join", "cross join", "UNION"],
+          "examples": [
+            "Listing every order with its customer name",
+            "Finding customers who have never placed an order",
+            "Combining customer lists from two regional systems"
+          ],
+          "applications": [
+            "Reconciling invoice records against order records",
+            "Building a customer 360 view for a demo",
+            "Merging duplicate customer lists from two legacy systems"
+          ],
+          "exercises": [
+            "Predict the row count of each join before running it",
+            "Write left-join queries that find incomplete data",
+            "Deduplicate a merged customer list with set operations"
+          ],
+          "prereq_concepts": "Single-table SELECT and WHERE skills from E1-M02.",
+          "outcomes": [
+            "Write inner and outer joins across two or three tables",
+            "Predict which rows each join type returns",
+            "Use UNION, INTERSECT and EXCEPT on matching column sets",
+            "Verify join results against expected row counts"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Inner Joins: Listing Orders with Customer Names",
+              "description": "Learners write their first inner joins, combining orders with customers so each order line shows a readable customer name. The lesson covers join syntax, table aliases and joining on keys, then extends to three-table joins through invoices.",
+              "concepts": ["Inner join", "Join conditions", "Table aliases"],
+              "topics": [
+                "INNER JOIN syntax and ON conditions",
+                "Aliasing tables in multi-table queries",
+                "Joining three tables in a chain",
+                "Reading a joined result set critically"
+              ],
+              "terms": ["join condition", "table alias", "three-table join"],
+              "example": "Demo query listing the fifty most recent orders with customer name, city and invoice total in one output.",
+              "hands_on": "Learners write five inner joins, including one that chains customers, orders and order lines.",
+              "objective": "Learners will be able to write inner joins that combine two and three related tables.",
+              "outcome": "Learners produce a correct three-table joined report of orders with product details.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Left Joins: Finding Customers Who Never Ordered",
+              "description": "Learners use left joins to keep every customer even when some have no orders, then filter with IS NULL to isolate customers who never bought. The lesson explains why an inner join cannot answer this question and how a misplaced condition silently turns an outer join back into an inner one.",
+              "concepts": ["Left join", "IS NULL after outer joins", "Outer join pitfalls"],
+              "topics": [
+                "LEFT JOIN keeping unmatched rows",
+                "Filtering on NULL to find missing matches",
+                "Placing conditions in WHERE versus ON",
+                "Right joins and when to flip them"
+              ],
+              "terms": ["outer join", "anti-join", "NULL match"],
+              "example": "Demo of listing all customers with their order counts, including those with zero orders.",
+              "hands_on": "Learners build a customer engagement report showing every customer, order count and total spend, zeros included.",
+              "objective": "Learners will be able to use left joins to keep unmatched rows and find records with no match.",
+              "outcome": "Learners deliver a zero-inclusive customer report that an inner join would have truncated.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Full, Right and Cross Joins: Picking the Right Join Type",
+              "description": "Learners complete the join toolkit with right joins, full outer joins and a cautionary look at cross joins. Each type is tied to a concrete business question, such as reconciling invoices against orders in both directions, and learners practise justifying their choice in writing.",
+              "concepts": ["Full outer join", "Right join", "Cross join risks"],
+              "topics": [
+                "When a right join is the clearer choice",
+                "Full outer joins for two-way reconciliation",
+                "Cross joins and accidental row multiplication",
+                "Writing a one-line join justification"
+              ],
+              "terms": ["full outer join", "cross join", "row multiplication"],
+              "example": "Demo reconciling the invoices table against orders in both directions to find mismatches on either side.",
+              "hands_on": "Learners run a reconciliation query and label every unmatched row as missing order or missing invoice.",
+              "objective": "Learners will be able to choose and justify the correct join type for a stated business question.",
+              "outcome": "Learners complete a two-way reconciliation whose unmatched rows they can explain row by row.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "UNION, INTERSECT and EXCEPT: Combining Customer Lists",
+              "description": "Learners stack and compare result sets with the three set operations, using customer lists exported from two regional systems. The lesson covers matching column counts and types, UNION versus UNION ALL, and EXCEPT as a difference check between an old and a new system.",
+              "concepts": ["Set operations", "UNION versus UNION ALL", "EXCEPT difference checks"],
+              "topics": [
+                "UNION and UNION ALL for stacking results",
+                "INTERSECT for shared records",
+                "EXCEPT for missing records",
+                "Verifying a migration with set operations"
+              ],
+              "terms": ["UNION ALL", "INTERSECT", "EXCEPT"],
+              "example": "Demo comparing a legacy customer list against the new system's list to prove no customer was lost.",
+              "hands_on": "Learners verify a simulated migration by proving both EXCEPT directions return zero rows.",
+              "objective": "Learners will be able to combine and compare result sets with set operations.",
+              "outcome": "Learners produce a migration verification sheet using all three set operations.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Subqueries, CTEs and Window Functions for Business Questions",
+          "hours": 4.0,
+          "description": "This chapter tackles questions that need one query inside another, or several logical steps. Learners write scalar and correlated subqueries, refactor them into readable common table expressions, and finish with window functions that rank customers and accumulate running totals. The chapter motto is clarity: if a query cannot be explained step by step, it is not finished.",
+          "understanding": "Learners understand how to decompose a hard business question into named steps and let the database do the composition.",
+          "why_important": "Real analytical questions arrive as paragraphs, not single clauses, and decomposition is the professional way to answer them.",
+          "terms": ["scalar subquery", "correlated subquery", "common table expression", "window function", "partition", "running total"],
+          "examples": [
+            "Orders above the average order value",
+            "Customers whose latest order is older than a year",
+            "A three-step CTE producing a churn-risk list"
+          ],
+          "applications": [
+            "Producing a top-customers leaderboard",
+            "Computing month-over-month revenue growth",
+            "Building a deduplicated master customer list"
+          ],
+          "exercises": [
+            "Rewrite five nested subqueries as CTEs",
+            "Rank customers by revenue and by recency",
+            "Compute a running revenue total by month"
+          ],
+          "prereq_concepts": "Joins and NULL handling from Chapter 5.",
+          "outcomes": [
+            "Write scalar, list and correlated subqueries",
+            "Refactor nested queries into named CTE steps",
+            "Rank and partition rows with window functions",
+            "Compute running totals over ordered rows"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Scalar and Correlated Subqueries: Finding Orders Above Average",
+              "description": "Learners embed one query inside another, using a scalar subquery to find orders above the average order value and a list subquery to restrict results to a set of customer identifiers. Correlated subqueries are introduced to check each customer's most recent order date.",
+              "concepts": ["Scalar subqueries", "List subqueries with IN", "Correlated subqueries"],
+              "topics": [
+                "Subqueries in WHERE and SELECT",
+                "IN with a list subquery",
+                "Correlated evaluation row by row",
+                "When a subquery is clearer than a join"
+              ],
+              "terms": ["scalar subquery", "correlated subquery", "nested query"],
+              "example": "Demo finding orders above the overall average value, then only for customers in a target industry list.",
+              "hands_on": "Learners answer three business questions, each of which requires a subquery rather than a single flat query.",
+              "objective": "Learners will be able to write scalar, list and correlated subqueries to answer layered questions.",
+              "outcome": "Learners submit three working queries that each embed a subquery correctly.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Common Table Expressions: Breaking a Hard Question into Steps",
+              "description": "Learners refactor long nested subqueries into named, chained common table expressions. Using a realistic churn question, they build monthly revenue, flag declining customers and join the steps together, experiencing how CTEs make queries readable, reviewable and safe to change.",
+              "concepts": ["Common table expressions", "Chained CTE steps", "Readable query design"],
+              "topics": [
+                "WITH syntax and naming steps",
+                "Chaining CTE outputs into later CTEs",
+                "Refactoring nested subqueries into CTEs",
+                "Testing each CTE step in isolation"
+              ],
+              "terms": ["common table expression", "WITH clause", "stepwise query"],
+              "example": "Demo rebuilding a five-line nested churn query as three named CTE steps that read like a story.",
+              "hands_on": "Learners refactor two supplied nested queries into CTE chains and test each step separately.",
+              "objective": "Learners will be able to structure a multi-step business question as named common table expressions.",
+              "outcome": "Learners hand in a query pack where every query is a readable CTE chain.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Window Function Basics: Ranking Customers by Revenue",
+              "description": "Learners meet window functions that add ranking and running totals without collapsing rows. The lesson covers ROW_NUMBER, RANK and a running SUM over a partition, producing outputs such as a ranked customer leaderboard and a cumulative monthly revenue curve.",
+              "concepts": ["Window functions", "PARTITION BY", "Running totals"],
+              "topics": [
+                "ROW_NUMBER, RANK and DENSE_RANK differences",
+                "PARTITION BY for per-customer rankings",
+                "Window ORDER BY for running totals",
+                "Where window functions cannot be used"
+              ],
+              "terms": ["window function", "PARTITION BY", "running total"],
+              "example": "Demo producing a customer leaderboard with per-industry rank plus a running revenue column by month.",
+              "hands_on": "Learners build a leaderboard report ranking customers by revenue within each industry.",
+              "objective": "Learners will be able to add ranking and running-total window functions to grouped business reports.",
+              "outcome": "Learners produce a leaderboard query with correct per-industry rankings and a cumulative revenue column.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E1-M04",
+      "title": "Data Definition, Integrity, Transactions and Indexes",
+      "hours": 7,
+      "description": "This module moves from querying data to defining and protecting it. Learners create and alter tables with constraints, build views, and grant basic privileges. They then study transactions and ACID properties through a realistic invoice-posting scenario, learn what indexes are and how B-Tree lookups work, and finish by seeding a realistic dataset and measuring the difference an index makes.",
+      "purpose": "To ensure learners can create sound structures and keep data safe and fast, which is what separates a query writer from a database engineer.",
+      "concepts_skills": [
+        "CREATE, ALTER and DROP statements",
+        "NOT NULL, UNIQUE, CHECK and foreign key constraints",
+        "Views for saved queries",
+        "Users and privileges basics",
+        "Transactions and ACID properties",
+        "B-Tree index intuition and cost"
+      ],
+      "why_important": "On deployments, FDEs are often the nearest engineer to the database, and structural mistakes and unsafe changes land on them.",
+      "prerequisites": "Learners must have completed E1-M03.",
+      "objectives": [
+        "Create and modify tables with DDL statements",
+        "Choose and justify constraints for business rules",
+        "Create views that encapsulate common queries",
+        "Group statements into safe transactions",
+        "Explain ACID properties with an invoice example",
+        "Create an index and measure its effect on query speed"
+      ],
+      "activities": [
+        "Building the course schema from a written brief",
+        "A constraint design workshop on business rules",
+        "A transaction failure demonstrated live",
+        "An indexed versus unindexed lookup timing lab"
+      ],
+      "competencies": [
+        "Can write DDL that implements stated business rules",
+        "Can wrap multi-statement changes in a transaction",
+        "Can explain when an index helps and when it costs"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Creating and Changing Tables: DDL, Constraints and Views",
+          "hours": 3.5,
+          "description": "Learners take charge of structure: creating the order tables from a written brief, altering them safely, and dropping objects deliberately. Constraints translate business rules into enforced guarantees, and views save shared queries for reuse. The chapter emphasises that schema changes are code and deserve the same care.",
+          "understanding": "Learners understand how DDL, constraints and views turn business rules into database guarantees.",
+          "why_important": "Every application an FDE ships needs tables that enforce the rules the business actually has.",
+          "terms": ["DDL", "constraint", "CHECK constraint", "view", "privilege", "DEFAULT value"],
+          "examples": [
+            "Creating the customers and orders tables with full constraints",
+            "Adding a CHECK that order totals cannot be negative",
+            "A monthly revenue view reused by the whole team"
+          ],
+          "applications": [
+            "Setting up a fresh tracking database for a pilot",
+            "Adding a column to an evolving application schema",
+            "Publishing a safe view for analysts"
+          ],
+          "exercises": [
+            "Build a schema from a written business-rules brief",
+            "Add five constraints to an unconstrained legacy table",
+            "Create and query two views"
+          ],
+          "prereq_concepts": "Querying skills and schema understanding from E1-M01 to E1-M03.",
+          "outcomes": [
+            "Write CREATE TABLE statements with constraints",
+            "Alter tables to add columns and constraints safely",
+            "Create views that wrap useful queries",
+            "Grant and revoke basic privileges"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "CREATE, ALTER and DROP: Building the Order Tables in SQL",
+              "description": "Learners write the DDL that creates the customers, orders, products and invoices tables from a written brief, then alter them to add and change columns. DROP is demonstrated with a clear warning about its finality and the safety of working on backups.",
+              "concepts": ["CREATE TABLE", "ALTER TABLE", "DROP statements"],
+              "topics": [
+                "CREATE TABLE with keys and types",
+                "Adding and modifying columns with ALTER",
+                "Dropping tables and the irreversibility warning",
+                "Reading DDL as documentation"
+              ],
+              "terms": ["CREATE TABLE", "ALTER TABLE", "DROP TABLE"],
+              "example": "Demo of scripting the full order schema in a single file, then adding a loyalty_tier column with ALTER.",
+              "hands_on": "Learners write a schema file that builds the four order tables and evolves it with two ALTER statements.",
+              "objective": "Learners will be able to create, alter and drop tables using SQL DDL statements.",
+              "outcome": "Learners hand in a runnable schema script that builds and evolves the order tables.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Constraints That Protect Data: NOT NULL, UNIQUE, CHECK and Foreign Keys",
+              "description": "Learners turn written business rules into enforced constraints, deciding which columns must be NOT NULL, which are UNIQUE, and which value ranges are valid. They test each constraint by attempting violations, watching the database reject bad invoices and duplicated emails exactly as designed.",
+              "concepts": ["NOT NULL and UNIQUE", "CHECK constraints", "Foreign key enforcement"],
+              "topics": [
+                "Mapping business rules to constraint types",
+                "CHECK for value ranges and formats",
+                "UNIQUE on emails and codes",
+                "Testing constraints with deliberate violations"
+              ],
+              "terms": ["NOT NULL", "UNIQUE constraint", "CHECK constraint"],
+              "example": "Demo adding a CHECK that invoice totals are non-negative and attempting to insert a negative refund row.",
+              "hands_on": "Learners attach five constraints to the course schema and write a violation test for each.",
+              "objective": "Learners will be able to translate business rules into NOT NULL, UNIQUE, CHECK and foreign key constraints.",
+              "outcome": "Learners demonstrate all five constraints rejecting their designated bad inserts.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Views and Basic Privileges: Saving Queries and Granting Access",
+              "description": "Learners wrap their best reporting queries into views that others can query like tables, and then meet users and privileges at a basic level. The lesson covers CREATE VIEW, granting SELECT to a reporting user, and why analysts receive views rather than raw tables.",
+              "concepts": ["CREATE VIEW", "Users and roles", "Granting SELECT"],
+              "topics": [
+                "Encapsulating a monthly revenue query as a view",
+                "Creating a user for the reporting team",
+                "GRANT and REVOKE of SELECT",
+                "Why views limit exposure"
+              ],
+              "terms": ["view", "GRANT", "privilege"],
+              "example": "Demo creating a monthly_revenue view and granting a new analyst user permission to read only that view.",
+              "hands_on": "Learners create two views over the order schema and grant a reporting user access to them only.",
+              "objective": "Learners will be able to create views and grant limited query access to other users.",
+              "outcome": "Learners show a working view and a test login that can read it but not the base tables.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Transactions, ACID and Indexes That Speed Up Queries",
+          "hours": 3.5,
+          "description": "The course closes with safety and speed. Learners group multi-statement changes into transactions and see ACID properties demonstrated through a partially posted invoice. They study B-Tree indexes as sorted structures that make lookups fast, then seed a large test dataset and time the same query with and without an index.",
+          "understanding": "Learners understand how transactions keep multi-step changes all-or-nothing and how indexes trade write work for read speed.",
+          "why_important": "Corrupted invoices and unusably slow queries are the two failure modes customers notice first.",
+          "terms": ["transaction", "ACID", "COMMIT", "ROLLBACK", "B-Tree index", "query plan"],
+          "examples": [
+            "Posting an invoice header and its lines atomically",
+            "A failed posting rolled back cleanly",
+            "Timing an order lookup before and after indexing"
+          ],
+          "applications": [
+            "Safe bulk updates during a deployment window",
+            "Deciding which columns to index on a customer schema",
+            "Explaining a slow query to a stakeholder"
+          ],
+          "exercises": [
+            "Break and repair a transaction deliberately",
+            "Choose indexes for five supplied slow queries",
+            "Seed and time a fifty-thousand-row lookup test"
+          ],
+          "prereq_concepts": "DDL and constraint skills from Chapter 7.",
+          "outcomes": [
+            "Wrap related statements in a transaction",
+            "Explain all four ACID properties with examples",
+            "Create an index and predict who benefits",
+            "Measure and report the speed-up from an index"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Transactions and ACID: Posting an Invoice and Its Lines Together",
+              "description": "Learners post an invoice header and its line items as one atomic transaction, then deliberately break the sequence to watch ROLLBACK restore the database. The four ACID properties are defined and demonstrated on the order database, turning abstract guarantees into observed behaviour.",
+              "concepts": ["Transactions", "COMMIT and ROLLBACK", "ACID properties"],
+              "topics": [
+                "BEGIN, COMMIT and ROLLBACK flow",
+                "Atomicity through a failed invoice post",
+                "Consistency with constraints",
+                "Isolation and durability at concept level"
+              ],
+              "terms": ["COMMIT", "ROLLBACK", "atomicity"],
+              "example": "Demo of posting an invoice with a deliberately invalid line, then rolling back and proving the header is gone too.",
+              "hands_on": "Learners script a ten-statement invoice posting inside a transaction and test it with an injected failure.",
+              "objective": "Learners will be able to group statements into transactions and explain each ACID property in their own words.",
+              "outcome": "Learners demonstrate a rolled-back posting that leaves zero partial rows in the database.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "What an Index Is: B-Tree Intuition and Fast Order Lookups",
+              "description": "Learners build a physical intuition for B-Tree indexes as sorted lookup structures, comparing a phone book search to a full drawer rummage. The lesson covers single and multi-column indexes, what makes an index usable, and the write-time cost that indexes charge for their speed.",
+              "concepts": ["B-Tree structure", "Index columns", "Index cost model"],
+              "topics": [
+                "How a sorted structure finds rows quickly",
+                "Single-column and composite indexes",
+                "Which queries can use an index",
+                "Write-time and storage costs of indexes"
+              ],
+              "terms": ["B-Tree index", "composite index", "full table scan"],
+              "example": "Demo drawing the first two levels of a B-Tree over customer identifiers and tracing one lookup path on the whiteboard.",
+              "hands_on": "Learners sketch index structures for three supplied query patterns and predict which the index serves.",
+              "objective": "Learners will be able to explain how a B-Tree index speeds lookups and what it costs.",
+              "outcome": "Learners produce sketches and predictions that match observed query timings in the next lesson.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Seeding Test Data and Comparing Indexed and Unindexed Lookups",
+              "description": "Learners generate and load a fifty-thousand-row order dataset, time a filter query against it, create the right index and time it again. They record both figures in a short write-up, connecting the previous lesson's predictions to measured reality and documenting the change for a reviewer.",
+              "concepts": ["Test data generation", "Timing queries", "Documenting performance changes"],
+              "topics": [
+                "Generating synthetic orders with a script",
+                "Timing queries with the database clock",
+                "Creating an index and re-timing",
+                "Writing a one-page performance note"
+              ],
+              "terms": ["seed data", "query timing", "performance note"],
+              "example": "Demo of the same customer-lookup query dropping from over a second to milliseconds after a single-column index.",
+              "hands_on": "Learners seed, time, index and re-time two queries, then write the performance note for a reviewer.",
+              "objective": "Learners will be able to seed realistic test data and measure the effect of an index on query time.",
+              "outcome": "Learners submit a timing table showing measured before-and-after figures with commentary.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

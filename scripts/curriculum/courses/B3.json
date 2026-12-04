@@ -1,0 +1,754 @@
+{
+  "code": "B3",
+  "school": "B",
+  "title": "Data Formats, Files and the Enterprise Software Ecosystem",
+  "hours": 20,
+  "tag": "core",
+  "description": "Every system an FDE touches exchanges data in files, and every customer runs an ecosystem of enterprise software. This course opens with how files work — filesystems, paths, text versus binary, and how UTF-8 encodes the world's writing. Learners then master the four exchange formats they will meet constantly — CSV, JSON, XML and YAML — including validation and the schema idea. The course closes with a working map of enterprise software: CRM, ERP and BI systems, the SaaS landscape, licensing models and where FDE solutions plug in.",
+  "studies": [
+    "Filesystems, folders, paths and file organisation across operating systems",
+    "Text versus binary files and how hex viewers reveal the difference",
+    "Character encodings from ASCII to Unicode and UTF-8",
+    "CSV structure, quoting rules and common import failures",
+    "JSON documents, nesting and validation",
+    "XML and YAML awareness for configuration and enterprise data",
+    "Enterprise software categories: CRM, ERP, HR, BI and data platforms",
+    "Open source and proprietary licensing and the SaaS landscape"
+  ],
+  "why_fde": "FDEs live at the seams between systems, and the seams are files and formats — customer data arrives as exports, integrations exchange JSON, and configuration lives in YAML. Knowing the enterprise software landscape is equally essential: FDE work exists precisely because enterprises buy systems that need connecting.",
+  "prerequisites": "Learners should have completed B1 and B2. B1's machine and delivery-model concepts and B2's precision thinking are applied throughout.",
+  "technologies": [
+    "Visual Studio Code as text and file inspector",
+    "Hex viewer for binary inspection",
+    "Spreadsheet import for CSV validation",
+    "JSON formatter and validator",
+    "XML viewer and formatter",
+    "YAML linter",
+    "Browser-based JSON Schema validator"
+  ],
+  "outcomes": [
+    "Learners can navigate filesystems and reason about paths across operating systems",
+    "Learners can explain text versus binary files and read a hex view of either",
+    "Learners can explain how UTF-8 encodes text and diagnose encoding corruption",
+    "Learners can produce, validate and repair CSV and JSON files",
+    "Learners can read XML documents and YAML configuration files fluently",
+    "Learners can choose and defend a data format for a given exchange scenario",
+    "Learners can classify enterprise software by category, licence and delivery model",
+    "Learners can position an FDE solution within a customer's existing software landscape"
+  ],
+  "assignments": [
+    "Format Portfolio — produce and validate one CSV, one JSON, one XML and one YAML file from a shared sample dataset, with a written justification for each choice",
+    "Encoding Repair — diagnose and repair three deliberately corrupted text files, documenting the original and target encodings",
+    "Enterprise Landscape Map — research a named industry and map its typical software categories, licences and integration points onto a one-page diagram",
+    "Format Choice Brief — recommend a data format for a stated customer integration, defending it against the two nearest alternatives"
+  ],
+  "final_assessment": "A practical examination in which learners validate and repair a set of broken data files, plus a short written landscape quiz classifying enterprise software categories, licences and deployment models.",
+  "modules": [
+    {
+      "code": "B3-M01",
+      "title": "Files, Text Encoding and Structured Data Formats",
+      "hours": 11,
+      "description": "This module explains how a computer stores, organises and interprets files. Learners start with filesystems, paths and the text-versus-binary distinction, then descend to characters and encodings, learning why UTF-8 won and what to do when text turns to mojibake. The module's core is a deep, hands-on study of the four formats that carry the world's data — CSV, JSON, XML and YAML — closing with the schema idea and the craft of choosing between them.",
+      "purpose": "To make learners fluent producers, validators and repairers of the structured files that flow between every pair of systems they will ever connect.",
+      "concepts_skills": [
+        "Filesystems, directories and path syntax across operating systems",
+        "Text versus binary file distinction",
+        "Character encodings: ASCII, Unicode and UTF-8",
+        "CSV structure, delimiters, quoting and escaping rules",
+        "JSON syntax, nesting, arrays and data types",
+        "XML structure: elements, attributes and document awareness",
+        "YAML syntax for configuration",
+        "Schemas and validation thinking"
+      ],
+      "why_important": "The FDE's daily bread is data handoffs between customer systems; format and encoding errors are the most common — and most preventable — integration failures.",
+      "prerequisites": "Learners should have completed B1. B2's precision thinking is applied throughout.",
+      "objectives": [
+        "Navigate and describe filesystems using correct path syntax",
+        "Distinguish text from binary files and inspect both in a hex viewer",
+        "Explain character encoding and repair mojibake",
+        "Read and write valid CSV and JSON",
+        "Read XML documents and YAML configuration",
+        "Compare formats against exchange requirements and justify a choice"
+      ],
+      "activities": [
+        "Filesystem navigation exercise: creating a project tree with absolute and relative paths across Windows and Linux conventions",
+        "Hex viewer laboratory: opening a text file, an image and a compressed archive to classify each",
+        "Encoding repair clinic: fixing three corrupted files with diagnosed encodings",
+        "Build-and-break workshop: writing valid CSV and JSON, then deliberately corrupting copies for partners to repair"
+      ],
+      "competencies": [
+        "Can move confidently between Windows and POSIX path conventions",
+        "Can diagnose and fix encoding corruption in customer files",
+        "Can produce and validate the four core formats without tools doing the thinking",
+        "Can recommend a format with reasons a customer accepts"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Filesystems, Paths and the Text-versus-Binary Divide",
+          "hours": 4.0,
+          "description": "Files are the unit of exchange between every pair of systems, and this chapter starts where files live. Learners organise real directory trees and master path syntax in both Windows and Linux conventions, including the relative-path traps that break scripts. The chapter then draws the deepest line in computing — text versus binary — and makes it visible in a hex viewer.",
+          "understanding": "Learners understand filesystems as tree structures addressed by paths, and can classify any file as text or binary by inspection, explaining why the distinction governs every later format decision.",
+          "why_important": "Path errors break scripts and deployments daily, and the text-versus-binary divide is the first question to ask of any unknown file.",
+          "terms": [
+            "filesystem",
+            "directory",
+            "absolute path",
+            "relative path",
+            "file extension",
+            "hexadecimal view",
+            "binary file"
+          ],
+          "examples": [
+            "Building a project folder tree and addressing the same file with absolute and relative paths from three different working directories",
+            "Opening a plain-text log, a PNG image and a ZIP archive in a hex viewer and classifying each from its first bytes",
+            "Breaking a script by changing the working directory, then repairing it with a correct relative path"
+          ],
+          "applications": [
+            "Writing scripts and configs that survive being moved between machines",
+            "Diagnosing 'file not found' errors on customer systems",
+            "Classifying unknown customer files before choosing tools to process them"
+          ],
+          "exercises": [
+            "Create a specified directory tree and capture absolute and relative paths to five target files",
+            "Classify six given files as text or binary from hex views alone, with evidence",
+            "Find and fix the three deliberate path errors in a provided script"
+          ],
+          "prereq_concepts": "The storage and operating system model from module B1-M01.",
+          "outcomes": [
+            "Navigate and describe directory trees with correct terminology",
+            "Construct absolute and relative paths reliably in both major conventions",
+            "Classify files as text or binary with evidence from a hex view",
+            "Diagnose and repair path errors in scripts"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Files, Folders and Paths: How a Filesystem Organises Everything",
+              "description": "Learners move from 'files live in folders' to a precise tree model with directories, nested structure and paths as addresses. Windows and POSIX conventions are compared side by side, and the working-directory concept is made concrete by breaking and fixing paths.",
+              "concepts": [
+                "Directory tree",
+                "Path syntax conventions",
+                "Working directory"
+              ],
+              "topics": [
+                "The tree model of a filesystem",
+                "Absolute paths from the root",
+                "Relative paths and the working directory",
+                "Windows drive letters versus POSIX roots",
+                "Extensions as hints, not guarantees"
+              ],
+              "terms": [
+                "root directory",
+                "absolute path",
+                "relative path",
+                "file extension"
+              ],
+              "example": "Demo: the same file is addressed live from three different working directories, with one deliberately wrong path failing in front of the class.",
+              "hands_on": "Learners build a project directory tree to a written specification, then capture absolute and relative paths to five target files from two locations.",
+              "objective": "Learners will be able to construct correct absolute and relative paths in Windows and POSIX conventions from any working directory.",
+              "outcome": "A photographed directory tree and a path worksheet with all ten paths verified by opening the files.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Text versus Binary: What a Hex Viewer Reveals",
+              "description": "To the filesystem a file is just bytes; the difference between a novel and a photograph lies in how bytes are interpreted. Learners open both in a hex viewer, learn the tell-tale signatures of each, and see why text tools choke on binary files with visible evidence.",
+              "concepts": [
+                "Bytes without inherent meaning",
+                "Text file structure",
+                "Binary signatures"
+              ],
+              "topics": [
+                "Line endings: the invisible difference between operating systems",
+                "What every byte of a small text file is",
+                "Recognising binary from hex and from tool behaviour",
+                "Why opening binary as text produces gibberish",
+                "File signatures and magic numbers — awareness"
+              ],
+              "terms": [
+                "text file",
+                "binary file",
+                "line ending",
+                "hex viewer"
+              ],
+              "example": "Demo: opening the same story saved as .txt, .png and .zip, showing the readable text file beside the binary files' byte patterns.",
+              "hands_on": "Learners inspect six unknown files in a hex viewer, classify each as text or binary, and cite the specific evidence for each verdict.",
+              "objective": "Learners will be able to explain the text-versus-binary distinction and classify unknown files from hex evidence.",
+              "outcome": "A classification sheet for six files, each verdict backed by quoted hex-viewer evidence.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "ASCII, Unicode and UTF-8: Where Mojibake Comes From",
+              "description": "Text seemed solved until the internet met the world's writing systems. Learners trace the story from ASCII's 128 characters to Unicode's script catalogue, meeting UTF-8 as the variable-length encoding that won. The lesson ends in a mojibake clinic where learners diagnose and repair corrupted text.",
+              "concepts": [
+                "Character sets versus encodings",
+                "Unicode and UTF-8",
+                "Encoding mismatch diagnosis"
+              ],
+              "topics": [
+                "ASCII and its limits",
+                "Unicode as a catalogue of characters",
+                "UTF-8's variable-length trick at concept level",
+                "What BOMs and encodings have to do with mojibake",
+                "Repair workflows for corrupted files"
+              ],
+              "terms": [
+                "ASCII",
+                "Unicode",
+                "UTF-8",
+                "mojibake"
+              ],
+              "example": "Demo: exporting a customer list containing names in Hindi and Korean, re-opening it under the wrong encoding, and repairing it to the original text.",
+              "hands_on": "Learners run the mojibake clinic: three corrupted files are diagnosed by pattern, then re-opened with the correct encoding until each is restored.",
+              "objective": "Learners will be able to explain what UTF-8 encodes and diagnose and repair encoding corruption in files.",
+              "outcome": "Three repaired files plus a diagnosis note for each naming the wrong encoding that caused the corruption.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "CSV and JSON: The Workhorse Formats of Data Exchange",
+          "hours": 4.5,
+          "description": "Two formats carry most of the world's structured data between systems. CSV — deceptively simple rows and columns — is examined to the bottom of its quoting rules, where the real-world failures live. JSON is then taught as the native language of web APIs: objects, arrays and nesting. Learners read, write, break and repair both, and meet the schema idea that turns formats into agreements.",
+          "understanding": "Learners understand CSV and JSON well enough to write valid files by hand, diagnose the classic failures of each, and explain when each is the right choice for an exchange.",
+          "why_important": "Customer data handoffs are overwhelmingly CSV, and API integration is overwhelmingly JSON — an FDE must read and repair both without hesitation.",
+          "terms": [
+            "delimiter",
+            "header row",
+            "quoting and escaping",
+            "JSON object",
+            "JSON array",
+            "nested data",
+            "schema"
+          ],
+          "examples": [
+            "A customer CSV that breaks on a product name containing a comma, fixed by correct quoting",
+            "Reading a live API's JSON response and sketching its structure as a nested outline",
+            "Validating a JSON file against a simple hand-written schema and catching two violations"
+          ],
+          "applications": [
+            "Preparing clean CSV imports for customer systems",
+            "Reading API responses during integration work",
+            "Writing configuration and export files that other systems can consume"
+          ],
+          "exercises": [
+            "Write by hand a ten-row CSV containing commas, quotes and an empty value, then verify by import",
+            "Convert a small CSV dataset to equivalent JSON and back, defending structure choices",
+            "Diagnose and repair three broken files: a misquoted CSV, a trailing-comma JSON and a schema-violating document"
+          ],
+          "prereq_concepts": "Path navigation and the text-versus-binary distinction from Chapter 1.",
+          "outcomes": [
+            "Produce valid CSV files including correctly quoted special values",
+            "Produce and read JSON documents with nested arrays and objects",
+            "Explain what a schema is and validate data against one",
+            "Diagnose and repair the classic failure modes of both formats"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "CSV Files: Rows, Delimiters and the Quoting Rules That Bite",
+              "description": "CSV looks trivially simple until a product name contains a comma, a quote, or a newline. Learners build CSVs of escalating difficulty by hand, learn the quoting and escaping rules that keep rows intact, and meet the classic import failures that make commas famous.",
+              "concepts": [
+                "Delimited rows",
+                "Quoting and escaping",
+                "Import fragility"
+              ],
+              "topics": [
+                "Headers and the shape of tabular data",
+                "Commas inside values and quoting",
+                "Escaping quotes within quotes",
+                "Empty values versus missing values",
+                "Where CSVs break: encodings, line endings, rogue commas"
+              ],
+              "terms": [
+                "delimiter",
+                "header row",
+                "quoting",
+                "escape character"
+              ],
+              "example": "Demo: importing a product CSV where 'Widget, large' splits into two columns in front of the class, then fixing it with correct quoting.",
+              "hands_on": "Learners hand-write a ten-row product CSV containing commas, quotes and one empty price, then verify every row parses by importing into a spreadsheet.",
+              "objective": "Learners will be able to write and repair CSV files that survive commas, quotes and empty values.",
+              "outcome": "A correctly imported ten-row CSV plus a written rulebook of the quoting cases the learner can now handle.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "JSON Documents: Objects, Arrays and Nested Data",
+              "description": "JSON is the language every web API speaks. Learners master its small grammar — objects with keys, arrays, strings, numbers, booleans and null — and practise tracing nested structures to the exact path of any value. Common breakages, from trailing commas to unquoted keys, are collected and repaired.",
+              "concepts": [
+                "Key-value pairs",
+                "Nesting and paths",
+                "JSON data types"
+              ],
+              "topics": [
+                "Objects as labelled collections",
+                "Arrays as ordered lists",
+                "Nesting objects within arrays",
+                "Finding a value's path through deep structure",
+                "Common JSON syntax errors and their messages"
+              ],
+              "terms": [
+                "JSON object",
+                "JSON array",
+                "key-value pair",
+                "nested structure"
+              ],
+              "example": "Demo: fetching a public API response live and sketching its nested outline on the board before pointing to the path of one specific value.",
+              "hands_on": "Learners write by hand a JSON document describing five orders with nested customers and items, then validate it with a formatter and repair two seeded errors.",
+              "objective": "Learners will be able to read and write valid JSON and locate any value in a nested document by path.",
+              "outcome": "A validated hand-written JSON document plus the path notation for five named values within it.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Schemas: Agreements About What Valid Data Looks Like",
+              "description": "A format says how data is written; a schema says what must be true about it — which fields exist, their types and limits. Learners write simple schemas for their own JSON, validate data against them, and see how agreement replaces assumption. Schema thinking closes the lesson.",
+              "concepts": [
+                "Data contracts",
+                "Validation",
+                "Required and typed fields"
+              ],
+              "topics": [
+                "Why formats alone are not agreements",
+                "Describing required fields and types",
+                "Validating documents against a schema",
+                "What APIs promise with schemas",
+                "Schemas across CSV, XML and YAML — awareness"
+              ],
+              "terms": [
+                "schema",
+                "validation",
+                "required field",
+                "data contract"
+              ],
+              "example": "Demo: validating two order documents against a hand-written schema, where one passes and the second fails with three named violations.",
+              "hands_on": "Learners write a schema for their previous JSON orders document, then validate three documents including one deliberately violating, and name each violation.",
+              "objective": "Learners will be able to explain schemas, write a simple one and validate documents against it.",
+              "outcome": "A written schema with three validation results correctly distinguishing conforming from violating documents, each violation named.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "XML, YAML and Choosing the Right Format",
+          "hours": 2.5,
+          "description": "Two more formats complete the quartet. XML appears wherever enterprise systems talk — tags, attributes and a strictness that machines love — while YAML configures most modern software with a human-friendly face that hides punctuation traps. The chapter and module close with the craft question: given data and a destination, which format serves best?",
+          "understanding": "Learners understand where XML and YAML sit in the format landscape, can read both fluently, and can choose between all four formats with explicit reasons.",
+          "why_important": "Enterprise integrations still speak XML, virtually all configuration is YAML, and format choice is a recurring design decision the FDE must defend.",
+          "terms": [
+            "XML element",
+            "attribute",
+            "markup",
+            "YAML",
+            "indentation sensitivity",
+            "configuration file",
+            "format trade-off"
+          ],
+          "examples": [
+            "Reading a real RSS feed — XML in the wild — and mapping its elements and attributes to a plain-language summary",
+            "Inspecting a project's YAML configuration, then breaking it with one wrong indent and diagnosing the resulting error",
+            "Choosing between CSV, JSON, XML and YAML for three described exchange scenarios and defending each choice"
+          ],
+          "applications": [
+            "Reading legacy enterprise system exports during integration discovery",
+            "Editing and validating YAML configuration for deployed software",
+            "Recommending an interchange format for a customer data exchange"
+          ],
+          "exercises": [
+            "Mark up a five-product catalogue as XML and as JSON, comparing the two renderings",
+            "Repair a YAML file with two indentation errors and one list-format mistake",
+            "Write a format recommendation for three scenarios covering all four formats"
+          ],
+          "prereq_concepts": "CSV and JSON mastery plus schema thinking from Chapter 2.",
+          "outcomes": [
+            "Read XML documents, distinguishing elements and attributes",
+            "Read and safely edit YAML configuration",
+            "Choose among the four formats for a given scenario with explicit reasons",
+            "Anticipate each format's classic failure modes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "XML: Tags, Attributes and Where It Still Runs the Enterprise",
+              "description": "XML is met as the verbose, strict elder of the format family. Learners read documents built from nested tagged elements with attributes, learn why its rigour made it the language of enterprise exchange, and trace where it still lives — banking, government and legacy integrations.",
+              "concepts": [
+                "Markup structure",
+                "Elements and attributes",
+                "Strictness and validation"
+              ],
+              "topics": [
+                "Tags, elements and nesting",
+                "Attributes versus child elements",
+                "Why XML's verbosity survives",
+                "Where learners will meet XML: enterprise feeds",
+                "Well-formed versus invalid documents"
+              ],
+              "terms": [
+                "XML element",
+                "attribute",
+                "markup",
+                "well-formed document"
+              ],
+              "example": "Demo: reading a real bank-statement-style XML export aloud, mapping each element and attribute to a column of a spreadsheet rendering.",
+              "hands_on": "Learners convert a five-row product table into XML by hand, mark up each field as element or attribute, and compare renderings with a partner.",
+              "objective": "Learners will be able to read XML documents fluently and explain where and why enterprise systems still use them.",
+              "outcome": "A hand-built XML catalogue that a partner can fully reconstruct into a table without seeing the original.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "YAML: Configuration Files and Their Punctuation Traps",
+              "description": "YAML is what most software configuration is written in, and its gentle appearance hides traps that have broken real deployments. Learners read and write YAML lists, mappings and nested structures, and experience the famous failures — tabs versus spaces, the Norway problem — before learning to lint against them.",
+              "concepts": [
+                "Human-readable configuration",
+                "Indentation structure",
+                "Type-coercion traps"
+              ],
+              "topics": [
+                "Mappings, lists and nesting in YAML",
+                "Indentation as structure",
+                "The Norway problem and quoting",
+                "Tabs versus spaces",
+                "Linting YAML before committing"
+              ],
+              "terms": [
+                "YAML",
+                "mapping",
+                "indentation",
+                "linter"
+              ],
+              "example": "Demo: a deployment configuration whose 'region: no' becomes false in front of the class, then fixed by quoting.",
+              "hands_on": "Learners write a YAML configuration for a mock service with nested lists and mappings, run it through a linter, and repair the flagged errors.",
+              "objective": "Learners will be able to read and write YAML correctly and avoid its classic configuration traps.",
+              "outcome": "A lint-clean YAML configuration plus a written list of three traps the learner now checks for by habit.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Choosing Between CSV, JSON, XML and YAML",
+              "description": "The module's capstone question: which format, when? Learners weigh the four candidates against real criteria — structure complexity, human readability, tool support, ecosystem expectations — and make and defend choices for three realistic exchange scenarios.",
+              "concepts": [
+                "Selection criteria",
+                "Structure versus readability",
+                "Ecosystem fit"
+              ],
+              "topics": [
+                "The four formats' home territories",
+                "Structure complexity as the first question",
+                "Who or what reads the file next",
+                "Tool and ecosystem expectations",
+                "Writing a format decision down"
+              ],
+              "terms": [
+                "selection criteria",
+                "interchange format",
+                "readability",
+                "ecosystem fit"
+              ],
+              "example": "Demo: the class applies the criteria live to 'export nightly sales totals to finance' and 'exchange patient records between hospitals', arriving at different, defensible answers.",
+              "hands_on": "Learners complete a format-choice matrix for three given scenarios, marking each criterion and stating the chosen format with a one-sentence defence.",
+              "objective": "Learners will be able to select and defend a data format for a described exchange using explicit criteria.",
+              "outcome": "A completed decision matrix for three scenarios with defensible, non-identical choices across the formats.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B3-M02",
+      "title": "The Enterprise Software Ecosystem and Tool Landscape",
+      "hours": 9,
+      "description": "The school closes with the landscape learners are heading into. Learners map the software categories that run large organisations — CRM, ERP, HR systems, BI and data platforms — and understand what each owns and how they interconnect. The SaaS landscape is surveyed, the major licensing models are decoded, and the module ends by locating exactly where FDE solutions plug into this ecosystem and how to begin choosing tools within it.",
+      "purpose": "To give learners a working map of enterprise software so that customer environments read as familiar territory rather than a maze of acronyms.",
+      "concepts_skills": [
+        "Enterprise software categories: CRM, ERP, HR, ticketing, BI",
+        "Business processes each category supports",
+        "Data warehouses, BI and reporting platforms",
+        "SaaS landscape and multitenancy",
+        "Open source, proprietary and hybrid licensing models",
+        "Integration seams between enterprise systems",
+        "Tool selection criteria for a given context"
+      ],
+      "why_important": "FDEs deploy into existing software estates; without category-level literacy, every customer conversation about integration is guesswork.",
+      "prerequisites": "Learners should have completed module B3-M01 and course B1.",
+      "objectives": [
+        "Define and differentiate the major enterprise software categories",
+        "Explain which business processes each category owns",
+        "Describe how SaaS delivery reshapes buying and operations",
+        "Read a software licence and identify its key obligations",
+        "Locate integration seams where FDE solutions attach",
+        "Apply a tool-selection framework to a stated need"
+      ],
+      "activities": [
+        "Category sorting exercise with twenty real product names onto an enterprise map",
+        "Licence reading laboratory with excerpts from MIT, GPL and a proprietary EULA",
+        "Case study discussion: following one fictional company's software estate through a growth story",
+        "Tool selection workshop: matching three stated needs to shortlisted categories"
+      ],
+      "competencies": [
+        "Can classify an unfamiliar enterprise product by category on first encounter",
+        "Can explain licence implications of open source versus proprietary choices",
+        "Can identify where an FDE solution would integrate into a described estate",
+        "Can run a structured tool-selection conversation"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "A Working Map of Enterprise Software Categories",
+          "hours": 4.5,
+          "description": "Large organisations run on software categories so standardised that knowing the map explains half of any customer conversation. Learners tour CRM, ERP, HR, ticketing and collaboration systems, learning what data each owns and which processes each runs. BI tools and data platforms complete the map as the place where the organisation's data goes to be understood.",
+          "understanding": "Learners understand the standard categories of enterprise software, the data and processes each owns, and why almost every large organisation ends up with a recognisably similar estate.",
+          "why_important": "FDE work means walking into this estate repeatedly; category literacy is the difference between instant orientation and confusion.",
+          "terms": [
+            "CRM",
+            "ERP",
+            "system of record",
+            "ticketing system",
+            "business intelligence",
+            "data warehouse",
+            "ETL"
+          ],
+          "examples": [
+            "Following one customer complaint through ticketing, CRM and ERP systems, watching the record live in each",
+            "Mapping a fictional retailer's software estate by category onto a one-page diagram",
+            "Opening trial versions of a CRM and a BI tool and connecting their screens to category definitions"
+          ],
+          "applications": [
+            "Orienting quickly inside a new customer's software environment",
+            "Asking a customer the right questions about systems of record",
+            "Positioning an AI solution where it reads the right data and writes back to the right place"
+          ],
+          "exercises": [
+            "Sort twenty real products into categories with one-line justifications",
+            "For a stated business scenario, name the system of record for five data types",
+            "Draw the software estate of a described 500-person company"
+          ],
+          "prereq_concepts": "The delivery models from B1 and the file-format exchange patterns of Chapter 2.",
+          "outcomes": [
+            "Define the major enterprise software categories and their purposes",
+            "Identify the system of record for common data types",
+            "Map a described company's software estate",
+            "Trace a business process across multiple categories"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What 'Enterprise Software' Means: Systems, Buyers and Processes",
+              "description": "Enterprise software is software bought by organisations rather than individuals, with purchasing dynamics, stakeholders and integration demands to match. Learners learn the category mindset, why systems become systems of record, and how buying decisions differ from consumer choices.",
+              "concepts": [
+                "Organisational software",
+                "Systems of record",
+                "Buying dynamics"
+              ],
+              "topics": [
+                "What makes software 'enterprise'",
+                "Systems of record versus systems of engagement",
+                "Who buys, who uses, who pays",
+                "Why enterprises cannot simply replace systems",
+                "Where FDE work fits this world"
+              ],
+              "terms": [
+                "enterprise software",
+                "system of record",
+                "stakeholder",
+                "procurement"
+              ],
+              "example": "Demo: a fictional requisition for a new reporting tool walks through approval chains, showing why organisational buying differs from consumer buying.",
+              "hands_on": "Learners classify ten software products as consumer or enterprise, and identify likely buyer and user personas for each enterprise product.",
+              "objective": "Learners will be able to define enterprise software, systems of record and the stakeholder dynamics around them.",
+              "outcome": "A classification table with buyer and user personas identified for all ten products.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "CRM, ERP and HR Systems: Where an Organisation's Data Lives",
+              "description": "The three giants of the estate are toured: CRM holding customer relationships, ERP holding operations and money, HR holding people. Learners learn what each owns, where they overlap, and why data scattered across all three is the everyday reality FDEs must integrate.",
+              "concepts": [
+                "Category ownership of data",
+                "Process families per system",
+                "Overlap and integration reality"
+              ],
+              "topics": [
+                "CRM: pipeline, contacts, service history",
+                "ERP: finance, inventory, supply chain",
+                "HR systems: people, payroll, performance",
+                "Where the categories overlap and duplicate",
+                "Why integration is the FDE's daily work"
+              ],
+              "terms": [
+                "CRM",
+                "ERP",
+                "HRIS",
+                "pipeline"
+              ],
+              "example": "Demo: a fictional company's customer journey — lead to invoice — is followed across CRM and ERP screens, exposing every hand-off where data could break.",
+              "hands_on": "Learners map the same customer journey across three systems, marking the system of record for each data item and the hand-off risks between them.",
+              "objective": "Learners will be able to explain what CRM, ERP and HR systems own and trace a business process across them.",
+              "outcome": "A journey map with data ownership labels and at least three hand-off risks identified.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "BI Tools, Data Warehouses and the Analytics Layer",
+              "description": "Every enterprise eventually builds an analytics layer: a warehouse where data from operational systems is collected, and BI tools where humans query it. Learners learn the pipeline from operational databases through ETL into warehouses and dashboards — the layer most AI solutions ultimately serve.",
+              "concepts": [
+                "Analytical versus operational data",
+                "Warehouse pipelines",
+                "Dashboards and reporting"
+              ],
+              "topics": [
+                "Why operational systems cannot also be reporting systems",
+                "ETL pipelines at concept level",
+                "The data warehouse as the single source for analytics",
+                "BI dashboards and self-service reporting",
+                "Where AI solutions attach to the analytics layer"
+              ],
+              "terms": [
+                "data warehouse",
+                "ETL",
+                "business intelligence",
+                "dashboard"
+              ],
+              "example": "Demo: the same sales numbers are pulled live from an operational tool's screen and from a dashboard, showing why the warehouse figure differs from the CRM figure.",
+              "hands_on": "Learners build the analytics layer onto their estate diagram: sources, warehouse and dashboards, with flows labelled and one FDE attachment point marked.",
+              "objective": "Learners will be able to explain the analytics layer from source systems to dashboards and where AI work plugs into it.",
+              "outcome": "An updated estate diagram including the analytics layer with correctly labelled data flows.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Licences, the SaaS Landscape and Where FDE Solutions Plug In",
+          "hours": 4.5,
+          "description": "The school closes with three lenses on one landscape. Licensing is decoded from permissive open source to proprietary subscriptions, with the obligations each carries. The SaaS landscape is mapped — multitenancy, ecosystems, app marketplaces — and the final lesson positions FDE solutions precisely: extending rather than replacing enterprise systems, and choosing tools with a repeatable framework.",
+          "understanding": "Learners understand the licensing models behind software they will adopt, the structure of the SaaS market, and exactly where forward-deployed solutions attach to a customer's existing estate.",
+          "why_important": "Licences carry legal obligations, SaaS ecosystems are where FDE work concentrates, and tool selection is a trust-earning moment with every customer.",
+          "terms": [
+            "open source licence",
+            "proprietary licence",
+            "subscription",
+            "multitenancy",
+            "app marketplace",
+            "API access",
+            "tool selection criteria"
+          ],
+          "examples": [
+            "Reading short excerpts of MIT, Apache and GPL licences and listing what each permits and requires",
+            "Touring a major SaaS product's app marketplace and identifying where partner solutions attach",
+            "Running the tool-selection framework on a stated customer need and defending the shortlist"
+          ],
+          "applications": [
+            "Checking licence compatibility before using a library in a customer deliverable",
+            "Finding the integration seam a customer's SaaS estate exposes",
+            "Recommending tools to a customer with a transparent selection process"
+          ],
+          "exercises": [
+            "Match five licence excerpts to their obligations and permitted uses",
+            "Map the SaaS stack of a described company and mark two plausible FDE attachment points",
+            "Apply the selection framework to a scenario and present the recommendation"
+          ],
+          "prereq_concepts": "The enterprise category map of Chapter 4 and the delivery models from B1.",
+          "outcomes": [
+            "Explain the major licensing models and their practical obligations",
+            "Describe the SaaS landscape and its ecosystem mechanics",
+            "Identify integration seams where FDE solutions attach",
+            "Apply a structured tool-selection framework to a stated need"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Open Source versus Proprietary: Reading Licences Without a Lawyer",
+              "description": "Every piece of software carries terms, and learners will ship software to customers. Learners decode licence language at excerpt level: permissive licences, copyleft obligations and proprietary EULAs, closing with a checklist they can apply before adopting any component.",
+              "concepts": [
+                "Licensing models",
+                "Copyleft obligations",
+                "Adoption checklists"
+              ],
+              "topics": [
+                "Permissive licences and what they permit",
+                "Copyleft and when it applies",
+                "Proprietary EULAs and subscription terms",
+                "Why licences matter in customer deliverables",
+                "A five-point pre-adoption checklist"
+              ],
+              "terms": [
+                "open source",
+                "copyleft",
+                "EULA",
+                "permissive licence"
+              ],
+              "example": "Demo: reading one MIT and one GPL excerpt side by side, listing what each allows, requires and forbids for a shipped customer solution.",
+              "hands_on": "Learners run the adoption checklist on three named tools, recording licence type, key obligation and a go or no-go verdict for customer use.",
+              "objective": "Learners will be able to classify licences and check obligations before adopting a component in customer-facing work.",
+              "outcome": "Three completed licence checklists with correctly identified obligations and defensible verdicts.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "The SaaS Landscape: Subscriptions, Multitenancy and Marketplaces",
+              "description": "Most enterprise software is now rented, not owned. Learners see how SaaS economics work, what multitenancy means for isolation and customisation, and how app marketplaces and API layers let third parties — including FDEs — extend the big platforms. The landscape of major SaaS categories is sketched.",
+              "concepts": [
+                "Subscription economics",
+                "Multitenancy",
+                "Platform ecosystems"
+              ],
+              "topics": [
+                "Renting software and its trade-offs",
+                "Multitenancy at concept level",
+                "Configuration versus customisation in SaaS",
+                "App marketplaces and integration partners",
+                "The major SaaS categories in one map"
+              ],
+              "terms": [
+                "SaaS",
+                "multitenancy",
+                "app marketplace",
+                "API access"
+              ],
+              "example": "Demo: walking a major platform's marketplace, installing one partner app, and pointing to the API permissions the app requested.",
+              "hands_on": "Learners sketch the SaaS stack of a described company, marking rented versus owned systems and two marketplace extensions that could serve an AI solution.",
+              "objective": "Learners will be able to explain how the SaaS model works and where third-party solutions attach to major platforms.",
+              "outcome": "A company SaaS-stack sketch with rented, owned and extension layers correctly distinguished.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Where FDE Solutions Plug In: Extending, Not Replacing",
+              "description": "The school's final lesson answers the question every learner can now ask: where does a forward-deployed solution actually attach to a customer's estate? Learners work through realistic scenarios, choosing seams such as reading from a warehouse or writing to a CRM, and finish with a tool-selection framework.",
+              "concepts": [
+                "Integration seams",
+                "Extension strategy",
+                "Tool selection criteria"
+              ],
+              "topics": [
+                "Where AI solutions attach to an estate",
+                "Reading from systems of record",
+                "Writing back safely",
+                "Sitting inside workflows users already use",
+                "A repeatable tool-selection framework"
+              ],
+              "terms": [
+                "integration seam",
+                "extension pattern",
+                "tool selection",
+                "adoption path"
+              ],
+              "example": "Demo: three real-world case summaries are read as a class, and the attachment seam of each deployed AI solution is named and defended.",
+              "hands_on": "Learners receive a customer scenario card, choose the attachment seam for a proposed AI solution, and present the choice plus a tool-selection matrix.",
+              "objective": "Learners will be able to choose and defend an integration seam for a solution within a described enterprise estate and select tools systematically.",
+              "outcome": "A presented integration plan naming the seam, data flows and tool-selection matrix for the assigned scenario.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

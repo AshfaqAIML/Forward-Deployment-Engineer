@@ -1,0 +1,1330 @@
+{
+  "code": "P1",
+  "school": "P",
+  "title": "Solution Architecture and System Design",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course teaches learners to design whole solutions rather than individual components. It covers what architecture is, how quality attributes and non-functional requirements drive design decisions, and how to reason about trade-offs explicitly using architecture decision records. Learners work through a reference architecture for integrated AI applications spanning frontend, API, database, LLM, RAG and enterprise integration layers, and they examine how security, cost and build-versus-buy decisions shape the design. The course closes with design documentation practice: C4 diagrams, design documents, whiteboarding and design reviews.",
+  "studies": [
+    "Architecture views, data flow and the monolith-versus-services decision",
+    "Quality attributes, non-functional requirements and scenario-based specification",
+    "Architecture decision records and trade-off documentation",
+    "A layered reference architecture for AI applications: frontend, API, database, LLM, RAG and integrations",
+    "Security boundaries, cost modelling, build-versus-buy and technology selection",
+    "C4 diagrams, design documents, whiteboarding and design review practice"
+  ],
+  "why_fde": "An FDE is judged on whether the proposed solution hangs together: the design must be defensible, costed and explainable to clients and their engineers alike. Clients buy and maintain what the FDE architects, so the architecture has to be right and the reasoning behind it has to survive the FDE leaving the building.",
+  "prerequisites": "Learners should have completed F3, G1, J2, K2 and M1 so that every layer of the reference architecture is already familiar technology.",
+  "technologies": [
+    "C4 model and Structurizr DSL",
+    "Mermaid diagramming",
+    "PlantUML",
+    "MADR templates and adr-tools",
+    "OpenAPI Specification",
+    "Docker Compose for deployment sketches",
+    "PostgreSQL",
+    "pgvector and Qdrant vector stores"
+  ],
+  "outcomes": [
+    "Learners can explain what solution architecture covers and describe a system through multiple architectural views.",
+    "Learners can elicit quality attributes as measurable non-functional requirements and prioritise them when they conflict.",
+    "Learners can record a significant design decision as an architecture decision record with context, options and consequences.",
+    "Learners can design an integrated AI solution across frontend, API, database, LLM, RAG and integration layers using the course reference architecture.",
+    "Learners can assess a design for security boundaries and recurring LLM cost.",
+    "Learners can apply a build-versus-buy scorecard to select between candidate technologies.",
+    "Learners can produce C4 context, container and dynamic diagrams for a proposed solution.",
+    "Learners can write a solution design document and defend it in a design review."
+  ],
+  "assignments": [
+    "Architecture Decision Record Set — Write three ADRs for competing decisions in a supplied case study, including one rejected option with justification.",
+    "Reference Architecture Extension — Adapt the course reference architecture to a new industry scenario, producing container diagrams and a decision log.",
+    "Design Document and Review — Produce a full design document with C4 diagrams, submit it to a peer design review, and revise it in response to findings."
+  ],
+  "final_assessment": "Learners receive a one-page requirements brief and produce, under time constraints, a container-level design with diagrams, three ADRs and a cost estimate, then defend the design in a fifteen-minute mock review.",
+  "modules": [
+    {
+      "code": "P1-M01",
+      "title": "Architecture Fundamentals: Views, Attributes and Trade-Offs",
+      "hours": 8,
+      "description": "This module establishes what architecture is and how architects think. Learners study architectural views and data flow, the monolith-versus-services decision, quality attributes and non-functional requirements, scenario-based specification, and the discipline of recording trade-offs in architecture decision records. Review practices introduced here prepare learners for the full design reviews of module P1-M03.",
+      "purpose": "To give learners a working vocabulary and a repeatable method for making and justifying structural design decisions before they design whole systems.",
+      "concepts_skills": [
+        "Defining architecture and its views (context, logical, data, deployment)",
+        "Tracing data flow through a system end to end",
+        "Monolith versus services and the modular monolith",
+        "Quality attributes: performance, scalability, availability, security, maintainability",
+        "Eliciting non-functional requirements as measurable scenarios",
+        "Trade-off thinking and prioritisation",
+        "Architecture decision records (ADRs)"
+      ],
+      "why_important": "Without deliberate architecture practice, engineers default to familiar patterns regardless of fit, and the reasoning behind decisions is lost as soon as the team changes.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Describe a system using at least three architectural views",
+        "Convert stakeholder concerns into measurable quality-attribute scenarios",
+        "Argue a trade-off with explicit criteria rather than preference",
+        "Write a conforming architecture decision record",
+        "Choose between a monolith and a services approach for a given scenario"
+      ],
+      "activities": [
+        "Whiteboard walk-through: trace a request through a three-tier web application and name each view",
+        "Quality attribute workshop: convert vague 'it must be fast and secure' requirements into measurable scenarios",
+        "ADR writing clinic: draft, peer-review and merge a decision record in a Git repository"
+      ],
+      "competencies": [
+        "Can explain architecture decisions to both engineers and stakeholders",
+        "Can specify non-functional requirements precisely enough to test",
+        "Can document decisions so they remain useful after the team changes",
+        "Can reason about structural trade-offs under real constraints"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What Architecture Is: Views, Structure and Data Flow",
+          "hours": 3.0,
+          "description": "This chapter defines solution architecture and separates it from detailed design and code. Learners practise describing the same system through context, logical, data and deployment views, and trace data flow end to end. The monolith-versus-services spectrum is introduced as the first recurring structural trade-off.",
+          "understanding": "Learners understand that architecture is the set of significant design decisions, and that no single diagram can show a whole system. They know which view answers which question and why mixing views confuses readers.",
+          "why_important": "Shared views prevent teams from designing blind spots into systems and make reviews possible.",
+          "terms": [
+            "solution architecture",
+            "architecture view",
+            "data flow diagram",
+            "monolith",
+            "modular monolith",
+            "microservice",
+            "deployment view"
+          ],
+          "examples": [
+            "Drawing the context, logical and deployment views of a familiar web application such as an online store checkout",
+            "Contrasting a monolithic deployment with a service split for the same checkout flow",
+            "Following a customer order through the system as a numbered data-flow trace"
+          ],
+          "applications": [
+            "Scoping a customer engagement by drawing its context view on day one",
+            "Deciding whether a pilot solution should start as a modular monolith",
+            "Onboarding engineers onto an unfamiliar system through its documented views"
+          ],
+          "exercises": [
+            "Sketch the context, logical and deployment views of a ticket-booking system from a written description",
+            "Trace the data flow of a support-ticket email from receipt to database write and label each hop",
+            "Short-answer quiz matching system characteristics to monolith or services choices"
+          ],
+          "prereq_concepts": "Basic familiarity with web applications, HTTP and relational databases from Schools F and E.",
+          "outcomes": [
+            "Define architecture in their own words and list the decisions it covers",
+            "Draw context, logical and deployment views for a described system",
+            "Trace and document end-to-end data flow",
+            "State when a monolith is the better first choice and why"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Defining Architecture: Decisions, Structure and Rationale",
+              "description": "Learners pin down what the word architecture covers: the significant decisions about structure, behaviour and technology that are expensive to change. The lesson separates architecture from detailed design and shows how a design rationale travels with a project.",
+              "concepts": [
+                "architecture definition",
+                "significant decisions",
+                "design rationale"
+              ],
+              "topics": [
+                "what architects actually decide",
+                "architecture versus detailed design",
+                "cost of change and irreversibility",
+                "carrying rationale into documentation"
+              ],
+              "terms": [
+                "solution architecture",
+                "irreversibility",
+                "design rationale",
+                "structural decision"
+              ],
+              "example": "The instructor dissects a real open-source project layout and labels which choices are architectural and which are local detail.",
+              "hands_on": "Learners classify twenty design decisions from a case study as architectural or detail and defend three of the classifications.",
+              "objective": "Learners will be able to classify design decisions as architectural or non-architectural and justify the classification.",
+              "outcome": "A labelled decision list that peers cannot easily overturn, showing consistent architectural judgement.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Describing Systems Through Context, Logical and Deployment Views",
+              "description": "No single diagram shows a whole system. Learners practise the standard architectural views — context, logical, data and deployment — and learn which audience each view serves, from client sponsors to platform engineers. The lesson ends by reconciling the views into one coherent description of a system.",
+              "concepts": [
+                "architecture views",
+                "view audiences",
+                "view consistency"
+              ],
+              "topics": [
+                "context view and system boundaries",
+                "logical view and responsibilities",
+                "deployment view and infrastructure",
+                "choosing the right view for an audience"
+              ],
+              "terms": [
+                "context view",
+                "logical view",
+                "deployment view",
+                "system boundary"
+              ],
+              "example": "Demo: the same conference-booking system drawn as a context diagram, a component sketch and a deployment map side by side.",
+              "hands_on": "Learners draw the context and deployment views for a healthcare appointment system from a one-paragraph description.",
+              "objective": "Learners will be able to produce context, logical and deployment views for a described system.",
+              "outcome": "Three coherent views of the same system that a reviewer can reconcile without contradiction.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Monolith or Services: Choosing a First-Deployment Shape",
+              "description": "Learners weigh the monolith-versus-services trade-off with honest criteria: team size, deployment frequency, scaling needs and operational maturity. The modular monolith is presented as the default starting point for integrated AI pilots that must ship quickly and be handed over cleanly.",
+              "concepts": [
+                "monolith versus services",
+                "modular monolith",
+                "deployment coupling"
+              ],
+              "topics": [
+                "what a monolith simplifies",
+                "when services pay off",
+                "modular monolith boundaries",
+                "reversibility of the decision"
+              ],
+              "terms": [
+                "modular monolith",
+                "microservice",
+                "deployment coupling",
+                "operational overhead"
+              ],
+              "example": "Walk-through of two versions of the same order-processing system, one monolithic and one split into three services, comparing deployment steps and failure modes.",
+              "hands_on": "Learners argue the monolith-versus-services choice for a five-person pilot team and record the deciding factors in a short memo.",
+              "objective": "Learners will be able to recommend a first-deployment shape with explicit reasons tied to team and workload constraints.",
+              "outcome": "A one-page recommendation naming the chosen shape, two rejected alternatives and the conditions that would reverse the choice.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Quality Attributes and Non-Functional Requirements as Design Drivers",
+          "hours": 3.0,
+          "description": "Quality attributes decide architectures more often than features do. This chapter builds a working catalogue of attributes — performance, scalability, availability, security and maintainability — and teaches learners to capture them as measurable, testable scenarios and to reason about their conflicts with explicit trade-off analysis. The chapter closes with a workshop that converts a realistic client interview transcript into a structured NFR section.",
+          "understanding": "Learners understand that unmeasured quality goals are unmet quality goals, and that every attribute gained usually costs another. They know how to surface conflicts early and make the priority call visible to stakeholders.",
+          "why_important": "Most delivery failures trace back to unstated or unmeasurable non-functional requirements discovered in production.",
+          "terms": [
+            "quality attribute",
+            "non-functional requirement",
+            "latency budget",
+            "availability target",
+            "throughput",
+            "maintainability",
+            "trade-off"
+          ],
+          "examples": [
+            "Turning 'the assistant must feel instant' into a p95 latency budget per request",
+            "Availability arithmetic for a chatbot a client expects to be up during business hours",
+            "A trade-off matrix pitting response latency against answer quality in a RAG design"
+          ],
+          "applications": [
+            "Setting acceptance criteria for a client pilot before build starts",
+            "Sizing infrastructure and LLM service tiers against a throughput target",
+            "Negotiating scope when a security requirement conflicts with delivery time"
+          ],
+          "exercises": [
+            "Rewrite five vague quality wishes as measurable scenarios with stimulus, environment and response",
+            "Build a trade-off matrix for conflicting attributes in a document-summarisation service",
+            "Peer review of NFR scenarios for ambiguity and testability"
+          ],
+          "prereq_concepts": "Familiarity with web request lifecycles and database basics from Schools F and E.",
+          "outcomes": [
+            "Name the quality attributes relevant to a given solution and define each operationally",
+            "Write NFR scenarios that a tester could verify without asking questions",
+            "Identify conflicts between attributes and negotiate explicit priorities",
+            "Use measurable targets to accept or reject a design"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Quality Attribute Catalogue: From Vague Hopes to Testable Goals",
+              "description": "Learners survey the attributes that actually drive design — performance, scalability, availability, security and maintainability — and learn why 'fast and scalable' is not a requirement. Each attribute is defined operationally so it can be measured once the system exists.",
+              "concepts": [
+                "quality attribute taxonomy",
+                "operational definitions",
+                "attribute interactions"
+              ],
+              "topics": [
+                "performance, latency and throughput",
+                "scalability and elasticity",
+                "availability and fault tolerance",
+                "security and maintainability basics"
+              ],
+              "terms": [
+                "latency",
+                "throughput",
+                "availability",
+                "maintainability"
+              ],
+              "example": "Demo: the same API endpoint timed under single and concurrent load to make the word 'fast' measurable on screen.",
+              "hands_on": "Learners sort a client's wish-list of nine adjectives into concrete attributes and flag the three that most constrain an AI chatbot.",
+              "objective": "Learners will be able to translate vague quality language into named, operationally defined attributes.",
+              "outcome": "A client wish-list converted into a shortlist of named attributes with draft operational definitions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing Measurable Non-Functional Requirement Scenarios",
+              "description": "This lesson teaches the six-part scenario format — stimulus, source, environment, artefact, response and measure — for writing NFRs that testers can verify. Learners convert stakeholder sentences into scenarios with numbers attached, then stress-test each other's scenarios for ambiguity.",
+              "concepts": [
+                "scenario-based specification",
+                "measurability",
+                "acceptance criteria"
+              ],
+              "topics": [
+                "six-part quality scenario anatomy",
+                "attaching measures and budgets",
+                "common NFR anti-patterns",
+                "linking scenarios to tests"
+              ],
+              "terms": [
+                "quality-attribute scenario",
+                "p95 latency",
+                "latency budget",
+                "acceptance criterion"
+              ],
+              "example": "The instructor converts 'search should not lag' into 'p95 retrieval under 800 ms with 50 concurrent users' step by step on screen.",
+              "hands_on": "Learners rewrite five fuzzy requirements as six-part scenarios with explicit numeric measures.",
+              "objective": "Learners will be able to write six-part measurable scenarios for any stated quality requirement.",
+              "outcome": "Five rewritten scenarios that pass a class test for ambiguity, each carrying a number and a measurement condition.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Resolving Conflicting Attributes with Trade-Off Analysis",
+              "description": "Quality attributes conflict: stronger security can raise latency, and higher availability raises cost. Learners use a simple trade-off matrix to make conflicts explicit, weight the criteria honestly and record which attribute wins and what would change the ranking.",
+              "concepts": [
+                "attribute conflicts",
+                "trade-off matrix",
+                "priority ordering"
+              ],
+              "topics": [
+                "common conflict pairs",
+                "weighted scoring",
+                "recording the losing option",
+                "escalating trade-offs to stakeholders"
+              ],
+              "terms": [
+                "trade-off matrix",
+                "weighted criterion",
+                "sensitivity point"
+              ],
+              "example": "A completed trade-off matrix for a fraud-detection service where accuracy was deliberately prioritised over latency.",
+              "hands_on": "Learners complete a three-criterion trade-off matrix for a design that must balance cost, latency and answer quality.",
+              "objective": "Learners will be able to surface attribute conflicts and rank them with a defensible scoring method.",
+              "outcome": "A completed matrix with a ranked decision and one sentence on what would change the ranking.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Workshop: Deriving NFRs from a Client Interview Transcript",
+              "description": "Working from a realistic interview transcript, learners extract every implied quality requirement, flag contradictions and draft the NFR section of a requirements document. The instructor plays the client so learners can practise validating their interpretation before committing.",
+              "concepts": [
+                "requirement elicitation",
+                "implication analysis",
+                "contradiction handling"
+              ],
+              "topics": [
+                "mining transcripts for quality needs",
+                "contradiction resolution",
+                "writing the NFR section",
+                "validating findings with the client"
+              ],
+              "terms": [
+                "elicitation",
+                "requirement conflict",
+                "NFR section"
+              ],
+              "example": "The transcript of a warehouse-manager interview in which 'always works' quietly conflicts with a nightly data load window.",
+              "hands_on": "In pairs, learners produce a draft NFR section and a list of questions they would take back to the client.",
+              "objective": "Learners will be able to convert an unstructured client conversation into a structured NFR draft.",
+              "outcome": "A reviewed NFR draft with numbered requirements and a question list ready for client validation.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Documenting Decisions with Architecture Decision Records",
+          "hours": 2.0,
+          "description": "Decisions made in meetings vanish unless they are written down in a form engineers will actually read. This chapter teaches the architecture decision record format, when a decision deserves a record, and how to run a lightweight ADR workflow with statuses, supersession and review inside a Git repository. Learners leave the chapter with a merged decision record and a maintained decision log produced in a hands-on clinic.",
+          "understanding": "Learners understand that a decision record's reader is a future engineer with no memory of the meeting, and they write for that reader. They know which decisions merit records and which only add noise.",
+          "why_important": "FDEs leave engagements; their ADRs are what allow the client's team to change the system safely afterwards.",
+          "terms": [
+            "architecture decision record",
+            "MADR",
+            "proposed status",
+            "superseded decision",
+            "decision log",
+            "consequence"
+          ],
+          "examples": [
+            "A one-page ADR choosing PostgreSQL over MongoDB for a catalogue service, including the rejected option",
+            "An ADR marked superseded with a pointer to the decision that replaced it",
+            "A decision log index page listing all ADRs for one project"
+          ],
+          "applications": [
+            "Capturing technology choices during a two-week client pilot",
+            "Onboarding client engineers onto inherited design decisions",
+            "Auditing why a system is the way it is before extending it"
+          ],
+          "exercises": [
+            "Write a MADR-format ADR for a supplied decision with two genuine options",
+            "Review a deliberately weak ADR and list what a future engineer could not reconstruct",
+            "Convert a long email thread about a design choice into a single decision record"
+          ],
+          "prereq_concepts": "Quality attribute scenarios from the previous chapter and Git basics from School D.",
+          "outcomes": [
+            "Judge which decisions merit an ADR and which do not",
+            "Write a complete ADR with context, options, decision and consequences",
+            "Run a lightweight ADR workflow with statuses and supersession in Git",
+            "Read a stranger's ADR and reconstruct the decision's rationale"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Unrecorded Decisions Become Tomorrow's Bugs",
+              "description": "Learners examine project failures caused by undocumented decisions, then define a simple rule for which decisions need recording: those that are expensive to reverse or that affect more than one team. The lesson sets the motivation for the record format taught next.",
+              "concepts": [
+                "decision durability",
+                "reversibility",
+                "knowledge loss"
+              ],
+              "topics": [
+                "failure stories from unrecorded decisions",
+                "reversible versus one-way doors",
+                "decision scope rules",
+                "cost of context reconstruction"
+              ],
+              "terms": [
+                "one-way door",
+                "decision debt",
+                "tribal knowledge"
+              ],
+              "example": "Walk-through of a GitHub repository where a mystery cron job exists only because its original decision was never written down.",
+              "hands_on": "Learners list five decisions from their own past projects and mark which ones deserved a record and why.",
+              "objective": "Learners will be able to identify decisions that require a record before they are acted on.",
+              "outcome": "A personal checklist of recordable-decision triggers applied to a live case study.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Anatomy of an ADR: Context, Options, Decision and Consequences",
+              "description": "The lesson walks through the MADR template field by field, showing how context, considered options, the decision itself and honest consequences produce a record that stays useful for years. Learners see how status fields govern the record's life cycle from proposed to superseded.",
+              "concepts": [
+                "ADR structure",
+                "option comparison",
+                "status lifecycle"
+              ],
+              "topics": [
+                "MADR fields and their purposes",
+                "writing consequences honestly",
+                "status transitions",
+                "superseding an ADR"
+              ],
+              "terms": [
+                "MADR",
+                "context",
+                "consequences",
+                "superseded"
+              ],
+              "example": "Annotated read-through of a strong production ADR that chose a managed vector database over a self-hosted one.",
+              "hands_on": "Learners complete a fill-in-the-blanks MADR for the choice between two frontend frameworks.",
+              "objective": "Learners will be able to fill every field of a MADR template with content a future engineer can trust.",
+              "outcome": "A completed MADR draft whose consequences section names at least one real downside of the chosen option.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "ADR Clinic: Drafting, Reviewing and Merging Decision Records",
+              "description": "In this clinic learners draft a full ADR for a decision from the module case study, exchange reviews in pairs using a supplied checklist and merge the accepted records through a pull request. Along the way the class builds and maintains the project decision log index.",
+              "concepts": [
+                "ADR review",
+                "pull-request workflow",
+                "decision log maintenance"
+              ],
+              "topics": [
+                "drafting under time pressure",
+                "peer review criteria for ADRs",
+                "merging via pull request",
+                "maintaining the decision log index"
+              ],
+              "terms": [
+                "pull request",
+                "review checklist",
+                "decision log index"
+              ],
+              "example": "The instructor merges a reviewed ADR live, showing the one-line index update and the superseding annotation of the old record.",
+              "hands_on": "Learners draft, review and merge one ADR each through a real pull request in the class repository.",
+              "objective": "Learners will be able to take an ADR from draft through peer review to a merged record.",
+              "outcome": "A merged pull request containing a review-approved ADR and an updated decision log index.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "P1-M02",
+      "title": "Reference Architectures for Integrated AI Solutions",
+      "hours": 9,
+      "description": "This module assembles the layers of an integrated AI application into a single reference architecture learners can reuse on client engagements. Chapters cover the core frontend, API and database layers; the AI-specific LLM gateway, RAG pipeline and vector store; and the enterprise integrations that carry data in and out. Security, cost, build-versus-buy and technology selection are treated as first-class design activities, closing with documented decisions.",
+      "purpose": "To give learners a proven starting template for AI solution design so that each new engagement starts from structure rather than a blank page.",
+      "concepts_skills": [
+        "Layered reference architecture for AI applications",
+        "Frontend concerns for AI UX: streaming, states and error handling",
+        "API gateway and backend-for-frontend patterns",
+        "Database, cache and vector store placement",
+        "LLM gateway and model-swap isolation",
+        "RAG ingestion and retrieval pipeline design",
+        "Enterprise integration patterns and asynchronous work",
+        "Security boundaries, cost modelling and build-versus-buy selection"
+      ],
+      "why_important": "FDEs deliver under time pressure; a reference architecture converts a blank whiteboard into a head start the client's engineers recognise and can extend.",
+      "prerequisites": "Learners should have completed module P1-M01.",
+      "objectives": [
+        "Draw the reference architecture from memory and explain each layer's responsibility",
+        "Adapt the reference architecture to a client scenario",
+        "Place LLM, RAG and integration components correctly for a given workload",
+        "Model the monthly cost of an LLM-backed workload",
+        "Apply a build-versus-buy scorecard and record the outcome"
+      ],
+      "activities": [
+        "Guided build of the reference architecture diagram layer by layer on a shared whiteboard",
+        "Cost modelling lab: spreadsheet the monthly LLM bill for 1,000 daily users",
+        "Build-versus-buy debate on a supplied scenario with scorecard scoring"
+      ],
+      "competencies": [
+        "Can design a full integrated AI application from requirements",
+        "Can justify each component's placement and its alternatives",
+        "Can estimate the cost profile of an AI solution before build",
+        "Can make and document defensible technology selections"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "The Core Reference Architecture: Frontend, API and Database Layers",
+          "hours": 3.0,
+          "description": "This chapter builds the backbone of the course reference architecture: the frontend, the API layer and the data layer. Learners study what each layer owns, how a request travels through them and where AI workloads strain conventional designs, such as streaming responses and long-running requests. By the end of the chapter learners can trace a single request across all layers and name the component responsible at every hop.",
+          "understanding": "Learners understand the reference architecture as a delivery map in which each layer has one responsibility and one failure mode, and they can trace a request across all layers without gaps.",
+          "why_important": "Every integrated AI solution the FDE delivers shares this backbone, so fluency here pays off on every engagement.",
+          "terms": [
+            "reference architecture",
+            "layered architecture",
+            "backend for frontend",
+            "polyglot persistence",
+            "cache invalidation",
+            "vector index"
+          ],
+          "examples": [
+            "Tracing one user question through frontend, API, application service, database and vector store",
+            "Designing the streaming response path for a chat endpoint with server-sent events",
+            "Splitting storage responsibilities between PostgreSQL, Redis and a vector store for a document Q&A service"
+          ],
+          "applications": [
+            "Whiteboarding a first-draft solution architecture in a client kickoff meeting",
+            "Reviewing an inherited codebase against the reference layers to find missing pieces",
+            "Planning team workstreams by layer on a fixed-deadline pilot"
+          ],
+          "exercises": [
+            "Label a blank reference-architecture diagram with responsibilities and one failure mode per layer",
+            "Sketch the API contract for a streaming assistant endpoint including error and cancellation cases",
+            "Assign data responsibilities across operational store, cache and vector index for a ticketing feature"
+          ],
+          "prereq_concepts": "Architectural views from module P1-M01 plus web application and database fundamentals from Schools F and E.",
+          "outcomes": [
+            "Draw the reference architecture from memory with correct responsibilities",
+            "Design frontend and API layers that handle streaming and failure",
+            "Place data responsibilities across operational store, cache and vector index",
+            "Trace a request end to end and name the component responsible at each hop"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Shape of an Integrated AI Application",
+              "description": "Learners meet the complete reference architecture — user interface, API layer, application services, operational database, vector store, LLM gateway and integration adapters — and learn the responsibility and the failure mode of each layer. The layered model is presented as a delivery map, not a mandate.",
+              "concepts": [
+                "layered architecture",
+                "responsibility assignment",
+                "reference architecture"
+              ],
+              "topics": [
+                "layers and their responsibilities",
+                "why layering aids team parallelism",
+                "the canonical request path",
+                "where AI components sit"
+              ],
+              "terms": [
+                "reference architecture",
+                "layer",
+                "responsibility",
+                "request path"
+              ],
+              "example": "The instructor walks one user question through every layer of the architecture diagram, naming the component responsible at each hop.",
+              "hands_on": "Learners label a blank reference-architecture diagram with responsibilities and one likely failure mode per layer.",
+              "objective": "Learners will be able to name each layer of the reference architecture and describe its single responsibility.",
+              "outcome": "A fully annotated diagram in which every layer carries a one-sentence responsibility statement.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Designing the Frontend and API Layers for AI Workloads",
+              "description": "AI applications place unusual demands on the frontend and API: token streaming, long-running requests, partial failures and optimistic interfaces. Learners design the presentation and API layers to handle streaming responses, request timeouts and graceful degradation to a fallback answer.",
+              "concepts": [
+                "streaming interfaces",
+                "API gateway",
+                "backend for frontend"
+              ],
+              "topics": [
+                "server-sent events and streaming UX",
+                "timeout and cancellation handling",
+                "backend-for-frontend pattern",
+                "degradation to a fallback answer"
+              ],
+              "terms": [
+                "server-sent events",
+                "backend for frontend",
+                "rate limiting",
+                "graceful degradation"
+              ],
+              "example": "Demo: the same chat interface rendered twice, once with and once without streaming, with the request timeline visible in browser tools.",
+              "hands_on": "Learners sketch the API contract for a streaming assistant endpoint, including error and cancellation responses.",
+              "objective": "Learners will be able to design frontend and API layers that survive slow, streaming and failing model calls.",
+              "outcome": "An API contract sketch covering success, streaming, timeout and empty-result cases.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Designing the Data Layer: Operational Store, Cache and Vector Index",
+              "description": "The data layer of an AI application is really three stores: the operational database for transactional truth, a cache for hot results and prompts, and a vector index for retrieval. Learners place each store, define consistency expectations and decide what is cached and what is recomputed.",
+              "concepts": [
+                "polyglot persistence",
+                "caching strategy",
+                "vector index placement"
+              ],
+              "topics": [
+                "operational versus analytical data",
+                "cache invalidation basics",
+                "vector store and embedding freshness",
+                "data flow from ingestion to answer"
+              ],
+              "terms": [
+                "polyglot persistence",
+                "cache invalidation",
+                "embedding freshness",
+                "source of truth"
+              ],
+              "example": "Whiteboard session placing PostgreSQL, Redis and a vector store around a document Q&A service and tracing one document's journey from upload to retrieval.",
+              "hands_on": "Learners assign storage responsibilities for a support-ticket summarisation feature across the three stores and defend the split.",
+              "objective": "Learners will be able to allocate data responsibilities across operational store, cache and vector index.",
+              "outcome": "A data-responsibility table naming the owner of each data class and its consistency expectation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Extending the Architecture with LLM Gateways, RAG Pipelines and Integrations",
+          "hours": 3.0,
+          "description": "This chapter adds the AI-specific and enterprise layers that turn the backbone into a working integrated solution. Learners design an LLM gateway that isolates model access, a RAG pipeline from ingestion to retrieval, and the integrations that connect the solution to surrounding client systems, including asynchronous work and its failure handling. Each component is treated as a long-lived architectural commitment with explicit consequences for cost, freshness and failure behaviour.",
+          "understanding": "Learners understand that model access, retrieval and integration are architectural commitments with long maintenance tails, not prompts and scripts scattered through the codebase. They can place each component and state its consequences for cost, freshness and failure behaviour.",
+          "why_important": "These three layers are where AI projects fail quietly: vendor lock-in, stale indexes and lost webhook events.",
+          "terms": [
+            "LLM gateway",
+            "model routing",
+            "ingestion pipeline",
+            "chunking",
+            "reranking",
+            "webhook",
+            "idempotency key"
+          ],
+          "examples": [
+            "A gateway design that swaps model providers with one configuration change and zero application code changes",
+            "Two RAG pipeline variants for a 50,000-document corpus, one optimised for freshness and one for query cost",
+            "A CRM update flowing through a webhook, a queue and two workers into both the database and the vector index"
+          ],
+          "applications": [
+            "Protecting a client from provider outages and price changes through gateway routing",
+            "Sizing an ingestion pipeline to a document volume and freshness requirement",
+            "Connecting a deployed AI solution to the client's CRM, email and ticketing systems"
+          ],
+          "exercises": [
+            "Design the gateway interface — methods, error types and usage metrics — for a multi-model application",
+            "Draft the ingestion and retrieval design for a contract-analysis assistant with chosen chunk sizes",
+            "Choose integration styles for five client systems and mark each hand-off synchronous or asynchronous with a reason"
+          ],
+          "prereq_concepts": "The core reference architecture from the previous chapter plus LLM, RAG and API fundamentals from Schools J, K and G.",
+          "outcomes": [
+            "Design a model-access layer that survives provider and pricing changes",
+            "Design a RAG pipeline sized to a corpus, a freshness requirement and a cost ceiling",
+            "Select and defend integration patterns for surrounding enterprise systems",
+            "Specify retry and idempotency behaviour for asynchronous work"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Isolating Model Access Behind an LLM Gateway",
+              "description": "Direct model calls scattered through an application make every model swap a rewrite. Learners design an LLM gateway that centralises provider calls, prompt assembly, retry logic, token accounting and model routing, isolating the rest of the system from vendor change.",
+              "concepts": [
+                "LLM gateway",
+                "provider abstraction",
+                "token accounting"
+              ],
+              "topics": [
+                "centralising prompt and provider calls",
+                "retries, backoff and failover between models",
+                "usage metering and budget caps",
+                "routing between cheap and premium models"
+              ],
+              "terms": [
+                "LLM gateway",
+                "provider abstraction",
+                "model routing",
+                "token budget"
+              ],
+              "example": "Demo: swapping one gateway configuration variable to move an application between model providers with zero application code changes.",
+              "hands_on": "Learners design the gateway interface — methods, error types and usage metrics — for a multi-model application.",
+              "objective": "Learners will be able to design a model-access layer that survives provider, model and pricing changes.",
+              "outcome": "A gateway interface design listing each operation, its failure modes and the usage data it must emit.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Designing the RAG Pipeline from Ingestion to Retrieval",
+              "description": "Retrieval-augmented generation is an architectural commitment, not a prompt trick. Learners design the full pipeline — document ingestion, chunking, embedding, index maintenance, retrieval and reranking — and weigh freshness against query cost at every stage of the design.",
+              "concepts": [
+                "RAG pipeline design",
+                "ingestion pipeline",
+                "retrieval quality versus cost"
+              ],
+              "topics": [
+                "chunking strategy and index schema",
+                "embedding model choices and versioning",
+                "hybrid and reranked retrieval",
+                "keeping the index fresh"
+              ],
+              "terms": [
+                "ingestion pipeline",
+                "chunking",
+                "reranking",
+                "index freshness"
+              ],
+              "example": "Diagram session: two RAG pipeline variants for a 50,000-document client corpus, one optimised for freshness and one for query cost, compared on a whiteboard.",
+              "hands_on": "Learners draft the ingestion and retrieval design for a contract-analysis assistant, choosing chunk sizes and refresh cadence.",
+              "objective": "Learners will be able to design a RAG pipeline sized to a corpus, a freshness requirement and a cost ceiling.",
+              "outcome": "A pipeline design with named stages, chosen parameters and a stated freshness-versus-cost trade-off.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Connecting Enterprise Systems: Integration Patterns and Asynchronous Work",
+              "description": "Client solutions never live alone. Learners connect the reference architecture to enterprise systems through REST calls, webhooks and message queues, choosing between synchronous and asynchronous hand-offs and placing long-running work in background jobs with retries and idempotency.",
+              "concepts": [
+                "enterprise integration patterns",
+                "asynchronous processing",
+                "idempotency"
+              ],
+              "topics": [
+                "synchronous calls versus events",
+                "webhook receivers and verification",
+                "queues, workers and retries",
+                "idempotency keys and dead-letter queues"
+              ],
+              "terms": [
+                "webhook",
+                "message queue",
+                "idempotency key",
+                "dead-letter queue"
+              ],
+              "example": "Trace of a customer-record update flowing from a CRM webhook through a queue into both the operational database and the vector index.",
+              "hands_on": "Learners choose integration styles for five client systems and mark each hand-off synchronous or asynchronous with a stated reason.",
+              "objective": "Learners will be able to select and defend integration patterns between an AI solution and surrounding enterprise systems.",
+              "outcome": "An integration map of five enterprise systems with chosen patterns and specified failure handling.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Security, Cost and Build-versus-Buy in AI Solution Design",
+          "hours": 3.0,
+          "description": "Design decisions are constrained by three forces clients care about immediately: security, cost and what to buy instead of build. This chapter teaches learners to draw trust boundaries around an AI solution, to model its monthly LLM cost, and to run a weighted build-versus-buy scorecard, closing with the decision log that records the outcomes. The chapter treats these three forces as design-time activities rather than post-hoc reviews, and every choice made is written down with evidence.",
+          "understanding": "Learners understand that security, cost and selection are design-time activities with architectural consequences, and that recording them is part of the design, not paperwork after it.",
+          "why_important": "Clients ask about data safety, monthly bills and make-versus-buy before they ask about anything else.",
+          "terms": [
+            "trust boundary",
+            "tenant isolation",
+            "token pricing",
+            "total cost of ownership",
+            "weighted scorecard",
+            "decision log"
+          ],
+          "examples": [
+            "Marking every point where data leaves the client's control in the reference architecture, including external LLM APIs",
+            "A 30-line cost model showing one caching decision halving a projected monthly bill",
+            "A scorecard comparing a self-hosted open-source vector database against a managed service for a small client team"
+          ],
+          "applications": [
+            "Answering a client security review before it arrives",
+            "Sizing a pilot budget from expected usage before build starts",
+            "Deciding between a managed AI service and custom components on delivery evidence"
+          ],
+          "exercises": [
+            "Overlay trust boundaries and sensitive-data flows on a reference architecture diagram and propose one redesign",
+            "Build a cost model for 1,000 daily users and identify the design change with the biggest saving",
+            "Score two real options for a document store decision and convert the result into a decision record"
+          ],
+          "prereq_concepts": "The full reference architecture from chapters 4 and 5 plus the ADR practice from module P1-M01.",
+          "outcomes": [
+            "Mark trust boundaries and sensitive-data paths on a design and adjust the design accordingly",
+            "Produce a monthly cost estimate with volume scenarios and reduction levers",
+            "Run a weighted build-versus-buy scorecard and defend the result",
+            "Convert selection results into logged, evidence-linked decision records"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Drawing Security Boundaries Around an AI Solution",
+              "description": "Learners identify where an AI design handles sensitive data and draw trust boundaries accordingly: authentication and authorisation at the edge, tenant isolation, data residency and PII redaction before any external model call. Prompt injection is treated as an architectural input, not only a prompt problem.",
+              "concepts": [
+                "trust boundaries",
+                "tenant isolation",
+                "data protection"
+              ],
+              "topics": [
+                "authenticating users and services",
+                "multi-tenant data isolation",
+                "PII handling and redaction before model calls",
+                "prompt injection as an architectural input"
+              ],
+              "terms": [
+                "trust boundary",
+                "tenant isolation",
+                "data residency",
+                "PII redaction"
+              ],
+              "example": "A security review of the reference architecture marking every point where data leaves the client's control, including external LLM APIs.",
+              "hands_on": "Learners overlay trust boundaries and sensitive-data flows on their reference architecture diagram and flag one redesign.",
+              "objective": "Learners will be able to mark trust boundaries and sensitive-data paths on a design and adjust the design accordingly.",
+              "outcome": "An annotated diagram with explicit boundaries, plus one documented security-driven design change.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Modelling the Monthly Cost of an LLM-Backed Solution",
+              "description": "Cost is a design constraint that surprises teams after launch. Learners build a simple cost model combining per-token pricing, expected query volume, caching effects and fixed infrastructure, then find the design changes — caching, routing, smaller models — that bend the curve before the bill does.",
+              "concepts": [
+                "cost modelling",
+                "token economics",
+                "cost-aware design"
+              ],
+              "topics": [
+                "estimating tokens per request",
+                "volume scenarios and peaks",
+                "cache hit-rate effects",
+                "routing cheap versus premium models"
+              ],
+              "terms": [
+                "cost per query",
+                "token pricing",
+                "cache hit rate",
+                "unit economics"
+              ],
+              "example": "Spreadsheet demo: a 30-line cost model showing that one caching decision cuts a projected monthly bill by roughly half.",
+              "hands_on": "Learners build a cost model for 1,000 daily users and identify the single design change with the biggest saving.",
+              "objective": "Learners will be able to produce a monthly cost estimate for a design and name the levers that reduce it.",
+              "outcome": "A working cost spreadsheet with three volume scenarios and one recommended cost-reducing design change.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Deciding Build versus Buy with a Selection Scorecard",
+              "description": "Every component can be built, bought or borrowed. Learners apply a weighted scorecard — total cost, time to value, differentiation, maintenance burden and lock-in — to decide honestly, and they learn when a managed service beats a custom build on the criteria that matter.",
+              "concepts": [
+                "build-versus-buy analysis",
+                "weighted scorecard",
+                "total cost of ownership"
+              ],
+              "topics": [
+                "build, buy and open-source options",
+                "weighted criteria scoring",
+                "total cost of ownership",
+                "lock-in and exit costs"
+              ],
+              "terms": [
+                "total cost of ownership",
+                "time to value",
+                "vendor lock-in",
+                "weighted scorecard"
+              ],
+              "example": "Scorecard worked example comparing a self-hosted open-source vector database against a managed service for a three-person client team.",
+              "hands_on": "Learners score two real options for a document store decision and record the winner with its closest margin.",
+              "objective": "Learners will be able to run a weighted build-versus-buy scorecard and defend the result to a sceptical client engineer.",
+              "outcome": "A completed scorecard with weighted scores, a decision and the criterion that nearly reversed it.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Recording Technology Selections in the Decision Log",
+              "description": "Selections only count when they are written down. Learners close the loop by turning their scorecard results into short ADR entries, linking the benchmark evidence, and updating the decision log so the client's engineers inherit the reasoning behind the conclusion.",
+              "concepts": [
+                "decision logging",
+                "evidence linking",
+                "documented rationale"
+              ],
+              "topics": [
+                "scorecard to ADR conversion",
+                "linking benchmark evidence",
+                "keeping the log current during design",
+                "handover of decision history"
+              ],
+              "terms": [
+                "decision log",
+                "evidence link",
+                "design rationale"
+              ],
+              "example": "The instructor converts the class scorecard result into a merged ADR in under ten minutes, live, with the benchmark linked.",
+              "hands_on": "Learners convert their scorecard from the previous lesson into a complete ADR entry in the class decision log.",
+              "objective": "Learners will be able to convert a technology selection into a logged, evidence-linked decision record.",
+              "outcome": "One merged ADR per learner that a reviewer can evaluate without any further verbal explanation.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "P1-M03",
+      "title": "Design Documentation, C4 Diagrams and Design Reviews",
+      "hours": 8,
+      "description": "A design that cannot be communicated does not exist. This module teaches the C4 model for diagrams, the structure of a solution design document, and the practice of design reviews. Learners whiteboard under time pressure, write for handover to engineers who were not in the room, and present architecture to mixed audiences of engineers, managers and clients.",
+      "purpose": "To make learners fluent in the artefacts and rituals — diagrams, documents and reviews — that carry a design from one engineer's head into a shared team asset.",
+      "concepts_skills": [
+        "C4 model: context, container, component and dynamic diagrams",
+        "Diagram tooling with Structurizr, Mermaid and PlantUML",
+        "Solution design document structure",
+        "Writing for handover to unknown readers",
+        "Whiteboarding and live explanation practice",
+        "Running and receiving design reviews"
+      ],
+      "why_important": "FDE handovers succeed or fail on the quality of the design documentation left behind with the client team.",
+      "prerequisites": "Learners should have completed modules P1-M01 and P1-M02.",
+      "objectives": [
+        "Draw a complete C4 diagram set for a designed solution",
+        "Write a structured solution design document",
+        "Run a design review with constructive, specific feedback",
+        "Revise a design from review findings",
+        "Explain a design to mixed technical and business audiences"
+      ],
+      "activities": [
+        "C4 clinic: produce context, container and one dynamic diagram for the module case study",
+        "Whiteboard roulette: learners explain a diagram they have never seen in five minutes",
+        "Full design review of a peer's design document with written findings"
+      ],
+      "competencies": [
+        "Can produce legible, audience-appropriate architecture diagrams",
+        "Can write a design document a new engineer can implement from",
+        "Can give and receive review feedback professionally",
+        "Can communicate a design credibly under time pressure"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Communicating Architecture with the C4 Model",
+          "hours": 3.0,
+          "description": "This chapter teaches the C4 model as a disciplined way to zoom in and out of a design. Learners diagnose why most architecture diagrams fail their readers, then build context, container, component and dynamic diagrams as code with Structurizr DSL and Mermaid export, under hygiene rules that keep a diagram set maintainable. Practice is continuous, and every learner leaves with a committed, reviewed diagram set for the module case study.",
+          "understanding": "Learners understand that a diagram communicates only when its abstraction level and audience are chosen deliberately, and that diagrams must live under version control and review like code.",
+          "why_important": "The C4 diagram set is the shared language between the FDE, the client's engineers and future maintainers.",
+          "terms": [
+            "C4 model",
+            "system context diagram",
+            "container diagram",
+            "component diagram",
+            "dynamic diagram",
+            "Structurizr DSL"
+          ],
+          "examples": [
+            "A before-and-after makeover of an unreadable integration diagram pulled from a real project wiki",
+            "Live build of context and container diagrams for a document assistant in Structurizr DSL with Mermaid export",
+            "A dynamic diagram of the streaming-answer scenario compared with its static container diagram"
+          ],
+          "applications": [
+            "Opening a client engagement with a context diagram both sides can validate",
+            "Handing a container diagram to the client's platform team for infrastructure planning",
+            "Explaining a failed request path to stakeholders with a dynamic diagram"
+          ],
+          "exercises": [
+            "Grade three supplied diagrams against a failure-mode checklist and rewrite the worst one's legend",
+            "Produce context and container diagrams from DSL source committed to a repository",
+            "Draw one component diagram and one dynamic diagram for the streaming-answer scenario"
+          ],
+          "prereq_concepts": "The reference architecture from module P1-M02 and the architectural views from module P1-M01.",
+          "outcomes": [
+            "Diagnose why a diagram fails and choose the correct abstraction level",
+            "Produce C4 context and container diagrams as version-controlled code",
+            "Draw component and dynamic diagrams that answer a specific stated question",
+            "Keep a diagram set consistent, owned and reviewed"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Most Architecture Diagrams Fail Their Readers",
+              "description": "Learners dissect typical box-and-line diagrams and find why they fail: mixed abstraction levels, unlabelled arrows and unexplained acronyms. The lesson introduces abstraction levels as the cure and previews how the C4 model enforces them.",
+              "concepts": [
+                "abstraction levels",
+                "audience analysis",
+                "diagram hygiene"
+              ],
+              "topics": [
+                "common diagram failure modes",
+                "one diagram, one audience, one abstraction",
+                "labelling arrows with data and protocols",
+                "legend and notation discipline"
+              ],
+              "terms": [
+                "abstraction level",
+                "legend",
+                "notation",
+                "audience"
+              ],
+              "example": "A before-and-after makeover of one unreadable integration diagram pulled from a real project wiki.",
+              "hands_on": "Learners grade three supplied diagrams against a failure-mode checklist and rewrite the worst offender's title and legend.",
+              "objective": "Learners will be able to diagnose why a diagram fails and state which abstraction level it should target.",
+              "outcome": "Three graded diagrams with failure modes named and one improved legend.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "System Context and Container Diagrams with Structurizr DSL",
+              "description": "Learners build the two most-used C4 diagrams: the system context diagram showing people and systems at distance, and the container diagram showing deployable units and their technologies. Practice uses Structurizr DSL with Mermaid export so diagrams live in version control as code.",
+              "concepts": [
+                "C4 context level",
+                "container level",
+                "diagrams as code"
+              ],
+              "topics": [
+                "context diagram elements and scope",
+                "container diagram responsibilities and technology labels",
+                "Structurizr DSL basics",
+                "exporting to Mermaid and PNG for docs"
+              ],
+              "terms": [
+                "C4 model",
+                "system context diagram",
+                "container diagram",
+                "Structurizr DSL"
+              ],
+              "example": "Live build: the instructor codes the context and container diagrams for a document assistant in Structurizr DSL and exports them to Markdown docs.",
+              "hands_on": "Learners write Structurizr DSL for the context and container diagrams of their module design and export them to Mermaid.",
+              "objective": "Learners will be able to produce C4 context and container diagrams from DSL source stored in version control.",
+              "outcome": "Two committed diagram sources that render into legible context and container views.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Component and Dynamic Diagrams for Deeper Design Detail",
+              "description": "The lesson moves inside one container to draw component-level detail, then switches to dynamic diagrams that trace a single scenario in call order. Learners learn when to stop drilling down and when a sequence-style dynamic view explains a design faster than any static picture.",
+              "concepts": [
+                "component diagram",
+                "dynamic diagram",
+                "zoom discipline"
+              ],
+              "topics": [
+                "component-level responsibilities",
+                "dynamic diagrams as ordered interactions",
+                "choosing the scenario worth drawing",
+                "keeping detail proportional to decision risk"
+              ],
+              "terms": [
+                "component diagram",
+                "dynamic view",
+                "sequence diagram",
+                "responsibility"
+              ],
+              "example": "A dynamic diagram of the 'user asks a question, answer streams back' scenario shown next to its static container diagram to reveal what each explains.",
+              "hands_on": "Learners draw one component diagram and one dynamic diagram for the streaming-answer scenario of their design.",
+              "objective": "Learners will be able to draw component and dynamic C4 views that answer a specific stated question.",
+              "outcome": "Two diagrams each annotated with the design question it exists to answer.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Diagram Hygiene, Notation and Version-Control Workflow",
+              "description": "Learners apply the hygiene rules that keep C4 diagram sets maintainable: consistent colour and notation, a shared legend, title and numbering conventions, and a review step in the pull request. Diagrams are treated as code with owners and a change process, so they stay true after the code moves.",
+              "concepts": [
+                "notation consistency",
+                "diagram ownership",
+                "review workflow"
+              ],
+              "topics": [
+                "legend and colour conventions",
+                "naming and numbering diagrams",
+                "diagram review in pull requests",
+                "keeping diagrams alive after code changes"
+              ],
+              "terms": [
+                "legend",
+                "diagram owner",
+                "notation standard",
+                "pull request review"
+              ],
+              "example": "A pull request shown in which a diagram update is required alongside the code change that invalidated the old drawing.",
+              "hands_on": "Learners run a diagram review on a peer's diagram set using the hygiene checklist and file findings as issues.",
+              "objective": "Learners will be able to keep a diagram set consistent, owned and version-controlled.",
+              "outcome": "A peer-reviewed diagram set with a legend, numbered titles and three filed improvement issues.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Writing the Solution Design Document",
+          "hours": 2.5,
+          "description": "This chapter turns designs into documents. Learners assemble the standard design-document skeleton, write for the reader who was not in the room, and publish the result as docs-as-code through a template, a review and a pull request, so the document outlives the engagement that produced it. A rewrite clinic applies a handover checklist to deliberately jargon-heavy prose until a newcomer can act on it.",
+          "understanding": "Learners understand the design document as the handover artefact whose real reader is a stranger, and they know the sections, tone and publication workflow that make such a document usable.",
+          "why_important": "The design document is what the client's engineers read when the FDE has already flown home.",
+          "terms": [
+            "design document",
+            "non-goal",
+            "alternatives considered",
+            "handover",
+            "docs-as-code"
+          ],
+          "examples": [
+            "A read-through of a strong six-page design document from a real AI assistant project, mapped to the skeleton",
+            "Two versions of the same design paragraph — before and after a handover-focused rewrite",
+            "A template repository with three published design documents and a visible history of template improvements"
+          ],
+          "applications": [
+            "Leaving a usable design document behind at the end of a client pilot",
+            "Getting a design decision approved by a remote architecture board",
+            "Onboarding new engineers onto a project mid-flight"
+          ],
+          "exercises": [
+            "Outline a design document for the module solution with real content in the context and goals sections",
+            "Rewrite one page of a deliberately jargon-heavy design document for a reader who was not in the room",
+            "Publish a design document through a reviewed pull request using the class template"
+          ],
+          "prereq_concepts": "C4 diagrams from the previous chapter and the ADR writing practice from module P1-M01.",
+          "outcomes": [
+            "Outline a complete design document with every standard section started",
+            "Rewrite technical prose so a newcomer can act on it without questions",
+            "Publish design documents through a repeatable docs-as-code workflow",
+            "State non-goals and alternatives honestly in a written design"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Design Document Skeleton: Context, Goals and Decisions",
+              "description": "Learners assemble the standard design-document skeleton: problem context, goals and non-goals, proposed design with diagrams, alternatives considered, risks and open questions. Each section is taught together with the reader it must satisfy, from implementer to reviewer to sponsor.",
+              "concepts": [
+                "design document structure",
+                "goals and non-goals",
+                "alternatives section"
+              ],
+              "topics": [
+                "sections in delivery order",
+                "stating non-goals explicitly",
+                "alternatives considered as honest options",
+                "risks and mitigations"
+              ],
+              "terms": [
+                "design document",
+                "non-goal",
+                "alternative considered",
+                "open question"
+              ],
+              "example": "Read-through of a strong six-page design document from a real AI assistant project, mapping each section to its skeleton slot.",
+              "hands_on": "Learners outline a design document for their module solution, writing real content for the context and goals sections.",
+              "objective": "Learners will be able to outline a complete design document with every standard section started.",
+              "outcome": "A document outline in which context, goals, non-goals and at least one alternative are drafted in full sentences.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing for Handover: The Reader Who Was Not in the Room",
+              "description": "The true test of a design document is whether an engineer who missed every meeting can implement from it. Learners practise writing unambiguous component descriptions, decision rationale and rollout steps, and cutting jargon that the client's mixed team will not share.",
+              "concepts": [
+                "audience-aware writing",
+                "unambiguous specification",
+                "handover quality"
+              ],
+              "topics": [
+                "assuming zero meeting context",
+                "defining terms on first use",
+                "writing implementable component descriptions",
+                "handover checklist review"
+              ],
+              "terms": [
+                "handover",
+                "ambiguity",
+                "defined term",
+                "rollout plan"
+              ],
+              "example": "Two versions of the same design paragraph — before and after a handover-focused rewrite — judged against a checklist by the class.",
+              "hands_on": "Learners rewrite one page of a deliberately jargon-heavy design document for a reader who was not in the room.",
+              "objective": "Learners will be able to rewrite technical prose so a newcomer can act on it without questions.",
+              "outcome": "A rewritten page that scores full marks on the class handover checklist.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Template, Review and Publication as Docs-as-Code",
+              "hours": 0.5,
+              "description": "Learners finalise a reusable design-document template with the class, store it as Markdown in the repository, and publish their documents through the same pull-request flow as code. The lesson covers template governance and keeping published designs in sync with what gets built.",
+              "concepts": [
+                "docs-as-code",
+                "template governance",
+                "publication workflow"
+              ],
+              "topics": [
+                "Markdown template structure",
+                "pull-request publication",
+                "template versioning",
+                "keeping designs current after changes"
+              ],
+              "terms": [
+                "docs-as-code",
+                "template",
+                "publication",
+                "version control"
+              ],
+              "example": "A template repository shown with three published design documents and a visible history of template improvements.",
+              "hands_on": "Learners install the class template in a repository and publish their design document through a reviewed pull request.",
+              "objective": "Learners will be able to publish design documents through a repeatable docs-as-code workflow.",
+              "outcome": "A published design document, in the repository, merged through review with the template credited.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Design Reviews, Whiteboarding and Mixed Audiences",
+          "hours": 2.5,
+          "description": "The final chapter trains the social half of architecture: running design reviews with a clear contract, whiteboarding credible designs under time pressure, and adapting one design story for engineers, managers and clients. Learners run a full review of a peer's design and revise their own from the findings. Two timed whiteboard rounds build the confidence to sketch a credible design live in front of a client.",
+          "understanding": "Learners understand that review quality depends on the contract between author and reviewers, and that the same design must be told differently to different audiences without becoming different designs.",
+          "why_important": "Designs improve through challenge; careers improve through receiving challenge well.",
+          "terms": [
+            "design review",
+            "finding",
+            "whiteboarding",
+            "audience framing",
+            "facilitator"
+          ],
+          "examples": [
+            "Two short role-plays of the same review, one without and one with a review contract",
+            "The instructor whiteboarding the reference architecture from a cold brief in exactly ten minutes while narrating every decision",
+            "One container diagram presented three ways to panels role-playing engineer, manager and client audiences"
+          ],
+          "applications": [
+            "Presenting a proposed design to a client's architecture board",
+            "Running an internal review before a fixed client deadline",
+            "Sketching a credible design live during a client workshop"
+          ],
+          "exercises": [
+            "Draft the review contract and findings log the class will use",
+            "Complete two timed whiteboard rounds from unseen briefs with peer scoring",
+            "Run a full design review of a peer's design document and log findings"
+          ],
+          "prereq_concepts": "Design documents and C4 diagrams from the previous two chapters.",
+          "outcomes": [
+            "Set up and run a design review with agreed roles and a findings log",
+            "Whiteboard a coherent design and narrate decisions within ten minutes",
+            "Present one design to technical, management and client audiences",
+            "Turn review findings into concrete design changes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Design Review Contract: Roles, Etiquette and Findings",
+              "hours": 0.5,
+              "description": "A design review only works when the contract is clear: the author asks for specific help, reviewers critique the design rather than the designer, and findings are recorded. Learners set up the roles, the agenda and the findings log used for the rest of the module.",
+              "concepts": [
+                "review contract",
+                "reviewer roles",
+                "findings log"
+              ],
+              "topics": [
+                "author and reviewer responsibilities",
+                "agenda and timeboxes",
+                "critique etiquette",
+                "recording actionable findings"
+              ],
+              "terms": [
+                "design review",
+                "finding",
+                "timebox",
+                "facilitator"
+              ],
+              "example": "Two short role-plays of the same review, one without and one with the contract, showing how findings survive or evaporate.",
+              "hands_on": "Learners draft the review contract and findings log template the class will use, then agree it by vote.",
+              "objective": "Learners will be able to set up and run a design review with agreed roles and a findings log.",
+              "outcome": "An agreed review contract and a findings log template ready for use.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Whiteboarding a Design Under Time Pressure",
+              "hours": 1.0,
+              "description": "FDEs must sketch credible architecture live in front of clients. Learners practise whiteboarding a design in ten minutes from a short brief, narrating decisions as they draw, then repeat the round with a harder brief and targeted feedback on clarity and confidence.",
+              "concepts": [
+                "live sketching",
+                "narrated design",
+                "confidence under pressure"
+              ],
+              "topics": [
+                "the ten-minute whiteboard routine",
+                "narrating trade-offs while drawing",
+                "handling interruption and questions",
+                "recovering from mistakes visibly"
+              ],
+              "terms": [
+                "whiteboarding",
+                "narration",
+                "pacing",
+                "cold brief"
+              ],
+              "example": "The instructor whiteboards the reference architecture from a cold brief in exactly ten minutes while narrating every decision aloud.",
+              "hands_on": "Learners complete two timed whiteboard rounds from unseen briefs with peer scoring on structure and explanation.",
+              "objective": "Learners will be able to produce and explain a coherent architecture sketch within ten minutes.",
+              "outcome": "Two timed sketches scored by peers, with the second round showing measurable improvement.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Presenting Architecture to Engineers, Managers and Clients",
+              "hours": 1.0,
+              "description": "The same design needs three tellings. Learners adapt one architecture story for a technical audience that wants detail, a management audience that wants risk and cost, and a client audience that wants outcomes, then run a full design review on a peer's design and incorporate the findings.",
+              "concepts": [
+                "audience adaptation",
+                "design review participation",
+                "findings triage"
+              ],
+              "topics": [
+                "three-audience framing of one design",
+                "leading with risk and cost for managers",
+                "leading with outcomes for clients",
+                "triaging review findings into the design"
+              ],
+              "terms": [
+                "audience framing",
+                "executive summary",
+                "finding triage",
+                "design revision"
+              ],
+              "example": "One container diagram presented three ways in five minutes each to panels role-playing the three audiences.",
+              "hands_on": "Learners run a full design review of a peer's design document, log findings, and revise their own design from the findings they receive.",
+              "objective": "Learners will be able to present one design to three audiences and turn review findings into design changes.",
+              "outcome": "Three audience-adapted presentations plus a revised design with a findings-to-changes table.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

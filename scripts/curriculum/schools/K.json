@@ -1,0 +1,38 @@
+{
+  "code": "K",
+  "title": "School K — Embeddings, Vector Databases and Retrieval-Augmented Generation",
+  "description": "School K turns language into geometry and geometry into grounded answers. Learners study how embedding models represent words, sentences and documents as high-dimensional vectors, how to measure similarity between them, and how to store and search those vectors at scale in pgvector, Chroma and FAISS. They build semantic search systems with metadata filtering and hybrid keyword-plus-vector ranking before assembling the full retrieval-augmented generation pipeline: ingestion, chunking, retrieval, reranking, generation and citations. The school then shifts from building to proving, with golden datasets, faithfulness and relevance metrics, and automated evaluation using RAGAS and LLM-as-judge. Finally learners harden their systems for production, covering failure modes, hallucination control, permissions, multi-tenancy and document freshness. By graduation a learner can stand up a document-grounded question-answering system that a customer can audit end to end.",
+  "purpose": "Grounding LLM output in an organisation's own documents is the most requested pattern in deployed AI, and retrieval quality decides whether those systems succeed or embarrass their vendors. This school exists to make learners the engineer on site who can build, prove and defend such systems. Every downstream AI role in this programme assumes the retrieval skills taught here.",
+  "skills": [
+    "Generating and comparing text embeddings with open-source and hosted models",
+    "Computing cosine similarity and vector distances from scratch and in NumPy",
+    "Visualising and auditing embedding spaces with PCA and t-SNE",
+    "Indexing and querying vectors with pgvector, Chroma and FAISS",
+    "Tuning approximate nearest neighbour indexes for latency and recall",
+    "Designing metadata schemas and filtered vector queries",
+    "Building hybrid keyword-plus-semantic search with BM25 and reciprocal rank fusion",
+    "Constructing end-to-end RAG pipelines with chunking, reranking and citations",
+    "Evaluating RAG systems with faithfulness, relevance and retrieval metrics",
+    "Hardening RAG for production with permissions, freshness and hallucination controls"
+  ],
+  "prerequisites": "Learners arrive from Schools E, H and J: comfortable with PostgreSQL and data pipelines, vectors and dot products, and LLM APIs and prompting. They should have completed E2, H1, J1 and J2 before starting this school.",
+  "outcomes": [
+    "Represent words, sentences and documents as embeddings and reason about their geometry",
+    "Choose an embedding model using dimensionality, cost, speed and language criteria",
+    "Build semantic search over a real corpus with pgvector, Chroma or FAISS",
+    "Combine keyword and vector signals into a hybrid ranking pipeline",
+    "Assemble an end-to-end RAG pipeline from ingestion to cited answers",
+    "Evaluate retrieval and generation quality with golden datasets and standard metrics",
+    "Diagnose RAG failure modes and apply targeted pipeline fixes",
+    "Design permission, tenancy and freshness strategies for enterprise RAG deployments"
+  ],
+  "deliverables": [
+    "A semantic search service over a real document corpus backed by an ANN index",
+    "A measured comparison report of pgvector, Chroma and FAISS on the same corpus",
+    "A hybrid search endpoint combining BM25 and vector ranking with reciprocal rank fusion",
+    "An end-to-end RAG question-answering pipeline with reranking and inline citations",
+    "A golden dataset with an automated RAG evaluation report",
+    "A production hardening checklist covering permissions, freshness and failure modes"
+  ],
+  "fde_relationship": "Forward Deployed Engineers are usually the first people asked to connect a customer's scattered documents to an AI system, and retrieval-augmented generation is the pattern they implement most on site. The engineer who can chunk a corpus well, tune an ANN index, prove retrieval quality with a golden dataset and defend citations to a sceptical customer keeps the deployment alive. This school supplies exactly that toolkit, from the first vector to the production hardening plan. Its deliverables double as the portfolio artefacts that hiring managers for AI application roles expect to see."
+}

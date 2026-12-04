@@ -1,0 +1,721 @@
+{
+  "code": "E3",
+  "school": "E",
+  "title": "Data Processing and Engineering with Python",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course moves between raw data and usable data. Learners master the pandas workflow: loading CSV, JSON and Excel exports, inspecting and filtering, cleaning missing values and duplicates, fixing types, then reshaping with groupby and merge to produce business summaries. The second half turns these skills into engineering: extract-transform-load pipelines that pull from files, APIs and databases, validate and transform records, load into PostgreSQL, and run reliably with logging, incremental loads and scheduling.",
+  "studies": [
+    "Series and DataFrame fundamentals",
+    "Loading data from CSV, JSON, Excel and SQL",
+    "Cleaning missing values, duplicates and types",
+    "Selection, filtering and sorting in pandas",
+    "groupby aggregation and merge workflows",
+    "Exporting results and reporting",
+    "ETL concepts, extraction, validation, transformation and loading",
+    "Pipeline logging, incremental loads and scheduling"
+  ],
+  "why_fde": "Customer data arrives as messy exports, not as clean tables. FDEs who can turn an ugly file into a trustworthy dataset and a repeatable pipeline deliver integration value in days rather than weeks.",
+  "prerequisites": "Learners should have completed C1, E1 and E2; pandas assumes Python fluency, and the ETL work loads into PostgreSQL.",
+  "technologies": [
+    "pandas",
+    "Jupyter notebooks",
+    "requests",
+    "SQLAlchemy",
+    "PostgreSQL",
+    "cron",
+    "Apache Airflow (awareness)"
+  ],
+  "outcomes": [
+    "Learners can load and inspect datasets from CSV, JSON, Excel and databases",
+    "Learners can clean missing values, duplicates and wrong types reproducibly",
+    "Learners can summarise and join datasets with groupby and merge",
+    "Learners can export results and present findings clearly",
+    "Learners can build an ETL pipeline that extracts, validates, transforms and loads data",
+    "Learners can add logging, incremental loading and scheduling to a pipeline"
+  ],
+  "assignments": [
+    "Orders Analysis Report — a cleaned, merged and summarised analysis of a raw orders export, presented with a short written story",
+    "Multi-Source Ingestion — extract and reconcile order data from a CSV export and a mock REST API",
+    "Capstone ETL Pipeline — an orders-to-invoices pipeline with validation, PostgreSQL loading, logging and incremental runs"
+  ],
+  "final_assessment": "Learners receive a new raw business export and must deliver a documented pipeline and a summary report within a timed session, defending their cleaning and validation decisions.",
+  "modules": [
+    {
+      "code": "E3-M01",
+      "title": "Data Processing with pandas: Clean, Transform, Summarise",
+      "hours": 13,
+      "description": "This module builds the pandas muscle memory that data work demands. Learners meet Series and DataFrames, load order data from CSV, JSON and Excel, inspect new datasets systematically, and select and filter with confidence. A full chapter on cleaning tackles missing values, duplicates, messy text and wrong types. The closing chapter reshapes data with groupby aggregations, joins datasets with merge, and ends with an export plus a written data story.",
+      "purpose": "To make learners fast and reliable at turning raw business exports into trustworthy, summarised, presentable data.",
+      "concepts_skills": [
+        "Series and DataFrame anatomy",
+        "Loading CSV, JSON, Excel and SQL sources",
+        "Systematic dataset inspection",
+        "Selection and boolean filtering",
+        "Handling missing values and duplicates",
+        "Type conversion and string cleaning",
+        "groupby aggregation",
+        "merge and join in pandas",
+        "Exporting and reporting"
+      ],
+      "why_important": "Nearly all customer data work starts with a messy file and ends with a summary someone can act on, and pandas is the industry workhorse for that journey.",
+      "prerequisites": "Learners must have completed C1 and E1.",
+      "objectives": [
+        "Explain Series and DataFrame structures",
+        "Load data from the four common source types",
+        "Inspect and profile an unfamiliar dataset",
+        "Clean missing values, duplicates and types",
+        "Aggregate with groupby and join with merge",
+        "Export results and write a short data story"
+      ],
+      "activities": [
+        "A guided tour of a realistic orders export",
+        "A cleaning lab on a deliberately corrupted dataset",
+        "A groupby and merge reporting workshop",
+        "The orders analysis report assignment"
+      ],
+      "competencies": [
+        "Can take an unseen export to a clean, summarised deliverable",
+        "Can justify each cleaning decision in writing",
+        "Can connect pandas work to the wider Python ecosystem"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Getting Started with pandas: Series, DataFrames and Loading Data",
+          "hours": 4.5,
+          "description": "Learners install pandas and understand what it is for: a labelled, column-oriented toolkit for tabular data. They study Series and DataFrames, load the same order data from CSV, JSON and Excel to see format differences, learn a systematic inspection routine for unfamiliar datasets, and practise selecting columns and filtering rows.",
+          "understanding": "Learners understand the DataFrame as the central object of Python data work and can get any tabular file into one.",
+          "why_important": "Nothing in Python data engineering happens before the data is loaded and understood; this chapter is that step.",
+          "terms": ["Series", "DataFrame", "index", "dtype", "read_csv", "value_counts"],
+          "examples": [
+            "Loading the same 500-row order export as CSV, JSON and Excel",
+            "Profiling a new customer dataset with info and describe",
+            "Filtering orders above a threshold into a new DataFrame"
+          ],
+          "applications": [
+            "First look at a customer data drop before scoping a project",
+            "Converting an Excel report into an analysable table",
+            "Checking a data export for obvious problems"
+          ],
+          "exercises": [
+            "Load three formats of the same dataset and compare",
+            "Profile an unseen dataset in ten minutes",
+            "Write ten selection and filter expressions"
+          ],
+          "prereq_concepts": "Python fundamentals including dictionaries and lists from C1, plus CSV and JSON knowledge from B3.",
+          "outcomes": [
+            "Explain Series and DataFrame structures",
+            "Load CSV, JSON and Excel files into DataFrames",
+            "Profile a new dataset systematically",
+            "Select columns and filter rows precisely"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why pandas Exists: Series and DataFrame Objects Explained",
+              "description": "Learners meet the two core objects: the one-dimensional labelled Series and the two-dimensional DataFrame. The lesson shows how each maps to familiar Python structures, how the index works, and why vectorised column operations beat hand-written loops for order data.",
+              "concepts": ["Series", "DataFrame", "Vectorised operations"],
+              "topics": [
+                "Series as labelled arrays",
+                "DataFrame as a dictionary of Series",
+                "The index and its role",
+                "Vectorisation versus loops"
+              ],
+              "terms": ["Series", "DataFrame", "vectorisation"],
+              "example": "Demo of computing order totals with tax both in a Python loop and in one vectorised expression, timing both.",
+              "hands_on": "Learners construct a small orders DataFrame from a Python dictionary and compute a total column two ways.",
+              "objective": "Learners will be able to explain Series and DataFrame objects and perform vectorised column operations.",
+              "outcome": "Learners demonstrate a vectorised calculation replacing a loop with correctly matching results.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Loading Orders from CSV, JSON and Excel into DataFrames",
+              "description": "Learners load the same order dataset from CSV, JSON and Excel files, meeting read_csv, read_json and read_excel and their most useful options. They diagnose load-time surprises such as wrong dtypes, unnamed columns and nested JSON, and record the fix for each in a loading notebook.",
+              "concepts": ["read_csv options", "JSON flattening", "Excel quirks"],
+              "topics": [
+                "read_csv separators, headers and dtype hints",
+                "read_json with nested records",
+                "read_excel with sheets",
+                "Common load errors and their fixes"
+              ],
+              "terms": ["read_csv", "flattening", "dtype hint"],
+              "example": "Demo of loading a nested JSON order export flat, fixing a dates-as-strings problem at load time.",
+              "hands_on": "Learners load three format variants of the orders dataset and reconcile them into identical DataFrames.",
+              "objective": "Learners will be able to load CSV, JSON and Excel files into DataFrames and fix common load problems.",
+              "outcome": "Learners produce a loading notebook where all three sources yield matching row and column counts.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Inspecting a New Dataset: head, info, describe and dtypes",
+              "description": "Learners adopt a repeatable first-look routine for any new dataset: shape, head and tail, info, describe, dtypes and value counts. The routine is applied blind to a mystery business export, producing a written profile of what the dataset contains and what looks wrong.",
+              "concepts": ["Dataset profiling", "Quick diagnostics", "Suspicion habits"],
+              "topics": [
+                "shape, head, tail and sample",
+                "info and describe output",
+                "value_counts for categorical columns",
+                "Writing a one-paragraph profile"
+              ],
+              "terms": ["profiling", "value_counts", "describe"],
+              "example": "Demo of profiling a mystery 2000-row invoice export and spotting a duplicated row and a suspicious column in under five minutes.",
+              "hands_on": "Learners profile a supplied mystery dataset and write its one-paragraph profile from the routine.",
+              "objective": "Learners will be able to profile an unfamiliar dataset systematically in a few minutes.",
+              "outcome": "Learners submit a written profile naming at least three concrete issues in the mystery dataset.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Selecting Columns and Filtering Rows of Customer Data",
+              "description": "Learners choose columns, rename them for clarity and filter rows with boolean conditions, including compound conditions on order value and status. The lesson covers loc for combined row-column selection and the copy-versus-view trap that bites careless filters.",
+              "concepts": ["Column selection", "Boolean filtering", "loc and iloc"],
+              "topics": [
+                "Selecting and renaming columns",
+                "Boolean masks and compound conditions",
+                "loc and iloc for precise slicing",
+                "The copy-versus-view warning"
+              ],
+              "terms": ["boolean mask", "loc", "SettingWithCopyWarning"],
+              "example": "Demo of building a high-value open orders view with a compound mask and renamed columns in three lines.",
+              "hands_on": "Learners write eight targeted selections, including two compound filters, on the customer dataset.",
+              "objective": "Learners will be able to select columns and filter rows with precise boolean logic.",
+              "outcome": "Learners complete eight selection exercises with correct row counts.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Cleaning Realistic Data: Missing Values, Duplicates and Types",
+          "hours": 4.5,
+          "description": "Real exports are broken in familiar ways, and this chapter fixes them methodically. Learners find and handle missing values with drop and fill strategies, remove exact and near duplicates, standardise messy text such as phone numbers and country codes, repair wrong types for dates and money, and finish by cleaning a corrupted legacy order export end to end with every decision recorded.",
+          "understanding": "Learners understand that cleaning is a series of explicit, documented decisions rather than a single magic fix.",
+          "why_important": "Uncleaned data produces confidently wrong reports, and cleaning discipline is what makes downstream analysis trustworthy.",
+          "terms": ["missing value", "NaN", "duplicate", "type conversion", "string normalisation", "cleaning log"],
+          "examples": [
+            "Filling missing customer regions from a lookup table",
+            "Deduplicating customers registered twice with different emails",
+            "Converting money strings with thousands separators to floats"
+          ],
+          "applications": [
+            "Preparing a CRM export for import",
+            "Reconciling two order systems before migration",
+            "Making a report's numbers defensible"
+          ],
+          "exercises": [
+            "Fix every issue flagged in the chapter profile",
+            "Deduplicate a customer list with near-matching names",
+            "Clean the legacy export and write the cleaning log"
+          ],
+          "prereq_concepts": "Loading, inspecting and filtering skills from Chapter 1.",
+          "outcomes": [
+            "Identify and quantify missing values",
+            "Choose and justify drop or fill strategies",
+            "Deduplicate and standardise text data",
+            "Convert columns to correct types",
+            "Document a full cleaning pass"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Finding and Fixing Missing Values in Customer Records",
+              "description": "Learners quantify missingness with isna and summary counts, then choose strategies per column: drop rows missing critical keys, fill categorical gaps with a standard label, and use group-based fills for values such as a customer's usual region. Every decision is justified against the business impact.",
+              "concepts": ["Missing value detection", "Drop and fill strategies", "Business-aware choices"],
+              "topics": [
+                "isna, notna and missing-value counts",
+                "Dropping rows with critical gaps",
+                "Filling with constants, statistics or lookups",
+                "Flagging imputed values for honesty"
+              ],
+              "terms": ["isna", "imputation", "sentinel value"],
+              "example": "Demo of filling a missing region from each customer's order history and flagging the inferred rows in a new column.",
+              "hands_on": "Learners handle four missing-value cases in a customer table, recording the strategy used for each.",
+              "objective": "Learners will be able to detect missing values and apply justified drop or fill strategies.",
+              "outcome": "Learners produce a cleaned table plus a strategy note for each of four missing-value columns.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Removing Duplicates and Standardising Messy Text Fields",
+              "description": "Learners find exact duplicates with duplicated and subtler ones using key columns, then deduplicate with a documented rule. They standardise messy text: trimming and casing names, unifying phone formats with string methods and regex, and normalising country codes against a reference list.",
+              "concepts": ["Duplicate detection", "Deduplication rules", "String standardisation"],
+              "topics": [
+                "duplicated and drop_duplicates in practice",
+                "Choosing the surviving record",
+                "Trimming, casing and regex cleanup",
+                "Mapping variants to canonical values"
+              ],
+              "terms": ["drop_duplicates", "regex", "canonical value"],
+              "example": "Demo of collapsing four spellings of one company name into a single canonical customer record.",
+              "hands_on": "Learners deduplicate a customer list containing three double registrations and standardise two text columns.",
+              "objective": "Learners will be able to detect and remove duplicates and standardise text columns reproducibly.",
+              "outcome": "Learners deliver a deduplicated, standardised customer list with the rule used documented.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Fixing Data Types: Dates, Categories and Currency Strings",
+              "description": "Learners repair the classic type problems: order dates read as strings, money read as text with thousands separators, statuses as free text instead of categories. They use to_datetime with explicit formats, string cleaning before numeric conversion and astype category, then verify each conversion round-trips correctly.",
+              "concepts": ["Type conversion", "Date parsing", "Categorical dtype"],
+              "topics": [
+                "to_datetime with explicit formats",
+                "Cleaning currency strings before conversion",
+                "astype category benefits",
+                "Verifying conversions with checks"
+              ],
+              "terms": ["to_datetime", "categorical dtype", "type coercion"],
+              "example": "Demo of converting order date strings in three different formats into one datetime column and computing days between orders.",
+              "hands_on": "Learners convert four mistyped columns in the order export and add verification checks after each.",
+              "objective": "Learners will be able to convert mistyped columns to correct datetime, numeric and categorical types.",
+              "outcome": "Learners show four converted columns that pass round-trip verification checks.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Cleaning an Order Export from a Legacy System End to End",
+              "description": "Learners receive a deliberately corrupted legacy export with every problem from this chapter at once, and clean it in one documented pass. The deliverable is a cleaned dataset plus a cleaning log that another engineer could replay, the professional habit this chapter exists to build.",
+              "concepts": ["End-to-end cleaning", "Reproducible step sequences", "Cleaning logs"],
+              "topics": [
+                "Sequencing cleaning decisions",
+                "Writing a replayable cleaning log",
+                "Verifying the final dataset",
+                "Handing clean data to the next step"
+              ],
+              "terms": ["cleaning log", "reproducibility", "data handoff"],
+              "example": "Demo of the instructor's own cleaning pass on a sibling dataset, narrating the order of decisions.",
+              "hands_on": "Learners clean the corrupted export and produce both the clean dataset and its replayable log.",
+              "objective": "Learners will be able to run and document a complete, reproducible cleaning pass on a raw export.",
+              "outcome": "Learners submit a cleaned dataset and a log that reproduces it from the raw file.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Summarising and Combining: groupby, merge and Data Stories",
+          "hours": 4.0,
+          "description": "With clean data in hand, learners reshape it into answers. They compute revenue by customer, month and category with groupby aggregations, combine orders with customer details using merge, and handle the mismatched-key surprises real joins produce. The chapter and module close with exporting results to files and a short written data story that turns tables into insight.",
+          "understanding": "Learners understand how split-apply-combine produces grouped answers and how merged tables support relational questions in pandas.",
+          "why_important": "Stakeholders fund insight, not cleaned tables, and summarising and presenting is where data work pays off.",
+          "terms": ["split-apply-combine", "groupby", "aggregation", "merge", "join key", "data story"],
+          "examples": [
+            "Monthly revenue by category from clean orders",
+            "Orders enriched with customer region",
+            "An exported executive summary with a written narrative"
+          ],
+          "applications": [
+            "A monthly business review pack",
+            "Enriching event data with account details",
+            "A one-page summary for a customer meeting"
+          ],
+          "exercises": [
+            "Build five grouped summaries from business questions",
+            "Merge orders with customers and audit the match rate",
+            "Export and present the orders analysis report"
+          ],
+          "prereq_concepts": "Cleaning skills from Chapter 2 and SQL grouping concepts from E1-M02.",
+          "outcomes": [
+            "Aggregate data with groupby and named aggregations",
+            "Merge DataFrames on single and multiple keys",
+            "Diagnose unmatched rows after a merge",
+            "Export results and present a written data story"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "GroupBy Aggregations: Revenue by Customer, Month and Category",
+              "description": "Learners internalise split-apply-combine by building grouped summaries: revenue by customer, by month and by category, with counts, means and custom aggregations side by side. They meet reset_index, multi-level results and the habit of naming every output column clearly.",
+              "concepts": ["Split-apply-combine", "Named aggregations", "Multi-level results"],
+              "topics": [
+                "Single and multi-column grouping",
+                "Named aggregation syntax",
+                "Grouping on date components",
+                "Resetting the index for export"
+              ],
+              "terms": ["split-apply-combine", "named aggregation", "date component"],
+              "example": "Demo of a monthly revenue by category table with order counts and average order value in one grouped result.",
+              "hands_on": "Learners answer five business questions, each requiring a different groupby aggregation shape.",
+              "objective": "Learners will be able to build grouped aggregations that answer stated business questions.",
+              "outcome": "Learners deliver five correct grouped tables, each labelled and export-ready.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Merging DataFrames: Joining Orders with Customers in pandas",
+              "description": "Learners join orders to customer details with merge on single and composite keys, choosing inner, left and outer behaviour deliberately. They audit match rates, investigate unmatched keys and resolve a realistic mismatch caused by inconsistent customer identifiers, mirroring the SQL joins of E1-M03.",
+              "concepts": ["merge mechanics", "Join types in pandas", "Key auditing"],
+              "topics": [
+                "merge on single and multiple keys",
+                "Inner, left, right and outer behaviour",
+                "Suffixes for overlapping columns",
+                "Auditing and fixing unmatched keys"
+              ],
+              "terms": ["merge", "join key", "match rate"],
+              "example": "Demo of a left merge that loses no orders, then tracking down why thirty orders had no matching customer record.",
+              "hands_on": "Learners merge two supplied tables, audit the match rate and fix a key inconsistency before re-merging.",
+              "objective": "Learners will be able to merge DataFrames correctly and audit what matched and what did not.",
+              "outcome": "Learners produce a merged table with a documented match-rate audit.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Exporting Results and Telling the Story of a Dataset",
+              "description": "Learners export their summaries to CSV and Excel, then write a one-page data story: what was asked, what was found, what the numbers mean and what to do next. The lesson covers the small chart that supports the story and the discipline of stating caveats discovered during cleaning.",
+              "concepts": ["Exporting results", "Data storytelling", "Stating caveats"],
+              "topics": [
+                "to_csv and to_excel options",
+                "A simple supporting chart",
+                "Structure of a one-page data story",
+                "Reporting cleaning caveats honestly"
+              ],
+              "terms": ["to_csv", "data story", "caveat"],
+              "example": "Demo of turning the month-over-month revenue table into a one-page story with one chart and three findings.",
+              "hands_on": "Learners export their analysis and write the one-page story of the orders dataset.",
+              "objective": "Learners will be able to export results and present a short, honest, actionable data story.",
+              "outcome": "Learners submit an exported summary and a one-page story with findings and caveats.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E3-M02",
+      "title": "ETL Pipelines and Data Integration Fundamentals",
+      "hours": 12,
+      "description": "This module turns ad-hoc analysis into repeatable engineering. Learners learn what ETL pipelines are and what makes them safe to rerun, then extract data from files, REST APIs and databases. They validate and transform records explicitly, load into PostgreSQL in batches, and finish with pipeline operations: structured logging, error handling, incremental loads and scheduling awareness from cron to Airflow. The capstone is an orders-to-invoices pipeline built to production habits.",
+      "purpose": "To give learners the ability to move data between systems reliably, which is the mechanical heart of every FDE integration project.",
+      "concepts_skills": [
+        "ETL concepts and idempotency",
+        "Extraction from files, APIs and databases",
+        "Record validation and rejection",
+        "Transformation step patterns",
+        "Batched loading into PostgreSQL",
+        "Structured logging and error handling",
+        "Incremental loading",
+        "Scheduling and orchestration awareness"
+      ],
+      "why_important": "AI solutions are only as good as the data pipelines feeding them, and FDEs routinely build the first pipeline themselves.",
+      "prerequisites": "Learners must have completed E3-M01 and E2.",
+      "objectives": [
+        "Explain ETL stages and idempotency",
+        "Extract from files, REST APIs and databases",
+        "Validate records and handle bad rows deliberately",
+        "Load into PostgreSQL in batches",
+        "Add logging and structured error handling",
+        "Implement an incremental load and schedule it"
+      ],
+      "activities": [
+        "Building an extraction library for three source types",
+        "A validation and rejection workshop",
+        "A batched loading lab into PostgreSQL",
+        "The capstone pipeline build and scheduled run"
+      ],
+      "competencies": [
+        "Can design a rerunnable pipeline",
+        "Can integrate a new data source within a day",
+        "Can operate and troubleshoot a running pipeline"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "ETL Concepts and Extraction: Files, APIs and Databases",
+          "hours": 4.0,
+          "description": "Learners learn the vocabulary and discipline of ETL before writing their first pipeline. The chapter defines stages, staging areas, idempotency and failure modes, then works through the three extraction patterns an FDE actually meets: batch files from a customer export, a paginated REST API and a SQL database read. Each extraction lands in a consistent DataFrame shape ready for transformation.",
+          "understanding": "Learners understand what makes a pipeline safe to rerun and how to pull data from the three source types they will meet in the field.",
+          "why_important": "Extraction is where pipelines break most often, and robust patterns here prevent midnight failures later.",
+          "terms": ["extract-transform-load", "idempotency", "staging area", "pagination", "rate limit", "read_sql"],
+          "examples": [
+            "Loading a nightly customer CSV export",
+            "Pulling all orders from a paginated orders API",
+            "Reading a production table with read_sql"
+          ],
+          "applications": [
+            "Importing a weekly vendor feed",
+            "Synchronising a CRM with a data warehouse",
+            "Feeding an AI feature store from operational tables"
+          ],
+          "exercises": [
+            "Write an extraction function per source type",
+            "Handle a rate-limited API politely",
+            "Compare a full extraction against an incremental one"
+          ],
+          "prereq_concepts": "pandas loading and cleaning skills from E3-M01.",
+          "outcomes": [
+            "Explain ETL stages, staging and idempotency",
+            "Extract files, API pages and SQL tables into DataFrames",
+            "Handle pagination and rate limits",
+            "Structure extraction code for reuse"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What ETL Is: Pipelines, Staging Areas and Idempotency",
+              "description": "Learners meet the ETL vocabulary: extract, transform and load stages, staging areas, idempotent reruns and the failure modes pipelines face. The lesson dissects a real-world example order feed that arrives late, partially and duplicated, and designs the pipeline contract that survives all three.",
+              "concepts": ["ETL stages", "Idempotency", "Pipeline contracts"],
+              "topics": [
+                "Extract, transform and load responsibilities",
+                "Staging areas and raw copies",
+                "Idempotency and safe reruns",
+                "Common pipeline failure modes"
+              ],
+              "terms": ["staging area", "idempotency", "rerun"],
+              "example": "Demo of a naive pipeline run twice creating duplicated invoices, then the contract that prevents it.",
+              "hands_on": "Learners write the pipeline contract for the late, partial and duplicated order feed, stage by stage.",
+              "objective": "Learners will be able to explain ETL stages and design an idempotent pipeline contract.",
+              "outcome": "Learners produce a one-page pipeline contract naming stages, staging and rerun rules.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Extracting from Files: CSV, Excel and JSON Exports",
+              "description": "Learners build a reusable file-extraction function covering CSV, Excel and JSON, handling encodings, delimiters and schema drift such as new columns appearing. Raw files are preserved as the staging copy, and every extraction records source, timestamp and row count for later auditing.",
+              "concepts": ["File extraction", "Encoding handling", "Extraction metadata"],
+              "topics": [
+                "A file loader for three formats",
+                "Encodings and delimiter surprises",
+                "Detecting schema drift between runs",
+                "Recording extraction metadata"
+              ],
+              "terms": ["encoding", "schema drift", "extraction metadata"],
+              "example": "Demo of the same loader reading a vendor CSV that silently gained two columns between weeks.",
+              "hands_on": "Learners write one file-extraction function used against three supplied exports, recording metadata for each.",
+              "objective": "Learners will be able to extract data from file exports with encoding and schema-drift handling.",
+              "outcome": "Learners demonstrate their loader on all three exports with metadata logs.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Extracting from REST APIs: Pagination, Keys and Retries",
+              "description": "Learners pull business data from a REST API with the requests library: authenticating with an API key, following paginated responses until exhausted and retrying transient failures with backoff. They respect rate limits and accumulate pages into a single DataFrame, the exact pattern used against customer SaaS systems.",
+              "concepts": ["API authentication", "Pagination handling", "Retry with backoff"],
+              "topics": [
+                "API keys and request headers",
+                "Page-based and cursor-based pagination",
+                "Retries and exponential backoff",
+                "Respecting rate limits"
+              ],
+              "terms": ["API key", "pagination", "backoff"],
+              "example": "Demo of pulling 1200 order records from a mocked paginated orders API into one DataFrame.",
+              "hands_on": "Learners extract all pages from a supplied mock API endpoint that enforces a rate limit.",
+              "objective": "Learners will be able to extract complete datasets from a paginated REST API politely.",
+              "outcome": "Learners show a complete extraction with zero missing pages and a request log.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Extracting from Databases with pandas read_sql",
+              "description": "Learners read operational data directly from PostgreSQL with read_sql, parameterising filters safely and selecting only needed columns. The lesson covers connection reuse, chunked reads for large tables and the etiquette of querying a production-like database without disturbing it.",
+              "concepts": ["read_sql queries", "Parameterised filters", "Chunked extraction"],
+              "topics": [
+                "read_sql with parameterised WHERE clauses",
+                "Selecting columns and limiting rows",
+                "Chunking large reads",
+                "Connection lifecycle in pipelines"
+              ],
+              "terms": ["read_sql", "chunk", "connection string"],
+              "example": "Demo of extracting only the last seven days of orders from the training database with a parameterised date filter.",
+              "hands_on": "Learners extract a recent-orders window and a full-table chunked extract from PostgreSQL.",
+              "objective": "Learners will be able to extract data from a database safely into a DataFrame.",
+              "outcome": "Learners deliver two database extractions, one filtered and one chunked, with row counts verified.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Validating, Transforming and Loading Data into PostgreSQL",
+          "hours": 4.0,
+          "description": "Between extraction and loading stands the engineering: explicit validation of every record, deliberate transformations, and reliable batched loading. Learners write validation rules that separate good rows from rejectable ones, apply transformation patterns that derive and standardise columns, and load results into PostgreSQL with to_sql in controlled batches, handling the failures a real load produces.",
+          "understanding": "Learners understand that a trustworthy pipeline validates before loading and never loads data it cannot explain.",
+          "why_important": "Bad data loaded into a customer database is the most expensive error an FDE can make.",
+          "terms": ["validation rule", "reject file", "transformation step", "to_sql", "batch", "upsert"],
+          "examples": [
+            "Validating order records against required fields and ranges",
+            "Deriving an invoice number and totals in the transform step",
+            "A batched load with one rejected batch handled"
+          ],
+          "applications": [
+            "Nightly import into a customer system",
+            "Loading a warehouse table from a source system",
+            "Feeding a results table for an AI application"
+          ],
+          "exercises": [
+            "Write and test eight validation rules",
+            "Build a transform step deriving four columns",
+            "Load ten thousand rows in batches and handle a rejection"
+          ],
+          "prereq_concepts": "Extraction patterns from Chapter 4 and pandas skills from E3-M01.",
+          "outcomes": [
+            "Write and apply record validation rules",
+            "Handle rejected rows without stopping the pipeline",
+            "Derive and standardise columns in a transform step",
+            "Load DataFrames into PostgreSQL in controlled batches"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Validating Records: Schema Checks and Rejecting Bad Rows",
+              "description": "Learners implement explicit validation rules: required fields, type checks, range limits and reference sanity against the customer table. Bad rows go to a reject file with the reason attached, and the pipeline continues with the clean remainder, producing a validation report at the end of every run.",
+              "concepts": ["Validation rules", "Reject handling", "Run reporting"],
+              "topics": [
+                "Required, type and range validations",
+                "Reference checks against customers",
+                "Reject files with reasons",
+                "Summarising a validation run"
+              ],
+              "terms": ["validation rule", "reject file", "validation report"],
+              "example": "Demo of 940 orders passing and sixty being rejected with reasons, shown side by side in a report.",
+              "hands_on": "Learners write eight validation rules for the order feed and produce a reject file plus run report.",
+              "objective": "Learners will be able to validate records and route bad rows to an auditable reject file.",
+              "outcome": "Learners demonstrate a run separating clean and rejected rows with a reason for each rejection.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Transform Step Patterns: Deriving Columns and Joining Sources",
+              "description": "Learners build the transform stage as small, testable functions: standardising units and casing, deriving invoice numbers and computed totals, and joining the order feed to the customer reference for enrichment. Each function is pure and individually testable, the design habit that keeps pipelines maintainable.",
+              "concepts": ["Pure transform functions", "Derived columns", "Enrichment joins"],
+              "topics": [
+                "Standardisation transforms",
+                "Deriving computed columns",
+                "Joining reference data for enrichment",
+                "Testing transforms in isolation"
+              ],
+              "terms": ["derived column", "enrichment", "pure function"],
+              "example": "Demo of a transform chain deriving invoice totals, tax and an invoice number from the raw order fields.",
+              "hands_on": "Learners write four transform functions with individual tests, then chain them into one transform step.",
+              "objective": "Learners will be able to implement and test transformation steps as small pure functions.",
+              "outcome": "Learners deliver a tested transform chain producing all four required derived columns.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Loading into PostgreSQL: to_sql and Batched Inserts",
+              "description": "Learners load transformed records into PostgreSQL with to_sql and SQLAlchemy, controlling batch size, choosing append versus replace behaviour and inspecting constraints that reject bad batches. They practise a failed-batch recovery and a simple upsert pattern so rerunning the pipeline never duplicates rows.",
+              "concepts": ["to_sql loading", "Batch control", "Upsert patterns"],
+              "topics": [
+                "to_sql with method and chunk settings",
+                "Append versus replace decisions",
+                "Handling constraint violations on load",
+                "A simple upsert for rerun safety"
+              ],
+              "terms": ["to_sql", "chunk size", "upsert"],
+              "example": "Demo of loading ten thousand rows in five-hundred-row batches with one batch failing on a constraint and being recovered.",
+              "hands_on": "Learners load a full transformed dataset, force one batch failure and recover it without duplicates.",
+              "objective": "Learners will be able to load DataFrames into PostgreSQL in controlled, rerunnable batches.",
+              "outcome": "Learners show a completed load whose second run adds zero duplicate rows.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Running Pipelines Reliably: Logging, Incremental Loads and Scheduling",
+          "hours": 4.0,
+          "description": "The final chapter makes pipelines operable. Learners add structured logging and error handling that produces a readable run log, implement incremental loads that move only new records using a high-water mark, and survey scheduling from cron to Apache Airflow with a clear idea of what orchestration adds. The course capstone integrates everything into an orders-to-invoices pipeline that runs on a schedule and reports its own health.",
+          "understanding": "Learners understand that a pipeline no one can monitor, rerun or schedule is not finished, however correct its code.",
+          "why_important": "In production, operability is the feature, and silent failures are what erode customer trust.",
+          "terms": ["structured logging", "high-water mark", "incremental load", "cron", "orchestration", "run log"],
+          "examples": [
+            "A run log that pinpoints a failure stage in seconds",
+            "An incremental load moving only yesterday's orders",
+            "A cron schedule with a health-check output"
+          ],
+          "applications": [
+            "Nightly order imports",
+            "Hourly dashboard refreshes",
+            "A customer data sync run on a schedule"
+          ],
+          "exercises": [
+            "Instrument a pipeline with structured logging",
+            "Convert a full load to an incremental load",
+            "Schedule the capstone pipeline and verify three runs"
+          ],
+          "prereq_concepts": "Validation and loading skills from Chapter 5.",
+          "outcomes": [
+            "Add structured logging and error handling to a pipeline",
+            "Implement an incremental load with a high-water mark",
+            "Schedule a pipeline and monitor its runs",
+            "Deliver a documented capstone pipeline"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Adding Logging and Structured Error Handling to a Pipeline",
+              "description": "Learners instrument their pipeline with the Python logging module: stage entry and exit, row counts, timings and errors in a consistent format. They add deliberate exception handling around each stage so a failure writes a useful message and a non-zero exit, never a silent success.",
+              "concepts": ["Structured logging", "Stage-level error handling", "Exit codes"],
+              "topics": [
+                "Configuring the logging module",
+                "Logging stage events and counts",
+                "Try/except boundaries per stage",
+                "Meaningful exit codes for schedulers"
+              ],
+              "terms": ["logging module", "exit code", "stage boundary"],
+              "example": "Demo of a failed API extraction producing a one-glance log line naming the stage, the error and the row count.",
+              "hands_on": "Learners instrument their pipeline so a deliberately triggered failure is diagnosable from the log alone.",
+              "objective": "Learners will be able to add structured logging and stage-level error handling to a pipeline.",
+              "outcome": "Learners present a run log from which a reviewer can locate a planted failure in seconds.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Incremental Loads: Moving Only New Orders Each Run",
+              "description": "Learners convert a full-refresh pipeline into an incremental one using a high-water mark of the latest processed order timestamp. They persist the mark between runs, verify no gaps and no duplicates, and discuss what changes when sources delete or update records.",
+              "concepts": ["High-water marks", "Incremental extraction", "Gap and duplicate checks"],
+              "topics": [
+                "Choosing a reliable watermark column",
+                "Persisting state between runs",
+                "Detecting gaps and duplicates",
+                "Updates and deletes in an incremental world"
+              ],
+              "terms": ["high-water mark", "watermark column", "incremental load"],
+              "example": "Demo of two consecutive runs where the second moves only the twelve orders created since the first.",
+              "hands_on": "Learners make their pipeline incremental and prove correctness across three simulated daily runs.",
+              "objective": "Learners will be able to implement an incremental load that moves only new records.",
+              "outcome": "Learners demonstrate three runs with zero duplicates and zero gaps in the target table.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Orchestration Awareness: cron, Airflow and Pipeline Scheduling",
+              "description": "Learners schedule their pipeline with cron on a Linux machine, reading crontab syntax and capturing output to a log. They then survey Apache Airflow conceptually: DAGs, tasks, retries and alerting, understanding what a production orchestrator adds over cron and when each is appropriate.",
+              "concepts": ["cron scheduling", "DAG concepts", "Choosing an orchestrator"],
+              "topics": [
+                "crontab syntax and output capture",
+                "DAGs, tasks and dependencies in Airflow",
+                "Retries, alerting and backfills",
+                "cron versus Airflow decisions"
+              ],
+              "terms": ["crontab", "DAG", "alerting"],
+              "example": "Demo of a cron entry running the pipeline every hour and an Airflow screenshot of the same pipeline as a DAG.",
+              "hands_on": "Learners schedule their incremental pipeline hourly with cron and verify two automatic runs.",
+              "objective": "Learners will be able to schedule a pipeline with cron and explain what an orchestrator adds.",
+              "outcome": "Learners show a working crontab, captured run logs and a written cron-versus-Airflow recommendation.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Capstone Pipeline: Orders to Invoices with Logging and Validation",
+              "description": "Learners build the course capstone: a pipeline that extracts a raw order feed, validates and transforms it, and loads invoices into PostgreSQL incrementally, with structured logging and a run report. The pipeline is scheduled, run repeatedly and handed over with documentation as if to a successor engineer.",
+              "concepts": ["Pipeline integration", "Handover documentation", "Repeated scheduled runs"],
+              "topics": [
+                "Assembling extraction, validation, transform and load",
+                "Writing handover documentation",
+                "Proving stability across runs",
+                "Presenting the pipeline"
+              ],
+              "terms": ["handover document", "run report", "pipeline stability"],
+              "example": "Demo of the instructor's reference pipeline running twice against a changing feed with a clean run report both times.",
+              "hands_on": "Learners build, schedule, run and document their capstone pipeline over two simulated days.",
+              "objective": "Learners will be able to deliver a scheduled, documented, rerunnable data pipeline as a portfolio artefact.",
+              "outcome": "Learners hand over a running pipeline plus documentation a successor could operate unaided.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

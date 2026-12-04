@@ -1,0 +1,35 @@
+{
+  "code": "G",
+  "title": "School G — API Engineering and Enterprise System Integration",
+  "description": "Modern software is a network of services and systems joined by interfaces. This school teaches APIs as formal contracts: designing them first with OpenAPI, documenting them, securing them and consuming them reliably from Python. It then widens to the enterprise landscape of CRM, ERP and legacy systems, their integration styles, messaging patterns and middleware. The school culminates in a working CRM-to-ERP synchronization project. Learners finish able to connect systems professionally rather than hopefully.",
+  "purpose": "The purpose of this school is to turn API consumers into API professionals and to prepare learners for the integration-heavy reality of enterprise work. Most project risk lives between systems rather than inside them, and this school teaches learners how to find and manage that risk.",
+  "skills": [
+    "API-as-contract thinking and design-first REST development",
+    "OpenAPI specification authoring and validation",
+    "API documentation and SDK generation",
+    "API authentication with keys, OAuth 2.0 and JWT",
+    "Building resilient Python API clients with retries and caching",
+    "Selecting integration styles with explicit trade-offs",
+    "Messaging with queues, pub-sub and idempotent consumers",
+    "Webhook reception, verification and reliability",
+    "Navigating CRM, ERP and legacy enterprise interfaces",
+    "Delivering end-to-end synchronization projects"
+  ],
+  "prerequisites": "Learners should have completed School C (Python programming), School E (databases and data processing) and School F (web development), particularly F2 Backend Engineering with Python and FastAPI.",
+  "outcomes": [
+    "Design REST APIs first with validated OpenAPI specifications",
+    "Document and secure APIs with production-grade patterns",
+    "Build resilient Python clients that survive throttling and outages",
+    "Choose integration styles with explicit, defensible reasoning",
+    "Operate messaging patterns with queues, topics and idempotent consumers",
+    "Receive webhooks securely and reliably",
+    "Deliver a hardened CRM-to-ERP synchronization integration"
+  ],
+  "deliverables": [
+    "A validated OpenAPI specification with published interactive documentation",
+    "A tested, resilient Python API client library",
+    "A verified webhook receiver with idempotent processing",
+    "A CRM-to-ERP synchronization service with runbook and reconciliation reports"
+  ],
+  "fde_relationship": "Forward deployed engineers ship solutions into the middle of a customer's existing systems, and every connection they build is an API, a webhook or a batch interface. This school supplies the contract-first habits that keep those connections reliable and reviewable by customer IT teams. The CRM-to-ERP project mirrors a real engagement, from discovery through hardening. Integration skill is one of the strongest differentiators an entry-level FDE can offer."
+}

@@ -1,0 +1,278 @@
+A | School A — Forward Deployed Engineering Orientation and Programme Foundations | hours 45
+    A1 25 core | The Forward Deployed Engineer: Role, Industry and Delivery Model
+        A1-M01 9 | The Forward Deployed Engineer: Role, Origins and Delivery Model
+          hint: FDE role definition and origins, day-in-the-life, deliverable types, FDE vs SWE/DS/consultant, when AI companies deploy FDEs, first exposure to programme outcomes
+        A1-M02 9 | The AI Solutions Industry and Enterprise Adoption Landscape
+          hint: industry map: model providers, platforms, SaaS, consultancies; enterprise AI adoption stages; buyer vs user personas; where value concentrates
+        A1-M03 7 | Programme Roadmap, Portfolio-First Learning and Personal Study System
+          hint: programme structure and stages, portfolio-first learning method, weekly study workflow, assessment model, building a personal learning plan
+    A2 20 core | Professional Working Practices for Customer-Facing Engineers
+        A2-M01 11 | Engineering Communication and Documentation Fundamentals
+          hint: emails, status updates, meeting notes, documentation habits, tone for customer-facing engineers, async collaboration
+        A2-M02 9 | Consulting Mindset, Teamwork and Remote Collaboration
+          hint: consulting behaviours, expectation management, delivery teams, collaboration tools, time management, feedback, professional ethics basics
+B | School B — Computer Systems, Networks and Computational Thinking | hours 75
+    B1 30 core | How Computers, Operating Systems and the Internet Work
+        B1-M01 11 | Computer Architecture, Data Representation and Operating Systems
+          hint: CPU, memory and storage at concept level, binary and hex, what an OS does, processes, virtualisation intuition
+        B1-M02 11 | Networks, the Internet and the Web Platform
+          hint: IP, DNS, HTTP request/response, client-server model, browsers, TLS intuition, latency and bandwidth, where APIs live
+        B1-M03 8 | How Software Is Built, Packaged and Run
+          hint: source code to running program, interpreters vs compilers, packages and dependencies, environments and runtimes, SaaS vs on-prem vs cloud
+    B2 25 core | Computational Thinking, Logic and Problem Solving
+        B2-M01 13 | Problem Decomposition, Algorithms and Abstraction
+          hint: decomposition, pattern recognition, abstraction, algorithms as recipes, flowcharts and pseudocode, tracing execution by hand, modelling everyday problems
+        B2-M02 12 | Logic, Precision and Structured Solution Design
+          hint: boolean logic and truth tables, conditions, precise instructions, boundary and edge cases, iterating solutions, complexity intuition without maths
+    B3 20 core | Data Formats, Files and the Enterprise Software Ecosystem
+        B3-M01 11 | Files, Text Encoding and Structured Data Formats
+          hint: text vs binary, UTF-8, filesystems and paths, CSV deep-dive, JSON deep-dive, XML and YAML awareness, schema idea, choosing formats
+        B3-M02 9 | The Enterprise Software Ecosystem and Tool Landscape
+          hint: enterprise software categories (CRM, ERP, BI), SaaS landscape, open source vs proprietary licences, where FDE solutions plug in, tool selection basics
+C | School C — Python Programming and Software Engineering | hours 105
+    C1 55 core | Python Programming from Beginner to Intermediate
+        C1-M01 11 | Python Environment, Syntax and First Programs
+          hint: installing Python on Windows/Linux/macOS, VS Code setup, interpreter and terminal, running programs, syntax and indentation, comments, statements and expressions, reading error messages, troubleshooting first-program errors
+        C1-M02 11 | Core Data Types and Collection Structures
+          hint: ints, floats, strings, booleans, None, lists, tuples, dictionaries, sets, indexing and slicing, mutability, nesting, f-strings, choosing collection types
+        C1-M03 11 | Control Flow, Functions and Program Organisation
+          hint: if/elif/else, while and for loops, range, break/continue, functions, parameters and returns, scope, docstrings, organising programs into readable units
+        C1-M04 11 | Files, Exceptions, Modules and the Python Ecosystem
+          hint: reading and writing files, paths, try/except/finally, raising errors, imports, pip and virtual environments, PyPI, project layout, print-debugging and pdb basics
+        C1-M05 11 | Practical Python Projects and Intermediate Patterns
+          hint: comprehensions, iterators and generators intro, datetime, json and csv modules in practice, argparse CLI tools, logging basics, three guided mini-projects
+    C2 25 core | Software Engineering with Python: OOP, Design and Code Quality
+        C2-M01 10 | Object-Oriented Python: Classes, Objects and Composition
+          hint: classes and instances, __init__, attributes and methods, dunder methods, inheritance vs composition, dataclasses, when OOP helps
+        C2-M02 8 | Design Principles, Patterns and Refactoring
+          hint: SOLID principles in plain Python, common patterns (factory, strategy, observer-lite), code smells, refactoring practice, design for change
+        C2-M03 7 | Code Quality, Type Hints and Maintainable Projects
+          hint: type hints and mypy thinking, linting and formatting tools, docstrings and API docs, project structure, packaging intro, code review etiquette
+    C3 25 core | Data Structures, Algorithms and Problem Solving in Python
+        C3-M01 13 | Core Data Structures and Complexity Analysis
+          hint: lists, stacks, queues, dicts, sets through a Python lens, Big-O intuition, trade-off analysis, choosing structures for FDE data tasks
+        C3-M02 12 | Search, Sort and Practical Algorithm Patterns
+          hint: linear and binary search, sorting intuition, recursion, hash patterns and two-pointer, simple graph intuition, complexity on realistic datasets
+D | School D — Linux Systems, Git and the Developer Toolchain | hours 45
+    D1 25 core | Linux Systems and the Command Line for Engineers
+        D1-M01 8 | Linux Concepts, Shells and Essential Commands
+          hint: why Linux is everywhere, distributions, shell vs GUI, filesystem hierarchy, navigation and file management commands, man pages, command syntax anatomy
+        D1-M02 9 | Permissions, Processes, Packages and Environments
+          hint: permissions with chmod and chown, users and groups, processes with ps and top, systemd idea, apt package manager, environment variables, SSH basics
+        D1-M03 8 | Shell Scripting and Environment Automation
+          hint: bash scripting: variables, conditionals, loops, functions, pipes, redirection, grep and find, practical automation scripts, cron scheduling, script safety
+    D2 20 core | Git, GitHub and Collaborative Development Workflows
+        D2-M01 10 | Git Fundamentals: Repositories, Commits and History
+          hint: why version control, init and clone, staging and commits, log and diff, .gitignore, remotes, push and pull, GitHub setup, writing good commits
+        D2-M02 10 | Branching, Pull Requests and Team Workflows
+          hint: branches, merging, conflicts, pull request workflow on GitHub, code review, issues and projects, release tags, teamwork simulation, recovering from mistakes
+E | School E — Databases, SQL and Data Engineering | hours 80
+    E1 30 core | Relational Databases and SQL from First Principles
+        E1-M01 7 | Relational Concepts and Database Design
+          hint: what databases solve, tables, rows and keys, relational model, ER modelling, cardinality, normalisation intuition to 3NF, designing a first schema
+        E1-M02 8 | SQL Querying Fundamentals: SELECT, Filtering and Aggregation
+          hint: SELECT, WHERE, ORDER BY, LIMIT, operators, aggregate functions, GROUP BY and HAVING, NULL handling, realistic tables
+        E1-M03 8 | Joins, Subqueries, CTEs and Multi-Table Questions
+          hint: inner/left/right/full joins, subqueries, CTEs, set operations, window function basics, answering multi-table business questions
+        E1-M04 7 | Data Definition, Integrity, Transactions and Indexes
+          hint: CREATE, ALTER, DROP, constraints, what indexes are and why, transactions and ACID, views, users and privileges basics, seed data
+    E2 25 core | PostgreSQL Engineering and Applied Data Modelling
+        E2-M01 8 | PostgreSQL Setup, Tooling and SQL Dialect Features
+          hint: installing server and psql, PostgreSQL types including JSONB and arrays, full-text search intro, pgAdmin, roles, backup and restore basics
+        E2-M02 8 | Data Modelling, Normalisation and Schema Engineering
+          hint: normalisation practice, ERD to schema workflow, key and constraint choices, modelling messy real-world domains, migration discipline
+        E2-M03 9 | Performance, Python Connectivity and JSONB Patterns
+          hint: EXPLAIN and query plans, index tuning basics, psycopg and SQLAlchemy access from Python, parameterised queries, JSONB patterns for AI app data
+    E3 25 core | Data Processing and Engineering with Python
+        E3-M01 13 | Data Processing with pandas: Clean, Transform, Summarise
+          hint: why pandas, Series and DataFrame, loading csv/json/excel, selection and filtering, cleaning missing data and duplicates, groupby and merge, export, telling a data story
+        E3-M02 12 | ETL Pipelines and Data Integration Fundamentals
+          hint: extract-transform-load concepts, pulling from APIs, files and databases, validation, incremental loads, orchestration awareness (cron to Airflow), pipeline project with logging and errors
+F | School F — Web Development: Frontend, Backend and Full-Stack Engineering | hours 95
+    F1 35 core | Frontend Engineering: HTML, CSS, JavaScript and Modern Interfaces
+        F1-M01 6 | HTML: Structure, Semantics and Forms
+          hint: how web pages work, HTML anatomy, semantic elements, text, lists, links, images, forms and inputs, tables, accessibility basics, dev tools
+        F1-M02 8 | CSS: Styling, Layout and Responsive Design
+          hint: selectors, box model, colour and typography, flexbox and grid layout, responsive breakpoints, simple design polish
+        F1-M03 8 | JavaScript Fundamentals in the Browser
+          hint: variables and types, functions, control flow, arrays and objects, DOM selection, events, forms with JS, console debugging
+        F1-M04 7 | DOM, Events, Fetch and Interactive Data UIs
+          hint: fetch and async/await, promises, JSON to UI, error and loading states, small projects consuming public APIs
+        F1-M05 6 | React Foundations for AI Product Interfaces
+          hint: why frameworks, component thinking, props and state, useState and useEffect, lists and conditional rendering, building a chat-style UI
+    F2 30 core | Backend Engineering with Python and FastAPI
+        F2-M01 9 | HTTP, Web Servers and Python Web Frameworks
+          hint: clients and servers, HTTP verbs, statuses and headers in depth, request lifecycle, ASGI idea, Flask vs FastAPI positioning, first routes, project structure
+        F2-M02 12 | Building REST APIs with FastAPI and Persistence
+          hint: FastAPI routing, Pydantic models and validation, CRUD endpoints, persistence with PostgreSQL, relationships, error handling, automatic docs
+        F2-M03 9 | Authentication, Configuration and Production-Ready Services
+          hint: sessions vs JWT, password hashing, login flows, protected routes, CORS, environment configuration, secrets, logging, deployment preparation
+    F3 30 core | Full-Stack Application Development
+        F3-M01 8 | Full-Stack Architecture and the Reference Application Brief
+          hint: client scenario briefing, architecture decisions, monorepo setup, schema design, API contract first, wireframes
+        F3-M02 13 | Iterative Feature Development and API Integration
+          hint: iterative build: CRUD screens, search and filter, file upload, dashboard, notifications, state patterns, UX feedback loops
+        F3-M03 9 | Polish, Documentation and Client Handover
+          hint: edge cases, error and empty states, README and runbook, demo to mock client, handover package, retrospective
+G | School G — API Engineering and Enterprise System Integration | hours 45
+    G1 25 core | API Engineering: Design, Documentation and Consumption
+        G1-M01 8 | API Concepts and Design-First REST Development
+          hint: APIs as contracts, REST principles, resources, URIs, verbs, status codes, design-first with OpenAPI, versioning, pagination, error design
+        G1-M02 9 | Documenting, Securing and Versioning Production APIs
+          hint: OpenAPI and Swagger docs, API keys, OAuth2 intuition, JWT, rate limits, idempotency, testing APIs, mock servers
+        G1-M03 8 | Consuming Third-Party APIs Reliably from Python
+          hint: requests and httpx, auth flows, pagination, retries with backoff, timeouts, caching, secrets, building a resilient client wrapper
+    G2 20 core | Enterprise System Integration and Middleware Patterns
+        G2-M01 10 | Integration Styles, Messaging and Middleware Patterns
+          hint: integration styles: file transfer, shared database, API, messaging; queues and pub-sub, events, ETL vs streaming, iPaaS category, choosing patterns
+        G2-M02 10 | Integrating Enterprise Systems: CRM, ERP and Legacy Interfaces
+          hint: enterprise systems tour (CRM, ERP, HR, ticketing), auth patterns, building and receiving webhooks, SOAP and legacy awareness, SFTP and CSV batch, building a sync integration project
+H | School H — Mathematics, Statistics and Machine Learning Foundations | hours 60
+    H1 30 core | Mathematics and Statistics for Machine Learning
+        H1-M01 7 | Algebra, Functions and Mathematical Thinking
+          hint: why maths for ML, numbers, functions and graphs, linear equations, exponentials and logs intuition, reading mathematical notation
+        H1-M02 8 | Linear Algebra Essentials: Vectors and Matrices
+          hint: vectors, dot products, matrices, matrix multiply intuition, geometry of data, distance and norms, thinking in dimensions, NumPy bridge
+        H1-M03 7 | Probability, Randomness and Distributions
+          hint: probability intuition, random variables, normal and binomial distributions, expectation, conditional probability and Bayes, sampling, simulation
+        H1-M04 8 | Statistics, Sampling and Exploratory Data Analysis
+          hint: descriptive statistics, correlation vs causation, hypothesis testing intuition, confidence intervals, EDA workflow, misleading statistics, communicating numbers
+    H2 30 core | Machine Learning Foundations with scikit-learn
+        H2-M01 9 | Machine Learning Concepts and the scikit-learn Workflow
+          hint: what ML is and is not, supervised and unsupervised, features and labels, train/test discipline, fit, predict, transform API, first models
+        H2-M02 11 | Supervised Learning: Regression and Classification
+          hint: linear and logistic regression, trees and random forests intuition, kNN, encoding categorical features, pipelines, when classical beats deep
+        H2-M03 10 | Model Evaluation, Tuning and Failure Modes
+          hint: overfitting and underfitting, cross-validation, metrics (accuracy, precision, recall, F1, ROC-AUC, MAE, RMSE), tuning, data leakage, baseline-first thinking, k-means clustering intro, model cards
+I | School I — Deep Learning and Computer Vision | hours 55
+    I1 30 core | Deep Learning Foundations with PyTorch
+        I1-M01 9 | Neural Network Concepts and the PyTorch Toolchain
+          hint: why deep learning, neurons as functions, layers and activations intuition, backpropagation concept without heavy maths, tensors, PyTorch setup, first network
+        I1-M02 12 | Training Loops, Data Pipelines and Debugging Runs
+          hint: datasets and dataloaders, training loop anatomy, loss and optimisers, GPU and Colab, overfitting diagnostics, checkpoints, debugging training runs
+        I1-M03 9 | Architectures, Transfer Learning and Serving Models
+          hint: MLP vs CNN vs transformer overview, transfer learning practice, saving, loading and serving simply, when DL vs classical, cost awareness
+    I2 25 specialisation | Computer Vision and Applied Deep Learning
+        I2-M01 13 | Image Processing and Convolutional Networks
+          hint: images as tensors, preprocessing and augmentation, convolution intuition, CNN architecture tour, training an image classifier, error analysis
+        I2-M02 12 | Applied Vision Systems: Detection, OCR and Multimodal Patterns
+          hint: transfer learning in depth, detection and segmentation awareness, OCR, vision plus LLM multimodal patterns, building a vision demo API, ethics and privacy in vision
+J | School J — Generative AI and Large Language Model Engineering | hours 50
+    J1 25 core | Generative AI Foundations and the LLM Technology Stack
+        J1-M01 13 | Generative AI Concepts, Transformers and the Model Landscape
+          hint: generative vs discriminative, tokens and embeddings intuition, transformer attention intuition, model families and sizes, multimodal, open vs closed models, choosing models for tasks
+        J1-M02 12 | Working with LLM APIs: Configuration, Streaming and Cost Control
+          hint: calling LLM APIs: messages and roles, parameters like temperature, streaming, cost and latency maths, context windows, caching, local models with Ollama, provider abstraction
+    J2 25 core | Prompt Engineering, Structured Outputs and LLM Application Patterns
+        J2-M01 8 | Prompt Engineering Principles and Iteration
+          hint: prompt anatomy, zero-shot and few-shot, chain-of-thought, roles and system prompts, delimiters, iterative prompt design, prompt versioning, prompt injection awareness
+        J2-M02 8 | Structured Outputs, Parsing and Response Reliability
+          hint: JSON mode and schemas, Pydantic validation, parsing failures and retry strategies, constrained generation, bridge to function calling in School L
+        J2-M03 9 | LLM Application Patterns and Production Prompting
+          hint: patterns: summarisation, extraction, classification, translation, chat with history, combining prompts with code, guardrails, evaluating prompt quality, case studies
+K | School K — Embeddings, Vector Databases and Retrieval-Augmented Generation | hours 55
+    K1 25 core | Embeddings, Semantic Search and Vector Databases
+        K1-M01 12 | Embedding Models and the Geometry of Meaning
+          hint: what embeddings are, embedding models, cosine similarity, word, sentence and document embeddings, dimensionality intuition, visualising embedding space, choosing models
+        K1-M02 13 | Vector Databases and Semantic Search Systems
+          hint: vector database concepts, pgvector, Chroma and FAISS, ANN indexes, metadata filtering, hybrid keyword plus semantic search, building semantic search over a real corpus
+    K2 30 core | Retrieval-Augmented Generation: Building Grounded AI Systems
+        K2-M01 16 | The RAG Pipeline: Ingestion, Chunking and Retrieval
+          hint: RAG end to end: ingestion, chunking, embedding, indexing, retrieval, reranking, generation, citations; chunking strategies; query understanding; architecture diagrams
+        K2-M02 14 | RAG Evaluation, Failure Modes and Production Hardening
+          hint: RAG failure modes, faithfulness and relevance metrics, golden datasets, iterative improvement, hallucination control, advanced patterns awareness (parent-document, HyDE, GraphRAG), enterprise concerns: permissions and freshness
+L | School L — AI Agents, Tool Use and Workflow Automation | hours 50
+    L1 25 core | AI Agents, Function Calling and Tool-Using Systems
+        L1-M01 13 | Agent Concepts, Tool Definitions and Function Calling
+          hint: agent definition, LLM as controller, tool schemas and function calling, agent loop, ReAct pattern, building a first tool-using agent, MCP awareness
+        L1-M02 12 | Building Reliable Agents: Planning, Memory and Guardrails
+          hint: planning patterns, memory types, error recovery, sandboxing code execution, human-in-the-loop approvals, guardrails, observability for agents, when NOT to use agents
+    L2 25 core | Agentic Workflows, Multi-Agent Orchestration and Automation
+        L2-M01 12 | Workflow Orchestration and Stateful Agent Graphs
+          hint: workflow vs agent, orchestration with graphs and state machines, LangGraph-style frameworks, checkpoints and resume, streaming progress, building a multi-step workflow
+        L2-M02 13 | Multi-Agent Patterns and Enterprise Automation
+          hint: multi-agent patterns: router, team, hierarchical; communication between agents, evaluating agent systems, monitoring and cost, enterprise automation case studies, safety and compliance
+M | School M — Cloud Computing, Docker and Deployment Engineering | hours 70
+    M1 25 core | Cloud Computing Foundations and Architecture
+        M1-M01 8 | Cloud Models, AWS Global Infrastructure and IAM Foundations
+          hint: IaaS, PaaS, SaaS; regions and availability zones; console and CLI; IAM users, roles and policies; free tier discipline; shared responsibility model
+        M1-M02 9 | Core Cloud Services: Compute, Storage and Networking
+          hint: EC2, containers and Lambda compute trade-offs; S3 storage; VPC and security groups basics; managed databases with RDS; serverless vs VMs; wiring app components together
+        M1-M03 8 | Cloud Economics, Managed AI Services and Vendor Strategy
+          hint: pricing maths, budgets and alerts, cost tags, right-sizing, managed AI services such as Bedrock, vendor lock-in and multi-cloud awareness, architecture cost review
+    M2 25 core | Docker Containerisation and Cloud Deployment
+        M2-M01 12 | Docker Fundamentals: Images, Containers and Dockerfiles
+          hint: why containers, images vs containers, Dockerfile anatomy, building and tagging, volumes, networks, docker run, exec and inspect, common pitfalls, container vs VM
+        M2-M02 13 | Compose, Registries and Deploying Containerised Applications
+          hint: compose for multi-service apps, environment and config, registries (Docker Hub, ECR), deploying to a cloud VM with reverse proxy and TLS, serverless containers, health checks, troubleshooting deployments
+    M3 20 core | CI/CD Pipelines and MLOps Foundations
+        M3-M01 10 | Continuous Integration and Delivery with GitHub Actions
+          hint: CI/CD concepts, GitHub Actions: workflows, triggers, jobs; testing gates, building images, environments and secrets, deploy on merge, branching strategy ties
+        M3-M02 10 | MLOps Foundations: Versioning, Tracking and Model Deployment
+          hint: ML vs software lifecycle, experiment tracking with MLflow, data and model versioning, model serving patterns, drift basics, full pipeline example, handoff to monitoring
+N | School N — Testing, Security and Production Operations | hours 65
+    N1 25 core | Software Testing, Quality Assurance and AI System Evaluation
+        N1-M01 8 | Testing Concepts and pytest Fundamentals
+          hint: why testing, test pyramid, pytest: assertions, fixtures, parametrize; unit tests for pure code, TDD taste, coverage trade-offs, testing data pipelines
+        N1-M02 8 | API, Integration and End-to-End Test Automation
+          hint: API testing with TestClient and requests, contracts, integration tests with a database, smoke and e2e with Playwright taste, CI integration, test data management
+        N1-M03 9 | Evaluating AI Systems: Golden Sets, Judges and Red-Teaming
+          hint: evaluating AI: exact, semantic and LLM-judge metrics, golden sets, regression suites for prompts, RAG metrics recap, red-teaming, human review workflows, eval-driven development
+    N2 20 core | Application Security, Privacy and Responsible AI
+        N2-M01 10 | Application Security Fundamentals and OWASP Risks
+          hint: threat mindset, OWASP top risks for APIs and apps: injection, broken auth, broken access control; secrets management, dependency scanning, secure defaults, prompt injection defence
+        N2-M02 10 | Privacy, Compliance and Responsible AI Practice
+          hint: privacy principles, PII identification and masking, GDPR and India DPDP awareness, data residency, AI ethics: bias, fairness, transparency; guardrails, documentation, incident response basics
+    N3 20 core | Production Operations: Monitoring, Observability and Debugging
+        N3-M01 10 | Logging, Metrics and Observability for Deployed Systems
+          hint: logs vs metrics vs traces, structured logging, log levels, application metrics: rate, errors, duration; dashboards, alerts that matter, uptime and status, cloud monitoring
+        N3-M02 10 | Production Debugging, Incidents and Reliability Practice
+          hint: debugging production: reproducing, log triage, slow endpoints, memory and CPU, database bottlenecks; incidents: roles, escalation, communication; postmortems, SLOs, runbooks
+O | School O — Customer Discovery and Requirements Engineering | hours 40
+    O1 20 core | Customer Discovery and Stakeholder Engagement
+        O1-M01 10 | Customer Discovery: Goals, Interviews and Insight Synthesis
+          hint: discovery goals, interview scripts with open questions, observation, note-taking and synthesis, insight to opportunity mapping, avoiding leading questions, practice interviews
+        O1-M02 10 | Stakeholder Mapping, Workshops and Expectation Management
+          hint: stakeholder maps and power-interest grids, champions and sceptics, workshop design and facilitation, managing expectations, difficult conversations, communicating progress, cross-cultural basics
+    O2 20 core | Requirements Engineering and Solution Scoping
+        O2-M01 10 | Requirements Elicitation, Documentation and Prioritisation
+          hint: elicitation techniques, user stories and acceptance criteria, functional and non-functional requirements, prioritisation with moSCoW, scope creep, documentation and traceability, a lean SRS
+        O2-M02 10 | Feasibility, Prototyping and Solution Scoping
+          hint: feasibility: technical, data, resource; PoC vs pilot vs production, prototyping to validate, estimation, risk register, success metrics and KPIs, sign-off, change management
+P | School P — Solution Design, Architecture and Technical Communication | hours 45
+    P1 25 core | Solution Architecture and System Design
+        P1-M01 8 | Architecture Fundamentals: Views, Attributes and Trade-Offs
+          hint: what architecture is, quality attributes and NFRs, trade-off thinking, architecture decision records, architecture views, monolith vs services, data flow, review practices
+        P1-M02 9 | Reference Architectures for Integrated AI Solutions
+          hint: reference architecture for AI apps: frontend, API, database, LLM, RAG, integrations; security and cost in design, build vs buy, technology selection frameworks, documenting decisions
+        P1-M03 8 | Design Documentation, C4 Diagrams and Design Reviews
+          hint: C4 diagrams, design doc structure, running and receiving design reviews, whiteboarding, documenting for handover, communicating architecture to mixed audiences
+    P2 20 core | Technical Communication, Documentation and Client Presentation
+        P2-M01 10 | Engineering Documentation: READMEs, Runbooks and Solution Briefs
+          hint: documentation types: README, runbook, API docs, solution brief; writing clearly with structure and plain English; diagrams for docs; maintaining docs; templates
+        P2-M02 10 | Client Demos, Proposals and Technical Storytelling
+          hint: demo craft, storytelling with technical content, proposals, objection handling, presenting numbers and results honestly, slides practice, mock client presentation
+Q | School Q — Industry-Specific Enterprise AI Applications | hours 50
+    Q1 20 core | Industry AI Solution Patterns and Vertical Playbooks
+        Q1-M01 10 | AI Solution Patterns in Finance, Insurance and Healthcare
+          hint: banking and insurance: fraud analytics, KYC document AI, risk and compliance-driven design; healthcare: clinical decision support constraints, privacy, records; a pattern library per vertical
+        Q1-M02 10 | AI Solution Patterns in Retail, Manufacturing and Public Sector
+          hint: retail and e-commerce personalisation and forecasting, manufacturing predictive maintenance and quality, logistics, public sector transparency; data realities per vertical, building a vertical playbook
+    Q2 30 specialisation | Specialisation Studio: Building an Industry AI Solution
+        Q2-M01 12 | Vertical Discovery, Data Audit and Solution Blueprint
+          hint: choosing a vertical, discovery simulation, data audit, regulatory scan, blueprint with reference patterns, feasibility and risks, pitching the plan
+        Q2-M02 18 | Guided Build: Industry Solution Implementation and Showcase
+          hint: guided build reusing programme patterns: RAG, agents, integrations; vertical-specific evaluation, benchmark and demo day, reflection, specialisation portfolio piece
+R | School R — Capstone Projects, Portfolio and Career Preparation | hours 100
+    R1 70 core | Capstone Project: End-to-End Customer Solution Delivery
+        R1-M01 16 | Capstone Discovery, Scoping and Architecture
+          hint: mock client brief, discovery to requirements to proposal, architecture design document, plan and milestones, risk register, go/no-go gate
+        R1-M02 36 | Capstone Build: Application, AI Features and Integrations
+          hint: iterative build with weekly milestones: data, API, AI features, integrations, tests along the way, demos to the client, handling change requests
+        R1-M03 18 | Capstone Hardening, Deployment and Client Delivery
+          hint: hardening: test coverage, security review, load sanity check, deployment, monitoring setup, documentation package, demo day delivery, handover, post-project reflection
+    R2 30 core | Portfolio, Career Preparation and FDE Interview Mastery
+        R2-M01 14 | Portfolio Engineering and Project Evidence
+          hint: portfolio strategy, project one-pagers, GitHub profile and READMEs, writing about projects blog-style, evidence of outcomes, personal site basics
+        R2-M02 16 | Job Search, FDE Interviews and Offer Negotiation
+          hint: FDE job landscape and titles, resume and LinkedIn, applications, interview rounds: technical, case, behavioural; take-home strategy, mock interviews, case practice, negotiation, continued learning roadmap

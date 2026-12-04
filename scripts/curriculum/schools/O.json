@@ -1,0 +1,38 @@
+{
+  "code": "O",
+  "title": "School O — Customer Discovery and Requirements Engineering",
+  "description": "This school trains engineers to work the front end of a customer engagement, where vague problems become agreed, buildable scope. Course O1 covers structured customer discovery: setting goals, running interviews that avoid leading questions, observing work in context, and synthesising findings into insights and opportunity areas, then mapping stakeholders, facilitating workshops and managing expectations. Course O2 covers requirements engineering: elicitation techniques, user stories with testable acceptance criteria, moSCoW prioritisation, scope control and traceability in a lean SRS. It closes with feasibility assessment, prototyping, effort estimation, risk registers, KPIs and formal solution sign-off. Learners rehearse every technique on realistic enterprise scenarios drawn from logistics, healthcare, banking and manufacturing.",
+  "purpose": "Most enterprise AI projects fail in the gap between what the customer said and what the delivery team heard. This school gives forward deployed engineers the discovery and requirements disciplines that close that gap, so that solutions are grounded in verified needs and delivered against agreed, signed-off scope. These practices are what make an engineer safe to place in front of a customer.",
+  "skills": [
+    "Planning and running structured customer discovery interviews",
+    "Synthesising interview and observation notes into themes, insights and opportunity areas",
+    "Building stakeholder maps and power-interest grids",
+    "Designing and facilitating stakeholder workshops",
+    "Managing expectations and handling difficult conversations",
+    "Eliciting and documenting functional and non-functional requirements",
+    "Writing user stories with testable acceptance criteria",
+    "Prioritising requirements with moSCoW and value-effort analysis",
+    "Assessing technical, data and resource feasibility for AI solutions",
+    "Scoping solutions, defining KPIs and securing formal sign-off"
+  ],
+  "prerequisites": "Learners should have completed Stages S1-S3, in particular School A (A1 The Forward Deployed Engineer: Role, Industry and Delivery Model and A2 Professional Working Practices for Customer-Facing Engineers) together with the technical schools B-N. No further prerequisites are required.",
+  "outcomes": [
+    "Plan a customer discovery effort with explicit goals, hypotheses and learning questions",
+    "Conduct interviews using open, non-leading questions and capture structured notes",
+    "Synthesise field data into insight statements and opportunity maps a client recognises as true",
+    "Map stakeholders, distinguish champions from sceptics, and plan differentiated engagement",
+    "Facilitate a stakeholder workshop that produces agreed, recorded outputs",
+    "Elicit, write and prioritise requirements as user stories with testable acceptance criteria",
+    "Assess feasibility and select the right validation vehicle: PoC, pilot or production",
+    "Produce a scoped, signed-off solution brief with success metrics and a risk register"
+  ],
+  "deliverables": [
+    "Discovery plan and interview script pack for an enterprise scenario",
+    "Insight synthesis wall and opportunity map from a multi-interview round",
+    "Stakeholder map with power-interest grid and engagement plan",
+    "Workshop design pack including agenda, activities and facilitation notes",
+    "Lean software requirements specification with a prioritised, traceable backlog",
+    "Solution scope document with feasibility assessment, risk register, KPIs and sign-off record"
+  ],
+  "fde_relationship": "Forward deployed engineers are parachuted into customer organisations where no requirements document exists — only problems, politics and pressure. The FDE's first deliverable is understanding: what the customer's work actually looks like and which problems are worth solving. This school supplies the discovery, stakeholder and requirements toolkit that separates a trusted on-site engineer from a ticket-taker. Every capstone engagement in School R begins with the artefacts produced here."
+}

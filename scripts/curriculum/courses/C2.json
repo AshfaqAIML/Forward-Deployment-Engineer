@@ -1,0 +1,599 @@
+{
+  "code": "C2",
+  "school": "C",
+  "title": "Software Engineering with Python: OOP, Design and Code Quality",
+  "hours": 25,
+  "tag": "core",
+  "description": "C2 turns working Python knowledge into engineering practice. Learners model domains with classes, dunder methods, inheritance and composition, and cut boilerplate with dataclasses. They then apply SOLID principles and everyday patterns, refactor code smells, and finish with type hints, mypy, linting and a reviewable project layout. The course output is a small application a stranger can read, check and run.",
+  "studies": [
+    "Classes, instances, attributes and methods",
+    "Inheritance, composition and dataclasses",
+    "SOLID principles applied to Python code",
+    "Factory, strategy and observer-lite patterns",
+    "Refactoring code smells in realistic code",
+    "Type hints, mypy, formatting and linting",
+    "Docstrings, project layout, packaging intro and code review etiquette"
+  ],
+  "why_fde": "Forward Deployed Engineers inherit messy customer code and must leave readable code behind. This course is the difference between a script that works once and a system a client team can maintain and extend.",
+  "prerequisites": "Learners should have completed C1 before starting this course.",
+  "technologies": [
+    "Python 3.12",
+    "dataclasses",
+    "typing and Protocols",
+    "mypy",
+    "Ruff",
+    "Black",
+    "pyproject.toml and python -m build"
+  ],
+  "outcomes": [
+    "Learners can design small class-based models with clear responsibilities",
+    "Learners can implement dunder methods and dataclasses to reduce boilerplate",
+    "Learners can apply SOLID principles to restructure fragile code",
+    "Learners can recognise and refactor common code smells safely",
+    "Learners can annotate code with type hints and check it with mypy",
+    "Learners can format, lint and lay out a project ready for review"
+  ],
+  "assignments": [
+    "Inventory Domain Model — classes, dunder methods and dataclasses for a small warehouse domain",
+    "Refactor a Grown Script — apply SOLID principles and everyday patterns to a deliberately bloated script",
+    "Typed and Linted Package — a fully annotated, mypy-clean, Ruff-clean small package with a README"
+  ],
+  "final_assessment": "Learners submit a refactored, type-annotated, linted package that passes mypy and Ruff, accompanied by a short written justification of its design decisions and one peer code review.",
+  "modules": [
+    {
+      "code": "C2-M01",
+      "title": "Object-Oriented Python: Classes, Objects and Composition",
+      "hours": 10,
+      "description": "Learners cross the bridge from dictionaries and functions to classes: defining types with constructors, attributes and methods, then making objects behave naturally with dunder methods. Inheritance is studied with suspicion, and composition is taught as the first tool to reach for. Dataclasses cut the ceremony from data-carrying types. The module closes by stating honestly when plain functions and dicts remain the better choice.",
+      "purpose": "To give learners a working object model for the domains they will meet in customer systems, without over-engineering.",
+      "concepts_skills": [
+        "Classes, instances and state",
+        "Constructors and instance attributes",
+        "Methods, self and class methods",
+        "Dunder methods",
+        "Inheritance and its costs",
+        "Composition and delegation",
+        "Dataclasses",
+        "When OOP helps and when it does not"
+      ],
+      "why_important": "Most enterprise Python an FDE reads and extends is class-based; comfort here is non-negotiable.",
+      "prerequisites": "C1 in full, especially functions, dictionaries and modules.",
+      "objectives": [
+        "Define classes with constructors, attributes and methods",
+        "Implement core dunder methods for natural object behaviour",
+        "Factor shared behaviour into base classes deliberately",
+        "Compose objects from parts instead of deep inheritance",
+        "Replace boilerplate records with dataclasses",
+        "Justify choosing a class, a dict or a function"
+      ],
+      "activities": [
+        "Bank-account modelling laboratory with state invariants",
+        "Refactoring an inheritance tree into composition",
+        "Dataclass conversion clinic on record-heavy code"
+      ],
+      "competencies": [
+        "Models a small domain in classes with clear responsibilities",
+        "Prefers composition and dataclasses over inheritance ceremony",
+        "Implements dunder methods so objects behave like built-ins"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Classes, Instances, Attributes and Methods",
+          "hours": 5.0,
+          "description": "Learners define their first classes: the class statement, constructors, instance attributes and instance methods bound by self. They distinguish class-level from instance-level data and add class methods for factories. A bank-account case study carries the chapter, ending with objects that print usefully and compare correctly.",
+          "understanding": "Learners understand a class as a type that bundles state and behaviour, and that every instance owns its attribute namespace.",
+          "why_important": "Class fluency is required to read any enterprise Python codebase.",
+          "terms": ["class", "instance", "constructor", "self", "instance attribute", "class attribute", "classmethod"],
+          "examples": [
+            "A BankAccount class with deposits, withdrawals and balance protection",
+            "A from_dict class method constructing accounts from a customer record"
+          ],
+          "applications": [
+            "Modelling entities from a customer's business domain",
+            "Wrapping an integration client's state and configuration in one object"
+          ],
+          "exercises": [
+            "Implement an Account class that rejects overdrafts with a clear exception",
+            "Add a class attribute counting live instances",
+            "Convert a dict-driven script to a class-based design and compare them"
+          ],
+          "prereq_concepts": "Dictionaries, functions and exceptions from C1.",
+          "outcomes": [
+            "Define classes with constructors and instance state",
+            "Write and call instance, class and static methods",
+            "Distinguish class attributes from instance attributes",
+            "Model a small domain in one or two classes"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Creating Classes with Constructors and Instance Attributes",
+              "hours": 2.0,
+              "description": "Learners write the class statement, constructors and instance attributes, understanding self as the instance being built. They instantiate objects, read and mutate state, and enforce invariants at construction. A bank account opens the case study.",
+              "concepts": ["Class statement", "Constructors and self", "Instance state and invariants"],
+              "topics": ["Defining a class and creating instances", "Mapping constructor parameters to attributes", "Reading and updating instance attributes", "Guarding invariants such as a non-negative balance", "Naming conventions for classes and attributes"],
+              "terms": ["constructor", "instance attribute", "self", "invariant"],
+              "example": "Demo: constructing a bank account with a valid opening balance, then attempting a negative opening balance that raises ValueError in the constructor.",
+              "hands_on": "Implement an Account class with owner, number and balance, rejecting invalid openings with precise exceptions.",
+              "objective": "Learners will be able to define classes whose constructors build and validate instance state.",
+              "outcome": "Instances are always valid because the constructor refuses bad data.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Designing Methods, self and Instance Behaviour",
+              "hours": 2.0,
+              "description": "Learners add instance methods that read and change state, always receiving self explicitly. They separate commands that mutate from queries that return, and add class methods for alternative constructors. Error paths raise exceptions instead of returning silent Nones.",
+              "concepts": ["Instance methods", "Command-query separation", "Class methods as factories"],
+              "topics": ["Defining and calling instance methods", "Command methods that mutate and return None", "Query methods without side effects", "classmethod and from_dict factories", "Static methods for pure helpers"],
+              "terms": ["instance method", "command-query separation", "classmethod", "factory method"],
+              "example": "Demo: deposit and withdraw as commands that raise on invalid amounts, plus a from_dict factory building an account from a JSON record.",
+              "hands_on": "Extend Account with deposit, withdraw, statement and a from_dict factory, then exercise every error path on purpose.",
+              "objective": "Learners will be able to design methods that keep objects consistent and communicate failure by exception.",
+              "outcome": "Objects expose clear commands and queries, with failures that raise actionable errors.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Dunder Methods for Natural Objects",
+              "hours": 1.0,
+              "description": "Learners implement repr, str, eq and len hooks so their objects behave like built-ins in prints, comparisons and length checks. They observe which operations each dunder method unlocks and keep output honest and debuggable. Repr for engineers and str for users is the rule taught.",
+              "concepts": ["Repr versus str", "Comparison protocol", "Container protocol basics"],
+              "topics": ["repr for debugging output", "str for user-facing output", "eq and identity versus equality", "len and bool hooks", "When the defaults are good enough"],
+              "terms": ["dunder method", "representation protocol", "equality protocol"],
+              "example": "Demo: giving Account a repr showing number and balance so a list of accounts prints usefully, then an eq comparing two accounts.",
+              "hands_on": "Add repr, eq and len hooks to a ShoppingCart class and verify behaviour in the REPL with print, equality and len.",
+              "objective": "Learners will be able to implement dunder methods so custom objects behave naturally in everyday operations.",
+              "outcome": "Custom objects print, compare and measure like built-ins, which makes debugging fast.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Inheritance, Composition and Dataclasses",
+          "hours": 5.0,
+          "description": "Learners use inheritance deliberately: subclassing, extending via super, and overriding methods, while learning the costs of deep hierarchies. Composition is presented as the everyday alternative: objects holding and delegating to other objects. The chapter closes with dataclasses replacing hand-written record classes.",
+          "understanding": "Learners understand that inheritance shares an interface and implementation, that composition delegates behaviour, and that dataclasses remove ceremony from data types.",
+          "why_important": "Choosing composition over inheritance is the design decision that keeps Python systems changeable.",
+          "terms": ["inheritance", "super()", "override", "composition", "delegation", "dataclass", "default factory"],
+          "examples": [
+            "Extending an account into a savings account with an interest rule via super",
+            "Replacing a 25-line record class with a five-line dataclass"
+          ],
+          "applications": [
+            "Specialising a customer entity for one region without copy-paste",
+            "Building report objects out of smaller renderer and data parts"
+          ],
+          "exercises": [
+            "Convert a two-level inheritance tree into composition and compare the diff",
+            "Write dataclasses for order lines with defaults and validation",
+            "Refactor record classes into dataclasses and delete the boilerplate"
+          ],
+          "prereq_concepts": "Classes, methods and dunder methods from the previous chapter.",
+          "outcomes": [
+            "Extend base classes with super and deliberate overrides",
+            "Replace inheritance with composition when behaviour varies",
+            "Define dataclasses with defaults and validation",
+            "Argue when OOP is not the right tool"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Sharing Behaviour Through Inheritance",
+              "hours": 2.0,
+              "description": "Learners subclass an existing class, inherit its interface and implementation, and specialise with overrides that call super. They trace method resolution order on a small hierarchy and see where inheritance helps, with uniform interfaces, and where it hurts, with hidden coupling.",
+              "concepts": ["Subclassing and overrides", "super cooperation", "Method resolution order"],
+              "topics": ["Defining subclasses and inherited behaviour", "Overriding methods and calling super", "Method resolution order on a diamond", "When inheritance is the wrong tool", "The fragility of deep hierarchies"],
+              "terms": ["subclass", "base class", "override", "method resolution order"],
+              "example": "Demo: a savings account overriding withdraw to enforce a floor, calling super for the shared logic, with the resolution order traced live.",
+              "hands_on": "Build a two-level account hierarchy with one override and one pure extension, then break the super call deliberately and read the traceback.",
+              "objective": "Learners will be able to extend classes through inheritance with correct super cooperation.",
+              "outcome": "Subclasses reuse behaviour without duplicating it and stay substitutable for their base.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Building Systems with Composition Instead",
+              "hours": 2.0,
+              "description": "Learners rebuild a hierarchy as composition: a report class holding a data source and a formatter, delegating instead of inheriting. They measure the win, independent variation of parts, and practise the has-a phrasing in design discussions. Delegation wrappers are kept thin.",
+              "concepts": ["Has-a relationships", "Delegation", "Independent variation of parts"],
+              "topics": ["Composing objects from collaborators", "Delegating method calls explicitly", "Replacing an inheritance tree with parts", "Injecting behaviour through constructors", "Keeping delegation wrappers thin"],
+              "terms": ["composition", "delegation", "collaborator object", "dependency injection"],
+              "example": "Demo: a CSV report and a JSON report both composed from a shared fetcher and different formatters, with zero inheritance.",
+              "hands_on": "Convert a supplied class hierarchy into a composed design, then add a third output format without touching existing classes.",
+              "objective": "Learners will be able to design with composition and delegation instead of inheritance.",
+              "outcome": "New behaviour arrives as new small parts, not new subclasses of a god class.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Removing Boilerplate with dataclasses",
+              "hours": 1.0,
+              "description": "Learners convert hand-written record classes into dataclasses, gaining generated constructors, reprs and equality for free. They use field defaults, default factories for mutable values and post-init validation. The boundary is stated: dataclasses are for data, not for behaviour-heavy types.",
+              "concepts": ["Generated methods", "Field defaults and factories", "Post-init validation"],
+              "topics": ["The dataclass decorator basics", "Default values and default factories", "Post-init validation", "Frozen dataclasses for immutable records", "Where dataclasses fit versus plain classes"],
+              "terms": ["dataclass", "default factory", "post-init", "frozen instance"],
+              "example": "Demo: a 28-line record class shrinking to a six-line dataclass, with a default-factory list and a post-init check.",
+              "hands_on": "Convert three record classes from an earlier exercise into dataclasses, add validation via post-init, and delete the old boilerplate.",
+              "objective": "Learners will be able to define dataclasses with correct defaults and validation.",
+              "outcome": "Record types become short, correct and comparable without hand-written ceremony.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C2-M02",
+      "title": "Design Principles, Patterns and Refactoring",
+      "hours": 8,
+      "description": "Learners ground their instincts in the SOLID principles, each translated into plain Python with before-and-after code. They study three everyday patterns, factory, strategy and observer-lite, not as dogma but as named solutions to recurring change. The module finishes with a refactoring clinic: diagnosing code smells and improving structure safely in small verified steps.",
+      "purpose": "To give learners a vocabulary and a safety method for changing code they did not write.",
+      "concepts_skills": [
+        "Single responsibility and open/closed principles",
+        "Liskov substitution, interface segregation and dependency inversion",
+        "Factory pattern",
+        "Strategy pattern",
+        "Observer-lite decoupling",
+        "Code smell diagnosis",
+        "Small-step refactoring",
+        "Design for change"
+      ],
+      "why_important": "Forward deployed work is largely modifying existing systems; principles and refactoring make that survivable.",
+      "prerequisites": "C2-M01 and comfort with C1-level Python.",
+      "objectives": [
+        "Explain each SOLID principle in one sentence and one code example",
+        "Detect violations of single responsibility in a script",
+        "Select a pattern for a described change scenario",
+        "Name code smells and prescribe a refactor",
+        "Refactor a module in small behaviour-preserving steps"
+      ],
+      "activities": [
+        "SOLID repair laboratory on a deliberately tangled script",
+        "Pattern-selection clinic with three change scenarios",
+        "Refactoring dojo with a diff review after every step"
+      ],
+      "competencies": [
+        "Evaluates design against named principles",
+        "Applies factory, strategy and observer-lite where they pay off",
+        "Refactors safely in reviewable increments"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "SOLID Principles in Plain Python",
+          "hours": 4.0,
+          "description": "The five SOLID principles are introduced with small Python examples, each violating and then obeying the rule. Learners practise the two most-used first, single responsibility and open/closed, then the remaining three as one coherent story about interfaces. The chapter closes by applying all five to a script that grew too big.",
+          "understanding": "Learners understand SOLID not as a checklist but as guidance for where code will break when requirements change.",
+          "why_important": "Named principles turn taste arguments into design discussions with evidence.",
+          "terms": ["single responsibility", "open/closed principle", "Liskov substitution", "interface segregation", "dependency inversion"],
+          "examples": [
+            "Splitting a monolithic report script into loader, transformer and writer units",
+            "Adding a new export format without editing the existing exporter"
+          ],
+          "applications": [
+            "Adding a data source to a customer integration without touching tested code",
+            "Isolating a fragile billing rule before changing it"
+          ],
+          "exercises": [
+            "Diagnose five principle violations in a supplied script",
+            "Refactor a god-function into single-purpose units",
+            "Design interfaces for three small change scenarios"
+          ],
+          "prereq_concepts": "Functions, classes and composition from earlier modules.",
+          "outcomes": [
+            "State each SOLID principle with a Python example",
+            "Refactor a multi-responsibility module into focused units",
+            "Design for extension without modification",
+            "Recognise Liskov violations in overriding methods"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Single Responsibility and Open/Closed Principles",
+              "hours": 1.5,
+              "description": "Learners study the two highest-yield principles: one reason to change per unit, and open for extension but closed for modification. A monolithic script is split live, and a hard-wired format list becomes an extensible design. The limits of both principles are discussed honestly.",
+              "concepts": ["One reason to change", "Extension without modification", "Splitting god-functions"],
+              "topics": ["Signals of mixed responsibility", "Extracting cohesive units from a god-function", "Designing an exporter registry for new formats", "When splitting is premature", "Reviewing diffs for responsibility creep"],
+              "terms": ["god function", "responsibility", "extension point", "registry"],
+              "example": "Demo: a 90-line process-everything function split into load, clean, compute and write units, then a third export format added without editing existing code.",
+              "hands_on": "Split a supplied monolith into single-responsibility units and add one new behaviour without modifying a closed function.",
+              "objective": "Learners will be able to apply single responsibility and open/closed thinking to real code.",
+              "outcome": "Modules have one reason to change, and new formats arrive as new code, not edits to old code.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Liskov, Segregation and Dependency Inversion",
+              "hours": 1.5,
+              "description": "Learners finish SOLID: subclass substitutability, small client-specific interfaces and depending on abstractions rather than concrete modules. Protocols and simple interfaces are introduced without heavyweight frameworks. A violating hierarchy is repaired in class.",
+              "concepts": ["Substitutability", "Narrow interfaces", "Depending on abstractions"],
+              "topics": ["Liskov violations that strengthen preconditions", "Fat interfaces and their reluctant clients", "Protocol classes for structural interfaces", "Inverting a hard dependency into an injected one", "What to abstract and what to leave concrete"],
+              "terms": ["substitutability", "Protocol", "fat interface", "dependency inversion"],
+              "example": "Demo: a file store and an in-memory store behind one Protocol, with the service receiving whichever is injected.",
+              "hands_on": "Repair a Liskov-violating subclass, split a fat interface for two different clients, and invert one hard-coded import.",
+              "objective": "Learners will be able to design substitutable classes and depend on small abstractions.",
+              "outcome": "Clients depend on minimal interfaces, so swaps and future changes become trivial.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Applying SOLID to a Script That Outgrew Itself",
+              "hours": 1.0,
+              "description": "Learners apply all five principles to one realistic grown script: a data pipeline with parsing, validation, reporting and emailing tangled together. They diagnose, plan and execute the refactor in a guided session. The result becomes the structure they extend in the module project.",
+              "concepts": ["Principle-driven diagnosis", "Refactor planning", "Before-and-after evidence"],
+              "topics": ["Mapping responsibilities onto the tangled script", "Choosing the first extraction", "Applying principles in order of payoff", "Recording the plan as small steps", "Comparing before and after designs"],
+              "terms": ["diagnosis map", "extraction plan", "payoff order"],
+              "example": "Demo: the tangled pipeline script reduced to a dependency diagram on the whiteboard, then restructured into four modules in a guided refactor.",
+              "hands_on": "Produce a diagnosis map and refactor plan for the tangled script, then execute the first two steps with a working diff.",
+              "objective": "Learners will be able to lead a principle-driven refactor of a tangled script.",
+              "outcome": "A written refactor plan plus two executed, working steps ready for the module project.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Everyday Patterns and Refactoring Practice",
+          "hours": 4.0,
+          "description": "Three patterns that recur constantly in field work, factory, strategy and observer-lite, are implemented in minimal Python without ceremony. Learners then train the other half of the skill: diagnosing code smells and refactoring safely in small steps with a diff after every move. The chapter's dojo makes refactoring muscle memory.",
+          "understanding": "Learners understand patterns as named, cheap solutions to recurring design pressures, and refactoring as a stepwise, verifiable transformation.",
+          "why_important": "Field engineers must name what is wrong with code and change it without breaking it.",
+          "terms": ["factory pattern", "strategy pattern", "observer pattern", "code smell", "refactoring", "duplication", "long parameter list"],
+          "examples": [
+            "A format factory choosing an exporter from a config string",
+            "Extracting a validation strategy so two customers share one pipeline"
+          ],
+          "applications": [
+            "Swapping a calculation rule per client without forking the codebase",
+            "Notifying multiple systems when a record changes"
+          ],
+          "exercises": [
+            "Implement a minimal factory and a strategy for a pricing engine",
+            "Choose the correct pattern for three described change pressures",
+            "Refactor three smelly functions in steps with diffs reviewed"
+          ],
+          "prereq_concepts": "SOLID principles from the previous chapter.",
+          "outcomes": [
+            "Implement factory, strategy and observer-lite in minimal Python",
+            "Match patterns to the change pressure they address",
+            "Name common code smells and their refactors",
+            "Refactor safely in small verified steps"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Factory and Strategy Patterns for Changing Requirements",
+              "hours": 1.5,
+              "description": "Learners implement a factory that centralises object creation selected by configuration, and a strategy that makes an algorithm swappable behind one interface. Both are built in plain Python with a registry dict and a Protocol. When each pattern pays off, and when it is overkill, is argued with examples.",
+              "concepts": ["Centralised creation", "Swappable algorithms", "Registry-based selection"],
+              "topics": ["A factory function replacing scattered conditionals", "Strategy objects behind one Protocol", "Choosing strategies from configuration", "Pattern overkill: two customers do not need a factory", "Naming patterns in code review"],
+              "terms": ["factory function", "strategy", "registry", "protocol interface"],
+              "example": "Demo: a pricing engine where a registry selects a standard or promotional strategy, and a factory builds the right exporter from a config string.",
+              "hands_on": "Add a volume-discount strategy to the pricing engine without touching existing strategies, and route it through the factory.",
+              "objective": "Learners will be able to implement factory and strategy patterns in minimal Python.",
+              "outcome": "New variants plug into existing pipelines through registries and protocols.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Observer-Lite: Decoupling Events from Handlers",
+              "hours": 1.0,
+              "description": "Learners decouple producers from consumers with a minimal observer: an event source holding a list of callbacks. They register handlers for record events and add a new listener without touching the producer. The line between this and a full event system is made explicit.",
+              "concepts": ["Publish-subscribe decoupling", "Callback registration", "Handler independence"],
+              "topics": ["A tiny observable class with subscribe and notify", "Handlers as plain functions", "Adding an audit listener without editing the producer", "Ordering and error handling for handlers", "When observer-lite becomes an event bus"],
+              "terms": ["observer", "callback", "publish-subscribe", "listener"],
+              "example": "Demo: a record pipeline notifying two subscribed handlers, a logger and an audit sink, added without changing the pipeline.",
+              "hands_on": "Extend the pipeline with a third observer that writes metrics, then deliberately raise an error in one handler to see the isolation options.",
+              "objective": "Learners will be able to decouple event producers from consumers with a minimal observer.",
+              "outcome": "New consumers attach to running pipelines without touching producer code.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Refactoring Real Code Smells Step by Step",
+              "hours": 1.5,
+              "description": "Learners train the diagnosis-and-repair loop on genuine smells: duplication, long functions, long parameter lists, feature envy and magic numbers. Every step is small, verified by running the code, and recorded as a diff. The dojo rhythm of move, run, commit becomes habit.",
+              "concepts": ["Smell diagnosis", "Small verified steps", "Diff discipline"],
+              "topics": ["A catalogue of common smells and their fixes", "Extract function to break long methods", "Introduce parameter objects for long lists", "Replace magic numbers with named constants", "Verifying behaviour after every step"],
+              "terms": ["code smell", "extract function", "parameter object", "magic number"],
+              "example": "Demo: a 40-line discount function refactored live, extracting and deduplicating, with the program run after each single step.",
+              "hands_on": "Refactor two smelly functions in steps, running the code and recording a one-line note after each verified step.",
+              "objective": "Learners will be able to diagnose smells and refactor in small behaviour-preserving steps.",
+              "outcome": "Refactors arrive as sequences of tiny, verifiable diffs instead of risky rewrites.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C2-M03",
+      "title": "Code Quality, Type Hints and Maintainable Projects",
+      "hours": 7,
+      "description": "Learners raise the maintainability floor: annotating code with type hints and checking it with mypy, formatting and linting with Black and Ruff, and writing docstrings that document real contracts. They assemble a small package with a standard layout and practise the etiquette of reviewing a peer's code politely and precisely. The course deliverable is a package a stranger can use.",
+      "purpose": "To make learners' code trustworthy to strangers, whether teammates, clients or their future selves.",
+      "concepts_skills": [
+        "Function and variable annotations",
+        "Typing collections, Optional and Callable",
+        "mypy static checking",
+        "Formatting with Black",
+        "Linting with Ruff",
+        "Docstrings and project documentation",
+        "Packaging and pyproject.toml intro",
+        "Code review etiquette"
+      ],
+      "why_important": "Typed, linted, documented and reviewed code is the professional baseline customers expect an FDE to leave behind.",
+      "prerequisites": "C2-M01 and C2-M02; the C1-M04 project layout is assumed.",
+      "objectives": [
+        "Annotate functions with precise parameter and return types",
+        "Type structures using collections and Optional correctly",
+        "Run mypy and resolve reported issues",
+        "Format code with Black and clear Ruff findings",
+        "Document modules with contract-focused docstrings",
+        "Structure a small installable package",
+        "Give and receive constructive code review"
+      ],
+      "activities": [
+        "Type-annotation clinic on an existing module",
+        "Lint-and-format laboratory with Ruff and Black",
+        "Peer review round with written, kind, precise comments"
+      ],
+      "competencies": [
+        "Produces mypy-clean, Ruff-clean, formatted code",
+        "Documents modules so outsiders can use them without asking",
+        "Participates in review as both author and reviewer"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Type Hints and Static Checking with mypy",
+          "hours": 3.5,
+          "description": "Learners annotate functions and variables with built-in and collection types, then meet Optional, unions and Callable for trickier signatures. They run mypy, read its diagnostics and fix the real bugs it surfaces. The lesson throughout: types are documentation the machine checks.",
+          "understanding": "Learners understand annotations as executable documentation, and mypy as the tool that catches type errors before runtime.",
+          "why_important": "Type hints are what make a stranger's Python codebase navigable, and they are standard in professional teams.",
+          "terms": ["type hint", "annotation", "Optional", "Callable", "mypy", "static type checking"],
+          "examples": [
+            "Annotating a parse function so mypy catches a None-unsafe access",
+            "Adding Optional to a lookup that can legitimately miss"
+          ],
+          "applications": [
+            "Annotating a customer's script before extending it safely",
+            "Making a library's public interface explicit for consumers"
+          ],
+          "exercises": [
+            "Fully annotate a 100-line module and clear all mypy errors",
+            "Fix a None-handling bug surfaced by Optional typing",
+            "Annotate callback parameters with Callable signatures"
+          ],
+          "prereq_concepts": "Functions, collections and classes from C1 and the first module.",
+          "outcomes": [
+            "Annotate functions with precise parameter and return types",
+            "Use Optional and unions to model possible absence",
+            "Check code with mypy and resolve diagnostics",
+            "Explain the value and the limits of static typing"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Annotating Functions with Type Hints",
+              "hours": 1.5,
+              "description": "Learners add parameter and return annotations to functions using built-in and collection types. They see hints ignored at runtime but enforced by checkers, and experience the first payoff: editors that complete and warn instantly. Annotating existing code is practised on a 60-line module.",
+              "concepts": ["Parameter and return annotations", "Collection generics", "Runtime neutrality"],
+              "topics": ["Annotating scalars", "Typing lists and dicts with modern generics", "Return annotations including None", "How editors use hints", "Annotating variables where types are unclear"],
+              "terms": ["parameter annotation", "return annotation", "generic type", "type checker"],
+              "example": "Demo: annotating a total function that takes a list of keyed amounts, then watching the editor flag a caller passing a string.",
+              "hands_on": "Fully annotate a supplied module of eight functions and confirm the editor's warnings disappear as types become correct.",
+              "objective": "Learners will be able to annotate functions with precise parameter and return types.",
+              "outcome": "Signatures state their contracts, and editors warn before run time.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Typing Collections, Optionals and Callables",
+              "hours": 1.0,
+              "description": "Learners model absence with Optional, combined possibilities with unions and callback parameters with Callable. They annotate functions that return None on miss versus raise, and see how the choice changes the type. Tuple records and nested structures are typed precisely.",
+              "concepts": ["Optional and None safety", "Unions", "Callable signatures"],
+              "topics": ["Optional types and the None-check discipline", "Union types for legitimately mixed data", "Callable signatures for callbacks and predicates", "Typing tuples as records", "Nesting generics accurately"],
+              "terms": ["Optional", "Union", "Callable", "tuple type"],
+              "example": "Demo: annotating a find-customer lookup as returning an Optional customer, then fixing the caller that forgot to check for None.",
+              "hands_on": "Annotate a module with one Optional-returning lookup, one callback parameter and one tuple record, and clear the checker's warnings.",
+              "objective": "Learners will be able to type absence, alternatives and callbacks correctly.",
+              "outcome": "Every path that can produce None is visible in the signature and handled at the call site.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running mypy on an Annotated Module",
+              "hours": 1.0,
+              "description": "Learners run mypy on their annotated code, read diagnostics and fix genuine bugs, including the classic None-attribute catch. They adopt a workflow of running the checker alongside execution. Configuration basics keep the tool practical rather than pedantic.",
+              "concepts": ["mypy invocation", "Diagnostic reading", "Checking workflow"],
+              "topics": ["Running mypy on a file and a package", "Understanding the error format", "The None-attribute error family", "Default versus strict configurations", "Making mypy part of the daily loop"],
+              "terms": ["mypy", "diagnostic", "strict mode", "type error"],
+              "example": "Demo: mypy flagging a None-unsafe access on a freshly annotated module, fixed with a guard, then a clean run.",
+              "hands_on": "Run mypy on the module from the previous lessons, triage every diagnostic and fix the real bug it exposes.",
+              "objective": "Learners will be able to run mypy and resolve its findings in a daily workflow.",
+              "outcome": "mypy runs clean on learner code and catches at least one real bug during the clinic.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Linting, Formatting and Reviewable Projects",
+          "hours": 3.5,
+          "description": "Learners adopt the tooling every professional team uses: Black for formatting, Ruff for linting, and a standard project layout with pyproject.toml. They write docstrings that state contracts and finish with a structured code review round, giving and receiving precise, kind feedback. The course deliverable is a package a stranger can use.",
+          "understanding": "Learners understand that consistent formatting removes debates, lint rules catch recurring defects, and review turns individual code into team code.",
+          "why_important": "Customers inherit the code an FDE leaves; formatting, linting and review culture keep it maintainable.",
+          "terms": ["linter", "formatter", "pyproject.toml", "docstring conventions", "code review", "pull request"],
+          "examples": [
+            "Formatting a messy module with Black in one command",
+            "A structured review of a peer's package with written comments"
+          ],
+          "applications": [
+            "Preparing a handover branch a client team can review",
+            "Standardising an inherited script before extending it"
+          ],
+          "exercises": [
+            "Format and lint a project to zero Ruff findings",
+            "Write contract docstrings for a public module",
+            "Review a peer's package with three precise, kind comments"
+          ],
+          "prereq_concepts": "Type hints from the previous chapter and the C1-M04 layout.",
+          "outcomes": [
+            "Format code with Black and clear Ruff findings",
+            "Write docstrings that document contracts and edge cases",
+            "Lay out a small installable package",
+            "Conduct a constructive, precise code review"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Formatting and Linting with Black and Ruff",
+              "hours": 1.0,
+              "description": "Learners format code with Black in one command and accept the reformat as the house style, then run Ruff to surface findings such as unused imports, unreachable code and shadowed names. They configure a small rule set and reach zero findings on their project.",
+              "concepts": ["Opinionated formatting", "Lint rules", "Zero-findings discipline"],
+              "topics": ["Running Black on a file and a package", "Running Ruff checks and reading categories", "Fixing versus ignoring findings", "Selecting a pragmatic rule set in pyproject.toml", "The no-exceptions formatting rule"],
+              "terms": ["formatter", "linter", "unused import", "rule set"],
+              "example": "Demo: running Black then Ruff on a deliberately messy module, fixing every finding live until both tools report nothing.",
+              "hands_on": "Bring your own module to zero Ruff findings and Black-clean formatting, then configure the same rules in pyproject.toml.",
+              "objective": "Learners will be able to format with Black and lint to zero findings with Ruff.",
+              "outcome": "Projects are formatted uniformly and lint-clean by configuration, not by heroics.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Docstrings, READMEs and a Reviewable Project Layout",
+              "hours": 1.5,
+              "description": "Learners write docstrings that state behaviour, parameters, returns and raised exceptions, and a README that gets a stranger running in minutes. They assemble the package layout with a source folder, modules, pyproject.toml and an entry point. The output must be usable by someone who has never seen it.",
+              "concepts": ["Contract docstrings", "Onboarding READMEs", "Standard project layout"],
+              "topics": ["Google-style docstrings for modules and functions", "Documenting raised exceptions and edge cases", "README structure: what, why, install, run", "A src layout and pyproject.toml basics", "Choosing module boundaries for reviewers"],
+              "terms": ["docstring", "README", "src layout", "pyproject.toml"],
+              "example": "Demo: writing the docstring for a totals function including its exception contract, then a README that installs and runs the module in four commands.",
+              "hands_on": "Document and lay out your package so a peer can install, run and use it using the README alone, with no questions allowed.",
+              "objective": "Learners will be able to document and lay out a project that a stranger can review and run.",
+              "outcome": "A documented, standard-layout package that peers run without asking anything.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Code Review Etiquette and Packaging Intro",
+              "hours": 1.0,
+              "description": "Learners practise the human side of engineering: giving precise, kind, actionable review comments and receiving them without defensiveness. They review each other's packages with a structured checklist covering correctness, clarity, typing, docs and naming. The packaging story closes with a short build demonstration.",
+              "concepts": ["Review checklists", "Kind precision", "Packaging basics"],
+              "topics": ["The ask-why-first rule for review comments", "Structuring feedback: must-fix, question, nit", "Receiving feedback and responding professionally", "What a reviewer checks first", "Building the learner's first wheel as a teaser"],
+              "terms": ["pull request", "review comment", "must-fix", "wheel"],
+              "example": "Demo: a model review of a sample diff with one must-fix, one question and one nit, then a package build producing the learner's first wheel.",
+              "hands_on": "Review a peer's package against the checklist with written comments, then triage the comments your own package receives.",
+              "objective": "Learners will be able to give and receive structured, constructive code reviews.",
+              "outcome": "Every learner both authors and reviews a small package, with written feedback exchanged.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,902 @@
+{
+  "code": "L1",
+  "school": "L",
+  "title": "AI Agents, Function Calling and Tool-Using Systems",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course builds the single agent from first principles: an LLM in a loop that decides which tools to call, executes them, reads the results and iterates until a task is done. Learners define typed tool schemas, implement function calling against OpenAI-compatible APIs, and trace every decision the agent makes. The second module adds reliability: planning patterns, memory, error recovery, sandboxed code execution, guardrails and human-in-the-loop approvals. The course ends with the judgement call every FDE must make — when not to use an agent at all.",
+  "studies": [
+    "Agent anatomy: the LLM as controller, the agent loop, ReAct reasoning traces",
+    "Tool design: JSON Schema definitions, typed parameters and error contracts",
+    "Function calling with OpenAI-compatible APIs and parallel tool calls",
+    "Planning patterns, reflection and three-tier agent memory",
+    "Reliability engineering: guardrails, sandboxing, approval gates and evaluation suites",
+    "Agent tracing, cost accounting and the workflow-versus-agent decision"
+  ],
+  "why_fde": "FDEs deliver value by connecting models to customer systems, and the agent loop is the standard shape of that connection. Customers judge a deployment by whether the agent completes real tasks without hallucinated calls or runaway loops. This course teaches learners to build agent prototypes that work on the first visit and can be hardened quickly.",
+  "prerequisites": "Learners should have completed J1 and J2 (LLM APIs, prompting and structured outputs), G1 (API design and consumption) and K2 (grounded RAG systems), or hold equivalent experience.",
+  "technologies": [
+    "Python 3.11+",
+    "OpenAI-compatible chat APIs",
+    "Function calling and JSON Schema",
+    "Pydantic",
+    "Model Context Protocol (MCP)",
+    "SQLite",
+    "Docker"
+  ],
+  "outcomes": [
+    "Learners can explain the agent loop and contrast agents with plain workflows and chains.",
+    "Learners can define typed tool schemas and wire them to LLM function calling.",
+    "Learners can implement, trace and debug a ReAct-style tool-using agent.",
+    "Learners can add planning and short- and long-term memory to an agent.",
+    "Learners can harden agents with retries, sandboxing, guardrails and approval gates.",
+    "Learners can instrument agents with structured traces and evaluate their reliability.",
+    "Learners can argue, with evidence, when an agent is the wrong solution."
+  ],
+  "assignments": [
+    "Customer-Lookup Agent — build a three-tool agent that answers account questions against a CRM API sandbox.",
+    "Tool Schema Refactor — redesign a failing toolset's schemas, descriptions and error paths until it exceeds 90% task success.",
+    "Guardrailed Research Agent — add memory, sandboxed execution and a human approval gate to an agent that researches and drafts a report.",
+    "Agent Decision Record — write a two-page analysis of a customer scenario recommending for or against an agent, with cost and risk evidence."
+  ],
+  "final_assessment": "Learners extend a starter agent with a new tool, a guardrail layer and a trace dashboard, then defend a workflow-versus-agent decision in a short written record.",
+  "modules": [
+    {
+      "code": "L1-M01",
+      "title": "Agent Concepts, Tool Definitions and Function Calling",
+      "hours": 13,
+      "description": "This module defines what an agent is and then builds one from scratch. Learners study the LLM as a controller inside a loop, design typed tool schemas, and implement function calling against a real API. The module closes with the ReAct pattern, a first complete tool-using agent, and an awareness of the Model Context Protocol as an emerging standard for tool interoperability.",
+      "purpose": "To give learners a precise mental model of agency and the hands-on ability to connect an LLM to real tools through function calling.",
+      "concepts_skills": [
+        "Agent definition and the LLM-as-controller model",
+        "The agent loop: plan, act, observe, iterate",
+        "Tool schema design with JSON Schema and Pydantic",
+        "Function calling with OpenAI-compatible APIs",
+        "Tool result formatting and context management",
+        "The ReAct reasoning pattern",
+        "Model Context Protocol (MCP) awareness"
+      ],
+      "why_important": "Every later topic — memory, guardrails, orchestration, multi-agent systems — assumes the learner can build and reason about a single reliable agent loop; weak foundations here doom every later system.",
+      "prerequisites": "None within this course; learners should arrive from Schools G, J and K with working knowledge of LLM APIs and HTTP clients.",
+      "objectives": [
+        "Define agency precisely and distinguish agents from chains, workflows and routers.",
+        "Design typed, defensive tool schemas for real APIs.",
+        "Implement function-calling round trips, including arguments, results and errors.",
+        "Build a complete ReAct-style agent loop with a stop condition.",
+        "Explain what MCP standardises and when to adopt it."
+      ],
+      "activities": [
+        "Laboratory: instrument a bare agent loop with print-and-log tracing to watch decisions live.",
+        "Tool-building workshop: wrap a weather API and a CRM sandbox as tools and compare schemas.",
+        "ReAct implementation lab: extend a basic loop into a reasoning-and-acting agent with a scratchpad.",
+        "MCP demonstration: run an existing MCP server and attach a client agent to it."
+      ],
+      "competencies": [
+        "Can specify tools an LLM can call without guessing arguments.",
+        "Can implement and debug a full function-calling round trip.",
+        "Can trace and explain every decision an agent makes.",
+        "Can evaluate whether a task needs an agent at all."
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What Makes Software an Agent: LLM Controllers and the Agent Loop",
+          "hours": 4.5,
+          "description": "Learners pin down the overloaded word 'agent' with an engineering definition: an LLM acting as a controller that chooses actions inside a loop. The chapter dissects that loop into plan, act, observe and iterate, and separates agents from the chains and workflows learners already built in Schools J and K. Loop safety, stop conditions and context limits are treated as first-class design concerns from the start.",
+          "understanding": "Learners understand that agency is a design decision with costs, and that an agent is a loop around tool calls rather than magic.",
+          "why_important": "FDEs must explain to customers what the system will and will not do autonomously; vague agent talk destroys trust.",
+          "terms": [
+            "Agent loop",
+            "LLM controller",
+            "Stop condition",
+            "Autonomy spectrum",
+            "Scratchpad",
+            "Chain-of-thought"
+          ],
+          "examples": [
+            "Dissecting a forty-line agent loop that answers account questions using two tools",
+            "Tracing a failing loop that never terminates because its stop condition is ambiguous",
+            "Contrasting a fixed RAG pipeline from School K with the same task solved agentically"
+          ],
+          "applications": [
+            "Customer support triage that decides which backend system to query",
+            "Internal data lookup assistants for field engineers"
+          ],
+          "exercises": [
+            "Classify ten scenarios as agent, workflow or plain chain, with written justification",
+            "Instrument a starter loop to print each plan-act-observe step",
+            "Add a step budget and timeout to an unbounded loop and observe the difference",
+            "Write a one-page agent definition for a customer demo"
+          ],
+          "prereq_concepts": "Familiarity with LLM chat APIs, prompts and structured outputs from School J.",
+          "outcomes": [
+            "Define an agent and place it on the autonomy spectrum",
+            "Diagram the plan-act-observe-iterate loop",
+            "Identify termination and safety conditions for a loop",
+            "Contrast agents with chains and fixed workflows"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Defining Agency: What an Agent Is and What It Is Not",
+              "description": "Learners build a precise, engineering-grade definition of an agent: an LLM controller that selects actions in a loop to reach a goal. The lesson separates agents from chains, routers and fixed pipelines, and maps the autonomy spectrum from single calls to fully autonomous loops.",
+              "concepts": [
+                "Agent definition",
+                "LLM-as-controller model",
+                "Agents versus chains and workflows"
+              ],
+              "topics": [
+                "Engineering definitions of agency",
+                "The LLM as controller inside a loop",
+                "Agents versus chains, routers and fixed pipelines",
+                "The autonomy spectrum and its risks",
+                "Agentic products in the current market"
+              ],
+              "terms": [
+                "Agent loop",
+                "Autonomy spectrum",
+                "LLM controller"
+              ],
+              "example": "Demo: run a fixed two-step pipeline and then the same task solved by a forty-line agent loop, logging every decision each one makes.",
+              "hands_on": "Learners annotate the printed decision logs of both versions and mark where the agent chose differently from the fixed pipeline.",
+              "objective": "Learners will be able to define an agent and distinguish it from chains, routers and fixed workflows.",
+              "outcome": "Learners produce a labelled decision-log comparison and a working definition of agency.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Inside the Agent Loop: Plan, Act, Observe, Iterate",
+              "description": "The agent loop is dissected into its four moments: planning the next action, calling a tool, observing the result and deciding whether to iterate or stop. Learners implement the loop skeleton in Python and watch it run against a stub tool. Stop conditions, step budgets and timeouts complete the design.",
+              "concepts": [
+                "Plan-act-observe cycle",
+                "Stop conditions",
+                "Step budgets and timeouts"
+              ],
+              "topics": [
+                "Loop anatomy and state passing between steps",
+                "Designing stop conditions that terminate reliably",
+                "Step budgets, timeouts and maximum iterations",
+                "Context window growth inside a loop"
+              ],
+              "terms": [
+                "Stop condition",
+                "Step budget",
+                "Iteration limit"
+              ],
+              "example": "Demo: run the loop skeleton against a stub calculator tool, force a runaway loop, then fix it with a step budget.",
+              "hands_on": "Learners extend the loop skeleton with a step budget, a timeout and a terminal answer state.",
+              "objective": "Learners will be able to implement and bound an agent loop skeleton in Python.",
+              "outcome": "Learners hold a running loop that terminates safely on easy and adversarial tasks alike.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Choosing the Right Architecture: Agent, Chain or Workflow?",
+              "description": "Agency carries costs in reliability, latency and spend, so learners practise the architecture decision explicitly. The lesson presents a decision framework that starts with the simplest design and escalates to agents only when the task demands dynamic action selection. Learners defend their choices on realistic customer scenarios.",
+              "concepts": [
+                "Architecture decision framework",
+                "Cost of autonomy",
+                "Escalation from chain to agent"
+              ],
+              "topics": [
+                "Decision signals: task variability, branching depth and risk",
+                "Reliability and cost trade-offs of autonomy",
+                "Starting with the simplest viable design",
+                "Documenting the architecture decision"
+              ],
+              "terms": [
+                "Task variability",
+                "Branching depth",
+                "Decision record"
+              ],
+              "example": "Demo: score three customer support scenarios with the framework and show that only one justifies an agent.",
+              "hands_on": "Learners apply the decision framework to five scenarios and write one-paragraph justifications for each.",
+              "objective": "Learners will be able to choose between chain, workflow and agent for a given task.",
+              "outcome": "Learners deliver architecture recommendations with documented justifications.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Tool Design and Function Calling: Typed Contracts Between Model and World",
+          "hours": 4.5,
+          "description": "Tools are the agent's hands, and their schemas are contracts the model must honour. Learners design JSON Schema tool definitions with Pydantic, wire them into OpenAI-compatible function calling, and return results the model can actually use. The chapter treats tool descriptions as prompt engineering and errors as first-class returns.",
+          "understanding": "Learners understand that most agent failures are tool-design failures, and that typed, well-described, defensive tools make agents reliable.",
+          "why_important": "A customer judges the agent by the calls it makes; a single hallucinated tool call in a demo can end a project.",
+          "terms": [
+            "Tool schema",
+            "Function calling",
+            "JSON Schema",
+            "Tool description",
+            "Idempotency",
+            "Error contract"
+          ],
+          "examples": [
+            "Wrapping a weather API as a tool with typed enums and units",
+            "Refactoring a vague search tool into three narrow tools after watching the model misuse it",
+            "Returning a structured error payload instead of raising inside a tool"
+          ],
+          "applications": [
+            "CRM lookup tools for support agents",
+            "Database query tools with typed filters",
+            "File and document retrieval tools"
+          ],
+          "exercises": [
+            "Design tool schemas for five given API operations and critique each other's descriptions",
+            "Implement the function-calling round trip for a two-tool agent",
+            "Break a tool with bad inputs and repair its error contract",
+            "Write tool descriptions that measurably reduce wrong-tool selection"
+          ],
+          "prereq_concepts": "JSON, HTTP APIs from School G and structured outputs from School J.",
+          "outcomes": [
+            "Design typed, defensive tool schemas",
+            "Implement a function-calling round trip end to end",
+            "Return structured errors and results to the model",
+            "Write tool descriptions that steer correct selection"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing Tool Schemas the Model Cannot Misuse",
+              "description": "Learners translate an API operation into a JSON Schema tool definition with typed parameters, enums, units and safe defaults. The lesson shows how descriptions steer correct tool selection and why narrow tools beat broad ones. Pydantic models generate and validate the schemas automatically.",
+              "concepts": [
+                "Tool schema design",
+                "Typed parameters",
+                "Description writing"
+              ],
+              "topics": [
+                "From API endpoint to tool schema",
+                "Parameter typing, enums, units and defaults",
+                "Writing descriptions the model follows",
+                "Narrow versus broad tools",
+                "Generating schemas with Pydantic"
+              ],
+              "terms": [
+                "Tool schema",
+                "Enum constraint",
+                "Tool description"
+              ],
+              "example": "Demo: wrap a weather API as get_forecast with an enum for units and compare model behaviour before and after the constraint.",
+              "hands_on": "Learners define and validate schemas for three tools with Pydantic and test them with crafted model calls.",
+              "objective": "Learners will be able to design and validate typed tool schemas for real API operations.",
+              "outcome": "Learners produce three validated schemas whose descriptions guide correct tool selection.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "The Function-Calling Round Trip: From Model Choice to Tool Result",
+              "description": "Learners implement the complete function-calling cycle: sending tools with a prompt, parsing the model's tool call and arguments, executing the function, and returning results as tool messages. Parallel tool calls and the choice between native function calling and JSON-mode prompting are covered. Each stage's failure modes are reproduced and fixed.",
+              "concepts": [
+                "Function-calling cycle",
+                "Tool call parsing",
+                "Tool result messages"
+              ],
+              "topics": [
+                "Sending tool definitions with a chat request",
+                "Parsing tool calls and validating arguments",
+                "Executing functions and formatting results",
+                "Handling parallel tool calls",
+                "Native function calling versus JSON prompting"
+              ],
+              "terms": [
+                "Tool call",
+                "Tool message",
+                "Argument validation"
+              ],
+              "example": "Demo: run a full round trip against an OpenAI-compatible API where the model calls get_forecast and reads the parsed result.",
+              "hands_on": "Learners code the full round trip for two tools, including parallel calls, and log each stage.",
+              "objective": "Learners will be able to implement and debug a complete function-calling round trip.",
+              "outcome": "Learners hold working code that completes the cycle and handles parallel tool calls.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Returning Results and Errors the Model Can Act On",
+              "description": "What an agent does with a failed tool call decides whether it recovers or spins. Learners design error contracts that return structured, model-readable failures instead of raising exceptions, and keep tool results small enough for the context budget. Retry-worthy and fatal errors are clearly separated.",
+              "concepts": [
+                "Error contracts",
+                "Result formatting",
+                "Context budgeting"
+              ],
+              "topics": [
+                "Structured error payloads for agents",
+                "Retryable versus fatal errors",
+                "Truncating and shaping tool results",
+                "Streaming large results into files",
+                "Avoiding context window blowups"
+              ],
+              "terms": [
+                "Error contract",
+                "Retryable error",
+                "Context budget"
+              ],
+              "example": "Demo: break a CRM tool with a 404 and a 429 and show the agent recovering gracefully from both via structured errors.",
+              "hands_on": "Learners add structured error handling to their two-tool agent and test it with forced failures.",
+              "objective": "Learners will be able to design tool error returns that agents can recover from.",
+              "outcome": "Learners' agents survive injected 404, 429 and timeout failures without crashing the loop.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Managing Toolkits: Tool Choice, Scale and Context Limits",
+              "description": "Real agents carry many tools, and every extra tool invites wrong selection and context bloat. Learners control tool availability with tool_choice parameters, group tools into logical kits, and trim stale tool results when the context window fills. Strategies for keeping toolkits small and discoverable are practised and measured.",
+              "concepts": [
+                "Tool choice control",
+                "Toolkit scale",
+                "Context trimming"
+              ],
+              "topics": [
+                "Forcing and disabling tools with tool_choice",
+                "Grouping tools into logical kits",
+                "Tool count and selection accuracy",
+                "Trimming old tool results from context",
+                "Dynamic tool retrieval for large toolkits"
+              ],
+              "terms": [
+                "Tool choice",
+                "Toolkit",
+                "Context trimming"
+              ],
+              "example": "Demo: grow a toolkit from three to fifteen tools, watch selection accuracy fall, then restore it with kits and tool_choice policies.",
+              "hands_on": "Learners partition a fifteen-tool toolkit into kits, set tool_choice policies, and record selection accuracy before and after.",
+              "objective": "Learners will be able to manage tool availability so agents select correctly at scale.",
+              "outcome": "Learners report measured selection-accuracy improvements from toolkit restructuring.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "From Loop to Agent: ReAct Patterns, First Builds and MCP Awareness",
+          "hours": 4.0,
+          "description": "Learners assemble everything into a first complete agent using the ReAct pattern, where the model reasons about each action before taking it. Common failure modes — looping, tool fixation, premature answers — are diagnosed and fixed. The chapter closes with the Model Context Protocol and the wider tool-ecosystem landscape.",
+          "understanding": "Learners understand how reasoning traces stabilise agent behaviour and how interoperability standards like MCP change the economics of tool integration.",
+          "why_important": "The first agent a learner ships is the one they will demo to a customer; it must be inspectable and debuggable.",
+          "terms": [
+            "ReAct pattern",
+            "Reasoning trace",
+            "Scratchpad",
+            "Tool fixation",
+            "Model Context Protocol",
+            "Tool server"
+          ],
+          "examples": [
+            "A ReAct agent that answers account questions across a CRM tool and a knowledge-base search tool",
+            "Diagnosing a loop where the agent calls the same tool with identical arguments",
+            "Connecting a client to an existing MCP server that exposes filesystem tools"
+          ],
+          "applications": [
+            "Customer support agents spanning ticketing and documentation systems",
+            "Field-service assistants that query inventory and schedule jobs"
+          ],
+          "exercises": [
+            "Implement a ReAct agent with a scratchpad and a five-step budget",
+            "Diagnose two seeded failure modes from trace logs",
+            "Connect an agent client to a public MCP tool server",
+            "Demo the finished agent on a live task in front of peers"
+          ],
+          "prereq_concepts": "The agent loop, tool schemas and function-calling round trips from Chapters 1 and 2.",
+          "outcomes": [
+            "Implement a ReAct-style agent with reasoning traces",
+            "Diagnose and fix common agent failure modes",
+            "Explain what MCP standardises and run a client against an MCP server",
+            "Present a working agent demo"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The ReAct Pattern: Reasoning Before Every Action",
+              "description": "Learners implement ReAct, the pattern in which the model writes an explicit thought, chooses an action, observes the result and repeats until it can answer. The scratchpad, trace formatting and prompt templates are built in Python. ReAct is compared against a bare loop on identical tasks.",
+              "concepts": [
+                "ReAct pattern",
+                "Scratchpad",
+                "Explicit reasoning traces"
+              ],
+              "topics": [
+                "Thought-action-observation structure",
+                "Building and formatting a scratchpad",
+                "ReAct prompt templates",
+                "Comparing ReAct with bare loops",
+                "When explicit reasoning wastes tokens"
+              ],
+              "terms": [
+                "ReAct",
+                "Scratchpad",
+                "Thought-action-observation"
+              ],
+              "example": "Demo: run three tasks with a bare loop and a ReAct agent, then compare success rates and token use.",
+              "hands_on": "Learners implement a ReAct agent with a scratchpad and a five-step budget, then run it on three graded tasks.",
+              "objective": "Learners will be able to implement a ReAct-style agent with explicit reasoning traces.",
+              "outcome": "Learners' agents pass at least two of three graded tasks with readable traces.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Debugging Agent Failure Modes from Trace Logs",
+              "description": "Agents fail in recognisable ways: infinite loops, tool fixation, premature answers and argument hallucination. Learners capture structured traces, build a failure-mode taxonomy, and practise diagnosing seeded faults in each other's agents. Fixes span prompts, schemas and loop guards, chosen from evidence in the trace.",
+              "concepts": [
+                "Failure-mode taxonomy",
+                "Trace-based debugging",
+                "Loop guards"
+              ],
+              "topics": [
+                "Infinite loops and repeated identical calls",
+                "Tool fixation and tool starvation",
+                "Premature answers and over-answering",
+                "Argument hallucination",
+                "Fixing failures via prompt, schema and guard"
+              ],
+              "terms": [
+                "Tool fixation",
+                "Argument hallucination",
+                "Trace log"
+              ],
+              "example": "Demo: diagnose a seeded infinite loop from a trace log and fix it with a loop guard and a sharpened tool description.",
+              "hands_on": "Learners swap agents with seeded faults, diagnose them from traces alone, and write fix reports.",
+              "objective": "Learners will be able to diagnose and repair agent failures from structured traces.",
+              "outcome": "Learners deliver fix reports that identify each seeded fault and its repair.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Tool Interoperability and the Model Context Protocol",
+              "description": "Hand-writing every tool does not scale, and the Model Context Protocol is emerging as the standard way to expose tools to agents. Learners survey what MCP standardises, run an existing server, and attach a client agent to it. Adoption trade-offs against bespoke tools are weighed.",
+              "concepts": [
+                "Model Context Protocol",
+                "Tool servers",
+                "Interoperability"
+              ],
+              "topics": [
+                "Why tool interoperability matters",
+                "MCP architecture: servers, clients and capabilities",
+                "Running and inspecting an MCP server",
+                "Calling MCP tools from an agent",
+                "Adopting, deferring or skipping MCP"
+              ],
+              "terms": [
+                "Model Context Protocol",
+                "MCP server",
+                "Tool discovery"
+              ],
+              "example": "Demo: start a filesystem MCP server, list the tools it advertises, and call one from a minimal client agent.",
+              "hands_on": "Learners run an MCP server, connect their ReAct agent to two of its tools, and complete a task end to end.",
+              "objective": "Learners will be able to explain MCP and connect an agent to an MCP tool server.",
+              "outcome": "Learners demonstrate an agent using MCP tools they never wrote themselves.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "L1-M02",
+      "title": "Building Reliable Agents: Planning, Memory and Guardrails",
+      "hours": 12,
+      "description": "A demo agent that works once is not a product. This module engineers reliability into the agent loop: planning patterns that decompose tasks, memory that persists across turns, error recovery, and guardrails with human-in-the-loop approvals for risky actions. Observability closes the loop, and the module ends with the judgement to decline agent designs that do not merit autonomy.",
+      "purpose": "To turn working prototypes into dependable systems by adding planning, memory, guardrails, approvals and evidence-based observability.",
+      "concepts_skills": [
+        "Task decomposition with plan-and-execute and reflection patterns",
+        "Short-term, episodic and long-term memory architectures",
+        "Error recovery and graceful degradation",
+        "Guardrails: input filters, action validation, output checks",
+        "Human-in-the-loop approval gates",
+        "Agent tracing, metrics and evaluation suites",
+        "When not to use agents: cost, risk and alternatives"
+      ],
+      "why_important": "Enterprise customers do not buy clever demos; they buy systems that fail safely, remember context and escalate to humans when stakes rise.",
+      "prerequisites": "L1-M01; learners must be able to build and trace a tool-using agent loop.",
+      "objectives": [
+        "Implement plan-and-execute and reflection patterns for multi-step tasks.",
+        "Add short-term and long-term memory to an agent.",
+        "Design guardrail layers and approval gates for risky actions.",
+        "Instrument agents with structured traces and reliability metrics.",
+        "Justify build decisions with a when-not-to-use-agents analysis."
+      ],
+      "activities": [
+        "Laboratory: add a SQLite-backed memory store to the CRM agent and test recall across sessions.",
+        "Guardrail workshop: implement an input filter, an action validator and an output checker on a live agent.",
+        "Approval lab: route destructive tool calls through a human approval queue with timeouts and escalation.",
+        "Trace review: evaluate peers' agent traces against a reliability rubric."
+      ],
+      "competencies": [
+        "Can select and implement a planning pattern for a given task shape.",
+        "Can implement memory that survives restarts without leaking context.",
+        "Can layer guardrails proportionate to action risk.",
+        "Can evaluate agent reliability with traces and metrics rather than anecdotes."
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Planning Patterns and Memory: Agents That Remember and Decompose",
+          "hours": 4.0,
+          "description": "Complex tasks defeat flat loops, so learners add planning: decomposing a goal into steps, executing them and reflecting on progress. Memory follows: short-term scratchpads, episodic session history and long-term stores such as relational or vector memory. The chapter weighs token costs against capability at every turn.",
+          "understanding": "Learners understand that planning and memory are engineering choices with measurable costs, not default features to enable blindly.",
+          "why_important": "Customer tasks routinely span multiple sessions and systems; agents without memory force users to repeat themselves.",
+          "terms": [
+            "Plan-and-execute",
+            "Reflection",
+            "Short-term memory",
+            "Episodic memory",
+            "Long-term memory",
+            "Memory summarisation"
+          ],
+          "examples": [
+            "A plan-and-execute agent that researches a customer account in five planned steps",
+            "Summarising a thirty-message history into a compact session memory",
+            "A SQLite-backed preference store that survives agent restarts"
+          ],
+          "applications": [
+            "Account research assistants that span multiple queries",
+            "Support agents that remember customer preferences across sessions"
+          ],
+          "exercises": [
+            "Implement plan-and-execute on a multi-part research task",
+            "Add episodic memory with summarisation and measure token savings",
+            "Build a long-term preference store and test recall after restart",
+            "Compare a flat loop, plan-and-execute and reflection on the same task set"
+          ],
+          "prereq_concepts": "The agent loop and ReAct traces from Module L1-M01.",
+          "outcomes": [
+            "Implement plan-and-execute and reflection patterns",
+            "Classify memory types and choose per use case",
+            "Build a persistent memory store",
+            "Measure the token cost of memory"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Task Decomposition with Plan-and-Execute Agents",
+              "description": "Learners split a goal into an explicit plan, execute the steps in order, and replan when reality diverges from the plan. The lesson contrasts plan-first agents with step-by-step ReAct and identifies the task shapes that suit each. Replanning triggers and plan revision are implemented and tested.",
+              "concepts": [
+                "Task decomposition",
+                "Plan-and-execute",
+                "Replanning"
+              ],
+              "topics": [
+                "Decomposing goals into ordered steps",
+                "Executing plans and tracking progress",
+                "Replanning when steps fail or surprise",
+                "Plan-first versus step-by-step trade-offs",
+                "Task shapes that favour each pattern"
+              ],
+              "terms": [
+                "Task decomposition",
+                "Plan-and-execute",
+                "Replanning"
+              ],
+              "example": "Demo: a plan-and-execute agent researches a customer account in five planned steps and replans once when a tool returns empty.",
+              "hands_on": "Learners implement plan-and-execute on a three-part research task and force one replan with a seeded failure.",
+              "objective": "Learners will be able to implement a plan-and-execute agent that replans on failure.",
+              "outcome": "Learners' agents complete the research task with a visible plan and at least one recovery.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Reflection and Self-Correction in the Agent Loop",
+              "description": "Reflection lets an agent critique its own output and retry with the critique in context. Learners add a reflection step after tool results and final answers, then measure where reflection improves quality and where it burns tokens. Guarding against reflection loops is treated explicitly.",
+              "concepts": [
+                "Reflection",
+                "Self-critique",
+                "Retry budgets"
+              ],
+              "topics": [
+                "Self-critique prompts",
+                "Reflecting on tool results and final answers",
+                "Retry budgets and stopping rules",
+                "When reflection wastes tokens",
+                "Guarding against reflection loops"
+              ],
+              "terms": [
+                "Reflection",
+                "Self-critique",
+                "Retry budget"
+              ],
+              "example": "Demo: a drafting agent critiques and revises its own summary twice, and quality improves while token use triples.",
+              "hands_on": "Learners add a bounded reflection step to their agent and record quality and token deltas on five tasks.",
+              "objective": "Learners will be able to add bounded self-correction to an agent without runaway loops.",
+              "outcome": "Learners present a quality-versus-cost chart justifying their reflection budget.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Memory Architectures: Scratchpads, Sessions and Long-Term Stores",
+              "description": "Learners implement the three memory tiers an agent needs: a working scratchpad, an episodic session history with summarisation, and a persistent long-term store. Selection and retrieval policies decide what enters context. The costs and privacy limits of remembering are discussed and measured.",
+              "concepts": [
+                "Memory tiers",
+                "Summarisation",
+                "Persistence"
+              ],
+              "topics": [
+                "Short-term scratchpad management",
+                "Episodic history and summarisation windows",
+                "Long-term stores: relational versus vector memory",
+                "What to remember and how to retrieve it",
+                "Privacy and retention limits"
+              ],
+              "terms": [
+                "Episodic memory",
+                "Summarisation window",
+                "Long-term store"
+              ],
+              "example": "Demo: add a SQLite preference store to the CRM agent and show it recalling a customer's setup after a restart.",
+              "hands_on": "Learners build a three-tier memory for their agent and test recall across a session break and a restart.",
+              "objective": "Learners will be able to implement three-tier agent memory with sensible retention rules.",
+              "outcome": "Learners' agents recall prior context after restart while keeping token growth flat.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Guardrails, Approvals and Safe Execution",
+          "hours": 4.5,
+          "description": "Reliable agents fail safely. Learners classify actions by risk, then layer guardrails: input filters, schema validation on every tool call, output checks, and human-in-the-loop approval gates for side-effecting actions. Sandboxed code execution and least-privilege credentials contain the blast radius of mistakes.",
+          "understanding": "Learners understand that guardrails are proportionate containment, not censorship, and that approval gates are a product feature customers value.",
+          "why_important": "An agent that emails the wrong customer can end a contract; validation and approval gates are the difference between a demo and a deployment.",
+          "terms": [
+            "Guardrail",
+            "Action validation",
+            "Human-in-the-loop",
+            "Approval gate",
+            "Least privilege",
+            "Sandboxing"
+          ],
+          "examples": [
+            "Blocking a tool call whose arguments fail schema validation before execution",
+            "Routing a bulk-email tool through a human approval queue with timeout escalation",
+            "Running agent-written Python in a network-disabled container"
+          ],
+          "applications": [
+            "Support agents that draft but never send refunds without approval",
+            "Data agents whose code runs in isolated sandboxes",
+            "Automations with spending caps on paid APIs"
+          ],
+          "exercises": [
+            "Implement an input filter, an action validator and an output checker",
+            "Build an approval gate with timeout and auto-deny escalation",
+            "Sandbox code execution and prove there is no network egress",
+            "Red-team a peer's agent and report what the guardrails caught"
+          ],
+          "prereq_concepts": "Tool schemas, error contracts and tool design from Module L1-M01.",
+          "outcomes": [
+            "Classify actions by risk and match containment to each tier",
+            "Implement layered guardrails around tool calls",
+            "Build human approval gates with escalation",
+            "Sandbox untrusted execution"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Classifying Action Risk: What an Agent May Do Alone",
+              "description": "Learners build a risk taxonomy for agent actions, from read-only lookups through reversible writes to irreversible and costly operations. Each tier is matched to a containment strategy: free execution, validation, dry-run or human approval. The taxonomy becomes the agent's written action policy.",
+              "concepts": [
+                "Risk taxonomy",
+                "Containment strategy",
+                "Agent policy"
+              ],
+              "topics": [
+                "Read-only, reversible and irreversible actions",
+                "Cost caps and rate-limit exposure",
+                "Matching containment to risk tier",
+                "Writing an agent action policy",
+                "Customer expectations for escalation"
+              ],
+              "terms": [
+                "Risk taxonomy",
+                "Irreversible action",
+                "Agent policy"
+              ],
+              "example": "Demo: classify a support agent's ten tools into risk tiers and publish the resulting policy table.",
+              "hands_on": "Learners classify their own toolkit into risk tiers and write a one-page agent action policy.",
+              "objective": "Learners will be able to classify agent actions by risk and assign containment.",
+              "outcome": "Learners deliver a policy table mapping every tool to a containment tier.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Layered Guardrails: Input, Action and Output Validation",
+              "description": "Guardrails are built in three layers: filtering user input before it reaches the model, validating every tool call against its schema and policy before execution, and checking final outputs before release. Learners implement all three and measure catch rates against seeded faults. Over-blocking is tuned out.",
+              "concepts": [
+                "Input filtering",
+                "Action validation",
+                "Output checking"
+              ],
+              "topics": [
+                "Prompt-injection-resistant input handling",
+                "Schema and policy validation before execution",
+                "Output checks for PII, tone and format",
+                "Measuring catch rate against seeded faults",
+                "Tuning guardrails to avoid over-blocking"
+              ],
+              "terms": [
+                "Input filter",
+                "Action validator",
+                "Output check"
+              ],
+              "example": "Demo: inject ten malicious or malformed inputs and show the three layers catching nine before any damage.",
+              "hands_on": "Learners implement the three guardrail layers on their agent and measure catch rate against a ten-fault test set.",
+              "objective": "Learners will be able to implement layered guardrails and measure their catch rate.",
+              "outcome": "Learners report catch rates above ninety percent with no blocking of legitimate tasks.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Human-in-the-Loop Approval Gates and Escalation",
+              "description": "The riskiest actions pause for a human. Learners implement approval gates that suspend the agent, present the pending action with its justification, and resume on approval. Timeout defaults, auto-deny escalation and approval design are tuned so humans stay in command without being buried in requests.",
+              "concepts": [
+                "Approval gates",
+                "Suspension and resume",
+                "Escalation policy"
+              ],
+              "topics": [
+                "Suspending a loop pending human decision",
+                "Presenting pending actions with context",
+                "Timeout defaults: auto-deny versus auto-approve",
+                "Approval queues and notification design",
+                "Audit trails of human decisions"
+              ],
+              "terms": [
+                "Approval gate",
+                "Auto-deny",
+                "Audit trail"
+              ],
+              "example": "Demo: an agent preparing a refund pauses, posts the request to an approval queue, and resumes after a click.",
+              "hands_on": "Learners route their agent's destructive tool through an approval gate with a five-minute auto-deny timeout.",
+              "objective": "Learners will be able to implement approval gates with timeout escalation and audit trails.",
+              "outcome": "Learners demonstrate a paused agent that resumes cleanly after approval and logs the decision.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Sandboxing Agent Code Execution and Credentials",
+              "description": "Some agents must write and run code, and untrusted execution needs a cage. Learners run agent-generated Python inside a locked-down Docker container with no network and a read-only filesystem, then scope credentials per tool instead of per process. Escape attempts are tested and logged.",
+              "concepts": [
+                "Sandboxed execution",
+                "Least-privilege credentials",
+                "Blast radius"
+              ],
+              "topics": [
+                "Docker-based code sandboxes",
+                "Resource, network and filesystem limits",
+                "Per-tool credential scoping",
+                "Testing sandbox escapes",
+                "Alternatives to local execution"
+              ],
+              "terms": [
+                "Sandbox",
+                "Least privilege",
+                "Blast radius"
+              ],
+              "example": "Demo: an agent's generated script tries to read /etc/passwd and open a socket, and both attempts fail inside the sandbox.",
+              "hands_on": "Learners containerise their code-execution tool, disable network egress, and attempt three escapes to verify containment.",
+              "objective": "Learners will be able to run agent-generated code safely with scoped credentials.",
+              "outcome": "Learners' sandboxes survive three documented escape attempts without host compromise.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Observability and Judgement: Tracing, Metrics and When Not to Build an Agent",
+          "hours": 3.5,
+          "description": "Learners instrument agents with structured traces, step-level metrics and cost accounting so that reliability claims rest on evidence. The module then turns to judgement, giving learners a disciplined method for deciding when agents are the wrong answer. The course closes by practising how to recommend a workflow, a RAG pipeline or a human process instead.",
+          "understanding": "Learners understand that observability turns agent behaviour into measurable engineering, and that recommending against an agent is often the most valuable advice an FDE gives.",
+          "why_important": "Customers remember the FDE who saved them from an expensive agentic mistake as warmly as the one who shipped a success.",
+          "terms": [
+            "Trace",
+            "Step metric",
+            "Cost per task",
+            "Task determinism",
+            "Failure rate",
+            "Agent ROI"
+          ],
+          "examples": [
+            "Reading a trace to find the step that tripled cost",
+            "A cost model comparing an agent against a fixed workflow at ten thousand tasks per month",
+            "A decision memo recommending a non-agentic fix for a deterministic ticket-routing task"
+          ],
+          "applications": [
+            "Reliability reporting for a production support agent",
+            "Cost forecasting for a customer's automation programme"
+          ],
+          "exercises": [
+            "Instrument an agent with per-step traces and cost metrics",
+            "Build a one-page reliability report from trace data",
+            "Write a when-not-to-use-agents decision memo for a customer scenario",
+            "Debate an agent-versus-workflow design in a review panel"
+          ],
+          "prereq_concepts": "Guardrails, planning and memory from Chapters 4 and 5 of this course.",
+          "outcomes": [
+            "Instrument agents with traces and step metrics",
+            "Report reliability and cost from evidence",
+            "Argue for or against an agent with a structured decision memo"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Tracing Agents: Spans, Steps and Cost Per Task",
+              "description": "Learners add structured, span-based tracing to every agent step: each LLM call, tool call and guardrail decision becomes a record with timing and token counts. Traces are queried to locate slow steps, expensive loops and failure points. Trace data becomes the evidence base for reliability claims.",
+              "concepts": [
+                "Span tracing",
+                "Step metrics",
+                "Cost accounting"
+              ],
+              "topics": [
+                "The span model for agents",
+                "Recording LLM, tool and guardrail steps",
+                "Token and latency metrics per step",
+                "Querying traces to find hotspots",
+                "Turning traces into a reliability report"
+              ],
+              "terms": [
+                "Span",
+                "Cost per task",
+                "Step latency"
+              ],
+              "example": "Demo: query a week of traces to find the single reflection step that tripled cost per task.",
+              "hands_on": "Learners instrument their agent with span tracing and produce a one-page cost and latency report.",
+              "objective": "Learners will be able to trace agent steps and report cost and latency from evidence.",
+              "outcome": "Learners deliver a trace-backed report identifying their agent's costliest step.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Evaluating Agent Reliability with Task Suites and Metrics",
+              "description": "Anecdotes do not scale, so learners build repeatable task suites with expected outcomes and score agents on success rate, step efficiency and guardrail catches. Regressions are caught by re-running suites after every change. The limits of automated evaluation and the role of human review are discussed.",
+              "concepts": [
+                "Task suites",
+                "Success metrics",
+                "Regression evaluation"
+              ],
+              "topics": [
+                "Designing repeatable task suites",
+                "Scoring success rate, steps and cost",
+                "Measuring guardrail catch and false-block rates",
+                "Running regression suites after changes",
+                "Human review of edge cases"
+              ],
+              "terms": [
+                "Task suite",
+                "Success rate",
+                "Regression"
+              ],
+              "example": "Demo: score two agent versions on the same twenty-task suite and show one change improving success while doubling cost.",
+              "hands_on": "Learners build a twenty-task suite for their agent and run a before-and-after evaluation of one design change.",
+              "objective": "Learners will be able to evaluate agents with repeatable task suites and metrics.",
+              "outcome": "Learners produce a scored evaluation report comparing two agent versions.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "When Not to Build an Agent: Alternatives and Honest Recommendations",
+              "description": "The course closes with the judgement customers pay for. Learners apply a structured filter — task determinism, branching variability, risk and cost — to choose between an agent, a fixed workflow, a RAG pipeline or a human process. They practise recommending the simplest design that works.",
+              "concepts": [
+                "Agent suitability filter",
+                "Alternatives to agents",
+                "Honest recommendation"
+              ],
+              "topics": [
+                "Determinism and variability as agent signals",
+                "Cost ceilings and ROI analysis",
+                "Alternatives: workflows, RAG and classic automation",
+                "Writing a defensible decision memo",
+                "Communicating a no to customers"
+              ],
+              "terms": [
+                "Task determinism",
+                "Agent ROI",
+                "Decision memo"
+              ],
+              "example": "Demo: apply the filter to a deterministic ticket-routing request and show the workflow that beats the proposed agent.",
+              "hands_on": "Learners write a decision memo for a customer scenario that recommends against an agent, with cost and risk evidence.",
+              "objective": "Learners will be able to argue for or against agent designs with structured evidence.",
+              "outcome": "Learners defend their decision memo in a review panel and survive questioning.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

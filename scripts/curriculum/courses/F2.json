@@ -1,0 +1,774 @@
+{
+  "code": "F2",
+  "school": "F",
+  "title": "Backend Engineering with Python and FastAPI",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course moves behind the server to what actually happens at the other end of a fetch call. Learners study HTTP in depth, then build REST APIs in FastAPI with Pydantic validation, SQLAlchemy models and PostgreSQL persistence. Authentication with password hashing and tokens, plus configuration, CORS and logging, close the loop toward production-ready services.",
+  "studies": [
+    "HTTP verbs, status codes, headers and the request lifecycle",
+    "Flask and FastAPI positioning, first routes and project layout",
+    "Pydantic request and response models with automatic validation",
+    "CRUD endpoints persisted in PostgreSQL through SQLAlchemy",
+    "Password hashing, token authentication and protected routes",
+    "CORS, environment configuration, logging and deployment preparation"
+  ],
+  "why_fde": "FDEs routinely expose customer data and AI features as small, secure services that other teams and systems can call. Building and hardening a FastAPI backend is often the fastest credible way to deliver integration value on site.",
+  "prerequisites": "Learners should have completed C1, E1 and F1.",
+  "technologies": [
+    "Python 3.12",
+    "FastAPI and Uvicorn",
+    "Pydantic",
+    "SQLAlchemy",
+    "PostgreSQL",
+    "curl and HTTPie",
+    "python-dotenv",
+    "passlib with bcrypt and PyJWT"
+  ],
+  "outcomes": [
+    "Learners can explain HTTP requests, responses, verbs and status codes precisely",
+    "Learners can build and run FastAPI applications with a clean project structure",
+    "Learners can define Pydantic models that validate and document payloads",
+    "Learners can implement CRUD endpoints persisted in PostgreSQL",
+    "Learners can implement password-based authentication with hashing and tokens",
+    "Learners can configure, log and prepare a service for deployment"
+  ],
+  "assignments": [
+    "HTTP Detective — capture and annotate five real requests from a public site, mapping every verb, header and status code to its purpose.",
+    "Ticket API v1 — implement a FastAPI service with Pydantic models, full CRUD endpoints and PostgreSQL persistence.",
+    "Locked-Down Ticket API — add register, login, protected routes, CORS configuration and structured logging to version one."
+  ],
+  "final_assessment": "A timed lab in which learners extend a partially built FastAPI service with a new validated resource, a protected route and a documented endpoint, then demonstrate it via the automatic docs.",
+  "modules": [
+    {
+      "code": "F2-M01",
+      "title": "HTTP, Web Servers and Python Web Frameworks",
+      "hours": 9,
+      "description": "Backend work begins with the protocol underneath it. Learners dissect HTTP conversations: verbs, status codes, headers, content types and the lifecycle of a request inside a server. They compare Flask and FastAPI, then build first routes and a scalable project structure in FastAPI.",
+      "purpose": "Establish exact HTTP mental models and a working FastAPI foundation before persistence and authentication add complexity.",
+      "concepts_skills": [
+        "Clients, servers, ports and the request cycle",
+        "HTTP verbs and their semantics",
+        "Status code families and common codes",
+        "Request and response headers",
+        "Content negotiation and JSON bodies",
+        "Statelessness and why it matters",
+        "Framework positioning: Flask versus FastAPI",
+        "FastAPI project structure"
+      ],
+      "why_important": "Every integration problem an FDE debugs at a customer site eventually becomes an HTTP conversation to be read precisely.",
+      "prerequisites": "B1's networking overview and C1 Python; F1's fetch experience gives the client perspective.",
+      "objectives": [
+        "Read and annotate a full HTTP request and response pair",
+        "Choose the right verb and status code for an operation",
+        "Explain what a web framework does versus a raw server",
+        "Serve routes with FastAPI and inspect them in Swagger UI",
+        "Organise a growing API project"
+      ],
+      "activities": [
+        "Capture and annotate live requests with curl, HTTPie and DevTools",
+        "Serve a first Flask route, then the same route in FastAPI",
+        "Explore Swagger UI and OpenAPI docs on the built service",
+        "Framework positioning debate from a written scenario sheet"
+      ],
+      "competencies": [
+        "Precise HTTP vocabulary for design and debugging",
+        "Running and inspecting a local API server",
+        "Making a reasoned framework choice for a given task"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "How HTTP Conversations Work from Client to Server",
+          "hours": 5.0,
+          "description": "This chapter dissects the protocol that every later endpoint speaks. Learners trace the request lifecycle, master verb and status semantics, and read the headers that carry content types and identity. Statelessness is explained as the design decision that shapes every API they will build.",
+          "understanding": "Learners understand HTTP as a stateless request-response conversation whose verbs, statuses and headers form a complete, inspectable contract between client and server.",
+          "why_important": "An engineer who can read an HTTP exchange precisely can debug integrations without guessing.",
+          "terms": [
+            "HTTP verb",
+            "status code",
+            "request header",
+            "content type",
+            "statelessness",
+            "port",
+            "query string"
+          ],
+          "examples": [
+            "A full GET request and response pair captured with curl -v",
+            "POSTing JSON with HTTPie and reading the 201 response",
+            "Watching browser fetch requests in the Network panel"
+          ],
+          "applications": [
+            "Debugging why a customer's integration receives 401 responses",
+            "Designing status codes that client teams can program against"
+          ],
+          "exercises": [
+            "Verb and status matching exercises from scenario cards",
+            "Annotate a printed request and response pair completely",
+            "Reproduce five status codes deliberately with a sandbox endpoint"
+          ],
+          "prereq_concepts": "The client-server model from B1 and fetch usage from F1.",
+          "outcomes": [
+            "Annotate any HTTP exchange verb, path, headers, body and status",
+            "Choose correct verbs and status codes for described operations",
+            "Explain statelessness and its consequences"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Clients, Servers, Ports and the Request-Response Cycle",
+              "description": "The chapter starts where B1 left off, formalising what a web server process is and how it listens on a port. Learners run a tiny local server, send requests to it and observe the complete cycle in real time. Both sides of the conversation are watched at once.",
+              "concepts": ["server process", "ports", "request lifecycle"],
+              "topics": [
+                "What a web server actually is",
+                "IP addresses, ports and localhost",
+                "The request-response cycle revisited precisely",
+                "Server logs as a record of conversations"
+              ],
+              "terms": ["port", "localhost", "server process", "request log"],
+              "example": "Demo: run Uvicorn with a single route, hit it from curl and from a browser, and read the same request in both the server log and DevTools.",
+              "hands_on": "Learners start a local server, send five requests with different tools and match log lines to what each client sent.",
+              "objective": "Learners will be able to explain and observe the full request-response cycle on a local server.",
+              "outcome": "Learners can map every log line to the client request that caused it.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Reading HTTP Verbs, Status Codes and Headers",
+              "description": "Verbs describe intent and statuses describe outcomes, so this lesson builds precision in both. Learners work through GET, POST, PUT, PATCH and DELETE, the 2xx to 5xx families, and the headers that carry content types and authorisation. Idempotency is explained in plain terms with repeated requests.",
+              "concepts": ["HTTP verbs", "status code families", "header roles"],
+              "topics": [
+                "Verb semantics and idempotency in plain terms",
+                "Status families 2xx, 3xx, 4xx and 5xx",
+                "Common headers: content-type, authorization and accept",
+                "Query strings and path structure"
+              ],
+              "terms": ["idempotent", "status code", "content-type header", "authorization header"],
+              "example": "Demo: exercise a sandbox API with curl to produce 200, 201, 400, 401, 404 and 500, printing each response's headers with the verbose flag.",
+              "hands_on": "Learners complete a scenario matching drill: twenty written operations, each assigned the correct verb and status code with a one-line justification.",
+              "objective": "Learners will be able to select correct verbs and status codes and name the headers involved.",
+              "outcome": "Learners score full marks on verb and status selection for novel scenarios.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Following a Request Through the Browser Network Tab",
+              "description": "Client-side evidence matters as much as server logs. Learners follow real fetch calls in the DevTools Network panel, reading request headers, payloads, response bodies and timing. The copy-as-cURL workflow turns a browser request into shareable evidence.",
+              "concepts": ["network inspection", "request payloads", "evidence collection"],
+              "topics": [
+                "The Network panel columns and filters",
+                "Inspecting request and response payloads",
+                "Status, size and timing waterfalls",
+                "Copy as cURL for sharing"
+              ],
+              "terms": ["network panel", "payload", "waterfall", "copy as cURL"],
+              "example": "Demo: watch F1's public API explorer make its request, copy it as cURL, replay it in a terminal and compare both responses.",
+              "hands_on": "Learners capture three requests from their F1 widgets, replay them with cURL and save annotated evidence files.",
+              "objective": "Learners will be able to inspect and replay browser requests as evidence for debugging.",
+              "outcome": "Learners produce a request evidence pack a backend team could act on.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Content Types, JSON Bodies and Stateless Requests",
+              "description": "The chapter closes with how data travels: content negotiation, JSON request and response bodies, and the statelessness principle. Learners see why each request must carry its own context. That constraint motivates the authentication work in module three.",
+              "concepts": ["content negotiation", "JSON bodies", "statelessness"],
+              "topics": [
+                "Content-Type and Accept headers",
+                "Serialisation and parsing of JSON bodies",
+                "Why the server forgets between requests",
+                "The consequences of statelessness for API design"
+              ],
+              "terms": ["content negotiation", "serialisation", "statelessness", "request context"],
+              "example": "Demo: send the same POST with a wrong and a correct Content-Type header and compare the 422 and 200 responses side by side.",
+              "hands_on": "Learners complete a body-matching exercise: pairing five client operations with the exact JSON bodies and headers they must send.",
+              "objective": "Learners will be able to construct correct JSON request bodies with matching headers.",
+              "outcome": "Learners can explain statelessness and correctly format every request they send.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "From Flask to FastAPI: Routes and Project Layout",
+          "hours": 4.0,
+          "description": "Frameworks remove the boilerplate of raw servers, and this chapter positions the two Python options learners will meet in industry. Learners build the same routes in Flask and FastAPI and compare the experience. They meet automatic documentation and organise a project that will grow through the course.",
+          "understanding": "Learners understand a framework as an inversion of control: the server loop, routing and parsing are provided, and the developer writes path-handling functions plus configuration.",
+          "why_important": "FastAPI plus its automatic docs is the standard rapid-delivery pattern for customer-facing AI services.",
+          "terms": [
+            "web framework",
+            "route decorator",
+            "path operation",
+            "ASGI",
+            "Uvicorn",
+            "OpenAPI",
+            "Swagger UI"
+          ],
+          "examples": [
+            "A hello-route implemented first in Flask, then in FastAPI",
+            "A JSON route with a typed path parameter",
+            "Browsing the generated Swagger UI for a two-route service"
+          ],
+          "applications": [
+            "Standing up a pilot endpoint for a customer evaluation within hours",
+            "Delivering self-documenting services other teams can integrate with"
+          ],
+          "exercises": [
+            "Port three Flask routes to FastAPI and compare the code",
+            "Document a route by adding a docstring and metadata",
+            "Reorganise a flat single-file API into a package structure"
+          ],
+          "prereq_concepts": "HTTP verbs, statuses and JSON from chapter one, plus Python functions.",
+          "outcomes": [
+            "Explain what a framework provides over a raw server",
+            "Implement routes in both Flask and FastAPI",
+            "Structure a FastAPI project for growth"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Serving a Route With Flask and Watching It Work",
+              "description": "Learners meet the first framework with the smallest possible Flask app, then grow it to three routes. The lesson focuses on what the decorator declares, how the server is started, and where requests appear in the console log. Deliberate breakage teaches the traceback reading habit.",
+              "concepts": ["route decorators", "app instance", "development server"],
+              "topics": [
+                "Installing Flask and creating the app",
+                "Route decorators and view functions",
+                "Returning JSON with jsonify",
+                "Running and stopping the development server"
+              ],
+              "terms": ["decorator", "view function", "jsonify", "development server"],
+              "example": "Demo: build a Flask app with health, greeting and echo routes, then call each with curl while narrating the server log output.",
+              "hands_on": "Learners implement the same three routes themselves and break one intentionally to observe and interpret the traceback.",
+              "objective": "Learners will be able to create a minimal Flask application with working routes.",
+              "outcome": "Learners run a Flask app whose routes respond correctly from curl.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Writing Your First FastAPI Routes and Automatic Docs",
+              "description": "The same functionality is rebuilt in FastAPI, where type hints power both validation and documentation. Learners write path operations, pass typed parameters, and discover that Swagger UI and OpenAPI are generated with no extra effort. The docs become the primary testing bench for the rest of the course.",
+              "concepts": ["path operations", "typed parameters", "automatic documentation"],
+              "topics": [
+                "FastAPI app instance and path operation decorators",
+                "Type-hinted path and query parameters",
+                "Response model basics",
+                "Swagger UI and ReDoc exploration"
+              ],
+              "terms": ["path operation", "type hint", "OpenAPI", "Swagger UI"],
+              "example": "Demo: implement the same three routes in FastAPI, pass a typed query parameter, then open /docs and execute each endpoint from the browser.",
+              "hands_on": "Learners build a five-route service including typed parameters and test every route through Swagger UI, saving screenshots.",
+              "objective": "Learners will be able to implement FastAPI routes and use the automatic docs to test them.",
+              "outcome": "Learners deliver a service where all routes are executable from Swagger UI.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Structuring a FastAPI Project for Growth",
+              "description": "Real services grow past one file, so this lesson introduces a package layout with routers, models and configuration separated. Learners refactor their chapter app into the structure the rest of the course will build on. The auto-reload workflow makes iteration fast.",
+              "concepts": ["project layout", "APIRouter", "development workflow"],
+              "topics": [
+                "Separating routers by resource",
+                "A models and schemas package",
+                "Config and main entry point",
+                "Uvicorn auto-reload during development"
+              ],
+              "terms": ["APIRouter", "package structure", "entry point", "auto-reload"],
+              "example": "Demo: refactor the five-route app into routers and schemas packages, start with auto-reload enabled and edit a route to watch the change appear instantly.",
+              "hands_on": "Learners reorganise their own app into the target structure and verify that every route still answers after the refactor.",
+              "objective": "Learners will be able to organise a FastAPI project into maintainable packages.",
+              "outcome": "Learners deliver a refactored multi-file project with zero broken routes.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F2-M02",
+      "title": "Building REST APIs with FastAPI and Persistence",
+      "hours": 12,
+      "description": "The core of the course: a complete data-backed API. Learners declare Pydantic schemas that validate every payload, implement CRUD path operations, and persist to PostgreSQL through SQLAlchemy models. Relationships, meaningful errors and self-documenting endpoints are built as one coherent service.",
+      "purpose": "Deliver the flagship competency of the course: designing and implementing a validated, persistent REST API.",
+      "concepts_skills": [
+        "Pydantic request and response schemas",
+        "Field validation and custom validators",
+        "CRUD path operations and status codes",
+        "SQLAlchemy declarative models",
+        "Database sessions and dependency injection",
+        "One-to-many relationships",
+        "HTTPException and error responses",
+        "Automatic OpenAPI documentation"
+      ],
+      "why_important": "Data-backed APIs are the form most FDE deliverables take in the field.",
+      "prerequisites": "Module one's HTTP and FastAPI foundations, plus E1's relational modelling knowledge.",
+      "objectives": [
+        "Design schemas that enforce payload rules at the boundary",
+        "Implement full CRUD for a resource with correct statuses",
+        "Map Python models to PostgreSQL tables",
+        "Implement related resources with foreign keys",
+        "Return structured errors that clients can act on"
+      ],
+      "activities": [
+        "Build the ticket service incrementally across the module",
+        "Contract-first exercise: write the OpenAPI paths, then implement them",
+        "Database inspection labs in psql alongside the running API",
+        "Error scenario testing with an intentionally hostile client script"
+      ],
+      "competencies": [
+        "Schema-first API design",
+        "Persistent CRUD implementation",
+        "Production-quality error responses"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Pydantic Models, Routing and Validation",
+          "hours": 6.0,
+          "description": "Pydantic turns validation from scattered if-statements into declared schemas. Learners model requests and responses, apply field constraints and custom validators, and organise path operations with typed parameters. Errors become structured, machine-readable responses that clients can act on.",
+          "understanding": "Learners understand the API boundary as a validation gate: invalid data never enters the system because schemas reject it with structured errors before any handler runs.",
+          "why_important": "Validation at the boundary is the cheapest place to catch bad data, and it gives F1's client-side rules a server-side twin.",
+          "terms": [
+            "Pydantic model",
+            "field constraint",
+            "validator",
+            "response model",
+            "path parameter",
+            "query parameter",
+            "HTTPException"
+          ],
+          "examples": [
+            "A TicketCreate schema with required and constrained fields",
+            "A 422 response inspected field by field",
+            "A custom validator that rejects impossible dates"
+          ],
+          "applications": [
+            "Protecting a shared database from an integration partner's bad payloads",
+            "Guaranteeing every client receives documented response shapes"
+          ],
+          "exercises": [
+            "Write schemas for five resources from printed field rules",
+            "Break the API with invalid payloads and catalogue the errors",
+            "Add a custom cross-field validator and its test cases"
+          ],
+          "prereq_concepts": "FastAPI routing from module one and Python type hints from C2.",
+          "outcomes": [
+            "Declare schemas with constraints and custom validators",
+            "Implement typed path and query parameters",
+            "Return structured 404 and validation errors"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Declaring Request and Response Models With Pydantic",
+              "description": "Schemas become the single source of truth for what the API accepts and returns. Learners define models with typed fields, optional fields, defaults and nested models. FastAPI is shown refusing non-conforming payloads before any handler code runs.",
+              "concepts": ["schema definition", "typed fields", "nested models"],
+              "topics": [
+                "BaseModel and typed fields",
+                "Optional fields, defaults and aliases",
+                "Nested models for related data",
+                "Separating create, update and response schemas"
+              ],
+              "terms": ["BaseModel", "optional field", "nested model", "response schema"],
+              "example": "Demo: declare TicketCreate with a required title, a bounded priority and nested reporter info, then send three payloads: valid, missing a field and wrongly typed.",
+              "hands_on": "Learners write schemas for customers and tickets from a printed field specification and verify each with valid and invalid test payloads.",
+              "objective": "Learners will be able to declare Pydantic schemas that enforce a written field specification.",
+              "outcome": "Learners' schemas accept every valid payload and reject every invalid one from the test set.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Path Parameters, Query Parameters and Path Operations",
+              "description": "APIs are organised around resources, so this lesson covers the routing grammar: path parameters that identify resources, query parameters that filter and paginate, and the decorator syntax that ties it together. Response models keep outgoing payloads honest.",
+              "concepts": ["resource routing", "path and query parameters", "response models"],
+              "topics": [
+                "Resource-style paths and nested collections",
+                "Path parameters with typed validation",
+                "Query parameters for filtering, sorting and pagination",
+                "Constraining responses with response models"
+              ],
+              "terms": ["path parameter", "query parameter", "pagination", "response model"],
+              "example": "Demo: implement GET /tickets with status, priority and limit query parameters, and GET /tickets/{id} that returns 404 for unknown ids, all tested through Swagger UI.",
+              "hands_on": "Learners build a paged and filtered list endpoint for customers with at least three query parameters and document each in the docstring.",
+              "objective": "Learners will be able to design resource paths with typed parameters and honest response models.",
+              "outcome": "Learners deliver list and detail endpoints that honour every documented parameter.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Returning 422 and 404: Error Handling That Clients Can Use",
+              "description": "Errors are part of the contract. Learners examine the 422 validation body FastAPI produces, raise HTTPException for 404 and 409 cases, and design a consistent error shape. Client code can then branch on structured detail rather than parsing strings.",
+              "concepts": ["validation errors", "HTTPException", "error design"],
+              "topics": [
+                "Anatomy of the 422 response",
+                "Raising HTTPException with detail",
+                "Consistent error payload design",
+                "When 400, 404, 409 and 422 are correct"
+              ],
+              "terms": ["HTTPException", "detail", "validation error", "error contract"],
+              "example": "Demo: submit invalid payloads and unknown ids to the ticket service, then compare the raw 422 detail with a designed error body that includes a code and a human message.",
+              "hands_on": "Learners implement a consistent error envelope across their endpoints and test it with a hostile client script of ten bad requests.",
+              "objective": "Learners will be able to produce structured, documented error responses for every failure case.",
+              "outcome": "Learners' service answers every scripted bad request with the correct status and a parseable body.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Documenting Endpoints and Testing Them in Swagger UI",
+              "description": "FastAPI's docs only serve customers if they are written, so this lesson covers docstrings, parameter descriptions, response examples and tagging. Learners treat OpenAPI as the contract that frontend and integration teams program against. The docs are not an afterthought.",
+              "concepts": ["API documentation", "OpenAPI contract", "endpoint testing"],
+              "topics": [
+                "Docstrings and summary metadata",
+                "Describing parameters and responses",
+                "Tags and operation grouping",
+                "Using Swagger UI as an executable test bench"
+              ],
+              "terms": ["docstring", "metadata", "tag", "executable documentation"],
+              "example": "Demo: take a bare endpoint, add a docstring, parameter descriptions, an example response and a tag, then show the before-and-after in Swagger UI.",
+              "hands_on": "Learners fully document their customer and ticket endpoints, then exchange Swagger UI links and run each other's endpoints from the docs alone.",
+              "objective": "Learners will be able to document endpoints so that a stranger can call them without asking questions.",
+              "outcome": "Learners deliver a service whose endpoints a peer called successfully using documentation only.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "CRUD Endpoints, PostgreSQL Persistence and Relationships",
+          "hours": 6.0,
+          "description": "In-memory data vanishes, so this chapter makes persistence real. Learners map SQLAlchemy models to PostgreSQL tables, wire database sessions into path operations, and implement create, read, update and delete for tickets and related customers. The database is inspected directly in psql throughout.",
+          "understanding": "Learners understand the request-to-database round trip: an ORM model defines the table, a session manages the transaction, and each endpoint is a thin, validated wrapper over the data layer.",
+          "why_important": "Persistent, related data is what separates a demo from a deployable customer service.",
+          "terms": [
+            "ORM",
+            "declarative model",
+            "session",
+            "foreign key",
+            "relationship",
+            "commit",
+            "dependency injection"
+          ],
+          "examples": [
+            "A Customer table mapped and created from Python",
+            "Creating a ticket linked to its customer by id",
+            "A cascade delete discussion with live evidence"
+          ],
+          "applications": [
+            "Internal tools that must survive restarts and serve multiple users",
+            "Integrations where ticket data is written by one system and read by another"
+          ],
+          "exercises": [
+            "Map a printed schema to SQLAlchemy models and generate the tables",
+            "Implement and test the full ticket CRUD matrix",
+            "Write join-style queries for related customer and ticket data"
+          ],
+          "prereq_concepts": "Chapter three schemas and E1's primary and foreign key knowledge.",
+          "outcomes": [
+            "Map declarative models and manage sessions",
+            "Implement persistent CRUD with correct statuses",
+            "Model one-to-many relationships and query across them"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Mapping Tables With SQLAlchemy Models",
+              "description": "SQLAlchemy lets Python classes define the database schema. Learners declare Customer and Ticket models with columns, types and constraints, generate the tables, and inspect them in psql. Code and database are confirmed to agree line by line.",
+              "concepts": ["declarative mapping", "columns and types", "table creation"],
+              "topics": [
+                "Declarative Base and model classes",
+                "Column types and constraints",
+                "Primary keys and autoincrement",
+                "Creating tables and verifying in psql"
+              ],
+              "terms": ["declarative base", "column", "primary key", "table creation"],
+              "example": "Demo: declare the Customer and Ticket models, run table creation, then compare the psql describe output against the class definitions line by line.",
+              "hands_on": "Learners map a printed schema for a new resource, create its table and verify column types against the specification.",
+              "objective": "Learners will be able to translate a schema design into SQLAlchemy models.",
+              "outcome": "Learners' generated tables match the printed specification with no type or constraint drift.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Writing CRUD Endpoints Over a Real Database",
+              "description": "The ticket service gains persistence. Learners wire a database session into each path operation through dependency injection, then implement create, list, get, update and delete. Commit and rollback discipline is practised until it is automatic.",
+              "concepts": ["dependency injection", "CRUD implementation", "transaction discipline"],
+              "topics": [
+                "Sessions injected as dependencies",
+                "POST returning 201 with the created resource",
+                "GET, PUT and DELETE flows",
+                "Commit, rollback and closing sessions"
+              ],
+              "terms": ["dependency injection", "session", "commit", "rollback"],
+              "example": "Demo: implement POST /tickets end to end, from validated payload to committed row to 201 response, then restart the server to prove the row survived.",
+              "hands_on": "Learners complete the CRUD matrix for tickets and verify each operation by querying the table directly in psql after the API call.",
+              "objective": "Learners will be able to implement validated, persistent CRUD endpoints with dependency-injected sessions.",
+              "outcome": "Learners' endpoints pass the full CRUD test matrix with state confirmed in the database.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Modelling Relationships Between Customers and Tickets",
+              "description": "Business data is related data. Learners add a foreign key from tickets to customers, declare the relationship on both models, and write endpoints that create a ticket for a customer and list a customer's tickets. The missing-customer case is handled explicitly.",
+              "concepts": ["foreign keys", "relationships", "nested responses"],
+              "topics": [
+                "Foreign key columns and integrity errors",
+                "Declaring relationships on models",
+                "Nested response schemas for related data",
+                "Handling 404 and 409 for broken references"
+              ],
+              "terms": ["foreign key", "relationship", "integrity error", "nested response"],
+              "example": "Demo: create a ticket for an existing customer, attempt one for a missing id and catch the integrity error, then return the customer with their tickets nested.",
+              "hands_on": "Learners implement two nested endpoints and a set of failure tests that cover missing customer, duplicate reference and empty list cases.",
+              "objective": "Learners will be able to implement and query one-to-many relationships through the API.",
+              "outcome": "Learners deliver related endpoints whose success and failure paths both behave correctly.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Resetting, Seeding and Inspecting the Development Database",
+              "description": "A repeatable database state keeps development honest. Learners write a seed script with sample customers and tickets, a reset routine for clean test runs, and practise the psql inspection workflow. The inspection workflow answers questions the API alone cannot.",
+              "concepts": ["seed data", "database reset", "inspection workflow"],
+              "topics": [
+                "Seed scripts with realistic sample data",
+                "Drop, recreate and reseed routines",
+                "Verifying API behaviour against direct SQL queries",
+                "Keeping seed data in sync with schema changes"
+              ],
+              "terms": ["seed script", "reset routine", "sample data", "psql inspection"],
+              "example": "Demo: reseed a fresh database, create a ticket through the API, then prove it exists with a direct psql query including its joined customer name.",
+              "hands_on": "Learners build a seed and reset script pair, then answer five written business questions using psql against their own seeded data.",
+              "objective": "Learners will be able to maintain a reproducible, inspectable development database.",
+              "outcome": "Learners can rebuild their full dataset from an empty database in one command and verify it with SQL.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F2-M03",
+      "title": "Authentication, Configuration and Production-Ready Services",
+      "hours": 9,
+      "description": "The final module hardens the service for real use. Learners implement password hashing, registration and login, token issuance and protected routes, comparing session and JWT strategies. CORS, environment-driven configuration, secrets and structured logging prepare the API for deployment.",
+      "purpose": "Turn a working API into a service that could safely face real users and real hosts.",
+      "concepts_skills": [
+        "Password hashing with bcrypt",
+        "Registration and login flows",
+        "Session versus JWT strategy selection",
+        "Token issuance and verification",
+        "Current-user dependencies and protected routes",
+        "CORS configuration for browser clients",
+        "Environment-driven settings and secrets",
+        "Structured logging and deployment preparation"
+      ],
+      "why_important": "Unauthenticated, misconfigured services cannot be deployed anywhere a customer could touch them.",
+      "prerequisites": "Modules one and two of this course.",
+      "objectives": [
+        "Hash and verify passwords correctly",
+        "Implement register, login and current-user endpoints",
+        "Protect routes behind authentication dependencies",
+        "Configure CORS for a known frontend origin",
+        "Move all secrets and settings into environment configuration",
+        "Add structured logging with request context"
+      ],
+      "activities": [
+        "Add users, hashing and login to the ticket service",
+        "Protected endpoint testing with and without tokens",
+        "CORS debugging lab against the F1 frontend",
+        "Configuration audit of a deliberately leaky sample project"
+      ],
+      "competencies": [
+        "Implementing credential-based authentication safely",
+        "Configuring services for browser and deployment contexts",
+        "Operating with logging and secrets discipline"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Password Hashing, Login Flows and Protected Routes",
+          "hours": 5.0,
+          "description": "Authentication starts with doing passwords right. Learners hash with bcrypt, build registration and login endpoints, and issue tokens that carry identity on every request. A plaintext service becomes one where writes require a verified user and ownership is checked.",
+          "understanding": "Learners understand authentication as verified identity attached to each stateless request, and why hashing, tokens and dependency checks are the mechanism that makes statelessness safe.",
+          "why_important": "Almost every customer deployment requires user identity before any data can be exposed.",
+          "terms": [
+            "hashing",
+            "bcrypt",
+            "salt",
+            "JWT",
+            "login endpoint",
+            "dependency",
+            "ownership check"
+          ],
+          "examples": [
+            "Hashing the same password twice and comparing outputs",
+            "A protected POST that fails without a token",
+            "An ownership check that blocks one agent editing another's ticket"
+          ],
+          "applications": [
+            "Customer portals where staff and clients see different data",
+            "APIs exposed to partner systems that must not be public"
+          ],
+          "exercises": [
+            "Implement register and login with hashed credentials",
+            "Convert three endpoints from public to protected",
+            "Write ownership rules for a written scenario set"
+          ],
+          "prereq_concepts": "Schemas, CRUD and relationships from module two.",
+          "outcomes": [
+            "Hash and verify passwords with bcrypt",
+            "Issue and require tokens on protected routes",
+            "Enforce per-user ownership rules"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Hashing Passwords with bcrypt Instead of Storing Plaintext",
+              "description": "The lesson opens with real breach stories and the one rule that follows: passwords are never stored. Learners see salts, cost factors and slow hashing demonstrated. They then add a User model with a hashed password column and a registration endpoint that never sees the raw password again.",
+              "concepts": ["password hashing", "salting", "user model"],
+              "topics": [
+                "Why plaintext and reversible encryption both fail",
+                "bcrypt, salts and cost factors",
+                "passlib CryptContext setup",
+                "The User model and registration endpoint"
+              ],
+              "terms": ["bcrypt", "salt", "cost factor", "passlib"],
+              "example": "Demo: hash one password twice and show different outputs, verify both against the original, then time a hash to demonstrate why slow is correct.",
+              "hands_on": "Learners implement register with hashed passwords, inspect the stored rows in psql and verify a login attempt against the hash.",
+              "objective": "Learners will be able to store credentials safely using bcrypt hashing and verification.",
+              "outcome": "Learners' database contains only hashes, and login succeeds while raw passwords remain unlogged.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Sessions Versus JWTs: Picking an Authentication Strategy",
+              "description": "Two industry strategies exist for remembering users, and the lesson builds both at concept level before choosing one. Learners compare session cookies with server-side storage against self-contained JWTs. They cover where each fails and what the signed token actually contains.",
+              "concepts": ["session cookies", "JWT structure", "strategy trade-offs"],
+              "topics": [
+                "How session authentication works end to end",
+                "JWT structure: header, payload and signature",
+                "Server storage versus stateless tokens",
+                "Choosing per project and revocation implications"
+              ],
+              "terms": ["session cookie", "JWT", "signature", "expiry"],
+              "example": "Demo: decode a JWT's header and payload on the console to show it is readable but not forgeable, then show a session row in a store beside its cookie.",
+              "hands_on": "Learners fill in a decision worksheet for three written project scenarios and defend each choice in a short stand-up.",
+              "objective": "Learners will be able to choose and justify an authentication strategy for a given project.",
+              "outcome": "Learners can explain both strategies' mechanics and failure modes without notes.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Building Register, Login and Current-User Endpoints",
+              "description": "The chosen strategy, JWTs, is implemented end to end. Learners add login with constant-time verification, token issuance with expiry, a dependency that resolves the current user on every request, and a whoami endpoint. The full chain is proven working in the automatic docs.",
+              "concepts": ["login flow", "token issuance", "current-user dependency"],
+              "topics": [
+                "Verifying credentials and issuing tokens",
+                "Token payload claims and expiry",
+                "A dependency that resolves the current user",
+                "The whoami endpoint as proof"
+              ],
+              "terms": ["token", "claim", "expiry", "current user"],
+              "example": "Demo: register, log in, call whoami with and without the token, and watch all three cases return 201, 200 and 401 respectively in Swagger UI.",
+              "hands_on": "Learners implement the full authentication trio on their own service and capture the three response screenshots as evidence.",
+              "objective": "Learners will be able to implement login, token issuance and request-scoped user resolution.",
+              "outcome": "Learners' services reject unauthenticated requests and identify authenticated ones by user.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "CORS, Configuration, Logging and Deployment Readiness",
+          "hours": 4.0,
+          "description": "The course closes with everything a service needs before it leaves the laptop. Learners solve a real CORS failure with the F1 frontend, move settings and secrets into environment files, and add structured logging with request context. A deployment readiness review signs the service off.",
+          "understanding": "Learners understand the gap between a working local service and a deployable one: browser security policy, environment separation, secret handling and observable behaviour in logs.",
+          "why_important": "These unglamorous details determine whether a customer pilot can be deployed at all.",
+          "terms": [
+            "CORS",
+            "origin",
+            "environment variable",
+            "secret",
+            "structured logging",
+            "request id",
+            "readiness checklist"
+          ],
+          "examples": [
+            "The F1 frontend blocked by CORS until the middleware is configured",
+            "A settings class loading from a .env file",
+            "A log line per request with id, path, status and duration"
+          ],
+          "applications": [
+            "Deploying a pilot API next to an existing customer frontend",
+            "Handing a service to an operations team with confidence"
+          ],
+          "exercises": [
+            "Diagnose and fix a live CORS error between the F1 and F2 apps",
+            "Refactor a config-by-string-literal project to settings",
+            "Complete a deployment readiness checklist against the ticket service"
+          ],
+          "prereq_concepts": "The complete authenticated service from chapter five.",
+          "outcomes": [
+            "Diagnose and configure CORS correctly",
+            "Drive all configuration from environment files",
+            "Add structured request logging and pass a readiness review"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Explaining and Configuring Cross-Origin Resource Sharing",
+              "description": "Browsers block cross-origin requests by default, and this lesson makes that policy visible. Learners reproduce a real CORS error between the F1 React app and the FastAPI service, read the blocked request evidence, then configure the middleware to allow exactly one known origin.",
+              "concepts": ["same-origin policy", "CORS middleware", "origin configuration"],
+              "topics": [
+                "Why the browser blocks cross-origin calls",
+                "Reading a CORS error in the console",
+                "Allowing origins, methods and headers explicitly",
+                "Never using wildcards with credentials"
+              ],
+              "terms": ["origin", "same-origin policy", "CORS middleware", "preflight"],
+              "example": "Demo: call the ticket API from the F1 frontend and capture the CORS failure, add the middleware with one allowed origin and show the same call succeed.",
+              "hands_on": "Learners wire their own frontend and backend pair, break CORS deliberately, then fix it with a documented configuration.",
+              "objective": "Learners will be able to diagnose CORS errors and configure allowed origins correctly.",
+              "outcome": "Learners' frontend talks to their backend with a precise, documented CORS policy.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Managing Settings and Secrets With .env Files",
+              "description": "Hardcoded configuration cannot move between environments, so this lesson introduces a settings class that reads environment variables. Learners extract the database URL, token secret and origins into a .env file. The gitignore discipline keeps secrets out of version control.",
+              "concepts": ["environment configuration", "secrets management", "settings objects"],
+              "topics": [
+                "A settings class with typed fields",
+                "Loading values with python-dotenv",
+                "Separating development, test and production values",
+                "Ignoring secret files in version control"
+              ],
+              "terms": ["environment variable", "settings class", "secret", "gitignore"],
+              "example": "Demo: move every literal out of the app into .env, break the app with a wrong database URL, and show the clearer startup error that typed settings produce.",
+              "hands_on": "Learners refactor their service to full environment configuration and verify that a fresh clone plus a new .env starts cleanly.",
+              "objective": "Learners will be able to configure an application entirely through environment files.",
+              "outcome": "Learners' repositories contain no secrets and no environment-specific literals.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Adding Structured Logging and Preparing for Deployment",
+              "description": "In production, logs are the only evidence. Learners replace print statements with a configured logger, attach a request id to every line, and log method, path, status and duration. The course closes with a readiness review that walks the deployment checklist line by line.",
+              "concepts": ["structured logging", "request context", "deployment readiness"],
+              "topics": [
+                "Replacing prints with a configured logger",
+                "Request logging middleware with ids and timing",
+                "What to log and what never to log",
+                "A deployment readiness checklist and review"
+              ],
+              "terms": ["log level", "request id", "middleware", "readiness checklist"],
+              "example": "Demo: add logging middleware that emits one line per request, hit five endpoints and read the log stream, then find one request again by its id.",
+              "hands_on": "Learners add structured logging to their service and run the readiness review, fixing at least three findings before sign-off.",
+              "objective": "Learners will be able to add production-grade logging and complete a deployment readiness review.",
+              "outcome": "Learners' services pass the readiness checklist with logs that can answer what happened and when.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

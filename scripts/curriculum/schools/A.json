@@ -1,0 +1,35 @@
+{
+  "code": "A",
+  "title": "School A — Forward Deployed Engineering Orientation and Programme Foundations",
+  "description": "School A is the entry point of the programme and assumes no engineering experience at all. Learners meet the forward deployed engineer role, trace its origins and walk through a realistic working day at a customer site. They then map the AI solutions industry, from foundation model providers to consultancies and system integrators, and study how enterprises adopt AI in practice. The school closes by orienting learners inside the programme itself and building a personal study system designed to survive 48 weeks. Alongside this context, learners install the professional working practices — written communication, documentation habits, consulting behaviours and remote teamwork — that customer-facing engineers rely on every day.",
+  "purpose": "This school orients absolute beginners before technical study begins, so that every later course has a clear professional purpose and direction. It replaces vague ambitions with a concrete, accurate picture of the job, the industry and the learning journey ahead. It also installs the written communication and teamwork habits that technical skills alone never supply.",
+  "skills": [
+    "Explaining the forward deployed engineer role, its deliverables and its boundaries",
+    "Mapping the AI solutions industry and its main player categories",
+    "Analysing enterprise AI adoption stages, barriers and stakeholders",
+    "Writing structured professional emails and weekly status updates",
+    "Capturing meeting notes and tracking action items to completion",
+    "Writing short READMEs, runbooks and decision records for handover",
+    "Managing stakeholder expectations with consulting behaviours",
+    "Collaborating in remote, async-first delivery teams"
+  ],
+  "prerequisites": "None — this is the entry point of the programme.",
+  "outcomes": [
+    "Explain what a forward deployed engineer does, produces and is measured by",
+    "Map the AI solutions industry and describe how enterprises adopt AI in stages",
+    "Navigate the programme structure and operate a personal study system",
+    "Write professional emails, status updates and meeting notes that stakeholders act on",
+    "Write short READMEs, runbooks and decision records suitable for handover",
+    "Apply consulting behaviours such as expectation management and blameless escalation",
+    "Collaborate in remote delivery teams with sound feedback and ethics habits"
+  ],
+  "deliverables": [
+    "Annotated industry map of the AI solutions landscape",
+    "Personal learning plan covering the full programme",
+    "Seeded portfolio with study journal and first published artefact",
+    "Customer email pack: kickoff, update, blocker and escalation drafts",
+    "Weekly status updates written for a running case study",
+    "One-page runbook plus mock-meeting minutes with tracked action items"
+  ],
+  "fde_relationship": "Forward deployed engineers succeed or fail in front of customers, not only in code editors. This school grounds learners in the realities of that job: the delivery model, the industry landscape and the daily professional practices of communication, documentation, consulting conduct and remote teamwork. Every technical skill taught in later schools is framed as a tool that serves this customer-facing mission. Learners finish School A able to explain the profession they are entering and to demonstrate its basic working habits."
+}

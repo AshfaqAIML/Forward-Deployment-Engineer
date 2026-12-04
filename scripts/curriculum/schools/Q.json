@@ -1,0 +1,34 @@
+{
+  "code": "Q",
+  "title": "School Q — Industry-Specific Enterprise AI Applications",
+  "description": "AI solutions inherit the shape of the industries they serve. This school surveys how enterprise AI actually lands in finance, insurance, healthcare, retail, manufacturing, logistics and the public sector, mapping each vertical's standard solution patterns, data realities and regulatory constraints. Learners study fraud analytics, KYC document AI, clinical decision support, personalisation, forecasting, predictive maintenance and citizen services, and capture each pattern in a reusable vertical playbook. The school closes with a specialisation studio in which learners choose one vertical, run a discovery and data audit, blueprint a solution, and build a working industry AI application they can showcase and publish as a portfolio piece.",
+  "purpose": "The purpose of this school is to give learners industry literacy: the vocabulary, use cases, systems of record, data realities and compliance regimes of the verticals where FDE work concentrates. Learners finish able to enter a customer conversation in any major sector with informed questions and a credible solution plan rather than generic AI pitches.",
+  "skills": [
+    "Map standard AI solution patterns to the workflows of finance, insurance, healthcare, retail, manufacturing, logistics and public sector organisations",
+    "Assess the data realities and systems of record that constrain AI delivery in each vertical",
+    "Identify sector-specific regulatory, privacy and transparency requirements for AI systems",
+    "Document reusable solution patterns in a vertical pattern library and playbook",
+    "Run a vertical discovery, data audit and regulatory scan for a proposed AI solution",
+    "Reuse RAG, agent and integration patterns inside vertical-specific constraints",
+    "Evaluate an industry AI solution against vertical benchmarks and demo it to stakeholders"
+  ],
+  "prerequisites": "Learners should have completed K2 (retrieval-augmented generation), L1 and L2 (agents and workflow automation), G2 (enterprise integration), N2 (privacy and responsible AI), and P1 (solution architecture). School O discovery practices and School P design documentation are assumed throughout the specialisation studio.",
+  "outcomes": [
+    "Describe the dominant AI solution patterns, systems of record and data realities of at least six industry verticals",
+    "Adapt AI solution architecture to sector-specific regulatory, privacy and transparency constraints",
+    "Assemble a vertical pattern library and a personal vertical playbook",
+    "Run a simulated vertical discovery, data audit and regulatory scan",
+    "Design a solution blueprint that reuses RAG, agent and integration patterns within vertical constraints",
+    "Implement and evaluate an industry AI solution against vertical-specific benchmarks",
+    "Showcase a working industry AI application and defend its design decisions to stakeholders"
+  ],
+  "deliverables": [
+    "A vertical pattern library with one entry per studied vertical",
+    "A personal vertical playbook documenting patterns, data realities and regulatory constraints per sector",
+    "A vertical discovery, data audit and regulatory scan pack for the chosen studio vertical",
+    "A solution blueprint with reference patterns, feasibility notes and a risk register",
+    "A working industry AI solution with evaluation results and a demo-day delivery",
+    "A published specialisation portfolio piece presenting the studio build end to end"
+  ],
+  "fde_relationship": "Forward Deployed Engineers are deployed into specific industries with specific systems of record, compliance regimes and buying cultures. Pattern literacy across verticals lets an FDE ramp quickly on a new engagement, ask the discovery questions that matter in that sector, and propose solutions that fit real constraints rather than generic templates. The specialisation studio rehearses the full FDE motion — discovery, audit, blueprint, build, evaluation, demo — inside one chosen vertical, directly mirroring the day job."
+}

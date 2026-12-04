@@ -1,0 +1,36 @@
+{
+  "code": "B",
+  "title": "School B — Computer Systems, Networks and Computational Thinking",
+  "description": "This school takes absolute beginners from treating the computer as a magic box to holding an accurate working model of the entire machine stack. Learners study how CPUs, memory, storage, operating systems and processes behave, how data is represented in binary and hexadecimal, and how packets, IP addresses, DNS, HTTP, TLS and browsers combine to deliver the web. A parallel stream builds computational thinking: decomposition, pattern recognition, abstraction, algorithms, pseudocode, boolean logic and boundary-case discipline are learned before any programming syntax exists. The school closes with files, text encoding, the structured data formats that move the world's data (CSV, JSON, XML and YAML) and a working map of the enterprise software ecosystem from CRM and ERP to SaaS and open-source licensing. Every topic is taught from first principles with concrete demonstrations and no assumed knowledge.",
+  "purpose": "This school builds the mental model that every later school silently assumes; without it, learners can only memorise commands instead of reasoning about systems, performance and errors. It also installs the structured problem-solving habits that make programming languages learnable. Nothing later in the programme makes sense unless these foundations are solid.",
+  "skills": [
+    "Explaining how CPUs, memory and storage work together at concept level",
+    "Reading binary and hexadecimal values and converting between number systems",
+    "Describing what an operating system manages, including processes and virtualisation",
+    "Tracing a web request from URL entry to rendered page across DNS, IP, HTTP and TLS",
+    "Distinguishing compiled, interpreted, packaged and SaaS software delivery models",
+    "Decomposing problems, recognising patterns and writing precise pseudocode and flowcharts",
+    "Applying boolean logic, truth tables and boundary-case analysis to solution design",
+    "Creating and validating correct CSV, JSON, XML and YAML data files",
+    "Mapping enterprise software categories, licences and deployment models"
+  ],
+  "prerequisites": "Learners should have completed School A (courses A1 and A2). Aside from orientation-level comfort with professional working practices, no prior computing knowledge is assumed — this school teaches every concept from first principles.",
+  "outcomes": [
+    "Explain how a computer turns electricity into computation using CPU, memory and storage concepts",
+    "Convert between binary, hexadecimal and decimal and explain how bits encode data",
+    "Describe the responsibilities of an operating system, including processes and virtualisation",
+    "Trace an HTTPS web request end to end through DNS, IP, HTTP and TLS",
+    "Decompose unfamiliar problems into algorithms expressed as flowcharts and pseudocode",
+    "Apply boolean logic and boundary-case thinking to design precise, testable solutions",
+    "Create and validate CSV, JSON, XML and YAML files and choose between them with reasons",
+    "Map enterprise software categories and licensing models and position FDE work within them"
+  ],
+  "deliverables": [
+    "An annotated 'How the Internet Works' trace of a real page load, from DNS lookup to rendered HTML",
+    "A hand-traced execution table and flowchart for an everyday multi-step process",
+    "A truth-table workbook and boundary-case test plan covering a set of decision problems",
+    "A validated data-format portfolio: one CSV, one JSON, one XML and one YAML file with written justifications",
+    "An enterprise software landscape map positioning CRM, ERP, BI, SaaS and open-source tools for one industry"
+  ],
+  "fde_relationship": "Forward Deployed Engineers work at customer sites where they must explain, diagnose and design across whatever mix of systems the customer happens to run. This school gives the FDE a shared vocabulary from the server room to the boardroom and the ability to reason about why a system is slow, unreachable or malformed. Every later school — Python, databases, web development, cloud — assumes the machine, network and data-format models built here. An FDE who can teach these first principles clearly to customers becomes a trusted advisor rather than a mere implementer."
+}

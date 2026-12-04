@@ -1,0 +1,36 @@
+{
+  "code": "C",
+  "title": "School C — Python Programming and Software Engineering",
+  "description": "School C turns motivated beginners into confident intermediate Python programmers with sound software engineering habits. Learners start by installing and running Python on their own machines, then progress through syntax, core data types, collections, control flow, functions, files and exceptions. The flagship course, C1, finishes with three guided mini-projects that combine standard-library modules, command-line interfaces and logging into working tools. C2 raises the engineering bar with object-oriented design, SOLID principles, refactoring, type hints and linting, so that code is readable by teammates and customers. C3 closes the school with data structures, complexity analysis and practical algorithms applied to realistic data-wrangling tasks. By the end of the school, learners write Python that other engineers are willing to review, extend and deploy.",
+  "purpose": "The school builds the programming backbone that every later course relies on: databases, data engineering, web development and AI application engineering all assume fluent, disciplined Python. It exists to guarantee that every learner can translate a business problem into clean, organised, working code before moving on.",
+  "skills": [
+    "Writing clear, idiomatic Python 3 programs from scratch",
+    "Selecting and manipulating the right built-in collection for a data task",
+    "Structuring programs with control flow, functions and modules",
+    "Reading and writing files and handling errors gracefully",
+    "Managing dependencies with pip and virtual environments",
+    "Designing small object-oriented systems with composition and dataclasses",
+    "Applying SOLID principles, refactoring and code review practice",
+    "Annotating code with type hints and running static checks",
+    "Analysing time complexity and choosing efficient algorithms and structures"
+  ],
+  "prerequisites": "Learners should have completed School A (programme orientation and professional practices) and School B (computer systems and computational thinking), particularly B2 Computational Thinking, Logic and Problem Solving. No prior programming experience is assumed beyond that foundation.",
+  "outcomes": [
+    "Write, run and debug Python 3 programs in a configured editor and terminal environment",
+    "Choose and manipulate the appropriate core data types and collections for a task",
+    "Organise programs into functions, modules and clearly named units",
+    "Handle files, paths and exceptions robustly on real data",
+    "Model small domains with classes, composition and dataclasses",
+    "Apply type hints, formatting and linting to keep code reviewable",
+    "Select data structures and algorithms with justified complexity trade-offs",
+    "Deliver documented command-line tools built with the standard library"
+  ],
+  "deliverables": [
+    "Three guided mini-project CLI tools: a word-frequency counter, a CSV-to-JSON expense converter and a persistent task tracker",
+    "A reproducible project template with virtual environment, requirements.txt and README",
+    "An object-oriented domain model built with classes, composition and dataclasses",
+    "A refactored, type-annotated, mypy-clean and Ruff-clean small package",
+    "A written structure-selection memo with timing evidence for realistic data tasks"
+  ],
+  "fde_relationship": "Forward Deployed Engineers live in customer codebases: they prototype solutions on site, glue enterprise systems together and leave behind scripts the customer's team can maintain. Nearly every artefact an FDE delivers, from an integration script to a data-wrangling pipeline to an AI application, is written in Python. This school gives learners the fluency to write that code quickly and the discipline to make it typed, structured and reviewable for handover. It is the language bedrock on which the database, web and AI schools are built."
+}

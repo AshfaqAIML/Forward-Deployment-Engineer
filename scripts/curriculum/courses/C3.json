@@ -1,0 +1,563 @@
+{
+  "code": "C3",
+  "school": "C",
+  "title": "Data Structures, Algorithms and Problem Solving in Python",
+  "hours": 25,
+  "tag": "core",
+  "description": "C3 makes learners fast where it matters: choosing structures and algorithms whose costs they can defend. The course opens with complexity analysis and the core structures, lists, stacks, queues, dictionaries and sets, seen through Python's implementation lens. It then covers searching, sorting, recursion and the practical patterns, two-pointer, hash maps and simple graphs, applied to realistic data wrangling. Every technique is measured on realistic datasets, not just asserted.",
+  "studies": [
+    "Big-O notation as a cost model and timing with timeit",
+    "Lists, stacks, queues, dictionaries and sets in Python",
+    "Structure trade-off analysis for FDE data tasks",
+    "Linear search, binary search and hash lookups",
+    "Sorting intuition with key functions and Timsort",
+    "Recursion and divide-and-conquer",
+    "Two-pointer, hash-map and graph patterns on realistic datasets"
+  ],
+  "why_fde": "Forward Deployed Engineers process customer data on the spot. A script that scales from a sample file to a million-row export is the difference between a same-day answer and an overnight one.",
+  "prerequisites": "Learners should have completed C1 and C2 before starting this course.",
+  "technologies": [
+    "Python 3.12",
+    "timeit",
+    "collections.deque",
+    "collections.Counter and defaultdict",
+    "bisect and heapq",
+    "sorted() with key functions",
+    "csv and json datasets"
+  ],
+  "outcomes": [
+    "Learners can estimate and compare the time complexity of code they read or write",
+    "Learners can choose lists, dicts or sets with justified trade-offs",
+    "Learners can implement stack, queue and lookup patterns with the right standard-library tools",
+    "Learners can implement and analyse linear and binary search",
+    "Learners can sort complex records with key functions and explain stability",
+    "Learners can apply recursion, two-pointer and hash-map patterns to data tasks",
+    "Learners can reason about simple graphs with adjacency lists and BFS"
+  ],
+  "assignments": [
+    "Complexity Bake-Off — timed measurements comparing candidate implementations on growing datasets",
+    "Structure Selection Memo — a written trade-off analysis matching structures to three FDE data tasks",
+    "Algorithm Pattern Workbook — implemented searches, sorts and patterns on a realistic customer export"
+  ],
+  "final_assessment": "Learners complete a timed practical: given a 100,000-row export and three questions, they choose, implement and time appropriate search, grouping and sort-based solutions, and defend their structural choices in writing.",
+  "modules": [
+    {
+      "code": "C3-M01",
+      "title": "Core Data Structures and Complexity Analysis",
+      "hours": 13,
+      "description": "Learners build a cost model for code: reading Big-O notation, timing real operations and recognising the classic complexity classes. They then study Python's core structures through that lens: lists, stacks, queues, dictionaries and sets, including what each operation really costs. The module closes with trade-off analysis on realistic FDE data tasks, matching structures to workload shapes with evidence.",
+      "purpose": "To replace intuition about slow code with a measurable, defensible basis for structural choices.",
+      "concepts_skills": [
+        "Big-O notation and complexity classes",
+        "Timing code with timeit",
+        "List indexing, appending and their costs",
+        "Stacks with list and deque",
+        "FIFO queues with deque",
+        "Hash tables behind dict and set",
+        "Set operations for deduplication and membership",
+        "Trade-off analysis for structure selection"
+      ],
+      "why_important": "Every integration, migration or analysis task is a data structure choice in disguise; getting it wrong is the most common performance failure.",
+      "prerequisites": "C1 in full; C2's typing and classes are useful but not required.",
+      "objectives": [
+        "Read and estimate Big-O for simple code",
+        "Measure and compare implementations with timeit",
+        "Explain the cost of core list, dict and set operations",
+        "Implement stacks and queues with the right tools",
+        "Match structures to FDE data task workloads",
+        "Justify a structure choice in writing"
+      ],
+      "activities": [
+        "Timing laboratory on growing datasets",
+        "Structure rebuild exercise: same task, four structures",
+        "Trade-off memo workshop on realistic data tasks"
+      ],
+      "competencies": [
+        "Reasons about cost before optimising",
+        "Selects structures with evidence, not habit",
+        "Measures and presents performance comparisons"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Big-O Intuition and Measuring Code Cost",
+          "hours": 4.5,
+          "description": "Learners build intuition for how running time grows with input size, expressing it as Big-O without formal proof obligations. They then measure real code with timeit, watching algorithms separate as datasets grow from ten to a million items. Common complexity classes, from constant to exponential, are recognised in code shapes.",
+          "understanding": "Learners understand that cost grows as a function of input size, that Big-O describes the shape of that growth, and that measurement beats speculation.",
+          "why_important": "An FDE who can estimate cost avoids the classic million-row mistake before it ships.",
+          "terms": ["Big-O notation", "constant time", "linear time", "quadratic time", "timeit", "input size"],
+          "examples": [
+            "Timing a membership test in a list versus a set at three input sizes",
+            "Watching a nested-loop deduplication collapse as the input grows from 100 to 10,000 rows"
+          ],
+          "applications": [
+            "Estimating whether a script survives a customer's full export",
+            "Choosing between two implementations with a quick measurement"
+          ],
+          "exercises": [
+            "Classify ten code snippets into complexity classes and defend each",
+            "Plot timing growth for three implementations at four input sizes",
+            "Predict, then measure, the cost of operations in your own module"
+          ],
+          "prereq_concepts": "Loops, comprehensions and collections from C1.",
+          "outcomes": [
+            "Estimate Big-O for straightforward code",
+            "Recognise the common complexity classes in code shapes",
+            "Time code with timeit and interpret results",
+            "Choose implementations based on measured cost"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading Big-O Notation as a Cost Model",
+              "hours": 1.5,
+              "description": "Learners meet Big-O as a growth-shape description, not a maths exam: constant, linear and quadratic families with concrete Python examples. They learn what the notation deliberately ignores, constants and small inputs, and when those matter anyway. The vocabulary for the whole course is established here.",
+              "concepts": ["Growth rate", "Common complexity families", "What Big-O ignores"],
+              "topics": ["Constant, linear and quadratic examples in code", "Constants hidden by the notation", "Small-input reality versus asymptotic behaviour", "Reading a complexity table", "Describing operations as costs"],
+              "terms": ["Big-O", "growth rate", "asymptotic", "quadratic behaviour"],
+              "example": "Demo: contrasting a single-pass sum with a nested all-pairs scan over the same list, predicting the divergence before running it.",
+              "hands_on": "Sort ten code snippets into complexity classes with one-sentence justifications, then check against the answer key.",
+              "objective": "Learners will be able to describe and estimate the complexity of simple code.",
+              "outcome": "Learners attach a growth-rate estimate to any loop they read or write.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Timing and Comparing Code with timeit",
+              "hours": 2.0,
+              "description": "Learners measure what they estimate: timeit from the command line and in code, comparing list versus set membership and append versus front insertion. They learn to distrust single measurements and read best-of repeats. A growth table across input sizes turns opinion into evidence.",
+              "concepts": ["Repeatable timing", "Comparing implementations", "Growth tables"],
+              "topics": ["timeit basics and why repeats matter", "Command-line and in-code usage", "Comparing list and set membership across sizes", "Append versus front-insertion costs", "Recording results in a growth table"],
+              "terms": ["timeit", "repeat count", "best-of measurement", "growth table"],
+              "example": "Demo: timing a membership test in a list versus a set at 1,000, 10,000 and 100,000 items, watching the gap widen from negligible to enormous.",
+              "hands_on": "Build a timing harness that runs three operations at four input sizes and prints a comparison table you can defend.",
+              "objective": "Learners will be able to time operations repeatably with timeit and present the comparison.",
+              "outcome": "Performance claims in learners' work come with measured numbers, not adjectives.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Recognising Complexity Classes from Constant to Exponential",
+              "hours": 1.0,
+              "description": "Learners complete the complexity zoo: logarithmic, log-linear and exponential families, each met as a code shape. Binary search halving and sorting behaviour are previewed for later chapters. The lesson closes with a shape-spotting drill on realistic snippets.",
+              "concepts": ["Logarithmic behaviour", "Log-linear sorting cost", "Exponential blow-up"],
+              "topics": ["Logarithmic cost from halving patterns", "Log-linear cost as the sorting signature", "Exponential growth and recursive blow-ups", "Spotting classes from loop and recursion shapes", "A one-page reference table of common Python operations"],
+              "terms": ["logarithmic", "log-linear", "exponential growth", "operation cost table"],
+              "example": "Demo: generating the subsets of a 20-element list to show exponential blow-up in action, contrasted with a halving search preview.",
+              "hands_on": "Complete a shape-spotting drill on twelve snippets, then annotate three of your own past solutions with their complexity classes.",
+              "objective": "Learners will be able to recognise all common complexity classes in code shapes.",
+              "outcome": "Learners label costs correctly across the full range, preparing for structure selection.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Lists, Stacks and Queues in Python",
+          "hours": 4.5,
+          "description": "Learners study the list's real behaviour, indexed access, amortised append and the high cost of front insertion, and build LIFO stacks and FIFO queues on the right foundations. The deque takes over where lists fail. Every claim is timed, and the undo-history and task-queue case studies make the patterns concrete.",
+          "understanding": "Learners understand which list operations are cheap and which silently move memory, and how deque provides the operations queues need.",
+          "why_important": "Queueing work and recording undo history are the two most common structures in FDE pipelines.",
+          "terms": ["amortised cost", "stack", "LIFO", "queue", "FIFO", "deque", "front insertion"],
+          "examples": [
+            "Timing list front insertion against deque appendleft at scale",
+            "Building an undo stack for a text-editing exercise"
+          ],
+          "applications": [
+            "A processing backlog that survives a 100,000-task day",
+            "Undo and redo history in a data-fixing tool"
+          ],
+          "exercises": [
+            "Implement an undo stack and a redo stack for a sequence of operations",
+            "Build a print-job queue and process it in arrival order",
+            "Benchmark three FIFO implementations and report the winner"
+          ],
+          "prereq_concepts": "Big-O classes and timing from the previous chapter.",
+          "outcomes": [
+            "Explain the cost profile of core list operations",
+            "Implement LIFO stacks for real use",
+            "Implement FIFO queues with collections.deque",
+            "Select list versus deque from a workload's shape"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "List Behaviour: Indexing, Appending and Cost",
+              "hours": 1.5,
+              "description": "Learners dig into list internals: instant indexing, amortised appending and the expensive insertions and removals at the front. They time each operation and translate the results into rules of thumb. A task-backlog example drives the lesson home.",
+              "concepts": ["Indexed access cost", "Amortised append", "Costly front operations"],
+              "topics": ["Why indexed access is instant", "Append and amortised growth", "Front insertion and the memory shuffle", "Popping from the end versus the front", "Timing each operation to confirm the model"],
+              "terms": ["contiguous memory", "amortised growth", "index access", "front insertion"],
+              "example": "Demo: timing 10,000 appends against 10,000 front insertions on the same list, and reading the hundredfold difference.",
+              "hands_on": "Benchmark list operations with timeit, then write three workload rules of thumb from your own measurements.",
+              "objective": "Learners will be able to predict and measure the cost of core list operations.",
+              "outcome": "Learners choose list operations with the cost model in mind, not by habit.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Implementing Stacks with list and deque",
+              "hours": 1.5,
+              "description": "Learners build LIFO stacks with the natural list operations, appending and popping from the end, and apply them to undo history and bracket matching. They state the invariant that makes a stack a stack. The bracket matcher becomes a course fixture.",
+              "concepts": ["LIFO discipline", "Undo histories", "Matching and backtracking"],
+              "topics": ["Stack operations on a list", "The LIFO invariant and its enforcement", "Bracket matching with a stack", "Undo and redo with two stacks", "When deque still wins for a stack"],
+              "terms": ["LIFO", "push", "pop", "backtracking", "undo history"],
+              "example": "Demo: a bracket matcher that uses a stack to validate nested brackets, reporting the exact position of the first mismatch.",
+              "hands_on": "Implement an undo stack for a mini editor: record operations, undo them, and reject undo on an empty stack.",
+              "objective": "Learners will be able to implement and apply LIFO stacks for matching and history problems.",
+              "outcome": "Stack solutions handle edge cases such as empty stacks correctly.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Implementing FIFO Queues with collections.deque",
+              "hours": 1.5,
+              "description": "Learners implement FIFO queues and discover why popping from the front of a list is the wrong tool at scale. The deque provides constant-time operations at both ends, and learners rebuild their queue and benchmark both versions. A processing-backlog case study processes thousands of items in order.",
+              "concepts": ["FIFO discipline", "Deque as the right tool", "Ordered processing"],
+              "topics": ["Queue semantics: enqueue and dequeue", "Why popping from a list front degrades", "Deque with a max length for bounded buffers", "Benchmarking list versus deque queues", "Processing a backlog in strict arrival order"],
+              "terms": ["FIFO", "deque", "enqueue", "dequeue", "bounded buffer"],
+              "example": "Demo: building a work queue with a deque and processing 50,000 items in order, timed side by side with a list version.",
+              "hands_on": "Implement a print-job queue with status reporting, then benchmark it against a naive list queue and present the numbers.",
+              "objective": "Learners will be able to implement efficient FIFO queues with collections.deque.",
+              "outcome": "Ordered-processing code keeps its performance promise as the backlog grows.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Dictionaries, Sets and Structure Trade-offs",
+          "hours": 4.0,
+          "description": "Learners open the hash table behind dict and set: why lookup, insertion and membership are near-constant time, and what hashability requires. Set operations such as union, intersection and difference solve overlap problems in one expression. The module's decision framework closes the chapter: matching structures to workload shapes on three realistic FDE tasks.",
+          "understanding": "Learners understand hashing as the trick behind Python's fastest lookups, and that every structure choice trades memory, order and speed.",
+          "why_important": "Converting a linear list scan to a constant-time dict lookup is the single most common FDE performance fix.",
+          "terms": ["hash table", "hash function", "hashable", "collision", "set operations", "trade-off analysis"],
+          "examples": [
+            "Converting a customer-reconciliation scan to a dict lookup with measured results",
+            "Using set intersection to find customers present in two exports in one operation"
+          ],
+          "applications": [
+            "Deduplicating a million-row customer export",
+            "Reconciling two systems' records by key"
+          ],
+          "exercises": [
+            "Reimplement a nested-loop reconciliation using sets and time both versions",
+            "Choose and defend a structure for three described workloads",
+            "Explain a hashability failure from first principles"
+          ],
+          "prereq_concepts": "Dict and set basics from C1 plus timing from the first chapter.",
+          "outcomes": [
+            "Explain how hashing gives near-constant lookup",
+            "Apply set operations to overlap problems",
+            "Convert list-scan patterns into dict lookups",
+            "Match structures to workload shapes with reasons"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "How dict and set Use Hash Tables",
+              "hours": 1.5,
+              "description": "Learners trace what happens on a keyed lookup: the hash, the bucket, collision handling and the near-constant cost. They meet hashability as a requirement, discovering why lists fail as keys but tuples work. The mental model explains the dict's speed and its memory appetite.",
+              "concepts": ["Hashing and buckets", "Near-constant lookup", "Hashability rules"],
+              "topics": ["Hash functions in one picture", "Collisions and their resolution", "Why keys must be hashable", "The memory cost of hash tables", "What can invalidate a dict's guarantees"],
+              "terms": ["hash function", "bucket", "collision", "hashable"],
+              "example": "Demo: using a tuple as a dict key successfully, then attempting a list key and reading the TypeError that follows.",
+              "hands_on": "Time membership tests on dicts, sets and lists at three sizes, then write one paragraph explaining the hash-table model you observed.",
+              "objective": "Learners will be able to explain hash-table mechanics and predict hashability failures.",
+              "outcome": "Learners diagnose unhashable-key errors and choose valid keys by design.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Set Operations for Deduplication and Membership",
+              "hours": 1.5,
+              "description": "Learners wield sets as analysis tools: deduplication, intersection for overlap, difference for gaps and symmetric difference for mismatches. They solve reconciliation problems between two customer exports in single expressions. Converting between lists and sets is done deliberately, with order loss made explicit.",
+              "concepts": ["Deduplication", "Set algebra", "Order-free comparison"],
+              "topics": ["Set conversion and deduplication cost", "Intersection for shared customers", "Difference for missing records", "Symmetric difference for mismatches", "When losing order is acceptable"],
+              "terms": ["deduplication", "intersection", "difference", "symmetric difference"],
+              "example": "Demo: reconciling billing and CRM exports, shared customers via intersection and missing ones via difference, each in one expression.",
+              "hands_on": "Solve three reconciliation questions about two supplied exports using only set operations, timing against loop equivalents.",
+              "objective": "Learners will be able to apply set algebra to overlap, gap and mismatch problems.",
+              "outcome": "Reconciliation answers arrive as single set expressions instead of nested loops.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Matching Structures to FDE Data Tasks",
+              "hours": 1.0,
+              "description": "Learners consolidate the module into a decision framework: a workload's shape, ordered, keyed, unique or double-ended, points to the right structure. Three realistic tasks are analysed and defended in writing. The memo is the deliverable.",
+              "concepts": ["Workload analysis", "Decision framework", "Written trade-off defence"],
+              "topics": ["Mapping workloads to structures", "Memory, order and speed trade-offs", "Writing a structure selection memo", "Presenting measurements as evidence", "Common wrong-turn choices and their symptoms"],
+              "terms": ["workload shape", "trade-off", "selection memo", "evidence"],
+              "example": "Demo: a sample memo choosing a dict for a 200,000-record lookup, with timeit numbers and a rejected alternative, reviewed line by line.",
+              "hands_on": "Write a structure selection memo for three supplied tasks, each with measurements and a rejected alternative defended.",
+              "objective": "Learners will be able to match data structures to workload shapes and defend the choice.",
+              "outcome": "Structure choices arrive with written, measured justification instead of habit.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "C3-M02",
+      "title": "Search, Sort and Practical Algorithm Patterns",
+      "hours": 12,
+      "description": "Learners implement and analyse the algorithmic toolkit that shows up in real data work: linear and binary search, sorting with key functions, recursion with base cases and call stacks, and the pattern pairs, two-pointer and hash-map, that solve real problems. Simple graph thinking with adjacency lists and traversal closes the course. Everything is applied to a realistic customer export.",
+      "purpose": "To move learners from using algorithms by accident to selecting them deliberately, with complexity evidence.",
+      "concepts_skills": [
+        "Linear search and its honest niche",
+        "Binary search and its precondition",
+        "Hash lookup patterns",
+        "Sorting with key functions and Timsort",
+        "Recursion, base cases and the call stack",
+        "Divide and conquer with merge sort",
+        "Two-pointer patterns",
+        "Graph intuition with adjacency lists and BFS"
+      ],
+      "why_important": "Search, sort and grouping patterns are the daily verbs of data wrangling, and graph intuition unlocks dependency and relationship questions.",
+      "prerequisites": "C3-M01 structures and complexity; C1 in full.",
+      "objectives": [
+        "Implement linear and binary search and state when each applies",
+        "Sort multi-field data with key functions and stability",
+        "Write and trace recursive functions safely",
+        "Apply two-pointer techniques to pair problems",
+        "Use hash maps for counting, grouping and indexing",
+        "Reason about simple graphs with adjacency lists and traversal"
+      ],
+      "activities": [
+        "Search benchmarking laboratory on a sorted and an unsorted export",
+        "Recursion tracing and rewriting clinic",
+        "Capstone pattern workout on a realistic customer export"
+      ],
+      "competencies": [
+        "Selects search and sort approaches with complexity reasoning",
+        "Implements recursion without stack surprises",
+        "Applies two-pointer and hash-map patterns fluently",
+        "Explains simple traversals in graph terms"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Linear Search, Binary Search and Hash Lookups",
+          "hours": 4.0,
+          "description": "Learners implement the three ways to find things: the linear scan for unsorted honesty, binary search on sorted data with its halving precondition, and hash lookups that trade memory for speed. Each is implemented, timed on a 100,000-row export, and placed in its niche. The bisect module provides the production-ready binary search.",
+          "understanding": "Learners understand that search cost is determined by what is known about the data, its order and its keys, not by cleverness.",
+          "why_important": "Finding a record is the atom of almost every data task an FDE performs.",
+          "terms": ["linear search", "binary search", "sortedness precondition", "hash lookup", "bisect", "probe"],
+          "examples": [
+            "Implementing binary search by hand and verifying it against bisect",
+            "Timing all three searches on a 100,000-row export"
+          ],
+          "applications": [
+            "Locating a transaction in an export on site",
+            "Deciding whether to sort once or scan repeatedly"
+          ],
+          "exercises": [
+            "Implement and test binary search including empty and single-element cases",
+            "Time all three searches at three sizes and tabulate the results",
+            "Choose and justify a search strategy for three scenarios"
+          ],
+          "prereq_concepts": "Complexity classes and dict and set mechanics from the previous module.",
+          "outcomes": [
+            "Implement linear and binary search correctly including edge cases",
+            "Use bisect for production binary search",
+            "Convert scan patterns to hash lookups where keys exist",
+            "Select a search strategy with complexity evidence"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Linear Search and Knowing When It Is Enough",
+              "hours": 1.5,
+              "description": "Learners implement linear search, prove it correct on edge cases and accept its linear cost honestly: for one-off searches on unsorted data it is optimal. The lesson's discipline is deciding, with numbers, when one scan is fine and when it is the seed of a performance disaster.",
+              "concepts": ["Sequential scanning", "Early exit", "When linear cost is acceptable"],
+              "topics": ["Implementing linear search with early exit", "Testing empty and single-element inputs", "Index-returning variants", "One scan versus many scans", "The repeated-scan trap in pipelines"],
+              "terms": ["linear scan", "early exit", "sentinel search", "repeated scan"],
+              "example": "Demo: a find-transaction function scanning a 100,000-row export once, then the same scan inside a loop over 1,000 queries, with the timing gap shown.",
+              "hands_on": "Implement linear search with tests for empty, single and multi-match inputs, then demonstrate a repeated-scan trap with timings.",
+              "objective": "Learners will be able to implement linear search correctly and judge when it suffices.",
+              "outcome": "Scan decisions are backed by a count of how often the scan runs, not by comfort.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Binary Search on Sorted Sequences",
+              "hours": 1.5,
+              "description": "Learners implement binary search with the loop invariant that keeps the bounds honest, meeting the sortedness precondition as a hard requirement. They trace probe sequences by hand and hunt the classic off-by-one bugs. The bisect module is introduced as the production-ready version to use in the field.",
+              "concepts": ["Halving the range", "Loop invariants", "Off-by-one discipline"],
+              "topics": ["Low, high and the mid computation", "The sortedness precondition and its violations", "Hand-tracing probe sequences", "Off-by-one bugs at the boundaries", "Using bisect_left in practice"],
+              "terms": ["probe", "invariant", "bisect_left", "off-by-one error"],
+              "example": "Demo: hand-tracing binary search for a target in a 17-element list, then implementing it and verifying every result against bisect_left.",
+              "hands_on": "Implement binary search, test it against bisect on 100 random cases, and document one off-by-one bug you met and fixed.",
+              "objective": "Learners will be able to implement and verify binary search and use bisect correctly.",
+              "outcome": "Binary search implementations pass edge cases and agree with bisect every time.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Hash Lookups: From Linear Scans to Constant Finds",
+              "hours": 1.0,
+              "description": "Learners convert the repeated-scan trap into a dict or set lookup, building an index once and querying it cheaply. The trade of memory against time is measured on the export dataset. The pattern becomes the course's most-used tool: build a dict, then ask it questions.",
+              "concepts": ["Index building", "Amortised lookup", "Memory-time trade-off"],
+              "topics": ["Turning a list of records into a dict index", "Membership sets for existence checks", "Rebuilding the index when data changes", "Measuring the index's memory cost", "When rebuilding is too expensive"],
+              "terms": ["index", "lookup table", "membership test", "memory-time trade-off"],
+              "example": "Demo: indexing 100,000 rows by transaction id, then timing 1,000 lookups as a looped scan versus the dict index.",
+              "hands_on": "Convert a repeated-scan exercise into an indexed version, time both, and report the speed-up and the memory cost.",
+              "objective": "Learners will be able to replace repeated scans with prebuilt hash indexes.",
+              "outcome": "Query-heavy code paths show measured constant-time lookups instead of hidden loops.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Sorting Intuition and Recursion",
+          "hours": 4.0,
+          "description": "Learners sort professionally: sorted and in-place sort, key functions for multi-field orders and the stability guarantee Timsort provides. Recursion is then demystified with base cases, the call stack and rewriting deep recursions as loops. Merge sort makes divide and conquer concrete before the course closes with applied patterns.",
+          "understanding": "Learners understand how comparison sorting behaves, why stability matters for chained orders and how recursion manages its own stack.",
+          "why_important": "Sorting is the hidden cost in many operations, and recursion is the gateway to tree and graph thinking.",
+          "terms": ["Timsort", "key function", "stable sort", "recursion", "base case", "call stack", "divide and conquer"],
+          "examples": [
+            "Sorting an export by amount then date with one tuple key",
+            "Tracing a factorial call and then a merge sort on the whiteboard"
+          ],
+          "applications": [
+            "Ranking customer records for a report",
+            "Flattening and sorting nested category structures"
+          ],
+          "exercises": [
+            "Sort a dataset three ways with key functions and verify stability",
+            "Trace and implement factorial, sum and reverse recursively",
+            "Implement merge sort and compare its growth with insertion sort"
+          ],
+          "prereq_concepts": "Complexity classes from module one and functions from C1.",
+          "outcomes": [
+            "Sort multi-field data with key functions",
+            "Explain stability and exploit it for chained ordering",
+            "Write recursive functions with correct base cases",
+            "Implement and explain merge sort's divide-and-conquer"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Sorting with sorted(), key Functions and Timsort",
+              "hours": 1.5,
+              "description": "Learners sort with key functions, including tuples for multi-field orders and reverse flags, and rely on Timsort's stability deliberately. They meet the log-linear cost signature measured on the export, and learn when sorting once beats scanning many times. The itemgetter helper joins the toolkit.",
+              "concepts": ["Key functions", "Multi-field ordering", "Stable sorting"],
+              "topics": ["Sorted function versus in-place sort", "Key functions with lambdas and itemgetter", "Multi-field keys as tuples with mixed directions", "Stability guarantees and chained sorts", "Timing a sort at three input sizes"],
+              "terms": ["key function", "itemgetter", "stability", "in-place sort"],
+              "example": "Demo: sorting a 1,000-row export by amount descending then date ascending with one tuple key, verifying stability with a duplicate amount.",
+              "hands_on": "Produce three orderings of the supplied export, including one two-field mixed-direction order, using key functions only.",
+              "objective": "Learners will be able to sort complex records precisely with key functions.",
+              "outcome": "Any required ordering of a dataset is produced with one correct key function.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Recursion: Base Cases and the Call Stack",
+              "hours": 1.5,
+              "description": "Learners write recursive functions, factorial, summation and directory walking, with clearly identified base cases and progress guarantees. They trace the call stack by hand and watch the recursion limit arrive when a base case is missing. Rewriting recursion as a loop is practised as a survival skill.",
+              "concepts": ["Base case design", "Call stack mechanics", "Recursive-to-iterative rewriting"],
+              "topics": ["Anatomy of a recursive function", "Tracing calls and returns on paper", "The recursion limit and its errors", "Directory walking as natural recursion", "Rewriting tail-shaped recursion as loops"],
+              "terms": ["base case", "recursive case", "call stack", "recursion limit"],
+              "example": "Demo: summing a nested list recursively, then running the same function with a missing base case and decoding the resulting error.",
+              "hands_on": "Implement recursive sum, max and nested-list flatten, then rewrite one of them as a loop and compare the traces.",
+              "objective": "Learners will be able to write recursive functions with reliable base cases and trace the stack.",
+              "outcome": "Recursion becomes a deliberate tool, not a mystery that sometimes explodes.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Divide and Conquer with Merge Sort",
+              "hours": 1.0,
+              "description": "Learners implement merge sort, watching the sequence halve and merge, and verify its log-linear growth against insertion sort's quadratic behaviour. The divide-and-conquer template of split, solve and combine is extracted for reuse. An honest note closes the lesson: production code still calls the built-in sort.",
+              "concepts": ["Split-solve-combine template", "Merging sorted halves", "Growth verification"],
+              "topics": ["Implementing merge sort step by step", "Merging two sorted lists", "Counting comparisons as the input grows", "Insertion sort as the quadratic contrast", "Why production code still calls the built-in sort"],
+              "terms": ["merge sort", "insertion sort", "divide and conquer", "comparison count"],
+              "example": "Demo: merge sort on a 16-element list with the split levels printed, then timed against insertion sort at two input sizes.",
+              "hands_on": "Implement merge sort, count its comparisons at three sizes, and tabulate the growth against the log-linear prediction.",
+              "objective": "Learners will be able to implement merge sort and verify its complexity behaviour.",
+              "outcome": "Learners can explain and demonstrate divide and conquer with measured evidence.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Two-Pointer, Hash-Map and Graph Patterns",
+          "hours": 4.0,
+          "description": "The course closes with the applied patterns that solve real problems: two-pointer techniques for pairs and partitions, hash-map patterns for counting, grouping and indexing, and simple graph thinking with adjacency lists and breadth- and depth-first traversal. Every pattern is applied to the realistic customer export and its relationship data. A capstone workout integrates the whole school.",
+          "understanding": "Learners understand that pattern recognition, a pair problem, a counting problem, a connectivity question, is what turns a blank file into a plan.",
+          "why_important": "These are the patterns FDEs use to answer customer questions on the spot with defensible complexity.",
+          "terms": ["two pointers", "sliding window", "hash map", "counting pattern", "adjacency list", "breadth-first search", "depth-first search"],
+          "examples": [
+            "Finding the two transactions summing to a target with two pointers",
+            "Counting category frequencies with a hash-map pattern, then traversing a customer graph breadth-first"
+          ],
+          "applications": [
+            "Finding duplicate payments across two ledgers",
+            "Grouping error logs by code and hour",
+            "Tracing dependencies between systems in an integration map"
+          ],
+          "exercises": [
+            "Solve three pair-sum problems with two pointers on sorted data",
+            "Build grouped reports with hash-map patterns",
+            "Traverse an adjacency list breadth-first and depth-first and report both orders"
+          ],
+          "prereq_concepts": "Search, sort and recursion from the previous chapters.",
+          "outcomes": [
+            "Apply two-pointer techniques to pair and window problems",
+            "Apply hash-map counting, grouping and indexing patterns",
+            "Represent relationships as adjacency lists",
+            "Traverse simple graphs with BFS and DFS"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Two-Pointer Techniques for Pair Problems",
+              "hours": 1.5,
+              "description": "Learners solve pair-sum and partition problems with two indices walking a sorted sequence, replacing a quadratic double loop. They learn the setup: sort, left, right, move on comparison, and its sliding-window cousin for sub-range questions. The pattern's preconditions are stated as clearly as binary search's.",
+              "concepts": ["Converging pointers", "Sliding windows", "Preconditions of the pattern"],
+              "topics": ["Pair-sum with left and right pointers", "Why the data must be sorted first", "Sliding windows for ranges and subtotals", "Counting the comparisons saved", "The boundary where a hash map wins instead"],
+              "terms": ["left pointer", "right pointer", "sliding window", "convergence"],
+              "example": "Demo: finding the two invoice lines summing to a target amount, the nested loop timed first, then two pointers after a sort, with both timings shown.",
+              "hands_on": "Solve three pair problems on the export with two pointers, timing each against the naive double loop.",
+              "objective": "Learners will be able to apply two-pointer techniques to pair and window problems.",
+              "outcome": "Pair problems drop from quadratic to linear-after-sort with evidence.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Hash-Map Patterns: Counting, Grouping and Indexing",
+              "hours": 1.0,
+              "description": "Learners codify the dict patterns they have been using: counting with a default, grouping with a list per key and indexing records by identifier. The setdefault, defaultdict and Counter helpers are compared and chosen deliberately. The patterns are applied to error logs and transaction categories on the export.",
+              "concepts": ["Counting pattern", "Grouping pattern", "Indexing pattern"],
+              "topics": ["Counting occurrences with get versus Counter", "Grouping records with defaultdict", "Indexing by id for instant access", "When a plain dict beats the helpers", "Composing patterns into pipelines"],
+              "terms": ["Counter", "defaultdict", "grouping", "inverted index"],
+              "example": "Demo: counting error codes per hour with Counter, then grouping rows by category with defaultdict and printing the top categories.",
+              "hands_on": "Produce three reports from the export, a frequency count, a grouped summary and an id index, each with the minimal dict pattern.",
+              "objective": "Learners will be able to apply counting, grouping and indexing hash-map patterns.",
+              "outcome": "Grouping and counting questions are answered with named, minimal patterns.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Graph Intuition with Adjacency Lists and BFS/DFS",
+              "hours": 1.5,
+              "description": "Learners model relationships, systems and their integrations, people and their referrals, as graphs in a plain dict of lists. They traverse breadth-first with a queue, watch depth-first recurse, and answer reachability questions. The lesson stays intuitive: shortest-hop paths and cycles, not formal graph theory, are the goal.",
+              "concepts": ["Adjacency representation", "Breadth-first traversal", "Reachability and cycles"],
+              "topics": ["Representing a graph as a dict of lists", "BFS with a deque and a visited set", "DFS as recursive stack exploration", "Finding a shortest hop path", "Detecting cycles in the small"],
+              "terms": ["node", "edge", "adjacency list", "visited set", "hop"],
+              "example": "Demo: an integration map of seven systems as a dict of lists, with BFS finding the shortest path from the CRM to billing in three hops.",
+              "hands_on": "Build a graph from the export's relationship data, answer three reachability questions with BFS, and record the DFS visit order.",
+              "objective": "Learners will be able to represent relationships as adjacency lists and traverse them with BFS and DFS.",
+              "outcome": "Connectivity questions about systems and records are answered with a traversal, not by hand.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

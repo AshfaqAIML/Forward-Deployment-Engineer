@@ -1,0 +1,876 @@
+{
+  "code": "N3",
+  "school": "N",
+  "title": "Production Operations: Monitoring, Observability and Debugging",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course covers what happens after deployment, which is where customers live. Learners instrument services with structured logs and RED metrics, build dashboards and alerts that matter, and add uptime checks and status pages. They then debug production-class failures methodically, from log triage through slow endpoints to database bottlenecks, and finish with incident practice: roles, communication, blameless postmortems, SLOs and runbooks.",
+  "studies": [
+    "Logs, metrics and traces as complementary signals",
+    "Structured logging, log levels and correlation identifiers",
+    "Rate, error and duration metrics with querying",
+    "Dashboards, alert design, uptime checks and status pages",
+    "Production debugging: reproduction, triage, profiling and database bottlenecks",
+    "Incident response, blameless postmortems, SLOs and runbooks"
+  ],
+  "why_fde": "FDEs are often the closest engineer to the customer when something breaks. The ability to observe, debug and communicate calmly is what customers remember; this course converts deployment into dependable operation.",
+  "prerequisites": "Learners should have completed M2 deployment and N1 testing, so they have running services to observe and the test habits to verify fixes.",
+  "technologies": [
+    "structlog",
+    "Prometheus",
+    "Grafana",
+    "Uptime Kuma",
+    "AWS CloudWatch",
+    "py-spy",
+    "EXPLAIN ANALYZE",
+    "Locust"
+  ],
+  "outcomes": [
+    "Learners can emit and query structured logs with sensible levels",
+    "Learners can instrument a service with RED metrics and label discipline",
+    "Learners can design dashboards and alert rules that avoid fatigue",
+    "Learners can set up synthetic uptime checks and a status page",
+    "Learners can triage production failures from logs and metrics",
+    "Learners can diagnose slow endpoints and database bottlenecks",
+    "Learners can run incidents, write postmortems and maintain runbooks"
+  ],
+  "assignments": [
+    "Observability Retrofit — instrument a deployed course project with structured logs, RED metrics and a Grafana dashboard",
+    "Alert Audit — review a noisy alert configuration and rewrite it to page only on actionable events",
+    "Debugging Gauntlet — diagnose and fix three seeded production failures under time pressure",
+    "Incident Commander — run a simulated incident and author its blameless postmortem"
+  ],
+  "final_assessment": "A live operations examination in which a deployed service is seeded with a failure. Learners must detect, diagnose, fix and document it, ending with a written postmortem and an updated runbook.",
+  "modules": [
+    {
+      "code": "N3-M01",
+      "title": "Logging, Metrics and Observability for Deployed Systems",
+      "hours": 10,
+      "description": "This module teaches systems to tell the truth about themselves. Learners distinguish logs, metrics and traces, emit structured logs at correct levels, and follow requests with correlation identifiers. They instrument services with rate, error and duration metrics, then build the outward face of operations: dashboards, alerts that matter, uptime checks, status pages and cloud monitoring.",
+      "purpose": "To give learners the instrumentation and visibility skills that make production behaviour measurable before anything breaks.",
+      "concepts_skills": [
+        "Logs, metrics and traces and when to use each",
+        "Structured logging and level discipline",
+        "Correlation identifiers and trace context",
+        "RED metrics: rate, errors, duration",
+        "Prometheus-style metric exposure and querying",
+        "Dashboard design with golden signals",
+        "Alert design and fatigue avoidance",
+        "Uptime checks, status pages and cloud monitoring"
+      ],
+      "why_important": "Undetectable failures are unfixable failures; observability is the precondition for every other operations practice.",
+      "prerequisites": "Learners should have completed M2 deployment and N1-M02 integration testing.",
+      "objectives": [
+        "Choose the right signal type for a given question",
+        "Emit structured, levelled, correlated logs from a service",
+        "Instrument an API with RED metrics",
+        "Query metrics to answer operational questions",
+        "Build a golden-signal dashboard with tuned alerts",
+        "Operate synthetic uptime checks and a status page"
+      ],
+      "activities": [
+        "Laboratory: retrofitting structured logging into a deployed service",
+        "Instrumentation studio: adding RED metrics and a Grafana dashboard",
+        "Alert tuning workshop on a deliberately noisy alert set",
+        "Uptime exercise: synthetic checks, a status page and a scheduled maintenance window"
+      ],
+      "competencies": [
+        "Can instrument any service they build with logs and metrics",
+        "Can query and visualise operational data",
+        "Can design alerting that pages on actionable events only",
+        "Can operate basic uptime monitoring and status communication"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Three Pillars: Logs, Metrics and Traces",
+          "hours": 3.0,
+          "description": "This chapter establishes the observability vocabulary. Learners distinguish what logs, metrics and traces each answer, then practise structured logging with correct levels and searchable fields. The chapter closes by threading correlation identifiers through a multi-component request so its story reads end to end.",
+          "understanding": "Learners will understand which signal answers which question, and how structured, correlated telemetry turns isolated events into a readable system narrative.",
+          "why_important": "Guessing at production behaviour is the default failure mode of unobservable systems.",
+          "terms": [
+            "observability",
+            "structured logging",
+            "log level",
+            "correlation ID",
+            "distributed trace"
+          ],
+          "examples": [
+            "The same incident told three ways: a log line, a metric spike and a trace waterfall",
+            "A JSON log record with request id, route, latency and outcome"
+          ],
+          "applications": [
+            "Instrumenting a customer API before handover",
+            "Making a legacy job's failures diagnosable"
+          ],
+          "exercises": [
+            "Convert unstructured prints into levelled structured logs",
+            "Add correlation identifiers across an API and a worker",
+            "Answer five operational questions using only logs, then only metrics"
+          ],
+          "prereq_concepts": "Web service structure from F2 and deployment from M2.",
+          "outcomes": [
+            "Select the appropriate signal type per question",
+            "Emit levelled structured logs",
+            "Correlate events across components",
+            "Read a trace to find the slow hop"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Comparing Logs, Metrics and Traces with Use Cases",
+              "description": "Each pillar answers a different question: logs tell you what happened, metrics tell you how much, traces tell you where time went. Learners walk one incident through all three signals and practise matching operational questions to signal types. Costs and retention complete the selection logic.",
+              "concepts": [
+                "signal selection",
+                "cost and retention",
+                "question-first instrumentation"
+              ],
+              "topics": [
+                "Logs: discrete events with context",
+                "Metrics: aggregated numbers over time",
+                "Traces: causality and timing across components",
+                "Retention, cardinality and cost trade-offs"
+              ],
+              "terms": [
+                "log",
+                "metric",
+                "trace",
+                "cardinality"
+              ],
+              "example": "Demo: one slow checkout shown as a log warning, a latency spike graph and a trace waterfall side by side.",
+              "hands_on": "Learners match fifteen operational questions to the cheapest signal that answers each.",
+              "objective": "Learners will be able to choose the right telemetry type for any operational question.",
+              "outcome": "Learners answers survive a challenge round defending cost and sufficiency.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Emitting Structured Logs at the Right Level",
+              "description": "Structured logs are data, not prose. Learners convert print statements into JSON records with stable fields, choose levels by the response they demand rather than by mood, and redact secrets from log content. A shared log schema is agreed for the course project and enforced from here onward.",
+              "concepts": [
+                "structured logging",
+                "level discipline",
+                "log schemas"
+              ],
+              "topics": [
+                "JSON log records and field conventions",
+                "Level semantics: what each level obliges the reader to do",
+                "Log redaction and the PII lessons of N2",
+                "Sampling and log volume control"
+              ],
+              "terms": [
+                "structured log",
+                "log level",
+                "redaction"
+              ],
+              "example": "Demo: the same failure logged unstructured versus structured, then found in one query instead of an hour of scrolling.",
+              "hands_on": "Learners retrofit structured logging into a deployed service using a shared field schema.",
+              "objective": "Learners will be able to emit structured, levelled, redacted logs from any service.",
+              "outcome": "Learners service logs are queryable and contain zero secrets by scan.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Following Requests with Correlation IDs and Trace Context",
+              "description": "A request crossing three components must remain one story. Learners generate correlation identifiers, propagate them through HTTP headers and queue messages, and read the resulting end-to-end trace. The lesson links identifier discipline to faster incident triage in module two.",
+              "concepts": [
+                "correlation identifiers",
+                "trace propagation",
+                "causal flow"
+              ],
+              "topics": [
+                "Generating and propagating request identifiers",
+                "Tracing across HTTP calls and background jobs",
+                "Reading a trace waterfall",
+                "Using correlation in triage"
+              ],
+              "terms": [
+                "correlation ID",
+                "trace context",
+                "span"
+              ],
+              "example": "Demo: one failing checkout traced through API, worker and database in a single correlated view.",
+              "hands_on": "Learners thread correlation identifiers through a two-component service and query the joined story.",
+              "objective": "Learners will be able to propagate trace context across service boundaries.",
+              "outcome": "Learners reconstruct one full request narrative from distributed logs.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Instrumenting Services with RED Metrics",
+          "hours": 3.0,
+          "description": "This chapter instruments an API with the RED method: request rate, error rate and duration. Learners expose counters, gauges and histograms in Prometheus format, compute the RED signals over live traffic, and query them to answer real operational questions. Metric naming and label discipline keep the series usable.",
+          "understanding": "Learners will understand how a handful of well-chosen metrics quantifies service health, and how labels enable slicing without cardinality explosions.",
+          "why_important": "RED metrics are the shared language of dashboards, alerts and every debugging session in module two.",
+          "terms": [
+            "counter",
+            "gauge",
+            "histogram",
+            "RED method",
+            "label"
+          ],
+          "examples": [
+            "A request counter with route and status labels sliced into an error-rate graph",
+            "A latency histogram rendered as p50, p95 and p99 lines"
+          ],
+          "applications": [
+            "Instrumenting a customer-facing API before launch",
+            "Adding latency visibility to a slow legacy endpoint"
+          ],
+          "exercises": [
+            "Expose RED metrics from a FastAPI service",
+            "Load-test and compute rate, error and duration views",
+            "Query metrics to answer five given operational questions"
+          ],
+          "prereq_concepts": "Signal selection from chapter 1 and FastAPI service structure.",
+          "outcomes": [
+            "Expose Prometheus-format metrics from a service",
+            "Compute RED signals under load",
+            "Slice metrics with disciplined labels",
+            "Answer operational questions with metric queries"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Exposing Application Metrics with the Prometheus Format",
+              "description": "Applications publish their own numbers on a metrics endpoint. Learners add counters, gauges and histograms to a FastAPI service, keep label cardinality bounded, and scrape the endpoint. The separation of exposition from collection keeps instrumentation simple and portable.",
+              "concepts": [
+                "metric exposition",
+                "metric types",
+                "label design"
+              ],
+              "topics": [
+                "Counters, gauges and histograms in practice",
+                "Naming conventions for metrics",
+                "Labels: useful slicing versus cardinality explosions",
+                "The exposition endpoint and scraping model"
+              ],
+              "terms": [
+                "counter",
+                "gauge",
+                "scrape"
+              ],
+              "example": "Demo: a service exposing request counts by route and status, scraped and browsed in the expression browser.",
+              "hands_on": "Learners instrument a sample API with a request counter, an in-flight gauge and a duration histogram.",
+              "objective": "Learners will be able to expose clean, labelled Prometheus metrics from a service.",
+              "outcome": "Learners metrics endpoint survives a cardinality review with no unbounded labels.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Computing Rate, Errors and Duration from Live Traffic",
+              "description": "RED turns raw series into health. Learners run a load test, then compute request rate, error ratio and latency percentiles from the instrumented series, watching a fault-injected run distort each. Percentile interpretation is drilled until p99 versus average becomes instinct.",
+              "concepts": [
+                "RED method",
+                "percentiles",
+                "error ratio"
+              ],
+              "topics": [
+                "Rate: requests per second over windows",
+                "Errors: ratios, not raw counts",
+                "Duration: p50, p95, p99 and why averages lie",
+                "Watching RED respond to injected faults"
+              ],
+              "terms": [
+                "error ratio",
+                "p99 latency",
+                "saturation"
+              ],
+              "example": "Demo: injecting a five percent failure rate and a 300-millisecond delay, then reading both off the RED panels instantly.",
+              "hands_on": "Learners run fault-injected load tests and annotate the RED changes they observe.",
+              "objective": "Learners will be able to derive and interpret RED signals from live metric series.",
+              "outcome": "Learners correctly diagnose three injected faults purely from RED panels.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Querying Metrics to Answer Operational Questions",
+              "description": "Metrics earn their keep by answering questions. Learners write aggregation queries for error ratios, latency budgets and traffic breakdowns, then answer a battery of operational questions posed in plain language. Query hygiene and window choice are treated as engineering skills with visible consequences.",
+              "concepts": [
+                "metric aggregation",
+                "query windows",
+                "label filtering"
+              ],
+              "topics": [
+                "Aggregating by service, route and status",
+                "Window choice and its distortions",
+                "Comparing current behaviour to a baseline week",
+                "From question to query to decision"
+              ],
+              "terms": [
+                "aggregation",
+                "query window",
+                "baseline"
+              ],
+              "example": "Demo: answering whether Friday's deploy increased p95 latency for paid users in a single query.",
+              "hands_on": "Learners translate ten plain-language questions into queries and present the answers.",
+              "objective": "Learners will be able to translate operational questions into metric queries.",
+              "outcome": "Learners answers match an answer key within stated tolerances.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Dashboards, Alerts, Uptime and Cloud Monitoring",
+          "hours": 4.0,
+          "description": "This chapter builds the outward face of operations. Learners design golden-signal dashboards, then tune alerts until every page is actionable and fatigue is gone. They add synthetic uptime checks and a public-facing status page, and finish with cloud monitoring services: where managed tools fit and what they cover that self-hosted stacks do not.",
+          "understanding": "Learners will understand that dashboards serve questions, alerts serve actions, and status pages serve trust; each has a distinct design discipline.",
+          "why_important": "An unobserved outage is discovered by customers, which is the most expensive discovery path there is.",
+          "terms": [
+            "golden signals",
+            "alert fatigue",
+            "synthetic check",
+            "status page",
+            "runbook link"
+          ],
+          "examples": [
+            "A four-panel service dashboard readable in ten seconds",
+            "An alert rewritten from a raw threshold into an error-budget burn rate"
+          ],
+          "applications": [
+            "Standing up monitoring for a customer pilot",
+            "Publishing honest status for a managed service"
+          ],
+          "exercises": [
+            "Build a golden-signal dashboard for the course project",
+            "Rewrite five noisy alerts into actionable ones",
+            "Configure synthetic checks and a status page",
+            "Replicate key monitors using cloud monitoring services"
+          ],
+          "prereq_concepts": "RED metrics from chapter 2 and cloud basics from M1.",
+          "outcomes": [
+            "Design question-driven dashboards",
+            "Write actionable, tuned alert rules",
+            "Operate synthetic uptime checks and a status page",
+            "Use cloud monitoring services for managed visibility"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Designing Golden-Signal Dashboards for a Service",
+              "description": "A dashboard is an argument about what matters. Learners build a four-panel service view around latency, traffic, errors and saturation, keeping it readable in ten seconds under pressure. Annotating deploys and incidents onto graphs makes correlation, not guesswork, the default.",
+              "concepts": [
+                "golden signals",
+                "dashboard hierarchy",
+                "deploy annotations"
+              ],
+              "topics": [
+                "The four golden signals and their panels",
+                "Service, resource and business-level dashboard layers",
+                "Ten-second readability under stress",
+                "Annotating deploys and incidents"
+              ],
+              "terms": [
+                "golden signals",
+                "dashboard layer",
+                "annotation"
+              ],
+              "example": "Demo: a service dashboard where a deploy marker sits exactly on a latency step-change.",
+              "hands_on": "Learners build a golden-signal dashboard for their instrumented course project.",
+              "objective": "Learners will be able to design service dashboards oriented to fast diagnosis.",
+              "outcome": "Learners dashboard answers a health question correctly within ten seconds.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Tuning Alerts to Avoid Fatigue and Flapping",
+              "description": "Every alert asks a human to act, so alerts must be worth the interruption. Learners diagnose flapping and fatigue in a noisy alert set, then rewrite rules with symptom-based conditions, burn rates and proper severities. Alert routing, deduplication and runbook linkage complete the design.",
+              "concepts": [
+                "actionable alerts",
+                "flapping",
+                "error budget burn rate"
+              ],
+              "topics": [
+                "Symptom-based versus cause-based alerting",
+                "Thresholds, durations and flapping",
+                "Burn-rate alerting for sustained regressions",
+                "Routing, deduplication and runbook links"
+              ],
+              "terms": [
+                "alert fatigue",
+                "flapping",
+                "burn rate"
+              ],
+              "example": "Demo: a CPU alert that fired nightly at 02:00 replaced by a burn-rate alert that has never paged falsely.",
+              "hands_on": "Learners tune a deliberately noisy alert set until only actionable pages remain.",
+              "objective": "Learners will be able to design alert rules that page only on actionable conditions.",
+              "outcome": "Learners alert set survives a week of replayed data with zero false pages.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Setting Up Synthetic Uptime Checks and a Status Page",
+              "description": "Synthetic checks probe the system the way users do, from outside. Learners configure HTTP and transaction checks from multiple regions, route failures into alerting, and publish a status page with honest incident updates. Maintenance windows and check frequency are tuned against false alarms.",
+              "concepts": [
+                "synthetic monitoring",
+                "status communication",
+                "maintenance windows"
+              ],
+              "topics": [
+                "HTTP, keyword and transaction check types",
+                "Check frequency, regions and false alarms",
+                "Status page tiers and update cadence",
+                "Communicating incidents to customers honestly"
+              ],
+              "terms": [
+                "synthetic check",
+                "status page",
+                "maintenance window"
+              ],
+              "example": "Demo: an uptime tool detecting a regional outage that internal metrics alone would have missed.",
+              "hands_on": "Learners stand up synthetic checks and a status page for the course service, including one scheduled window.",
+              "objective": "Learners will be able to operate synthetic uptime monitoring and status communication.",
+              "outcome": "Learners checks catch a planted outage and their status page shows the update trail.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Monitoring Deployed Workloads with Cloud Watch Tools",
+              "description": "Cloud platforms ship their own eyes. Learners survey AWS CloudWatch and its Azure and Google Cloud equivalents, mapping metrics, log groups, alarms and dashboards onto the concepts already learned. Where managed visibility ends and custom instrumentation begins is drawn as an explicit boundary.",
+              "concepts": [
+                "cloud-native monitoring",
+                "managed alarms",
+                "platform metrics"
+              ],
+              "topics": [
+                "A CloudWatch tour of metrics, logs and alarms",
+                "Equivalents across Azure and Google Cloud",
+                "Platform versus application metrics",
+                "Cost control in cloud monitoring"
+              ],
+              "terms": [
+                "CloudWatch",
+                "log group",
+                "cloud alarm"
+              ],
+              "example": "Demo: reproducing the course RED dashboard natively in CloudWatch with equivalent alarm rules.",
+              "hands_on": "Learners rebuild two monitors for their deployed project using cloud monitoring services.",
+              "objective": "Learners will be able to apply cloud monitoring services to deployed workloads.",
+              "outcome": "Learners cloud monitors fire correctly on an injected fault.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "N3-M02",
+      "title": "Production Debugging, Incidents and Reliability Practice",
+      "hours": 10,
+      "description": "This module handles the day something breaks. Learners triage failures from logs and metrics, reproduce production bugs outside production, and diagnose memory and CPU pressure with profilers. They chase slow endpoints and database bottlenecks, then close with the human systems: incident roles and communication, blameless postmortems, service level objectives and runbooks.",
+      "purpose": "To turn production failure from an emergency into a practised, calm and well-communicated procedure.",
+      "concepts_skills": [
+        "Log and metric triage under pressure",
+        "Reproducing failures in isolated environments",
+        "Memory and CPU profiling",
+        "Slow query diagnosis and index design",
+        "Incident command, escalation and communication",
+        "Blameless postmortem writing",
+        "SLOs, error budgets and runbook authoring"
+      ],
+      "why_important": "Customers forgive failures handled well and remember failures handled badly; this module trains the handling.",
+      "prerequisites": "Learners should have completed N3-M01, since debugging depends on the telemetry it installs.",
+      "objectives": [
+        "Localise failures from logs and metrics systematically",
+        "Reproduce and isolate production bugs safely",
+        "Diagnose memory leaks and CPU hotspots",
+        "Resolve slow endpoints through profiling",
+        "Diagnose and fix database bottlenecks",
+        "Run an incident with clear roles and communication",
+        "Write blameless postmortems with tracked actions",
+        "Define SLOs and maintain service runbooks"
+      ],
+      "activities": [
+        "Debugging gauntlet: three seeded failures diagnosed under time pressure",
+        "Profiling laboratory on a leaking sample service",
+        "Incident simulation with a rotating commander role",
+        "Postmortem writing workshop with peer review"
+      ],
+      "competencies": [
+        "Can triage a production failure methodically from telemetry",
+        "Can profile and resolve resource and latency problems",
+        "Can command and communicate during incidents",
+        "Can institutionalise learning through postmortems and runbooks"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Debugging Production Failures: Reproduction and Log Triage",
+          "hours": 4.0,
+          "description": "This chapter covers the first minutes of a failure. Learners triage from logs and metrics to localise the blast radius, reproduce the failing behaviour outside production safely, and diagnose resource pressure: memory leaks, CPU spikes and the container kills they cause. Every method ends in a verified fix, not a theory.",
+          "understanding": "Learners will understand a repeatable triage path from symptom to cause, and why reproduction turns guessing into testing.",
+          "why_important": "Under pressure, method beats brilliance; this chapter installs the method.",
+          "terms": [
+            "triage",
+            "minimal reproduction",
+            "memory leak",
+            "OOM kill",
+            "hot path"
+          ],
+          "examples": [
+            "A 500-error storm localised to one deploy's log signature in minutes",
+            "A leaking cache diagnosed from a sawtooth memory graph and fixed with a bound"
+          ],
+          "applications": [
+            "Diagnosing a customer-reported outage",
+            "Investigating a nightly job failure"
+          ],
+          "exercises": [
+            "Triage a failing service from its logs and dashboards",
+            "Build a minimal reproduction of a seeded bug",
+            "Profile and fix a leaking sample service",
+            "Diagnose a CPU regression from a flame graph"
+          ],
+          "prereq_concepts": "Structured logs and RED metrics from module one, plus pytest habits from N1.",
+          "outcomes": [
+            "Localise failures from telemetry",
+            "Build minimal reproductions",
+            "Diagnose memory and CPU pressure",
+            "Verify fixes before declaring resolution"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Triaging Logs to Localise a Production Failure",
+              "description": "Triage starts wide and narrows fast. Learners sweep a failing service's logs and RED panels to bound the failure in time, scope and blast radius, forming hypotheses ranked by cost to check. Correlation identifiers from module one turn scattered errors into one narrative.",
+              "concepts": [
+                "blast radius",
+                "hypothesis ranking",
+                "time-boxing"
+              ],
+              "topics": [
+                "Bounding failures in time, route and version",
+                "Reading error signatures and their frequencies",
+                "Ranking hypotheses by verification cost",
+                "Knowing when to stop and escalate"
+              ],
+              "terms": [
+                "blast radius",
+                "error signature",
+                "hypothesis"
+              ],
+              "example": "Demo: an error storm cut from everything-is-broken to one route, one version and five minutes.",
+              "hands_on": "Learners triage a seeded multi-symptom failure and defend their localisation.",
+              "objective": "Learners will be able to localise production failures systematically from telemetry.",
+              "outcome": "Learners triage notes name the failing component, version and time window.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reproducing a Production Bug Outside Production",
+              "description": "A bug reproduced is a bug half solved. Learners capture the failing conditions, then build minimal reproductions in staging using snapshots, seed data and replayed requests, protecting production while they work. The lesson closes on turning reproductions into the regression tests of N1.",
+              "concepts": [
+                "minimal reproduction",
+                "environment parity",
+                "safe data handling"
+              ],
+              "topics": [
+                "Extracting the failing request and its context",
+                "Parity gaps that block reproduction",
+                "Replaying traffic safely against snapshots",
+                "Promoting a reproduction into a regression test"
+              ],
+              "terms": [
+                "minimal reproduction",
+                "environment parity",
+                "request replay"
+              ],
+              "example": "Demo: one captured production request replayed in staging, failing identically and then regressing into a pytest case.",
+              "hands_on": "Learners reproduce a seeded production bug in staging and add its regression test.",
+              "objective": "Learners will be able to reproduce production failures safely outside production.",
+              "outcome": "Learners reproduction fails deterministically and is committed as a test.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Diagnosing Memory Leaks and CPU Spikes",
+              "description": "Resource pressure fails in patterns: sawtooth memory, out-of-memory kills and pegged cores. Learners read those patterns from monitoring, profile a leaking Python service with heap snapshots, and sample a CPU hog with py-spy to find the hot path. Fixes are verified against the very graphs that exposed the problem.",
+              "concepts": [
+                "memory profiling",
+                "CPU sampling",
+                "hot path"
+              ],
+              "topics": [
+                "Recognising leak and saturation patterns in graphs",
+                "Heap snapshot diffing for growing objects",
+                "Sampling profilers and flame graphs",
+                "Verifying fixes against telemetry"
+              ],
+              "terms": [
+                "memory leak",
+                "OOM kill",
+                "flame graph"
+              ],
+              "example": "Demo: a py-spy flame graph exposing a retry loop as the CPU hotspot in a throttled service.",
+              "hands_on": "Learners profile a leaking service and a CPU hog, fix both, and show flat graphs afterwards.",
+              "objective": "Learners will be able to diagnose memory and CPU problems with profilers.",
+              "outcome": "Learners fixed service runs a soak test with stable memory and CPU.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Debugging Concurrency and Background Job Failures",
+              "description": "The trickiest failures live between requests: race conditions, dead workers and swallowed exceptions. Learners trace background job chains, untangle a seeded race condition, and make silent failures loud through timeouts, retries and dead-letter queues. Failure handling is designed, not hoped for.",
+              "concepts": [
+                "race conditions",
+                "job observability",
+                "failure handling"
+              ],
+              "topics": [
+                "Tracing failures across job queues and workers",
+                "Spotting race conditions in shared state",
+                "Timeouts, retries and backoff discipline",
+                "Dead-letter queues and silent-failure elimination"
+              ],
+              "terms": [
+                "race condition",
+                "dead-letter queue",
+                "retry storm"
+              ],
+              "example": "Demo: a double-processing bug where two workers charge one order, exposed by idempotency keys.",
+              "hands_on": "Learners instrument a flaky job chain, fix a seeded race, and add a dead-letter path.",
+              "objective": "Learners will be able to debug and harden background job pipelines.",
+              "outcome": "Learners job chain survives a chaos run without silent losses.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Chasing Performance: Slow Endpoints and Database Bottlenecks",
+          "hours": 3.0,
+          "description": "This chapter pursues latency. Learners profile a slow endpoint step by step, from measurement through segment attribution to fix and verification. They then descend into the database: reading slow query logs, fixing N+1 access patterns, adding the indexes that matter, and reasoning about connection pools under load.",
+          "understanding": "Learners will understand latency as a measured budget with named contributors, and the database as the most common and most fixable contributor.",
+          "why_important": "Slow is the new down; customers experience latency as unreliability.",
+          "terms": [
+            "profiling",
+            "N+1 query",
+            "query plan",
+            "index",
+            "connection pool"
+          ],
+          "examples": [
+            "An endpoint cut from three seconds to two hundred milliseconds by fixing one N+1 pattern",
+            "A query plan flipping from sequential scan to index scan after a composite index"
+          ],
+          "applications": [
+            "Restoring a customer portal's responsiveness",
+            "Preparing a system for a traffic surge"
+          ],
+          "exercises": [
+            "Profile and fix a slow endpoint within a latency budget",
+            "Diagnose and repair N+1 queries",
+            "Design an index from a query plan and verify it"
+          ],
+          "prereq_concepts": "Triage and profiling from chapter 4 and SQL fundamentals from E1 and E2.",
+          "outcomes": [
+            "Profile endpoints against latency budgets",
+            "Diagnose N+1 and redundant queries",
+            "Design and verify indexes from query plans",
+            "Tune connection pooling under load"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Profiling a Slow Endpoint Step by Step",
+              "description": "Measurement precedes optimisation or it becomes superstition. Learners time an endpoint end to end, attribute duration to segments such as middleware, external calls and serialisation, and only then optimise the dominant cost. Each fix is verified against the budget.",
+              "concepts": [
+                "latency budgets",
+                "segment attribution",
+                "verify-after-fix"
+              ],
+              "topics": [
+                "Establishing the latency budget first",
+                "Timing middleware, handlers and external calls",
+                "Distinguishing compute, waits and serialisation",
+                "Re-measuring after every change"
+              ],
+              "terms": [
+                "latency budget",
+                "segment timing",
+                "dominant cost"
+              ],
+              "example": "Demo: a 2.8-second endpoint where 2.3 seconds is one serial external API call, fixed with caching.",
+              "hands_on": "Learners profile a slow endpoint, fix the dominant cost, and prove the improvement.",
+              "objective": "Learners will be able to profile endpoints and optimise measured dominant costs.",
+              "outcome": "Learners endpoint meets its stated latency budget after the fix.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Hunting Slow Queries and Missing Indexes",
+              "description": "The database is usually the suspect with the clearest evidence. Learners read slow query logs, run EXPLAIN ANALYZE, spot sequential scans and expensive joins, and add the composite indexes the plans demand. Before-and-after plans make the improvement visible and prevent cargo-cult indexing.",
+              "concepts": [
+                "query plans",
+                "sequential scans",
+                "composite indexes"
+              ],
+              "topics": [
+                "Enabling and reading slow query logs",
+                "EXPLAIN ANALYZE and plan reading basics",
+                "Choosing composite index column order",
+                "Index costs: writes, storage and over-indexing"
+              ],
+              "terms": [
+                "query plan",
+                "seq scan",
+                "composite index"
+              ],
+              "example": "Demo: a filter query dropping from nine seconds to forty milliseconds after a correctly ordered composite index.",
+              "hands_on": "Learners take three slow queries to fast using plan-driven index decisions.",
+              "objective": "Learners will be able to diagnose and fix slow queries with plan-driven indexing.",
+              "outcome": "Learners write-up shows before-and-after plans for all three queries.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Taming N+1 Queries and Connection Pool Exhaustion",
+              "description": "Two classic bottlenecks end the chapter. Learners detect N+1 access patterns in ORM code and collapse them into eager loads, then diagnose pool exhaustion under load and size pools deliberately with timeouts. Load tests confirm both fixes hold as concurrency rises.",
+              "concepts": [
+                "N+1 pattern",
+                "eager loading",
+                "pool sizing"
+              ],
+              "topics": [
+                "Detecting N+1 from query counts per request",
+                "Eager loading and joins done right",
+                "Connection pool dynamics and exhaustion symptoms",
+                "Timeouts and queueing behaviour under load"
+              ],
+              "terms": [
+                "N+1 query",
+                "eager loading",
+                "pool exhaustion"
+              ],
+              "example": "Demo: one page firing 201 queries reduced to two, visible live in the query log.",
+              "hands_on": "Learners fix a seeded N+1 list view and a pool-exhaustion scenario, then load-test both.",
+              "objective": "Learners will be able to resolve N+1 queries and connection pool bottlenecks.",
+              "outcome": "Learners fixes hold at ten times the original concurrency in a load test.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Incidents, Postmortems, SLOs and Runbooks",
+          "hours": 3.0,
+          "description": "The final chapter is about people and systems. Learners run a simulated incident with defined roles, escalation and customer communication, then convert its lessons into a blameless postmortem with tracked actions. Service level objectives and error budgets are defined, and runbooks are written so the next on-call engineer is never improvising alone.",
+          "understanding": "Learners will understand incident response as a role structure plus communication discipline, and reliability as an explicit contract maintained through SLOs and runbooks.",
+          "why_important": "How a team fails, learns and communicates defines customer trust more than uptime itself.",
+          "terms": [
+            "incident commander",
+            "escalation",
+            "blameless postmortem",
+            "SLO",
+            "error budget"
+          ],
+          "examples": [
+            "A timeline reconstruction of a simulated outage from chat logs and telemetry",
+            "A runbook page that turns a 03:00 panic into a fifteen-minute checklist"
+          ],
+          "applications": [
+            "Running on-call for a customer pilot",
+            "Setting reliability expectations with a customer"
+          ],
+          "exercises": [
+            "Run a simulated incident rotating the commander role",
+            "Write a blameless postmortem for the simulation",
+            "Define an SLO with error budget and alerting",
+            "Author a runbook for a common failure"
+          ],
+          "prereq_concepts": "Debugging skills from chapters 4 and 5 and alerting from module one.",
+          "outcomes": [
+            "Run incidents with clear roles and escalation",
+            "Communicate status to stakeholders under pressure",
+            "Write blameless postmortems with actions",
+            "Define SLOs and author runbooks"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Running an Incident: Roles, Escalation and Communication",
+              "description": "An incident is a structure, not a hero. Learners staff the commander, communications and subject-expert roles in a simulated outage, practise escalation criteria, and write status updates at fixed cadences. Guesswork in public channels and hero debugging are actively unlearned.",
+              "concepts": [
+                "incident command",
+                "role clarity",
+                "status cadence"
+              ],
+              "topics": [
+                "Incident commander, comms lead and subject experts",
+                "Escalation criteria and paths",
+                "Update cadence and tone for stakeholders",
+                "Separating investigation from customer-facing updates"
+              ],
+              "terms": [
+                "incident commander",
+                "escalation",
+                "status update"
+              ],
+              "example": "Demo: a simulated API outage run start to finish, with a clean timeline emerging from role discipline.",
+              "hands_on": "Learners run a seeded incident simulation with rotating commander roles and live updates.",
+              "objective": "Learners will be able to run an incident using defined roles and escalation rules.",
+              "outcome": "Each learner commands one incident segment with a coherent timeline and updates.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Writing a Blameless Postmortem That Prevents Recurrence",
+              "description": "The incident ends; the learning starts. Learners reconstruct the simulated outage into a timeline with contributing factors, write a blameless postmortem, and derive tracked actions with owners and dates. Blameless language is practised until systemic causes replace individual fault.",
+              "concepts": [
+                "blameless culture",
+                "contributing factors",
+                "tracked actions"
+              ],
+              "topics": [
+                "Timeline reconstruction from logs and chat",
+                "Contributing factors versus root cause theatre",
+                "Action items that are specific, owned and dated",
+                "Reviewing postmortems for learning quality"
+              ],
+              "terms": [
+                "postmortem",
+                "contributing factor",
+                "action item"
+              ],
+              "example": "Demo: a blameless rewrite of a finger-pointing paragraph into a systemic finding with an owned fix.",
+              "hands_on": "Learners author and peer-review postmortems for the incident simulation.",
+              "objective": "Learners will be able to write blameless postmortems with tracked preventive actions.",
+              "outcome": "Learners postmortem passes a review rubric for timeline, causes and actions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Defining SLOs and Authoring Service Runbooks",
+              "description": "Reliability becomes a contract through SLOs. Learners choose indicators, set availability and latency objectives, and wire alerts to error budget burn. Runbooks are authored for the course service's likely failures, so that response is a checklist rather than improvisation, and kept honest through rehearsal.",
+              "concepts": [
+                "service level objectives",
+                "error budgets",
+                "runbook authoring"
+              ],
+              "topics": [
+                "SLIs, SLOs and the error budget concept",
+                "Choosing indicators customers actually feel",
+                "Alerting on budget burn rather than raw thresholds",
+                "Runbook structure, ownership and rehearsal"
+              ],
+              "terms": [
+                "SLI",
+                "SLO",
+                "error budget",
+                "runbook"
+              ],
+              "example": "Demo: a 99.5 percent availability SLO whose monthly budget is spent by a single ninety-minute outage.",
+              "hands_on": "Learners define an SLO with burn-rate alerting and author two runbooks for the course service.",
+              "objective": "Learners will be able to define SLOs and author maintenance-ready runbooks.",
+              "outcome": "Learners runbook walks a peer through one seeded failure without help.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

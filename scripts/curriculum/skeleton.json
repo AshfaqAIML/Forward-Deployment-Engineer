@@ -1,0 +1,1304 @@
+{
+ "programme": {
+  "title": "Forward Deployed Engineer — Entry-Level to Job-Ready Programme",
+  "subtitle": "Master Curriculum Architecture and Source-of-Truth Syllabus",
+  "version": "1.0",
+  "total_hours": 1130,
+  "total_weeks": 48,
+  "weekly_hours": 24
+ },
+ "stages": [
+  {
+   "code": "S1",
+   "title": "Foundations of Computing and Software Engineering",
+   "weeks": 12,
+   "schools": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "hours": 270,
+   "description": "Absolute foundations: how computers, operating systems and the internet work; computational thinking; the Python programming language from zero; Linux systems and Git-based team development."
+  },
+  {
+   "code": "S2",
+   "title": "Core Software, Data and Web Engineering",
+   "weeks": 9,
+   "schools": [
+    "E",
+    "F",
+    "G"
+   ],
+   "hours": 220,
+   "description": "Relational databases, SQL and PostgreSQL; data processing and ETL; frontend, backend and full-stack web development; API engineering and enterprise system integration."
+  },
+  {
+   "code": "S3",
+   "title": "AI Application Engineering and Cloud Deployment",
+   "weeks": 17,
+   "schools": [
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "hours": 405,
+   "description": "Mathematics and statistics for ML; machine learning, deep learning and computer vision; generative AI and LLM engineering; embeddings, vector search and RAG; agents and workflow automation; cloud, Docker, CI/CD; testing, security, monitoring and production operations."
+  },
+  {
+   "code": "S4",
+   "title": "Customer-Facing Engineering, Capstone and Career",
+   "weeks": 10,
+   "schools": [
+    "O",
+    "P",
+    "Q",
+    "R"
+   ],
+   "hours": 235,
+   "description": "Customer discovery and requirements engineering; solution architecture and technical communication; industry-specific AI applications; end-to-end capstone delivery, portfolio and career preparation."
+  }
+ ],
+ "schools": [
+  {
+   "code": "A",
+   "stage": "S1",
+   "hours": 45,
+   "diagram_label": "FDE Orientation",
+   "title": "School A — Forward Deployed Engineering Orientation and Programme Foundations",
+   "courses": [
+    {
+     "code": "A1",
+     "order": 1,
+     "hours": 25,
+     "tag": "core",
+     "title": "The Forward Deployed Engineer: Role, Industry and Delivery Model",
+     "desc_hint": "what FDEs do, where they sit in AI companies, how they deliver value at customer sites, day-in-the-life",
+     "modules": [
+      {
+       "code": "A1-M01",
+       "hours": 9,
+       "title": "The Forward Deployed Engineer: Role, Origins and Delivery Model",
+       "hint": "FDE role definition and origins, day-in-the-life, deliverable types, FDE vs SWE/DS/consultant, when AI companies deploy FDEs, first exposure to programme outcomes"
+      },
+      {
+       "code": "A1-M02",
+       "hours": 9,
+       "title": "The AI Solutions Industry and Enterprise Adoption Landscape",
+       "hint": "industry map: model providers, platforms, SaaS, consultancies; enterprise AI adoption stages; buyer vs user personas; where value concentrates"
+      },
+      {
+       "code": "A1-M03",
+       "hours": 7,
+       "title": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+       "hint": "programme structure and stages, portfolio-first learning method, weekly study workflow, assessment model, building a personal learning plan"
+      }
+     ]
+    },
+    {
+     "code": "A2",
+     "order": 2,
+     "hours": 20,
+     "tag": "core",
+     "title": "Professional Working Practices for Customer-Facing Engineers",
+     "desc_hint": "communication, documentation habits, consulting mindset, remote teamwork, professional ethics",
+     "modules": [
+      {
+       "code": "A2-M01",
+       "hours": 11,
+       "title": "Engineering Communication and Documentation Fundamentals",
+       "hint": "emails, status updates, meeting notes, documentation habits, tone for customer-facing engineers, async collaboration"
+      },
+      {
+       "code": "A2-M02",
+       "hours": 9,
+       "title": "Consulting Mindset, Teamwork and Remote Collaboration",
+       "hint": "consulting behaviours, expectation management, delivery teams, collaboration tools, time management, feedback, professional ethics basics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "B",
+   "stage": "S1",
+   "hours": 75,
+   "diagram_label": "Computing Foundations",
+   "title": "School B — Computer Systems, Networks and Computational Thinking",
+   "courses": [
+    {
+     "code": "B1",
+     "order": 3,
+     "hours": 30,
+     "tag": "core",
+     "title": "How Computers, Operating Systems and the Internet Work",
+     "desc_hint": "hardware-to-web mental model needed to reason about real systems, performance and errors",
+     "modules": [
+      {
+       "code": "B1-M01",
+       "hours": 11,
+       "title": "Computer Architecture, Data Representation and Operating Systems",
+       "hint": "CPU, memory and storage at concept level, binary and hex, what an OS does, processes, virtualisation intuition"
+      },
+      {
+       "code": "B1-M02",
+       "hours": 11,
+       "title": "Networks, the Internet and the Web Platform",
+       "hint": "IP, DNS, HTTP request/response, client-server model, browsers, TLS intuition, latency and bandwidth, where APIs live"
+      },
+      {
+       "code": "B1-M03",
+       "hours": 8,
+       "title": "How Software Is Built, Packaged and Run",
+       "hint": "source code to running program, interpreters vs compilers, packages and dependencies, environments and runtimes, SaaS vs on-prem vs cloud"
+      }
+     ]
+    },
+    {
+     "code": "B2",
+     "order": 4,
+     "hours": 25,
+     "tag": "core",
+     "title": "Computational Thinking, Logic and Problem Solving",
+     "desc_hint": "decomposition, algorithms, pseudocode, precision and boundary thinking before any language syntax",
+     "modules": [
+      {
+       "code": "B2-M01",
+       "hours": 13,
+       "title": "Problem Decomposition, Algorithms and Abstraction",
+       "hint": "decomposition, pattern recognition, abstraction, algorithms as recipes, flowcharts and pseudocode, tracing execution by hand, modelling everyday problems"
+      },
+      {
+       "code": "B2-M02",
+       "hours": 12,
+       "title": "Logic, Precision and Structured Solution Design",
+       "hint": "boolean logic and truth tables, conditions, precise instructions, boundary and edge cases, iterating solutions, complexity intuition without maths"
+      }
+     ]
+    },
+    {
+     "code": "B3",
+     "order": 5,
+     "hours": 20,
+     "tag": "core",
+     "title": "Data Formats, Files and the Enterprise Software Ecosystem",
+     "desc_hint": "JSON, CSV, XML, YAML, text encoding, plus a map of enterprise software categories and licences",
+     "modules": [
+      {
+       "code": "B3-M01",
+       "hours": 11,
+       "title": "Files, Text Encoding and Structured Data Formats",
+       "hint": "text vs binary, UTF-8, filesystems and paths, CSV deep-dive, JSON deep-dive, XML and YAML awareness, schema idea, choosing formats"
+      },
+      {
+       "code": "B3-M02",
+       "hours": 9,
+       "title": "The Enterprise Software Ecosystem and Tool Landscape",
+       "hint": "enterprise software categories (CRM, ERP, BI), SaaS landscape, open source vs proprietary licences, where FDE solutions plug in, tool selection basics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "C",
+   "stage": "S1",
+   "hours": 105,
+   "diagram_label": "Python & Software Eng",
+   "title": "School C — Python Programming and Software Engineering",
+   "courses": [
+    {
+     "code": "C1",
+     "order": 6,
+     "hours": 55,
+     "tag": "core",
+     "title": "Python Programming from Beginner to Intermediate",
+     "desc_hint": "the programme core language: syntax, collections, control flow, functions, files, errors, environments, guided mini-projects",
+     "modules": [
+      {
+       "code": "C1-M01",
+       "hours": 11,
+       "title": "Python Environment, Syntax and First Programs",
+       "hint": "installing Python on Windows/Linux/macOS, VS Code setup, interpreter and terminal, running programs, syntax and indentation, comments, statements and expressions, reading error messages, troubleshooting first-program errors"
+      },
+      {
+       "code": "C1-M02",
+       "hours": 11,
+       "title": "Core Data Types and Collection Structures",
+       "hint": "ints, floats, strings, booleans, None, lists, tuples, dictionaries, sets, indexing and slicing, mutability, nesting, f-strings, choosing collection types"
+      },
+      {
+       "code": "C1-M03",
+       "hours": 11,
+       "title": "Control Flow, Functions and Program Organisation",
+       "hint": "if/elif/else, while and for loops, range, break/continue, functions, parameters and returns, scope, docstrings, organising programs into readable units"
+      },
+      {
+       "code": "C1-M04",
+       "hours": 11,
+       "title": "Files, Exceptions, Modules and the Python Ecosystem",
+       "hint": "reading and writing files, paths, try/except/finally, raising errors, imports, pip and virtual environments, PyPI, project layout, print-debugging and pdb basics"
+      },
+      {
+       "code": "C1-M05",
+       "hours": 11,
+       "title": "Practical Python Projects and Intermediate Patterns",
+       "hint": "comprehensions, iterators and generators intro, datetime, json and csv modules in practice, argparse CLI tools, logging basics, three guided mini-projects"
+      }
+     ]
+    },
+    {
+     "code": "C2",
+     "order": 7,
+     "hours": 25,
+     "tag": "core",
+     "title": "Software Engineering with Python: OOP, Design and Code Quality",
+     "desc_hint": "classes, design principles and patterns, type hints, linting, reviewable project structure",
+     "modules": [
+      {
+       "code": "C2-M01",
+       "hours": 10,
+       "title": "Object-Oriented Python: Classes, Objects and Composition",
+       "hint": "classes and instances, __init__, attributes and methods, dunder methods, inheritance vs composition, dataclasses, when OOP helps"
+      },
+      {
+       "code": "C2-M02",
+       "hours": 8,
+       "title": "Design Principles, Patterns and Refactoring",
+       "hint": "SOLID principles in plain Python, common patterns (factory, strategy, observer-lite), code smells, refactoring practice, design for change"
+      },
+      {
+       "code": "C2-M03",
+       "hours": 7,
+       "title": "Code Quality, Type Hints and Maintainable Projects",
+       "hint": "type hints and mypy thinking, linting and formatting tools, docstrings and API docs, project structure, packaging intro, code review etiquette"
+      }
+     ]
+    },
+    {
+     "code": "C3",
+     "order": 8,
+     "hours": 25,
+     "tag": "core",
+     "title": "Data Structures, Algorithms and Problem Solving in Python",
+     "desc_hint": "complexity, structures, search and sort, applied to realistic data wrangling tasks",
+     "modules": [
+      {
+       "code": "C3-M01",
+       "hours": 13,
+       "title": "Core Data Structures and Complexity Analysis",
+       "hint": "lists, stacks, queues, dicts, sets through a Python lens, Big-O intuition, trade-off analysis, choosing structures for FDE data tasks"
+      },
+      {
+       "code": "C3-M02",
+       "hours": 12,
+       "title": "Search, Sort and Practical Algorithm Patterns",
+       "hint": "linear and binary search, sorting intuition, recursion, hash patterns and two-pointer, simple graph intuition, complexity on realistic datasets"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "D",
+   "stage": "S1",
+   "hours": 45,
+   "diagram_label": "Linux & Git",
+   "title": "School D — Linux Systems, Git and the Developer Toolchain",
+   "courses": [
+    {
+     "code": "D1",
+     "order": 9,
+     "hours": 25,
+     "tag": "core",
+     "title": "Linux Systems and the Command Line for Engineers",
+     "desc_hint": "shell fluency, filesystem, permissions, processes, package management, scripting and automation",
+     "modules": [
+      {
+       "code": "D1-M01",
+       "hours": 8,
+       "title": "Linux Concepts, Shells and Essential Commands",
+       "hint": "why Linux is everywhere, distributions, shell vs GUI, filesystem hierarchy, navigation and file management commands, man pages, command syntax anatomy"
+      },
+      {
+       "code": "D1-M02",
+       "hours": 9,
+       "title": "Permissions, Processes, Packages and Environments",
+       "hint": "permissions with chmod and chown, users and groups, processes with ps and top, systemd idea, apt package manager, environment variables, SSH basics"
+      },
+      {
+       "code": "D1-M03",
+       "hours": 8,
+       "title": "Shell Scripting and Environment Automation",
+       "hint": "bash scripting: variables, conditionals, loops, functions, pipes, redirection, grep and find, practical automation scripts, cron scheduling, script safety"
+      }
+     ]
+    },
+    {
+     "code": "D2",
+     "order": 10,
+     "hours": 20,
+     "tag": "core",
+     "title": "Git, GitHub and Collaborative Development Workflows",
+     "desc_hint": "version control, branching, pull requests, code review, team simulation",
+     "modules": [
+      {
+       "code": "D2-M01",
+       "hours": 10,
+       "title": "Git Fundamentals: Repositories, Commits and History",
+       "hint": "why version control, init and clone, staging and commits, log and diff, .gitignore, remotes, push and pull, GitHub setup, writing good commits"
+      },
+      {
+       "code": "D2-M02",
+       "hours": 10,
+       "title": "Branching, Pull Requests and Team Workflows",
+       "hint": "branches, merging, conflicts, pull request workflow on GitHub, code review, issues and projects, release tags, teamwork simulation, recovering from mistakes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "E",
+   "stage": "S2",
+   "hours": 80,
+   "diagram_label": "Databases & Data Eng",
+   "title": "School E — Databases, SQL and Data Engineering",
+   "courses": [
+    {
+     "code": "E1",
+     "order": 11,
+     "hours": 30,
+     "tag": "core",
+     "title": "Relational Databases and SQL from First Principles",
+     "desc_hint": "modelling, SELECT, joins, constraints, transactions, indexes; first schema design",
+     "modules": [
+      {
+       "code": "E1-M01",
+       "hours": 7,
+       "title": "Relational Concepts and Database Design",
+       "hint": "what databases solve, tables, rows and keys, relational model, ER modelling, cardinality, normalisation intuition to 3NF, designing a first schema"
+      },
+      {
+       "code": "E1-M02",
+       "hours": 8,
+       "title": "SQL Querying Fundamentals: SELECT, Filtering and Aggregation",
+       "hint": "SELECT, WHERE, ORDER BY, LIMIT, operators, aggregate functions, GROUP BY and HAVING, NULL handling, realistic tables"
+      },
+      {
+       "code": "E1-M03",
+       "hours": 8,
+       "title": "Joins, Subqueries, CTEs and Multi-Table Questions",
+       "hint": "inner/left/right/full joins, subqueries, CTEs, set operations, window function basics, answering multi-table business questions"
+      },
+      {
+       "code": "E1-M04",
+       "hours": 7,
+       "title": "Data Definition, Integrity, Transactions and Indexes",
+       "hint": "CREATE, ALTER, DROP, constraints, what indexes are and why, transactions and ACID, views, users and privileges basics, seed data"
+      }
+     ]
+    },
+    {
+     "code": "E2",
+     "order": 12,
+     "hours": 25,
+     "tag": "core",
+     "title": "PostgreSQL Engineering and Applied Data Modelling",
+     "desc_hint": "production Postgres, JSONB, schema engineering, query performance, connecting Python",
+     "modules": [
+      {
+       "code": "E2-M01",
+       "hours": 8,
+       "title": "PostgreSQL Setup, Tooling and SQL Dialect Features",
+       "hint": "installing server and psql, PostgreSQL types including JSONB and arrays, full-text search intro, pgAdmin, roles, backup and restore basics"
+      },
+      {
+       "code": "E2-M02",
+       "hours": 8,
+       "title": "Data Modelling, Normalisation and Schema Engineering",
+       "hint": "normalisation practice, ERD to schema workflow, key and constraint choices, modelling messy real-world domains, migration discipline"
+      },
+      {
+       "code": "E2-M03",
+       "hours": 9,
+       "title": "Performance, Python Connectivity and JSONB Patterns",
+       "hint": "EXPLAIN and query plans, index tuning basics, psycopg and SQLAlchemy access from Python, parameterised queries, JSONB patterns for AI app data"
+      }
+     ]
+    },
+    {
+     "code": "E3",
+     "order": 13,
+     "hours": 25,
+     "tag": "core",
+     "title": "Data Processing and Engineering with Python",
+     "desc_hint": "pandas workflows, cleaning, ETL pipelines and data integration",
+     "modules": [
+      {
+       "code": "E3-M01",
+       "hours": 13,
+       "title": "Data Processing with pandas: Clean, Transform, Summarise",
+       "hint": "why pandas, Series and DataFrame, loading csv/json/excel, selection and filtering, cleaning missing data and duplicates, groupby and merge, export, telling a data story"
+      },
+      {
+       "code": "E3-M02",
+       "hours": 12,
+       "title": "ETL Pipelines and Data Integration Fundamentals",
+       "hint": "extract-transform-load concepts, pulling from APIs, files and databases, validation, incremental loads, orchestration awareness (cron to Airflow), pipeline project with logging and errors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F",
+   "stage": "S2",
+   "hours": 95,
+   "diagram_label": "Web & Full-Stack",
+   "title": "School F — Web Development: Frontend, Backend and Full-Stack Engineering",
+   "courses": [
+    {
+     "code": "F1",
+     "order": 14,
+     "hours": 35,
+     "tag": "core",
+     "title": "Frontend Engineering: HTML, CSS, JavaScript and Modern Interfaces",
+     "desc_hint": "build usable responsive web interfaces, browser JavaScript, DOM and fetch, React foundations",
+     "modules": [
+      {
+       "code": "F1-M01",
+       "hours": 6,
+       "title": "HTML: Structure, Semantics and Forms",
+       "hint": "how web pages work, HTML anatomy, semantic elements, text, lists, links, images, forms and inputs, tables, accessibility basics, dev tools"
+      },
+      {
+       "code": "F1-M02",
+       "hours": 8,
+       "title": "CSS: Styling, Layout and Responsive Design",
+       "hint": "selectors, box model, colour and typography, flexbox and grid layout, responsive breakpoints, simple design polish"
+      },
+      {
+       "code": "F1-M03",
+       "hours": 8,
+       "title": "JavaScript Fundamentals in the Browser",
+       "hint": "variables and types, functions, control flow, arrays and objects, DOM selection, events, forms with JS, console debugging"
+      },
+      {
+       "code": "F1-M04",
+       "hours": 7,
+       "title": "DOM, Events, Fetch and Interactive Data UIs",
+       "hint": "fetch and async/await, promises, JSON to UI, error and loading states, small projects consuming public APIs"
+      },
+      {
+       "code": "F1-M05",
+       "hours": 6,
+       "title": "React Foundations for AI Product Interfaces",
+       "hint": "why frameworks, component thinking, props and state, useState and useEffect, lists and conditional rendering, building a chat-style UI"
+      }
+     ]
+    },
+    {
+     "code": "F2",
+     "order": 15,
+     "hours": 30,
+     "tag": "core",
+     "title": "Backend Engineering with Python and FastAPI",
+     "desc_hint": "HTTP servers, REST APIs with persistence, authentication, production concerns",
+     "modules": [
+      {
+       "code": "F2-M01",
+       "hours": 9,
+       "title": "HTTP, Web Servers and Python Web Frameworks",
+       "hint": "clients and servers, HTTP verbs, statuses and headers in depth, request lifecycle, ASGI idea, Flask vs FastAPI positioning, first routes, project structure"
+      },
+      {
+       "code": "F2-M02",
+       "hours": 12,
+       "title": "Building REST APIs with FastAPI and Persistence",
+       "hint": "FastAPI routing, Pydantic models and validation, CRUD endpoints, persistence with PostgreSQL, relationships, error handling, automatic docs"
+      },
+      {
+       "code": "F2-M03",
+       "hours": 9,
+       "title": "Authentication, Configuration and Production-Ready Services",
+       "hint": "sessions vs JWT, password hashing, login flows, protected routes, CORS, environment configuration, secrets, logging, deployment preparation"
+      }
+     ]
+    },
+    {
+     "code": "F3",
+     "order": 16,
+     "hours": 30,
+     "tag": "core",
+     "title": "Full-Stack Application Development",
+     "desc_hint": "integrated reference application built to a mock client brief with handover",
+     "modules": [
+      {
+       "code": "F3-M01",
+       "hours": 8,
+       "title": "Full-Stack Architecture and the Reference Application Brief",
+       "hint": "client scenario briefing, architecture decisions, monorepo setup, schema design, API contract first, wireframes"
+      },
+      {
+       "code": "F3-M02",
+       "hours": 13,
+       "title": "Iterative Feature Development and API Integration",
+       "hint": "iterative build: CRUD screens, search and filter, file upload, dashboard, notifications, state patterns, UX feedback loops"
+      },
+      {
+       "code": "F3-M03",
+       "hours": 9,
+       "title": "Polish, Documentation and Client Handover",
+       "hint": "edge cases, error and empty states, README and runbook, demo to mock client, handover package, retrospective"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "G",
+   "stage": "S2",
+   "hours": 45,
+   "diagram_label": "APIs & Integration",
+   "title": "School G — API Engineering and Enterprise System Integration",
+   "courses": [
+    {
+     "code": "G1",
+     "order": 17,
+     "hours": 25,
+     "tag": "core",
+     "title": "API Engineering: Design, Documentation and Consumption",
+     "desc_hint": "API-as-contract thinking, OpenAPI, security, versioning, resilient API clients",
+     "modules": [
+      {
+       "code": "G1-M01",
+       "hours": 8,
+       "title": "API Concepts and Design-First REST Development",
+       "hint": "APIs as contracts, REST principles, resources, URIs, verbs, status codes, design-first with OpenAPI, versioning, pagination, error design"
+      },
+      {
+       "code": "G1-M02",
+       "hours": 9,
+       "title": "Documenting, Securing and Versioning Production APIs",
+       "hint": "OpenAPI and Swagger docs, API keys, OAuth2 intuition, JWT, rate limits, idempotency, testing APIs, mock servers"
+      },
+      {
+       "code": "G1-M03",
+       "hours": 8,
+       "title": "Consuming Third-Party APIs Reliably from Python",
+       "hint": "requests and httpx, auth flows, pagination, retries with backoff, timeouts, caching, secrets, building a resilient client wrapper"
+      }
+     ]
+    },
+    {
+     "code": "G2",
+     "order": 18,
+     "hours": 20,
+     "tag": "core",
+     "title": "Enterprise System Integration and Middleware Patterns",
+     "desc_hint": "integration styles, queues and events, webhooks, CRM/ERP realities, sync project",
+     "modules": [
+      {
+       "code": "G2-M01",
+       "hours": 10,
+       "title": "Integration Styles, Messaging and Middleware Patterns",
+       "hint": "integration styles: file transfer, shared database, API, messaging; queues and pub-sub, events, ETL vs streaming, iPaaS category, choosing patterns"
+      },
+      {
+       "code": "G2-M02",
+       "hours": 10,
+       "title": "Integrating Enterprise Systems: CRM, ERP and Legacy Interfaces",
+       "hint": "enterprise systems tour (CRM, ERP, HR, ticketing), auth patterns, building and receiving webhooks, SOAP and legacy awareness, SFTP and CSV batch, building a sync integration project"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "H",
+   "stage": "S3",
+   "hours": 60,
+   "diagram_label": "Maths & ML",
+   "title": "School H — Mathematics, Statistics and Machine Learning Foundations",
+   "courses": [
+    {
+     "code": "H1",
+     "order": 19,
+     "hours": 30,
+     "tag": "core",
+     "title": "Mathematics and Statistics for Machine Learning",
+     "desc_hint": "just-enough algebra, linear algebra, probability and statistics with engineering framing",
+     "modules": [
+      {
+       "code": "H1-M01",
+       "hours": 7,
+       "title": "Algebra, Functions and Mathematical Thinking",
+       "hint": "why maths for ML, numbers, functions and graphs, linear equations, exponentials and logs intuition, reading mathematical notation"
+      },
+      {
+       "code": "H1-M02",
+       "hours": 8,
+       "title": "Linear Algebra Essentials: Vectors and Matrices",
+       "hint": "vectors, dot products, matrices, matrix multiply intuition, geometry of data, distance and norms, thinking in dimensions, NumPy bridge"
+      },
+      {
+       "code": "H1-M03",
+       "hours": 7,
+       "title": "Probability, Randomness and Distributions",
+       "hint": "probability intuition, random variables, normal and binomial distributions, expectation, conditional probability and Bayes, sampling, simulation"
+      },
+      {
+       "code": "H1-M04",
+       "hours": 8,
+       "title": "Statistics, Sampling and Exploratory Data Analysis",
+       "hint": "descriptive statistics, correlation vs causation, hypothesis testing intuition, confidence intervals, EDA workflow, misleading statistics, communicating numbers"
+      }
+     ]
+    },
+    {
+     "code": "H2",
+     "order": 20,
+     "hours": 30,
+     "tag": "core",
+     "title": "Machine Learning Foundations with scikit-learn",
+     "desc_hint": "ML workflow, regression, classification, evaluation, tuning, failure modes",
+     "modules": [
+      {
+       "code": "H2-M01",
+       "hours": 9,
+       "title": "Machine Learning Concepts and the scikit-learn Workflow",
+       "hint": "what ML is and is not, supervised and unsupervised, features and labels, train/test discipline, fit, predict, transform API, first models"
+      },
+      {
+       "code": "H2-M02",
+       "hours": 11,
+       "title": "Supervised Learning: Regression and Classification",
+       "hint": "linear and logistic regression, trees and random forests intuition, kNN, encoding categorical features, pipelines, when classical beats deep"
+      },
+      {
+       "code": "H2-M03",
+       "hours": 10,
+       "title": "Model Evaluation, Tuning and Failure Modes",
+       "hint": "overfitting and underfitting, cross-validation, metrics (accuracy, precision, recall, F1, ROC-AUC, MAE, RMSE), tuning, data leakage, baseline-first thinking, k-means clustering intro, model cards"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "I",
+   "stage": "S3",
+   "hours": 55,
+   "diagram_label": "Deep Learning & CV",
+   "title": "School I — Deep Learning and Computer Vision",
+   "courses": [
+    {
+     "code": "I1",
+     "order": 21,
+     "hours": 30,
+     "tag": "core",
+     "title": "Deep Learning Foundations with PyTorch",
+     "desc_hint": "neural networks, training, debugging, transfer learning; when DL vs classical ML",
+     "modules": [
+      {
+       "code": "I1-M01",
+       "hours": 9,
+       "title": "Neural Network Concepts and the PyTorch Toolchain",
+       "hint": "why deep learning, neurons as functions, layers and activations intuition, backpropagation concept without heavy maths, tensors, PyTorch setup, first network"
+      },
+      {
+       "code": "I1-M02",
+       "hours": 12,
+       "title": "Training Loops, Data Pipelines and Debugging Runs",
+       "hint": "datasets and dataloaders, training loop anatomy, loss and optimisers, GPU and Colab, overfitting diagnostics, checkpoints, debugging training runs"
+      },
+      {
+       "code": "I1-M03",
+       "hours": 9,
+       "title": "Architectures, Transfer Learning and Serving Models",
+       "hint": "MLP vs CNN vs transformer overview, transfer learning practice, saving, loading and serving simply, when DL vs classical, cost awareness"
+      }
+     ]
+    },
+    {
+     "code": "I2",
+     "order": 22,
+     "hours": 25,
+     "tag": "specialisation",
+     "title": "Computer Vision and Applied Deep Learning",
+     "desc_hint": "specialisation: image pipelines, CNNs, OCR, multimodal patterns, vision demo build",
+     "modules": [
+      {
+       "code": "I2-M01",
+       "hours": 13,
+       "title": "Image Processing and Convolutional Networks",
+       "hint": "images as tensors, preprocessing and augmentation, convolution intuition, CNN architecture tour, training an image classifier, error analysis"
+      },
+      {
+       "code": "I2-M02",
+       "hours": 12,
+       "title": "Applied Vision Systems: Detection, OCR and Multimodal Patterns",
+       "hint": "transfer learning in depth, detection and segmentation awareness, OCR, vision plus LLM multimodal patterns, building a vision demo API, ethics and privacy in vision"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "J",
+   "stage": "S3",
+   "hours": 50,
+   "diagram_label": "GenAI & LLMs",
+   "title": "School J — Generative AI and Large Language Model Engineering",
+   "courses": [
+    {
+     "code": "J1",
+     "order": 23,
+     "hours": 25,
+     "tag": "core",
+     "title": "Generative AI Foundations and the LLM Technology Stack",
+     "desc_hint": "how generative models work conceptually, model landscape, calling and operating LLM APIs",
+     "modules": [
+      {
+       "code": "J1-M01",
+       "hours": 13,
+       "title": "Generative AI Concepts, Transformers and the Model Landscape",
+       "hint": "generative vs discriminative, tokens and embeddings intuition, transformer attention intuition, model families and sizes, multimodal, open vs closed models, choosing models for tasks"
+      },
+      {
+       "code": "J1-M02",
+       "hours": 12,
+       "title": "Working with LLM APIs: Configuration, Streaming and Cost Control",
+       "hint": "calling LLM APIs: messages and roles, parameters like temperature, streaming, cost and latency maths, context windows, caching, local models with Ollama, provider abstraction"
+      }
+     ]
+    },
+    {
+     "code": "J2",
+     "order": 24,
+     "hours": 25,
+     "tag": "core",
+     "title": "Prompt Engineering, Structured Outputs and LLM Application Patterns",
+     "desc_hint": "prompting craft, reliable structured outputs, production LLM patterns",
+     "modules": [
+      {
+       "code": "J2-M01",
+       "hours": 8,
+       "title": "Prompt Engineering Principles and Iteration",
+       "hint": "prompt anatomy, zero-shot and few-shot, chain-of-thought, roles and system prompts, delimiters, iterative prompt design, prompt versioning, prompt injection awareness"
+      },
+      {
+       "code": "J2-M02",
+       "hours": 8,
+       "title": "Structured Outputs, Parsing and Response Reliability",
+       "hint": "JSON mode and schemas, Pydantic validation, parsing failures and retry strategies, constrained generation, bridge to function calling in School L"
+      },
+      {
+       "code": "J2-M03",
+       "hours": 9,
+       "title": "LLM Application Patterns and Production Prompting",
+       "hint": "patterns: summarisation, extraction, classification, translation, chat with history, combining prompts with code, guardrails, evaluating prompt quality, case studies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "K",
+   "stage": "S3",
+   "hours": 55,
+   "diagram_label": "Embeddings & RAG",
+   "title": "School K — Embeddings, Vector Databases and Retrieval-Augmented Generation",
+   "courses": [
+    {
+     "code": "K1",
+     "order": 25,
+     "hours": 25,
+     "tag": "core",
+     "title": "Embeddings, Semantic Search and Vector Databases",
+     "desc_hint": "vector representations, similarity, pgvector and Chroma, hybrid search",
+     "modules": [
+      {
+       "code": "K1-M01",
+       "hours": 12,
+       "title": "Embedding Models and the Geometry of Meaning",
+       "hint": "what embeddings are, embedding models, cosine similarity, word, sentence and document embeddings, dimensionality intuition, visualising embedding space, choosing models"
+      },
+      {
+       "code": "K1-M02",
+       "hours": 13,
+       "title": "Vector Databases and Semantic Search Systems",
+       "hint": "vector database concepts, pgvector, Chroma and FAISS, ANN indexes, metadata filtering, hybrid keyword plus semantic search, building semantic search over a real corpus"
+      }
+     ]
+    },
+    {
+     "code": "K2",
+     "order": 26,
+     "hours": 30,
+     "tag": "core",
+     "title": "Retrieval-Augmented Generation: Building Grounded AI Systems",
+     "desc_hint": "end-to-end RAG pipeline, evaluation, hardening, enterprise concerns",
+     "modules": [
+      {
+       "code": "K2-M01",
+       "hours": 16,
+       "title": "The RAG Pipeline: Ingestion, Chunking and Retrieval",
+       "hint": "RAG end to end: ingestion, chunking, embedding, indexing, retrieval, reranking, generation, citations; chunking strategies; query understanding; architecture diagrams"
+      },
+      {
+       "code": "K2-M02",
+       "hours": 14,
+       "title": "RAG Evaluation, Failure Modes and Production Hardening",
+       "hint": "RAG failure modes, faithfulness and relevance metrics, golden datasets, iterative improvement, hallucination control, advanced patterns awareness (parent-document, HyDE, GraphRAG), enterprise concerns: permissions and freshness"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "L",
+   "stage": "S3",
+   "hours": 50,
+   "diagram_label": "AI Agents",
+   "title": "School L — AI Agents, Tool Use and Workflow Automation",
+   "courses": [
+    {
+     "code": "L1",
+     "order": 27,
+     "hours": 25,
+     "tag": "core",
+     "title": "AI Agents, Function Calling and Tool-Using Systems",
+     "desc_hint": "agent loops, tool definitions, reliability, guardrails, when not to use agents",
+     "modules": [
+      {
+       "code": "L1-M01",
+       "hours": 13,
+       "title": "Agent Concepts, Tool Definitions and Function Calling",
+       "hint": "agent definition, LLM as controller, tool schemas and function calling, agent loop, ReAct pattern, building a first tool-using agent, MCP awareness"
+      },
+      {
+       "code": "L1-M02",
+       "hours": 12,
+       "title": "Building Reliable Agents: Planning, Memory and Guardrails",
+       "hint": "planning patterns, memory types, error recovery, sandboxing code execution, human-in-the-loop approvals, guardrails, observability for agents, when NOT to use agents"
+      }
+     ]
+    },
+    {
+     "code": "L2",
+     "order": 28,
+     "hours": 25,
+     "tag": "core",
+     "title": "Agentic Workflows, Multi-Agent Orchestration and Automation",
+     "desc_hint": "stateful graphs, multi-agent patterns, enterprise automation",
+     "modules": [
+      {
+       "code": "L2-M01",
+       "hours": 12,
+       "title": "Workflow Orchestration and Stateful Agent Graphs",
+       "hint": "workflow vs agent, orchestration with graphs and state machines, LangGraph-style frameworks, checkpoints and resume, streaming progress, building a multi-step workflow"
+      },
+      {
+       "code": "L2-M02",
+       "hours": 13,
+       "title": "Multi-Agent Patterns and Enterprise Automation",
+       "hint": "multi-agent patterns: router, team, hierarchical; communication between agents, evaluating agent systems, monitoring and cost, enterprise automation case studies, safety and compliance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "M",
+   "stage": "S3",
+   "hours": 70,
+   "diagram_label": "Cloud & Docker",
+   "title": "School M — Cloud Computing, Docker and Deployment Engineering",
+   "courses": [
+    {
+     "code": "M1",
+     "order": 29,
+     "hours": 25,
+     "tag": "core",
+     "title": "Cloud Computing Foundations and Architecture",
+     "desc_hint": "AWS-first, vendor-neutral cloud literacy: services, IAM, costs, managed AI",
+     "modules": [
+      {
+       "code": "M1-M01",
+       "hours": 8,
+       "title": "Cloud Models, AWS Global Infrastructure and IAM Foundations",
+       "hint": "IaaS, PaaS, SaaS; regions and availability zones; console and CLI; IAM users, roles and policies; free tier discipline; shared responsibility model"
+      },
+      {
+       "code": "M1-M02",
+       "hours": 9,
+       "title": "Core Cloud Services: Compute, Storage and Networking",
+       "hint": "EC2, containers and Lambda compute trade-offs; S3 storage; VPC and security groups basics; managed databases with RDS; serverless vs VMs; wiring app components together"
+      },
+      {
+       "code": "M1-M03",
+       "hours": 8,
+       "title": "Cloud Economics, Managed AI Services and Vendor Strategy",
+       "hint": "pricing maths, budgets and alerts, cost tags, right-sizing, managed AI services such as Bedrock, vendor lock-in and multi-cloud awareness, architecture cost review"
+      }
+     ]
+    },
+    {
+     "code": "M2",
+     "order": 30,
+     "hours": 25,
+     "tag": "core",
+     "title": "Docker Containerisation and Cloud Deployment",
+     "desc_hint": "images, compose, registries, deploying with TLS, troubleshooting deployments",
+     "modules": [
+      {
+       "code": "M2-M01",
+       "hours": 12,
+       "title": "Docker Fundamentals: Images, Containers and Dockerfiles",
+       "hint": "why containers, images vs containers, Dockerfile anatomy, building and tagging, volumes, networks, docker run, exec and inspect, common pitfalls, container vs VM"
+      },
+      {
+       "code": "M2-M02",
+       "hours": 13,
+       "title": "Compose, Registries and Deploying Containerised Applications",
+       "hint": "compose for multi-service apps, environment and config, registries (Docker Hub, ECR), deploying to a cloud VM with reverse proxy and TLS, serverless containers, health checks, troubleshooting deployments"
+      }
+     ]
+    },
+    {
+     "code": "M3",
+     "order": 31,
+     "hours": 20,
+     "tag": "core",
+     "title": "CI/CD Pipelines and MLOps Foundations",
+     "desc_hint": "GitHub Actions pipelines, testing gates, experiment tracking, model serving",
+     "modules": [
+      {
+       "code": "M3-M01",
+       "hours": 10,
+       "title": "Continuous Integration and Delivery with GitHub Actions",
+       "hint": "CI/CD concepts, GitHub Actions: workflows, triggers, jobs; testing gates, building images, environments and secrets, deploy on merge, branching strategy ties"
+      },
+      {
+       "code": "M3-M02",
+       "hours": 10,
+       "title": "MLOps Foundations: Versioning, Tracking and Model Deployment",
+       "hint": "ML vs software lifecycle, experiment tracking with MLflow, data and model versioning, model serving patterns, drift basics, full pipeline example, handoff to monitoring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "N",
+   "stage": "S3",
+   "hours": 65,
+   "diagram_label": "Testing & Ops",
+   "title": "School N — Testing, Security and Production Operations",
+   "courses": [
+    {
+     "code": "N1",
+     "order": 32,
+     "hours": 25,
+     "tag": "core",
+     "title": "Software Testing, Quality Assurance and AI System Evaluation",
+     "desc_hint": "pytest, API and e2e tests, golden sets, LLM judges, red-teaming",
+     "modules": [
+      {
+       "code": "N1-M01",
+       "hours": 8,
+       "title": "Testing Concepts and pytest Fundamentals",
+       "hint": "why testing, test pyramid, pytest: assertions, fixtures, parametrize; unit tests for pure code, TDD taste, coverage trade-offs, testing data pipelines"
+      },
+      {
+       "code": "N1-M02",
+       "hours": 8,
+       "title": "API, Integration and End-to-End Test Automation",
+       "hint": "API testing with TestClient and requests, contracts, integration tests with a database, smoke and e2e with Playwright taste, CI integration, test data management"
+      },
+      {
+       "code": "N1-M03",
+       "hours": 9,
+       "title": "Evaluating AI Systems: Golden Sets, Judges and Red-Teaming",
+       "hint": "evaluating AI: exact, semantic and LLM-judge metrics, golden sets, regression suites for prompts, RAG metrics recap, red-teaming, human review workflows, eval-driven development"
+      }
+     ]
+    },
+    {
+     "code": "N2",
+     "order": 33,
+     "hours": 20,
+     "tag": "core",
+     "title": "Application Security, Privacy and Responsible AI",
+     "desc_hint": "OWASP for APIs, secrets, PII, GDPR and DPDP awareness, guardrails, ethics",
+     "modules": [
+      {
+       "code": "N2-M01",
+       "hours": 10,
+       "title": "Application Security Fundamentals and OWASP Risks",
+       "hint": "threat mindset, OWASP top risks for APIs and apps: injection, broken auth, broken access control; secrets management, dependency scanning, secure defaults, prompt injection defence"
+      },
+      {
+       "code": "N2-M02",
+       "hours": 10,
+       "title": "Privacy, Compliance and Responsible AI Practice",
+       "hint": "privacy principles, PII identification and masking, GDPR and India DPDP awareness, data residency, AI ethics: bias, fairness, transparency; guardrails, documentation, incident response basics"
+      }
+     ]
+    },
+    {
+     "code": "N3",
+     "order": 34,
+     "hours": 20,
+     "tag": "core",
+     "title": "Production Operations: Monitoring, Observability and Debugging",
+     "desc_hint": "logs, metrics, dashboards, alerts, incident response, runbooks",
+     "modules": [
+      {
+       "code": "N3-M01",
+       "hours": 10,
+       "title": "Logging, Metrics and Observability for Deployed Systems",
+       "hint": "logs vs metrics vs traces, structured logging, log levels, application metrics: rate, errors, duration; dashboards, alerts that matter, uptime and status, cloud monitoring"
+      },
+      {
+       "code": "N3-M02",
+       "hours": 10,
+       "title": "Production Debugging, Incidents and Reliability Practice",
+       "hint": "debugging production: reproducing, log triage, slow endpoints, memory and CPU, database bottlenecks; incidents: roles, escalation, communication; postmortems, SLOs, runbooks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "O",
+   "stage": "S4",
+   "hours": 40,
+   "diagram_label": "Customer Discovery",
+   "title": "School O — Customer Discovery and Requirements Engineering",
+   "courses": [
+    {
+     "code": "O1",
+     "order": 35,
+     "hours": 20,
+     "tag": "core",
+     "title": "Customer Discovery and Stakeholder Engagement",
+     "desc_hint": "discovery interviews, synthesis, stakeholder maps, workshops",
+     "modules": [
+      {
+       "code": "O1-M01",
+       "hours": 10,
+       "title": "Customer Discovery: Goals, Interviews and Insight Synthesis",
+       "hint": "discovery goals, interview scripts with open questions, observation, note-taking and synthesis, insight to opportunity mapping, avoiding leading questions, practice interviews"
+      },
+      {
+       "code": "O1-M02",
+       "hours": 10,
+       "title": "Stakeholder Mapping, Workshops and Expectation Management",
+       "hint": "stakeholder maps and power-interest grids, champions and sceptics, workshop design and facilitation, managing expectations, difficult conversations, communicating progress, cross-cultural basics"
+      }
+     ]
+    },
+    {
+     "code": "O2",
+     "order": 36,
+     "hours": 20,
+     "tag": "core",
+     "title": "Requirements Engineering and Solution Scoping",
+     "desc_hint": "user stories, acceptance criteria, prioritisation, feasibility, sign-off",
+     "modules": [
+      {
+       "code": "O2-M01",
+       "hours": 10,
+       "title": "Requirements Elicitation, Documentation and Prioritisation",
+       "hint": "elicitation techniques, user stories and acceptance criteria, functional and non-functional requirements, prioritisation with moSCoW, scope creep, documentation and traceability, a lean SRS"
+      },
+      {
+       "code": "O2-M02",
+       "hours": 10,
+       "title": "Feasibility, Prototyping and Solution Scoping",
+       "hint": "feasibility: technical, data, resource; PoC vs pilot vs production, prototyping to validate, estimation, risk register, success metrics and KPIs, sign-off, change management"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "P",
+   "stage": "S4",
+   "hours": 45,
+   "diagram_label": "Design & Comms",
+   "title": "School P — Solution Design, Architecture and Technical Communication",
+   "courses": [
+    {
+     "code": "P1",
+     "order": 37,
+     "hours": 25,
+     "tag": "core",
+     "title": "Solution Architecture and System Design",
+     "desc_hint": "quality attributes, trade-offs, reference architectures, design reviews",
+     "modules": [
+      {
+       "code": "P1-M01",
+       "hours": 8,
+       "title": "Architecture Fundamentals: Views, Attributes and Trade-Offs",
+       "hint": "what architecture is, quality attributes and NFRs, trade-off thinking, architecture decision records, architecture views, monolith vs services, data flow, review practices"
+      },
+      {
+       "code": "P1-M02",
+       "hours": 9,
+       "title": "Reference Architectures for Integrated AI Solutions",
+       "hint": "reference architecture for AI apps: frontend, API, database, LLM, RAG, integrations; security and cost in design, build vs buy, technology selection frameworks, documenting decisions"
+      },
+      {
+       "code": "P1-M03",
+       "hours": 8,
+       "title": "Design Documentation, C4 Diagrams and Design Reviews",
+       "hint": "C4 diagrams, design doc structure, running and receiving design reviews, whiteboarding, documenting for handover, communicating architecture to mixed audiences"
+      }
+     ]
+    },
+    {
+     "code": "P2",
+     "order": 38,
+     "hours": 20,
+     "tag": "core",
+     "title": "Technical Communication, Documentation and Client Presentation",
+     "desc_hint": "READMEs, runbooks, solution briefs, demos, proposals, storytelling",
+     "modules": [
+      {
+       "code": "P2-M01",
+       "hours": 10,
+       "title": "Engineering Documentation: READMEs, Runbooks and Solution Briefs",
+       "hint": "documentation types: README, runbook, API docs, solution brief; writing clearly with structure and plain English; diagrams for docs; maintaining docs; templates"
+      },
+      {
+       "code": "P2-M02",
+       "hours": 10,
+       "title": "Client Demos, Proposals and Technical Storytelling",
+       "hint": "demo craft, storytelling with technical content, proposals, objection handling, presenting numbers and results honestly, slides practice, mock client presentation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "Q",
+   "stage": "S4",
+   "hours": 50,
+   "diagram_label": "Industry AI",
+   "title": "School Q — Industry-Specific Enterprise AI Applications",
+   "courses": [
+    {
+     "code": "Q1",
+     "order": 39,
+     "hours": 20,
+     "tag": "core",
+     "title": "Industry AI Solution Patterns and Vertical Playbooks",
+     "desc_hint": "finance, healthcare, retail, manufacturing patterns and constraints",
+     "modules": [
+      {
+       "code": "Q1-M01",
+       "hours": 10,
+       "title": "AI Solution Patterns in Finance, Insurance and Healthcare",
+       "hint": "banking and insurance: fraud analytics, KYC document AI, risk and compliance-driven design; healthcare: clinical decision support constraints, privacy, records; a pattern library per vertical"
+      },
+      {
+       "code": "Q1-M02",
+       "hours": 10,
+       "title": "AI Solution Patterns in Retail, Manufacturing and Public Sector",
+       "hint": "retail and e-commerce personalisation and forecasting, manufacturing predictive maintenance and quality, logistics, public sector transparency; data realities per vertical, building a vertical playbook"
+      }
+     ]
+    },
+    {
+     "code": "Q2",
+     "order": 40,
+     "hours": 30,
+     "tag": "specialisation",
+     "title": "Specialisation Studio: Building an Industry AI Solution",
+     "desc_hint": "specialisation studio: guided vertical build applying the whole programme",
+     "modules": [
+      {
+       "code": "Q2-M01",
+       "hours": 12,
+       "title": "Vertical Discovery, Data Audit and Solution Blueprint",
+       "hint": "choosing a vertical, discovery simulation, data audit, regulatory scan, blueprint with reference patterns, feasibility and risks, pitching the plan"
+      },
+      {
+       "code": "Q2-M02",
+       "hours": 18,
+       "title": "Guided Build: Industry Solution Implementation and Showcase",
+       "hint": "guided build reusing programme patterns: RAG, agents, integrations; vertical-specific evaluation, benchmark and demo day, reflection, specialisation portfolio piece"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "R",
+   "stage": "S4",
+   "hours": 100,
+   "diagram_label": "Capstone & Career",
+   "title": "School R — Capstone Projects, Portfolio and Career Preparation",
+   "courses": [
+    {
+     "code": "R1",
+     "order": 41,
+     "hours": 70,
+     "tag": "core",
+     "title": "Capstone Project: End-to-End Customer Solution Delivery",
+     "desc_hint": "mock-client discovery through architecture, build, deploy and demo day",
+     "modules": [
+      {
+       "code": "R1-M01",
+       "hours": 16,
+       "title": "Capstone Discovery, Scoping and Architecture",
+       "hint": "mock client brief, discovery to requirements to proposal, architecture design document, plan and milestones, risk register, go/no-go gate"
+      },
+      {
+       "code": "R1-M02",
+       "hours": 36,
+       "title": "Capstone Build: Application, AI Features and Integrations",
+       "hint": "iterative build with weekly milestones: data, API, AI features, integrations, tests along the way, demos to the client, handling change requests"
+      },
+      {
+       "code": "R1-M03",
+       "hours": 18,
+       "title": "Capstone Hardening, Deployment and Client Delivery",
+       "hint": "hardening: test coverage, security review, load sanity check, deployment, monitoring setup, documentation package, demo day delivery, handover, post-project reflection"
+      }
+     ]
+    },
+    {
+     "code": "R2",
+     "order": 42,
+     "hours": 30,
+     "tag": "core",
+     "title": "Portfolio, Career Preparation and FDE Interview Mastery",
+     "desc_hint": "portfolio evidence, job search, interview rounds, take-homes, negotiation",
+     "modules": [
+      {
+       "code": "R2-M01",
+       "hours": 14,
+       "title": "Portfolio Engineering and Project Evidence",
+       "hint": "portfolio strategy, project one-pagers, GitHub profile and READMEs, writing about projects blog-style, evidence of outcomes, personal site basics"
+      },
+      {
+       "code": "R2-M02",
+       "hours": 16,
+       "title": "Job Search, FDE Interviews and Offer Negotiation",
+       "hint": "FDE job landscape and titles, resume and LinkedIn, applications, interview rounds: technical, case, behavioural; take-home strategy, mock interviews, case practice, negotiation, continued learning roadmap"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

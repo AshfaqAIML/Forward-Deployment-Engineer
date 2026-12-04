@@ -1,0 +1,1286 @@
+{
+  "code": "M1",
+  "school": "M",
+  "title": "Cloud Computing Foundations and Architecture",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course builds cloud literacy with Amazon Web Services as the hands-on lab platform while keeping every concept vendor-neutral. Learners study cloud service models, AWS global infrastructure, IAM, and the core compute, storage and networking services, wiring a small three-tier architecture together along the way. The course closes with cloud economics — pricing maths, budgets, cost tags, right-sizing — and an architectural view of managed AI services such as Amazon Bedrock, ending with vendor lock-in and multi-cloud awareness. All laboratory work runs within the AWS Free Tier under strict cost guardrails.",
+  "studies": [
+    "Cloud service models (IaaS, PaaS, SaaS) and deployment models (public, private, hybrid)",
+    "AWS global infrastructure: regions, availability zones and edge locations",
+    "IAM users, groups, roles and JSON policies under least privilege",
+    "Core services: EC2 and Lambda compute, S3 storage, VPC networking and RDS databases",
+    "Cloud pricing maths, budgets, billing alerts, cost tags and right-sizing",
+    "Managed AI services such as Amazon Bedrock, vendor lock-in and multi-cloud awareness"
+  ],
+  "why_fde": "Forward Deployed Engineers work inside customers' cloud accounts: they must respect IAM boundaries, reason about regions and networking, and never surprise a customer with a bill. This course supplies the account fluency and cost discipline that make an FDE a safe pair of hands on customer infrastructure.",
+  "prerequisites": "Learners should have completed F2 (Backend Engineering with Python and FastAPI) and be comfortable with the Linux command line from D1. No prior cloud experience is assumed; the course builds cloud literacy from first principles.",
+  "technologies": [
+    "AWS Management Console",
+    "AWS CLI",
+    "Amazon EC2",
+    "Amazon S3",
+    "Amazon RDS",
+    "Amazon VPC and security groups",
+    "Amazon Bedrock",
+    "AWS Pricing Calculator"
+  ],
+  "outcomes": [
+    "Learners can explain IaaS, PaaS and SaaS and match workloads to service and deployment models",
+    "Learners can navigate the AWS console and drive core services from the AWS CLI",
+    "Learners can create IAM users, groups, roles and least-privilege policies and protect the root account",
+    "Learners can launch an EC2 instance, create S3 buckets and provision an RDS database",
+    "Learners can configure security groups and wire a three-tier application together",
+    "Learners can estimate a monthly bill, set budgets and alerts, and apply cost allocation tags",
+    "Learners can evaluate managed AI services against self-hosting and articulate lock-in and multi-cloud trade-offs"
+  ],
+  "assignments": [
+    "Cloud Account Foundation — set up an AWS account with IAM groups, least-privilege roles, root-account protection and a free-tier budget alarm",
+    "Three-Tier Reference Stack — launch an EC2 app server backed by S3 storage and an RDS PostgreSQL database, wired together with a deliberate security-group design",
+    "Architecture Cost Review — price a sample deployment with the AWS Pricing Calculator, right-size it and present the savings and portability trade-offs as a written review"
+  ],
+  "final_assessment": "A practical exam in which learners build and secure a small three-tier cloud deployment inside the free tier, document its IAM design, and defend its monthly cost estimate and portability in a short review.",
+  "modules": [
+    {
+      "code": "M1-M01",
+      "title": "Cloud Models, AWS Global Infrastructure and IAM Foundations",
+      "hours": 8,
+      "description": "This module establishes what cloud computing is and how it is consumed: the IaaS, PaaS and SaaS service models, public, private and hybrid deployment models, and the shared responsibility model that governs security. Learners tour AWS global infrastructure — regions, availability zones and edge locations — get hands-on with the console and CLI, and then build identity and access management skills: users, groups, roles and policies, practised under strict free-tier discipline.",
+      "purpose": "Give learners safe, disciplined access to a real cloud account and the vocabulary and identity groundwork every later module builds on.",
+      "concepts_skills": [
+        "IaaS, PaaS and SaaS service models",
+        "Public, private and hybrid deployment models",
+        "The shared responsibility model",
+        "Regions, availability zones and edge locations",
+        "AWS Management Console and AWS CLI operation",
+        "IAM users, groups, roles and policies",
+        "Least-privilege access and root-account hygiene",
+        "Free-tier guardrails: budgets, alerts and clean-up habits"
+      ],
+      "why_important": "Identity mistakes and uncontrolled spending are the two fastest ways to get locked out of cloud work on a customer account, so safe habits start here.",
+      "prerequisites": "None within this course — this is the entry module.",
+      "objectives": [
+        "Classify cloud services by service model and deployment model",
+        "Apply the shared responsibility model to real architectures",
+        "Choose an AWS region using latency, cost and residency criteria",
+        "Operate core services from both the console and the CLI",
+        "Create IAM users, groups, roles and least-privilege policies",
+        "Install free-tier cost guardrails on a working account"
+      ],
+      "activities": [
+        "Service-model sorting exercise with ten real cloud offerings",
+        "Console scavenger hunt and CLI setup lab with read-only commands",
+        "IAM lab: build an admins-and-readers group layout with simulator-tested policies",
+        "Cost-guardrail setup: budget, billing alarms and a clean-up checklist"
+      ],
+      "competencies": [
+        "Explains cloud models and responsibility boundaries accurately",
+        "Navigates the console and CLI without assistance",
+        "Applies least-privilege IAM in practice, not just in theory",
+        "Keeps an account inside free-tier limits with active guardrails"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Cloud Service Models and the Shared Responsibility Model",
+          "hours": 3.0,
+          "description": "Learners study what the cloud actually is: rented, on-demand infrastructure and managed services billed by consumption. The chapter compares IaaS, PaaS and SaaS against traditional on-premises ownership, examines public, private and hybrid deployment models, and establishes the shared responsibility model that decides who secures what. The vocabulary from this chapter underpins every later module.",
+          "understanding": "Learners will understand cloud computing as a spectrum of rented responsibility, from raw infrastructure to finished software, and know exactly who is accountable for security at each level.",
+          "why_important": "Every architecture conversation starts with which service model to use and what the customer remains responsible for.",
+          "terms": [
+            "IaaS",
+            "PaaS",
+            "SaaS",
+            "Public cloud",
+            "Hybrid cloud",
+            "Shared responsibility model",
+            "Capital expenditure"
+          ],
+          "examples": [
+            "Comparing a company wiki run on-premises, on EC2, on a managed platform and as SaaS",
+            "Mapping a pizza-ordering application's components onto IaaS, PaaS and SaaS layers",
+            "Responsibility split for operating-system patching on-premises, on EC2 and on Lambda"
+          ],
+          "applications": [
+            "Choosing a hosting model for a customer's internal tool",
+            "Deciding which parts of a regulated workload may move to a public cloud",
+            "Explaining to a customer why a SaaS choice limits their patching options"
+          ],
+          "exercises": [
+            "Classify ten real services as IaaS, PaaS or SaaS with justification",
+            "Draw the shared responsibility matrix for an EC2-hosted web application",
+            "Write a one-page deployment-model recommendation for a small retailer"
+          ],
+          "prereq_concepts": "Basic client-server vocabulary: what a server, a database and a network each do.",
+          "outcomes": [
+            "Define IaaS, PaaS and SaaS with concrete named examples",
+            "Match a workload to an appropriate deployment model",
+            "Split security duties correctly between provider and customer",
+            "Explain the capex-to-opex shift that cloud billing creates"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "From Company Servers to IaaS, PaaS and SaaS",
+              "description": "The lesson traces how computing moved from owned data centres to rented infrastructure and managed services. Learners map a classic on-premises stack onto its IaaS, PaaS and SaaS equivalents and see exactly what the provider takes over at each step. Real named services anchor every layer of the spectrum.",
+              "concepts": [
+                "On-premises versus cloud ownership",
+                "The service-model spectrum"
+              ],
+              "topics": [
+                "Owning versus renting infrastructure",
+                "IaaS: virtual machines and raw storage",
+                "PaaS: managed runtimes and databases",
+                "SaaS: finished applications",
+                "Where EC2, managed platforms and Google Workspace each sit"
+              ],
+              "terms": [
+                "On-premises",
+                "IaaS",
+                "PaaS",
+                "SaaS"
+              ],
+              "example": "Demo: the same simple web app shown on a company server, on an EC2 instance, on a managed platform and as a SaaS subscription.",
+              "hands_on": "Learners annotate a stack diagram of a sample application, labelling which layer each of four providers now owns.",
+              "objective": "Learners will be able to position any cloud offering on the IaaS-to-SaaS spectrum.",
+              "outcome": "Learners correctly classify unfamiliar services by service model in a timed sorting exercise.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Public, Private and Hybrid Cloud Deployment Models",
+              "description": "Learners compare public, private and hybrid clouds and when each one fits. The lesson covers multi-tenant economics, compliance-driven private clouds and hybrid patterns such as keeping data on-premises while renting cloud compute. A short case discussion grounds the trade-offs in realistic business constraints.",
+              "concepts": [
+                "Deployment models",
+                "Tenancy and isolation"
+              ],
+              "topics": [
+                "Public cloud and multi-tenancy",
+                "Private and on-premises clouds",
+                "Hybrid and multi-cloud patterns",
+                "Compliance and data-residency drivers",
+                "Cloud-bursting as a hybrid pattern"
+              ],
+              "terms": [
+                "Public cloud",
+                "Private cloud",
+                "Hybrid cloud",
+                "Data residency"
+              ],
+              "example": "Walkthrough of a bank keeping customer records on-premises while renting public cloud compute for analytics — a classic hybrid split.",
+              "hands_on": "Learners match three company profiles to a deployment model and defend each choice in pairs.",
+              "objective": "Learners will be able to recommend a deployment model for a given business and compliance context.",
+              "outcome": "Learners produce a defended deployment-model recommendation for one of three case companies.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "The Shared Responsibility Model in Practice",
+              "description": "Security in the cloud splits between provider and customer, and the split moves with every service choice. Learners work through responsibility matrices for EC2, RDS and Lambda, then examine where real breaches exploited customer-side gaps such as open buckets and leaked keys. The lesson ends with a reusable accountability checklist.",
+              "concepts": [
+                "Shared responsibility model",
+                "Provider versus customer duties"
+              ],
+              "topics": [
+                "Provider duties: facilities, hardware, hypervisors",
+                "Customer duties: operating systems, data, IAM",
+                "How responsibility shifts across IaaS, PaaS and SaaS",
+                "Common customer-side failures",
+                "Building an accountability checklist"
+              ],
+              "terms": [
+                "Shared responsibility model",
+                "Hypervisor",
+                "Patch management",
+                "Least privilege"
+              ],
+              "example": "Demo: side-by-side responsibility matrices for the same app hosted on EC2 versus on Lambda.",
+              "hands_on": "Learners complete a responsibility matrix for a three-tier application, marking every cell as provider or customer.",
+              "objective": "Learners will be able to state who secures each layer of a cloud workload.",
+              "outcome": "Learners produce an accurate responsibility matrix for a three-tier architecture.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "AWS Global Infrastructure, the Console and the CLI",
+          "hours": 2.5,
+          "description": "Learners tour the physical and organisational structure of AWS — regions, availability zones and edge locations — and learn to choose a region deliberately. They then set up their own workspace: a guided first look at the AWS Management Console and a working AWS CLI installation. By the end of the chapter they can operate both tools with confidence.",
+          "understanding": "Learners will understand how AWS organises the world into regions and zones for availability and latency, and will be able to run everyday cloud operations from both the console and the CLI.",
+          "why_important": "Region choice and fluency with the console and CLI affect latency, cost, compliance and daily productivity from the first day of any cloud project.",
+          "terms": [
+            "Region",
+            "Availability zone",
+            "Edge location",
+            "AWS Management Console",
+            "AWS CLI",
+            "Free tier"
+          ],
+          "examples": [
+            "Picking a region for a Germany-only compliance-bound workload",
+            "Installing the AWS CLI and running sts get-caller-identity to verify identity",
+            "A guided tour of the EC2 and S3 console dashboards"
+          ],
+          "applications": [
+            "Choosing a region for a new customer deployment",
+            "Scripting repeatable account checks with the CLI",
+            "Navigating a customer's console during a deployment visit"
+          ],
+          "exercises": [
+            "Document a region choice for three scenario deployments",
+            "Complete ten console tasks and repeat them via the CLI",
+            "Verify the free-tier status and region of an account"
+          ],
+          "prereq_concepts": "Cloud service models from chapter one and basic command-line usage from School D.",
+          "outcomes": [
+            "Explain regions, availability zones and edge locations and what each delivers",
+            "Choose a region using latency, cost, service and residency criteria",
+            "Navigate the console to inspect core services and billing",
+            "Run basic AWS CLI commands with configured credentials"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Regions, Availability Zones and Edge Locations",
+              "description": "AWS organises the planet into regions, each containing isolated availability zones, with edge locations serving content close to users. Learners study how this layout delivers fault tolerance and low latency, and why service catalogues differ between regions. The vocabulary introduced here recurs throughout the programme.",
+              "concepts": [
+                "Global infrastructure hierarchy",
+                "Fault isolation"
+              ],
+              "topics": [
+                "Regions and regional service catalogues",
+                "Availability zones as fault domains",
+                "Edge locations and content delivery",
+                "Spreading a workload across zones for high availability",
+                "Service quotas and regional differences"
+              ],
+              "terms": [
+                "Region",
+                "Availability zone",
+                "Edge location",
+                "Fault domain"
+              ],
+              "example": "Diagram walkthrough: placing a two-instance web app across two availability zones and tracing a request through an edge location.",
+              "hands_on": "Learners use the region selector and the service health dashboard to compare service availability across three regions.",
+              "objective": "Learners will be able to describe how regions, availability zones and edge locations support availability and latency goals.",
+              "outcome": "Learners draw and annotate an AWS global infrastructure diagram correctly.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Choosing a Region for Latency, Cost and Data Residency",
+              "description": "Region choice is an engineering decision with legal, financial and performance consequences. This short lesson works a decision checklist: latency to users, per-region price differences, service availability and data-residency law. Learners apply the checklist to realistic customer scenarios.",
+              "concepts": [
+                "Region selection criteria",
+                "Data residency"
+              ],
+              "topics": [
+                "Latency to end users",
+                "Regional price differences",
+                "Service availability gaps",
+                "Data-residency and compliance law",
+                "Recording and defending the decision"
+              ],
+              "terms": [
+                "Data residency",
+                "Latency",
+                "Compliance region",
+                "Decision checklist"
+              ],
+              "example": "Worked example: choosing between Frankfurt, Dublin and London for a medical-records prototype using the four criteria.",
+              "hands_on": "Learners apply the checklist to three scenario briefs and record a region decision with reasons for each.",
+              "objective": "Learners will be able to justify a region choice against latency, cost, service and legal criteria.",
+              "outcome": "Learners record a defensible region decision for every scenario brief.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Touring the AWS Management Console",
+              "description": "The console is the fastest way to see what a cloud account actually contains. Learners take a guided tour of the EC2, S3, IAM and Billing dashboards, learn the global search bar and region display, and locate free-tier usage indicators. Bad habits like console-only work are flagged early.",
+              "concepts": [
+                "Console navigation",
+                "Service dashboards"
+              ],
+              "topics": [
+                "Console layout and global search",
+                "The EC2 and S3 dashboards",
+                "The IAM dashboard",
+                "Billing and free-tier usage screens",
+                "When to prefer the CLI over the console"
+              ],
+              "terms": [
+                "Management console",
+                "Dashboard",
+                "Free-tier usage indicator"
+              ],
+              "example": "Guided click-through: finding an S3 bucket's properties and the IAM users list in under a minute using only search.",
+              "hands_on": "Learners complete a console scavenger hunt covering four services plus the billing screen.",
+              "objective": "Learners will be able to navigate the console to inspect any core service.",
+              "outcome": "Learners finish a timed console scavenger hunt without assistance.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Installing and Configuring the AWS CLI",
+              "description": "The AWS CLI makes cloud work repeatable, scriptable and reviewable. Learners install the CLI, configure credentials for an IAM user, set a default region and output format, and run their first read-only commands. Shell autocompletion and the help system are introduced as daily tools.",
+              "concepts": [
+                "CLI configuration",
+                "Credential management"
+              ],
+              "topics": [
+                "Installing AWS CLI v2",
+                "aws configure and the credentials file",
+                "Default region and output formats",
+                "Reading help and autocompletion",
+                "Verifying identity with sts get-caller-identity"
+              ],
+              "terms": [
+                "AWS CLI",
+                "Access key",
+                "Named profile",
+                "Default region"
+              ],
+              "example": "Demo: aws s3 ls, aws ec2 describe-instances and aws sts get-caller-identity run against the learner's own account.",
+              "hands_on": "Learners install the CLI, configure a profile, and run three read-only commands, pasting outputs into a lab log.",
+              "objective": "Learners will be able to install, configure and verify a working AWS CLI setup.",
+              "outcome": "Learners' CLI installations answer get-caller-identity with their own IAM identity.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "IAM Users, Groups and Policies Under Free-Tier Discipline",
+          "hours": 2.5,
+          "description": "Identity and access management keeps a cloud account safe, and cost guardrails keep it affordable. Learners create IAM users and groups, read and write JSON policies, and attach least-privilege roles, all while keeping the root account locked away. Free-tier discipline — a budget, billing alarms and clean-up habits — runs through every lesson in the chapter.",
+          "understanding": "Learners will understand that safe cloud work depends on least-privilege identities, a locked-down root account and active cost guardrails from the very first day.",
+          "why_important": "Misconfigured IAM and forgotten running resources are the two fastest ways to breach or overbill a cloud account.",
+          "terms": [
+            "IAM user",
+            "IAM group",
+            "IAM role",
+            "Policy document",
+            "Least privilege",
+            "Root account",
+            "Billing alarm"
+          ],
+          "examples": [
+            "Creating a Developers group with deliberately narrow permissions",
+            "Attaching an S3 read-only policy to a role and assuming it",
+            "Setting a free-tier budget with email alerts at two thresholds"
+          ],
+          "applications": [
+            "Onboarding a teammate to a project account safely",
+            "Granting an application access to exactly its own bucket",
+            "Protecting a personal learning account from surprise bills"
+          ],
+          "exercises": [
+            "Write a policy granting S3 read access to exactly one bucket",
+            "Audit a sample account for over-privileged users",
+            "Configure a budget with an 80 percent alert threshold"
+          ],
+          "prereq_concepts": "JSON syntax from School C and the console and CLI familiarity from chapter two.",
+          "outcomes": [
+            "Create users, groups and roles for realistic account scenarios",
+            "Read and write IAM policy JSON with explicit allow and deny",
+            "Apply least privilege to daily cloud work",
+            "Configure free-tier budgets and billing alarms"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "IAM Users, Groups and Root Account Hygiene",
+              "description": "Learners model an account's human identities: one admin user for daily work, groups that carry permissions, and a root account locked behind multi-factor authentication and never used for tasks. The lesson covers access keys, password policies and why shared credentials fail audits.",
+              "concepts": [
+                "IAM identities",
+                "Root account protection"
+              ],
+              "topics": [
+                "Why the root account must never be used daily",
+                "Creating IAM users for everyday work",
+                "Groups as permission containers",
+                "Access keys versus passwords",
+                "Password and MFA policy settings"
+              ],
+              "terms": [
+                "Root account",
+                "IAM user",
+                "IAM group",
+                "Multi-factor authentication"
+              ],
+              "example": "Demo: creating an everyday admin user, adding it to a group, enabling root MFA, and logging out of root for good.",
+              "hands_on": "Learners build a two-group IAM layout — Admins and ReadOnly — and verify which credentials can do what.",
+              "objective": "Learners will be able to structure human access to a cloud account without ever using root credentials.",
+              "outcome": "Learners demonstrate daily work under an IAM user with root left untouched and MFA-protected.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading and Writing IAM JSON Policies",
+              "description": "Policies are the grammar of AWS permissions. Learners dissect policy documents — Effect, Action, Resource and Condition — then write their own, including a narrowly scoped S3 read policy and an explicit deny. They test their policies with the policy simulator and learn to read access-denied errors calmly.",
+              "concepts": [
+                "Policy structure",
+                "Allow and deny semantics"
+              ],
+              "topics": [
+                "Policy document anatomy",
+                "Actions and Amazon Resource Names",
+                "Explicit deny precedence",
+                "Managed versus inline policies",
+                "Testing policies in the simulator"
+              ],
+              "terms": [
+                "Policy document",
+                "Action",
+                "ARN",
+                "Explicit deny"
+              ],
+              "example": "Live build of a policy allowing s3:GetObject on one bucket prefix, tested in the simulator against allowed and forbidden calls.",
+              "hands_on": "Learners write, attach and simulator-test two policies: one narrow read and one narrow write.",
+              "objective": "Learners will be able to read, write and test IAM policy JSON for specific access needs.",
+              "outcome": "Learners' policies pass a set of simulator checks granting exactly the intended access.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "IAM Roles, Least Privilege and Free-Tier Guardrails",
+              "description": "Roles give temporary, swappable permissions to people and services. This closing lesson distinguishes roles from users, applies a least-privilege review checklist, and installs the free-tier guardrails every learner account needs: a budget, billing alarms and an end-of-session shutdown habit.",
+              "concepts": [
+                "Temporary credentials",
+                "Cost guardrails"
+              ],
+              "topics": [
+                "What roles are and why temporary credentials matter",
+                "Assuming a role versus using a user",
+                "A least-privilege review checklist",
+                "Budgets and billing alarms",
+                "Daily clean-up discipline"
+              ],
+              "terms": [
+                "IAM role",
+                "Assume role",
+                "Budget",
+                "Billing alarm"
+              ],
+              "example": "Demo: switching the CLI to an assumed read-only role and creating a one-dollar budget with alerts at 50 and 100 percent.",
+              "hands_on": "Learners create a budget with two alert thresholds and write a personal end-of-session clean-up checklist.",
+              "objective": "Learners will be able to apply roles, least privilege and free-tier guardrails to protect a working account.",
+              "outcome": "Learners' accounts carry a live budget, alarms and a documented clean-up routine.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "M1-M02",
+      "title": "Core Cloud Services: Compute, Storage and Networking",
+      "hours": 9,
+      "description": "This module is the hands-on core of the cloud course. Learners launch and connect to EC2 instances, compare VMs with containers and serverless functions, store data in S3 with storage classes and lifecycle rules, and provision a managed PostgreSQL database with RDS. The module closes with VPC networking, security groups and the wiring of an application server to S3 and RDS into one secured three-tier reference stack.",
+      "purpose": "Give learners hands-on command of the compute, storage and database services they will actually provision, and the networking knowledge to connect them safely.",
+      "concepts_skills": [
+        "EC2 instances, AMIs and the instance lifecycle",
+        "Containers and Lambda as managed compute options",
+        "S3 buckets, objects, storage classes and lifecycle rules",
+        "Bucket policies and presigned URLs",
+        "Amazon RDS managed databases and snapshots",
+        "VPC subnets, route tables and gateways",
+        "Security groups and network ACLs",
+        "Wiring a three-tier application together"
+      ],
+      "why_important": "Compute, storage, databases and networking form the substrate of every deployment an FDE touches; fluency here is the difference between delivering and waiting.",
+      "prerequisites": "Learners should have completed M1-M01, including IAM setup and CLI configuration.",
+      "objectives": [
+        "Launch, access and cleanly terminate an EC2 instance",
+        "Choose between VM, container and serverless compute for a workload",
+        "Create S3 buckets with appropriate classes, rules and permissions",
+        "Provision and connect to an RDS database",
+        "Design security-group layouts for multi-tier applications",
+        "Assemble a secured three-tier reference stack"
+      ],
+      "activities": [
+        "EC2 lab: launch, serve a page over HTTP and terminate cleanly",
+        "S3 lab: buckets, uploads, presigned URLs and lifecycle rules",
+        "RDS lab: provision PostgreSQL, create tables, snapshot and restore",
+        "Capstone lab: wire the app server to S3 and RDS with a security-group design"
+      ],
+      "competencies": [
+        "Launches and manages compute with free-tier discipline",
+        "Chooses storage classes and rules to match data behaviour",
+        "Operates managed databases with snapshots and backups",
+        "Designs and verifies secure service-to-service networking"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Compute Choices: EC2, Containers and Lambda",
+          "hours": 3.0,
+          "description": "Learners get hands-on with cloud compute. They launch and SSH into an EC2 instance, then survey the managed alternatives — container services and AWS Lambda — that remove server care entirely. The chapter closes with a decision framework that matches workloads to VMs, containers or serverless functions, kept deliberately vendor-neutral.",
+          "understanding": "Learners will understand the continuum from self-managed virtual machines to fully managed compute, and the operational and cost trade-offs at every point along it.",
+          "why_important": "Compute is the largest and most visible line in most deployments, and the wrong choice shows up as both cost and operational toil.",
+          "terms": [
+            "Amazon EC2",
+            "Instance type",
+            "AMI",
+            "AWS Lambda",
+            "Serverless",
+            "Cold start",
+            "Pay-per-use"
+          ],
+          "examples": [
+            "Launching a t3.micro web server and serving a page over HTTP",
+            "A Lambda function resizing uploaded images on an S3 trigger",
+            "The same small API compared as an EC2 service and a Lambda function"
+          ],
+          "applications": [
+            "Hosting a customer's internal web tool on EC2",
+            "Running scheduled ETL jobs as functions",
+            "Choosing compute for a spiky customer workload"
+          ],
+          "exercises": [
+            "Launch, secure and terminate a free-tier instance",
+            "Write a compute decision memo for three workload scenarios",
+            "Estimate the relative cost of a VM versus a function for a light API"
+          ],
+          "prereq_concepts": "IAM identities from module one plus SSH and Linux command-line skills from School D.",
+          "outcomes": [
+            "Launch, connect to and clean up an EC2 instance",
+            "Explain what containers and Lambda each remove from operations",
+            "Match a workload to VM, container or serverless compute",
+            "Decode an instance type's family, vCPU and memory meaning"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Launching and Connecting to an EC2 Instance",
+              "description": "Learners launch a free-tier Linux instance end to end: choosing an Amazon Linux AMI, a t3.micro instance, a key pair and a minimal security group, then connecting over SSH. They install a small web server, serve a personal page, then stop and terminate the instance to protect the free tier.",
+              "concepts": [
+                "Instance lifecycle",
+                "Secure access with key pairs"
+              ],
+              "topics": [
+                "AMIs and instance types",
+                "Key pairs and SSH access",
+                "Security groups at launch time",
+                "Installing software on the instance",
+                "Stop versus terminate and free-tier discipline"
+              ],
+              "terms": [
+                "AMI",
+                "Instance type",
+                "Key pair",
+                "Security group"
+              ],
+              "example": "Demo: launching a t3.micro Amazon Linux instance, serving a small Python HTTP page, curling it from a laptop, then terminating the instance.",
+              "hands_on": "Learners each launch an instance, serve a personal page over HTTP, capture proof, and terminate the instance.",
+              "objective": "Learners will be able to launch, access, use and cleanly shut down a cloud virtual machine.",
+              "outcome": "Learners serve a page from their own instance and leave no running resources behind.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Containers and Lambda as Managed Compute Options",
+              "description": "Beyond VMs, the cloud offers compute where the operating system is someone else's problem. Learners survey container services and AWS Lambda for functions, seeing how triggers, timeouts and pricing differ from instances. The lesson keeps a deliberately vendor-neutral eye on the equivalents other providers offer.",
+              "concepts": [
+                "Managed compute",
+                "Event-driven execution"
+              ],
+              "topics": [
+                "Container services in outline",
+                "Lambda functions, triggers and limits",
+                "Cold starts and concurrency",
+                "Pay-per-use versus pay-per-hour",
+                "Comparable services on other clouds"
+              ],
+              "terms": [
+                "AWS Lambda",
+                "Trigger",
+                "Cold start",
+                "Pay-per-use"
+              ],
+              "example": "Console walkthrough of a Lambda function firing on an S3 upload event, with execution logs appearing in CloudWatch.",
+              "hands_on": "Learners enable a sample Lambda function, trigger it with a test event and read the execution log.",
+              "objective": "Learners will be able to describe container services and functions as alternatives to self-managed instances.",
+              "outcome": "Learners explain in writing when they would pick each managed compute option over an instance.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Choosing Between VMs, Containers and Serverless Functions",
+              "description": "This short decision lesson turns the compute menu into a checklist. Learners weigh control, operational burden, cost shape, cold starts and portability, then classify realistic workloads with the framework. The output is a defensible default choice plus the reasons behind it.",
+              "concepts": [
+                "Compute decision criteria",
+                "Trade-off analysis"
+              ],
+              "topics": [
+                "Control and responsibility",
+                "Operational burden",
+                "Fixed versus usage-based cost shape",
+                "Cold starts and latency sensitivity",
+                "Portability and lock-in"
+              ],
+              "terms": [
+                "Trade-off",
+                "Operational burden",
+                "Cost shape"
+              ],
+              "example": "Worked example: classifying a nightly batch job, a latency-critical API and a legacy monolith into the right compute model.",
+              "hands_on": "Learners sort six workload cards onto a VM–containers–serverless board and defend each placement.",
+              "objective": "Learners will be able to recommend a compute model for a described workload with reasons.",
+              "outcome": "Learners classify all six workload cards correctly with justification.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Object Storage with S3 and Managed Databases with RDS",
+          "hours": 3.0,
+          "description": "Data services hold most applications together. Learners create S3 buckets, upload and download objects, and manage storage classes and lifecycle rules, then provision a managed PostgreSQL database with Amazon RDS and connect to it. Throughout, the chapter makes clear exactly which operational work the managed services take over.",
+          "understanding": "Learners will understand object storage and managed databases as the standard cloud building blocks for files and relational data, and how their pricing, durability and operational trade-offs are engineered.",
+          "why_important": "S3 and RDS appear in nearly every deployment an FDE touches, from artefact storage and static assets to application databases.",
+          "terms": [
+            "Bucket",
+            "Object",
+            "Storage class",
+            "Lifecycle rule",
+            "Amazon RDS",
+            "DB instance",
+            "Snapshot"
+          ],
+          "examples": [
+            "Uploading and serving images from a bucket with controlled access",
+            "Creating an RDS PostgreSQL instance and connecting with psql",
+            "A lifecycle rule moving old logs to cheaper storage automatically"
+          ],
+          "applications": [
+            "Hosting static assets for a web application",
+            "Replacing a customer's self-managed database with RDS",
+            "Archiving logs cheaply with lifecycle rules"
+          ],
+          "exercises": [
+            "Design a bucket layout for a document-heavy application",
+            "Write a lifecycle rule set for three data ages",
+            "Create, connect to and snapshot an RDS instance"
+          ],
+          "prereq_concepts": "SQL fundamentals from School E and the IAM and compute groundwork from earlier chapters.",
+          "outcomes": [
+            "Create and secure S3 buckets and objects",
+            "Choose storage classes and lifecycle rules by data age",
+            "Provision and connect to an RDS database",
+            "Explain what a managed database service takes over"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Creating Buckets and Uploading Objects in S3",
+              "description": "Learners work with S3's flat bucket-and-object model from the console, the CLI and code. They create a bucket, upload and download objects, control access deliberately, and use presigned URLs for temporary sharing. Bucket naming rules and regional placement are covered along the way.",
+              "concepts": [
+                "Object storage model",
+                "Access control"
+              ],
+              "topics": [
+                "Buckets, keys and object URLs",
+                "Public versus private access",
+                "Block public access and bucket policy basics",
+                "Presigned URLs for temporary access",
+                "aws s3 cp and aws s3 sync commands"
+              ],
+              "terms": [
+                "Bucket",
+                "Object key",
+                "Presigned URL",
+                "Public access block"
+              ],
+              "example": "Demo: a bucket that serves a site's images publicly while keeping uploads private behind presigned URLs.",
+              "hands_on": "Learners create a bucket, upload a small site's assets with aws s3 sync, and fetch one object through a presigned URL.",
+              "objective": "Learners will be able to create buckets, move objects and control access appropriately.",
+              "outcome": "Learners' buckets serve an index page and reject unauthorised access as designed.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "S3 Storage Classes, Lifecycle Rules and Bucket Policies",
+              "description": "S3's price depends on how data is stored and retrieved. Learners compare standard, infrequent-access and archive storage classes, then write lifecycle rules that move objects automatically as they age. Bucket-policy JSON is read and edited to enforce access patterns, and egress costs are made visible.",
+              "concepts": [
+                "Storage class economics",
+                "Lifecycle automation"
+              ],
+              "topics": [
+                "Storage class comparison and pricing",
+                "Lifecycle transitions and expiry",
+                "Object versioning basics",
+                "Reading bucket-policy JSON",
+                "Egress costs and retrieval fees"
+              ],
+              "terms": [
+                "Storage class",
+                "Lifecycle rule",
+                "Object versioning",
+                "Egress cost"
+              ],
+              "example": "Worked example: rules that keep logs in Standard for 30 days, move them to Infrequent Access for 90 more, then delete them.",
+              "hands_on": "Learners write and apply lifecycle rules to a test bucket and verify the planned transitions in the console.",
+              "objective": "Learners will be able to design storage classes and lifecycle rules that cut storage cost.",
+              "outcome": "Learners' rule sets are attached and validated against a cost model of the data.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Provisioning a Managed PostgreSQL Database with RDS",
+              "description": "Learners provision a small RDS PostgreSQL instance, connect to it from an EC2 host and from a local client, and run basic schema and query operations. The lesson covers security-group pairing, automated backups, snapshots and what managed really removes from an operator's day. Maintenance windows are configured deliberately.",
+              "concepts": [
+                "Managed relational databases",
+                "Backup and snapshot practice"
+              ],
+              "topics": [
+                "Creating a DB instance and choosing a size",
+                "Connecting with psql from allowed hosts",
+                "Security groups for database access",
+                "Automated backups and manual snapshots",
+                "Maintenance windows and patching"
+              ],
+              "terms": [
+                "DB instance",
+                "Snapshot",
+                "Maintenance window",
+                "Automated backup"
+              ],
+              "example": "Demo: an RDS PostgreSQL instance created, populated with a sample table from an EC2 client, then snapshotted and restored.",
+              "hands_on": "Learners stand up a free-tier RDS instance, create a table, query it and take a snapshot.",
+              "objective": "Learners will be able to provision, connect to and protect a managed database.",
+              "outcome": "Learners demonstrate a working table and a restorable snapshot of their instance.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "VPC Networking, Security Groups and Wiring an Application Together",
+          "hours": 3.0,
+          "description": "Cloud networking decides who can talk to whom. Learners study subnets, route tables and the default VPC, then use security groups and network ACLs as firewalls for a multi-tier application. The module closes by wiring an app server to S3 and RDS into one coherent, secured reference stack that later courses reuse.",
+          "understanding": "Learners will understand how virtual private clouds segment and protect traffic, and how to assemble compute, storage and database services into one secure application.",
+          "why_important": "Most deployment failures and security findings trace back to networking and firewall misunderstandings.",
+          "terms": [
+            "VPC",
+            "Subnet",
+            "Route table",
+            "Security group",
+            "Network ACL",
+            "Internet gateway",
+            "Private subnet"
+          ],
+          "examples": [
+            "Mapping the default VPC's subnets and routes",
+            "A two-security-group pattern for web and database tiers",
+            "The full app-to-S3-to-RDS reference stack walkthrough"
+          ],
+          "applications": [
+            "Segmenting a customer's production and staging environments",
+            "Locking a database to its application tier only",
+            "Designing the network for a small multi-tier product"
+          ],
+          "exercises": [
+            "Diagram the default VPC including routes and gateways",
+            "Write security-group rules for a web-plus-database application",
+            "Assemble and verify the full reference stack"
+          ],
+          "prereq_concepts": "IP addressing basics plus the compute and storage services from chapters four and five.",
+          "outcomes": [
+            "Explain VPC structure in terms of subnets, routes and gateways",
+            "Design security-group layouts for multi-tier applications",
+            "Connect an application server to S3 and RDS securely",
+            "Troubleshoot basic cloud connectivity failures"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Subnets, Route Tables and the Default VPC",
+              "description": "Every AWS account starts with a default VPC, and most people never look inside it. Learners dissect its subnets, route tables and internet gateway, then plan a public-private split for a multi-tier app. Private IP addressing, CIDR ranges and availability-zone placement are covered concretely.",
+              "concepts": [
+                "Virtual networks",
+                "Routing"
+              ],
+              "topics": [
+                "The default VPC and its subnets",
+                "Route tables and the internet gateway",
+                "Public versus private subnets",
+                "CIDR ranges in practice",
+                "Placing tiers across availability zones"
+              ],
+              "terms": [
+                "VPC",
+                "Subnet",
+                "Route table",
+                "Internet gateway",
+                "CIDR"
+              ],
+              "example": "Whiteboard walkthrough: the traffic path from a laptop to a public-subnet web server and on to a private-subnet database.",
+              "hands_on": "Learners diagram their account's default VPC, labelling every subnet, route and gateway, then sketch a public-private variant.",
+              "objective": "Learners will be able to explain and diagram how traffic flows inside a VPC.",
+              "outcome": "Learners' diagrams correctly trace inbound and outbound paths through the VPC.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Security Groups and Network ACLs as Firewalls",
+              "description": "Security groups act as instance-level firewalls; network ACLs guard whole subnets. Learners write rules for a two-tier web application, learn the stateful versus stateless difference, and adopt the least-open ports habit. Common misconfigurations — such as databases open to the world — are diagnosed and fixed.",
+              "concepts": [
+                "Stateful versus stateless filtering",
+                "Least-open networking"
+              ],
+              "topics": [
+                "Security-group rules: inbound and outbound",
+                "Referencing groups instead of CIDR ranges",
+                "Network ACLs and stateless rules",
+                "Common misconfigurations and their fixes",
+                "Auditing which ports are actually open"
+              ],
+              "terms": [
+                "Security group",
+                "Network ACL",
+                "Stateful filtering",
+                "Port rule"
+              ],
+              "example": "Demo: a database security group accepting traffic only from the web tier's group, and the failure mode when opened to 0.0.0.0/0.",
+              "hands_on": "Learners build a two-group firewall layout for a web-plus-database app and test each rule from a client.",
+              "objective": "Learners will be able to design and apply firewall rules for a multi-tier application.",
+              "outcome": "Learners' rules pass a connectivity test matrix allowing only the intended paths.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Wiring an App Server to S3 and RDS Securely",
+              "description": "The module capstone assembles everything: an EC2 app server, an S3 bucket for assets and an RDS database, connected by a deliberate security-group design. Learners walk the request path, verify each hop with a checklist and document the architecture. The result is the reference stack the programme reuses.",
+              "concepts": [
+                "Architecture assembly",
+                "End-to-end verification"
+              ],
+              "topics": [
+                "Granting an instance access to S3 through its role",
+                "Pairing database and app security groups",
+                "Verifying each connection hop",
+                "Documenting the architecture",
+                "Tearing down and rebuilding the stack safely"
+              ],
+              "terms": [
+                "Instance profile",
+                "Tiered security groups",
+                "Reference architecture"
+              ],
+              "example": "Capstone walkthrough: the app server lists its bucket, writes an upload, inserts a database row and reports each success.",
+              "hands_on": "Learners assemble the full three-service stack, verify the traffic path with a checklist and capture an architecture diagram.",
+              "objective": "Learners will be able to assemble compute, storage and database services into one secured application stack.",
+              "outcome": "Learners demonstrate a working stack where every hop is verified and every port closed by default.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "M1-M03",
+      "title": "Cloud Economics, Managed AI Services and Vendor Strategy",
+      "hours": 8,
+      "description": "This module makes cloud spending an engineering discipline. Learners decode on-demand, reserved and savings-plan pricing, compute the monthly bill of a small deployment by hand, and install the controls that prevent surprises: budgets, billing alerts and cost allocation tags. Right-sizing eliminates waste before the course turns to managed AI services such as Amazon Bedrock, and closes with vendor lock-in, multi-cloud awareness and a full architecture cost review.",
+      "purpose": "Turn learners into engineers who can predict, control and explain what a cloud workload costs, and who can reason about managed AI services and vendor strategy rather than slogans.",
+      "concepts_skills": [
+        "On-demand, reserved and savings-plan pricing models",
+        "Cost estimation and monthly bill modelling",
+        "Budgets, billing alerts and cost allocation tags",
+        "Right-sizing and idle-resource elimination",
+        "Managed AI services and model APIs such as Amazon Bedrock",
+        "Vendor lock-in and portability analysis",
+        "Multi-cloud awareness and exit strategies",
+        "Architecture cost review practice"
+      ],
+      "why_important": "Cost surprises destroy customer trust faster than technical failures, and AI features are increasingly bought as managed services priced per request.",
+      "prerequisites": "Learners should have completed M1-M02, including the reference stack this module prices.",
+      "objectives": [
+        "Compute a workload's monthly cost from provider pricing pages",
+        "Install budgets, alerts and a tagging standard on a real account",
+        "Audit a deployment and execute right-sizing savings",
+        "Call a managed AI service and reason about its cost",
+        "Assess lock-in and multi-cloud trade-offs in writing",
+        "Deliver a complete architecture cost review"
+      ],
+      "activities": [
+        "Pricing lab: model the reference stack under two pricing models",
+        "Cost-control lab: budgets, alerts, tags and a Cost Explorer view",
+        "Managed AI lab: call Amazon Bedrock from Python and price the session",
+        "Capstone: full cost review of a sample deployment with findings presented"
+      ],
+      "competencies": [
+        "Builds and defends a cost model for a deployment",
+        "Keeps accounts inside budgets with alerts and tags",
+        "Eliminates waste through right-sizing audits",
+        "Reasons about managed AI and vendor strategy credibly"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Cloud Pricing Maths, Budgets and Cost Tags",
+          "hours": 3.0,
+          "description": "Cloud bills reward people who can do arithmetic. Learners decode on-demand, reserved and savings-plan pricing, compute the monthly cost of a small deployment line by line, then install the controls that prevent surprises: budgets, billing alerts and cost allocation tags that attribute every dollar to a project.",
+          "understanding": "Learners will understand how cloud pricing is constructed and how budgets, alerts and tags turn spending into a managed, attributable quantity.",
+          "why_important": "An FDE who cannot predict a workload's run rate cannot be trusted to run one in a customer account.",
+          "terms": [
+            "On-demand pricing",
+            "Reserved instance",
+            "Savings plan",
+            "Budget",
+            "Billing alarm",
+            "Cost allocation tag",
+            "Egress"
+          ],
+          "examples": [
+            "Pricing a two-instance web app with storage and a database by hand",
+            "Setting a monthly budget with alerts at two thresholds",
+            "Tagging resources so a bill splits by project and environment"
+          ],
+          "applications": [
+            "Estimating a customer pilot's run rate before signing",
+            "Setting guardrails on a development account",
+            "Reporting spend by project or environment"
+          ],
+          "exercises": [
+            "Compute a deployment's monthly cost from a pricing sheet",
+            "Configure a budget with alerts at two thresholds",
+            "Design a tagging standard for a five-team account"
+          ],
+          "prereq_concepts": "The core services from module two and basic spreadsheet arithmetic.",
+          "outcomes": [
+            "Read provider pricing pages and compute monthly costs",
+            "Set budgets and billing alerts on a real account",
+            "Design and apply a cost-allocation tagging standard",
+            "Identify the top cost drivers in a small bill"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading AWS Pricing Models: On-Demand, Reserved and Savings Plans",
+              "description": "Pricing models trade commitment for discount. Learners compare on-demand rates with reserved instances and savings plans, see how free tiers and per-second billing work, and learn which costs are fixed, usage-based or bursty. Data egress — the silent bill multiplier — gets special attention.",
+              "concepts": [
+                "Pricing models",
+                "Commitment discounts"
+              ],
+              "topics": [
+                "On-demand, reserved and savings-plan mechanics",
+                "Free-tier allowances and their expiry",
+                "Compute, storage and request-based pricing shapes",
+                "Egress and hidden costs",
+                "Per-second versus per-hour billing"
+              ],
+              "terms": [
+                "On-demand",
+                "Reserved instance",
+                "Savings plan",
+                "Egress"
+              ],
+              "example": "Side-by-side calculation of one workload's annual cost under on-demand pricing versus a one-year commitment.",
+              "hands_on": "Learners use the AWS Pricing Calculator to model the reference stack from module two under two pricing models.",
+              "objective": "Learners will be able to read provider pricing and compute what a workload will really cost.",
+              "outcome": "Learners' calculator estimates match an instructor solution within a stated tolerance.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Estimating the Monthly Bill for a Small Deployment",
+              "description": "Learners price the full reference stack — instance, bucket and database — line by line, then stress the estimate with realistic growth. The lesson covers estimation honesty: minimum charges, threshold effects and what breaks the budget when traffic multiplies by ten.",
+              "concepts": [
+                "Cost estimation",
+                "Scaling behaviour"
+              ],
+              "topics": [
+                "Building the bill line by line",
+                "Storage growth and request volumes",
+                "What doubles when traffic doubles",
+                "Minimum-charge surprises",
+                "Documenting assumptions in an estimate"
+              ],
+              "terms": [
+                "Run rate",
+                "Line item",
+                "Minimum charge",
+                "Cost model"
+              ],
+              "example": "Worked example: the three-service reference stack priced at baseline, then re-priced with ten times the traffic.",
+              "hands_on": "Learners build a spreadsheet cost model for the reference stack and test three growth scenarios.",
+              "objective": "Learners will be able to build and sanity-check a monthly cost model for a deployment.",
+              "outcome": "Learners present a cost model with base and growth scenarios and defensible assumptions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Budgets, Billing Alerts and Cost Allocation Tags",
+              "description": "Controls make estimates enforceable. Learners create budgets with alert thresholds, wire billing alarms to email, and apply a cost-allocation tagging scheme that splits a bill by project and environment. Tag activation, Cost Explorer views and a weekly review habit complete the toolkit.",
+              "concepts": [
+                "Spend governance",
+                "Cost attribution"
+              ],
+              "topics": [
+                "Creating budgets and thresholds",
+                "Billing alarms and notification channels",
+                "Cost allocation tags and their activation",
+                "Cost Explorer views by tag and service",
+                "A weekly spend-review ritual"
+              ],
+              "terms": [
+                "Budget",
+                "Billing alarm",
+                "Cost allocation tag",
+                "Cost Explorer"
+              ],
+              "example": "Demo: a budget with alerts at 50, 80 and 100 percent, plus a tag-based Cost Explorer split showing staging versus production.",
+              "hands_on": "Learners activate tags, tag every resource they own, and build a Cost Explorer view filtered by their project tag.",
+              "objective": "Learners will be able to install budgets, alerts and tags that make spending visible and attributable.",
+              "outcome": "Learners' accounts show a live budget and a tag-filtered cost view of their own resources.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Right-Sizing, Managed AI Services and Build-Versus-Buy",
+          "hours": 2.5,
+          "description": "Learners learn to cut waste by right-sizing instances and deleting idle resources, then turn to the managed AI layer of the cloud: model APIs such as Amazon Bedrock alongside vision and speech services. The chapter closes with the build-versus-buy decision for AI capability and its cost shape.",
+          "understanding": "Learners will understand how to trim a bill by matching resource size to real load, and how managed AI services change the cost and speed of adding intelligence to products.",
+          "why_important": "Managed AI services are how most enterprises first ship AI features, and their per-request pricing demands the same discipline as infrastructure.",
+          "terms": [
+            "Right-sizing",
+            "Idle resource",
+            "Amazon Bedrock",
+            "Foundation model API",
+            "Per-token pricing",
+            "Managed AI service"
+          ],
+          "examples": [
+            "Shrinking an over-provisioned instance after a load review",
+            "Calling a Bedrock model for text generation from Python",
+            "A price comparison of API calls versus self-hosted inference"
+          ],
+          "applications": [
+            "Cutting a customer's development-account spend",
+            "Adding summarisation to a product via a model API",
+            "Deciding whether to self-host a niche model"
+          ],
+          "exercises": [
+            "Audit a sample account and produce a savings list",
+            "Call a managed AI API from a small script",
+            "Write a build-versus-buy recommendation with numbers"
+          ],
+          "prereq_concepts": "Pricing fundamentals from chapter seven and awareness of foundation models from Schools J and K.",
+          "outcomes": [
+            "Audit a deployment for oversized and idle resources",
+            "Call a managed AI service from code",
+            "Compare API and self-hosted costs honestly",
+            "Recommend build or buy with written reasons"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Right-Sizing Instances and Eliminating Idle Spend",
+              "description": "The fastest discount is deleting what nobody uses. Learners read utilisation metrics, downsize an over-provisioned instance, and hunt idle elastic IPs, unattached volumes and forgotten databases. The lesson instils a weekly spend-review habit that keeps waste from returning.",
+              "concepts": [
+                "Utilisation review",
+                "Waste elimination"
+              ],
+              "topics": [
+                "Reading CPU and memory utilisation",
+                "Changing an instance's size",
+                "Idle elastic IPs and unattached volumes",
+                "Forgotten snapshots and databases",
+                "The weekly cost review ritual"
+              ],
+              "terms": [
+                "Right-sizing",
+                "Utilisation",
+                "Idle resource",
+                "Elastic IP charge"
+              ],
+              "example": "Demo: metrics show a two-vCPU instance under five percent load; it is resized to the smallest tier with no user-visible effect.",
+              "hands_on": "Learners audit their own account, list every under-used or idle resource and execute the safe savings.",
+              "objective": "Learners will be able to audit a cloud account and act on right-sizing and idle-resource savings.",
+              "outcome": "Learners produce an executed savings list with before-and-after figures.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Calling Foundation Models Through Amazon Bedrock",
+              "description": "Bedrock exposes foundation models as APIs, and this lesson keeps the framing vendor-neutral: every major cloud and every major model provider offers the same pattern. Learners enable a model, call it from Python with a prompt and parameters, and watch per-token pricing accumulate against a budget.",
+              "concepts": [
+                "Model APIs",
+                "Consumption pricing"
+              ],
+              "topics": [
+                "Enabling models in Bedrock",
+                "Request structure: prompt, temperature, max tokens",
+                "Calling from Python with boto3",
+                "Per-token pricing and counting tokens",
+                "Comparable services across vendors"
+              ],
+              "terms": [
+                "Amazon Bedrock",
+                "Foundation model",
+                "Token",
+                "Inference parameters"
+              ],
+              "example": "Live coding: a Python script sends three prompts to a Bedrock model, prints the responses and reports each call's token cost.",
+              "hands_on": "Learners call a Bedrock model from their own script, print responses and estimate the session's spend.",
+              "objective": "Learners will be able to call a managed AI model API and reason about its per-request cost.",
+              "outcome": "Learners' scripts return model output plus a token-based cost estimate for the session.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Build Versus Buy: Self-Hosting Versus Managed AI",
+              "description": "Should a team host its own model or call an API? Learners weigh quality, latency, data privacy, control and total cost of ownership, and see why the answer is workload-dependent. A short decision matrix is the deliverable.",
+              "concepts": [
+                "Build-versus-buy analysis",
+                "Total cost of ownership"
+              ],
+              "topics": [
+                "Quality and capability comparison",
+                "Latency and throughput needs",
+                "Data privacy and compliance constraints",
+                "The operations burden of self-hosting",
+                "Total cost of ownership arithmetic"
+              ],
+              "terms": [
+                "Total cost of ownership",
+                "Data gravity",
+                "Operations burden"
+              ],
+              "example": "Worked comparison: a fifty-request-a-day summarisation feature as an API call versus a self-hosted open model on a GPU instance.",
+              "hands_on": "Learners fill in a build-versus-buy matrix for two scenarios and commit to a recommendation.",
+              "objective": "Learners will be able to recommend self-hosting or a managed API for an AI feature with defensible reasons.",
+              "outcome": "Learners' matrices and recommendations survive instructor questioning.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Vendor Lock-In, Multi-Cloud Awareness and Architecture Cost Review",
+          "hours": 2.5,
+          "description": "The closing chapter steps back from AWS to the industry: what vendor lock-in really costs, how multi-cloud and hybrid strategies trade complexity for portability, and how to review an architecture's cost as a whole. Learners finish with a full cost review of a realistic deployment, presented as if to a customer.",
+          "understanding": "Learners will understand lock-in as a managed trade-off rather than a sin, and will be able to review an architecture for both cost and portability.",
+          "why_important": "FDEs work inside customers' cloud strategies and must speak credibly about portability and cost in mixed environments.",
+          "terms": [
+            "Vendor lock-in",
+            "Portability",
+            "Multi-cloud",
+            "Data gravity",
+            "Exit cost",
+            "Architecture review"
+          ],
+          "examples": [
+            "Rating services from trivial to severe lock-in",
+            "A multi-cloud case study with shared data gravity",
+            "A full cost review of the reference stack with quantified savings"
+          ],
+          "applications": [
+            "Answering a customer's lock-in objection honestly",
+            "Planning a portability-conscious service choice",
+            "Running a quarterly cost review"
+          ],
+          "exercises": [
+            "Place ten services on a lock-in severity scale",
+            "Draft a short multi-cloud position statement",
+            "Deliver the architecture cost review presentation"
+          ],
+          "prereq_concepts": "The pricing, service and right-sizing material from chapters seven and eight.",
+          "outcomes": [
+            "Explain lock-in causes and estimate exit costs",
+            "Evaluate when multi-cloud is worth its overhead",
+            "Review an architecture's cost and present savings",
+            "Choose portability-conscious service substitutions"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Vendor Lock-In and Portability in Architecture Decisions",
+              "description": "Every service choice buys convenience at some portability price. Learners rank services from trivially replaceable to effectively permanent, map exit costs, and learn mitigation patterns such as standard interfaces and data-export plans. Lock-in is treated as a priced trade-off, not a taboo.",
+              "concepts": [
+                "Lock-in economics",
+                "Exit planning"
+              ],
+              "topics": [
+                "Sources of lock-in: data gravity, proprietary APIs, operations",
+                "Rating service portability",
+                "Estimating exit cost",
+                "Mitigation patterns",
+                "Standard and open alternatives"
+              ],
+              "terms": [
+                "Vendor lock-in",
+                "Data gravity",
+                "Exit cost",
+                "Portability"
+              ],
+              "example": "Worked rating: a plain Linux VM versus a managed queue versus a proprietary workflow engine, each placed on the lock-in scale with reasons.",
+              "hands_on": "Learners place ten cloud services on a lock-in severity scale and write exit notes for the worst three.",
+              "objective": "Learners will be able to assess and price the lock-in of a service choice.",
+              "outcome": "Learners' scale ratings match instructor reasoning on at least eight of ten services.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Multi-Cloud, Hybrid and Exit Strategies",
+              "description": "Multi-cloud is a strategy with real costs. This short lesson covers why enterprises run it — resilience, leverage, regulation — and what it adds: duplicated skills, tooling and slower delivery. Exit strategies and workload placement rules close the topic.",
+              "concepts": [
+                "Multi-cloud trade-offs",
+                "Workload placement"
+              ],
+              "topics": [
+                "Multi-cloud motives and myths",
+                "The overhead of duplicated tooling and skills",
+                "Hybrid as the practical middle",
+                "Placement by workload, not fashion",
+                "Exit strategy essentials"
+              ],
+              "terms": [
+                "Multi-cloud",
+                "Hybrid cloud",
+                "Exit strategy",
+                "Workload placement"
+              ],
+              "example": "Case discussion: a retailer keeping payment data on-premises while running recommendations in one public cloud and analytics in another.",
+              "hands_on": "Learners write a five-sentence multi-cloud position statement for a mid-size customer scenario.",
+              "objective": "Learners will be able to explain when multi-cloud pays off and when it does not.",
+              "outcome": "Learners' position statements name the deciding factors for the scenario.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Architecture Cost Review of a Sample Deployment",
+              "description": "The course capstone: learners review a realistic small deployment's architecture and bill, hunting oversized instances, missing lifecycle rules, idle resources and risky lock-ins. They produce a written review with prioritised savings and portability notes, presented to peers as if to a customer.",
+              "concepts": [
+                "Cost review method",
+                "Prioritised recommendations"
+              ],
+              "topics": [
+                "Reviewing a bill line by line",
+                "Cross-checking architecture against usage",
+                "Prioritising savings by effort and impact",
+                "Portability annotations",
+                "Presenting findings to a non-expert audience"
+              ],
+              "terms": [
+                "Cost review",
+                "Savings priority",
+                "Findings report"
+              ],
+              "example": "Instructor walkthrough of one complete review: findings, savings ranking and the rewritten architecture description.",
+              "hands_on": "Learners conduct a full cost review of the sample deployment and present the top three findings in five minutes.",
+              "objective": "Learners will be able to run and present a complete architecture cost review.",
+              "outcome": "Learners deliver a review whose savings are quantified, prioritised and correctly presented.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

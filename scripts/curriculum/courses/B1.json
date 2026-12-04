@@ -1,0 +1,1165 @@
+{
+  "code": "B1",
+  "school": "B",
+  "title": "How Computers, Operating Systems and the Internet Work",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course gives absolute beginners a complete, first-principles mental model of the machines they will work on for the rest of their careers. Learners study computer hardware (CPU, memory, storage), binary and hexadecimal data representation, and what operating systems actually do. The second third explains networks: packets, IP addresses, DNS, HTTP, browsers, TLS, latency and bandwidth, ending with where APIs live. The final third follows software from source code to running program: compilers versus interpreters, packages, dependencies, runtimes, and the SaaS, on-premise and cloud delivery models. Every concept is anchored in observable behaviour — the Task Manager, browser developer tools and hex viewers make the invisible visible.",
+  "studies": [
+    "CPU instruction cycles, the memory hierarchy and storage technologies",
+    "Binary and hexadecimal number systems and how bits encode numbers, text, images and sound",
+    "Operating system responsibilities: processes, scheduling, memory management and virtualisation",
+    "Packet-based networking: IP addresses, ports, routing, DNS, HTTP request/response and TLS",
+    "Compilers, interpreters, packages, dependencies, runtimes and execution environments",
+    "Software delivery models: SaaS, on-premise deployment and cloud-hosted applications"
+  ],
+  "why_fde": "FDEs diagnose customer issues that span hardware limits, network behaviour and software packaging, and they must reason about performance and errors without necessarily administering the systems themselves. This course supplies the hardware-to-web mental model that makes such reasoning possible, and the vocabulary to discuss it credibly with customer engineers.",
+  "prerequisites": "Learners should have completed A1 and A2. No prior technical knowledge is assumed for this course; every concept is taught from first principles.",
+  "technologies": [
+    "Windows Task Manager and macOS Activity Monitor",
+    "Browser developer tools (Network panel)",
+    "Hex viewer (HxD or xxd)",
+    "Windows Calculator in Programmer mode",
+    "nslookup and dig for DNS lookups",
+    "VirtualBox for guided virtual machine demonstrations",
+    "Wireshark (guided demonstration only)"
+  ],
+  "outcomes": [
+    "Learners can explain how a CPU executes instructions and how memory tiers differ in speed and purpose",
+    "Learners can convert between decimal, binary and hexadecimal and explain how bits encode text and media",
+    "Learners can describe what an operating system manages and distinguish programs, processes and virtual machines",
+    "Learners can trace a URL from DNS resolution through IP routing and HTTP to a rendered page",
+    "Learners can interpret HTTP status codes, headers and TLS indicators in browser developer tools",
+    "Learners can distinguish compiled, interpreted and packaged software and explain dependency conflicts",
+    "Learners can compare SaaS, on-premise and cloud delivery models against customer constraints"
+  ],
+  "assignments": [
+    "Anatomy of a Web Page Load — capture and annotate a full DNS-to-render trace of a favourite website using browser developer tools",
+    "Data Representation Drill — hand-convert numbers and characters between decimal, binary and hexadecimal, including a short encoded message",
+    "Software Journey Map — document the path of one open-source program from source repository to installed, running application",
+    "Delivery Model Comparison Matrix — classify ten real software products as SaaS, on-premise or cloud-hosted with justifications"
+  ],
+  "final_assessment": "A written and oral 'explain the machine' examination in which learners walk a non-technical audience from pressing Enter on a URL to seeing a rendered page, plus a practical quiz on binary conversion, HTTP responses and software delivery models.",
+  "modules": [
+    {
+      "code": "B1-M01",
+      "title": "Computer Architecture, Data Representation and Operating Systems",
+      "hours": 11,
+      "description": "This module opens the machine and explains, at concept level, what happens between pressing a key and seeing a result. Learners study the CPU's fetch-decode-execute cycle, the memory hierarchy from registers to disk, and how binary and hexadecimal represent every kind of data. The module then examines what an operating system manages — processes, memory and devices — and how virtualisation lets one machine behave as many.",
+      "purpose": "To give learners an accurate concept-level model of the hardware and system software underneath every program they will ever write, run or debug.",
+      "concepts_skills": [
+        "CPU components and the fetch-decode-execute instruction cycle",
+        "Memory hierarchy: registers, cache, RAM and persistent storage",
+        "Binary and hexadecimal number systems and unit prefixes",
+        "Encoding of numbers, text, images and sound as bits",
+        "Operating system responsibilities: process, memory and device management",
+        "Programs versus processes and multiprogramming intuition",
+        "Virtual machines, hypervisors and virtualisation intuition"
+      ],
+      "why_important": "Performance questions, crashes and resource limits cannot be reasoned about without understanding what the machine is actually doing.",
+      "prerequisites": "None within this course — the module assumes no prior computing knowledge.",
+      "objectives": [
+        "Identify the core hardware components of a computer and describe their roles",
+        "Trace one instruction through the fetch-decode-execute cycle",
+        "Convert numbers between decimal, binary and hexadecimal by hand",
+        "Explain how bits encode characters using ASCII and Unicode concepts",
+        "Describe what an operating system does when a program starts, runs and exits",
+        "Explain how virtualisation allows several isolated machines on one physical host"
+      ],
+      "activities": [
+        "Laboratory: observing CPU, memory and disk behaviour in Task Manager while running different workloads",
+        "Binary conversion drills with the Windows Calculator in Programmer mode, then repeated by hand",
+        "Hex viewer laboratory: opening a text file, an image and an executable to compare byte patterns",
+        "Guided demonstration: starting, pausing and terminating processes while observing memory allocation"
+      ],
+      "competencies": [
+        "Can reason about why an operation is CPU-bound, memory-bound or disk-bound",
+        "Can read sizes and addresses expressed in hexadecimal without intimidation",
+        "Can explain the boundary between hardware, operating system and application responsibilities",
+        "Can describe virtualisation and its benefits to a non-technical stakeholder"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Machine Underneath: CPUs, Memory and Storage",
+          "hours": 4.0,
+          "description": "This chapter opens with the question of what a computer actually is and answers it with the input-processing-output model and the stored-program concept. Learners then meet the CPU as an instruction-following engine and follow the fetch-decode-execute cycle. The chapter closes with the memory hierarchy, explaining why a program that fits in RAM feels instant while one that streams from disk does not.",
+          "understanding": "Learners understand that a computer is a stored-program machine that follows instructions at extraordinary speed, and that the trade-off between fast-small and slow-large memory shapes everything programs do.",
+          "why_important": "Every performance conversation an FDE will ever have bottoms out in these components.",
+          "terms": [
+            "CPU",
+            "fetch-decode-execute cycle",
+            "RAM",
+            "register",
+            "cache",
+            "persistent storage",
+            "stored-program concept"
+          ],
+          "examples": [
+            "Watching a video-export program pin one CPU core to 100 percent while memory stays low, proving the bottleneck is computation",
+            "Comparing Task Manager readings while copying a large file (disk-bound) against recalculating a spreadsheet (CPU-bound)",
+            "Timing the same search across an in-memory list and a disk-backed file to feel the memory hierarchy"
+          ],
+          "applications": [
+            "Sizing a customer's hardware before deploying an on-premise AI solution",
+            "Reading a customer's server specifications and anticipating performance bottlenecks before arrival",
+            "Explaining to a stakeholder why adding RAM, not a faster CPU, will fix their slowdown"
+          ],
+          "exercises": [
+            "Label a block diagram of a computer from memory and annotate data flow during one keystroke",
+            "Hand-trace the fetch-decode-execute cycle for a three-instruction program",
+            "Write a short quiz explanation of why a machine with little RAM feels slow even with an idle CPU"
+          ],
+          "prereq_concepts": "None — this is the entry chapter of the course.",
+          "outcomes": [
+            "Describe the input-processing-output model and the stored-program concept",
+            "Trace an instruction through the fetch-decode-execute cycle",
+            "Distinguish registers, cache, RAM and persistent storage by speed, size and cost",
+            "Classify a workload as CPU-bound, memory-bound or disk-bound from observable symptoms"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What a Computer Actually Is: Input, Processing, Output",
+              "description": "Learners strip away the mystique and define a computer as a machine that reads input, stores data, processes it with instructions and produces output. The stored-program concept — instructions living in memory like data — is introduced as the idea that makes modern software possible.",
+              "concepts": [
+                "Input-processing-output model",
+                "Stored-program concept",
+                "Hardware versus software responsibilities"
+              ],
+              "topics": [
+                "Defining computation without jargon",
+                "The four functions: input, processing, storage, output",
+                "Instructions as data: the stored-program breakthrough",
+                "Why 'the computer got it wrong' is almost never true"
+              ],
+              "terms": [
+                "input",
+                "output",
+                "stored-program concept",
+                "hardware"
+              ],
+              "example": "Demo: unplug the mouse and keyboard on a spare machine and predict which interactions stop, mapping each to the input-processing-output model.",
+              "hands_on": "Learners draw and label a four-block diagram of a laptop, then annotate it with three everyday interactions such as typing a document.",
+              "objective": "Learners will be able to describe a computer as an input-processing-output machine whose behaviour is entirely determined by stored instructions.",
+              "outcome": "A correctly labelled system diagram plus a one-paragraph explanation of the stored-program concept in the learner's own words.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Inside the CPU: The Fetch-Decode-Execute Cycle",
+              "description": "The CPU is revealed as a relentless instruction-follower. Learners walk one simple instruction — add two numbers — through fetch, decode and execute, and see how clock speed and cores translate into the performance numbers on a specification sheet.",
+              "concepts": [
+                "Instruction cycle",
+                "Clock speed and cores",
+                "Registers as working memory"
+              ],
+              "topics": [
+                "What the CPU can and cannot do",
+                "Fetch, decode, execute and the program counter",
+                "Registers and why they exist",
+                "GHz, cores and what 'faster' really means",
+                "Why buying a faster CPU rarely fixes everything"
+              ],
+              "terms": [
+                "program counter",
+                "register",
+                "clock speed",
+                "core"
+              ],
+              "example": "Demo: a human 'CPU' exercise where learners act out fetch, decode and execute using index cards holding simple add and store instructions.",
+              "hands_on": "Learners hand-trace a five-instruction program on paper, filling a table of program counter, register and memory values at each step.",
+              "objective": "Learners will be able to trace an instruction through the fetch-decode-execute cycle and explain what registers and the program counter hold.",
+              "outcome": "A completed instruction-trace table that correctly predicts final register and memory state.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "From Registers to Hard Drives: The Memory Hierarchy",
+              "description": "Learners meet the trade-off that defines computing: fast memory is small and expensive, slow memory is large and cheap. The lesson builds the hierarchy from registers through cache to RAM and storage, and shows why the same operation feels instant or agonising depending on where data lives.",
+              "concepts": [
+                "Memory hierarchy",
+                "Volatile versus persistent memory",
+                "Latency and bandwidth of storage tiers"
+              ],
+              "topics": [
+                "Registers, cache, RAM and storage compared",
+                "Why RAM loses its contents at power-off",
+                "SSD versus HDD and why it matters",
+                "Virtual memory and paging intuition",
+                "Reading storage specifications critically"
+              ],
+              "terms": [
+                "memory hierarchy",
+                "volatile memory",
+                "SSD",
+                "virtual memory"
+              ],
+              "example": "Demo: opening a small spreadsheet instantly after first load (cached) versus cold-starting a large application (disk read), timed with a stopwatch.",
+              "hands_on": "Learners run Task Manager, classify running applications by memory footprint, and predict which will slow a machine with 4 GB of RAM.",
+              "objective": "Learners will be able to order memory tiers by speed, size, cost and volatility and predict where a given workload's bottleneck lies.",
+              "outcome": "A ranked memory-tier table with a written prediction of bottleneck behaviour for three described workloads.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Bits, Bytes and Number Systems: How Computers Represent Everything",
+          "hours": 3.5,
+          "description": "Computers only know two states, yet they store novels, photographs and films. This chapter teaches binary as a counting system exactly like decimal, then hexadecimal as the programmer's shorthand. Learners then watch bits become meaning: numbers, characters, pixels and sampled sound, discovering that encoding conventions, not magic, make it all work.",
+          "understanding": "Learners understand that every piece of digital content is a pattern of bits whose meaning comes from agreed encodings, and that hexadecimal is simply a compact way for humans to read those patterns.",
+          "why_important": "Encoding errors corrupt customer data silently, and an FDE who cannot read bits cannot debug them.",
+          "terms": [
+            "bit",
+            "byte",
+            "binary number system",
+            "hexadecimal",
+            "ASCII",
+            "Unicode",
+            "encoding"
+          ],
+          "examples": [
+            "Decoding the byte 01000001 as the number 65, the character 'A' in ASCII, and part of an image pixel, showing meaning depends on interpretation",
+            "Using Windows Calculator in Programmer mode to convert a customer's IP address octets into binary",
+            "Reading the file-size difference between a plain-text log and its UTF-8 encoded counterpart with non-Latin characters"
+          ],
+          "applications": [
+            "Diagnosing character corruption in customer-exported data files",
+            "Reading memory addresses and network octets in technical documentation",
+            "Understanding file sizes and data-transfer estimates in customer environments"
+          ],
+          "exercises": [
+            "Convert ten values between decimal, binary and hexadecimal by hand, then verify with Programmer mode",
+            "Encode a five-letter word in binary ASCII and exchange with a partner to decode",
+            "Explain in writing why a 100-character string can occupy different byte counts in different encodings"
+          ],
+          "prereq_concepts": "Chapter 1's stored-program model and the role of memory as a container of bit patterns.",
+          "outcomes": [
+            "Convert accurately between decimal, binary and hexadecimal",
+            "Explain how a byte encodes a number, a character and a pixel colour",
+            "Read file sizes and memory addresses expressed with unit prefixes correctly",
+            "Diagnose a simple encoding mismatch between two systems"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Counting in Binary: How Two Digits Represent Any Number",
+              "description": "Binary is not new mathematics; it is the same counting learners already do, in a different base. Place values of two replace place values of ten, and any number becomes a pattern of ones and zeros the machine can store.",
+              "concepts": [
+                "Positional number systems",
+                "Binary place values",
+                "Counting range of a byte"
+              ],
+              "topics": [
+                "Decimal place values revisited",
+                "Counting to sixteen in binary",
+                "Why eight bits give 256 values",
+                "Powers of two and why they appear everywhere",
+                "Overflow when a number exceeds its bits"
+              ],
+              "terms": [
+                "positional notation",
+                "binary",
+                "bit",
+                "overflow"
+              ],
+              "example": "Demo: building a binary counter with four light switches, flipping them in sequence to count from 0 to 15 while naming each pattern aloud.",
+              "hands_on": "Learners hand-convert eight customer-data values (order counts, page numbers, record identifiers) from decimal to binary and back, then verify with Programmer mode.",
+              "objective": "Learners will be able to convert whole numbers between decimal and binary and explain the counting limit of a byte.",
+              "outcome": "Ten correct hand conversions, including one deliberate overflow case that learners catch and explain.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Hexadecimal: The Programmer's Shorthand for Bit Patterns",
+              "description": "Long binary strings are unreadable for humans, so programmers compress every four bits into one hexadecimal digit. Learners practise converting between binary, hex and decimal, then discover hex in IP addresses, colour codes, MAC addresses and memory dumps.",
+              "concepts": [
+                "Hexadecimal digits and nibbles",
+                "Hex as binary compression",
+                "Where hex appears in practice"
+              ],
+              "topics": [
+                "The sixteen hex digits and their values",
+                "Grouping bits in fours",
+                "Converting binary to hex by inspection",
+                "Hex colour codes on web pages",
+                "Recognising hex in addresses and error dumps"
+              ],
+              "terms": [
+                "hexadecimal",
+                "nibble",
+                "MAC address",
+                "memory dump"
+              ],
+              "example": "Demo: picking two brand colours from a website's CSS, decoding their hex values into red, green and blue intensities.",
+              "hands_on": "Learners convert a list of binary byte values from a mock memory dump into hexadecimal and read out two MAC addresses.",
+              "objective": "Learners will be able to convert byte values between binary and hexadecimal by inspection and recognise common places hex appears.",
+              "outcome": "A completed hex conversion worksheet including decoded colour codes and MAC addresses.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "From Bits to Meaning: Encoding Numbers, Text, Images and Sound",
+              "description": "Bits have no inherent meaning; encodings give them one. Learners see how signed integers, ASCII and Unicode characters, RGB pixels and sampled audio are all conventions layered over bit patterns — and why systems that disagree about the convention corrupt each other's data.",
+              "concepts": [
+                "Encoding conventions",
+                "ASCII and Unicode",
+                "Sampling and quantisation"
+              ],
+              "topics": [
+                "Signed integers with a sign bit",
+                "ASCII table lookup",
+                "Unicode and multi-byte characters",
+                "Images as grids of RGB pixels",
+                "Sound as sampled amplitudes",
+                "Mojibake from mismatched encodings"
+              ],
+              "terms": [
+                "encoding",
+                "ASCII",
+                "Unicode",
+                "sampling"
+              ],
+              "example": "Demo: pasting text copied from an old customer system into a modern editor and watching characters turn to mojibake, then fixing the encoding.",
+              "hands_on": "Learners use an online Unicode table to encode their names in binary, and manually decode a partner's encoded message.",
+              "objective": "Learners will be able to explain how the same bits legitimately represent different content under different encodings and identify a mismatch symptom.",
+              "outcome": "A correctly encoded and decoded exchange of name messages plus a written diagnosis of one mojibake example.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "What an Operating System Actually Does",
+          "hours": 3.5,
+          "description": "Without an operating system, every program would need to drive the hardware itself and no two programs could share the machine. This chapter positions the OS as the manager standing between applications and hardware. Learners examine processes, scheduling and memory management, then see how virtualisation extends the idea into many machines on one host.",
+          "understanding": "Learners understand the OS as a resource manager that creates the illusion of many simultaneous programs on shared hardware, and virtualisation as the same trick applied to whole machines.",
+          "why_important": "Deployment, performance and security conversations all bottom out in what the operating system manages and isolates.",
+          "terms": [
+            "operating system",
+            "process",
+            "scheduler",
+            "kernel",
+            "driver",
+            "virtual machine",
+            "hypervisor"
+          ],
+          "examples": [
+            "Opening Task Manager during a video call to show dozens of processes sharing one CPU without colliding",
+            "Force-quitting a frozen application to demonstrate that the OS survives an application crash and reclaims its memory",
+            "Starting a small virtual machine on a laptop to run a second operating system inside a window"
+          ],
+          "applications": [
+            "Assessing whether a customer's server can host an additional application",
+            "Interpreting process and memory readings when a deployed solution misbehaves",
+            "Understanding virtualised infrastructure at customer sites before deploying into it"
+          ],
+          "exercises": [
+            "Match ten everyday computer events to the OS responsibility that handles them",
+            "Capture a process table snapshot, identify the heaviest process, and write a one-paragraph explanation of what the scheduler is doing",
+            "Draw a diagram showing two virtual machines sharing one physical host's CPU and RAM"
+          ],
+          "prereq_concepts": "The hardware model of Chapter 1 and bit patterns as stored data from Chapter 2.",
+          "outcomes": [
+            "List the core responsibilities of an operating system",
+            "Distinguish a program from a running process",
+            "Explain scheduling and memory management in plain language",
+            "Describe virtual machines and hypervisors and why enterprises use them"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The OS as Manager: Processes, Memory and Devices",
+              "description": "Learners meet the operating system as the intermediary every program must ask for resources. The kernel, drivers and system-call idea are introduced gently, and everyday frustrations — slow launches, frozen apps, missing drivers — are mapped to what the manager is doing behind the scenes.",
+              "concepts": [
+                "Kernel and user space",
+                "System calls",
+                "Resource management"
+              ],
+              "topics": [
+                "What runs when a computer boots",
+                "The kernel as gatekeeper of hardware",
+                "Drivers as translators for devices",
+                "How programs request resources through system calls",
+                "User accounts and protection boundaries"
+              ],
+              "terms": [
+                "kernel",
+                "driver",
+                "system call",
+                "user space"
+              ],
+              "example": "Demo: playing audio while copying files and browsing, then showing in Task Manager that three applications share one audio device through the OS.",
+              "hands_on": "Learners map ten daily computer actions onto a responsibility checklist of the OS, marking which resources each action touches.",
+              "objective": "Learners will be able to name the operating system's core responsibilities and explain why programs cannot access hardware directly.",
+              "outcome": "A completed OS responsibility checklist that correctly attributes each daily action to process, memory, device or file management.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Programs versus Processes: How Many Apps Run at Once",
+              "description": "A program on disk is inert; a process is that program brought to life with memory, an execution state and a slice of the CPU. Learners watch the scheduler switch between dozens of processes thousands of times a second, creating the illusion of simultaneity when cores are fewer than processes.",
+              "concepts": [
+                "Process state",
+                "Context switching",
+                "Multitasking illusion"
+              ],
+              "topics": [
+                "From installed program to running process",
+                "Process states: ready, running, waiting",
+                "Context switching overhead",
+                "How a frozen app differs from a busy one",
+                "Process IDs and what killing a process means"
+              ],
+              "terms": [
+                "process",
+                "context switch",
+                "process ID",
+                "scheduler"
+              ],
+              "example": "Demo: launching fifteen browser tabs and a video call, then sorting Task Manager by CPU to identify which processes the scheduler favours.",
+              "hands_on": "Learners start, pause and terminate processes in Task Manager, recording process IDs and observing memory reclaimed after each closure.",
+              "objective": "Learners will be able to explain how one CPU appears to run dozens of programs and to distinguish a busy process from a stuck one.",
+              "outcome": "A process observation log with correctly identified states and a written explanation of the multitasking illusion.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Virtual Machines and Hypervisors: Many Computers on One Host",
+              "description": "Virtualisation answers the question of tricking one physical machine into being several. A hypervisor gives each guest machine a private slice of CPU, memory and disk. Learners learn why enterprises virtualise almost everything and how cloud platforms industrialise the same idea.",
+              "concepts": [
+                "Hypervisor types",
+                "Guest versus host",
+                "Virtualised resources"
+              ],
+              "topics": [
+                "Why one application per server wastes hardware",
+                "Type 1 versus Type 2 hypervisors at concept level",
+                "Snapshots and rollback",
+                "Why cloud is datacentres of virtual machines",
+                "Containers as a lighter cousin — awareness only"
+              ],
+              "terms": [
+                "virtual machine",
+                "hypervisor",
+                "guest OS",
+                "snapshot"
+              ],
+              "example": "Demo: booting a small Linux virtual machine on a laptop and taking a snapshot seconds before deliberately breaking a setting, then rolling back.",
+              "hands_on": "Learners draw the layering of one physical host, its hypervisor and two guest machines, and annotate which resource each layer owns.",
+              "objective": "Learners will be able to explain virtualisation, the hypervisor's role and why enterprises and cloud providers rely on it.",
+              "outcome": "A labelled virtualisation stack diagram plus a three-sentence explanation of snapshot rollback for a customer scenario.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B1-M02",
+      "title": "Networks, the Internet and the Web Platform",
+      "hours": 11,
+      "description": "This module follows a web request from the moment a URL is typed to the moment pixels appear. Learners study how packets find their way across the internet using IP addresses, how DNS turns names into addresses, and how HTTP structures every conversation between browser and server. The module closes with TLS-secured traffic, the physics of latency and bandwidth, and a first map of where APIs live.",
+      "purpose": "To make the network — the single most common source of customer-side failures an FDE will meet — visible, explainable and debuggable at concept level.",
+      "concepts_skills": [
+        "Client-server model and packet-switched networking",
+        "IP addresses, ports and routing intuition",
+        "DNS name resolution and caching",
+        "HTTP requests, responses, headers, status codes and cookies",
+        "Browser anatomy: rendering, JavaScript execution and developer tools",
+        "TLS and HTTPS at concept level",
+        "Latency, bandwidth and round-trip time",
+        "Locating APIs in the client-server landscape"
+      ],
+      "why_important": "When a customer says 'the system is down', the FDE must immediately reason about whether the failure is DNS, routing, HTTP, TLS or the application.",
+      "prerequisites": "Learners should have completed module B1-M01.",
+      "objectives": [
+        "Describe how data crosses a network in packets",
+        "Explain the roles of IP addresses, ports and routers in delivery",
+        "Trace a DNS lookup and explain caching failures",
+        "Read an HTTP exchange in browser developer tools",
+        "Explain what TLS does and does not protect",
+        "Estimate why an operation is slow using latency and bandwidth reasoning"
+      ],
+      "activities": [
+        "Laboratory: capture a page load in the browser Network panel and label every request, from DNS to last image",
+        "Guided demonstration: run nslookup against several domains and compare cached versus uncached resolution times",
+        "Packet-tracing exercise: follow a request across client, router, ISP and server on a printed network map",
+        "Latency experiments: measure ping times to nearby and distant servers and correlate with page-load times"
+      ],
+      "competencies": [
+        "Can narrate the journey of a request from URL to rendered page",
+        "Can use browser developer tools to inspect requests, headers and status codes",
+        "Can reason about whether a reported problem is network, DNS or application",
+        "Can explain HTTPS to a non-technical stakeholder accurately"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "How Data Travels: Packets, Addresses and Routing",
+          "hours": 4.0,
+          "description": "No wire connects a learner's laptop to a distant server, yet data arrives. This chapter explains packet switching: messages are chopped into packets, each labelled with source and destination addresses, routed hop by hop and reassembled. Learners also meet ports — the apartment numbers inside an address — and the client-server model that organises almost every online interaction.",
+          "understanding": "Learners understand that networks deliver small, addressed packets independently and reassemble them, and that clients initiate conversations with servers that listen on numbered ports.",
+          "why_important": "Understanding that data is chopped, addressed and routed explains intermittent failures, partial page loads and why 'the internet is down' is rarely the whole story.",
+          "terms": [
+            "packet",
+            "IP address",
+            "router",
+            "port",
+            "client-server model",
+            "packet switching",
+            "TCP"
+          ],
+          "examples": [
+            "Tracing a route with a visual tool to show the eight-to-twelve hops between a home laptop and a website server",
+            "Demonstrating a partial page load when one image request times out, showing packets arrive independently",
+            "Showing that a web server and a mail server can share one machine by listening on different ports"
+          ],
+          "applications": [
+            "Explaining to a customer why their branch office suffers slow cloud access while headquarters does not",
+            "Reading firewall rules that block specific ports on customer networks",
+            "Diagnosing whether an outage is local, regional or application-side"
+          ],
+          "exercises": [
+            "Label a hop-by-hop diagram of a packet's journey with every device class encountered",
+            "Given a list of services, identify the well-known ports each uses",
+            "Write a plain-language explanation of packet switching for a customer email"
+          ],
+          "prereq_concepts": "The machine model of Chapters 1-3, especially processes communicating through the operating system.",
+          "outcomes": [
+            "Describe how packet switching delivers data across the internet",
+            "Distinguish IP addresses, ports and the roles of routers",
+            "Explain the client-server model with everyday examples",
+            "Predict which party initiates communication in common scenarios"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What a Network Is and Why Clients Ask Servers",
+              "description": "Networks are introduced as agreements that let machines exchange messages. The client-server model is built from familiar experiences — ordering at a restaurant counter — before learners see that browsing, email, streaming and app notifications are all the same pattern in different clothes.",
+              "concepts": [
+                "Network as shared protocol",
+                "Client-server model",
+                "Servers that listen"
+              ],
+              "topics": [
+                "What joining a network means",
+                "Clients initiate, servers respond",
+                "Everyday client-server encounters",
+                "Where servers physically live",
+                "Peer-to-peer as the alternative pattern"
+              ],
+              "terms": [
+                "client",
+                "server",
+                "protocol",
+                "host"
+              ],
+              "example": "Demo: a 'human network' where learners pass addressed envelopes to a single 'server' learner who answers each request in turn.",
+              "hands_on": "Learners classify ten everyday digital interactions (map lookup, video call, file sync) as client-server or peer-to-peer and justify each label.",
+              "objective": "Learners will be able to explain the client-server model and identify the role of each party in common online interactions.",
+              "outcome": "A completed classification table with correct client, server and data-direction labels for all ten interactions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "IP Addresses, Ports and the Journey of a Packet",
+              "description": "Every device on a network gets an address, and every conversation on a device gets a port number. Learners follow a single packet from a laptop through home routers, ISP equipment and backbone links to its destination, watching addresses guide it at every hop before reassembly at the far end.",
+              "concepts": [
+                "IP addressing",
+                "Port numbers",
+                "Hop-by-hop routing"
+              ],
+              "topics": [
+                "IPv4 addresses read as four octets",
+                "Private versus public addresses",
+                "Well-known ports: 80, 443, 22, 25",
+                "Routers as forwarding decisions",
+                "TCP reliability intuition"
+              ],
+              "terms": [
+                "IP address",
+                "port",
+                "router",
+                "TCP"
+              ],
+              "example": "Demo: running a visual traceroute to a news website and naming the ISP and backbone devices at each hop.",
+              "hands_on": "Learners run a traceroute from their machine to three websites, record hop counts and timings, and mark plausible network boundaries on the output.",
+              "objective": "Learners will be able to explain how addresses and ports steer a packet to one specific program on one specific machine.",
+              "outcome": "An annotated traceroute printout identifying hops, timing jumps and the network transition points.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "DNS: How Names Become Addresses",
+              "description": "Humans remember names; networks need numbers. DNS is the internet's phone book, and this lesson follows a lookup from browser cache through resolver to authoritative server. Learners meet the caching layers that make DNS fast — and the stale records that make it occasionally wrong.",
+              "concepts": [
+                "Name resolution",
+                "Hierarchical DNS lookup",
+                "TTL and caching"
+              ],
+              "topics": [
+                "Why IP addresses cannot be the user interface",
+                "Resolvers, root, TLD and authoritative servers",
+                "Cache layers and time-to-live",
+                "Symptoms of stale or failed DNS",
+                "Domain ownership and record types at concept level"
+              ],
+              "terms": [
+                "DNS",
+                "resolver",
+                "time-to-live",
+                "authoritative server"
+              ],
+              "example": "Demo: running nslookup on a freshly changed subdomain and observing old and new answers from different resolvers during propagation.",
+              "hands_on": "Learners perform lookups for three domains, sketch the lookup chain each answer travelled, and predict when a cached record expires.",
+              "objective": "Learners will be able to trace how a domain name resolves to an IP address and explain why changes take time to spread.",
+              "outcome": "A drawn DNS resolution chain with correctly ordered cache layers and a written propagation explanation.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "HTTP, the Web Platform and How Browsers Work",
+          "hours": 4.0,
+          "description": "With addresses and routing in place, the question becomes what a browser and server actually say to each other. This chapter dissects the HTTP request-response conversation — verbs, headers, status codes and cookies — and then looks inside the browser as it parses HTML, runs JavaScript and calls APIs. Learners finish able to read any Network panel entry with confidence.",
+          "understanding": "Learners understand HTTP as a strict request-response conversation and the browser as a client that renders, executes and fetches — the foundation for all later API work.",
+          "why_important": "Every API integration, web debugging session and customer demo an FDE performs will involve reading HTTP exchanges.",
+          "terms": [
+            "HTTP request",
+            "HTTP method",
+            "status code",
+            "header",
+            "cookie",
+            "HTML rendering",
+            "API endpoint"
+          ],
+          "examples": [
+            "Reading a 404 response for a mistyped URL and a 500 response when a demo backend is stopped, contrasting who is at fault",
+            "Inspecting request headers in the Network panel to find the browser's identity and the cookies attached to a request",
+            "Watching a browser load a page: the HTML document first, then scripts, styles and images as separate requests"
+          ],
+          "applications": [
+            "Diagnosing whether a failed integration is authentication, endpoint or server side from status codes alone",
+            "Explaining to a customer what a 429 rate-limit response means for their team's automation",
+            "Reading API documentation with the vocabulary of methods, endpoints and payloads"
+          ],
+          "exercises": [
+            "Match ten status codes to plain-language meanings and likely causes",
+            "Capture a login page load and label method, URL, status and content type of every request",
+            "Write a dialogue between browser and server as a text-message conversation for a page redirect"
+          ],
+          "prereq_concepts": "The client-server model and packet delivery from Chapter 4.",
+          "outcomes": [
+            "Dissect an HTTP request and response into method, URL, headers and body",
+            "Classify status codes by family and likely cause",
+            "Explain what a browser does with HTML, JavaScript and API responses",
+            "Use browser developer tools to inspect a real page load unaided"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Anatomy of an HTTP Request and Response",
+              "description": "Learners open the browser's Network panel and dissect their first real request-response pair. The request line, headers and optional body are labelled, and the response's status line and content type are decoded. Learners discover HTTP is deliberately readable — a conversation, not dark magic.",
+              "concepts": [
+                "Request line and headers",
+                "Response status line",
+                "Content types"
+              ],
+              "topics": [
+                "GET and POST at concept level",
+                "What headers tell the server",
+                "Status line and content types",
+                "The request body and form submissions",
+                "Statelessness of HTTP"
+              ],
+              "terms": [
+                "HTTP method",
+                "header",
+                "status code",
+                "content type"
+              ],
+              "example": "Demo: submitting a search form with developer tools open and identifying the method, target URL and encoded query the browser sent.",
+              "hands_on": "Learners capture a page load of a public website and complete a request anatomy table for three request-response pairs.",
+              "objective": "Learners will be able to break any HTTP exchange into its parts and say what each part contributes to the conversation.",
+              "outcome": "A completed anatomy table covering method, URL, key headers, status and content type for three captured pairs.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Status Codes, Cookies and Staying Logged In",
+              "description": "Status code families tell a story: 2xx succeeded, 3xx moved, 4xx the client erred, 5xx the server erred. Learners then learn how a stateless protocol remembers them anyway — cookies carrying session identity on every request — and why clearing cookies logs you out everywhere.",
+              "concepts": [
+                "Status code families",
+                "Cookies and session state",
+                "Redirects"
+              ],
+              "topics": [
+                "The four status families and famous members",
+                "What a cookie actually contains",
+                "Login flows at concept level",
+                "Redirect chains and why they happen",
+                "What it means that HTTP itself is stateless"
+              ],
+              "terms": [
+                "status code",
+                "cookie",
+                "session",
+                "redirect"
+              ],
+              "example": "Demo: logging into a website with developer tools open, then deleting the session cookie and refreshing to be logged out instantly.",
+              "hands_on": "Learners browse a site, record every status code encountered including a redirect chain, and inspect which cookies were sent on each request.",
+              "objective": "Learners will be able to classify any status code, explain cookie-based sessions and trace a redirect chain.",
+              "outcome": "A status-code log with correct family labels and a written explanation of the login-logout cookie experiment.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Inside the Browser: Rendering, JavaScript and Where APIs Live",
+              "description": "The browser is the most-used program most people never think about. Learners follow a downloaded HTML document as it becomes a rendered page, see JavaScript make additional requests after load, and learn the vocabulary of endpoints and APIs that every later school will build on.",
+              "concepts": [
+                "HTML parsing and rendering",
+                "JavaScript as client logic",
+                "APIs as server doors"
+              ],
+              "topics": [
+                "From HTML bytes to a rendered page",
+                "What the browser engine does",
+                "JavaScript fetching more data after load",
+                "APIs and endpoints in the Network panel",
+                "Where web apps store their data"
+              ],
+              "terms": [
+                "rendering engine",
+                "JavaScript",
+                "API",
+                "endpoint"
+              ],
+              "example": "Demo: disabling JavaScript on a live dashboard to watch it render as an empty shell, then re-enabling to see API calls fill it with data.",
+              "hands_on": "Learners load a public data dashboard, list every endpoint the page calls, and sketch which UI element each API response feeds.",
+              "objective": "Learners will be able to describe what a browser does with HTML, script and API responses, and locate endpoints in the Network panel.",
+              "outcome": "A sketched page-to-endpoint map linking each visible component of a dashboard to the API call that populated it.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "TLS, Latency and the Realities of Network Performance",
+          "hours": 3.0,
+          "description": "The web module closes with two realities every FDE must internalise: security and physics. TLS is explained as the envelope-sealing ceremony that turns HTTP into HTTPS, without cryptography detail. Latency and bandwidth are then distinguished with memorable numbers, so learners can reason about why the same request feels instant in one office and unusable in another.",
+          "understanding": "Learners understand what HTTPS guarantees and what it does not, and can reason about response times using latency, bandwidth and round trips rather than vague 'slowness'.",
+          "why_important": "Customer complaints about 'the system being slow' are resolved by reasoning about latency, bandwidth, distance and round trips — skills introduced here.",
+          "terms": [
+            "TLS",
+            "HTTPS",
+            "certificate",
+            "latency",
+            "bandwidth",
+            "round trip time",
+            "CDN"
+          ],
+          "examples": [
+            "Comparing ping times to a server in the same country versus another continent and feeling distance as delay",
+            "Inspecting a padlock and certificate details for a real site, then reading the browser warning for a self-signed certificate",
+            "Downloading the same large file on fast and slow connections to separate bandwidth from latency effects"
+          ],
+          "applications": [
+            "Setting customer expectations about response times for cross-region deployments",
+            "Explaining what a certificate warning means during on-site setup",
+            "Justifying a CDN or local cache in a solution proposal"
+          ],
+          "exercises": [
+            "Estimate total load time for a page requiring three round trips under given latency figures",
+            "Correct a paragraph of confused security claims about HTTPS",
+            "Write three realistic causes of 'the app is slow today' ranked by likelihood"
+          ],
+          "prereq_concepts": "The HTTP request-response model and browser behaviour from Chapter 5.",
+          "outcomes": [
+            "Explain what TLS adds to HTTP at concept level",
+            "Distinguish latency from bandwidth with examples of each",
+            "Estimate round-trip costs for simple page loads",
+            "List where APIs and services physically sit in the client-server-cloud landscape"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "TLS and the Padlock: What HTTPS Actually Protects",
+              "description": "Learners see why sending credit-card details as plain HTTP is like shouting them across a room. TLS is presented as certificates proving identity plus sealed envelopes for content — no mathematics — including what the padlock does and does not mean, and what happens when certificates expire.",
+              "concepts": [
+                "Encryption in transit",
+                "Certificates and identity",
+                "Trust warnings"
+              ],
+              "topics": [
+                "Eavesdropping on unencrypted traffic — concept only",
+                "Certificates as identity documents",
+                "What the padlock guarantees",
+                "Expired and self-signed certificate warnings",
+                "Certificate management at customer sites"
+              ],
+              "terms": [
+                "TLS",
+                "HTTPS",
+                "certificate",
+                "certificate authority"
+              ],
+              "example": "Demo: visiting an HTTPS site and an intentionally bad-certificate test page, comparing browser behaviour and warning screens.",
+              "hands_on": "Learners inspect the certificate details of three sites, recording issuer, validity dates and what a warning would mean during a customer deployment.",
+              "objective": "Learners will be able to explain what HTTPS protects, what it does not, and how to react to certificate warnings on customer sites.",
+              "outcome": "A completed certificate inspection table and a short written script for explaining a certificate warning to a customer.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Latency versus Bandwidth: Why Fast Connections Still Feel Slow",
+              "description": "Bandwidth is how wide the pipe is; latency is how long the first drop takes to arrive. Learners internalise memorable reference numbers for round trips near and far, and discover why many small requests can be slower than one large download.",
+              "concepts": [
+                "Latency",
+                "Bandwidth",
+                "Round-trip cost"
+              ],
+              "topics": [
+                "The two axes of network speed",
+                "Distance as unavoidable delay",
+                "Reference latencies worth memorising",
+                "Why a bigger pipe cannot fix distance",
+                "Round trips multiplied by request count"
+              ],
+              "terms": [
+                "latency",
+                "bandwidth",
+                "round trip",
+                "jitter"
+              ],
+              "example": "Demo: timing identical API calls to a nearby and a distant server with developer tools, showing the same payload feels different because of first-byte delay.",
+              "hands_on": "Learners ping three servers at increasing distances, plot the results, and estimate the round-trip budget of a page needing five sequential requests.",
+              "objective": "Learners will be able to distinguish latency from bandwidth and estimate how round trips dominate perceived speed.",
+              "outcome": "A latency measurement table and a correct estimation of page-load time for a five-request sequence.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Where APIs Live: Servers, Datacentres and the Cloud",
+              "description": "The module's final lesson positions everything on a map. Learners locate the servers behind familiar services, understand that 'the cloud' is datacentres of virtual machines like those from module one, and meet content delivery networks as latency's partial cure. The API landscape introduced here anchors all later schools.",
+              "concepts": [
+                "Datacentres and cloud regions",
+                "APIs as public doors on private systems",
+                "CDNs as nearby copies"
+              ],
+              "topics": [
+                "Where a request physically ends up",
+                "Cloud regions and why location matters",
+                "CDNs as copies near users",
+                "Public versus internal APIs",
+                "What an FDE plugs into on a customer site"
+              ],
+              "terms": [
+                "datacentre",
+                "cloud region",
+                "CDN",
+                "public API"
+              ],
+              "example": "Demo: resolving a popular streaming site's domain from two different regions and observing different nearby server addresses, revealing CDN edge locations.",
+              "hands_on": "Learners draw an end-to-end map for one familiar mobile app, placing the client, DNS, CDN, cloud region and database, and mark where latency is spent.",
+              "objective": "Learners will be able to describe where the servers behind everyday services physically live and how that placement shapes performance.",
+              "outcome": "A complete client-to-cloud map with correctly labelled hops, regions and the longest latency link identified.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "B1-M03",
+      "title": "How Software Is Built, Packaged and Run",
+      "hours": 8,
+      "description": "This module follows software from a programmer's keyboard to a running program on a customer's machine. Learners distinguish compilers from interpreters, understand runtimes and why the same program behaves differently on different systems, and then meet packages and dependencies — the mechanism behind 'works on my machine'. The module closes with the three delivery models every enterprise buys: SaaS, on-premise and cloud.",
+      "purpose": "To demystify how software arrives on machines so learners can install, discuss and troubleshoot the tools they and their customers use.",
+      "concepts_skills": [
+        "Source code, machine code and the build idea",
+        "Compilers versus interpreters and their trade-offs",
+        "Runtimes, execution environments and portability",
+        "Libraries, packages, versions and dependencies",
+        "Package managers and installation mechanics",
+        "SaaS, on-premise and cloud delivery models",
+        "Dependency-conflict diagnosis"
+      ],
+      "why_important": "FDEs constantly install, configure and explain software across customer environments and must reason about versions, dependencies and delivery models fluently.",
+      "prerequisites": "Learners should have completed modules B1-M01 and B1-M02.",
+      "objectives": [
+        "Explain what happens between writing source code and running a program",
+        "Contrast compiled and interpreted execution with concrete examples",
+        "Explain what a runtime provides and why versions matter",
+        "Define packages, dependencies and version constraints",
+        "Compare SaaS, on-premise and cloud delivery against customer criteria"
+      ],
+      "activities": [
+        "Guided demonstration: run one small program through both an interpreter and a compiled form and compare the experience",
+        "Install a real application via a package manager and then manually, comparing what each step hides",
+        "Delivery-model sorting exercise with cards for twenty well-known products",
+        "Dependency inspection: view the dependency list of a popular open-source tool and draw its tree"
+      ],
+      "competencies": [
+        "Can explain installation failures caused by missing runtimes or conflicting versions",
+        "Can classify any enterprise product by delivery model and licence implications",
+        "Can reason about which delivery model fits a customer's constraints",
+        "Can describe the journey from source code to running program without gaps"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "From Source Code to Running Program",
+          "hours": 4.0,
+          "description": "Software does not spring into existence installed; it is written, translated and executed. This chapter opens the programmer's world just enough: source code as precise text, compilation as translation to machine code, and interpretation as live translation. Learners finish with the runtime concept — the environment a program needs around it — and why identical code can behave differently on different machines.",
+          "understanding": "Learners understand that source code must be translated before hardware can act on it, that translation can happen all at once or line by line, and that programs depend on a runtime environment that varies between machines.",
+          "why_important": "Installation errors, version conflicts and cross-machine debugging all trace back to translation and runtime differences.",
+          "terms": [
+            "source code",
+            "compiler",
+            "interpreter",
+            "machine code",
+            "runtime",
+            "portability",
+            "build"
+          ],
+          "examples": [
+            "Compiling a tiny program once, then running the same unchanged binary on two machines — one of which rejects it for a missing library",
+            "Contrasting an interpreted script that runs immediately after edits against a compiled program that must be rebuilt first",
+            "Reading the runtime version requirement printed by a failed installation of a real tool"
+          ],
+          "applications": [
+            "Choosing tools that will install cleanly across a customer's mixed fleet of machines",
+            "Explaining why a fix works on the developer's laptop but not the customer's server",
+            "Reading error messages about missing frameworks and runtime versions"
+          ],
+          "exercises": [
+            "Order and caption six cards depicting the source-to-running-program pipeline",
+            "Diagnose three written installation failure scenarios by identifying the missing runtime or library",
+            "Write a customer-facing explanation of why a Python program needs Python installed but a compiled installer does not"
+          ],
+          "prereq_concepts": "The stored-program concept from Chapter 1 and operating system responsibilities from Chapter 3.",
+          "outcomes": [
+            "Explain the roles of source code, compiler, interpreter and machine code",
+            "Predict which edits require rebuilding in compiled versus interpreted programs",
+            "Define runtime and environment and diagnose missing-runtime failures",
+            "Explain portability and its practical limits"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Source Code, Machine Code and What a Compiler Does",
+              "description": "Learners read a five-line program as pure text and confront the gap: hardware understands only numbers. Compilation is introduced as one-time translation into machine code, with the resulting binary as a shippable artifact, and the edit-compile-run cycle is contrasted with instant interpretation.",
+              "concepts": [
+                "Source code as text",
+                "Compilation as translation",
+                "Binary artifacts"
+              ],
+              "topics": [
+                "What a programmer actually types",
+                "Why hardware cannot read English-like syntax",
+                "The compiler's one-time translation",
+                "Build artifacts and distributing binaries",
+                "Edit-compile-run versus edit-run"
+              ],
+              "terms": [
+                "source code",
+                "compiler",
+                "machine code",
+                "binary"
+              ],
+              "example": "Demo: compile a tiny C program, show the resulting binary in a hex viewer next to its source, then double-click the binary to run it.",
+              "hands_on": "Learners sequence a shuffled set of pipeline cards — write, compile, distribute, run — and annotate what exists after each step.",
+              "objective": "Learners will be able to describe what a compiler produces, when translation happens and what artifact gets distributed.",
+              "outcome": "A correctly ordered and annotated pipeline diagram distinguishing the developer's files from the shippable artifact.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Interpreters and Why Python Behaves Differently from C",
+              "description": "Interpreted languages skip the separate compilation step: an interpreter reads source and executes it on the fly. Using Python and C as contrasting characters, learners weigh the trade-offs — instant feedback and portability versus raw speed — and preview why the programme's first language is interpreted.",
+              "concepts": [
+                "Interpretation as live translation",
+                "Interpreted versus compiled trade-offs",
+                "Language choice context"
+              ],
+              "topics": [
+                "How an interpreter reads a program line by line",
+                "Why interpreted code needs the interpreter installed",
+                "Speed differences and when they matter",
+                "Why rapid prototyping favours interpretation",
+                "Mixing models: awareness that reality is a spectrum"
+              ],
+              "terms": [
+                "interpreter",
+                "script",
+                "bytecode",
+                "compile-time error"
+              ],
+              "example": "Demo: edit a Python script and rerun it instantly with no build step, then make the same edit in the compiled program and show the rebuild delay.",
+              "hands_on": "Learners run a short script, deliberately introduce an error, and observe when each language reveals it — immediately at interpretation or only at build.",
+              "objective": "Learners will be able to contrast interpreted and compiled execution and state the trade-offs that led the programme to teach Python first.",
+              "outcome": "A two-column comparison sheet of interpreted versus compiled execution with at least four correct trade-off entries.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Runtimes and Environments: Why the Same Program Differs Across Machines",
+              "description": "A program is never alone: it runs inside a runtime that supplies libraries, interpreters and system services. Learners map what belongs to a runtime, then revisit 'it worked on my machine' as a missing-or-different-runtime story. Version differences complete the picture.",
+              "concepts": [
+                "Runtime environment",
+                "Library provisioning",
+                "Version differences"
+              ],
+              "topics": [
+                "What the word 'environment' covers",
+                "Runtimes by example: browser, Python, mobile OS",
+                "Symptoms of a missing runtime",
+                "Why machines with different versions differ",
+                "Setting the stage for virtual environments learned later"
+              ],
+              "terms": [
+                "runtime",
+                "environment",
+                "library",
+                "version conflict"
+              ],
+              "example": "Demo: attempt to run a program written for a newer runtime on a machine with an older one, and read the resulting error message aloud line by line.",
+              "hands_on": "Learners collect the runtimes installed on their own machines and write a diagnosis for two prepared 'works on my machine' case studies.",
+              "objective": "Learners will be able to define a runtime environment and diagnose simple failures caused by missing or mismatched runtimes.",
+              "outcome": "A personal runtime inventory and written diagnoses that correctly identify the missing component in both case studies.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Packages, Installers and the Software Delivery Models",
+          "hours": 4.0,
+          "description": "Almost no modern program is written entirely from scratch — it stands on libraries of reusable code. This chapter explains packages, versions and dependencies, then shows how package managers and installers automate delivery. The course closes by mapping the three ways enterprises consume software — SaaS, on-premise and cloud — and what each means for cost, control and the FDE's role.",
+          "understanding": "Learners understand software as an ecosystem of versioned, interdependent packages that must be delivered and kept consistent, and can position SaaS, on-premise and cloud consumption models against customer needs.",
+          "why_important": "Dependency conflicts stall customer projects, and delivery-model misunderstandings derail scoping conversations — both are everyday FDE territory.",
+          "terms": [
+            "package",
+            "dependency",
+            "package manager",
+            "version",
+            "SaaS",
+            "on-premise",
+            "multitenancy"
+          ],
+          "examples": [
+            "Viewing the dependency list of a popular tool and drawing three levels of its tree",
+            "Installing the same utility through a package manager and then by hand, listing what the manager automated",
+            "Comparing the onboarding of a SaaS product (sign-up, immediate use) with an on-premise product (servers, installation, maintenance)"
+          ],
+          "applications": [
+            "Planning an installation across a customer fleet with mixed versions",
+            "Explaining subscription pricing versus on-premise capital cost to a customer stakeholder",
+            "Recognising which delivery model a customer's policy permits before proposing a solution"
+          ],
+          "exercises": [
+            "Draw the dependency tree of a small application from a given list and mark one likely conflict",
+            "Sort fifteen well-known products into SaaS, on-premise or cloud-hosted with one-line justifications",
+            "Write a short briefing comparing two delivery models for a stated customer constraint"
+          ],
+          "prereq_concepts": "Runtimes and environments from Chapter 7, plus the client-server and cloud landscape of Chapter 6.",
+          "outcomes": [
+            "Explain packages, dependencies and version constraints",
+            "Describe what package managers automate beyond copying files",
+            "Compare SaaS, on-premise and cloud models on cost, control and maintenance",
+            "Recommend a delivery model for a described customer scenario"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What a Package Is: Libraries, Versions and Dependencies",
+              "description": "Programs borrow heavily: date handling, file parsing and networking all come from libraries others wrote. Learners define packages, see why every dependency declares a version, and watch two packages that need incompatible versions of a shared friend — the classic dependency conflict.",
+              "concepts": [
+                "Code reuse through libraries",
+                "Versioning",
+                "Dependency graphs and conflicts"
+              ],
+              "topics": [
+                "Why programmers reuse libraries",
+                "Packages as distributed libraries",
+                "Version numbers as contracts",
+                "Direct and transitive dependencies",
+                "How conflicting requirements arise"
+              ],
+              "terms": [
+                "library",
+                "package",
+                "dependency",
+                "semantic versioning"
+              ],
+              "example": "Demo: read a real application's dependency list, then install an older version of one shared package and watch a second tool break predictably.",
+              "hands_on": "Learners draw the dependency tree of a small application from a provided manifest, marking direct, transitive and conflicting requirements.",
+              "objective": "Learners will be able to explain what packages and dependencies are and how version conflicts arise.",
+              "outcome": "A correctly drawn dependency tree with at least one conflict identified and explained in one sentence.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Package Managers and Installers: How Software Reaches Machines",
+              "description": "Installing by hand means finding files, placing them, and hoping nothing conflicts. Package managers automate the whole journey — find, download, verify, place and record — for thousands of packages. Learners meet the package managers they will use daily and the trust questions behind them.",
+              "concepts": [
+                "Automated installation",
+                "Repositories",
+                "Trust and verification"
+              ],
+              "topics": [
+                "The steps a manual install hides",
+                "Repositories as app stores for tools",
+                "What a package manager records and why removal is clean",
+                "Why admin rights are requested",
+                "Where package managers appear in this programme"
+              ],
+              "terms": [
+                "package manager",
+                "repository",
+                "installer",
+                "checksum"
+              ],
+              "example": "Demo: install a small utility through a package manager, then remove it and show the machine is unchanged, contrasted with a messy manual install.",
+              "hands_on": "Learners install, verify, update and remove one package on their own machine, recording each action the manager performs automatically.",
+              "objective": "Learners will be able to describe what package managers automate and why professionals prefer them to manual installation.",
+              "outcome": "An installation log listing every automated step plus a one-paragraph note on what could go wrong without the manager.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "SaaS versus On-Premise versus Cloud: Where Enterprise Software Runs",
+              "description": "The final lesson maps the business reality of software delivery. Learners compare buying software as a service, running it on premises and hosting it in the cloud, weighing costs, control and maintenance. The FDE's role under each model is made explicit.",
+              "concepts": [
+                "Delivery models",
+                "Cost and control trade-offs",
+                "Operational responsibility split"
+              ],
+              "topics": [
+                "SaaS: rent and use, provider runs everything",
+                "On-premise: own the servers, own the burden",
+                "Cloud-hosted: your accounts, rented infrastructure",
+                "Who patches what in each model",
+                "Choosing a model for a customer scenario"
+              ],
+              "terms": [
+                "SaaS",
+                "on-premise",
+                "cloud hosting",
+                "multitenancy"
+              ],
+              "example": "Demo: walk the sign-up flow of a real SaaS product against the installation checklist of a real on-premise product, timing each to first value.",
+              "hands_on": "Learners sort twenty product cards into SaaS, on-premise and cloud-hosted piles, then defend two placements against challenge questions.",
+              "objective": "Learners will be able to compare the three delivery models and recommend one for a stated customer constraint.",
+              "outcome": "A completed sorting exercise plus a recommendation memo that names cost, control and maintenance consequences.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

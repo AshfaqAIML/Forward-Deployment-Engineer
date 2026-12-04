@@ -1,0 +1,237 @@
+"""School 9 - JavaScript, TypeScript and the Web Frontend."""
+
+from model import ch, mod, course, school
+
+S9 = school(
+    num=9,
+    name="JavaScript, TypeScript and the Web Frontend",
+    purpose=(
+        "Build working frontend literacy: HTML structure, CSS layout, JavaScript and its "
+        "asynchronous model, TypeScript for reliable code, and component-based UIs with React."
+    ),
+    why=(
+        "Every AI application an FDE delivers has a browser interface - a chat, a dashboard, "
+        "an internal tool. Frontend literacy lets an FDE ship a complete product, prototype "
+        "customer-facing demos, and read the frontend code they meet at customer sites."
+    ),
+    prereqs=[3, 8],
+    outcomes=[
+        "Build structured, accessible web pages with HTML and responsive CSS layout.",
+        "Write browser JavaScript including async data fetching from APIs.",
+        "Debug frontend code with browser developer tools.",
+        "Type API responses and validate them at runtime with TypeScript.",
+        "Compose a working component-based interface with React.",
+    ],
+    tools=["A modern browser with DevTools", "VS Code", "Node.js and npm", "TypeScript", "React"],
+    project={
+        "name": "Support Dashboard Frontend",
+        "what": "A working single-page dashboard in React and TypeScript that consumes the School 8 support database through a public API exercise endpoint - listing tickets, filtering by status, and showing detail - deployed as a static page in the portfolio.",
+        "skills": ["HTML/CSS", "Asynchronous JavaScript", "TypeScript typing", "React components", "API consumption", "Browser debugging"],
+    },
+    skills=[
+        "HTML structure and semantics", "CSS layout and styling", "Responsive design",
+        "JavaScript language", "Asynchronous programming", "DOM and events",
+        "Fetching APIs from the browser", "Browser debugging", "TypeScript typing",
+        "npm and modules", "React components", "State and props", "Forms and inputs",
+    ],
+    courses=[
+        course(
+            num=1,
+            title="The Web Frontend with HTML, CSS and JavaScript",
+            desc=(
+                "The browser platform from the ground up: page structure, styling and layout, "
+                "the JavaScript language for a Python programmer, and the DOM and network "
+                "panels where frontend reality lives."
+            ),
+            objectives=[
+                "Write semantic, accessible HTML.",
+                "Lay out pages with modern CSS including flexbox.",
+                "Read and write browser JavaScript, including async code.",
+                "Fetch data from APIs and debug the whole stack in DevTools.",
+            ],
+            modules=[
+                mod(1, "Structuring Pages with HTML", [
+                    ch(1, "The Anatomy of a Web Page and the Document Object Model",
+                       "Introduces HTML as document structure and the DOM as the browser's live representation of it.",
+                       "Learner can explain the difference between HTML source and the DOM.",
+                       "Build a two-section page and demonstrate its DOM in the elements panel.",
+                       2.5, ["Elements, tags and attributes", "The tree under every page", "View source vs the inspector", "Well-formed structure"]),
+                    ch(2, "Semantic HTML and Accessibility Basics",
+                       "Teaches semantic elements and the accessibility habits that customers increasingly require.",
+                       "Learner can replace div soup with semantic landmarks and explain the accessibility gain.",
+                       "Refactor a div-only page to semantic landmarks and run an accessibility checklist.",
+                       2.5, ["Why semantics win", "Landmarks: header, nav, main, footer", "Headings as outline", "Labels, alt text and keyboard paths"]),
+                    ch(3, "Forms: Collecting Input",
+                       "Covers form fields, labels, validation attributes and the submit model the frontend will control later.",
+                       "Learner can build a labeled, validating form without any JavaScript.",
+                       "Build a support-ticket form with native validation and test keyboard-only use.",
+                       2.5, ["Fields, labels and legends", "Native validation attributes", "The submit model and its default", "Designing forms people finish"]),
+                ]),
+                mod(2, "Styling and Layout with CSS", [
+                    ch(1, "Selectors, the Cascade and Specificity",
+                       "Teaches selectors, the cascade and specificity conflicts with a debugging method that ends style fights.",
+                       "Learner can predict which rule wins and fix specificity conflicts on purpose.",
+                       "Resolve three seeded style conflicts and explain each victory to the cascade.",
+                       2.5, ["Selectors and their reach", "The cascade's decision order", "Specificity arithmetic", "Ending style fights cleanly"]),
+                    ch(2, "The Box Model, Flexbox and Practical Layout",
+                       "Covers the box model, spacing discipline and flexbox as the daily layout tool.",
+                       "Learner can build a three-region layout and a card row with flexbox without trial and error.",
+                       "Build a dashboard skeleton layout: sidebar, header, content, card row.",
+                       3, ["Boxes inside boxes", "Margin, padding and the collapse surprise", "Flexbox: direction and distribution", "A layout recipe card"]),
+                    ch(3, "Responsive Design and Consistent Systems",
+                       "Teaches responsive thinking, media queries, and a small design system of variables and reusable classes.",
+                       "Learner can make a page usable on phone and desktop widths with a coherent token system.",
+                       "Make the dashboard skeleton responsive and define its spacing and color tokens.",
+                       2.5, ["Mobile first, honestly", "Media queries by content, not device", "Variables as a design system", "Consistency beats cleverness"]),
+                ]),
+                mod(3, "JavaScript for Python Programmers", [
+                    ch(1, "Values, Variables and Types in JavaScript",
+                       "Maps JavaScript to the Python the learner already knows, flagging the differences that bite: type coercion, truthiness and strict equality.",
+                       "Learner can translate Python idioms to JavaScript and predict the coercion traps.",
+                       "Complete a Python-to-JavaScript translation drill with trap checks.",
+                       3, ["let, const and var's history", "Types you know, rules you do not", "Equality operators: == versus ===", "Templates over string addition"]),
+                    ch(2, "Functions, Arrays and Objects in Practice",
+                       "Covers functions as values, arrow syntax, array methods and objects as the workhorse data shape.",
+                       "Learner can process arrays of records with map, filter and reduce rather than loops.",
+                       "Rewrite four record-processing Python functions in idiomatic JavaScript.",
+                       3, ["Arrow functions", "map, filter, find, reduce", "Objects as records", "Destructuring and spread"]),
+                    ch(3, "Asynchronous JavaScript: Promises and async/await",
+                       "Builds the mental model of the event loop, promises and async/await - the single most important frontend concept.",
+                       "Learner can explain why fetch returns a promise and write correct async functions with error handling.",
+                       "Write async loaders with error handling for three API endpoints, one of which fails.",
+                       3.5, ["Why waiting is different in a browser", "Promises as IOUs", "async/await over chains", "Errors that never get caught"]),
+                    ch(4, "Modules, npm and the Frontend Toolchain",
+                       "Introduces ES modules, npm projects and the tooling shape of modern frontend work.",
+                       "Learner can set up a small npm project with modules and a script.",
+                       "Convert the practice page's scripts to ES modules in a managed npm project.",
+                       2.5, ["Import and export", "package.json and dependencies", "Scripts and the local dev server", "The shape of every frontend project you will meet"]),
+                ]),
+                mod(4, "The Browser as a Platform", [
+                    ch(1, "DOM Manipulation and Events Without a Framework",
+                       "Teaches direct DOM work and the event model once, so frameworks later are understood rather than worshipped.",
+                       "Learner can build an interactive widget with plain JavaScript events and rendering.",
+                       "Build a live search filter over a rendered list with no framework.",
+                       3, ["Selecting and creating elements", "Listening for events", "The event object and delegation", "Rendering updates by hand, once"]),
+                    ch(2, "Fetching Data from APIs in the Browser",
+                       "Connects the frontend to backends: fetch, JSON, status errors, loading states and CORS's first meeting.",
+                       "Learner can build a data-loaded section with loading, error and empty states.",
+                       "Build an API-driven list with all three states handled, including a CORS failure.",
+                       3, ["fetch and JSON", "Handling non-200 responses", "Loading, error, empty: the three states", "CORS, the browser's bouncer"]),
+                    ch(3, "Browser Developer Tools: Elements, Console and Network",
+                       "Consolidates DevTools mastery for debugging, from breakpoints to network diagnosis.",
+                       "Learner can debug a broken frontend feature in under ten minutes using the panels.",
+                       "Fix three seeded frontend bugs using only DevTools, logging the trail for each.",
+                       2.5, ["Elements and live editing", "Console beyond console.log", "Sources and breakpoints", "Network as the truth serum"]),
+                ]),
+                mod(5, "Frontend Course Project", [
+                    ch(1, "Project: The Ticket List Page",
+                       "Builds the project's first version with plain JavaScript: a styled, responsive ticket list with filtering, fetched from an API.",
+                       "Learner ships a working data-driven page without any framework.",
+                       "Deliver the ticket list page with filters and state handling, deployed to the portfolio.",
+                       4, ["Designing the page contract", "Fetching and rendering", "Filters as data flow", "Shipping and documenting"]),
+                    ch(2, "Project: Code Review and Upgrade Path",
+                       "Reviews the hand-built page critically to motivate the framework course that follows, and documents the trade-offs.",
+                       "Learner can articulate what a framework would and would not improve.",
+                       "Write the project retrospective with an explicit framework-upgrade analysis.",
+                       2, ["Reviewing your own DOM code", "Where the pain appeared", "What a framework automates", "The trade-off written down"]),
+                ]),
+            ],
+        ),
+        course(
+            num=2,
+            title="TypeScript for Reliable Applications",
+            desc=(
+                "TypeScript as an FDE productivity tool: catching data-shape errors before "
+                "runtime, typing API contracts, and validating the boundary where data enters "
+                "the application."
+            ),
+            objectives=[
+                "Read and write the TypeScript types that appear in modern codebases.",
+                "Type an API response contract and its runtime validation.",
+                "Configure and run a TypeScript project build.",
+            ],
+            modules=[
+                mod(1, "TypeScript Fundamentals", [
+                    ch(1, "Why TypeScript: Types as a Safety Net and Documentation",
+                       "Motivates and installs TypeScript, showing the class of bugs the compiler catches for free.",
+                       "Learner can explain what TypeScript adds and run its compiler.",
+                       "Set up a TypeScript project and watch it catch three seeded bugs.",
+                       2.5, ["Bugs the compiler eats", "Installing and compiling", "Types run away at runtime", "Reading compiler messages"]),
+                    ch(2, "Core Types, Inference and Annotations",
+                       "Covers primitives, arrays, objects, unions and the inference discipline: annotate boundaries, infer locals.",
+                       "Learner can annotate function signatures and use inference appropriately.",
+                       "Type the exercises from Course 1 JavaScript and fix the mismatches found.",
+                       3, ["Primitives and arrays", "Object types", "Unions and literals", "Where to annotate, where to trust inference"]),
+                    ch(3, "Interfaces, Type Aliases and API Contracts",
+                       "Teaches interfaces as contracts for API responses and the optional-field reality of real data.",
+                       "Learner can write an interface for a JSON API response and use it in fetch code.",
+                       "Define interfaces for the ticket API and rewire the fetch code to the typed contract.",
+                       3, ["Interfaces and aliases", "Optional and nullable fields", "Contract-first thinking", "Typing the fetch pipeline"]),
+                ]),
+                mod(2, "TypeScript in Practice", [
+                    ch(1, "Runtime Validation at the Boundary",
+                       "Teaches that types vanish at runtime, and how a validation library checks real data at the system boundary.",
+                       "Learner can validate untrusted API data and narrow to a typed, trusted shape.",
+                       "Add runtime validation to the ticket fetch and demonstrate rejection of malformed data.",
+                       3, ["Types do not survive the network", "Validation schemas", "Narrowing after validation", "Where to validate: the boundary rule"]),
+                    ch(2, "Generics at a Working Level and Project Configuration",
+                       "Covers reading generics in library types, writing simple generic helpers, and the tsconfig choices that matter.",
+                       "Learner can read generic library signatures and configure a project build.",
+                       "Write two generic helpers, configure the project build, and wire it to npm scripts.",
+                       3, ["Reading generic signatures", "A generic helper of your own", "tsconfig that matters", "Build scripts and output"]),
+                ]),
+            ],
+        ),
+        course(
+            num=3,
+            title="Component-Based UIs with React",
+            desc=(
+                "React at working depth: components, state, effects and forms - exactly the "
+                "literacy the AI application school and the capstone require."
+            ),
+            objectives=[
+                "Decompose a UI into a component tree with props.",
+                "Manage state and render from it.",
+                "Load data with effects and handle the three states.",
+                "Build controlled forms and wire them to APIs.",
+            ],
+            modules=[
+                mod(1, "React Fundamentals", [
+                    ch(1, "Components and Props: UI as Functions of Data",
+                       "Introduces React's model: components as functions from data to markup, composition over configuration.",
+                       "Learner can decompose a mock into a component tree and implement it with props.",
+                       "Rebuild the ticket list page as a component tree with props-only data flow.",
+                       3, ["The React idea in one sentence", "JSX and the component tree", "Props: data flows down", "Composition patterns"]),
+                    ch(2, "State, Rendering and the Data-Flow Discipline",
+                       "Teaches component state, re-rendering and the single-responsibility rule: one source of truth per piece of data.",
+                       "Learner can lift state correctly and explain what re-renders when.",
+                       "Add filters and selection state, then lift state where two components need it.",
+                       3, ["State as memory", "Rendering as re-running the function", "Lifting state up", "One source of truth"]),
+                    ch(3, "Effects and Data Fetching the Right Way",
+                       "Covers useEffect for loading data, cleanup and the three-state discipline inside components.",
+                       "Learner can load API data in components with correct loading, error and cleanup behavior.",
+                       "Convert the list page to effect-based loading, then kill the double-fetch bug deliberately.",
+                       3, ["Why effects exist", "Fetching in an effect", "Cleanup and the double-render surprise", "States and skeletons"]),
+                ]),
+                mod(2, "Building Realistic Interfaces", [
+                    ch(1, "Forms and Controlled Inputs",
+                       "Teaches controlled components, validation display and submit flows that connect to APIs.",
+                       "Learner can build a validated form that submits to an API and shows feedback.",
+                       "Build the new-ticket form with validation and submit feedback wired to the API.",
+                       3, ["Controlled inputs", "Validation and error display", "Submit flows and pending states", "Resetting after success"]),
+                    ch(2, "Composing the Support Dashboard",
+                       "Assembles the school project: a typed React dashboard composing list, filters, detail and form.",
+                       "Learner delivers the complete school project frontend.",
+                       "Deliver the Support Dashboard in React and TypeScript with all states handled.",
+                       4, ["Composing the screens", "Sharing state at the top", "Polish and responsiveness", "Documenting and deploying"]),
+                    ch(3, "What Next: The React Ecosystem at a Glance [Optional]",
+                       "Orients learners in the wider ecosystem - routers, data libraries, meta-frameworks - without going deep.",
+                       "Learner can name the ecosystem layers and what each solves.",
+                       "Write a one-page ecosystem map for the portfolio notes.",
+                       2, ["Routing for multi-page apps", "Data-fetching libraries", "Meta-frameworks", "How to evaluate the next tool"],
+                       tag="optional"),
+                ]),
+            ],
+        ),
+    ],
+)

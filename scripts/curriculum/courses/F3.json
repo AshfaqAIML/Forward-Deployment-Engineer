@@ -1,0 +1,756 @@
+{
+  "code": "F3",
+  "school": "F",
+  "title": "Full-Stack Application Development",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course runs as a simulated engagement. Learners receive a mock client brief for a field-service ticketing application, make architecture decisions, design the schema and API contract, then build and integrate the product iteratively. The course ends with edge-case polish, documentation, a live client demo and a formal handover package.",
+  "studies": [
+    "Interpreting a client brief into user stories and acceptance criteria",
+    "Architecture decisions, monorepo layout and data flow design",
+    "Schema design and API-contract-first development",
+    "Building CRUD screens wired to the FastAPI backend",
+    "Search, filtering, file uploads, dashboards and notifications",
+    "Edge-case hardening, runbooks, demos and handover"
+  ],
+  "why_fde": "This course is the FDE job in miniature: take a brief, deliver working software in iterations, and hand it over credibly. The habits built here, from contracts to runbooks, are reused on every customer engagement.",
+  "prerequisites": "Learners should have completed F1 and F2; E2's schema engineering deepens the F3-M01 design work.",
+  "technologies": [
+    "React 18 with Vite",
+    "FastAPI",
+    "SQLAlchemy and PostgreSQL",
+    "JWT authentication",
+    "OpenAPI contract files",
+    "python-multipart uploads",
+    "Git and GitHub",
+    "Markdown documentation"
+  ],
+  "outcomes": [
+    "Learners can translate a client brief into stories, acceptance criteria and a technical plan",
+    "Learners can design a schema and OpenAPI contract before implementation",
+    "Learners can build and integrate full-stack features end to end",
+    "Learners can implement search, filtering, file uploads and dashboards",
+    "Learners can harden an application against edge cases and failure modes",
+    "Learners can deliver a demo, runbook and handover package to a client"
+  ],
+  "assignments": [
+    "Engagement Kickoff Pack — produce user stories, acceptance criteria, a schema design and an API contract from the client brief.",
+    "Reference Application Build — implement the core features of the field-service application across two iterative sprints.",
+    "Client Handover Package — deliver README, runbook, seeded demo data and a recorded demo walkthrough for the mock client."
+  ],
+  "final_assessment": "A live demo and handover review: each learner presents the working application to the mock client, answers questions from the brief, and submits the complete handover package for rubric grading.",
+  "modules": [
+    {
+      "code": "F3-M01",
+      "title": "Full-Stack Architecture and the Reference Application Brief",
+      "hours": 8,
+      "description": "The engagement opens like a real one. Learners analyse the mock client brief, convert it into user stories with acceptance criteria, make and record architecture decisions, and set up a monorepo. Schema design and the OpenAPI contract are frozen before feature code is written.",
+      "purpose": "Establish the plan, structure and contracts that make a short engagement land on time.",
+      "concepts_skills": [
+        "Client brief analysis and requirement questioning",
+        "User stories and acceptance criteria",
+        "Architecture decision records",
+        "Monorepo layout for frontend and backend",
+        "Domain schema design",
+        "API contract design with OpenAPI",
+        "Wireframe-to-plan translation"
+      ],
+      "why_important": "FDEs are judged on delivery against a brief, and disciplined beginnings determine endings.",
+      "prerequisites": "F1 and F2 complete; the brief assumes their combined stack.",
+      "objectives": [
+        "Extract functional and non-functional requirements from a client brief",
+        "Write testable user stories with acceptance criteria",
+        "Record architecture decisions with rationale",
+        "Design the PostgreSQL schema for the domain",
+        "Freeze an OpenAPI contract both sides can build against"
+      ],
+      "activities": [
+        "Brief analysis workshop with a written question list for the client",
+        "Story mapping and sprint planning for the build",
+        "Monorepo scaffold and shared contract setup",
+        "Schema walkthrough review against the brief's nouns and rules"
+      ],
+      "competencies": [
+        "Requirements engineering on a real brief",
+        "Contract-first planning",
+        "Setting up a two-application repository"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Mock Client Brief and Architecture Decisions",
+          "hours": 4.0,
+          "description": "The engagement begins with a written brief from a fictional field-service company. Learners interrogate it, scope what is buildable in the course, and draft user stories with acceptance criteria. The architecture decisions and their rationale are recorded for the rest of the build.",
+          "understanding": "Learners understand a brief as a negotiation input rather than a specification, and that decisions recorded early with reasons prevent drift and disputes later.",
+          "why_important": "Most delivery failures are scoping and requirement failures, and FDEs must be able to run this translation themselves.",
+          "terms": [
+            "client brief",
+            "user story",
+            "acceptance criteria",
+            "scope",
+            "architecture decision record",
+            "MVP",
+            "sprint"
+          ],
+          "examples": [
+            "The field-service ticketing brief annotated noun by noun",
+            "One story traced from brief clause to acceptance test",
+            "An architecture decision record choosing the stack"
+          ],
+          "applications": [
+            "Scoping a customer pilot to what can actually be delivered",
+            "Writing stories a client can sign off before code exists"
+          ],
+          "exercises": [
+            "Draft the clarifying question list for the mock client",
+            "Write and peer-review ten stories with acceptance criteria",
+            "Produce three decision records for the given scenario"
+          ],
+          "prereq_concepts": "The frontend and backend capabilities of F1 and F2.",
+          "outcomes": [
+            "Analyse a brief into requirements, scope and risks",
+            "Write testable stories and acceptance criteria",
+            "Record and defend architecture decisions"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading the Client Brief: A Field-Service Ticketing Startup",
+              "description": "Learners receive the brief from Meridian Field Services, a fictional company whose coordinators juggle jobs, agents and customer sites on spreadsheets. The lesson teaches close reading: extracting nouns as entities, verbs as actions, rules as constraints, and gaps as questions. The brief returns as the acceptance reference at handover.",
+              "concepts": ["brief analysis", "entity extraction", "requirement gaps"],
+              "topics": [
+                "The brief's business context and pain points",
+                "Nouns become entities: customers, sites, agents and tickets",
+                "Verbs become actions and states",
+                "Rules, constraints and open questions"
+              ],
+              "terms": ["brief", "stakeholder", "constraint", "open question"],
+              "example": "Demo: annotate the brief live, producing entity candidates on one wall and open questions on another, mirroring a real kickoff workshop.",
+              "hands_on": "Learners produce their own annotated brief, an entity list and at least ten questions the mock client must answer.",
+              "objective": "Learners will be able to analyse a client brief into entities, actions, rules and open questions.",
+              "outcome": "Learners deliver an annotated brief and a written question list ready for the client response.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Turning Requirements Into User Stories and Acceptance Criteria",
+              "description": "Requirements become buildable when written as stories with observable acceptance criteria. Learners write stories in the client's language and attach criteria in given-when-then form. They then negotiate scope into a prioritised backlog with a defensible MVP line.",
+              "concepts": ["user stories", "acceptance criteria", "scope negotiation"],
+              "topics": [
+                "Story format and the role of the user",
+                "Given-when-then acceptance criteria",
+                "Prioritisation and the MVP boundary",
+                "Backlog readiness before sprint planning"
+              ],
+              "terms": ["user story", "given-when-then", "backlog", "MVP"],
+              "example": "Demo: convert one brief clause, coordinators must see overdue jobs first, into a story with three given-when-then criteria the class agrees are testable.",
+              "hands_on": "Learners write and peer-review ten prioritised stories covering the brief, then mark the MVP line and justify it in writing.",
+              "objective": "Learners will be able to write prioritised, testable user stories with clear acceptance criteria.",
+              "outcome": "Learners deliver a reviewed backlog where every story has observable criteria.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Choosing the Architecture and Sketching the Data Flow",
+              "description": "With scope agreed, the lesson fixes the shape of the system: a React single-page application talking to a FastAPI service over a PostgreSQL database, with JWTs carrying identity. Learners sketch the request and data flow for the main screens. The decisions that led there are written down as records.",
+              "concepts": ["architecture sketching", "data flow", "decision records"],
+              "topics": [
+                "Separating frontend, API and database concerns",
+                "Request flow for list, create and detail screens",
+                "Why this stack and what it trades away",
+                "Architecture decision records in practice"
+              ],
+              "terms": ["single-page application", "data flow", "architecture decision record", "rationale"],
+              "example": "Demo: whiteboard the full data flow for the ticket list screen from click to SQL row and back, then write the stack decision record together.",
+              "hands_on": "Learners draw data-flow diagrams for two more screens and write their own decision record for the authentication approach.",
+              "objective": "Learners will be able to sketch system architecture and record decisions with rationale.",
+              "outcome": "Learners produce annotated data-flow diagrams and a completed set of decision records.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Monorepo Setup, Schema Design and the API Contract",
+          "hours": 4.0,
+          "description": "Before feature code, the foundations: a monorepo holding the React app, the FastAPI service and shared contract documents. Learners design the full database schema and stress-test it against the stories. The OpenAPI contract is then frozen as the agreement both halves will build against.",
+          "understanding": "Learners understand contract-first development: the schema and the API document are agreed artefacts that let frontend and backend work proceed in parallel without waiting on each other.",
+          "why_important": "Contracts remove the most expensive class of integration failure: two halves built to different imaginations.",
+          "terms": [
+            "monorepo",
+            "schema design",
+            "OpenAPI contract",
+            "endpoint definition",
+            "migration script",
+            "wireframe",
+            "review"
+          ],
+          "examples": [
+            "The monorepo layout with apps and docs folders",
+            "The customers-agents-tickets schema reviewed against the brief",
+            "The OpenAPI file covering the first sprint's endpoints"
+          ],
+          "applications": [
+            "Parallel work streams on any real engagement",
+            "Schema reviews that catch design flaws before data exists"
+          ],
+          "exercises": [
+            "Design the schema on paper and defend every key choice",
+            "Write the OpenAPI definitions for eight endpoints",
+            "Set up the monorepo with scripts to run both halves"
+          ],
+          "prereq_concepts": "Story backlog and architecture decisions from chapter one.",
+          "outcomes": [
+            "Structure a monorepo for a two-app product",
+            "Design a normalised schema for the whole domain",
+            "Author an OpenAPI contract for the first sprint"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Setting Up a Monorepo With Frontend, Backend and Shared Docs",
+              "description": "One repository, one history, one place for contracts. Learners scaffold the monorepo with separate frontend and backend applications, a shared docs folder for the contract and schema, and root scripts that start both halves with a single command. Repository conventions are agreed before the first feature commit.",
+              "concepts": ["monorepo structure", "workspace scripts", "repository conventions"],
+              "topics": [
+                "Directory layout for two apps plus docs",
+                "Root scripts to run frontend and backend together",
+                "README and branch conventions for the engagement",
+                "Commit message conventions for a client project"
+              ],
+              "terms": ["monorepo", "workspace", "root script", "convention"],
+              "example": "Demo: scaffold the repository, wire a root script that launches Uvicorn and Vite side by side, and make the first contract commit with both apps running.",
+              "hands_on": "Learners create their own monorepo, verify that one command starts the whole stack, and push the initial commit.",
+              "objective": "Learners will be able to scaffold and run a two-application monorepo.",
+              "outcome": "Learners' repositories start both applications with one command from a clean clone.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Designing the PostgreSQL Schema for Tickets, Customers and Agents",
+              "description": "The domain becomes tables. Learners design the full schema with primary and foreign keys, status columns and timestamps, then stress-test it against the stories: every story's data must be reachable. Migration discipline keeps the schema reproducible from day one.",
+              "concepts": ["schema design", "keys and relationships", "migration discipline"],
+              "topics": [
+                "Entities, attributes and normalisation choices",
+                "Status columns and state machines for tickets",
+                "Timestamps for created, updated and closed",
+                "Migration scripts and reproducible schema setup"
+              ],
+              "terms": ["schema design", "state machine", "migration", "foreign key"],
+              "example": "Demo: model the ticket table with its statuses and agent and customer foreign keys, then walk three stories through the schema to prove each can be answered.",
+              "hands_on": "Learners produce the complete schema for the brief, write its first migration and verify that a fresh database builds cleanly from it.",
+              "objective": "Learners will be able to design a normalised schema that supports the approved stories.",
+              "outcome": "Learners' schemas pass a story walkthrough where every story's data is reachable.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Writing the OpenAPI Contract Before Any Code",
+              "description": "The contract is the agreement. Learners author the OpenAPI definitions for the first sprint's endpoints, including request and response shapes, status codes and error bodies. The definitions are reviewed against the wireframes and frozen as a versioned document.",
+              "concepts": ["contract-first design", "OpenAPI authoring", "versioned agreement"],
+              "topics": [
+                "Defining paths, verbs and schemas in the contract",
+                "Response shapes matching the wireframes",
+                "Error body conventions",
+                "Freezing and versioning the contract"
+              ],
+              "terms": ["OpenAPI", "contract versioning", "path definition", "schema component"],
+              "example": "Demo: define the ticket list and create endpoints in the contract file, render them in a viewer and walk through how the frontend team reads the same file.",
+              "hands_on": "Learners author and review the first-sprint contract, freeze it as version one and record the review notes.",
+              "objective": "Learners will be able to author and freeze an OpenAPI contract for a sprint.",
+              "outcome": "Learners deliver a versioned contract both application halves can build against.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F3-M02",
+      "title": "Iterative Feature Development and API Integration",
+      "hours": 13,
+      "description": "The build runs in short iterations against the frozen contract. Learners wire the React frontend to the FastAPI backend through a typed API client, then deliver the CRUD screens, search and filter, file uploads, an operations dashboard and notifications, with UX feedback loops at every step.",
+      "purpose": "Deliver the working product features of the reference application through disciplined, contract-driven iterations.",
+      "concepts_skills": [
+        "A typed, centralised frontend API client",
+        "List, detail, create and edit screens",
+        "Optimistic updates and error recovery",
+        "Server-side search and filter parameters",
+        "Multipart file uploads",
+        "Aggregation queries for dashboards",
+        "In-app notifications and feedback patterns",
+        "Iterative workflow with demo checkpoints"
+      ],
+      "why_important": "This is where full-stack skill becomes a delivered, demonstrable application.",
+      "prerequisites": "The monorepo, schema and contract from F3-M01.",
+      "objectives": [
+        "Build a typed API client shared across components",
+        "Implement the core CRUD screens end to end",
+        "Implement search, filtering and sorting",
+        "Support file uploads through a multipart endpoint",
+        "Build a dashboard from aggregation endpoints",
+        "Add user feedback through notifications and toasts"
+      ],
+      "activities": [
+        "Sprint one: core ticket CRUD screens",
+        "Sprint two: search, uploads and the dashboard",
+        "Weekly demo checkpoints against acceptance criteria",
+        "Integration bug triage between the two halves"
+      ],
+      "competencies": [
+        "End-to-end feature delivery",
+        "State management for server data",
+        "Integration debugging across the stack"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Building the Core CRUD Screens Against the API",
+          "hours": 7.0,
+          "description": "Sprint one connects the two applications into one product. Learners build a typed API client, then the ticket list and detail screens, the create and edit forms, and the error and loading behaviours that make the app feel professional. Every screen is verified against the acceptance criteria written in module one.",
+          "understanding": "Learners understand a full-stack feature as one flow: component state, an API client call, a validated request, a database change and a rendered response.",
+          "why_important": "CRUD screens are the backbone of nearly every internal tool an FDE is asked to deliver.",
+          "terms": [
+            "API client",
+            "data fetching hook",
+            "loading state",
+            "form state",
+            "mutation",
+            "optimistic update",
+            "error boundary"
+          ],
+          "examples": [
+            "A fetchTickets hook shared by three components",
+            "The create form posting a validated payload",
+            "A failed update rolled back with an error toast"
+          ],
+          "applications": [
+            "Operational tools for customer support and field teams",
+            "Admin screens attached to any AI product"
+          ],
+          "exercises": [
+            "Implement the list screen from the contract's list endpoint",
+            "Build and wire the create and edit forms",
+            "Break the backend and verify the frontend fails gracefully"
+          ],
+          "prereq_concepts": "React components and state from F1, and the API and contract from F2 and module one.",
+          "outcomes": [
+            "Build a centralised typed API client",
+            "Implement list, detail, create and edit screens",
+            "Handle loading, error and rollback states across screens"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Wiring React to FastAPI With a Typed API Client",
+              "description": "Scattered fetch calls do not scale, so the sprint starts by building one central API client module. Learners type every request and response against the frozen contract, centralise base configuration and error handling, and wrap the calls in reusable data hooks. Components then never talk to fetch directly.",
+              "concepts": ["API client module", "typed requests", "data hooks"],
+              "topics": [
+                "A single client module for all endpoints",
+                "Typed wrappers per contract operation",
+                "Central error and auth-header handling",
+                "Reusable hooks for fetching server data"
+              ],
+              "terms": ["API client", "type", "data hook", "auth header"],
+              "example": "Demo: build client functions for the ticket list and detail endpoints from the contract, then use them from a hook that exposes data, loading and error.",
+              "hands_on": "Learners implement the full client for the first-sprint contract and swap at least one F1-era fetch call over to it.",
+              "objective": "Learners will be able to build a typed, centralised API client against a frozen contract.",
+              "outcome": "Learners' applications perform all server communication through the single client module.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Building the Ticket List and Detail Screens",
+              "description": "The first real screens arrive. Learners render the ticket list with status badges, priorities and relative timestamps from the API's data, then the detail screen with customer information and the action history. Both screens match the wireframes reviewed in module one, including their loading and empty states.",
+              "concepts": ["list rendering from API data", "detail view composition", "wireframe fidelity"],
+              "topics": [
+                "Rendering server data with status styling",
+                "Relative timestamps and formatting",
+                "Detail screens from nested responses",
+                "Loading skeletons and empty states revisited"
+              ],
+              "terms": ["status badge", "relative time", "detail view", "skeleton"],
+              "example": "Demo: build the list screen live from the contract's response shape, including the three UI states, then navigate to a detail screen wired through the same client.",
+              "hands_on": "Learners implement both screens against seeded data and verify them against the wireframes and acceptance criteria.",
+              "objective": "Learners will be able to implement list and detail screens from a contract and wireframes.",
+              "outcome": "Learners deliver both screens passing their story acceptance criteria.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Creating and Editing Tickets Through Forms and Mutations",
+              "description": "Writing data is riskier than reading it, so this lesson covers the mutation screens carefully. Learners build the create and edit forms with controlled components and validation that mirrors the API's rules. Submissions go through the client, and the affected views refresh on success.",
+              "concepts": ["form mutations", "client validation", "post-submit refresh"],
+              "topics": [
+                "Controlled forms matching the contract payload",
+                "Client-side rules mirroring server validation",
+                "Submitting, disabling and re-enabling states",
+                "Refreshing lists after successful writes"
+              ],
+              "terms": ["mutation", "submit state", "validation rules", "refresh"],
+              "example": "Demo: build the create ticket form, submit it against the API, show the 422 handling for a rule violation and the list refresh after a valid create.",
+              "hands_on": "Learners implement create and edit forms including failure handling, then walk the acceptance criteria with a peer.",
+              "objective": "Learners will be able to implement write screens that validate, submit and recover correctly.",
+              "outcome": "Learners' forms create and update records with every error path handled.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Handling API Errors and Optimistic Updates in the UI",
+              "description": "Networks misbehave and users hate waiting, so the final lesson of the sprint teaches both sides of that truth. Learners implement optimistic updates that apply changes instantly and roll back cleanly on failure. Retry and feedback patterns keep users informed throughout.",
+              "concepts": ["optimistic updates", "rollback", "user feedback"],
+              "topics": [
+                "Applying updates before the server confirms",
+                "Detecting failure and rolling back state",
+                "Retry patterns and their limits",
+                "Communicating what happened to the user"
+              ],
+              "terms": ["optimistic update", "rollback", "retry", "toast message"],
+              "example": "Demo: change a ticket status optimistically, show the instant badge update, then fail the request on purpose and watch the rollback and error toast appear.",
+              "hands_on": "Learners add optimistic status changes to their list screen and script three failure scenarios to verify rollback.",
+              "objective": "Learners will be able to implement optimistic updates with safe rollback behaviour.",
+              "outcome": "Learners' screens stay responsive and truthful under both success and failure.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Search, File Uploads, Dashboards and Notifications",
+          "hours": 6.0,
+          "description": "Sprint two layers the harder features onto the working core. Learners implement server-side search and filtering, attachment uploads through a multipart endpoint, an operations dashboard fed by aggregation endpoints, and a notification system that closes the feedback loop. Each feature extends the contract first, then the backend, then the UI.",
+          "understanding": "Learners understand that these features share one pattern: extend the contract, add the endpoint, then build the UI that consumes it, keeping both halves in step.",
+          "why_important": "Search, files and dashboards are the features that turn a CRUD tool into something a client recognises as their system.",
+          "terms": [
+            "full-text search",
+            "filter parameter",
+            "multipart upload",
+            "aggregation endpoint",
+            "notification",
+            "toast",
+            "checkpoint demo"
+          ],
+          "examples": [
+            "A filter bar driving server-side query parameters",
+            "Uploading a site photo to a ticket",
+            "A dashboard counting tickets by status and agent"
+          ],
+          "applications": [
+            "Field reports with photo evidence",
+            "Management dashboards for customer sponsors"
+          ],
+          "exercises": [
+            "Implement the search and filter bar end to end",
+            "Build the upload endpoint and its UI",
+            "Assemble the dashboard from aggregation data"
+          ],
+          "prereq_concepts": "The sprint one CRUD screens and client module.",
+          "outcomes": [
+            "Implement server-side search and filtering",
+            "Support file uploads through the contract",
+            "Build a dashboard from aggregate endpoints",
+            "Add notifications and user feedback flows"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Implementing Server-Side Search and Filter Query Parameters",
+              "description": "Real ticket volumes cannot be filtered in the browser, so search moves to the server. Learners extend the contract with search and filter parameters, implement them in SQL-backed endpoints, and build a filter bar that keeps its state in the URL. Filtered views become shareable links.",
+              "concepts": ["server-side filtering", "query parameter design", "URL state"],
+              "topics": [
+                "Extending the list endpoint contract",
+                "Search with ILIKE and filters with WHERE",
+                "URL-synced filter state",
+                "Debouncing the search input"
+              ],
+              "terms": ["server-side search", "ILIKE", "debounce", "URL parameters"],
+              "example": "Demo: type a partial customer name and watch the debounced request carry it as a query parameter, returning a filtered result the SQL log confirms.",
+              "hands_on": "Learners implement the full filter bar with at least three filters, URL sharing and a reset control, then verify each filter in the server logs.",
+              "objective": "Learners will be able to implement server-side search and filtering with shareable URL state.",
+              "outcome": "Learners' list views filter correctly at thousand-row volumes with linkable filter states.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Uploading Attachment Files Through a Multipart Endpoint",
+              "description": "Field jobs need photos, so the application accepts files. Learners extend the contract, build a multipart upload endpoint that validates type and size, store files outside the database and record their metadata. The upload control is then attached to the ticket detail screen.",
+              "concepts": ["multipart uploads", "file validation", "attachment metadata"],
+              "topics": [
+                "Multipart form data and python-multipart",
+                "Validating file type and size",
+                "Storing files and saving metadata rows",
+                "Serving attachments back to the client"
+              ],
+              "terms": ["multipart", "file validation", "attachment", "upload directory"],
+              "example": "Demo: upload a site photo to a ticket through the API, inspect the stored file and metadata row, then open it again through the served download link.",
+              "hands_on": "Learners implement the upload endpoint and the detail screen control, then test oversized, wrong-type and valid files.",
+              "objective": "Learners will be able to implement file upload and retrieval with validation.",
+              "outcome": "Learners' applications accept, store, serve and reject files correctly by rule.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Aggregating Data for the Operations Dashboard",
+              "description": "Managers want the shape of the workload, so the dashboard aggregates. Learners design aggregation endpoints that count and group tickets by status, agent and week, then compose the operations dashboard: headline stats, charts and today's urgent queue. The dashboard auto-refreshes on an interval.",
+              "concepts": ["aggregation endpoints", "dashboard composition", "charting data"],
+              "topics": [
+                "Group-by queries behind aggregation endpoints",
+                "Designing payloads charts can consume",
+                "Composing stats cards and charts",
+                "Auto-refreshing the dashboard on an interval"
+              ],
+              "terms": ["aggregation", "group by", "stat card", "auto-refresh"],
+              "example": "Demo: build the count-by-status endpoint, then feed its payload into the dashboard's headline cards and a simple chart, refreshing every thirty seconds.",
+              "hands_on": "Learners implement at least three aggregation endpoints and compose their dashboard screen, verifying totals against a manual SQL count.",
+              "objective": "Learners will be able to design aggregation endpoints and compose a dashboard from them.",
+              "outcome": "Learners' dashboards show verifiable numbers that match direct SQL queries.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Adding In-App Notifications and Toast Feedback",
+              "description": "Users must know what the system just did. Learners build a small notification service for the frontend, including toasts for success and failure, an unread badge for assigned tickets and the polling pattern that keeps both current. The sprint closes with a checkpoint demo against the acceptance criteria.",
+              "concepts": ["toast notifications", "unread indicators", "polling"],
+              "topics": [
+                "A frontend notification service and its context",
+                "Toast variants and timing",
+                "Unread badge logic for assignment events",
+                "Polling on an interval and the sprint demo checkpoint"
+              ],
+              "terms": ["toast", "notification service", "unread badge", "polling"],
+              "example": "Demo: reassign a ticket and watch the toast confirm it, then trigger a new assignment and see the unread badge increment through polling.",
+              "hands_on": "Learners add notifications across all mutations from both sprints and run the sprint two checkpoint demo against acceptance criteria.",
+              "objective": "Learners will be able to add consistent user feedback through a notification service.",
+              "outcome": "Learners' applications give feedback for every mutation and pass the sprint checkpoint demo.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F3-M03",
+      "title": "Polish, Documentation and Client Handover",
+      "hours": 9,
+      "description": "The engagement closes the way real ones must. Learners hunt edge cases, harden error and empty states across the app, and audit performance, accessibility and mobile behaviour. They then write the README and operator runbook, rehearse and deliver the client demo, and package the handover with a retrospective.",
+      "purpose": "Convert a working build into a deliverable a client could actually accept and operate.",
+      "concepts_skills": [
+        "Edge-case hunting and long-data testing",
+        "Empty, loading and error state hardening",
+        "Accessibility and mobile audits",
+        "README and runbook writing",
+        "Demo scripting and delivery",
+        "Handover packaging",
+        "Retrospective and lessons capture"
+      ],
+      "why_important": "Handover quality is what converts a successful pilot into a repeat customer.",
+      "prerequisites": "The completed feature build from F3-M02.",
+      "objectives": [
+        "Find and fix edge cases across the application",
+        "Bring every state of every screen to a professional standard",
+        "Write a runbook an operator can follow without the author",
+        "Deliver a rehearsed demo to the mock client",
+        "Assemble a complete handover package"
+      ],
+      "activities": [
+        "Structured edge-case safari with written defect reports",
+        "Runbook dry run by a peer who did not write it",
+        "Demo rehearsal with a scoring rubric",
+        "Retrospective session with a written actions list"
+      ],
+      "competencies": [
+        "Quality auditing of a full application",
+        "Operational documentation",
+        "Client-facing demo delivery"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Edge Cases, Empty States and Application Polish",
+          "hours": 5.0,
+          "description": "Polish is engineering, not decoration. Learners run structured edge-case hunts, harden every loading, empty and error state, and audit the app for accessibility, mobile behaviour and slowness. Every defect found is logged, fixed and verified before the build is frozen.",
+          "understanding": "Learners understand that a client judges the application by its worst moment, and that a systematic audit is the only way to find those moments before the client does.",
+          "why_important": "Every defect caught in this chapter is one not discovered live in front of the client.",
+          "terms": [
+            "edge case",
+            "empty state",
+            "defect report",
+            "accessibility audit",
+            "viewport",
+            "regression",
+            "acceptance check"
+          ],
+          "examples": [
+            "A customer name two hundred characters long breaking a layout",
+            "A first-use empty state inviting the first ticket",
+            "A keyboard-only navigation audit of the main flow"
+          ],
+          "applications": [
+            "Pre-go-live audits on customer deployments",
+            "Defect triage meetings with severity and priority"
+          ],
+          "exercises": [
+            "Run the edge-case safari and file written defect reports",
+            "Fix and verify three defects each with a peer check",
+            "Complete the accessibility and mobile audit checklist"
+          ],
+          "prereq_concepts": "The complete feature set from module two.",
+          "outcomes": [
+            "Systematically find and fix edge cases",
+            "Harden all states to a professional standard",
+            "Pass accessibility and mobile audits"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Hunting Edge Cases: Empty Data, Long Text and Time Zones",
+              "description": "The lesson runs a structured edge-case safari with a written catalogue: empty databases, maximum-length fields, unusual characters, midnight and month boundaries and time zone offsets. Every defect found is filed as a report with reproduction steps, severity and a fix plan.",
+              "concepts": ["edge cases", "boundary values", "defect reporting"],
+              "topics": [
+                "Empty, first-use and maximum-volume states",
+                "Long text, unicode and special characters",
+                "Time zones, midnight and month boundaries",
+                "Writing reproduction steps and severity"
+              ],
+              "terms": ["boundary value", "reproduction steps", "severity", "defect report"],
+              "example": "Demo: seed a customer whose name is two hundred characters long and watch the list layout break, then file the defect and fix it with truncation and a tooltip.",
+              "hands_on": "Learners run the safari against their own applications, file at least eight written defect reports and triage them by severity.",
+              "objective": "Learners will be able to systematically discover, document and prioritise edge-case defects.",
+              "outcome": "Learners deliver a triaged defect list with reproduction steps and severity ratings.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Hardening Error and Empty States Across the App",
+              "description": "With defects filed, this lesson fixes the state problems found. Learners implement first-use empty states that guide instead of blank-screening, consistent error surfaces with retry actions, and confirm that every mutation failure is visible and recoverable. Each filed defect is closed with a verification note.",
+              "concepts": ["empty-state design", "error recovery", "consistent feedback"],
+              "topics": [
+                "First-use empty states with calls to action",
+                "Error surfaces with retry and contact paths",
+                "Verifying every failure is announced",
+                "Closing defects with verification notes"
+              ],
+              "terms": ["first use", "call to action", "retry path", "verification"],
+              "example": "Demo: take a bare empty list, add an illustration, an explanation and a create-first-ticket button, and show the before-and-after to the class.",
+              "hands_on": "Learners harden all screens' states, then re-verify each filed state defect and record its fix.",
+              "objective": "Learners will be able to bring every application state to a professional, guided standard.",
+              "outcome": "No screen in the application can be reached in an unexplained or unrecoverable state.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Auditing Performance, Accessibility and Mobile Behaviour",
+              "description": "The final audit sweep covers three dimensions: performance with oversized datasets, accessibility with keyboard and contrast checks, and mobile behaviour on a phone-sized viewport. Findings are logged in the same defect system and fixed before the build is frozen for handover.",
+              "concepts": ["performance audit", "accessibility audit", "responsive verification"],
+              "topics": [
+                "Rendering with ten thousand rows and measuring the cost",
+                "Keyboard navigation, focus and contrast checks",
+                "Phone viewport testing of the main flows",
+                "Freezing the build for handover"
+              ],
+              "terms": ["render cost", "focus order", "contrast ratio", "viewport test"],
+              "example": "Demo: load a ten-thousand-row dataset, watch the filter screen's cost in the performance panel, then paginate and memoise the fix and measure again.",
+              "hands_on": "Learners audit all three dimensions, fix the failures they find and record before-and-after measurements.",
+              "objective": "Learners will be able to audit and correct performance, accessibility and responsive behaviour.",
+              "outcome": "The application passes the audit checklist with evidence recorded for each item.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Runbooks, the Client Demo and the Handover Package",
+          "hours": 4.0,
+          "description": "Delivery is the last engineering act of the engagement. Learners write the README and an operator runbook, dry-run the runbook on a peer, and script and rehearse the client demo. The course closes with the demo delivery to a mock client panel and the assembled handover package plus a retrospective.",
+          "understanding": "Learners understand that an undocumented system is undeliverable, and that a demo is a designed artefact with a narrative, not a screen tour.",
+          "why_important": "FDE careers are built on demos that win stakeholder confidence and handovers that survive the FDE leaving.",
+          "terms": [
+            "runbook",
+            "demo script",
+            "handover package",
+            "dry run",
+            "sign-off",
+            "retrospective",
+            "action item"
+          ],
+          "examples": [
+            "A runbook page covering the daily start-up procedure",
+            "A demo script mapped to acceptance criteria",
+            "A handover package contents page"
+          ],
+          "applications": [
+            "Customer acceptance reviews",
+            "Transitioning a deployed solution to an operations team"
+          ],
+          "exercises": [
+            "Write the README and runbook and have a peer dry run them",
+            "Script and rehearse the eight-minute demo",
+            "Deliver the demo to the mock client panel",
+            "Run the retrospective and commit the action list"
+          ],
+          "prereq_concepts": "The polished, frozen build from chapter five.",
+          "outcomes": [
+            "Write operational documentation a stranger can follow",
+            "Design and deliver a client demo",
+            "Assemble and present a complete handover package"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing the README and Operator Runbook",
+              "description": "The build needs two documents: a README that gets a newcomer running in minutes and a runbook that tells an operator what to check, start and do when things go wrong. Learners write both from their own system. The true test is a peer running it cold.",
+              "concepts": ["README writing", "runbook content", "cold-start testing"],
+              "topics": [
+                "The README: purpose, quick start and structure",
+                "The runbook: start-up, checks and common failures",
+                "Writing procedures in numbered, testable steps",
+                "The cold-start dry run by a peer"
+              ],
+              "terms": ["README", "quick start", "runbook", "cold start"],
+              "example": "Demo: walk a runbook page for restarting the service after a database outage, then deliberately break the database and let a volunteer recover it using only the runbook.",
+              "hands_on": "Learners write both documents and exchange them; each learner must cold-start a peer's system from the README alone and log every gap found.",
+              "objective": "Learners will be able to write documentation that enables a stranger to run and operate the application.",
+              "outcome": "A peer succeeds in running the application from the documentation with every gap they find fixed.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Rehearsing the Demo Script for the Mock Client Review",
+              "description": "Demos are written, timed and rehearsed, not improvised. Learners script an eight-minute walkthrough that tells the brief's story from problem to solution, map every scene to an acceptance criterion, prepare a failure fallback, and rehearse against a rubric. Two timed runs precede the real delivery.",
+              "concepts": ["demo scripting", "narrative structure", "failure preparation"],
+              "topics": [
+                "A demo narrative: problem, walk-through, result",
+                "Mapping scenes to acceptance criteria",
+                "Timing and transitions",
+                "Failure plans and recorded fallbacks"
+              ],
+              "terms": ["demo script", "narrative", "fallback", "rehearsal"],
+              "example": "Demo: perform the model demo once, including the recovery from a deliberately failing endpoint, then annotate the script with the timing that made it work.",
+              "hands_on": "Learners write, time and rehearse their own demo twice, refining the script between runs against the rubric.",
+              "objective": "Learners will be able to script and rehearse a client demonstration with failure contingencies.",
+              "outcome": "Learners deliver a timed rehearsal that hits every criterion within the minute budget.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Packaging the Handover and Running the Retrospective",
+              "description": "The engagement closes formally. Learners deliver the demo to the mock client panel, handle questions, then assemble the handover package: code, contracts, migrations, seed data, environment template, README, runbook and demo recording. A retrospective captures what worked, what failed and what to change next engagement.",
+              "concepts": ["demo delivery", "handover packaging", "retrospective"],
+              "topics": [
+                "Delivering the demo and answering client questions",
+                "The handover package inventory",
+                "Client sign-off and the meaning of acceptance",
+                "Running a retrospective with concrete actions"
+              ],
+              "terms": ["handover package", "sign-off", "acceptance", "retrospective"],
+              "example": "Demo: deliver the model demo to the mock client panel and take two planted questions, showing how to answer with the contract and the runbook rather than improvising.",
+              "hands_on": "Learners deliver their demos, assemble and verify their handover packages from a contents checklist, and contribute to the class retrospective.",
+              "objective": "Learners will be able to deliver a client demo and assemble a complete handover package.",
+              "outcome": "Every learner's package passes the contents verification and their demo meets the rubric bar.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "code": "F",
+  "title": "School F — Web Development: Frontend, Backend and Full-Stack Engineering",
+  "description": "School F turns learners into working web developers across the full stack of a modern application. The frontend course builds the HTML, CSS and JavaScript skills needed to create usable, responsive interfaces, then introduces React as the industry-standard way to structure interactive product UIs. The backend course moves server-side, teaching HTTP in depth and how to build, secure and operate REST APIs with Python and FastAPI backed by PostgreSQL. The final course integrates both sides in a realistic engagement: learners build a complete application to a mock client brief and hand it over with documentation and a live demo. Throughout, the emphasis stays on the working patterns an FDE meets at customer sites: internal tools, dashboards, data-entry screens and AI product interfaces served over the web.",
+  "purpose": "Web technology is the delivery vehicle for almost every AI solution an FDE ships, because browsers are where customers already work. This school gives learners the end-to-end capability to build, connect and hand over complete web applications without waiting for a specialist team.",
+  "skills": [
+    "Writing semantic, accessible HTML documents and forms",
+    "Styling responsive layouts with CSS, flexbox and grid",
+    "Programming browser JavaScript, including the DOM and fetch",
+    "Building component-based interfaces in React",
+    "Designing and implementing REST APIs with FastAPI",
+    "Persisting and querying data through SQLAlchemy and PostgreSQL",
+    "Securing services with password hashing, token authentication and CORS",
+    "Integrating frontend and backend into one deployable application",
+    "Running a client engagement from brief to handover"
+  ],
+  "prerequisites": "Learners should have completed Stage 1, especially B1 for how the internet works, C1 for Python fundamentals and D2 for Git-based collaboration. School E's database courses provide the PostgreSQL knowledge used from F2 onward.",
+  "outcomes": [
+    "Build a responsive, accessible multi-page web interface from a wireframe",
+    "Write browser JavaScript that selects DOM elements, handles events and calls APIs",
+    "Assemble interactive React interfaces with components, props, state and effects",
+    "Implement documented REST APIs in FastAPI with validation and persistence",
+    "Add authentication, configuration and logging to a backend service",
+    "Integrate a React frontend with a FastAPI and PostgreSQL backend",
+    "Deliver a full-stack application to a mock client with README, runbook and demo"
+  ],
+  "deliverables": [
+    "A responsive ticketing dashboard styled with CSS flexbox and grid",
+    "A public-API explorer widget with loading, empty and error states",
+    "A chat-style React interface for an AI assistant",
+    "A FastAPI service with CRUD endpoints, PostgreSQL persistence, authentication and automatic docs",
+    "A full-stack reference application delivered against a mock client brief",
+    "A handover package containing README, runbook, seeded data and a recorded demo"
+  ],
+  "fde_relationship": "FDEs ship value through software that customers can actually open and use, and in practice that software is a web application. An FDE who can build both the interface and the API behind it can deliver a working prototype in days rather than waiting on separate frontend and backend teams. This school also trains the engagement dimension of the role: the final course is run as a simulated client engagement with a brief, iterations and a formal handover."
+}

@@ -1,0 +1,815 @@
+{
+  "code": "R2",
+  "school": "R",
+  "title": "Portfolio, Career Preparation and FDE Interview Mastery",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course converts programme work into hiring outcomes. Learners engineer a portfolio with a clear narrative, project one-pagers, outcome evidence and a blog-style write-up, hosted on a cleaned-up GitHub profile and a simple personal site. They then map the FDE job landscape, tailor a resume and LinkedIn profile, run a tracked application pipeline, and rehearse the three interview rounds used to hire forward deployed engineers: technical, client case and behavioural, plus take-home strategy. The course closes with offer evaluation, negotiation practice and a continued learning roadmap.",
+  "studies": [
+    "Portfolio strategy, curation and narrative for FDE roles",
+    "Project one-pagers, outcome evidence and metrics",
+    "GitHub profile engineering and repository READMEs",
+    "Blog-style technical writing and personal site basics",
+    "FDE job landscape, resume tailoring and application pipelines",
+    "Technical, case and behavioural interviews, take-homes and negotiation"
+  ],
+  "why_fde": "FDE hiring panels test for customer-facing delivery evidence and communication, not only coding. A portfolio of delivered projects plus rehearsed case and behavioural stories is the differentiator for entry-level FDE candidates.",
+  "prerequisites": "Learners should have completed R1 and the School Q specialisation courses Q1 and Q2, whose projects supply the portfolio evidence; P2 technical communication skills are assumed.",
+  "technologies": [
+    "GitHub",
+    "Markdown",
+    "Hugo",
+    "GitHub Pages",
+    "LaTeX",
+    "Google Sheets",
+    "Zoom",
+    "FastAPI"
+  ],
+  "outcomes": [
+    "Learners can define a portfolio narrative and curate three signature projects with evidence",
+    "Learners can write project one-pagers and READMEs that let a reviewer run the work",
+    "Learners can publish a blog-style project write-up and a basic personal site",
+    "Learners can tailor a resume and LinkedIn profile to FDE job descriptions",
+    "Learners can run a tracked application pipeline with follow-up discipline",
+    "Learners can perform in technical, case and behavioural interview rounds through rehearsal",
+    "Learners can execute a take-home exercise and present it convincingly",
+    "Learners can evaluate and negotiate an employment offer"
+  ],
+  "assignments": [
+    "Portfolio Launch — publish a personal site with three project one-pagers, evidence links and a blog-style write-up",
+    "GitHub Cleanup Sprint — bring signature repositories to reviewable standard with runnable READMEs",
+    "Application Kit — submit a tailored resume, a tuned LinkedIn profile and a tracked pipeline of ten live applications",
+    "Interview Circuit — complete mock technical, case and behavioural rounds with recorded structured feedback"
+  ],
+  "final_assessment": "A recorded mock interview circuit, covering one technical screen, one client case round and one behavioural round, plus a portfolio review scored against a rubric used by FDE hiring panels.",
+  "modules": [
+    {
+      "code": "R2-M01",
+      "title": "Portfolio Engineering and Project Evidence",
+      "hours": 14,
+      "description": "Learners stop treating projects as coursework and start treating them as evidence. The module covers portfolio strategy for FDE roles, the project one-pager format, collecting outcome evidence such as metrics, benchmarks and recordings, and the mechanics of a credible GitHub profile. It closes with blog-style project writing and a basic personal site that hosts the capstone case study.",
+      "purpose": "To build a portfolio that proves delivery capability to a hiring manager within the first few minutes of review.",
+      "concepts_skills": [
+        "Portfolio strategy, audience and narrative",
+        "Project one-pager structure: problem, solution, stack, outcome",
+        "Evidence of outcomes: metrics, benchmarks, screenshots, recordings",
+        "GitHub profile curation and README engineering",
+        "Blog-style technical writing",
+        "Personal site basics and information architecture"
+      ],
+      "why_important": "For entry-level FDE roles the portfolio is the strongest differentiator, because it shows delivered outcomes rather than completed exercises.",
+      "prerequisites": "Learners should have completed R1 and the School Q specialisation, whose projects supply the material.",
+      "objectives": [
+        "Define a portfolio narrative aligned to target FDE roles",
+        "Write one-pagers for three signature projects with quantified outcomes",
+        "Curate a GitHub profile whose repositories are runnable by a reviewer",
+        "Publish a blog-style write-up of the capstone",
+        "Assemble a personal site that presents the work professionally"
+      ],
+      "activities": [
+        "One-pager drafting workshop with peer critique",
+        "GitHub profile audit against a hiring-manager checklist",
+        "Blog post writing clinic and publication",
+        "Personal site build sprint"
+      ],
+      "competencies": [
+        "Can articulate the value of a project to a non-technical reader",
+        "Can present evidence-backed outcomes for delivered work",
+        "Can maintain public repositories that reflect professional standards"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Portfolio Strategy, One-Pagers and Evidence of Outcomes",
+          "hours": 7,
+          "description": "A portfolio is an argument that the learner can deliver, not a folder of files. Learners define the narrative a hiring manager needs to believe, write project one-pagers in a problem-solution-outcome structure, and collect the evidence that makes outcomes credible. They finish by curating three signature projects and cutting the rest.",
+          "understanding": "Learners understand that reviewers spend minutes, not hours, on a portfolio, and that narrative plus evidence is what survives that skim.",
+          "why_important": "For entry-level FDE roles, demonstrated delivery with evidence is the single strongest signal a candidate can publish.",
+          "terms": [
+            "portfolio narrative",
+            "one-pager",
+            "outcome evidence",
+            "signature project",
+            "curated repository",
+            "impact statement"
+          ],
+          "examples": [
+            "A one-pager for the capstone with before-and-after metrics",
+            "An evidence pack linking a benchmark to its code",
+            "A comparison of weak and strong project descriptions",
+            "A curation matrix scoring five projects down to three"
+          ],
+          "applications": [
+            "Job applications for forward deployed and AI engineering roles",
+            "Internal promotion and mobility cases backed by delivered work"
+          ],
+          "exercises": [
+            "Draft the portfolio narrative statement",
+            "Write one-pagers for two projects",
+            "Collect and link outcome evidence",
+            "Curate the final three signature projects"
+          ],
+          "prereq_concepts": "Learners apply the technical writing skills from P2 to their own programme projects.",
+          "outcomes": [
+            "Define a portfolio narrative aimed at FDE hiring managers",
+            "Write project one-pagers with structure and metrics",
+            "Collect verifiable outcome evidence",
+            "Curate signature projects for maximum signal"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Choosing the Portfolio Narrative for Forward Deployed Roles",
+              "description": "Learners decide what their portfolio must prove: end-to-end delivery, customer-facing skill and AI depth. They study how hiring managers actually skim portfolios and define their own narrative statement. Every later artefact is judged against whether it strengthens that statement or dilutes it.",
+              "concepts": [
+                "Positioning",
+                "Audience analysis",
+                "Narrative design"
+              ],
+              "topics": [
+                "What FDE hiring managers scan for",
+                "Narrative statements and positioning",
+                "Mapping programme projects to the narrative",
+                "What to leave out of a portfolio"
+              ],
+              "terms": [
+                "positioning",
+                "narrative statement",
+                "target role",
+                "signal density"
+              ],
+              "example": "Demo: a weak portfolio and a strong portfolio for the same learner are skimmed aloud and compared decision by decision.",
+              "hands_on": "Learners draft their narrative statement and map every programme project against it for keep, cut or convert.",
+              "objective": "Learners will be able to define a portfolio narrative aligned to target FDE roles.",
+              "outcome": "A one-paragraph narrative statement plus a keep-cut-convert map of all projects.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Writing the Project One-Pager: Problem, Solution and Outcome",
+              "description": "The one-pager is the portfolio's atomic unit: problem, constraints, solution, stack and outcome on a single page. Learners write one-pagers for their capstone and one other project, with numbers wherever possible. Peer critique hunts for vague claims that no reviewer would believe.",
+              "concepts": [
+                "Structured writing",
+                "Quantified outcomes",
+                "Constraint storytelling"
+              ],
+              "topics": [
+                "One-pager anatomy and length discipline",
+                "Turning tasks into outcomes with metrics",
+                "Describing constraints and trade-offs honestly",
+                "Peer critique of weak claims"
+              ],
+              "terms": [
+                "one-pager",
+                "outcome metric",
+                "constraint",
+                "evidence link"
+              ],
+              "example": "Demo: the same project described as built a RAG app and as cut claims triage time by forty percent, with the evidence behind the number.",
+              "hands_on": "Learners write two complete project one-pagers with at least one quantified outcome each.",
+              "objective": "Learners will be able to write a one-page project summary that a hiring manager can trust.",
+              "outcome": "Two finished one-pagers, each with quantified outcomes and evidence links.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Collecting Evidence: Metrics, Benchmarks and Recordings",
+              "description": "Claims need receipts. Learners gather evidence from their programme work: benchmark results, evaluation scores, load test numbers, screenshots and short demo recordings. Each piece is stored, labelled and linked from the one-pager so a reviewer can verify the claim in one click.",
+              "concepts": [
+                "Evidence design",
+                "Metric capture",
+                "Verification ease"
+              ],
+              "topics": [
+                "Kinds of evidence: metrics, benchmarks, recordings, artefacts",
+                "Capturing evaluation and load results cleanly",
+                "Labelling evidence for quick review",
+                "Linking evidence from one-pagers and READMEs"
+              ],
+              "terms": [
+                "benchmark result",
+                "evaluation score",
+                "evidence table",
+                "demo recording"
+              ],
+              "example": "Demo: a load-test report is cropped, labelled and linked from a one-pager so the latency claim is checkable.",
+              "hands_on": "Learners build an evidence table for their capstone with at least five linked, labelled artefacts.",
+              "objective": "Learners will be able to collect, label and link verifiable evidence for portfolio claims.",
+              "outcome": "A complete evidence table with every portfolio claim backed by a linked artefact.",
+              "hours": 2.0
+            },
+            {
+              "n": 4,
+              "title": "Curating Three Signature Projects for the Portfolio",
+              "description": "More projects do not mean a stronger portfolio; the weakest one sets the ceiling. Learners score their candidates on relevance, depth and evidence quality, then commit to three signature projects. Everything else is archived, improved or left private with a reason.",
+              "concepts": [
+                "Curation",
+                "Breadth versus depth",
+                "Presentation order"
+              ],
+              "topics": [
+                "Scoring projects for signal",
+                "Choosing depth over quantity",
+                "Presentation order and the first impression",
+                "Archiving or improving the remainder"
+              ],
+              "terms": [
+                "signature project",
+                "curation score",
+                "first impression",
+                "archive"
+              ],
+              "example": "Demo: five candidate projects are scored on a curation matrix and the final three are chosen with reasons.",
+              "hands_on": "Learners run the curation matrix over their own projects and select their three signature pieces.",
+              "objective": "Learners will be able to curate a portfolio of signature projects matched to target roles.",
+              "outcome": "A final list of three signature projects with a stated order of presentation.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "GitHub Profile, Repository READMEs and the Personal Site",
+          "hours": 7,
+          "description": "The narrative goes public. Learners engineer their GitHub profile, covering pinned repositories, a profile README and a contribution story, and bring each signature repository to a standard a reviewer can run from the README alone. They publish a blog-style write-up of the capstone and assemble a simple personal site that hosts everything under one canonical link.",
+          "understanding": "Learners understand that the reviewer's experience, from opening a link to running a command and reading a result, is the real product of the portfolio, and every artefact is engineered for that experience.",
+          "why_important": "Most interviews for customer-facing engineering roles begin with someone opening the candidate's GitHub and site; the first five minutes decide the tone.",
+          "terms": [
+            "pinned repository",
+            "profile README",
+            "quickstart",
+            "blog-style write-up",
+            "personal site",
+            "information architecture"
+          ],
+          "examples": [
+            "A profile README that reads like a table of contents",
+            "A repository README with a two-command quickstart",
+            "A capstone write-up structured like an engineering blog post",
+            "A one-page personal site linking projects and writing"
+          ],
+          "applications": [
+            "Job applications reviewed by engineering managers",
+            "Client-facing credibility for freelance or internal mobility"
+          ],
+          "exercises": [
+            "Audit and rebuild the GitHub profile",
+            "Rewrite one README to runnable standard",
+            "Publish the capstone write-up",
+            "Assemble the personal site"
+          ],
+          "prereq_concepts": "Learners apply Git, GitHub and writing skills from Schools B, D and P2.",
+          "outcomes": [
+            "Engineer a GitHub profile that guides a reviewer",
+            "Write READMEs a reviewer can follow to a running app",
+            "Publish a blog-style project write-up",
+            "Assemble a personal site that hosts the portfolio"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Engineering the GitHub Profile: Pinned Repos and Profile README",
+              "description": "Learners audit their GitHub presence as a hiring manager would, then rebuild it: pinned repositories in presentation order, a profile README that summarises the narrative, and a consistent naming and description scheme. Sparse or noisy contribution history is explained honestly.",
+              "concepts": [
+                "Profile curation",
+                "Reviewer experience",
+                "Consistent presentation"
+              ],
+              "topics": [
+                "Pinned repositories and ordering",
+                "Profile README structure",
+                "Repository naming and descriptions",
+                "Explaining contribution patterns honestly"
+              ],
+              "terms": [
+                "pinned repository",
+                "profile README",
+                "repository description",
+                "contribution history"
+              ],
+              "example": "Demo: a before-and-after GitHub profile for the same learner, with the reasons for each change annotated.",
+              "hands_on": "Learners rebuild their GitHub profile: pin three repositories and write a profile README against a checklist.",
+              "objective": "Learners will be able to curate a GitHub profile that presents their work professionally.",
+              "outcome": "A rebuilt GitHub profile with pinned repositories and a reviewed profile README.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Writing READMEs a Reviewer Can Follow to a Running App",
+              "description": "A repository with an unclear README is a closed door. Learners rewrite the README of one signature project to a standard structure: what it is, live proof, a quickstart in two commands, an architecture sketch, tests and known limitations. Another learner must run the project using only the README.",
+              "concepts": [
+                "README engineering",
+                "Quickstart design",
+                "Honest limitation notes"
+              ],
+              "topics": [
+                "README structure and reading order",
+                "Two-command quickstarts with containers",
+                "Architecture sketches in a README",
+                "Documenting known limitations"
+              ],
+              "terms": [
+                "quickstart",
+                "prerequisites block",
+                "known limitations",
+                "clone-to-run"
+              ],
+              "example": "Demo: a reviewer clones a repository and reaches a running app using only its rewritten README, timed.",
+              "hands_on": "Learners rewrite one README, then exchange repositories and attempt a clone-to-run using only the README.",
+              "objective": "Learners will be able to write repository READMEs that allow a stranger to run the project.",
+              "outcome": "A rewritten README validated by a peer's successful clone-to-run test.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Drafting the Blog-Style Capstone Write-Up",
+              "description": "Written reasoning is part of the FDE portfolio. Learners draft a blog-style write-up of the capstone: the problem, the decisions, what broke and the measured outcome. They structure it for skimming, add diagrams and evidence, and publish it to a platform or their own site.",
+              "concepts": [
+                "Technical storytelling",
+                "Decision writing",
+                "Publication"
+              ],
+              "topics": [
+                "Engineering blog post structures",
+                "Narrating trade-offs and failures honestly",
+                "Diagrams and evidence in prose",
+                "Publishing and sharing etiquette"
+              ],
+              "terms": [
+                "blog-style write-up",
+                "skimmable structure",
+                "decision log",
+                "publication platform"
+              ],
+              "example": "Demo: the same capstone told as a feature list and as a decision story, with what a reader remembers from each.",
+              "hands_on": "Learners draft, peer-edit and publish a blog-style write-up of their capstone with at least one diagram.",
+              "objective": "Learners will be able to publish a readable, honest, evidence-backed account of a delivered project.",
+              "outcome": "A published write-up with peer feedback incorporated and evidence linked.",
+              "hours": 2.0
+            },
+            {
+              "n": 4,
+              "title": "Assembling the Personal Site Around the Case Study",
+              "description": "The portfolio needs one canonical link. Learners assemble a simple personal site with a static generator: a home page carrying the narrative statement, one page per signature project, the write-up and clear contact paths. The site is deployed and linked from every professional profile.",
+              "concepts": [
+                "Information architecture",
+                "Static site generation",
+                "Canonical linking"
+              ],
+              "topics": [
+                "Choosing and configuring a static site generator",
+                "Site structure: home, projects, writing, contact",
+                "Deploying to static hosting",
+                "Linking the site from GitHub, LinkedIn and resumes"
+              ],
+              "terms": [
+                "static site generator",
+                "information architecture",
+                "canonical link",
+                "contact path"
+              ],
+              "example": "Demo: a Hugo site is scaffolded, given three project pages and deployed to static hosting in one session.",
+              "hands_on": "Learners build and deploy a personal site with project pages, the write-up and contact details.",
+              "objective": "Learners will be able to build and deploy a personal site that hosts the complete portfolio.",
+              "outcome": "A live personal site with all portfolio artefacts reachable in two clicks.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R2-M02",
+      "title": "Job Search, FDE Interviews and Offer Negotiation",
+      "hours": 16,
+      "description": "Learners map the FDE job landscape, covering titles, levels and team shapes, and build the application machinery: a tailored resume, a tuned LinkedIn profile and a tracked pipeline of applications with follow-up discipline. They then rehearse the three interview rounds used to hire forward deployed engineers: a technical screen, a client case round and a behavioural round, plus take-home strategy and mock circuits. The module ends with offer evaluation, negotiation practice and a continued learning roadmap.",
+      "purpose": "To make the job search a managed process with rehearsable components rather than a scatter of applications.",
+      "concepts_skills": [
+        "FDE job landscape, titles and level expectations",
+        "Resume and LinkedIn tailoring with keywords and outcomes",
+        "Application pipeline management and follow-up",
+        "Technical screen practice: coding and system reasoning",
+        "Client case interviews: discovery and solution design under time",
+        "Behavioural interviews with STAR stories",
+        "Take-home scoping, building and presenting",
+        "Offer evaluation and negotiation"
+      ],
+      "why_important": "FDE interviews are won on delivery stories and case reasoning; both respond dramatically to structured practice that most candidates skip.",
+      "prerequisites": "R2-M01 should be complete so that interview answers and materials draw on finished portfolio evidence.",
+      "objectives": [
+        "Classify FDE job postings and target applications accordingly",
+        "Tailor resume and LinkedIn to specific postings",
+        "Deliver coherent answers in technical, case and behavioural rounds",
+        "Execute a take-home exercise with a tight scope and a clear presentation",
+        "Evaluate an offer and negotiate key terms professionally",
+        "Draft a twelve-month continued learning roadmap"
+      ],
+      "activities": [
+        "Job posting teardown workshop",
+        "Mock interview circuit with rotating interviewers",
+        "Timed client case practice with feedback",
+        "Negotiation role-play with a recruiter script"
+      ],
+      "competencies": [
+        "Can run a job search as a managed pipeline",
+        "Can perform creditably in all three FDE interview rounds",
+        "Can scope and present a take-home exercise within time limits",
+        "Can negotiate an offer with professionalism"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "The FDE Job Landscape, Resume and Application Pipeline",
+          "hours": 5,
+          "description": "The job search is treated as an engineering problem. Learners map the FDE job landscape, covering titles, levels, team shapes and what interviews actually test, then tailor a resume and LinkedIn profile to target postings. They build a tracked application pipeline with tailored materials and follow-up discipline, and measure their own funnel.",
+          "understanding": "Learners understand that applications are a managed funnel with measurable conversion rates, and that tailored applications outperform scattered volume.",
+          "why_important": "Entry-level FDE roles are competitive and differently titled; precision in targeting and materials is the cheapest advantage available.",
+          "terms": [
+            "job funnel",
+            "title mapping",
+            "ATS",
+            "tailored resume",
+            "application tracker",
+            "follow-up cadence"
+          ],
+          "examples": [
+            "A job posting teardown revealing the real requirements",
+            "A resume tailored to one posting with keyword alignment",
+            "An application tracker with stages and follow-up dates",
+            "A funnel review identifying where applications stall"
+          ],
+          "applications": [
+            "Targeted applications to forward deployed engineering roles",
+            "Funnel reviews of an active job search"
+          ],
+          "exercises": [
+            "Teardown and classification of live postings",
+            "Tailor the resume and LinkedIn to one target posting",
+            "Launch and track a ten-application pipeline"
+          ],
+          "prereq_concepts": "Learners apply outcome-writing and evidence skills from R2-M01 to their job materials.",
+          "outcomes": [
+            "Classify FDE postings by title, level and team shape",
+            "Tailor resume and LinkedIn to a target posting",
+            "Run a tracked application pipeline with follow-ups",
+            "Measure and improve application funnel conversion"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading FDE Job Descriptions: Titles, Levels and Team Shapes",
+              "description": "The same role hides behind many titles. Learners dissect live postings to find the real requirements: technical floor, customer exposure, AI depth and travel. They classify postings into archetypes and decide which their portfolio fits and which to ignore.",
+              "concepts": [
+                "Job landscape analysis",
+                "Requirement extraction",
+                "Targeting"
+              ],
+              "topics": [
+                "FDE and adjacent titles across companies",
+                "Reading between requirement lines",
+                "Team shapes: product, field, solutions",
+                "Red flags and honest fits"
+              ],
+              "terms": [
+                "forward deployed engineer",
+                "solutions engineer",
+                "implementation engineer",
+                "job archetype"
+              ],
+              "example": "Demo: three postings with different titles are mapped onto one archetype and scored for portfolio fit.",
+              "hands_on": "Learners tear down five live postings into requirement tables and classify them by archetype.",
+              "objective": "Learners will be able to decode and classify FDE job postings for fit.",
+              "outcome": "A classification table of five postings with a fit verdict and target shortlist.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Tailoring the Resume and LinkedIn Profile to FDE Postings",
+              "description": "Learners convert one-pagers into resume bullets and align keywords with a target posting, honestly. LinkedIn is tuned for the same search terms and evidence links. The result is a master resume plus a tailored variant ready for the chosen posting.",
+              "concepts": [
+                "Resume engineering",
+                "Keyword alignment",
+                "Profile consistency"
+              ],
+              "topics": [
+                "Outcome bullets from portfolio evidence",
+                "ATS-friendly formatting myths and facts",
+                "LinkedIn headline, about and featured sections",
+                "Keeping master and tailored variants in sync"
+              ],
+              "terms": [
+                "ATS",
+                "resume bullet",
+                "keyword alignment",
+                "featured section"
+              ],
+              "example": "Demo: a generic resume bullet is rewritten into a metric-backed bullet matching a posting's own language.",
+              "hands_on": "Learners produce a master resume and a tailored variant for one target posting, plus updated LinkedIn sections.",
+              "objective": "Learners will be able to tailor resume and LinkedIn to a specific target posting.",
+              "outcome": "A tailored resume and a synchronised LinkedIn profile ready for submission.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Running the Application Pipeline: Tracking, Tailoring and Follow-Up",
+              "description": "Applications are a pipeline, not a spray. Learners set up a tracker with stages and dates, define a weekly cadence, and write follow-up messages that are polite and short. They review funnel metrics and adjust where applications stall.",
+              "concepts": [
+                "Pipeline management",
+                "Follow-up cadence",
+                "Funnel metrics"
+              ],
+              "topics": [
+                "Tracker design: stages, dates, next actions",
+                "Weekly application cadence",
+                "Follow-up timing and message drafts",
+                "Reading and improving funnel conversion"
+              ],
+              "terms": [
+                "application tracker",
+                "funnel conversion",
+                "follow-up cadence",
+                "warm contact"
+              ],
+              "example": "Demo: a stalled funnel is diagnosed as weak applications rather than a weak candidate, and the fix is shown.",
+              "hands_on": "Learners launch a tracked pipeline of at least ten applications and schedule their follow-up cadence.",
+              "objective": "Learners will be able to run a job search as a measured, followed-up pipeline.",
+              "outcome": "A live application tracker with ten applications, stages and next actions scheduled.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Interview Rounds: Technical Screen, Client Case and Behavioural",
+          "hours": 6,
+          "description": "FDE hiring usually combines three rounds: a technical screen, a client case and a behavioural interview. Learners rehearse each in turn: coding and system reasoning under observation, discovery-and-design under a timer, and STAR stories drawn from programme projects. A mock circuit with structured feedback closes the chapter.",
+          "understanding": "Learners understand that each round tests a different claim, namely can build, can face a client, and can be trusted, and that each claim requires different rehearsal.",
+          "why_important": "Interviews are the highest-leverage conversations of the job search, and they respond to practice far more than to talent.",
+          "terms": [
+            "technical screen",
+            "live coding",
+            "client case round",
+            "STAR method",
+            "behavioural round",
+            "structured feedback"
+          ],
+          "examples": [
+            "A live coding exercise with thinking aloud",
+            "A timed client case: discovery, design, risks",
+            "A STAR story mapped from the capstone",
+            "A mock circuit scored on a rubric"
+          ],
+          "applications": [
+            "FDE and solutions engineering interview processes",
+            "Internal mobility interviews on delivery teams"
+          ],
+          "exercises": [
+            "Solve one live coding problem with narration",
+            "Run a timed client case with feedback",
+            "Deliver three STAR stories cold",
+            "Complete the full mock circuit"
+          ],
+          "prereq_concepts": "Learners apply discovery, architecture and delivery experience from Schools O, P and R1 to interview performance.",
+          "outcomes": [
+            "Narrate thought process in a live coding screen",
+            "Run a timed client case from discovery to design",
+            "Deliver STAR stories with real outcomes",
+            "Perform a full mock circuit with feedback"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The FDE Technical Screen: Live Coding and System Reasoning",
+              "description": "The technical screen checks whether candidates can build and reason live. Learners solve realistic problems while thinking aloud, from requirements clarification through testing. Narration, recovery from dead ends and honesty about uncertainty are practised explicitly.",
+              "concepts": [
+                "Live problem solving",
+                "Thinking aloud",
+                "Requirement clarification"
+              ],
+              "topics": [
+                "Typical FDE screen formats",
+                "Clarifying before coding",
+                "Testing while narrating",
+                "Recovering from dead ends gracefully"
+              ],
+              "terms": [
+                "live coding",
+                "thinking aloud",
+                "clarifying question",
+                "edge case"
+              ],
+              "example": "Demo: an instructor solves a data-wrangling screen aloud, including a wrong turn and its recovery.",
+              "hands_on": "Learners complete one timed live-coding problem in pairs, with the interviewer scoring narration and process.",
+              "objective": "Learners will be able to pass a live technical screen with visible, narrated reasoning.",
+              "outcome": "A completed timed screen with structured interviewer feedback recorded.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "The Client Case Round: Discovery and Solution Design Under Time",
+              "description": "The case round simulates a client engagement in miniature. Given a messy scenario, learners ask discovery questions, sketch a solution, name risks and define success measures within a strict timer. Structure and prioritisation are scored over polish.",
+              "concepts": [
+                "Case structuring",
+                "Rapid discovery",
+                "Solution sketching"
+              ],
+              "topics": [
+                "Case round formats and scoring rubrics",
+                "Opening: clarifying and structuring",
+                "Designing an answer with trade-offs",
+                "Closing: risks, success measures, next steps"
+              ],
+              "terms": [
+                "case round",
+                "framework",
+                "trade-off",
+                "success measure"
+              ],
+              "example": "Demo: a sample case about a support team drowning in tickets is worked from questions to a one-slide answer.",
+              "hands_on": "Learners run a timed client case from scenario to recommendation and receive rubric-based feedback.",
+              "objective": "Learners will be able to structure and deliver a timed client case answer.",
+              "outcome": "A delivered case answer scored against a rubric with prioritised improvement actions.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "The Behavioural Round: STAR Stories from Programme Projects",
+              "description": "Behavioural rounds probe delivery character: conflict, failure, ownership and learning. Learners mine programme projects for STAR stories with real outcomes and rehearse them cold. Weak endings are replaced with lessons and measurable results.",
+              "concepts": [
+                "STAR method",
+                "Story mining",
+                "Concise delivery"
+              ],
+              "topics": [
+                "Question archetypes: conflict, failure, ownership",
+                "Mining the capstone for stories",
+                "Rehearsing cold within two minutes",
+                "Ending with lessons and measurable results"
+              ],
+              "terms": [
+                "STAR",
+                "behavioural question",
+                "story bank",
+                "ownership signal"
+              ],
+              "example": "Demo: a vague story about a difficult teammate is rebuilt into a STAR story with a concrete outcome.",
+              "hands_on": "Learners write a bank of six STAR stories from programme projects and deliver three cold in rotation.",
+              "objective": "Learners will be able to deliver concise STAR stories with genuine outcomes.",
+              "outcome": "A six-story bank with three stories delivered and scored in rehearsal.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "The Mock Interview Circuit with Structured Feedback",
+              "description": "All three rounds run back to back under realistic conditions. Learners rotate through interviewer and candidate roles, scoring each other on shared rubrics. The circuit exposes stamina, consistency and weak spots that single-round practice hides.",
+              "concepts": [
+                "Realistic rehearsal",
+                "Rubric-based scoring",
+                "Interviewing others"
+              ],
+              "topics": [
+                "Running a three-round circuit",
+                "Scoring rubrics and calibration",
+                "Giving and receiving structured feedback",
+                "Building a personal improvement backlog"
+              ],
+              "terms": [
+                "mock circuit",
+                "rubric",
+                "calibration",
+                "feedback round"
+              ],
+              "example": "Demo: two candidates' circuit scores are compared to show how feedback turns into a week of focused practice.",
+              "hands_on": "Learners complete the full mock circuit and leave with a scored rubric sheet and a ranked improvement backlog.",
+              "objective": "Learners will be able to perform a full interview circuit and convert feedback into practice.",
+              "outcome": "A completed mock circuit with rubric scores and a prioritised improvement backlog.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Take-Homes, Offer Negotiation and the Road Ahead",
+          "hours": 5,
+          "description": "The last mile of the job search. Learners build a take-home strategy: scoping the exercise, making defensible trade-offs and presenting the result. They evaluate offers component by component, practise negotiation in role-play, and finish the course by drafting a continued learning roadmap for their first year in role.",
+          "understanding": "Learners understand that take-homes and negotiations are designed processes with known best responses, and that their first year in role needs a deliberate learning plan.",
+          "why_important": "Offers, like deployments, reward preparation: knowing the range, the levers and the script changes outcomes materially.",
+          "terms": [
+            "take-home exercise",
+            "scope statement",
+            "offer evaluation",
+            "compensation band",
+            "negotiation script",
+            "learning roadmap"
+          ],
+          "examples": [
+            "A take-home scoped to a defensible minimum",
+            "An offer comparison sheet beyond base salary",
+            "A negotiation role-play with a scripted recruiter",
+            "A twelve-month learning roadmap"
+          ],
+          "applications": [
+            "Take-home stages at AI product companies",
+            "Offer decisions and negotiations for first engineering roles"
+          ],
+          "exercises": [
+            "Scope and build a timed take-home",
+            "Compare two offers component by component",
+            "Run the negotiation role-play",
+            "Draft the continued learning roadmap"
+          ],
+          "prereq_concepts": "Learners apply delivery and presentation skills from R1 to take-homes and offer discussions.",
+          "outcomes": [
+            "Execute a take-home with defensible scope and a clear presentation",
+            "Evaluate offer components beyond base salary",
+            "Negotiate key terms professionally",
+            "Draft a first-year learning roadmap"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Take-Home Strategy: Scoping, Building and Presenting the Exercise",
+              "description": "Take-homes reward judgment as much as code. Learners scope the exercise to a defensible minimum, build it with the standards of R1, including tests, a README and clean commits, and prepare a short presentation of choices and results. Time management is enforced with a hard cap.",
+              "concepts": [
+                "Exercise scoping",
+                "Defensible trade-offs",
+                "Result presentation"
+              ],
+              "topics": [
+                "Reading the brief for the real evaluation criteria",
+                "Scoping to a minimum viable submission with stretch notes",
+                "Testing and documenting under time pressure",
+                "Presenting decisions and results succinctly"
+              ],
+              "terms": [
+                "take-home exercise",
+                "scope statement",
+                "stretch goal",
+                "decision summary"
+              ],
+              "example": "Demo: a four-hour take-home is scoped, built and presented, with the trade-offs that were rejected on purpose.",
+              "hands_on": "Learners complete a timed take-home exercise and deliver a five-minute presentation of its decisions and results.",
+              "objective": "Learners will be able to execute and present a take-home exercise within a strict time budget.",
+              "outcome": "A completed take-home with tests, a README and a decision-focused presentation.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Evaluating the Offer and Negotiating the Terms",
+              "description": "Learners decompose an offer into base, equity, bonus, benefits and growth terms, and compare offers with a structured sheet. They then practise a negotiation role-play: a polite script, anchored asks and a graceful close. Standards of professionalism are non-negotiable throughout.",
+              "concepts": [
+                "Offer decomposition",
+                "Comparative evaluation",
+                "Negotiation practice"
+              ],
+              "topics": [
+                "Reading total compensation correctly",
+                "Valuing growth terms: mentorship, scope, rotation",
+                "Negotiation scripts and timing windows",
+                "Closing gracefully and keeping relationships intact"
+              ],
+              "terms": [
+                "base salary",
+                "equity",
+                "compensation band",
+                "counter-offer"
+              ],
+              "example": "Demo: a negotiation role-play where a scripted ask moves the start date instead of a maxed-out base.",
+              "hands_on": "Learners complete an offer comparison sheet and run a negotiation role-play with observer feedback.",
+              "objective": "Learners will be able to evaluate an offer component by component and negotiate professionally.",
+              "outcome": "A completed offer comparison sheet and a rehearsed negotiation script with feedback.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Drafting the Continued Learning Roadmap After Graduation",
+              "description": "The programme ends; the learning does not. Learners draft a twelve-month roadmap covering the first ninety days in role, the specialisations they will deepen and the communities they will join. The roadmap turns the job they take into the career they want.",
+              "concepts": [
+                "Career planning",
+                "Deliberate practice",
+                "Professional community"
+              ],
+              "topics": [
+                "First-ninety-days learning plan",
+                "Choosing a specialisation trajectory",
+                "Conferences, communities and open source",
+                "Reviewing the roadmap quarterly"
+              ],
+              "terms": [
+                "learning roadmap",
+                "specialisation trajectory",
+                "first ninety days",
+                "community"
+              ],
+              "example": "Demo: a sample roadmap connects a first support-engineering role to a target forward deployed role in twelve months.",
+              "hands_on": "Learners draft their own twelve-month roadmap with quarterly checkpoints and join at least one professional community.",
+              "objective": "Learners will be able to plan their first year of continued learning after the programme.",
+              "outcome": "A personal twelve-month roadmap with quarterly checkpoints and community commitments.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

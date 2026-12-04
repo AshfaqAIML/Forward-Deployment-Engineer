@@ -1,0 +1,949 @@
+{
+  "code": "Q1",
+  "school": "Q",
+  "title": "Industry AI Solution Patterns and Vertical Playbooks",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course surveys how enterprise AI solutions are actually shaped in the major verticals. Learners study the finance and insurance patterns of fraud analytics, KYC document AI and compliance-driven design; the healthcare constraints around clinical decision support, privacy and medical records; and the retail, manufacturing, logistics and public sector patterns of personalisation, forecasting, predictive maintenance, shipment visibility and transparent citizen services. Each vertical is analysed through its solution patterns, its data realities and its regulatory constraints, and every chapter closes by capturing what was learned in a reusable pattern library entry and finally a personal vertical playbook.",
+  "studies": [
+    "Fraud analytics, risk scoring and model governance patterns in banking",
+    "KYC document AI, claims triage and compliance-driven design in insurance",
+    "Clinical decision support constraints, PHI privacy and medical records in healthcare",
+    "Personalisation, demand forecasting and retail data realities in e-commerce",
+    "Predictive maintenance, visual quality inspection and shipment visibility in manufacturing and logistics",
+    "Citizen service assistants, transparency duties and vertical playbook assembly in the public sector"
+  ],
+  "why_fde": "FDEs are sent into specific industries, not into an abstract enterprise. Knowing the standard patterns, data realities and regulatory constraints of a vertical is what makes a first customer conversation credible and a first solution design realistic; it is the difference between a generic demo and a proposal that maps onto the sector's real workflows and systems.",
+  "prerequisites": "Learners should have completed K2 (RAG systems), L1 (agents and function calling), G2 (enterprise integration), N2 (privacy and responsible AI) and P1 (solution architecture).",
+  "technologies": [
+    "Python and pandas for vertical data profiling",
+    "scikit-learn for fraud and risk scoring baselines",
+    "LLM APIs with structured outputs for document AI and clinical text",
+    "Vector databases for records-grounded retrieval",
+    "PostgreSQL for regulatory data models and audit trails",
+    "FastAPI for pattern prototype endpoints",
+    "Markdown and JSON pattern library templates"
+  ],
+  "outcomes": [
+    "Learners can describe the standard AI solution patterns of banking, insurance, healthcare, retail, manufacturing, logistics and the public sector",
+    "Learners can profile a vertical's data realities and name its dominant systems of record",
+    "Learners can identify the regulatory and privacy constraints that shape AI design in each vertical",
+    "Learners can prototype fraud risk scoring, KYC document extraction and records-grounded Q&A",
+    "Learners can document a solution pattern as a reusable library entry",
+    "Learners can assemble a personal vertical playbook comparing patterns, data realities and constraints across sectors"
+  ],
+  "assignments": [
+    "Fraud Pattern Library Entry — profile one banking fraud or risk use case and document it as a pattern entry with data sources, constraints and evaluation metrics",
+    "KYC Document AI Prototype — build a small extraction and review pipeline for a mock KYC document set with confidence routing and an audit trail",
+    "Vertical Playbook — assemble a personal playbook covering all seven verticals with patterns, data realities and regulatory notes, ending in a specialisation choice"
+  ],
+  "final_assessment": "A written and practical assessment: learners profile an unseen vertical use case, name its likely data realities and regulatory constraints, select appropriate reference patterns, and defend their choices in a short blueprint sketch.",
+  "modules": [
+    {
+      "code": "Q1-M01",
+      "title": "AI Solution Patterns in Finance, Insurance and Healthcare",
+      "hours": 10,
+      "description": "This module examines the regulated-vertical end of enterprise AI. Learners study banking fraud analytics and risk scoring, KYC document AI and compliance-driven design in insurance, and the clinical decision support, privacy and records constraints that shape healthcare AI. Each vertical closes with a pattern library entry capturing the pattern, its data realities, its constraints and its evaluation metrics, and the module ends with a synthesis comparing the three regulated sectors.",
+      "purpose": "Build pattern literacy for the most regulated verticals, where compliance, explainability and privacy constraints dominate AI solution design.",
+      "concepts_skills": [
+        "Fraud analytics value chain and transaction risk scoring",
+        "Model governance, explainability and model risk management in banking",
+        "KYC document intake, extraction and review workflows",
+        "Compliance-driven design with audit trails and human review loops",
+        "Clinical decision support constraints and clinician-in-the-loop care",
+        "PHI handling, de-identification and consent-aware data flows",
+        "Medical records systems and records-grounded retrieval",
+        "Pattern library structure: pattern, data realities, constraints, evaluation"
+      ],
+      "why_important": "Finance, insurance and healthcare are the largest buyers of enterprise AI and the sectors where regulatory and privacy mistakes are the most expensive.",
+      "prerequisites": "K2, L1, N2 and P1 provide the RAG, agent, privacy and architecture background assumed in this module.",
+      "objectives": [
+        "Map the fraud analytics value chain from transaction data to investigator casework",
+        "Prototype a rule-plus-model risk scoring service with explainability hooks",
+        "Build a KYC document extraction pipeline with a human review loop and audit trail",
+        "Design healthcare AI flows that respect PHI privacy and clinical review",
+        "Ground answers in medical records with a records-aware retrieval pattern",
+        "Write pattern library entries for banking, insurance and healthcare"
+      ],
+      "activities": [
+        "Lab: prototype a fraud risk scoring service on a synthetic transactions dataset",
+        "Lab: extract and validate fields from a mock KYC document set with structured outputs",
+        "Lab: build a records-grounded Q&A prototype over synthetic patient summaries",
+        "Workshop: write and peer-review pattern library entries for the three verticals"
+      ],
+      "competencies": [
+        "Can analyse a regulated-vertical use case and name its compliance constraints",
+        "Can design document AI pipelines with human review and audit trails",
+        "Can apply privacy-aware design to sensitive records data",
+        "Can document solution patterns in a reusable library format"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Fraud Analytics and Risk Scoring Patterns in Banking",
+          "hours": 3.5,
+          "description": "Banking fraud work starts far upstream of any model: with transactions, channels, labels and investigator casework. This chapter traces the fraud analytics value chain, builds a rule-plus-model risk scoring prototype on synthetic transactions, and covers the model governance and explainability duties that bank AI must satisfy. It closes by writing the first pattern library entry.",
+          "understanding": "Learners understand why fraud AI in banking is an imbalanced-label, latency-bound, governance-heavy pattern rather than a pure modelling exercise.",
+          "why_important": "Fraud analytics is the classic first enterprise AI project in banking and sets the template for regulated AI delivery.",
+          "terms": [
+            "transaction monitoring",
+            "imbalanced labels",
+            "risk score",
+            "model risk management",
+            "reason code",
+            "false positive load",
+            "case management"
+          ],
+          "examples": [
+            "A rule-plus-gradient-boosting scorer over a synthetic card transactions dataset with per-transaction reason codes",
+            "A precision-recall comparison showing why accuracy is the wrong metric at 0.2 percent fraud prevalence",
+            "An alert triage queue mock where investigator feedback relabels scored cases for the next training cycle"
+          ],
+          "applications": [
+            "Card-not-present fraud scoring in a payments platform",
+            "Anti-money-laundering alert triage in a retail bank",
+            "Credit application risk support with explainable decline reasons"
+          ],
+          "exercises": [
+            "Profile the fraud dataset and report label prevalence, drift and leakage risks",
+            "Train and tune a scoring prototype and justify the chosen operating threshold",
+            "Write the banking fraud pattern library entry with data realities, constraints and metrics",
+            "Peer-review a partner's library entry against the shared template"
+          ],
+          "prereq_concepts": "Supervised classification and evaluation metrics from H2, plus pipeline and API basics from E3 and F2.",
+          "outcomes": [
+            "Trace the fraud analytics value chain from raw transactions to investigator casework",
+            "Build and threshold a rule-plus-model risk scoring prototype",
+            "Choose fraud metrics that reflect operational false-positive load",
+            "Document the banking fraud pattern as a reusable library entry"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Tracing the Fraud Analytics Value Chain in a Retail Bank",
+              "description": "Learners map how a transaction becomes an alert, a case and a feedback label, meeting the channel systems, investigators and data teams along the way. The lesson establishes the vocabulary reused across all regulated-vertical patterns.",
+              "concepts": [
+                "Fraud value chain and channel data sources",
+                "Labels, feedback loops and case management"
+              ],
+              "topics": [
+                "Card and payment transaction data",
+                "Alert generation, triage and investigator casework",
+                "Where labels come from and why they are imbalanced",
+                "Systems of record: core banking, AML platforms, case tools"
+              ],
+              "terms": [
+                "transaction monitoring",
+                "case management",
+                "imbalanced labels",
+                "feedback loop"
+              ],
+              "example": "Demo: walk one synthetic card transaction through ingestion, scoring, alert and case closure, printing the data touched at each hop.",
+              "hands_on": "Learners draw the fraud value chain for a mock bank and mark every system of record, label source and latency constraint on the diagram.",
+              "objective": "Learners will be able to map an end-to-end fraud analytics value chain and name its data sources, actors and constraints.",
+              "outcome": "A value chain diagram with systems, data flows, actors and constraints correctly marked for a mock retail bank.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Prototyping a Transaction Risk Scoring Service",
+              "description": "Learners combine business rules with a trained classifier to score synthetic transactions, expose the scorer behind a small API, and set an operating threshold. The lesson shows how rules and models cooperate in real fraud stacks.",
+              "concepts": [
+                "Rule-plus-model hybrid scoring",
+                "Threshold setting and operating points"
+              ],
+              "topics": [
+                "Rule engines and hard blocks",
+                "Gradient boosting on transaction features",
+                "Score thresholds versus alert volume",
+                "Serving the scorer behind an API"
+              ],
+              "terms": [
+                "risk score",
+                "operating threshold",
+                "feature store",
+                "latency budget"
+              ],
+              "example": "Demo: a FastAPI endpoint that scores a posted transaction with a rule check plus a scikit-learn model and returns a score with reason codes.",
+              "hands_on": "Learners train the scorer on the synthetic dataset, tune the threshold for a target alert budget, and expose it as an endpoint.",
+              "objective": "Learners will be able to build a hybrid rule-plus-model scoring service and justify its operating threshold.",
+              "outcome": "A working scoring endpoint with a documented threshold decision and reason codes.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Model Governance and Explainability in Credit and Fraud Decisions",
+              "description": "Bank AI is governed: learners study model risk management, adverse action and explainability duties, and how they change delivery. The lesson covers reason codes, monitoring duties and the documentation validators expect.",
+              "concepts": [
+                "Model risk management and validation gates",
+                "Explainability and reason codes"
+              ],
+              "topics": [
+                "Model inventories and validation gates",
+                "Adverse action explanation requirements",
+                "SHAP-style reason codes for declines and blocks",
+                "Drift and performance monitoring duties"
+              ],
+              "terms": [
+                "model risk management",
+                "reason code",
+                "champion-challenger",
+                "model drift"
+              ],
+              "example": "Demo: attach SHAP reason codes to the fraud scorer and render an adverse action explanation page for a blocked transaction.",
+              "hands_on": "Learners add explainability outputs to their scorer and draft the model card and monitoring plan a validator would request.",
+              "objective": "Learners will be able to explain governance duties for bank AI and produce basic validation artefacts.",
+              "outcome": "A model card, a reason-code output and a monitoring plan for the fraud scorer.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Writing the Banking Fraud Pattern Library Entry",
+              "description": "Learners capture the banking fraud pattern in the shared library format: problem shape, data realities, constraints, reference architecture and evaluation metrics. The entry becomes the template for all later verticals.",
+              "concepts": [
+                "Pattern library format",
+                "Vertical data realities"
+              ],
+              "topics": [
+                "Pattern template fields and grading rubric",
+                "Banking data realities and systems of record",
+                "Regulatory constraints and evaluation metrics",
+                "Reusable architecture sketching"
+              ],
+              "terms": [
+                "pattern library",
+                "reference architecture",
+                "data realities",
+                "vertical playbook"
+              ],
+              "example": "Demo: a completed banking fraud entry rendered in the shared Markdown template with a reference architecture sketch.",
+              "hands_on": "Learners write their own banking fraud pattern entry using the template and check it against the grading rubric.",
+              "objective": "Learners will be able to document a solution pattern in the reusable library format.",
+              "outcome": "A complete banking fraud pattern library entry passing the template checklist.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "KYC Document AI and Compliance-Driven Design in Insurance",
+          "hours": 3.0,
+          "description": "Insurance onboarding and claims are document-heavy and rule-bound, making them prime document AI territory. Learners trace the KYC workflow from document intake to reviewer decision, build an extraction pipeline with structured outputs and confidence routing, and design the review loops, audit trails and escalation paths that compliance requires. The chapter closes with the insurance pattern entry.",
+          "understanding": "Learners understand how compliance-driven design inverts normal AI priorities: auditability, reviewer control and evidence trails come before raw model performance.",
+          "why_important": "KYC and claims document AI are among the highest-volume enterprise AI deployments, and they fail on compliance gaps rather than on accuracy.",
+          "terms": [
+            "Know Your Customer",
+            "identity document extraction",
+            "structured output validation",
+            "straight-through processing",
+            "audit trail",
+            "four-eyes review",
+            "sanctions screening"
+          ],
+          "examples": [
+            "An extraction pipeline that turns passport and utility bill images into validated JSON fields with confidence scores",
+            "A review console where low-confidence extractions queue for a human with the source document side by side",
+            "An audit trail query reconstructing every automated and human decision on one application"
+          ],
+          "applications": [
+            "Automated customer onboarding in a digital insurer",
+            "Claims first-notice-of-loss triage from emails and photos",
+            "Policy servicing assistants answering coverage questions from policy documents"
+          ],
+          "exercises": [
+            "Build the extraction and validation pipeline on the mock KYC document set",
+            "Design the review loop, escalation rules and audit log schema",
+            "Stress-test the pipeline with forged and mismatched documents",
+            "Write the insurance pattern library entry"
+          ],
+          "prereq_concepts": "Structured outputs and parsing reliability from J2, plus integration patterns from G2.",
+          "outcomes": [
+            "Trace a KYC onboarding workflow end to end",
+            "Build a document extraction pipeline with validation and confidence routing",
+            "Design review loops and audit trails that satisfy compliance reviewers",
+            "Document the insurance document AI pattern as a library entry"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Tracing the KYC Onboarding Workflow in Insurance",
+              "description": "Learners walk the insurance onboarding journey from quote and application through identity verification to issuance, locating where AI can remove manual effort. They identify the documents, systems and compliance gates involved.",
+              "concepts": [
+                "KYC and onboarding workflow",
+                "Compliance gates in onboarding"
+              ],
+              "topics": [
+                "Quote, application and issuance stages",
+                "Identity documents, proof of address and source of funds",
+                "Sanctions and PEP screening",
+                "Handoffs to underwriting and policy administration systems"
+              ],
+              "terms": [
+                "Know Your Customer",
+                "sanctions screening",
+                "politically exposed person",
+                "underwriting"
+              ],
+              "example": "Demo: a mock onboarding case file moving from application through identity checks to issuance, with each compliance gate highlighted.",
+              "hands_on": "Learners map the onboarding workflow, mark the compliance gates, and shortlist three automatable steps with expected effort savings.",
+              "objective": "Learners will be able to map an insurance onboarding workflow and identify automatable steps and compliance gates.",
+              "outcome": "An onboarding workflow map with compliance gates and ranked automation candidates.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Extracting Identity Fields from KYC Documents with Structured Outputs",
+              "description": "Learners build the extraction core: classify the document type, extract fields into a schema with an LLM, validate against rules, and route low-confidence results to review. The lesson shows confidence-based routing in practice.",
+              "concepts": [
+                "Schema-driven document extraction",
+                "Confidence routing to human review"
+              ],
+              "topics": [
+                "Document classification and page routing",
+                "Prompted extraction into JSON schemas",
+                "Field-level validation rules and cross-checks",
+                "Confidence thresholds and straight-through processing"
+              ],
+              "terms": [
+                "structured output",
+                "schema validation",
+                "confidence routing",
+                "straight-through processing"
+              ],
+              "example": "Demo: a passport image classified, extracted into a validated JSON schema, and routed either to auto-accept or to the review queue based on field confidence.",
+              "hands_on": "Learners implement the extraction pipeline over a mock document set and tune the confidence threshold against a target review rate.",
+              "objective": "Learners will be able to build a validated document extraction pipeline with confidence-based routing.",
+              "outcome": "A working pipeline with field-level accuracy measured and a documented review-rate trade-off.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Designing Review Loops, Audit Trails and Escalation Paths",
+              "description": "Compliance reviewers care about evidence. Learners design the four-eyes review console, the immutable audit trail and the escalation rules for mismatched or suspicious cases, then close the chapter with the insurance pattern entry.",
+              "concepts": [
+                "Human review loop design",
+                "Audit trail and evidence retention"
+              ],
+              "topics": [
+                "Four-eyes review and maker-checker roles",
+                "Audit trail schema and evidence retention",
+                "Escalation for mismatches and suspected fraud",
+                "Capturing the pattern in the library format"
+              ],
+              "terms": [
+                "four-eyes review",
+                "audit trail",
+                "escalation path",
+                "evidence retention"
+              ],
+              "example": "Demo: an audit log query that reconstructs every decision on one application, from extraction confidence to reviewer sign-off.",
+              "hands_on": "Learners specify the audit log schema, review roles and escalation rules for their pipeline, then write the insurance pattern library entry.",
+              "objective": "Learners will be able to design compliance-grade review loops, audit trails and escalation paths for document AI.",
+              "outcome": "A review and audit design plus a completed insurance pattern library entry.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Clinical Decision Support, Privacy and Medical Records",
+          "hours": 3.5,
+          "description": "Healthcare AI carries the hardest constraints: clinical safety, PHI privacy and fragmented records. Learners study what clinical decision support may and may not do, design consent-aware and de-identified data flows, and ground answers in patient records with a records-aware retrieval pattern. The chapter closes with the healthcare pattern entry and the module's cross-vertical synthesis.",
+          "understanding": "Learners understand that healthcare AI is assistive by design: it surfaces evidence for clinicians rather than making care decisions, and its data flows are shaped by consent, minimum-necessary access and audit.",
+          "why_important": "Healthcare is the highest-stakes vertical for AI errors and the strictest on privacy, so getting the constraints right is the core professional skill.",
+          "terms": [
+            "clinical decision support",
+            "protected health information",
+            "minimum necessary standard",
+            "de-identification",
+            "consent management",
+            "electronic health record",
+            "clinician in the loop"
+          ],
+          "examples": [
+            "A records-grounded Q&A prototype that answers a triage question from synthetic patient summaries with citations to source notes",
+            "A de-identification pipeline that masks identifiers before any data leaves the records boundary",
+            "A consent and access-check wrapper that denies retrieval for records a user may not see"
+          ],
+          "applications": [
+            "Clinical documentation and coding assistance in hospitals",
+            "Triage support and care summary generation in clinics",
+            "Trial eligibility pre-screening from records cohorts"
+          ],
+          "exercises": [
+            "Redact a synthetic record set and verify identifier removal",
+            "Build the records-grounded Q&A prototype with citation behaviour",
+            "Design the access and audit wrapper for the prototype",
+            "Write the healthcare pattern entry and compare the three regulated verticals"
+          ],
+          "prereq_concepts": "RAG pipeline and evaluation from K2, plus privacy fundamentals from N2.",
+          "outcomes": [
+            "Distinguish assistive clinical decision support from autonomous medical advice",
+            "Design de-identified, consent-aware data flows for records data",
+            "Build a records-grounded Q&A prototype with citations and access checks",
+            "Compare banking, insurance and healthcare patterns in a synthesis note"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Clinical Decision Support Constraints and the Clinician in the Loop",
+              "description": "Learners study what clinical decision support systems are allowed to do, where autonomy ends, and how safety duties shape product behaviour. The lesson covers alert fatigue, evidence display and the clinician-in-the-loop pattern.",
+              "concepts": [
+                "Assistive versus autonomous clinical AI",
+                "Clinician-in-the-loop workflow"
+              ],
+              "topics": [
+                "Clinical decision support categories and duties",
+                "Alert fatigue and workflow placement",
+                "Evidence display, citations and confidence",
+                "Incident and safety review expectations"
+              ],
+              "terms": [
+                "clinical decision support",
+                "clinician in the loop",
+                "alert fatigue",
+                "safety review"
+              ],
+              "example": "Demo: two wireframes of the same sepsis-risk alert, one burying evidence and one showing sources and confidence, compared for clinician trust.",
+              "hands_on": "Learners rewrite three over-confident AI feature specs into assistive, clinician-in-the-loop designs with evidence display.",
+              "objective": "Learners will be able to design AI features that assist clinical judgement without crossing into autonomous advice.",
+              "outcome": "Three redesigned feature specs with assistive boundaries, evidence display and review hooks.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "PHI Privacy, De-Identification and Consent-Aware Flows",
+              "description": "Learners apply PHI rules to pipeline design: classify identifiers, de-identify before processing, and enforce consent and minimum-necessary access. The lesson turns privacy law into concrete data flow decisions.",
+              "concepts": [
+                "PHI classification and de-identification",
+                "Consent and minimum-necessary access"
+              ],
+              "topics": [
+                "Direct and quasi identifiers in medical text",
+                "De-identification and masking techniques",
+                "Consent purpose and scope enforcement",
+                "Minimum-necessary access and audit logging"
+              ],
+              "terms": [
+                "protected health information",
+                "de-identification",
+                "consent management",
+                "minimum necessary standard"
+              ],
+              "example": "Demo: a de-identification pass that masks names, dates and identifiers in synthetic patient summaries before they enter a retrieval index.",
+              "hands_on": "Learners build the de-identification step for a synthetic record set and verify removal with an identifier checklist.",
+              "objective": "Learners will be able to design consent-aware, de-identified data flows for health records processing.",
+              "outcome": "A de-identified record set with a documented flow diagram showing consent and audit checkpoints.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Grounding Answers in Electronic Health Records with RAG",
+              "description": "Learners adapt the K2 RAG pattern to records: chunking clinical notes, respecting note structure, retrieving per patient, and citing sources. The lesson covers records-specific failure modes such as stale notes and missing context.",
+              "concepts": [
+                "Records-grounded retrieval",
+                "Citation behaviour and source trust"
+              ],
+              "topics": [
+                "Chunking clinical notes and reports",
+                "Patient-scoped retrieval and access filtering",
+                "Citations back to note identifiers",
+                "Stale data, missing fields and refusal behaviour"
+              ],
+              "terms": [
+                "electronic health record",
+                "patient-scoped retrieval",
+                "citation",
+                "refusal behaviour"
+              ],
+              "example": "Demo: a triage question answered only from one patient's synthetic record, with each claim linked to a note identifier and no answer produced outside the record.",
+              "hands_on": "Learners build the records-grounded Q&A prototype over synthetic patient summaries with citations and access checks.",
+              "objective": "Learners will be able to build a records-grounded Q&A prototype with patient-scoped retrieval and citations.",
+              "outcome": "A working records Q&A prototype that cites sources and refuses when the record is insufficient.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Healthcare Pattern Entry and the Regulated-Vertical Synthesis",
+              "description": "Learners write the healthcare pattern entry and then compare all three regulated verticals: what is common, what differs and why. The synthesis produces the module's cross-vertical insight and a first specialisation preference.",
+              "concepts": [
+                "Pattern capture",
+                "Cross-vertical comparison"
+              ],
+              "topics": [
+                "Healthcare pattern library entry fields",
+                "Comparing data realities and constraints across verticals",
+                "Common reference architecture elements",
+                "Choosing a preferred vertical for the studio"
+              ],
+              "terms": [
+                "pattern library",
+                "vertical synthesis",
+                "reference architecture",
+                "specialisation choice"
+              ],
+              "example": "Demo: a side-by-side matrix of banking, insurance and healthcare entries showing pattern, constraint and evaluation differences.",
+              "hands_on": "Learners complete the healthcare entry and write a synthesis note comparing the three verticals, flagging which they might specialise in.",
+              "objective": "Learners will be able to compare regulated-vertical patterns and justify a specialisation preference.",
+              "outcome": "A healthcare pattern entry plus a three-vertical synthesis note with a justified specialisation preference.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "Q1-M02",
+      "title": "AI Solution Patterns in Retail, Manufacturing and Public Sector",
+      "hours": 10,
+      "description": "This module moves to operationally driven verticals. Learners study retail personalisation and demand forecasting, manufacturing predictive maintenance and visual quality inspection, logistics shipment visibility, and public sector citizen services under transparency duties. Each pattern is analysed against the vertical's data realities, and the course closes with a cross-vertical data audit and a personal vertical playbook assembling all seven sectors.",
+      "purpose": "Extend pattern literacy to operational and public-sector verticals and consolidate all seven sectors into a personal vertical playbook.",
+      "concepts_skills": [
+        "Personalisation and recommendation patterns in e-commerce",
+        "Demand forecasting from point-of-sale and event data",
+        "Batch versus real-time data realities in retail",
+        "Predictive maintenance from sensor streams and maintenance logs",
+        "Visual quality inspection with small labelled sets",
+        "Shipment visibility and route intelligence patterns in logistics",
+        "Citizen service assistants and case triage under public sector rules",
+        "Vertical playbook assembly across seven sectors"
+      ],
+      "why_important": "Operational AI lives or dies on data quality and integration with physical processes, and the public sector adds transparency duties that reshape the whole delivery pattern.",
+      "prerequisites": "Q1-M01 provides the pattern library format and regulated-vertical baseline assumed in this module.",
+      "objectives": [
+        "Build a catalogue-grounded personalisation and shopping assistant prototype",
+        "Produce a demand forecast baseline with honest error reporting",
+        "Design a predictive maintenance pattern from sensor and log data realities",
+        "Prototype a visual defect inspection workflow with a small labelled set",
+        "Design citizen service patterns that meet transparency and accountability duties",
+        "Assemble a personal vertical playbook covering all seven verticals"
+      ],
+      "activities": [
+        "Lab: build a catalogue-grounded shopping assistant on a synthetic retail dataset",
+        "Lab: forecast demand for one product family and report error honestly",
+        "Lab: prototype defect detection on a small augmented image set",
+        "Workshop: assemble and review the personal vertical playbook"
+      ],
+      "competencies": [
+        "Can analyse operational-vertical data realities before proposing AI",
+        "Can prototype personalisation, forecasting and inspection patterns",
+        "Can design transparent public sector AI with accountability artefacts",
+        "Can consolidate vertical knowledge into a usable playbook"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Personalisation and Demand Forecasting in Retail",
+          "hours": 3.0,
+          "description": "Retail AI is a data-integration story before it is a modelling story. Learners build a catalogue-grounded shopping assistant that personalises answers from session signals, then produce a demand forecasting baseline from point-of-sale data, comparing batch and real-time data realities along the way. The chapter produces the retail pattern entry.",
+          "understanding": "Learners understand that retail personalisation and forecasting quality is bounded by catalogue, event and inventory data quality, and that batch and real-time paths serve different needs.",
+          "why_important": "Retail and e-commerce are the most common first customers for AI product features, and their data maturity varies enormously between organisations.",
+          "terms": [
+            "product catalogue",
+            "recommendation",
+            "demand forecasting",
+            "point-of-sale data",
+            "cold start",
+            "session events",
+            "feature freshness"
+          ],
+          "examples": [
+            "A shopping assistant that answers availability questions from a catalogue RAG index with session-based suggestions",
+            "A demand forecast for one product family with weekly error reporting and holiday effects visible",
+            "A cold-start analysis showing why a newly launched product has no reliable behavioural signal"
+          ],
+          "applications": [
+            "On-site search and shopping assistants in e-commerce",
+            "Promotion and stock planning from demand forecasts",
+            "Customer service deflection for order and returns questions"
+          ],
+          "exercises": [
+            "Build the catalogue-grounded assistant with session personalisation",
+            "Produce and critique a demand forecasting baseline",
+            "Compare batch and real-time data paths for two retail use cases",
+            "Write the retail pattern library entry"
+          ],
+          "prereq_concepts": "RAG and embeddings from K1 and K2, plus forecasting baselines from H2.",
+          "outcomes": [
+            "Build a catalogue-grounded personalisation assistant",
+            "Produce an honest demand forecasting baseline with error reporting",
+            "Choose between batch and real-time data paths for retail use cases",
+            "Document the retail pattern as a library entry"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Building a Catalogue-Grounded Shopping Assistant",
+              "description": "Learners combine catalogue RAG with session signals to build a shopping assistant that answers product questions and recommends items. Personalisation is introduced as retrieval and ranking bias, not as a separate system.",
+              "concepts": [
+                "Catalogue-grounded retrieval",
+                "Session-based personalisation"
+              ],
+              "topics": [
+                "Catalogue ingestion and attribute extraction",
+                "Grounded product answers with stock awareness",
+                "Session signals and preference hints",
+                "Guarding against unavailability and price errors"
+              ],
+              "terms": [
+                "product catalogue",
+                "re-ranking",
+                "session events",
+                "grounded product answer"
+              ],
+              "example": "Demo: a shopping assistant answering 'is this jacket waterproof and in stock in medium' from the catalogue index and suggesting two alternatives from session clicks.",
+              "hands_on": "Learners build the assistant over a synthetic catalogue and add a re-ranking step that boosts items from the shopper's session.",
+              "objective": "Learners will be able to build a catalogue-grounded assistant with session-based personalisation.",
+              "outcome": "A working shopping assistant that answers stock and attribute questions and personalises suggestions.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Forecasting Demand from Point-of-Sale Data",
+              "description": "Learners build a weekly demand forecast for one product family with a defensible baseline, honest error reporting and visible seasonality. The lesson stresses baselines over clever models in data-poor retail settings.",
+              "concepts": [
+                "Time series baselines",
+                "Seasonality and promotional effects"
+              ],
+              "topics": [
+                "Point-of-sale data aggregation and gaps",
+                "Naive and seasonal baselines before models",
+                "Promotion, holiday and price effects",
+                "Error metrics and forecast review"
+              ],
+              "terms": [
+                "demand forecasting",
+                "point-of-sale data",
+                "seasonality",
+                "forecast error"
+              ],
+              "example": "Demo: a seasonal-naive versus gradient-boosting forecast for one product family, with error plotted per week and holiday weeks highlighted.",
+              "hands_on": "Learners forecast their own product family, report weekly errors, and write a short note on where the forecast cannot be trusted.",
+              "objective": "Learners will be able to produce a defensible demand forecast baseline and report its error honestly.",
+              "outcome": "A forecast with baseline comparison, error report and stated limits of trust.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Data Realities and Systems in Retail: Batch versus Real Time",
+              "description": "Retail estates mix nightly warehouse loads with streaming event platforms. Learners map two use cases onto batch and real-time paths, then close the chapter by writing the retail pattern entry.",
+              "concepts": [
+                "Batch versus streaming data paths",
+                "Retail systems of record"
+              ],
+              "topics": [
+                "Order, catalogue and inventory systems of record",
+                "Nightly ETL versus event streams and feature freshness",
+                "Personalisation latency budgets",
+                "Capturing the retail pattern entry"
+              ],
+              "terms": [
+                "batch pipeline",
+                "event stream",
+                "feature freshness",
+                "latency budget"
+              ],
+              "example": "Demo: the same availability question answered once from a nightly inventory table and once from a live event stream, showing freshness and cost differences.",
+              "hands_on": "Learners map two retail use cases onto batch versus real-time paths with cost and freshness trade-offs, then write the retail pattern entry.",
+              "objective": "Learners will be able to choose batch or real-time data paths for retail AI features and document the retail pattern.",
+              "outcome": "A data-path decision table for two use cases plus a completed retail pattern library entry.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Predictive Maintenance and Visual Quality in Manufacturing and Logistics",
+          "hours": 3.5,
+          "description": "Manufacturing AI meets the physical world: sensors, machines and operators. Learners study failure signatures in sensor streams, build a visual defect inspection prototype with a small labelled image set, and extend the pattern to logistics shipment visibility. The chapter closes with operator feedback design and the manufacturing and logistics pattern entries.",
+          "understanding": "Learners understand how sensor noise, label scarcity and integration with maintenance workflows dominate industrial AI design, and why operator trust decides adoption.",
+          "why_important": "Predictive maintenance and quality inspection are the highest-value industrial AI patterns, and they are constrained by data that engineers do not control.",
+          "terms": [
+            "predictive maintenance",
+            "failure signature",
+            "sensor drift",
+            "defect detection",
+            "data augmentation",
+            "operator feedback",
+            "shipment visibility"
+          ],
+          "examples": [
+            "A rule-plus-model failure predictor over synthetic machine sensor logs with maintenance work orders as labels",
+            "A defect classifier trained on two hundred augmented images with an operator review screen",
+            "A shipment visibility mock joining tracking events with predicted arrival windows"
+          ],
+          "applications": [
+            "Condition monitoring for production line machines",
+            "Surface defect inspection in quality gates",
+            "Carrier delay prediction and exception handling in logistics networks"
+          ],
+          "exercises": [
+            "Derive failure labels from maintenance work orders",
+            "Train and evaluate the defect classifier with augmentation",
+            "Design the operator feedback loop and trust measures",
+            "Write the manufacturing and logistics pattern entries"
+          ],
+          "prereq_concepts": "Classification and evaluation from H2, plus image basics and transfer learning from I2.",
+          "outcomes": [
+            "Derive failure labels from maintenance logs and sensor streams",
+            "Build a defect detection prototype with a small labelled image set",
+            "Design operator feedback loops that build trust in industrial AI",
+            "Document manufacturing and logistics patterns as library entries"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Sensor Streams and Failure Signatures in Predictive Maintenance",
+              "description": "Learners work with synthetic machine sensor logs to find failure signatures, joining them with maintenance work orders to create labels. The lesson covers sensor drift, sampling and the label scarcity problem.",
+              "concepts": [
+                "Condition monitoring from sensors",
+                "Label construction from work orders"
+              ],
+              "topics": [
+                "Vibration, temperature and current signals",
+                "Windows, aggregates and threshold features",
+                "Joining work orders to machine timelines",
+                "Sensor drift and data gaps"
+              ],
+              "terms": [
+                "predictive maintenance",
+                "failure signature",
+                "work order",
+                "sensor drift"
+              ],
+              "example": "Demo: a synthetic pump dataset where a rising vibration trend precedes failure, with work-order text joined as the label source.",
+              "hands_on": "Learners build a feature table from the sensor logs, create failure labels from work orders, and train a first failure predictor.",
+              "objective": "Learners will be able to construct a supervised predictive maintenance dataset from sensors and maintenance logs.",
+              "outcome": "A labelled feature table and a first predictor with a reported precision-recall trade-off.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Visual Defect Inspection with Small Labelled Sets",
+              "description": "Learners train a defect classifier on a few hundred images using transfer learning and augmentation, then place it in a quality-gate workflow. The lesson shows how small sets, class imbalance and operator review shape the design.",
+              "concepts": [
+                "Transfer learning with small sets",
+                "Quality-gate workflow design"
+              ],
+              "topics": [
+                "Transfer learning on a small image set",
+                "Augmentation and synthetic variation",
+                "Class imbalance and recall targets",
+                "Operator review and reject routing"
+              ],
+              "terms": [
+                "defect detection",
+                "transfer learning",
+                "data augmentation",
+                "quality gate"
+              ],
+              "example": "Demo: a surface defect classifier trained on two hundred augmented images, with a review screen routing uncertain classifications to a human inspector.",
+              "hands_on": "Learners train the classifier with augmentation, measure recall per defect class, and set the uncertainty threshold for operator routing.",
+              "objective": "Learners will be able to build a usable defect detection prototype from a small labelled image set.",
+              "outcome": "A defect classifier with per-class recall, an uncertainty threshold and an operator review route.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Shipment Visibility and Route Intelligence in Logistics",
+              "description": "Learners join tracking events into a shipment timeline and score delay risk, extending the operational pattern to logistics networks. The lesson covers messy carrier data, exception handling and the limits of prediction.",
+              "concepts": [
+                "Shipment event joining",
+                "Delay risk prediction"
+              ],
+              "topics": [
+                "Tracking events and carrier data messiness",
+                "Building shipment timelines and milestones",
+                "Scoring delay risk from route features",
+                "Exception handling and customer notification patterns"
+              ],
+              "terms": [
+                "shipment visibility",
+                "tracking event",
+                "exception handling",
+                "delay prediction"
+              ],
+              "example": "Demo: a shipment timeline built from scrambled carrier events with a predicted arrival window and an exception flag for at-risk loads.",
+              "hands_on": "Learners clean a synthetic tracking event feed, build shipment timelines, and score delay risk for one lane.",
+              "objective": "Learners will be able to build a shipment visibility view and a simple delay risk score from carrier events.",
+              "outcome": "A shipment timeline dashboard mock with delay risk scores and exception flags.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Operator Trust, Feedback Loops and the Industrial Pattern Entries",
+              "description": "Industrial AI fails without operator trust. Learners design feedback loops that capture operator corrections, then write the manufacturing and logistics pattern entries capturing the industrial lessons.",
+              "concepts": [
+                "Operator trust and feedback capture",
+                "Industrial pattern capture"
+              ],
+              "topics": [
+                "Why operators override or ignore AI outputs",
+                "Capturing corrections as training signal",
+                "Pattern entries for maintenance, quality and logistics",
+                "Common industrial architecture elements"
+              ],
+              "terms": [
+                "operator feedback",
+                "override logging",
+                "pattern library",
+                "human-machine interface"
+              ],
+              "example": "Demo: an override log where rejecting an AI flag creates a labelled example that feeds the next retraining cycle.",
+              "hands_on": "Learners specify the feedback capture mechanism for their defect classifier and write the manufacturing and logistics pattern entries.",
+              "objective": "Learners will be able to design operator feedback loops and document industrial patterns in the library.",
+              "outcome": "A feedback loop design plus completed manufacturing and logistics pattern entries.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Citizen Services, Transparency and the Vertical Playbook",
+          "hours": 3.5,
+          "description": "Public sector AI serves everyone, is watched by everyone, and buys through procurement. Learners design citizen service assistants and case triage under transparency and accountability duties, audit the data realities of all seven verticals, and assemble the personal vertical playbook that closes the course.",
+          "understanding": "Learners understand how transparency, accessibility, procurement and accountability duties reshape the delivery pattern of public AI, and how the seven studied verticals compare in data, constraints and patterns.",
+          "why_important": "Public sector AI failures become headlines, and the playbook is the artefact learners carry into the specialisation studio and job interviews.",
+          "terms": [
+            "algorithmic transparency",
+            "accessibility",
+            "procurement",
+            "public records",
+            "case triage",
+            "vertical playbook",
+            "data audit"
+          ],
+          "examples": [
+            "A citizen assistant that answers permit questions from published guidance with source links and no personal data retention",
+            "A case triage mock that routes citizen reports with explainable routing reasons",
+            "A data-reality audit heat map covering all seven studied verticals"
+          ],
+          "applications": [
+            "Permit and benefits question answering on government portals",
+            "Citizen report triage in municipal service desks",
+            "Document-heavy back-office triage in public administration"
+          ],
+          "exercises": [
+            "Build the permit question assistant with source-linked answers",
+            "Design the case triage routing with explainable rules",
+            "Run the cross-vertical data reality audit",
+            "Assemble and present the personal vertical playbook"
+          ],
+          "prereq_concepts": "Pattern library entries from chapters one to five, plus governance awareness from N2.",
+          "outcomes": [
+            "Design citizen service patterns that satisfy transparency and accessibility duties",
+            "Explain how procurement shapes public sector AI delivery",
+            "Audit and compare data realities across seven verticals",
+            "Assemble a personal vertical playbook and defend a specialisation choice"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Citizen Service Assistants and Case Triage in Government",
+              "description": "Learners build the permit question assistant: grounded in published guidance, source-linked, and free of personal data retention. They then design explainable case triage for citizen reports.",
+              "concepts": [
+                "Guidance-grounded citizen assistance",
+                "Explainable case triage"
+              ],
+              "topics": [
+                "Permit and benefits question patterns",
+                "Grounding in published guidance with source links",
+                "Accessibility and plain-language duties",
+                "Triage routing with explainable rules"
+              ],
+              "terms": [
+                "citizen assistant",
+                "plain language",
+                "source linking",
+                "case triage"
+              ],
+              "example": "Demo: a permit assistant answering 'do I need planning permission for a garden shed' from published guidance, linking the exact section it used.",
+              "hands_on": "Learners build the permit assistant over a small guidance corpus and design triage rules with routing reasons shown to staff.",
+              "objective": "Learners will be able to build guidance-grounded citizen assistants with explainable triage.",
+              "outcome": "A permit assistant with source-linked answers plus a triage routing design with visible reasons.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Transparency, Procurement and Algorithmic Accountability",
+              "description": "Public AI must be explainable to auditors, accessible to all citizens, and deliverable through procurement processes. Learners study algorithm registries, impact assessments and accessibility duties, and how they change delivery.",
+              "concepts": [
+                "Algorithm registries and impact assessment",
+                "Procurement and accessibility constraints"
+              ],
+              "topics": [
+                "Transparency registers and algorithm inventories",
+                "Impact assessments and bias review",
+                "Accessibility standards for citizen-facing AI",
+                "How procurement timelines shape delivery"
+              ],
+              "terms": [
+                "algorithmic transparency",
+                "impact assessment",
+                "accessibility",
+                "procurement"
+              ],
+              "example": "Demo: a completed algorithm register entry for the permit assistant, covering purpose, data, oversight and contact points.",
+              "hands_on": "Learners draft the register entry and impact assessment checklist for their permit assistant.",
+              "objective": "Learners will be able to produce the accountability artefacts that public sector AI delivery requires.",
+              "outcome": "An algorithm register entry and a completed impact assessment checklist.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Auditing Data Realities Across the Seven Verticals",
+              "description": "Learners audit the data realities of all seven studied verticals: volume, label availability, freshness, sensitivity and fragmentation. The audit heat map becomes the comparison backbone of the playbook.",
+              "concepts": [
+                "Cross-vertical data audit",
+                "Comparative constraint analysis"
+              ],
+              "topics": [
+                "Audit dimensions: volume, labels, freshness, sensitivity, fragmentation",
+                "Heat-mapping the seven verticals",
+                "Constraint-driven pattern selection",
+                "Ranking verticals for a first FDE engagement"
+              ],
+              "terms": [
+                "data audit",
+                "label availability",
+                "data fragmentation",
+                "heat map"
+              ],
+              "example": "Demo: a heat map marking label availability and sensitivity across banking, insurance, healthcare, retail, manufacturing, logistics and government.",
+              "hands_on": "Learners score all seven verticals on five data-reality dimensions and rank them by suitability for a first FDE engagement.",
+              "objective": "Learners will be able to audit and compare data realities across verticals using consistent dimensions.",
+              "outcome": "A completed data reality heat map with a ranked vertical difficulty analysis.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Assembling the Personal Vertical Playbook",
+              "description": "Learners consolidate all pattern entries, data audits and constraint notes into a personal vertical playbook. They then commit to a specialisation direction for the studio course that follows, with criteria the next module will reuse.",
+              "concepts": [
+                "Playbook assembly",
+                "Specialisation positioning"
+              ],
+              "topics": [
+                "Playbook structure and entry standards",
+                "Cross-vertical pattern reuse",
+                "Committing to a specialisation vertical",
+                "Preparing studio selection criteria"
+              ],
+              "terms": [
+                "vertical playbook",
+                "pattern reuse",
+                "specialisation",
+                "selection criteria"
+              ],
+              "example": "Demo: a sample playbook showing the seven entries, the audit heat map and a one-page personal positioning note.",
+              "hands_on": "Learners assemble their own playbook and write the positioning note naming their chosen studio vertical.",
+              "objective": "Learners will be able to consolidate vertical knowledge into a playbook and justify a specialisation choice.",
+              "outcome": "A personal vertical playbook with seven entries and a positioning note naming the chosen studio vertical.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

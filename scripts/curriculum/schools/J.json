@@ -1,0 +1,34 @@
+{
+  "code": "J",
+  "title": "School J — Generative AI and Large Language Model Engineering",
+  "description": "This school turns AI users into large language model application engineers. Learners build accurate mental models of how generative systems produce text, how transformer-based models attend over context, and how the modern model landscape spans frontier hosted APIs and open-weight models that run on a laptop. They then learn the operational craft of calling LLM APIs in Python: configuring requests, streaming responses, and controlling token cost and latency. The second course develops prompting discipline and the patterns behind reliable LLM features: structured outputs validated against schemas, production prompting, and guardrails that keep applications dependable. Vendor-neutral tooling is used throughout, with OpenAI-compatible APIs as the running example alongside open models served locally with Ollama.",
+  "purpose": "LLM-backed features are now the most requested workload in Forward Deployed Engineering engagements, and they fail in predictable ways: vague prompts, unvalidated outputs, uncontrolled cost and hallucinated answers. The school builds the conceptual grounding and the engineering habits that make generative models trustworthy components of real software.",
+  "skills": [
+    "Explain tokenization, attention, context windows and output variability in plain language",
+    "Navigate the open and hosted model landscape and select models by task, cost and latency",
+    "Call OpenAI-compatible LLM APIs from Python with deliberate configuration",
+    "Stream responses and measure first-token latency and total duration",
+    "Forecast, track and reduce token spend with caching and context discipline",
+    "Design, iterate and version prompts with regression checks",
+    "Produce schema-validated structured outputs with repair and retry strategies",
+    "Apply guardrails against prompt injection and malformed responses"
+  ],
+  "prerequisites": "Learners should have completed School I course I1 (Deep Learning Foundations with PyTorch) and School H course H2 (Machine Learning Foundations with scikit-learn). Comfortable use of Python HTTP clients and Pydantic from School F course F2 is assumed.",
+  "outcomes": [
+    "Explain how a large language model generates text and why it produces errors",
+    "Operate LLM APIs with deliberate configuration, visible cost and controlled latency",
+    "Run open-weight models locally and reason about when to prefer them over hosted APIs",
+    "Engineer prompts iteratively and manage them in version control like code",
+    "Produce machine-usable structured outputs that downstream code can trust",
+    "Build standard LLM application patterns end to end, with guardrails",
+    "Evaluate the quality of prompts and model outputs with explicit rubrics and test sets"
+  ],
+  "deliverables": [
+    "A cost-and-latency report comparing hosted and local models on a fixed workload",
+    "A prompt library under version control with documented iterations and saved outputs",
+    "A document extraction service that returns schema-validated JSON with a measured success rate",
+    "A multi-turn support assistant prototype with guardrails and evaluation notes",
+    "A model selection matrix defending a recommendation for a mock customer scenario"
+  ],
+  "fde_relationship": "Forward Deployed Engineers increasingly ship LLM-powered features on customer sites, where promises made in discovery must survive contact with production traffic, real data and hostile users. This school gives them the model literacy to answer customer questions about hallucination, privacy and cost, the API operational skills to build and monitor the features, and the prompting and validation discipline that separates a demo from a dependable system. Every pattern is taught with the cost, latency and reliability lens an FDE needs on deployment."
+}

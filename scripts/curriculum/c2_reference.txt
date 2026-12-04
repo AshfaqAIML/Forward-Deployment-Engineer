@@ -1,0 +1,36 @@
+MANDATED REFERENCE STRUCTURE FOR COURSE C2, MODULE C2-M01
+(verbatim from the approved curriculum specification - these titles MUST be used exactly)
+
+Course: C2 - Python Programming from Beginner to Intermediate
+School: School C - Programming Foundations and Python Engineering
+
+Module: C2-M01 - Python Programming Environment and Language Foundations
+Module description: Introduce learners to the Python programming environment, installation,
+execution, syntax, and the fundamental structure of Python programs.
+
+Chapters and lessons (exact titles):
+
+Chapter C2-C01 - Introduction to Python Programming
+- C2-C01-L01 - What Is Python and Why Is It Used?
+- C2-C01-L02 - History and Evolution of Python
+- C2-C01-L03 - Applications of Python in Software and AI Engineering
+- C2-C01-L04 - Python Compared with Other Programming Languages
+- C2-C01-L05 - Understanding Python Interpreters and Program Execution
+
+Chapter C2-C02 - Installing and Configuring the Python Development Environment
+- C2-C02-L01 - Installing Python on Windows
+- C2-C02-L02 - Installing Python on Linux and macOS
+- C2-C02-L03 - Configuring Python in Visual Studio Code
+- C2-C02-L04 - Understanding the Python Interpreter and Terminal
+- C2-C02-L05 - Running Your First Python Program
+- C2-C02-L06 - Understanding Python Files and the .py Extension
+- C2-C02-L07 - Troubleshooting Common Installation and Configuration Errors
+
+Chapter C2-C03 - Python Syntax and Program Structure
+- C2-C03-L01 - Understanding Python Syntax and Indentation
+- C2-C03-L02 - Writing Comments and Documentation Strings
+- C2-C03-L03 - Understanding Statements and Expressions
+- C2-C03-L04 - Working with Python Identifiers and Naming Rules
+- C2-C03-L05 - Understanding Python Errors and Error Messages
+
+The remaining modules of C2 continue this structure.

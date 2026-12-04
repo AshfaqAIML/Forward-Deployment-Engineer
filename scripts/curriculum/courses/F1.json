@@ -1,0 +1,1169 @@
+{
+  "code": "F1",
+  "school": "F",
+  "title": "Frontend Engineering: HTML, CSS, JavaScript and Modern Interfaces",
+  "hours": 35,
+  "tag": "core",
+  "description": "This course takes learners from being able to browse the web to being able to build for it. It starts with how pages are delivered and structured, then layers on CSS styling, layout and responsive design. Learners program the browser with JavaScript, manipulate the DOM, handle events and consume real APIs with fetch. The course closes with React foundations, giving learners the component model behind modern AI product interfaces such as chat screens and dashboards.",
+  "studies": [
+    "HTML document anatomy, semantic elements, forms, tables and accessibility basics",
+    "CSS selectors, the box model, typography, colour, flexbox and grid layout",
+    "Responsive design with media queries and mobile-first breakpoints",
+    "JavaScript variables, types, functions, control flow, arrays and objects",
+    "DOM selection, event handling, form validation and console debugging",
+    "Promises, async/await, fetch, JSON rendering and React components with hooks"
+  ],
+  "why_fde": "Every AI product an FDE demonstrates lives in a browser, and first impressions are formed by interface quality. Learners who can build a clean, responsive front end can prototype and demo customer solutions without waiting for a design or frontend team.",
+  "prerequisites": "Learners should have completed B1 for how the internet works, C1 for programming fundamentals and D2 for the Git workflow.",
+  "technologies": [
+    "HTML5",
+    "CSS3",
+    "JavaScript (ES2020)",
+    "Chrome DevTools",
+    "Visual Studio Code with Live Server",
+    "React 18",
+    "Vite",
+    "Public JSON APIs such as REST Countries and OpenWeather"
+  ],
+  "outcomes": [
+    "Learners can author semantic HTML documents with forms, tables and accessible landmarks",
+    "Learners can style responsive interfaces with CSS selectors, flexbox, grid and media queries",
+    "Learners can write and debug browser JavaScript for data handling and user interaction",
+    "Learners can select DOM elements, handle events and validate forms with JavaScript",
+    "Learners can fetch JSON from APIs with async/await and render loading, empty and error states",
+    "Learners can build component-based React interfaces with props, useState and useEffect"
+  ],
+  "assignments": [
+    "Knowledge Base Page — build and style a semantic, responsive article page with navigation, lists, images and a search form, validated in the browser.",
+    "Ticket Dashboard Layout — reproduce a supplied wireframe using CSS grid, flexbox and a consistent type scale.",
+    "Public API Explorer — build a JavaScript widget that fetches data from a public API and renders cards with loading and error handling.",
+    "Assistant Chat UI — build a React chat-style interface that lists messages and calls a stub endpoint through useEffect."
+  ],
+  "final_assessment": "A practical build test in which learners receive a wireframe for a two-screen product UI and deliver a responsive, validated implementation in HTML, CSS, JavaScript and React within a fixed time box.",
+  "modules": [
+    {
+      "code": "F1-M01",
+      "title": "HTML: Structure, Semantics and Forms",
+      "hours": 6,
+      "description": "Learners ground the magic of the browser by tracing how a URL becomes a rendered page, then write their first HTML documents. The module covers element syntax, semantic landmarks, text and links, images, lists, forms with input types, tables and an accessibility mindset. Chrome DevTools is introduced as the everyday inspector for structure.",
+      "purpose": "Establish the structural layer of the web and the habit of writing HTML that browsers, screen readers and other developers can all read.",
+      "concepts_skills": [
+        "Request-response page delivery and rendering",
+        "HTML syntax: elements, tags, attributes and nesting",
+        "Semantic landmarks and document structure",
+        "Text content, links, images and lists",
+        "Forms, input types and native validation attributes",
+        "Tables for tabular data",
+        "Accessibility fundamentals and DevTools inspection"
+      ],
+      "why_important": "Every interface the FDE builds or debugs starts with HTML structure that must be read, edited and trusted.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Explain how a URL becomes a rendered page",
+        "Write a well-formed HTML document from scratch",
+        "Choose semantic elements over generic containers",
+        "Build forms with appropriate input types and validation",
+        "Inspect and live-edit page structure in DevTools"
+      ],
+      "activities": [
+        "Trace a page load in the browser Network panel and label each step",
+        "Rebuild a company contact page in semantic HTML",
+        "Build and submit a support ticket form using only native attributes",
+        "Accessibility inspection lab using the DevTools Elements panel"
+      ],
+      "competencies": [
+        "Authoring readable, valid HTML documents",
+        "Structuring forms that collect clean data",
+        "Applying accessibility basics in everyday markup",
+        "Using browser DevTools to inspect structure"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "How the Web Delivers a Page and the Anatomy of HTML",
+          "hours": 3.0,
+          "description": "This chapter connects everyday browsing to the mechanics behind it. Learners trace what the browser requests, what the server sends back and how HTML becomes pixels on screen. They then learn to read and write HTML syntax with confidence, fixing broken documents by inspection.",
+          "understanding": "Learners understand that a web page is a delivered document, and that HTML is a tree of elements they can read, write and repair.",
+          "why_important": "Debugging any interface starts with knowing what was delivered and how it is structured.",
+          "terms": [
+            "HTTP request",
+            "web server",
+            "HTML element",
+            "attribute",
+            "nesting",
+            "Document Object Model",
+            "rendering"
+          ],
+          "examples": [
+            "Viewing the delivered HTML of a public news site in View Source and in the Elements panel",
+            "A hello-world page built from scratch in an editor and opened in the browser",
+            "A deliberately broken page where one missing closing tag visibly breaks the layout"
+          ],
+          "applications": [
+            "Diagnosing why a customer's internal page shows raw text instead of formatting",
+            "Checking what markup a content system actually produced before restyling it"
+          ],
+          "exercises": [
+            "Label the parts of a URL and predict which server resource each part selects",
+            "Fix five broken HTML snippets and explain each repair",
+            "Recreate a printed company memo as a minimal HTML document"
+          ],
+          "prereq_concepts": "Basic internet use and file management from earlier schools.",
+          "outcomes": [
+            "Describe the journey from URL to rendered page",
+            "Read and write well-formed HTML elements and attributes",
+            "Explain how the Elements panel differs from View Source",
+            "Repair malformed HTML by inspection"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Happens When You Type a URL Into the Browser",
+              "description": "Learners trace the full journey of a page load, from DNS lookup and the HTTP request to the server's HTML response and the browser's render. The same request is watched live in the DevTools Network panel, making every abstract step visible. By the end, browsing stops being magic.",
+              "concepts": ["request-response cycle", "DNS resolution", "rendering pipeline"],
+              "topics": [
+                "URL anatomy: scheme, host and path",
+                "DNS: turning names into addresses",
+                "HTTP request and response at concept level",
+                "Parsing and rendering HTML into a visible page"
+              ],
+              "terms": ["DNS", "HTTP request", "web server", "rendering"],
+              "example": "Demo: open DevTools, reload a public page and walk through each Network panel row from DNS lookup to final render.",
+              "hands_on": "Learners load three sites and record request counts, sizes and timing for each in a worksheet.",
+              "objective": "Learners will be able to trace and describe every step between typing a URL and seeing a rendered page.",
+              "outcome": "Learners can narrate a page load using the Network panel as evidence.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Tag, Element, Attribute: Reading and Writing HTML Syntax",
+              "description": "The lesson defines tags, elements, attributes and nesting through a series of small live-typed examples. Learners practise the exact vocabulary they will need in every later lesson, from self-closing images to properly quoted attribute values. Errors are introduced deliberately so that fixing them becomes routine.",
+              "concepts": ["element syntax", "attributes", "nesting"],
+              "topics": [
+                "Opening tags, closing tags and self-closing tags",
+                "Common attributes: id, class, src and href",
+                "Whitespace and indentation conventions",
+                "Comments and documentation inside HTML"
+              ],
+              "terms": ["tag", "element", "attribute", "nesting"],
+              "example": "Demo: type a mini profile card in HTML live, deliberately miss a closing tag and fix it using the Elements panel.",
+              "hands_on": "Learners hand-write a personal profile card with a heading, paragraph, image and link, then validate the nesting with a partner.",
+              "objective": "Learners will be able to write well-formed HTML elements with correct attributes and nesting.",
+              "outcome": "Learners produce a valid profile card that renders exactly as specified.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Structuring a Knowledge Base Article Page in HTML",
+              "description": "Learners build a realistic article page for a customer help centre using headings, paragraphs, lists, links and images. The lesson stresses document outline order and descriptive link text, the habits that make content usable and searchable. The finished page becomes the styling target for module two.",
+              "concepts": ["document outline", "text elements", "links and images"],
+              "topics": [
+                "Heading hierarchy from h1 to h6",
+                "Ordered and unordered lists",
+                "Links with absolute and relative hrefs",
+                "Images, alt text and file paths"
+              ],
+              "terms": ["heading hierarchy", "anchor", "alt text", "relative path"],
+              "example": "Demo: build the help-centre article 'Resetting your password' step by step, with a screenshot figure and a related-links list.",
+              "hands_on": "Learners write their own three-section article with images and a related-links block, checking that every link opens correctly.",
+              "objective": "Learners will be able to compose a complete text-based article page with correct hierarchy, links and images.",
+              "outcome": "Learners deliver an article page whose outline and links pass a peer checklist.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Semantic Structure, Forms, Tables and Accessibility Checks",
+          "hours": 3.0,
+          "description": "With basic syntax secure, learners upgrade generic containers to semantic landmarks. They build forms that collect clean data and mark up a data table with proper structure. Accessibility is treated as a functional requirement, checked with keyboard navigation and DevTools.",
+          "understanding": "Learners understand that semantic markup is what makes a page machine-readable, navigable by assistive technology and maintainable by other developers.",
+          "why_important": "Forms and tables are how business data enters and leaves most internal tools an FDE builds.",
+          "terms": [
+            "semantic element",
+            "landmark",
+            "form control",
+            "label",
+            "data table",
+            "screen reader",
+            "tab order"
+          ],
+          "examples": [
+            "A landing page before and after conversion from a pile of divs to semantic landmarks",
+            "A support ticket form with text, select, date and file inputs",
+            "A service pricing table with a caption and scope rows"
+          ],
+          "applications": [
+            "Customer portals that must pass an accessibility review before go-live",
+            "Data-entry screens whose validation rules protect database quality"
+          ],
+          "exercises": [
+            "Convert a div-only page to semantic HTML without changing the visuals",
+            "Build a form that cannot submit with empty required fields",
+            "Navigate a peer's page using the Tab key only and log the traps found"
+          ],
+          "prereq_concepts": "HTML syntax, elements and attributes from chapter one.",
+          "outcomes": [
+            "Select correct semantic landmarks for a page design",
+            "Build forms with typed inputs, labels and native validation",
+            "Mark up an accessible data table",
+            "Audit page accessibility with keyboard and DevTools"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Choosing Semantic Landmarks Over a Pile of Divs",
+              "description": "The lesson contrasts two identical-looking pages: one built from generic divs and one from semantic elements. Learners learn what header, nav, main, section, article and footer communicate, and why that meaning matters. Screen-reader navigation and code maintainability are used as the two concrete payoffs.",
+              "concepts": ["semantic elements", "landmarks", "document meaning"],
+              "topics": [
+                "header, nav, main and footer landmarks",
+                "section versus article",
+                "div and span as last resorts",
+                "Why semantics help screen readers and search engines"
+              ],
+              "terms": ["landmark", "semantic element", "screen reader", "document outline"],
+              "example": "Demo: run the same two pages side by side and navigate each with the keyboard only, then list the landmark differences in the Elements panel.",
+              "hands_on": "Learners refactor a div-heavy page into semantic landmarks and verify that nothing visually changed.",
+              "objective": "Learners will be able to replace generic containers with the correct semantic elements.",
+              "outcome": "Learners can explain and demonstrate what each landmark contributes to navigation.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Building a Support Ticket Form with Input Types and Validation Attributes",
+              "description": "Forms are where user data enters the system, so the lesson builds a complete support ticket form field by field. Learners match input types to the data being collected, connect labels to controls and activate native validation with required, pattern and maxlength. The form built here returns for JavaScript validation in module four.",
+              "concepts": ["form structure", "input types", "native validation"],
+              "topics": [
+                "The form element and where it submits",
+                "Input types: text, email, date, number and file",
+                "select, textarea and radio groups",
+                "required, pattern and maxlength attributes"
+              ],
+              "terms": ["form control", "label", "placeholder", "validation attribute"],
+              "example": "Demo: assemble a ticket form live, submit it empty and watch the browser block submission with its own messages.",
+              "hands_on": "Learners build the same form from a field list and test five invalid submissions to record the browser's reaction to each.",
+              "objective": "Learners will be able to build a form whose controls and attributes enforce its data rules.",
+              "outcome": "Learners produce a form that blocks incomplete or malformed submissions.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Marking Up a Data Table and Checking It With DevTools",
+              "description": "Tabular business data needs proper table markup, and this lesson covers the full element set from caption to td. Learners also complete an accessibility pass over everything built so far, using the Elements panel and keyboard-only navigation. DevTools is used as a live editor to preview changes instantly.",
+              "concepts": ["table structure", "accessible markup", "DevTools inspection"],
+              "topics": [
+                "table, tr, th and td",
+                "Caption and column scope",
+                "Tab order and focus outlines",
+                "The Elements panel as a live HTML editor"
+              ],
+              "terms": ["caption", "table header", "scope", "focus"],
+              "example": "Demo: mark up a pricing table with a caption and scope attributes, then edit it live in DevTools to preview changes instantly.",
+              "hands_on": "Learners mark up a service comparison table and run a keyboard-only accessibility check on all their chapter work.",
+              "objective": "Learners will be able to build readable data tables and audit page accessibility with DevTools.",
+              "outcome": "Learners deliver a correct table plus audit notes with every tab trap fixed.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F1-M02",
+      "title": "CSS: Styling, Layout and Responsive Design",
+      "hours": 8,
+      "description": "This module turns plain documents into designed interfaces. Learners master selectors and the box model, build a visual language with typography and colour, then construct page layouts with flexbox and grid. The module finishes with responsive breakpoints so that one codebase serves phones and desktops alike.",
+      "purpose": "Give learners the styling and layout vocabulary to turn any wireframe into a polished, responsive interface.",
+      "concepts_skills": [
+        "Selector types, specificity and pseudo-classes",
+        "The CSS box model and box-sizing",
+        "Typography, colour systems and CSS variables",
+        "Flexbox for one-dimensional layout",
+        "Grid for two-dimensional layout",
+        "Media queries and mobile-first breakpoints",
+        "Styling forms and interaction states"
+      ],
+      "why_important": "Customers judge FDE prototypes on polish, and layout quality is what makes a demo credible.",
+      "prerequisites": "HTML structure from F1-M01.",
+      "objectives": [
+        "Select elements precisely with class, descendant and pseudo-class selectors",
+        "Predict element size using the box model",
+        "Compose layouts with flexbox and grid from a wireframe",
+        "Apply a consistent type scale and colour palette",
+        "Adapt one layout across phone, tablet and desktop widths"
+      ],
+      "activities": [
+        "Recreate a supplied style guide as CSS custom properties",
+        "Build a card row and a dashboard shell from wireframes",
+        "Resize-testing lab: audit pages at 360, 768 and 1440 pixels",
+        "Peer review of layout accuracy against the original wireframe"
+      ],
+      "competencies": [
+        "Translating wireframes into responsive CSS",
+        "Debugging spacing and layout with DevTools",
+        "Applying consistent visual systems"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Selectors, the Box Model, Colour and Typography",
+          "hours": 4.0,
+          "description": "Learners gain precise control over which elements get styled and how much space they occupy. The chapter works from selectors and specificity into the box model and its arithmetic. It closes with a visual system of type scale and colour palette defined once and reused everywhere.",
+          "understanding": "Learners understand how the browser computes an element's final size, and how to choose selectors that are precise without becoming unmaintainable.",
+          "why_important": "Most CSS bugs in real projects are selection mistakes and box model misunderstandings.",
+          "terms": [
+            "class selector",
+            "descendant selector",
+            "pseudo-class",
+            "box model",
+            "margin collapse",
+            "CSS variable",
+            "type scale"
+          ],
+          "examples": [
+            "Restyling all form labels with one class selector",
+            "A hover and focus state set for buttons and links",
+            "A spacing bug where padding pushes a card wider than its container"
+          ],
+          "applications": [
+            "Theming a customer portal to a brand palette",
+            "Fixing misaligned dashboards inherited from an earlier build"
+          ],
+          "exercises": [
+            "Predict-then-verify box model quizzes in DevTools",
+            "Style a form using only the selectors introduced in the chapter",
+            "Build a colour and type token sheet as CSS variables"
+          ],
+          "prereq_concepts": "HTML elements, classes and the form built in module one.",
+          "outcomes": [
+            "Write selectors that hit exactly the intended elements",
+            "Compute and control element size with the box model",
+            "Define and apply a reusable visual token set"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Selecting Elements by Class, Descendant and Pseudo-Class",
+              "description": "This lesson builds selector fluency: element, class, descendant and pseudo-class selectors such as hover, focus and invalid. Specificity is explained with a scoring analogy so learners can predict which rule wins. Conflicts are then fixed deliberately instead of guessed away.",
+              "concepts": ["selector types", "specificity", "interaction states"],
+              "topics": [
+                "Class and multiple-class selectors",
+                "Descendant and child combinators",
+                "Pseudo-classes: hover, focus, invalid and nth-child",
+                "Specificity and rule order"
+              ],
+              "terms": ["class selector", "pseudo-class", "specificity", "combinator"],
+              "example": "Demo: style a ticket form so labels, inputs, hover states and the invalid state each respond to a different selector, then break specificity on purpose and repair it.",
+              "hands_on": "Learners complete ten selector challenges that target exactly the highlighted elements in a fixture page.",
+              "objective": "Learners will be able to write precise selectors and resolve rule conflicts using specificity.",
+              "outcome": "Learners pass a timed selector targeting exercise with all states fully styled.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Padding, Border, Margin: Sizing Boxes Without Surprises",
+              "description": "The box model determines every element's footprint, and this lesson makes its arithmetic explicit. Learners work with content, padding, border and margin, then switch the whole page to box-sizing border-box and observe the difference. Margin collapse between stacked elements is demonstrated and tamed.",
+              "concepts": ["box model", "box-sizing", "spacing rhythm"],
+              "topics": [
+                "Content, padding, border and margin",
+                "box-sizing border-box versus content-box",
+                "Margin collapse between stacked elements",
+                "Inline versus block spacing behaviour"
+              ],
+              "terms": ["padding", "margin", "border-box", "margin collapse"],
+              "example": "Demo: build a stat card, measure it in the Computed panel, then set border-box globally and watch the intended width become guaranteed.",
+              "hands_on": "Learners fix a set of cards that overflow their row by correcting padding and margin mistakes.",
+              "objective": "Learners will be able to compute and control the exact size and spacing of elements.",
+              "outcome": "Learners can predict a card's rendered width before checking DevTools.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Building a Type Scale and Colour Palette for a Dashboard",
+              "description": "Consistent interfaces come from reusable tokens, so this lesson defines a type scale and palette as CSS variables. Learners apply the tokens to a dashboard shell and see how one variable change re-themes the entire page. Contrast is checked so that colour choices survive real screens.",
+              "concepts": ["CSS variables", "type scale", "colour systems"],
+              "topics": [
+                "Custom properties as design tokens",
+                "Choosing font sizes, weights and line heights",
+                "Palette roles: background, surface, text and accent",
+                "Applying tokens across components"
+              ],
+              "terms": ["custom property", "type scale", "accent colour", "contrast"],
+              "example": "Demo: define twelve variables in the root selector, apply them to a dashboard header and cards, then flip the theme by editing two variables.",
+              "hands_on": "Learners build their own token sheet and restyle the module one form with it.",
+              "objective": "Learners will be able to define a small design token system and apply it consistently.",
+              "outcome": "Learners deliver a restyled page driven entirely by CSS variables.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Flexbox, Grid and Responsive Breakpoints",
+          "hours": 4.0,
+          "description": "Layout is where CSS becomes architecture. Learners arrange navigation and card rows with flexbox, place dashboard panels with grid, and combine the two where each fits best. The chapter finishes with responsive breakpoints so one codebase serves phones and desktops.",
+          "understanding": "Learners understand flexbox and grid as complementary tools for one- and two-dimensional layout, and how breakpoints let one codebase serve many screens.",
+          "why_important": "Responsive layout is a baseline expectation for every internal tool and customer demo.",
+          "terms": [
+            "flex container",
+            "justify-content",
+            "grid template",
+            "gap",
+            "media query",
+            "breakpoint",
+            "mobile-first"
+          ],
+          "examples": [
+            "A responsive navbar that wraps its links on small screens",
+            "A card row that becomes a single column on phones",
+            "A dashboard that moves from three columns to one as width shrinks"
+          ],
+          "applications": [
+            "Operations dashboards shown on both office monitors and warehouse tablets",
+            "Customer-facing portals that must work on any device"
+          ],
+          "exercises": [
+            "Rebuild a supplied wireframe at three widths",
+            "Convert a fixed-width legacy page to a responsive grid",
+            "Breakpoint audit of a peer's page with a written defect list"
+          ],
+          "prereq_concepts": "Selectors and box model sizing from chapter three.",
+          "outcomes": [
+            "Build navigation and card layouts with flexbox",
+            "Place panels in a grid that adapts with auto-fit",
+            "Choose and implement sensible breakpoints"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Laying Out a Navbar and Card Row With Flexbox",
+              "description": "Flexbox solves distribution along one axis, and this lesson applies it to the two most common patterns: toolbars and card rows. Learners control alignment, spacing and wrapping. The lesson also shows where flexbox refuses to act as a grid, motivating the next lesson.",
+              "concepts": ["flex container", "alignment", "wrapping"],
+              "topics": [
+                "display flex and the main axis",
+                "justify-content and align-items",
+                "gap and wrapping rows",
+                "Navbar pattern: logo, links and action button"
+              ],
+              "terms": ["flex container", "main axis", "justify-content", "gap"],
+              "example": "Demo: build a dashboard navbar with a logo, spaced links and a right-aligned action button, then add flex-wrap to a card row that must hold any number of cards.",
+              "hands_on": "Learners assemble a three-card stats row and a full navbar from a wireframe, then test with one, five and twelve cards.",
+              "objective": "Learners will be able to build one-dimensional layouts that distribute and align content reliably.",
+              "outcome": "Learners deliver navbar and card layouts that hold together at any content size.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Placing Dashboard Panels With CSS Grid",
+              "description": "When layout has rows and columns, grid takes over. Learners define template areas for a dashboard shell, add gaps, and use auto-fit with minmax so panels reflow without new breakpoints. A side-by-side comparison with flexbox clarifies when each tool is the right one.",
+              "concepts": ["grid template", "grid areas", "auto-fit reflow"],
+              "topics": [
+                "grid-template-columns and grid-template-rows",
+                "Named grid areas for a dashboard shell",
+                "minmax and auto-fit",
+                "Choosing between flexbox and grid"
+              ],
+              "terms": ["grid container", "grid area", "minmax", "auto-fit"],
+              "example": "Demo: build a dashboard shell with named areas for header, sidebar, charts and activity feed, then change one template line to reflow the whole page.",
+              "hands_on": "Learners reproduce a six-panel dashboard wireframe in grid and make it reorganise at tablet width.",
+              "objective": "Learners will be able to compose two-dimensional layouts with grid template areas.",
+              "outcome": "Learners deliver a dashboard layout that matches the wireframe at all three target widths.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Making the Ticket Form Usable From Phone to Desktop",
+              "description": "Responsive design is introduced mobile-first: style the small screen first, then enhance upward with media queries. Learners convert the fixed-width ticket form and dashboard into responsive layouts. Breakpoints are chosen from content behaviour rather than device names.",
+              "concepts": ["mobile-first design", "media queries", "breakpoint selection"],
+              "topics": [
+                "Media query syntax and the min-width strategy",
+                "Choosing breakpoints from content, not devices",
+                "Testing with device emulation in DevTools",
+                "Fluid versus fixed sizing"
+              ],
+              "terms": ["media query", "breakpoint", "mobile-first", "viewport"],
+              "example": "Demo: take the module one ticket form at 360 pixels, fix its overflow issues, then add a min-width query that widens it gracefully at 768 and 1440 pixels.",
+              "hands_on": "Learners make their dashboard from lesson two responsive and run a defect audit at three widths.",
+              "objective": "Learners will be able to implement and test a mobile-first responsive layout.",
+              "outcome": "Learners deliver a page free of horizontal scrolling at all tested widths.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F1-M03",
+      "title": "JavaScript Fundamentals in the Browser",
+      "hours": 8,
+      "description": "JavaScript is what makes pages interactive, and this module teaches it as a first language in the browser context. Learners work with variables, types, functions and control flow, then organise data in arrays and objects. The console becomes both a playground and a debugging tool throughout.",
+      "purpose": "Give learners command of the browser's programming language so that interfaces can react, compute and validate.",
+      "concepts_skills": [
+        "Variables, let and const, and primitive types",
+        "Functions, parameters and return values",
+        "Conditionals and loops",
+        "Arrays with map and filter",
+        "Objects as records and property access",
+        "Template literals",
+        "Console debugging and reading stack traces"
+      ],
+      "why_important": "Without JavaScript a page can only be looked at; with it, an FDE can demo live, interactive behaviour.",
+      "prerequisites": "HTML and CSS from modules one and two; Python basics from C1 transfer conceptually.",
+      "objectives": [
+        "Declare and manipulate variables of every core type",
+        "Write functions that transform data and return results",
+        "Iterate and branch over realistic data",
+        "Model records with arrays and objects together",
+        "Diagnose errors using the console"
+      ],
+      "activities": [
+        "Console drills: every exercise runs directly in the browser console",
+        "Refactor a scripted list of ticket data into objects",
+        "Pair debugging of deliberately broken scripts",
+        "Mini-lab: compute summary statistics from a ticket array"
+      ],
+      "competencies": [
+        "Reading and writing modern JavaScript syntax",
+        "Modelling small datasets in arrays and objects",
+        "Systematic console debugging"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Variables, Types, Functions and Control Flow",
+          "hours": 4.0,
+          "description": "Learners start programming in the browser, moving from values and variables through functions to branching and looping. Every concept is drilled in the console against realistic support-desk data before it is used in a page. The habits formed here transfer directly to React in module five.",
+          "understanding": "Learners understand programs as named values transformed by functions and directed by conditions, a model that carries to every language they will use.",
+          "why_important": "Control flow and functions are the grammar of every later lesson, from DOM handlers to React components.",
+          "terms": [
+            "variable",
+            "type coercion",
+            "function",
+            "parameter",
+            "return value",
+            "scope",
+            "template literal"
+          ],
+          "examples": [
+            "A greeting function that formats a customer name",
+            "Branching logic for ticket priority rules",
+            "A loop that prints each open ticket in a list"
+          ],
+          "applications": [
+            "Implementing validation rules mirrored later on the server",
+            "Computing display values such as counts and totals for a UI"
+          ],
+          "exercises": [
+            "Type prediction quizzes before running each expression",
+            "Write a priority classifier function from a written rule table",
+            "Loop drills over an array of ticket objects"
+          ],
+          "prereq_concepts": "HTML pages from module one; prior programming exposure is helpful but not assumed.",
+          "outcomes": [
+            "Declare and use variables and core types correctly",
+            "Write and call functions with parameters and returns",
+            "Implement rule tables with conditionals and loops"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Declaring Variables and Choosing Between let and const",
+              "description": "Learners meet values, variables and JavaScript's core types, including the surprises of loose equality and type coercion. The lesson establishes when to use const, when let is required, and how template literals build readable output strings. Predictions are written down before every console run.",
+              "concepts": ["variable declaration", "core types", "template literals"],
+              "topics": [
+                "let, const and why var is retired",
+                "Strings, numbers, booleans, null and undefined",
+                "Loose versus strict equality",
+                "Template literals for interpolation"
+              ],
+              "terms": ["const", "let", "type coercion", "template literal"],
+              "example": "Demo: in the console, build a welcome message from a customer object with a template literal, then show two coercion surprises and how strict equality avoids them.",
+              "hands_on": "Learners complete a series of console drills declaring variables and predicting expression results before running them.",
+              "objective": "Learners will be able to declare typed values correctly and build strings with template literals.",
+              "outcome": "Learners can predict and explain console expression results including coercion cases.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Writing Functions, Parameters and Return Values",
+              "description": "Functions package logic for reuse, and this lesson covers declaration, arguments, returns and the idea of scope. Learners convert repeated console code into named functions. They practise the small, single-purpose style that React components will later demand.",
+              "concepts": ["function declaration", "parameters and returns", "scope"],
+              "topics": [
+                "Declaring and calling functions",
+                "Parameters, defaults and return values",
+                "Function scope versus global scope",
+                "Arrow function syntax"
+              ],
+              "terms": ["function", "parameter", "return value", "scope"],
+              "example": "Demo: refactor a repeated ticket-formatting snippet into a formatTicket function, then rewrite it as an arrow function with a default parameter.",
+              "hands_on": "Learners extract three functions from a scripted data-printing exercise and test each from the console.",
+              "objective": "Learners will be able to write small functions that accept inputs and return computed values.",
+              "outcome": "Learners can turn a script of repeated code into a set of tested functions.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Branching With if/else and Looping With for",
+              "description": "Decisions and repetition complete the programming core. Learners translate a written priority rule table into if/else chains, then loop over ticket arrays with the classic for and the modern for...of forms. break and continue are used to control the flow precisely.",
+              "concepts": ["conditionals", "loops", "rule translation"],
+              "topics": [
+                "if, else if and else chains",
+                "Comparison and logical operators",
+                "for loops and for...of",
+                "break and continue"
+              ],
+              "terms": ["conditional", "for...of", "logical operator", "truthiness"],
+              "example": "Demo: implement a ticket priority classifier live and run it against ten sample tickets, printing each verdict with a template literal.",
+              "hands_on": "Learners code the classifier from the printed rule table and verify that all sample tickets score correctly.",
+              "objective": "Learners will be able to translate written business rules into conditionals and loops.",
+              "outcome": "Learners produce a classifier that scores every sample ticket exactly as the rule table specifies.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Arrays, Objects and Console Debugging",
+          "hours": 4.0,
+          "description": "Real interfaces juggle lists of records, so this chapter goes deep on arrays and objects. Learners transform data with map and filter, chain operations on ticket datasets, and model records as nested objects. It finishes with a debugging method that starts at the stack trace.",
+          "understanding": "Learners understand arrays and objects as the two structures that model every dataset a browser interface will ever display.",
+          "why_important": "JSON arriving from APIs is exactly these structures, so mastery here directly enables the fetch and React modules.",
+          "terms": [
+            "array method",
+            "map",
+            "filter",
+            "object property",
+            "dot notation",
+            "stack trace",
+            "breakpoint"
+          ],
+          "examples": [
+            "Mapping raw ticket records into display strings",
+            "Filtering a ticket list by status and priority",
+            "Chaining map and filter to build a summary panel"
+          ],
+          "applications": [
+            "Preparing API data for display in a dashboard",
+            "Tracing and fixing errors reported by a customer's browser"
+          ],
+          "exercises": [
+            "Data transformation drills on a fifty-record ticket dataset",
+            "Locate three seeded bugs from their stack traces",
+            "Object modelling of customer records from a printed field list"
+          ],
+          "prereq_concepts": "Variables, functions and loops from chapter five.",
+          "outcomes": [
+            "Transform arrays with map, filter and chained operations",
+            "Model records as nested objects and access them safely",
+            "Debug script errors systematically from the console"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Storing Ticket Data in Arrays and Using map and filter",
+              "description": "This lesson teaches arrays as ordered data and the higher-order methods that transform them without manual loops. Learners map raw records to display values, filter by status and priority, and chain the operations to build a summary list. The result reads like a pipeline of business logic.",
+              "concepts": ["array methods", "map and filter", "method chaining"],
+              "topics": [
+                "Array indexing, length and push",
+                "map for transformation",
+                "filter for selection",
+                "Chaining operations and find"
+              ],
+              "terms": ["map", "filter", "chaining", "higher-order method"],
+              "example": "Demo: take a raw array of ticket objects and produce a filtered, formatted list of open high-priority titles in three chained lines of console code.",
+              "hands_on": "Learners run five transformation drills against a fifty-ticket dataset and verify each answer by counting results.",
+              "objective": "Learners will be able to transform and select data with array methods instead of manual loops.",
+              "outcome": "Learners can produce correct filtered and mapped results from raw records in a single expression.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Modelling Records as JavaScript Objects",
+              "description": "Objects give data named fields, and this lesson builds customer, agent and ticket records with nested structures. Learners read and write properties with dot and bracket notation and update records immutably with spread. They decide what belongs inside an object versus an array.",
+              "concepts": ["object literals", "property access", "immutable updates"],
+              "topics": [
+                "Object literals with nested values",
+                "Dot and bracket notation",
+                "Arrays of objects as the standard dataset shape",
+                "Spread syntax for copying and merging"
+              ],
+              "terms": ["property", "bracket notation", "spread operator", "nested object"],
+              "example": "Demo: build a ticket object containing a nested customer object and an array of comments, then produce an updated copy with spread without mutating the original.",
+              "hands_on": "Learners model a printed field list as objects and write five update operations that never mutate the source record.",
+              "objective": "Learners will be able to model records as objects and update them without mutation.",
+              "outcome": "Learners can represent any printed dataset as arrays of objects and explain their field choices.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Debugging JavaScript Errors in the Browser Console",
+              "description": "Errors are daily work, so the lesson teaches a repeatable method: read the message, click the stack trace, reproduce, inspect and fix. Learners meet TypeError and undefined cases, then use console.log statements and breakpoints in the Sources panel. Each fix ends with a written cause note.",
+              "concepts": ["stack traces", "console diagnostics", "breakpoints"],
+              "topics": [
+                "Common error types: TypeError, SyntaxError and ReferenceError",
+                "Reading a stack trace to find the failing line",
+                "console.log and console.table for inspection",
+                "Breakpoints and stepping in DevTools"
+              ],
+              "terms": ["stack trace", "TypeError", "breakpoint", "console.table"],
+              "example": "Demo: debug a live script that crashes on undefined by reading the trace, setting a breakpoint and spotting the misspelled property.",
+              "hands_on": "Learners locate and fix three seeded bugs in a broken page script, writing a one-line cause note for each.",
+              "objective": "Learners will be able to diagnose and fix script errors using stack traces and breakpoints.",
+              "outcome": "Learners repair all seeded bugs and document each root cause.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F1-M04",
+      "title": "DOM, Events, Fetch and Interactive Data UIs",
+      "hours": 7,
+      "description": "This module connects JavaScript to the page and then to the network. Learners select and update DOM elements, wire event listeners and validate forms before submission. They then learn promises and async/await, fetch real JSON from public APIs and design honest loading, empty and error states.",
+      "purpose": "Make pages interactive and connected, the two properties that turn a document into an application.",
+      "concepts_skills": [
+        "DOM trees and querySelector selection",
+        "Creating and updating elements from data",
+        "Event listeners: click, input and submit",
+        "preventDefault and form handling",
+        "Promises and async/await",
+        "fetch and response handling",
+        "Loading, empty and error state design"
+      ],
+      "why_important": "Fetching data and updating the DOM is the core loop of every dashboard and AI interface an FDE ships.",
+      "prerequisites": "JavaScript fundamentals from F1-M03 and HTML structure from F1-M01.",
+      "objectives": [
+        "Select and modify page elements programmatically",
+        "Attach event listeners and react to user actions",
+        "Validate and handle a form entirely in JavaScript",
+        "Fetch and render JSON from an API",
+        "Design and implement loading, empty and error states"
+      ],
+      "activities": [
+        "Build an interactive ticket filter bar against static data",
+        "Wire the support ticket form with JavaScript validation and feedback",
+        "Public API explorer lab with three endpoints",
+        "Failure injection: go offline and observe the error state"
+      ],
+      "competencies": [
+        "Programming the DOM confidently",
+        "Handling user input events",
+        "Consuming APIs with async/await",
+        "Designing truthful data UI states"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "DOM Selection, Event Handling and Form Validation",
+          "hours": 4.0,
+          "description": "Learners learn the DOM as a live tree they can query and rewrite. They attach behaviour with addEventListener and read the event object to react precisely. The chapter culminates in a fully JavaScript-validated ticket form with inline feedback.",
+          "understanding": "Learners understand the page as data the script can query and change, and the user's actions as events the script can observe and answer.",
+          "why_important": "Every interactive feature, from a search box to a chat input, is DOM selection plus event handling.",
+          "terms": [
+            "DOM tree",
+            "querySelector",
+            "textContent",
+            "addEventListener",
+            "event object",
+            "preventDefault",
+            "inline feedback"
+          ],
+          "examples": [
+            "A live filter box that hides non-matching list rows",
+            "A character counter under a textarea",
+            "A ticket form that shows field errors as the user types"
+          ],
+          "applications": [
+            "Client-side validation that stops bad data before it reaches the server",
+            "Instant filtering on operational lists in internal tools"
+          ],
+          "exercises": [
+            "Build a counter that adds items to a list from an input",
+            "Convert the module one form to JavaScript validation with messages",
+            "Pair review of each other's event handling code"
+          ],
+          "prereq_concepts": "JavaScript arrays, objects and functions from module three.",
+          "outcomes": [
+            "Select elements and update their content and classes",
+            "Attach and remove event listeners correctly",
+            "Implement client-side validation with useful messages"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Selecting and Changing Page Elements With querySelector",
+              "description": "The DOM is exposed as a tree of objects, and querySelector is the tool for finding any part of it. Learners read and write textContent and classList, create elements from data and remove them again. The gap between data and pixels finally closes.",
+              "concepts": ["DOM tree", "element selection", "dynamic content"],
+              "topics": [
+                "querySelector and querySelectorAll with CSS selectors",
+                "textContent and classList changes",
+                "createElement and append",
+                "Building a list from an array of objects"
+              ],
+              "terms": ["DOM", "querySelector", "classList", "textContent"],
+              "example": "Demo: render a ticket list from an array of objects into a ul, then add a search box that hides rows whose titles do not match.",
+              "hands_on": "Learners build a dynamic stats panel that updates counters from a data array without any page reload.",
+              "objective": "Learners will be able to select elements and render dynamic content from JavaScript data.",
+              "outcome": "Learners can rebuild any static list as data-driven DOM output.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Responding to Clicks, Input and Submit Events",
+              "description": "Interactive pages listen, and this lesson covers addEventListener across the three everyday events: click, input and submit. Learners work with the event object, understand bubbling at a working level, and use preventDefault to take control of forms. The patterns are identical to the ones React will formalise later.",
+              "concepts": ["event listeners", "event object", "default actions"],
+              "topics": [
+                "addEventListener syntax and removal",
+                "click, input and submit handlers",
+                "The event object and its target",
+                "preventDefault on forms"
+              ],
+              "terms": ["event listener", "event object", "bubbling", "preventDefault"],
+              "example": "Demo: build a live character counter on the ticket description field and a submit handler that stops the page reload and logs the field values.",
+              "hands_on": "Learners wire a task-add input so that pressing Enter appends the item and clears the field, ready for the next entry.",
+              "objective": "Learners will be able to attach listeners that react to user actions and control form defaults.",
+              "outcome": "Learners deliver an interactive widget responding correctly to clicks, typing and submit.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Validating the Support Ticket Form Before Submission",
+              "description": "The chapter's pieces combine into a complete client-side validation layer for the ticket form. Learners check required fields, lengths and formats, and show inline error messages next to each control. Submission is only allowed when every rule passes.",
+              "concepts": ["client-side validation", "inline errors", "submit control"],
+              "topics": [
+                "Rule definitions as data",
+                "Showing and clearing messages per field",
+                "Focus and aria feedback for errors",
+                "Allowing or blocking submit based on validity"
+              ],
+              "terms": ["client-side validation", "inline error", "aria-invalid", "submit event"],
+              "example": "Demo: complete the ticket form script so that empty and malformed fields show targeted messages and a valid submission prints the collected object to the console.",
+              "hands_on": "Learners implement the printed validation rule list and test each rule with valid and invalid data pairs.",
+              "objective": "Learners will be able to implement readable client-side validation with per-field feedback.",
+              "outcome": "Learners produce a form that blocks invalid submissions and explains each problem to the user.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Promises, Fetch and Rendering API Data",
+          "hours": 3.0,
+          "description": "The final chapter of the module goes to the network. Promises are motivated with an everyday analogy and formalised as async/await. Learners then fetch real JSON from public APIs and render it with honest loading, empty and error states.",
+          "understanding": "Learners understand asynchronous operations as values that arrive later, and a data UI as a state machine that must look right while loading, when empty and when it fails.",
+          "why_important": "Unhandled loading and failure states are the most common credibility gap in FDE demos.",
+          "terms": [
+            "Promise",
+            "async/await",
+            "fetch",
+            "JSON",
+            "HTTP status",
+            "loading state",
+            "error state"
+          ],
+          "examples": [
+            "Fetching country data and rendering a card grid",
+            "A weather widget with a spinner, results and a failure retry",
+            "Simulated offline failure with DevTools network throttling"
+          ],
+          "applications": [
+            "Dashboards that must survive a slow or unavailable backend",
+            "Any AI product UI whose first render waits on a model response"
+          ],
+          "exercises": [
+            "Predict the output order of mixed synchronous and asynchronous snippets",
+            "Fetch three public endpoints and render each result",
+            "Add and screenshot loading, empty and error states for one widget"
+          ],
+          "prereq_concepts": "DOM rendering from chapter seven and objects from module three.",
+          "outcomes": [
+            "Explain promise ordering and use async/await correctly",
+            "Fetch, parse and render JSON from an API",
+            "Implement loading, empty and error states"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "From Callbacks to Promises to async/await",
+              "description": "Asynchrony is motivated with a restaurant pager analogy, then formalised as promises with then and catch. Learners convert callback chains into async functions. They predict the order of mixed synchronous and asynchronous console output before running it.",
+              "concepts": ["asynchronous operations", "promise chains", "async functions"],
+              "topics": [
+                "Why waiting blocks: the single-threaded browser",
+                "Promises, then and catch",
+                "async functions and await",
+                "Execution order of synchronous and async code"
+              ],
+              "terms": ["Promise", "await", "then", "async function"],
+              "example": "Demo: time three chained timeout operations with then, rewrite them as one await-based function and log the total elapsed time for both versions.",
+              "hands_on": "Learners write out the predicted output order of a mixed snippet, run it, and correct any wrong predictions.",
+              "objective": "Learners will be able to read and write asynchronous code with async/await.",
+              "outcome": "Learners can correctly predict execution order in mixed synchronous and asynchronous snippets.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Fetching JSON From a Public API and Rendering Cards",
+              "description": "This lesson makes the network real: fetch, response status checks, JSON parsing and rendering the result into the DOM. Learners call the REST Countries and OpenWeather public APIs. Responses become styled cards using the patterns from chapter seven.",
+              "concepts": ["fetch", "response handling", "JSON parsing"],
+              "topics": [
+                "fetch syntax and options",
+                "response.ok and HTTP status codes",
+                "Parsing JSON payloads",
+                "Rendering fetched arrays into markup"
+              ],
+              "terms": ["fetch", "response", "HTTP status", "JSON parsing"],
+              "example": "Demo: fetch a country list, render a card grid with flags and populations, and log the payload structure before writing any rendering code.",
+              "hands_on": "Learners build a small explorer that fetches data for a country typed into a search box and renders a details card.",
+              "objective": "Learners will be able to fetch a JSON API, inspect its payload and render the results.",
+              "outcome": "Learners deliver a working explorer wired to a live public API.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Designing Loading, Empty and Error States for Data UIs",
+              "description": "Networks fail and data runs out, and this lesson teaches the three states every data UI owes its users. Learners add spinners and skeletons for loading, friendly text for empty results and retry buttons for failures. All three are tested by going offline in DevTools.",
+              "concepts": ["loading states", "empty states", "error recovery"],
+              "topics": [
+                "Why a blank screen loses users",
+                "Spinner and skeleton patterns",
+                "Empty state copy and call-to-action",
+                "Error messages with a retry action"
+              ],
+              "terms": ["loading state", "skeleton screen", "empty state", "retry"],
+              "example": "Demo: take the country explorer, throttle the network to slow 3G to show its loading skeleton, then go offline and show the retry error panel.",
+              "hands_on": "Learners add all three states to their own widget and screenshot each for a peer review checklist.",
+              "objective": "Learners will be able to design and implement the three required states of any data interface.",
+              "outcome": "Learners deliver a widget that behaves credibly while loading, empty and offline.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "F1-M05",
+      "title": "React Foundations for AI Product Interfaces",
+      "hours": 6,
+      "description": "Manual DOM code does not scale, so this module introduces React, the industry default for product interfaces. Learners think in components, pass props, hold state with useState, render lists and conditionals, and load data with useEffect. The module closes by building a chat-style AI interface.",
+      "purpose": "Provide the component model and hooks vocabulary needed to build AI product frontends in later courses and in the job.",
+      "concepts_skills": [
+        "Why frameworks exist and what React provides",
+        "Components, JSX and props",
+        "State with useState and one-way data flow",
+        "Rendering lists with keys",
+        "Conditional rendering",
+        "Data loading with useEffect",
+        "Controlled inputs"
+      ],
+      "why_important": "Chat panels, dashboards and settings screens shipped by AI teams are built in React, and FDEs must read and modify them.",
+      "prerequisites": "JavaScript fundamentals, DOM patterns and fetch from modules three and four.",
+      "objectives": [
+        "Explain the problem React solves over manual DOM code",
+        "Decompose a design into a component tree",
+        "Build components with props and state",
+        "Render lists and conditional UI",
+        "Load API data with useEffect into component state"
+      ],
+      "activities": [
+        "Refactor the vanilla ticket list into components",
+        "Guided build of a chat-style assistant interface",
+        "Component tree sketching from wireframes",
+        "State tracing exercises on paper before coding"
+      ],
+      "competencies": [
+        "Reading and writing JSX component code",
+        "Managing simple state with hooks",
+        "Assembling an AI chat interface"
+      ],
+      "chapters": [
+        {
+          "n": 9,
+          "title": "Components, Props and State in React",
+          "hours": 3.0,
+          "description": "Learners set up a Vite project and meet React's core idea: UI as a function of state. Components, props and useState are introduced by rebuilding the familiar ticket list as a component tree. By the end, interactions are driven by state instead of manual DOM edits.",
+          "understanding": "Learners understand React's declarative model: developers describe what the UI should look like for any state, and React performs the DOM updates.",
+          "why_important": "The function-of-state model is the mental shift that makes complex AI interfaces manageable.",
+          "terms": [
+            "component",
+            "JSX",
+            "props",
+            "useState",
+            "one-way data flow",
+            "Vite",
+            "controlled input"
+          ],
+          "examples": [
+            "Static and prop-driven versions of a TicketCard",
+            "A like counter built with useState",
+            "A controlled search input filtering a list"
+          ],
+          "applications": [
+            "Settings panels that react instantly to user choices",
+            "Any interactive element in an AI product UI"
+          ],
+          "exercises": [
+            "Split a wireframe into a component tree and name every component",
+            "Convert three vanilla DOM interactions to state-driven React",
+            "Trace state changes on paper for a counter sequence"
+          ],
+          "prereq_concepts": "JavaScript functions, arrays and objects from module three.",
+          "outcomes": [
+            "Explain components, props and state and their differences",
+            "Build a component tree from a wireframe",
+            "Implement interactive components with useState"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why Teams Use React Instead of Manual DOM Updates",
+              "description": "The module opens with the scaling problem: manual querySelector code becomes unmanageable as state grows. Learners run a small vanilla app beside its React equivalent. They then set up a Vite React project and write their first component.",
+              "concepts": ["declarative UI", "component model", "project setup"],
+              "topics": [
+                "The manual update problem in growing interfaces",
+                "UI as a function of state",
+                "Setting up a project with Vite",
+                "A first component and JSX rules"
+              ],
+              "terms": ["declarative UI", "component", "JSX", "Vite"],
+              "example": "Demo: side by side, update a ticket counter in vanilla DOM code and in React, then add a second dependent value that shows why React's model wins.",
+              "hands_on": "Learners scaffold a Vite React app, replace the default content and render a static TicketCard component.",
+              "objective": "Learners will be able to explain React's value and scaffold a working project.",
+              "outcome": "Learners run a local React app rendering their first component.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Breaking a Page Into Components and Passing Props",
+              "description": "Componentisation is design work, so this lesson practises splitting a wireframe into a tree of named components. Props are introduced as the read-only channel from parent to child. Every component gets a single clear responsibility.",
+              "concepts": ["component decomposition", "props", "composition"],
+              "topics": [
+                "Sketching component trees from wireframes",
+                "Props as read-only inputs",
+                "Default prop values",
+                "Composing components like building blocks"
+              ],
+              "terms": ["component tree", "props", "composition", "reusability"],
+              "example": "Demo: split the ticket list page into App, TicketList, TicketCard and StatusBadge components, with data passed down as props and the badge reused across cards.",
+              "hands_on": "Learners draw the component tree for a supplied wireframe, then implement it with props flowing from a top-level data array.",
+              "objective": "Learners will be able to decompose an interface into a component tree and wire it with props.",
+              "outcome": "Learners implement a three-level component tree that renders from a single data source.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Managing Interactive Data With the useState Hook",
+              "description": "State is memory that survives re-renders, and useState is its hook. Learners build counters and controlled inputs, and trace render cycles on paper. They learn that state updates schedule a re-render rather than mutating the view immediately.",
+              "concepts": ["state", "useState", "controlled inputs"],
+              "topics": [
+                "Declaring state and setters",
+                "Rendering from state, not variables",
+                "Controlled inputs bound to state",
+                "Multiple state values in one component"
+              ],
+              "terms": ["useState", "state variable", "setter function", "controlled input"],
+              "example": "Demo: build a ticket search input as a controlled component whose value filters the prop-passed ticket list on every keystroke.",
+              "hands_on": "Learners build a filter bar with a text input and a status select, both controlled, that narrows the ticket list live.",
+              "objective": "Learners will be able to add and use component state with useState and controlled inputs.",
+              "outcome": "Learners deliver a live-filtering ticket list driven entirely by state.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Lists, Effects and the Chat Interface Build",
+          "hours": 3.0,
+          "description": "The course closes with the two remaining React essentials, list and conditional rendering and data loading with useEffect, applied in a chat-style interface. The build mirrors the layout patterns of commercial AI assistants. Its message send flow is ready for a real endpoint in F3.",
+          "understanding": "Learners understand how a chat UI decomposes into message list, input and send logic, and how effects load conversation data once and then update it on each send.",
+          "why_important": "Chat is the dominant interface pattern for LLM products, and FDEs are asked to customise it constantly.",
+          "terms": [
+            "key",
+            "conditional rendering",
+            "useEffect",
+            "dependency array",
+            "chat transcript",
+            "scroll behaviour",
+            "stub"
+          ],
+          "examples": [
+            "Rendering a transcript array with map and keys",
+            "Loading history once with an empty dependency array",
+            "Showing a typing indicator conditionally during a fake response delay"
+          ],
+          "applications": [
+            "Customer-facing assistants skinned to a brand",
+            "Internal AI copilots embedded in operational tools"
+          ],
+          "exercises": [
+            "Add conditional empty-state handling to a rendered list",
+            "Refactor a fetch call out of a component body into useEffect",
+            "Extend the chat UI with a second assistant reply variant"
+          ],
+          "prereq_concepts": "Components, props and state from chapter nine, plus fetch patterns from module four.",
+          "outcomes": [
+            "Render keyed lists and conditional UI",
+            "Load data with useEffect and correct dependencies",
+            "Assemble a complete chat-style interface"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Rendering Lists and Conditional UI in JSX",
+              "description": "Lists and conditions are everyday React, so this lesson covers map with keys and the ternary and logical-and forms of conditional rendering. Learners add empty states to lists and toggle panels with boolean state. Key discipline is explained with a reorder demonstration.",
+              "concepts": ["list rendering", "keys", "conditional rendering"],
+              "topics": [
+                "Rendering arrays with map",
+                "Why React needs stable keys",
+                "Conditional rendering with ternaries and logical and",
+                "Empty and placeholder states in JSX"
+              ],
+              "terms": ["key", "ternary operator", "conditional rendering", "empty state"],
+              "example": "Demo: render a message transcript with map and a unique key per message, showing a placeholder panel instead when the transcript is empty.",
+              "hands_on": "Learners add a conditional typing indicator and an empty-state message to their ticket list from chapter nine.",
+              "objective": "Learners will be able to render keyed lists with correct conditional handling of empty cases.",
+              "outcome": "Learners deliver list components that handle data present and absent.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Loading Data Once With the useEffect Hook",
+              "description": "useEffect runs code after render, and this lesson uses it to move fetch calls to the right place. Learners explore dependency arrays, loading state and the classic infinite loop mistake. An inline fetch is refactored into a clean effect.",
+              "concepts": ["useEffect", "dependency arrays", "effects and state"],
+              "topics": [
+                "What useEffect is for",
+                "Dependency arrays: run once versus run on change",
+                "Setting loading and data state inside effects",
+                "Avoiding infinite update loops"
+              ],
+              "terms": ["useEffect", "dependency array", "side effect", "infinite loop"],
+              "example": "Demo: load transcript history inside a useEffect with an empty dependency array, set a loading flag, and show the classic infinite loop mistake before fixing it.",
+              "hands_on": "Learners move their module four API widget's fetch into useEffect and verify it runs exactly once per mount.",
+              "objective": "Learners will be able to load external data with useEffect and correct dependency choices.",
+              "outcome": "Learners deliver a component that fetches once on mount and exposes loading and error states.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Building a Chat-Style Interface for an AI Assistant",
+              "description": "Everything in the course converges on a chat interface: a transcript list, a controlled message input and a send handler that appends the user message and shows a typing indicator before a stubbed reply. The build is styled with the tokens and flexbox patterns from module two. This UI is the seed of the F3 reference application.",
+              "concepts": ["chat UI composition", "optimistic updates", "stubbed responses"],
+              "topics": [
+                "Layout: transcript, composer and header",
+                "Appending user messages to state",
+                "Typing indicators during a delay",
+                "Stubbing an assistant response function for later API connection"
+              ],
+              "terms": ["transcript", "composer", "typing indicator", "stub"],
+              "example": "Demo: assemble the complete chat UI live, send a message, watch the typing indicator during a fixed delay and see the stubbed reply appended.",
+              "hands_on": "Learners build and style their own chat interface, swap in a second reply variant and record a short screen capture of the interaction.",
+              "objective": "Learners will be able to assemble a complete chat-style interface from state, effects and list rendering.",
+              "outcome": "Learners deliver a working chat UI ready to connect to a real assistant endpoint in F3.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

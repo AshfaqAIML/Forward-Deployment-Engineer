@@ -1,0 +1,38 @@
+{
+  "code": "P",
+  "title": "School P — Solution Design, Architecture and Technical Communication",
+  "description": "School P turns working engineers into solution designers. Learners move from implementing individual components to shaping whole integrated systems: they study what architecture is, how quality attributes drive design, and how to reason about trade-offs instead of defaulting to familiar tools. They learn reference architectures for AI solutions that combine frontend, API, database, LLM, RAG and enterprise integrations, and they practise recording decisions in architecture decision records. The school also develops the communication half of the role: writing READMEs, runbooks and solution briefs, building C4 diagrams, and presenting to clients through demos, proposals and technical storytelling. By the end of the school, learners can take a set of requirements and produce a defensible design plus the documents and presentations that make it real for both engineers and customers.",
+  "purpose": "The purpose of School P is to give learners the design and communication skills that separate a component implementer from a solution engineer. Every Forward Deployed Engineer engagement asks for a credible architecture, clear documentation and a persuasive client-facing presentation; this school builds those three capabilities deliberately. It consolidates the technical learning of Schools A to O into customer-ready design and communication practice.",
+  "skills": [
+    "Reasoning about quality attributes and non-functional requirements as design drivers",
+    "Making and documenting architecture trade-offs with architecture decision records",
+    "Designing integrated AI solutions across frontend, API, database, LLM and RAG layers",
+    "Drawing C4 diagrams at context, container, component and dynamic level",
+    "Writing READMEs, runbooks, API documentation and solution briefs",
+    "Running and participating in design reviews",
+    "Modelling the security and cost implications of AI solution designs",
+    "Applying build-versus-buy and technology selection frameworks",
+    "Planning and delivering live client demonstrations",
+    "Structuring technical proposals and handling client objections"
+  ],
+  "prerequisites": "Learners should have completed Schools A to O, in particular full-stack development (F3), API engineering (G1), LLM engineering (J2), retrieval-augmented generation (K2), cloud deployment (M2) and requirements engineering (O2).",
+  "outcomes": [
+    "Define the architecture of an integrated AI solution from a requirements document, covering every layer from frontend to integrations.",
+    "Translate stakeholder concerns into measurable quality attributes and prioritise them under trade-offs.",
+    "Write architecture decision records that capture context, options and consequences.",
+    "Produce C4 context, container and dynamic diagrams for a proposed system.",
+    "Run a design review and incorporate feedback into a revised design.",
+    "Write and maintain READMEs, runbooks and solution briefs that other engineers and clients can act on.",
+    "Plan and deliver a live client demo with honest presentation of results and limitations.",
+    "Compose a solution proposal and respond to client objections with evidence."
+  ],
+  "deliverables": [
+    "A solution design document for an integrated AI application with C4 diagrams",
+    "A set of architecture decision records covering the major trade-offs",
+    "An engineering documentation pack: README, runbook and API documentation",
+    "A two-page solution brief written for a non-technical sponsor",
+    "A scripted live client demo with a rehearsed fallback plan",
+    "A solution proposal with objection-handling notes delivered in a mock client presentation"
+  ],
+  "fde_relationship": "Forward Deployed Engineers sit in front of customers and are trusted to design, not just build, the solution. When a client describes a problem, the FDE is expected to sketch a credible architecture on a whiteboard, justify the trade-offs, and then hand over documentation the client's own engineers can maintain. This school trains exactly that loop: requirements in, design and decision records out, followed by documentation, demos and proposals that carry the design to a customer audience. Communication here is treated as an engineering skill with the same rigour as code."
+}

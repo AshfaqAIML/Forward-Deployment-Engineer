@@ -1,0 +1,791 @@
+{
+  "code": "O1",
+  "school": "O",
+  "title": "Customer Discovery and Stakeholder Engagement",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course trains engineers to run the front end of a customer engagement: framing discovery goals, conducting interviews that surface real needs rather than polite agreement, observing work in context, and synthesising findings into insights and opportunity areas. It then widens the lens to the client organisation, mapping stakeholders on power-interest grids, identifying champions and sceptics, and designing workshops that align mixed audiences. Learners practise expectation setting, difficult conversations, progress reporting and cross-cultural basics on realistic enterprise scenarios. The course is deliberately practical: every technique is rehearsed through mock interviews, live facilitation and written deliverables.",
+  "studies": [
+    "Discovery goals, hypotheses and learning questions for enterprise AI engagements",
+    "Interview scripting with open questions and the leading questions that bias answers",
+    "Observation, shadowing, structured note-taking and verbatim capture",
+    "Affinity mapping, insight statements and insight-to-opportunity mapping",
+    "Stakeholder identification, power-interest grids, champions and sceptics",
+    "Workshop design and facilitation, expectation management and cross-cultural basics"
+  ],
+  "why_fde": "Forward deployed engineers spend more hours talking to customers than almost any other engineering role, and their credibility rests on the quality of what they hear. Discovery interviews and stakeholder engagement determine whether the solution built matches the problem the customer actually has. This course turns interviewing and facilitation from soft skills into repeatable engineering practice.",
+  "prerequisites": "Learners should have completed A1 The Forward Deployed Engineer: Role, Industry and Delivery Model and A2 Professional Working Practices for Customer-Facing Engineers. Completion of Stages S1-S3 is assumed.",
+  "technologies": [
+    "Miro",
+    "FigJam",
+    "Confluence",
+    "Dovetail",
+    "Google Forms",
+    "Otter.ai and Microsoft Teams transcription"
+  ],
+  "outcomes": [
+    "Learners can frame discovery goals and learning questions before contacting any customer",
+    "Learners can write and pilot an interview script built on open, non-leading questions",
+    "Learners can run a discovery interview, take structured notes and capture verbatims",
+    "Learners can synthesise multiple interviews into themes, insight statements and an opportunity map",
+    "Learners can map stakeholders on a power-interest grid and plan differentiated engagement",
+    "Learners can design and facilitate a stakeholder workshop to agreed outputs",
+    "Learners can set expectations, handle difficult conversations and report progress clearly"
+  ],
+  "assignments": [
+    "Discovery Interview Sprint — plan, script and run two mock customer interviews for a logistics AI scenario, then submit the annotated notes",
+    "Insight Synthesis Wall — turn four supplied transcripts into an affinity map, three insight statements and one opportunity map",
+    "Stakeholder Engagement Pack — build a power-interest grid and engagement plan for a hospital IT scenario",
+    "Live Workshop Facilitation — design and facilitate a 45-minute alignment workshop, assessed on facilitation and outputs"
+  ],
+  "final_assessment": "Learners complete a timed discovery round: a 20-minute mock interview, a synthesis exercise producing insight and opportunity statements, and a facilitation run-through, all scored against published rubrics.",
+  "modules": [
+    {
+      "code": "O1-M01",
+      "title": "Customer Discovery: Goals, Interviews and Insight Synthesis",
+      "hours": 10,
+      "description": "This module covers the full arc of a discovery round: setting goals and learning questions, writing interview scripts that avoid bias, observing users in their own context, and synthesising raw notes into defensible insights. Learners rehearse each step on an enterprise scenario about shipment-delay prediction for a national parcel carrier. The module closes by converting insights into ranked opportunity areas ready for requirements work.",
+      "purpose": "To give learners a repeatable, checkable method for understanding customer problems before any solution is proposed.",
+      "concepts_skills": [
+        "Discovery goals and learning questions",
+        "Hypotheses about customer problems and their risks",
+        "Open versus leading questions",
+        "Interview script structure and pilot testing",
+        "Observation, shadowing and contextual inquiry",
+        "Structured note-taking and verbatim capture",
+        "Affinity mapping and theme building",
+        "Insight statements and opportunity mapping"
+      ],
+      "why_important": "Solutions built on unverified assumptions fail late and expensively; disciplined discovery surfaces the real problem while it is still cheap to fix.",
+      "prerequisites": "None within this course.",
+      "objectives": [
+        "Define discovery goals and learning questions for a given engagement",
+        "Write interview scripts using open, non-leading questions",
+        "Conduct and document a discovery interview without biasing answers",
+        "Synthesise notes from multiple interviews into themes",
+        "Write insight statements that separate observation from interpretation",
+        "Map insights to ranked opportunity areas"
+      ],
+      "activities": [
+        "Mock interview trios with interviewer, customer and observer roles rotating across rounds",
+        "Affinity mapping laboratory clustering a prepared set of 60 anonymised notes",
+        "Observation exercise shadowing a scripted workflow and capturing verbatims",
+        "Insight-to-opportunity workshop converting synthesis output into a ranked opportunity map"
+      ],
+      "competencies": [
+        "Plans and executes a discovery round end to end",
+        "Keeps personal opinion out of interview questions and notes",
+        "Produces synthesis artefacts a client recognises as true",
+        "Distinguishes what customers say from what they do"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Setting Discovery Goals and Writing Interview Scripts",
+          "hours": 5.0,
+          "description": "This chapter prepares learners for first customer contact. It covers converting a vague customer request into discovery goals and learning questions, choosing who to interview, and writing scripts built on open questions. Learners rehearse spotting and removing leading questions before piloting their scripts in mock interviews.",
+          "understanding": "Learners will understand that the quality of discovery is decided before the interview starts, in the goals that are set and the words chosen for the script.",
+          "why_important": "A biased script produces confident but wrong conclusions.",
+          "terms": [
+            "discovery goal",
+            "learning question",
+            "hypothesis",
+            "leading question",
+            "open-ended question",
+            "screener",
+            "verbatim"
+          ],
+          "examples": [
+            "Turning 'the client wants AI for logistics' into three learning questions about how operations managers currently predict shipment delays",
+            "Rewriting 'Don't you find the dashboard slow?' into 'Walk me through the last time you used the dashboard'",
+            "A one-page interview script for a warehouse operations manager at a parcel carrier",
+            "A screener form for recruiting interviewees across two distribution centres"
+          ],
+          "applications": [
+            "Scoping the discovery phase of a forward-deployed AI engagement before any code is written",
+            "Preparing a first-week interview plan when parachuted into an enterprise client",
+            "Recruiting the right interviewees across departments with conflicting agendas"
+          ],
+          "exercises": [
+            "Rewrite ten leading questions as open questions and defend the rewrites",
+            "Draft a full interview script for a stated enterprise scenario and pilot it on a peer",
+            "Peer review: identify bias in a partner's script and mark the three worst questions"
+          ],
+          "prereq_concepts": "Familiarity with the FDE delivery model and enterprise personas from School A.",
+          "outcomes": [
+            "Translate a vague customer request into goals, hypotheses and learning questions",
+            "Select interviewees using a screener and segmentation logic",
+            "Write a script whose questions are open, sequenced and bias-free",
+            "Pilot and revise a script based on observed interviewer behaviour"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Defining Discovery Goals, Hypotheses and Learning Questions",
+              "description": "Learners convert a fuzzy customer request into a structured discovery plan with explicit goals, testable hypotheses and learning questions. The lesson uses a parcel-carrier scenario in which the client wants AI but cannot yet say why.",
+              "concepts": [
+                "Discovery goals versus project goals",
+                "Hypotheses and the risk of untested assumptions"
+              ],
+              "topics": [
+                "What discovery is for and when it ends",
+                "Turning a vague request into goals",
+                "Writing learning questions",
+                "Ranking hypotheses by the cost of being wrong"
+              ],
+              "terms": [
+                "discovery goal",
+                "learning question",
+                "hypothesis"
+              ],
+              "example": "Rewrite the request 'build us an AI for logistics' into three learning questions about how operations managers currently predict shipment delays.",
+              "hands_on": "Learners draft a one-page discovery plan with two goals, three hypotheses and five learning questions for a fictional logistics client.",
+              "objective": "Learners will be able to convert a vague customer request into a structured discovery plan with learning questions.",
+              "outcome": "Each learner produces a reviewed one-page discovery plan for the parcel-carrier scenario.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Selecting Interviewees with Screeners and Segmentation",
+              "description": "Learners decide who to interview and how to recruit them, segmenting a client organisation by role, workflow and pain. The lesson covers writing screener questions that select people with first-hand experience rather than the most available volunteers.",
+              "concepts": [
+                "Interview segment selection",
+                "Screener design"
+              ],
+              "topics": [
+                "Segmenting the client by role, workflow and pain",
+                "How many interviews are enough",
+                "Screening for first-hand experience",
+                "Recruiting through the client sponsor"
+              ],
+              "terms": [
+                "segment",
+                "screener",
+                "recruitment"
+              ],
+              "example": "A screener form for finding warehouse shift leads with at least one year of exception-handling experience at the parcel carrier.",
+              "hands_on": "Learners write five screener questions and mark which segment each question filters for.",
+              "objective": "Learners will be able to build a recruitment plan and screener for a discovery round.",
+              "outcome": "A completed interviewee matrix covering three roles across two sites.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Writing Interview Scripts Built on Open Questions",
+              "description": "Learners write a complete interview script from opening consent to closing question, built on open questions about past behaviour rather than opinions. The lesson covers question sequencing, the funnel structure, and probe phrases that dig deeper without steering.",
+              "concepts": [
+                "Open question design",
+                "Funnel sequencing and probing"
+              ],
+              "topics": [
+                "Anatomy of an interview script",
+                "Past-behaviour questions versus hypotheticals",
+                "Probe phrases that dig without steering",
+                "Warm-up, core and wrap-up sections"
+              ],
+              "terms": [
+                "open-ended question",
+                "probe",
+                "funnel structure"
+              ],
+              "example": "The core section of a script asking a shift lead to walk through their last delayed-shipment escalation, hour by hour.",
+              "hands_on": "Learners draft the core section of a 30-minute interview script for the parcel-carrier scenario.",
+              "objective": "Learners will be able to write a sequenced interview script built on open, past-behaviour questions.",
+              "outcome": "A complete draft script with a warm-up, five core questions and probe phrases.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Spotting and Rewriting Leading Questions",
+              "description": "Learners practise catching the habits that bias answers: leading phrasing, solution-baiting, double-barrelled questions and the polite nod. Each biased question is rewritten into a neutral open form and then tested on a peer before class.",
+              "concepts": [
+                "Leading and loaded phrasing",
+                "Confirmation bias in interviews"
+              ],
+              "topics": [
+                "Leading, loaded and rhetorical questions",
+                "Solution-baiting with 'wouldn't it help if'",
+                "Double-barrelled and jargon questions",
+                "Why interviewers fill silence too early"
+              ],
+              "terms": [
+                "leading question",
+                "double-barrelled question",
+                "solution-baiting"
+              ],
+              "example": "Rewriting 'Don't you think the delays come from manual re-planning?' into 'Tell me about the last time a shipment was late — what happened?'",
+              "hands_on": "In pairs, learners read biased questions from a flawed script while partners answer in persona, exposing how the answers bend.",
+              "objective": "Learners will be able to identify and rewrite biased questions in any interview script.",
+              "outcome": "A rewritten script with every biased question annotated and corrected.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Rehearsing the Script: Mock Discovery Interviews",
+              "description": "Learners run timed mock interviews in rotating trios of interviewer, customer and observer. The observer scores against a rubric covering rapport, question discipline, probing and note capture, and the trio debriefs each round before scripts are revised.",
+              "concepts": [
+                "Interview mechanics and rapport",
+                "Rubric-based feedback"
+              ],
+              "topics": [
+                "Opening an interview: consent, recording, framing",
+                "Taking notes while listening",
+                "Handling talkative and quiet interviewees",
+                "Observer rubrics and debrief structure"
+              ],
+              "terms": [
+                "rapport",
+                "observer rubric",
+                "debrief"
+              ],
+              "example": "A recorded 15-minute mock interview with an instructor playing a sceptical warehouse manager who gives short answers.",
+              "hands_on": "Each learner interviews a peer for 15 minutes using their revised script while a third learner completes the observer rubric.",
+              "objective": "Learners will be able to conduct a complete discovery interview within a timebox using their script.",
+              "outcome": "Three completed rubric sheets and a revised, deployment-ready interview script per learner.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Observing Work in Context and Synthesising Insights",
+          "hours": 5.0,
+          "description": "This chapter moves from asking to watching and from collecting to concluding. Learners practise contextual observation and shadowing, take structured notes that separate facts from interpretation, and cluster evidence into themes. They finish by writing insight statements and mapping them to opportunity areas a client will recognise.",
+          "understanding": "Learners will understand that synthesis is a disciplined transformation of raw evidence into defensible claims, and that what people say, do and need often differ.",
+          "why_important": "Interviews produce raw material; only disciplined synthesis turns it into decisions a client will fund.",
+          "terms": [
+            "contextual inquiry",
+            "shadowing",
+            "affinity mapping",
+            "insight statement",
+            "opportunity map",
+            "verbatim"
+          ],
+          "examples": [
+            "Shadowing a claims handler for two hours and mapping where the process stalls",
+            "An affinity wall built from 80 sticky notes across six warehouse interviews",
+            "An insight statement separating the observation 're-planning is manual' from the interpretation 'planners distrust the system'"
+          ],
+          "applications": [
+            "Mapping the current-state workflow of an enterprise process before proposing an AI solution",
+            "Running a synthesis session after a multi-day client site visit",
+            "Presenting findings to a steering committee in the customer's own language"
+          ],
+          "exercises": [
+            "Turn a raw transcript into ten evidence notes marked fact or interpretation",
+            "Cluster a shared note set into themes and name each theme",
+            "Write three insight statements and defend them against instructor challenge"
+          ],
+          "prereq_concepts": "Interview scripting and mock-interview practice from Chapter 1.",
+          "outcomes": [
+            "Conduct a contextual observation session and capture workflow evidence",
+            "Separate observation from interpretation in every note",
+            "Cluster evidence into themes using affinity mapping",
+            "Write insight statements that explain why a pain exists",
+            "Map insights to opportunity areas and rank them"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Observing Work in Context: Shadowing and Contextual Inquiry",
+              "description": "Learners observe work as it happens rather than as it is described, using shadowing and contextual inquiry. The lesson covers what to watch for — hand-offs, queues, workarounds and tools — and how to stay unobtrusive in someone's workplace.",
+              "concepts": [
+                "Contextual inquiry",
+                "Workflow and artefact observation"
+              ],
+              "topics": [
+                "The say-do gap and why it matters",
+                "Shadowing etiquette and consent",
+                "Watching for hand-offs, queues and workarounds",
+                "Collecting artefacts, screenshots and counts"
+              ],
+              "terms": [
+                "contextual inquiry",
+                "say-do gap",
+                "workaround"
+              ],
+              "example": "Learners watch a recorded 20-minute shift handover at a distribution centre and log every manual step.",
+              "hands_on": "Learners run a 30-minute observation of a peer performing a scripted claims-handling workflow, logging interruptions and workarounds.",
+              "objective": "Learners will be able to plan and conduct a contextual observation of an enterprise workflow.",
+              "outcome": "A one-page observation log listing workflow steps, tools used and three candidate workarounds.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Taking Structured Notes and Capturing Verbatims",
+              "description": "Learners adopt a note-taking system that survives real-time pressure: verbatim quotes, timestamps, factual observations and interpretations marked separately. The lesson covers lightweight templates plus recording hygiene, including consent, transcription and where notes live afterwards.",
+              "concepts": [
+                "Structured note capture",
+                "Verbatim quoting"
+              ],
+              "topics": [
+                "Why paraphrase loses signal",
+                "Marking facts versus interpretations in-line",
+                "Tags for pains, workarounds and metrics",
+                "Recording, consent and transcription workflows"
+              ],
+              "terms": [
+                "verbatim",
+                "field note",
+                "transcription"
+              ],
+              "example": "A two-column note template used live during a claims-department interview, with quotes marked for follow-up.",
+              "hands_on": "Learners take structured notes while watching a recorded ten-minute interview segment, then compare note quality in pairs.",
+              "objective": "Learners will be able to capture interview notes that preserve verbatims and separate evidence from opinion.",
+              "outcome": "A completed note sheet with at least five verbatims and tagged observations.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Affinity Mapping: Clustering Notes into Themes",
+              "description": "Learners turn a pile of notes into a wall of clusters using affinity mapping with dot-voting to surface the strongest themes. The lesson covers how many interviews are enough to trust a theme and how to name themes without burying the evidence inside them.",
+              "concepts": [
+                "Affinity mapping",
+                "Theme saturation"
+              ],
+              "topics": [
+                "Bottom-up clustering rules",
+                "Saturation and knowing when to stop interviewing",
+                "Dot-voting and weighting themes",
+                "Naming themes so evidence stays visible"
+              ],
+              "terms": [
+                "affinity mapping",
+                "theme",
+                "saturation"
+              ],
+              "example": "Sixty anonymised notes from the parcel-carrier discovery clustered into eight themes, with manual re-planning emerging strongest.",
+              "hands_on": "In small groups, learners cluster a prepared set of 60 notes on a shared board and name the top five themes.",
+              "objective": "Learners will be able to cluster field notes into evidence-backed themes using affinity mapping.",
+              "outcome": "A photographed affinity wall with five named themes and cluster counts.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Writing Insight Statements That Explain the Why",
+              "description": "Learners convert themes into insight statements that pair an observation with a clearly marked explanation. The lesson drills the discipline of separating what was seen from why it happens, and stress-testing insights against sceptical client challenge.",
+              "concepts": [
+                "Insight statement structure",
+                "Observation versus interpretation"
+              ],
+              "topics": [
+                "The insight formula pairing evidence with explanation",
+                "Testing an insight against competing explanations",
+                "Grounding insights in verbatims",
+                "Presenting insights without solutioning"
+              ],
+              "terms": [
+                "insight statement",
+                "interpretation",
+                "evidence chain"
+              ],
+              "example": "The insight that shift leads re-plan manually because alerts arrive after the decision window, not because they distrust automation, defended with three verbatims.",
+              "hands_on": "Learners write and peer-challenge three insight statements drawn from their affinity wall themes.",
+              "objective": "Learners will be able to write insight statements that separate evidence from explanation.",
+              "outcome": "Three insight statements, each with supporting verbatims, that survive peer challenge.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Mapping Insights to Opportunity Areas",
+              "description": "Learners finish the synthesis arc by mapping validated insights onto opportunity areas and ranking them by value to the customer and feasibility of change. The output feeds directly into requirements elicitation in Course O2.",
+              "concepts": [
+                "Opportunity mapping",
+                "Value-feasibility ranking"
+              ],
+              "topics": [
+                "From insight to opportunity statement",
+                "Ranking opportunities by value and feasibility",
+                "Identifying quick wins",
+                "Handing opportunities to the requirements phase"
+              ],
+              "terms": [
+                "opportunity map",
+                "quick win",
+                "value-feasibility matrix"
+              ],
+              "example": "A value-feasibility chart placing delay-risk early warning as the leading opportunity from the parcel-carrier insight set.",
+              "hands_on": "Learners place their insight statements on a value-feasibility grid and present the top opportunity in 90 seconds.",
+              "objective": "Learners will be able to translate validated insights into ranked opportunity areas ready for scoping.",
+              "outcome": "A one-slide opportunity map with three ranked opportunities and the evidence behind each.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "O1-M02",
+      "title": "Stakeholder Mapping, Workshops and Expectation Management",
+      "hours": 10,
+      "description": "This module widens the lens from individual interviewees to the client organisation as a system. Learners identify stakeholders, plot them on power-interest grids, and plan differentiated engagement for champions, sceptics and blockers. They design and facilitate a stakeholder workshop, practise expectation-setting and difficult conversations, and learn the basics of honest progress communication and cross-cultural working.",
+      "purpose": "To equip learners to read and navigate client organisations so that good technical work is not sunk by unmanaged stakeholders.",
+      "concepts_skills": [
+        "Stakeholder identification and mapping",
+        "Power-interest grids and quadrant strategies",
+        "Champions, sceptics and blockers",
+        "Workshop design and facilitation",
+        "Expectation management and difficult conversations",
+        "Progress communication and stakeholder reporting",
+        "Cross-cultural communication basics"
+      ],
+      "why_important": "Enterprise AI projects live or die on stakeholder alignment; the engineer who can map and move an organisation delivers more than one who can only build.",
+      "prerequisites": "Learners should have completed module O1-M01.",
+      "objectives": [
+        "Identify and map stakeholders in an enterprise client organisation",
+        "Plan differentiated engagement for champions, sceptics and blockers",
+        "Design and facilitate a stakeholder workshop to agreed outputs",
+        "Set and manage expectations across an engagement",
+        "Handle difficult conversations about scope, delays and budget",
+        "Communicate progress in regular, honest stakeholder updates"
+      ],
+      "activities": [
+        "Power-interest grid exercise on a hospital AI-deployment scenario",
+        "Facilitation laboratory in which each learner runs one workshop activity for the cohort",
+        "Difficult-conversation role-plays with instructor-scripted complications",
+        "Writing a weekly stakeholder update from messy project facts"
+      ],
+      "competencies": [
+        "Reads a client organisation and plans engagement accordingly",
+        "Facilitates mixed groups to concrete outputs under time pressure",
+        "Manages expectations proactively rather than reactively",
+        "Communicates progress honestly in structured written updates"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Mapping Stakeholders and Planning Engagement",
+          "hours": 5.0,
+          "description": "This chapter teaches learners to see the customer as an organisation rather than a single sponsor. It covers identifying stakeholders across departments, plotting them on power-interest grids, and reading champions, sceptics and blockers. It closes with tailoring messages to each stakeholder type and producing an engagement plan.",
+          "understanding": "Learners will understand that every enterprise engagement is a web of interests, and that deliberate stakeholder analysis turns an unmanageable web into an engagement plan.",
+          "why_important": "Stakeholders who are ignored do not stay neutral; they resurface as blockers during sign-off.",
+          "terms": [
+            "stakeholder map",
+            "power-interest grid",
+            "champion",
+            "blocker",
+            "engagement plan",
+            "RACI"
+          ],
+          "examples": [
+            "A power-interest grid for a hospital deploying an AI triage assistant across three departments",
+            "An engagement plan that treats a sceptical head of nursing as a key informant rather than an enemy",
+            "A RACI matrix for a manufacturer's defect-detection pilot"
+          ],
+          "applications": [
+            "First-week stakeholder mapping when joining a forward-deployed engagement",
+            "Re-engaging a client after a failed earlier vendor project",
+            "Planning escalation paths before a difficult go-live"
+          ],
+          "exercises": [
+            "Draw a stakeholder map from a written hospital scenario and defend the placements",
+            "Write a tailored version of the same update for three different stakeholders",
+            "Role-play converting a sceptic interview into an information-gathering session"
+          ],
+          "prereq_concepts": "Interview technique and insight synthesis practices from Module O1-M01.",
+          "outcomes": [
+            "Identify stakeholders across departments and levels of influence",
+            "Plot stakeholders on a power-interest grid and choose engagement strategies",
+            "Distinguish champions, sceptics and blockers and plan for each",
+            "Tailor messages to each stakeholder persona",
+            "Produce a stakeholder engagement plan with cadence and escalation paths"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Identifying Stakeholders Across the Client Organisation",
+              "description": "Learners systematically find everyone with a stake in the engagement: budget holders, daily users, IT gatekeepers, compliance and the people who will maintain the solution. The hospital scenario shows that the obvious sponsor is not always the most powerful stakeholder.",
+              "concepts": [
+                "Stakeholder identification",
+                "Formal and informal influence"
+              ],
+              "topics": [
+                "Stakeholder categories: sponsor, payer, gatekeeper, maintainer, user",
+                "Finding hidden stakeholders in maintenance, compliance and procurement",
+                "Mapping relationships and reporting lines",
+                "Keeping the stakeholder list current"
+              ],
+              "terms": [
+                "sponsor",
+                "gatekeeper",
+                "reporting line"
+              ],
+              "example": "Mapping the stakeholders of an AI triage-assistant pilot: emergency medicine lead, nursing staff, IT security, compliance officer and hospital operations director.",
+              "hands_on": "From a two-page hospital scenario brief, learners list stakeholders by category and mark who must say yes and who can say no.",
+              "objective": "Learners will be able to build a complete stakeholder inventory for an enterprise engagement from a written scenario.",
+              "outcome": "A stakeholder inventory covering at least ten named roles with reasons for inclusion.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Plotting Stakeholders on a Power-Interest Grid",
+              "description": "Learners position each stakeholder on a power-interest grid and derive a strategy per quadrant: manage closely, keep satisfied, keep informed or monitor. The lesson covers justifying placements with evidence and revisiting the grid as the engagement shifts.",
+              "concepts": [
+                "Power-interest analysis",
+                "Quadrant-based engagement strategies"
+              ],
+              "topics": [
+                "The four quadrants and their strategies",
+                "Evidence for placement: budget, veto and day-to-day use",
+                "Handling disagreements about placement",
+                "Re-gridding after reorganisations and phase changes"
+              ],
+              "terms": [
+                "power-interest grid",
+                "keep satisfied",
+                "monitoring"
+              ],
+              "example": "Placing a hospital compliance officer at high power and low interest, then planning a quarterly brief that keeps it that way.",
+              "hands_on": "Learners place their hospital stakeholder inventory on a power-interest grid and write one engagement tactic per stakeholder.",
+              "objective": "Learners will be able to plot stakeholders on a power-interest grid and choose an engagement strategy for each.",
+              "outcome": "A completed power-interest grid with a one-line strategy for every stakeholder.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Engaging Champions and Converting Sceptics",
+              "description": "Learners work with the two stakeholder types that decide a project's fate: the champion who sells it internally and the sceptic who quietly resists. The lesson covers what champions need to be effective and how sceptics become sources of intelligence rather than obstacles.",
+              "concepts": [
+                "Champion enablement",
+                "Sceptic engagement"
+              ],
+              "topics": [
+                "What champions need: material, access and wins to show",
+                "Types of scepticism: bad experience, fear of replacement, workload",
+                "Involving sceptics in discovery",
+                "When a blocker stays a blocker and escalation is correct"
+              ],
+              "terms": [
+                "champion",
+                "sceptic",
+                "escalation"
+              ],
+              "example": "A sceptical nursing supervisor whose unit was burned by a previous vendor is recruited as an advisor in the triage-assistant discovery round.",
+              "hands_on": "In role-play pairs, learners run a ten-minute conversation with a scripted sceptic, aiming to surface one concern and agree one action.",
+              "objective": "Learners will be able to plan differentiated engagement for champions and sceptics.",
+              "outcome": "A one-page champion-and-sceptic plan for the hospital scenario, including the first ask of each.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Tailoring Messages to Each Stakeholder Persona",
+              "description": "Learners adapt the same project update for a finance director, a ward supervisor and a security engineer, choosing the right altitude, vocabulary and evidence for each. The lesson covers persona-based communication planning and the failure modes of one-size-fits-all reporting.",
+              "concepts": [
+                "Persona-based communication",
+                "Message framing by audience"
+              ],
+              "topics": [
+                "Choosing altitude: strategic, operational, technical",
+                "Evidence each persona trusts: money, time, data",
+                "Avoiding jargon and overselling",
+                "Choosing the channel: one-to-one, email, steering committee"
+              ],
+              "terms": [
+                "persona",
+                "message altitude",
+                "steering committee"
+              ],
+              "example": "Rewriting a single pilot-status update as a cost-and-risk email for the finance director and a shift-impact briefing for ward supervisors.",
+              "hands_on": "Learners write two 120-word versions of the same update for two personas drawn from the hospital grid.",
+              "objective": "Learners will be able to tailor one project message for three different stakeholder personas.",
+              "outcome": "Three persona-targeted versions of an update, peer-checked against a relevance rubric.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Producing the Stakeholder Engagement Plan",
+              "description": "Learners consolidate the chapter into a stakeholder engagement plan: who is engaged how, at what cadence, by whom, and with what escalation paths. The plan becomes a living document reviewed at every phase gate of the engagement.",
+              "concepts": [
+                "Engagement planning",
+                "Communication cadence design"
+              ],
+              "topics": [
+                "Engagement plan components: stakeholder, goal, tactic, cadence, owner",
+                "Escalation paths and decision rights",
+                "RACI basics for engagement tasks",
+                "Reviewing the plan at each phase gate"
+              ],
+              "terms": [
+                "engagement plan",
+                "cadence",
+                "RACI"
+              ],
+              "example": "A one-page engagement plan for the hospital pilot with weekly supervisor briefings, monthly compliance check-ins and a named escalation path.",
+              "hands_on": "Learners produce the engagement plan as a table and walk through it as they would with their project manager.",
+              "objective": "Learners will be able to produce a stakeholder engagement plan with tactics, cadence and escalation paths.",
+              "outcome": "A completed engagement plan covering all stakeholders from the hospital inventory.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Facilitating Workshops and Managing Expectations",
+          "hours": 5.0,
+          "description": "This chapter turns learners into facilitators. They design a stakeholder workshop from objectives to outputs, practise keeping mixed groups productive, and learn to run the expectation-setting conversations that prevent later conflict. The chapter closes with difficult-conversation practice and the basics of cross-cultural communication.",
+          "understanding": "Learners will understand that workshops and expectation-setting are engineered activities with designed outcomes, and that most delivery conflicts trace back to expectations left implicit.",
+          "why_important": "A facilitated workshop can align ten stakeholders in two hours; an unfacilitated one can entrench disagreement for months.",
+          "terms": [
+            "workshop design",
+            "facilitation",
+            "expectation management",
+            "parking lot",
+            "steering committee",
+            "progress update"
+          ],
+          "examples": [
+            "A two-hour alignment workshop for a bank's document-processing pilot, from agenda to decision log",
+            "A kick-off expectation-setting conversation that surfaces the client's real deadline pressure",
+            "A difficult-conversation role-play where the client asks for an extra feature without budget"
+          ],
+          "applications": [
+            "Running a discovery playback session to validate findings with the customer",
+            "Facilitating a prioritisation workshop that feeds the requirements work of Course O2",
+            "Delivering honest status updates when a pilot slips"
+          ],
+          "exercises": [
+            "Design a workshop agenda for a stated objective and defend the activity choices",
+            "Facilitate a 15-minute group activity scored against a facilitation rubric",
+            "Role-play declining a scope addition while preserving the relationship",
+            "Write a weekly progress update from messy project facts"
+          ],
+          "prereq_concepts": "Stakeholder mapping and message-tailoring practice from Chapter 3.",
+          "outcomes": [
+            "Design a workshop with objectives, agenda, roles and defined outputs",
+            "Facilitate group activities and handle dominant or silent participants",
+            "Set explicit expectations at engagement start",
+            "Navigate difficult conversations about scope, delay and budget",
+            "Communicate progress in honest, structured updates"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Designing a Workshop: Objectives, Agenda and Outputs",
+              "description": "Learners design a stakeholder workshop backwards from its outputs: decisions, artefacts and alignment. The lesson covers agenda design, activity selection, timeboxing, materials and the roles of facilitator, scribe and timekeeper.",
+              "concepts": [
+                "Output-first workshop design",
+                "Agenda construction"
+              ],
+              "topics": [
+                "Defining workshop objectives and success criteria",
+                "Choosing activities: affinity, dot-vote, journey mapping",
+                "Timeboxing and energy management",
+                "Facilitator, scribe and timekeeper roles; the parking lot"
+              ],
+              "terms": [
+                "workshop objective",
+                "timebox",
+                "parking lot"
+              ],
+              "example": "A 90-minute discovery-playback agenda for a bank document-processing pilot, with affinity validation and dot-voting to rank opportunities.",
+              "hands_on": "Learners produce a complete workshop pack with objective, agenda, materials, roles and output templates for a stated scenario.",
+              "objective": "Learners will be able to design a stakeholder workshop with clear objectives, agenda and outputs.",
+              "outcome": "A workshop design pack ready to run, reviewed against a design checklist.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Facilitating Live: Group Dynamics and Keeping on Track",
+              "description": "Learners practise live facilitation: opening, framing activities, handling the dominant talker and the silent expert, and closing with owned actions. The lesson includes reading group energy and the phrases that refocus a drifting room.",
+              "concepts": [
+                "Facilitation technique",
+                "Group dynamics management"
+              ],
+              "topics": [
+                "Opening a workshop: purpose, agenda, ground rules",
+                "Handling dominant, silent and derailing participants",
+                "Capturing decisions and actions visibly",
+                "Reading energy and adapting mid-session"
+              ],
+              "terms": [
+                "facilitation",
+                "ground rules",
+                "decision log"
+              ],
+              "example": "An instructor demonstration refocusing a workshop where a stakeholder hijacks the agenda to relitigate an old vendor dispute, using the parking lot.",
+              "hands_on": "Each learner facilitates one 10-minute activity for a small group while peers score against a facilitation rubric.",
+              "objective": "Learners will be able to facilitate a workshop activity and keep the group on track to its output.",
+              "outcome": "A scored facilitation round with rubric feedback from at least three peers.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Setting Expectations in the Kick-Off Conversation",
+              "description": "Learners run the conversations that set an engagement's tone: scope, cadence, roles, definition of done and what happens when things change. The lesson covers making implicit client expectations explicit and documenting them in an engagement charter.",
+              "concepts": [
+                "Expectation management",
+                "Engagement charters"
+              ],
+              "topics": [
+                "What clients silently expect and never say",
+                "The kick-off agenda: scope, roles, cadence, escalation",
+                "Documenting expectations in a working agreement",
+                "Resetting expectations when reality changes"
+              ],
+              "terms": [
+                "engagement charter",
+                "definition of done",
+                "working agreement"
+              ],
+              "example": "A kick-off conversation with a retail client who assumes the pilot includes integration work, surfaced and resolved before the team mobilises.",
+              "hands_on": "In pairs, learners run a scripted ten-minute kick-off and produce the resulting engagement charter.",
+              "objective": "Learners will be able to run an expectation-setting conversation and capture it in an engagement charter.",
+              "outcome": "A completed one-page engagement charter covering scope, cadence, roles and escalation.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Navigating Difficult Conversations: Scope, Delays and Budget",
+              "description": "Learners practise the conversations engineers defer: saying no to extra scope, announcing a delay and defending an estimate. The lesson covers preparation, framing bad news with options, and keeping the relationship intact afterwards.",
+              "concepts": [
+                "Difficult conversation structure",
+                "Negotiating under pressure"
+              ],
+              "topics": [
+                "Preparing: facts, interests, worst case",
+                "Delivering bad news with options rather than apologies",
+                "Saying no to scope while offering alternatives",
+                "Using the steering committee instead of hiding behind it"
+              ],
+              "terms": [
+                "difficult conversation",
+                "scope pushback",
+                "options framing"
+              ],
+              "example": "Telling a manufacturing client the defect-detection pilot will slip two weeks, presenting two options and their trade-offs.",
+              "hands_on": "Learners role-play a scripted difficult conversation with an instructor playing a frustrated sponsor, then debrief as observers.",
+              "objective": "Learners will be able to prepare and hold a difficult conversation about scope, delay or budget.",
+              "outcome": "A difficult-conversation plan that survives the role-play and ends with agreed next steps.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Communicating Progress and Working Across Cultures",
+              "description": "Learners write weekly updates that report status honestly, including problems early, and learn cross-cultural basics for global clients: directness, hierarchy, silence and time. The lesson keeps the focus on practical habits for distributed stakeholder teams.",
+              "concepts": [
+                "Structured progress reporting",
+                "Cross-cultural communication basics"
+              ],
+              "topics": [
+                "The weekly update: status, risks, decisions needed, next steps",
+                "Escalating early and the cost of hiding problems",
+                "Cultural dimensions: directness, hierarchy, silence and time",
+                "Adapting updates for global and remote stakeholders"
+              ],
+              "terms": [
+                "status update",
+                "escalation",
+                "cross-cultural communication"
+              ],
+              "example": "Rewriting a vague all-on-track update into one that states a risk, its impact, the mitigation and the decision needed.",
+              "hands_on": "Learners write a 150-word weekly update from a messy fact sheet and adapt it for a direct-communication and an indirect-communication client.",
+              "objective": "Learners will be able to write honest progress updates and adapt them for cross-cultural audiences.",
+              "outcome": "Two versions of a weekly update, one per communication style, reviewed in pairs.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

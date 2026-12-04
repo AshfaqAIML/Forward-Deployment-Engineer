@@ -1,0 +1,703 @@
+{
+  "code": "E2",
+  "school": "E",
+  "title": "PostgreSQL Engineering and Applied Data Modelling",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course upgrades SQL fundamentals to production PostgreSQL engineering. Learners install and operate a PostgreSQL server with psql and pgAdmin, study the rich PostgreSQL type system including JSONB and arrays, and get a first taste of full-text search. They then engineer schemas professionally, practising normalisation audits, constraint choices and migration discipline, before closing with query performance analysis and safe Python connectivity using psycopg and SQLAlchemy.",
+  "studies": [
+    "PostgreSQL server installation, psql and pgAdmin workflows",
+    "Backup and restore with pg_dump and pg_restore",
+    "PostgreSQL types including JSONB, arrays and enums",
+    "Full-text search introduction",
+    "Normalisation audits and schema engineering discipline",
+    "EXPLAIN plan reading and index tuning",
+    "psycopg and SQLAlchemy access from Python",
+    "JSONB patterns for application data"
+  ],
+  "why_fde": "PostgreSQL is the default database behind modern AI products and customer pilots alike. FDEs must install it, model on it, tune it and connect Python services to it without waiting for a database administrator.",
+  "prerequisites": "Learners should have completed E1 and the Stage 1 Python course C1; E2 assumes confident SQL querying.",
+  "technologies": [
+    "PostgreSQL",
+    "psql",
+    "pgAdmin",
+    "pg_dump and pg_restore",
+    "EXPLAIN ANALYZE",
+    "psycopg",
+    "SQLAlchemy"
+  ],
+  "outcomes": [
+    "Learners can install, operate and back up a PostgreSQL server",
+    "Learners can choose PostgreSQL types, including JSONB, for business columns",
+    "Learners can engineer and migrate a schema with disciplined versioned changes",
+    "Learners can read EXPLAIN plans and tune indexes for slow queries",
+    "Learners can connect Python applications to PostgreSQL with parameterised queries",
+    "Learners can model and query JSONB data for flexible application needs"
+  ],
+  "assignments": [
+    "PostgreSQL Operator Runbook — a documented setup, roles, backup and restore procedure for a small database",
+    "Legacy Schema Audit — a normalisation audit of a messy order schema with a migration plan",
+    "Performance Rescue — diagnose and fix a deliberately slow invoice report using EXPLAIN and indexes",
+    "Python Data Access Layer — a parameterised psycopg and SQLAlchemy module over the order schema"
+  ],
+  "final_assessment": "A practical assessment in which learners restore a supplied database dump, audit its schema, tune two slow queries and demonstrate safe Python access, documenting each step in a short engineering report.",
+  "modules": [
+    {
+      "code": "E2-M01",
+      "title": "PostgreSQL Setup, Tooling and SQL Dialect Features",
+      "hours": 8,
+      "description": "This module turns SQL knowledge into PostgreSQL capability. Learners install a real server, work fluently in psql and pgAdmin, manage roles and connections, and practise backup and restore with pg_dump. A second chapter explores the PostgreSQL type system in depth, including JSONB and arrays for flexible business data, and closes with an introduction to full-text search over product catalogues.",
+      "purpose": "To make learners self-sufficient operators of a PostgreSQL server, able to set up, inspect, secure and back up a database without help.",
+      "concepts_skills": [
+        "Server installation and connection configuration",
+        "psql meta-commands and scripting workflows",
+        "Roles, databases and cluster layout",
+        "pg_dump, pg_restore and psql data import",
+        "PostgreSQL scalar and structured types",
+        "JSONB columns and operators",
+        "Full-text search basics"
+      ],
+      "why_important": "FDE deployments usually include a PostgreSQL instance the engineer personally provisions, so operator skills are not optional extras.",
+      "prerequisites": "Learners must have completed E1.",
+      "objectives": [
+        "Install PostgreSQL and connect with psql",
+        "Navigate databases and objects with psql meta-commands",
+        "Create roles and grant appropriate privileges",
+        "Back up and restore a database with pg_dump and pg_restore",
+        "Choose PostgreSQL types including JSONB for business columns",
+        "Run basic full-text search queries"
+      ],
+      "activities": [
+        "Installing and configuring a local PostgreSQL server",
+        "A psql navigation and scripting lab",
+        "A backup, drop and restore drill",
+        "Building a product catalogue with JSONB attributes and full-text search"
+      ],
+      "competencies": [
+        "Can operate a PostgreSQL server for a small team",
+        "Can back up and restore data reliably",
+        "Can select appropriate PostgreSQL types for messy data"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Installing and Operating PostgreSQL: Server, psql and pgAdmin",
+          "hours": 4.0,
+          "description": "Learners install a PostgreSQL server, understand the cluster-database-role hierarchy, and become fluent in psql. The chapter covers meta-commands, roles and privileges, a tour of pgAdmin for visual work, and reliable backup and restore with pg_dump and pg_restore. By the end each learner runs a personal server they fully control.",
+          "understanding": "Learners understand how a PostgreSQL server is organised and how to operate it confidently from both the command line and a GUI.",
+          "why_important": "Server operation skills separate an engineer who can query a database from one who can deliver one.",
+          "terms": ["cluster", "role", "database", "meta-command", "pg_dump", "restore"],
+          "examples": [
+            "Creating the training database and a learner role with limited privileges",
+            "Backing up the order database and restoring it under a new name",
+            "Listing tables and inspecting a table definition in psql"
+          ],
+          "applications": [
+            "Standing up a pilot database on a customer laptop",
+            "Taking a safety copy before a data migration",
+            "Giving a teammate read-only access to a reporting database"
+          ],
+          "exercises": [
+            "Install, connect and create a working database from a checklist",
+            "A roles and privileges exercise on the training server",
+            "A full backup, drop and restore drill timed and documented"
+          ],
+          "prereq_concepts": "SQL querying fundamentals from E1 and basic command-line comfort.",
+          "outcomes": [
+            "Install and connect to a PostgreSQL server",
+            "Navigate objects with psql meta-commands",
+            "Create roles with appropriate grants",
+            "Back up and restore a database reliably"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Installing the PostgreSQL Server and Connecting with psql",
+              "description": "Learners install PostgreSQL, start the service and connect through psql as the postgres administrator. The lesson explains the cluster, database and role hierarchy and establishes the habit of confirming which database and user they are connected to before doing any work.",
+              "concepts": ["Server installation", "Cluster and database hierarchy", "Connection management"],
+              "topics": [
+                "Installing PostgreSQL on the workstation",
+                "Starting, stopping and checking the service",
+                "Connecting with psql and reading the prompt",
+                "The cluster, database, schema and role hierarchy"
+              ],
+              "terms": ["cluster", "psql", "superuser"],
+              "example": "Demo of a fresh install, connecting to the default database, and creating a dedicated orders_training database.",
+              "hands_on": "Learners install PostgreSQL, connect with psql and create their own training database from a checklist.",
+              "objective": "Learners will be able to install PostgreSQL, connect with psql and create databases.",
+              "outcome": "Every learner demonstrates a working local server and a created training database.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Everyday psql Commands: Roles, Databases and Object Navigation",
+              "description": "Learners build psql fluency: listing and switching databases, inspecting tables, schemas and table definitions, and timing queries. They create roles for different job functions and grant the least privilege each role needs, practising a security habit customer environments expect.",
+              "concepts": ["psql meta-commands", "Roles and privileges", "Object inspection"],
+              "topics": [
+                "Meta-commands for listing databases, tables and schemas",
+                "Describing table definitions and constraints",
+                "Creating roles and granting least privilege",
+                "Running SQL files from the psql prompt"
+              ],
+              "terms": ["meta-command", "role", "least privilege"],
+              "example": "Demo of creating an analyst role with SELECT only on the orders schema, then proving it cannot drop a table.",
+              "hands_on": "Learners complete a psql navigation worksheet and set up two roles with correct privileges.",
+              "objective": "Learners will be able to navigate objects in psql and manage roles with least privilege.",
+              "outcome": "Learners complete the worksheet and show the analyst role being correctly refused a write.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "pgAdmin in Practice: Browsing Schemas and Writing Queries Visually",
+              "description": "Learners tour pgAdmin as the visual companion to psql: registering servers, browsing schema trees, editing queries with syntax help and graphing EXPLAIN output. The lesson positions GUI and command-line work as complements, with clear guidance on when each is faster.",
+              "concepts": ["pgAdmin workflows", "Visual query editing", "Server registration"],
+              "topics": [
+                "Registering and connecting to a server",
+                "Browsing databases, schemas and table definitions",
+                "The query tool and its execution history",
+                "When to prefer psql over a GUI"
+              ],
+              "terms": ["query tool", "server registration", "execution history"],
+              "example": "Demo of rebuilding a favourite report query in pgAdmin and saving it as a named snippet for reuse.",
+              "hands_on": "Learners register their server in pgAdmin, browse the order schema and save two named queries.",
+              "objective": "Learners will be able to use pgAdmin to browse schemas, run queries and save reusable snippets.",
+              "outcome": "Learners show two saved snippets and a screenshot of a browsed schema tree.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Backup and Restore Basics: pg_dump and pg_restore",
+              "description": "Learners protect their work with pg_dump, restoring it into a fresh database and verifying the contents match. The lesson covers plain and custom dump formats, dumping a single table, and psql's client-side import for CSV data, closing with a timed backup-verify-restore drill they document.",
+              "concepts": ["Logical backups", "Custom dump formats", "Restore and verification"],
+              "topics": [
+                "pg_dump plain versus custom format",
+                "Restoring with pg_restore into a new database",
+                "Single-table dumps and CSV import",
+                "A verified backup routine"
+              ],
+              "terms": ["pg_dump", "pg_restore", "custom format"],
+              "example": "Demo of dumping the order database, dropping it and restoring it fully with row counts verified before and after.",
+              "hands_on": "Learners dump, drop and restore their training database, recording row counts as proof.",
+              "objective": "Learners will be able to back up and restore a PostgreSQL database and verify the result.",
+              "outcome": "Learners submit a documented restore drill with matching before-and-after row counts.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "PostgreSQL Types and Features: JSONB, Arrays and Full-Text Search",
+          "hours": 4.0,
+          "description": "PostgreSQL offers far more than the portable SQL types met in E1. Learners study numeric precision, text types, timestamps with time zones and enums, then store flexible data in JSONB columns and multi-value fields in arrays. The chapter closes with full-text search over a product catalogue, giving a first taste of document-style querying inside a relational database.",
+          "understanding": "Learners understand when a structured column is right and when JSONB flexibility is worth its trade-offs.",
+          "why_important": "AI applications store semi-structured payloads by default, and JSONB is the production answer inside PostgreSQL.",
+          "terms": ["JSONB", "array column", "enum type", "tsvector", "timestamp with time zone", "NUMERIC precision"],
+          "examples": [
+            "Product attributes stored as JSONB with nested values",
+            "Order tags stored as a text array",
+            "A keyword search over product descriptions with ranking"
+          ],
+          "applications": [
+            "Storing varying vendor payload formats in one column",
+            "Tagging orders without a tag table for lightweight needs",
+            "Adding search to a small catalogue demo"
+          ],
+          "exercises": [
+            "A type-selection quiz on a messy legacy column list",
+            "Build a JSONB product catalogue and query it",
+            "Add and rank a full-text search over descriptions"
+          ],
+          "prereq_concepts": "SQL fundamentals from E1 and server operation from Chapter 1.",
+          "outcomes": [
+            "Choose correct PostgreSQL types for business columns",
+            "Store and query JSONB data with containment and path operators",
+            "Use array columns for multi-value data",
+            "Run ranked full-text searches over text"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "PostgreSQL Types in Depth: Numeric, Text, Timestamp and Enum",
+              "description": "Learners audit a legacy table whose amounts, dates and status values are stored as text, then rebuild it with NUMERIC, TIMESTAMPTZ, VARCHAR and ENUM types. The lesson explains precision pitfalls with floating-point money and why explicit types make data trustworthy and queries fast.",
+              "concepts": ["Numeric precision", "Timestamp handling", "Enums and text types"],
+              "topics": [
+                "INTEGER, BIGINT and NUMERIC for money",
+                "TEXT versus VARCHAR in PostgreSQL",
+                "TIMESTAMPTZ and time zone discipline",
+                "ENUM types for status columns"
+              ],
+              "terms": ["NUMERIC", "TIMESTAMPTZ", "ENUM type"],
+              "example": "Demo of an invoice total stored as text silently losing cents, then rebuilt as NUMERIC with a CHECK constraint.",
+              "hands_on": "Learners rebuild a five-column legacy table with correct types and document each change they made.",
+              "objective": "Learners will be able to select and apply appropriate PostgreSQL types for business columns.",
+              "outcome": "Learners deliver a rebuilt table with a written type-decision note for each column.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "JSONB Columns: Storing Flexible Attributes on Orders",
+              "description": "Learners add a JSONB attributes column to orders so each sales channel can store its own metadata. They insert nested payloads, query with containment and path operators, and index JSONB for speed. The lesson closes with clear guidance on when JSONB beats a normalised table and when it does not.",
+              "concepts": ["JSONB storage", "Containment and path operators", "JSONB indexing"],
+              "topics": [
+                "JSON versus JSONB storage trade-offs",
+                "Inserting nested attribute payloads",
+                "Containment and path extraction operators",
+                "GIN indexes for JSONB queries"
+              ],
+              "terms": ["containment operator", "GIN index", "JSON path"],
+              "example": "Demo of storing channel-specific order attributes, then querying all phone orders carrying a discount attribute in one statement.",
+              "hands_on": "Learners build a JSONB order-attributes column, load three channel payloads and write four queries against them.",
+              "objective": "Learners will be able to store, query and index JSONB columns for flexible business data.",
+              "outcome": "Learners show four working JSONB queries, at least one using a GIN index.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Full-Text Search Introduction: Searching Product Descriptions",
+              "description": "Learners add keyword search to a product catalogue using tsvector columns, matching stemmed words and ranking results by relevance. The lesson builds a search query over product names and descriptions, combines search terms, and shows where simple stemming stops being enough.",
+              "concepts": ["tsvector and tsquery", "Relevance ranking", "Lexemes"],
+              "topics": [
+                "to_tsvector and to_tsquery basics",
+                "Matching and ranking with ts_rank",
+                "Combined keyword searches",
+                "Limits of stemming and next steps"
+              ],
+              "terms": ["tsvector", "tsquery", "relevance ranking"],
+              "example": "Demo of searching a five-hundred-product catalogue for stainless steel bottle and getting ranked, stemmed matches.",
+              "hands_on": "Learners implement catalogue search with ranked output and test five queries including one misspelling.",
+              "objective": "Learners will be able to build a basic ranked full-text search over a text column.",
+              "outcome": "Learners demonstrate a ranked search query returning sensible results for five test phrases.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E2-M02",
+      "title": "Data Modelling, Normalisation and Schema Engineering",
+      "hours": 8,
+      "description": "This module treats schemas as engineered artefacts with a lifecycle. Learners convert ERDs into well-typed tables with deliberate key and constraint choices, audit and normalise a realistically messy legacy schema, and practise disciplined migrations using versioned, reviewable change scripts. The second chapter tackles messy real-world domains: junction tables, hierarchies, history and audit trails, and principled denormalisation.",
+      "purpose": "To move learners from designing first schemas to evolving production schemas safely under real-world messiness.",
+      "concepts_skills": [
+        "ERD-to-DDL translation",
+        "Key and constraint selection",
+        "Normalisation auditing",
+        "Versioned migrations",
+        "Junction tables and many-to-many patterns",
+        "Hierarchical and historical modelling",
+        "Denormalisation trade-offs"
+      ],
+      "why_important": "Customer schemas are always legacy schemas, and the FDE's value lies in improving them without breaking them.",
+      "prerequisites": "Learners must have completed E1 and E2-M01.",
+      "objectives": [
+        "Translate an ERD into typed, constrained tables",
+        "Audit a legacy schema against third normal form",
+        "Write and sequence reviewable migration scripts",
+        "Model many-to-many, hierarchical and historical data",
+        "Justify a denormalisation decision with costs and benefits"
+      ],
+      "activities": [
+        "An ERD-to-schema build from a supplied diagram",
+        "A legacy schema audit workshop with a findings report",
+        "A migration sequencing exercise on an evolving schema",
+        "A messy domain modelling clinic"
+      ],
+      "competencies": [
+        "Can produce an auditable, versioned schema from a diagram",
+        "Can refactor a legacy schema without data loss",
+        "Can model advanced relationship shapes correctly"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "From ERD to Engineered Schema: Keys, Constraints and Migrations",
+          "hours": 4.0,
+          "description": "Learners convert a supplied ERD into production-grade DDL, making and documenting every key and constraint choice. They then audit a legacy order schema, listing violations and redundancies, and finish by writing a versioned migration sequence that alters a populated schema without losing data. The chapter installs the discipline that schema changes are reviewed code.",
+          "understanding": "Learners understand that an engineered schema is a series of deliberate, documented and reversible decisions.",
+          "why_important": "Undisciplined schema change is the fastest way to break a working customer system.",
+          "terms": ["surrogate key", "constraint choice", "normalisation audit", "migration", "rollback plan", "schema versioning"],
+          "examples": [
+            "Building DDL from a five-entity retail ERD",
+            "Auditing a legacy orders table with repeated customer details",
+            "A three-step migration adding loyalty tiers without downtime"
+          ],
+          "applications": [
+            "Onboarding a new data source into an existing warehouse",
+            "Extending a product schema for a new feature",
+            "Reviewing a vendor's proposed schema changes"
+          ],
+          "exercises": [
+            "Write full DDL from an ERD with a decision log",
+            "Produce a normalisation audit report on a legacy schema",
+            "Write and rehearse a three-step migration with rollback"
+          ],
+          "prereq_concepts": "Relational modelling from E1-M01 and PostgreSQL types from E2-M01.",
+          "outcomes": [
+            "Translate an ERD into typed, constrained DDL",
+            "Audit a schema against third normal form",
+            "Write ordered, reviewable migration scripts",
+            "Plan and rehearse a rollback"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Turning an ERD into Tables: Types, Keys and Constraint Choices",
+              "description": "Learners convert a five-entity retail ERD into complete DDL, choosing types, keys and constraints and recording each decision in a log. The lesson contrasts plausible choices with defensible ones, showing how a decision log turns opinion into reviewable engineering.",
+              "concepts": ["ERD to DDL translation", "Key selection", "Decision logging"],
+              "topics": [
+                "Walking each ERD relationship into DDL",
+                "Choosing primary key style per table",
+                "Selecting constraints for business rules",
+                "Writing a decision log entry"
+              ],
+              "terms": ["decision log", "key selection", "DDL translation"],
+              "example": "Demo of converting the retail ERD to DDL while narrating three genuine judgement calls and their trade-offs.",
+              "hands_on": "Learners write the DDL for a supplied ERD and a decision log entry for every key and constraint.",
+              "objective": "Learners will be able to translate an ERD into typed, constrained tables with documented decisions.",
+              "outcome": "Learners submit DDL plus a decision log covering at least ten documented choices.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Normalisation Practice: Auditing a Legacy Order Schema",
+              "description": "Learners receive a realistically bad legacy schema: repeated customer details, status values in free text and totals stored alongside their parts. They audit it against third normal form, grade each violation by risk, and produce a findings report with a prioritised refactor plan a stakeholder could approve.",
+              "concepts": ["Normalisation audit", "Risk grading", "Refactor planning"],
+              "topics": [
+                "Walking a schema against the normal forms",
+                "Spotting computed and duplicated columns",
+                "Grading violations by business risk",
+                "Writing an actionable findings report"
+              ],
+              "terms": ["audit findings", "computed column", "redundant column"],
+              "example": "Demo of finding a stored invoice total that disagrees with its line items, and tracing the update path that caused it.",
+              "hands_on": "Learners audit a supplied legacy schema and produce a one-page findings report with a refactor order.",
+              "objective": "Learners will be able to audit a legacy schema against third normal form and produce a prioritised findings report.",
+              "outcome": "Learners deliver a findings report grading at least eight concrete violations.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Schema Changes Without Downtime: ALTER and Migration Discipline",
+              "description": "Learners evolve a populated schema safely: adding nullable columns, backfilling in batches, adding constraints after validation and keeping the application running throughout. They write a versioned migration sequence with a rollback plan, then rehearse it against seeded data to prove the rollback works.",
+              "concepts": ["Safe ALTER patterns", "Backfilling in batches", "Versioned migrations with rollbacks"],
+              "topics": [
+                "The add-then-backfill-then-constrain pattern",
+                "Batched backfills on large tables",
+                "Migration files, ordering and review",
+                "Writing and testing a rollback"
+              ],
+              "terms": ["backfill", "migration file", "rollback plan"],
+              "example": "Demo of adding a loyalty_tier column, backfilling fifty thousand customers in batches and only then adding a CHECK.",
+              "hands_on": "Learners write a three-step migration for a supplied change request and rehearse its rollback successfully.",
+              "objective": "Learners will be able to design a zero-downtime migration with a tested rollback.",
+              "outcome": "Learners demonstrate the migration and its rollback on seeded data with row counts intact.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Modelling Messy Real-World Domains",
+          "hours": 4.0,
+          "description": "Real domains do not arrive as clean entity lists. Learners model many-to-many relationships with junction tables, product options and order lines, then hierarchies such as category trees and org charts, and history requirements such as price changes and audit trails. The chapter closes with principled denormalisation: when to store computed or duplicated data deliberately, and how to keep it honest.",
+          "understanding": "Learners understand the standard patterns for relationships that do not fit one-to-many and the trade-offs of storing derived data.",
+          "why_important": "The awkward relationships are exactly the ones that appear in customer ERPs and integration work.",
+          "terms": ["junction table", "self-referencing key", "audit trail", "price history", "denormalisation", "materialised view"],
+          "examples": [
+            "An order lines junction with product options",
+            "A category tree with a parent identifier column",
+            "A price history table supporting past-invoice accuracy"
+          ],
+          "applications": [
+            "Modelling a product catalogue with variants",
+            "Keeping historical pricing accurate for audits",
+            "Speeding up a dashboard with a materialised view"
+          ],
+          "exercises": [
+            "Model a products-options-orders domain from a brief",
+            "Build and query a category hierarchy",
+            "Write a denormalisation recommendation with costs"
+          ],
+          "prereq_concepts": "Key modelling and migration discipline from Chapter 3.",
+          "outcomes": [
+            "Design junction tables for many-to-many domains",
+            "Model hierarchies and historical data",
+            "Implement audit trails on key tables",
+            "Recommend denormalisation with stated trade-offs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Junction Tables and Order Lines: Many-to-Many in Practice",
+              "description": "Learners model orders containing many products with quantities and per-line prices, building order lines as a junction with payload columns. They extend the pattern to product options such as size and colour, and test that no order line can reference a non-existent product or order.",
+              "concepts": ["Junction tables with payload", "Composite keys on junctions", "Variant modelling"],
+              "topics": [
+                "Order lines as junction tables",
+                "Carrying quantity and price on junction rows",
+                "Composite versus surrogate keys on junctions",
+                "Modelling product options and variants"
+              ],
+              "terms": ["junction table", "payload column", "composite key"],
+              "example": "Demo of inserting a three-product order through order lines and querying the reconstructed order with line totals.",
+              "hands_on": "Learners build orders, order lines and products tables plus a variant pattern, then reconstruct two complete orders.",
+              "objective": "Learners will be able to design junction tables with payload columns for many-to-many business relationships.",
+              "outcome": "Learners reconstruct complete orders through their junction tables with correct line totals.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Hierarchies and History: Category Trees and Audit Trails",
+              "description": "Learners model parent-child hierarchies with self-referencing foreign keys, querying a category tree upward and downward. They then add history: price history for audit-accurate invoices and a change-log table capturing who changed an order, when and what changed, with a trigger preview.",
+              "concepts": ["Self-referencing tables", "Historical tables", "Change capture"],
+              "topics": [
+                "Parent identifier columns and tree queries",
+                "Recursive query preview with WITH RECURSIVE",
+                "Price history for dated accuracy",
+                "Audit-log tables and change triggers"
+              ],
+              "terms": ["self-referencing key", "price history", "audit trail"],
+              "example": "Demo of reconstructing what an invoice charged at the time of sale using a price history table.",
+              "hands_on": "Learners build a category tree and an audit log, then answer two historical questions from them.",
+              "objective": "Learners will be able to model hierarchies and historical data that answers past-state questions.",
+              "outcome": "Learners produce a dated invoice reconstruction from their history tables.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Denormalisation Judgements: Trading Redundancy for Query Speed",
+              "description": "Learners study cases where deliberate redundancy is right: a stored order total for dashboards, a count column for profile pages, a materialised view for nightly reports. For each they state what breaks, what keeps the copy honest, and when they would reverse the decision, practising the justification more than the syntax.",
+              "concepts": ["Denormalisation patterns", "Keeping derived data honest", "Materialised views"],
+              "topics": [
+                "Stored aggregates and their update triggers",
+                "Counter columns and their race risks",
+                "Materialised views for heavy reports",
+                "Reversibility as a design criterion"
+              ],
+              "terms": ["denormalisation", "materialised view", "stored aggregate"],
+              "example": "Demo of a dashboard query dropping from seconds to milliseconds with a materialised monthly revenue view refreshed nightly.",
+              "hands_on": "Learners evaluate three denormalisation proposals and write accept, reject or modify recommendations with reasons.",
+              "objective": "Learners will be able to evaluate a denormalisation proposal and state its risks and safeguards.",
+              "outcome": "Learners submit three written recommendations that name the failure mode and the safeguard for each.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "E2-M03",
+      "title": "Performance, Python Connectivity and JSONB Patterns",
+      "hours": 9,
+      "description": "The final module makes learners fast and connected. They read EXPLAIN and EXPLAIN ANALYZE output, understand sequential scans, index scans and join strategies, and tune indexes for realistic slow queries before diagnosing a deliberately slow invoice report end to end. They then connect Python to PostgreSQL with psycopg and SQLAlchemy, write safe parameterised queries, and close with JSONB patterns for flexible application data such as AI event payloads.",
+      "purpose": "To ensure learners can diagnose slow queries themselves and build Python services on PostgreSQL that are safe and performant.",
+      "concepts_skills": [
+        "EXPLAIN plan reading",
+        "Sequential versus index scans",
+        "Join strategy basics",
+        "Index selection and tuning",
+        "psycopg connections and cursors",
+        "Parameterised queries and injection safety",
+        "SQLAlchemy Core and sessions",
+        "JSONB query patterns"
+      ],
+      "why_important": "Slow queries and injection vulnerabilities are the two most common findings in customer code reviews of FDE prototypes.",
+      "prerequisites": "Learners must have completed E2-M01, E2-M02 and C1.",
+      "objectives": [
+        "Read and interpret EXPLAIN output",
+        "Choose and create indexes that fix specific slow queries",
+        "Diagnose a slow report systematically",
+        "Connect to PostgreSQL from Python with psycopg",
+        "Write parameterised queries that resist injection",
+        "Query JSONB payloads from application code"
+      ],
+      "activities": [
+        "A plan-reading lab on prepared slow queries",
+        "An index tuning workshop with timing evidence",
+        "A full diagnosis of a deliberately slow invoice report",
+        "Building and testing a Python data access layer"
+      ],
+      "competencies": [
+        "Can diagnose and fix routine performance problems",
+        "Can write safe database code in Python",
+        "Can design JSONB storage for semi-structured payloads"
+      ],
+      "chapters": [
+        {
+          "n": 5,
+          "title": "Query Performance: Reading EXPLAIN Plans and Tuning Indexes",
+          "hours": 4.5,
+          "description": "Learners open the bonnet of the database engine. They read EXPLAIN and EXPLAIN ANALYZE trees, learning what nodes, costs and row estimates mean, then match indexes to slow query shapes and measure the improvement. The chapter closes with an end-to-end diagnosis of a slow invoice report, from complaint to fix to documented evidence.",
+          "understanding": "Learners understand how the engine executes a query and how to change a plan deliberately with indexes.",
+          "why_important": "Being able to read a query plan turns a mystery slowness into a routine engineering task.",
+          "terms": ["EXPLAIN", "sequential scan", "index scan", "cost estimate", "row estimate", "ANALYZE"],
+          "examples": [
+            "A sequential scan turned into an index scan with one statement",
+            "A join whose strategy changes with an index on the join column",
+            "A slow invoice report fixed and documented"
+          ],
+          "applications": [
+            "Investigating a slow customer dashboard before a demo",
+            "Reviewing a teammate's migration for plan changes",
+            "Producing before-and-after evidence for a tuning change"
+          ],
+          "exercises": [
+            "Annotate five supplied EXPLAIN plans",
+            "Fix three slow queries with targeted indexes",
+            "A timed before-and-after tuning report"
+          ],
+          "prereq_concepts": "Index intuition from E1-M04 and PostgreSQL operation from E2-M01.",
+          "outcomes": [
+            "Read a plan tree and name its main nodes",
+            "Predict which index a query can use",
+            "Create indexes that measurably fix slow queries",
+            "Document a tuning change with evidence"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading an EXPLAIN Plan: Sequential Scans, Costs and Row Estimates",
+              "description": "Learners run EXPLAIN and EXPLAIN ANALYZE on familiar queries and learn to read the resulting tree: scan nodes, cost units, row estimates and actual times. They practise spotting the classic warning signs, such as a sequential scan on a large table and row estimates far from reality.",
+              "concepts": ["Plan trees", "Cost and row estimates", "EXPLAIN versus EXPLAIN ANALYZE"],
+              "topics": [
+                "Reading plan nodes and indentation",
+                "Startup and total cost estimates",
+                "Estimated versus actual rows",
+                "Spotting the expensive node quickly"
+              ],
+              "terms": ["plan node", "cost estimate", "row estimate"],
+              "example": "Demo of reading a plan for a two-table join and identifying the sequential scan on one million rows as the cost driver.",
+              "hands_on": "Learners annotate five supplied plans, naming each node and marking the most expensive line.",
+              "objective": "Learners will be able to read an EXPLAIN plan and identify the most expensive operations.",
+              "outcome": "Learners submit five annotated plans with the cost driver identified in each.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Index Tuning Basics: Indexes for Filters and Join Columns",
+              "description": "Learners connect query shapes to index choices: equality filters, range filters, multi-column filters and join columns. They create candidate indexes, verify with EXPLAIN that the plan changed, and time the improvement, while noting indexes that were proposed but never used.",
+              "concepts": ["Index selection by query shape", "Multi-column indexes", "Verifying plan changes"],
+              "topics": [
+                "Single-column indexes for equality filters",
+                "Multi-column index column ordering",
+                "Indexing join keys and foreign keys",
+                "Verifying an index is actually used"
+              ],
+              "terms": ["multi-column index", "join key index", "unused index"],
+              "example": "Demo of indexing the customer identifier join column and watching a nested loop join drop from seconds to milliseconds.",
+              "hands_on": "Learners fix three slow queries by adding targeted indexes, verifying plan changes and recording timings.",
+              "objective": "Learners will be able to select, create and verify indexes for specific slow query shapes.",
+              "outcome": "Learners show three fixed queries with before-and-after plans and timings.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Diagnosing a Slow Invoice Report End to End",
+              "description": "Learners receive a deliberately slow invoice report with no hints, and work it like a support ticket: reproduce, read the plan, form a hypothesis, change something, measure and document. The instructor acts as the ticketing customer, and the deliverable is a short engineering note a reviewer could act on.",
+              "concepts": ["Systematic diagnosis", "Hypothesis testing", "Evidence documentation"],
+              "topics": [
+                "Reproducing a performance complaint",
+                "Forming and testing one hypothesis at a time",
+                "Measuring improvement honestly",
+                "Writing the fix note for a reviewer"
+              ],
+              "terms": ["hypothesis", "baseline timing", "fix note"],
+              "example": "Demo of the instructor's own diagnosis of a variant of the report, narrating each hypothesis and measurement.",
+              "hands_on": "Learners diagnose the slow report, implement the fix and write the evidence-backed note.",
+              "objective": "Learners will be able to diagnose a slow query systematically and document the fix with measurements.",
+              "outcome": "Learners close their ticket with a report showing baseline, fix and improved timings.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Connecting Python to PostgreSQL: psycopg, SQLAlchemy and JSONB",
+          "hours": 4.5,
+          "description": "Learners connect Python to PostgreSQL properly. Starting with psycopg they open connections, run queries, fetch results and always parameterise, seeing a live injection attack fail against a parameterised query. They then meet SQLAlchemy Core and sessions for application-grade access, and close by storing and querying JSONB payloads of the kind AI applications generate.",
+          "understanding": "Learners understand how application code should talk to a database: safely, explicitly and with connections managed correctly.",
+          "why_important": "Every AI product the FDE ships has Python on one side and a database on the other, and the seam between them must be safe.",
+          "terms": ["connection string", "cursor", "parameterised query", "SQL injection", "connection pool", "session"],
+          "examples": [
+            "A parameterised order lookup function",
+            "An injection attack that fails against parameterisation",
+            "A JSONB event payload inserted and queried from Python"
+          ],
+          "applications": [
+            "Building a back-office data service",
+            "Loading model outputs into a results table",
+            "Reading customer data for a machine-learning pipeline"
+          ],
+          "exercises": [
+            "Write a parameterised query module and attack it",
+            "Refactor raw SQL to SQLAlchemy Core",
+            "Store and query JSONB event payloads from Python"
+          ],
+          "prereq_concepts": "Python fundamentals from C1 and query tuning from Chapter 5.",
+          "outcomes": [
+            "Connect to PostgreSQL from Python with psycopg",
+            "Write parameterised queries resistant to injection",
+            "Use SQLAlchemy Core expressions and sessions",
+            "Insert and query JSONB data from application code"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "psycopg Basics: Connections, Cursors and Parameterised Queries",
+              "description": "Learners open their first database connections from Python, execute queries, fetch results row by row and into dictionaries, and manage transactions from code. The lesson's centrepiece is parameterisation: string interpolation is demonstrated failing badly, then the same query is rewritten safely with placeholders.",
+              "concepts": ["Connection lifecycle", "Cursor execution and fetching", "Parameterised queries"],
+              "topics": [
+                "Opening and closing connections safely",
+                "Executing and fetching rows in batches",
+                "Placeholders versus string formatting",
+                "Committing and rolling back from Python"
+              ],
+              "terms": ["cursor", "placeholder", "connection lifecycle"],
+              "example": "Demo of a customer-search function broken by a name containing a quote character, then fixed with a parameterised query.",
+              "hands_on": "Learners write a small query module with five parameterised functions, including one that previously failed on quotes.",
+              "objective": "Learners will be able to connect to PostgreSQL from Python and run safe parameterised queries.",
+              "outcome": "Learners deliver a module of five parameterised functions that pass an injection test suite.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "SQLAlchemy Core and Sessions: Pythonic Access to Order Data",
+              "description": "Learners graduate from hand-written SQL strings to SQLAlchemy Core: engine creation, table metadata, expression building and connection pooling. They run the same business queries built as Python expressions, then meet the session pattern with a short ORM preview, learning where each layer is the right choice.",
+              "concepts": ["Engines and connection pools", "SQL expression language", "Session pattern"],
+              "topics": [
+                "Creating an engine and connection pool",
+                "Table metadata and reflection",
+                "Building expressions in Python",
+                "Sessions and a first mapped class"
+              ],
+              "terms": ["engine", "connection pool", "session"],
+              "example": "Demo of rebuilding the monthly revenue query as a SQLAlchemy expression and comparing it with the SQL version.",
+              "hands_on": "Learners rewrite three psycopg queries as SQLAlchemy Core expressions and reflect an existing schema.",
+              "objective": "Learners will be able to access PostgreSQL through SQLAlchemy Core expressions and sessions.",
+              "outcome": "Learners show three equivalent SQLAlchemy queries and a reflected schema object.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "JSONB Patterns for Application Data: Querying Flexible Event Payloads",
+              "description": "Learners design a JSONB events table of the kind AI applications produce: varying event types, nested payloads and optional metadata. They insert events from Python, query by event type and payload contents, extract fields for reporting, and index the JSONB column for speed, closing with a discussion of schema-on-write versus schema-on-read.",
+              "concepts": ["Event payload storage", "JSONB querying from Python", "Schema-on-read"],
+              "topics": [
+                "Designing an events table with JSONB",
+                "Inserting typed payloads from Python",
+                "Containment and extraction queries",
+                "GIN indexing for event queries"
+              ],
+              "terms": ["event payload", "containment operator", "GIN index"],
+              "example": "Demo of storing assistant conversation events with varying payloads and querying all events where a confidence field exceeds a threshold.",
+              "hands_on": "Learners build an events table, load generated payloads from Python and answer four reporting questions.",
+              "objective": "Learners will be able to store and query flexible JSONB application data from Python.",
+              "outcome": "Learners demonstrate four answered reporting queries over their JSONB event store.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

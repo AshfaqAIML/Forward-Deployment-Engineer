@@ -1,0 +1,790 @@
+{
+  "code": "O2",
+  "school": "O",
+  "title": "Requirements Engineering and Solution Scoping",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course turns validated customer insight into buildable, signed-off scope. Learners practise elicitation techniques for different situations, write functional and non-functional requirements, and express them as user stories with testable acceptance criteria. They prioritise with moSCoW, negotiate baselines with stakeholders, fight scope creep and maintain traceability in a lean software requirements specification. The course closes with feasibility assessment, prototyping, effort estimation, risk registers, KPI definition, solution scoping and formal sign-off.",
+  "studies": [
+    "Elicitation techniques: interviews, observation, document analysis and workshops",
+    "Functional and non-functional requirements for enterprise AI systems",
+    "User stories, acceptance criteria and Given-When-Then",
+    "moSCoW prioritisation, value-effort analysis and backlog negotiation",
+    "Scope creep, change control and requirements traceability in a lean SRS",
+    "Technical, data and resource feasibility, prototyping, estimation, risk and sign-off"
+  ],
+  "why_fde": "Forward deployed engineers stand between customers who describe problems and delivery teams who need precision; requirements engineering converts the former into the latter. Solution scoping makes commitments survivable by attaching estimates, risks and exit criteria to every promise. An FDE who can write a tight, traceable scope is the engineer whose projects land.",
+  "prerequisites": "Learners should have completed O1 Customer Discovery and Stakeholder Engagement, which supplies the discovery and stakeholder practices this course builds on.",
+  "technologies": [
+    "Jira",
+    "Confluence",
+    "Miro",
+    "Balsamiq",
+    "GitHub Issues",
+    "Google Sheets",
+    "Markdown",
+    "Microsoft Word"
+  ],
+  "outcomes": [
+    "Learners can select and apply elicitation techniques suited to the situation",
+    "Learners can write functional and non-functional requirements that are clear and testable",
+    "Learners can express requirements as user stories with Given-When-Then acceptance criteria",
+    "Learners can prioritise a backlog with moSCoW and value-effort reasoning",
+    "Learners can identify scope creep and manage it through change control",
+    "Learners can assess technical, data and resource feasibility for an AI solution",
+    "Learners can scope a PoC, pilot or production deployment with estimates, risks and KPIs",
+    "Learners can secure stakeholder sign-off and manage change requests afterwards"
+  ],
+  "assignments": [
+    "Requirements Sprint — elicit and document a lean SRS for a claims-processing AI scenario",
+    "Prioritisation Review — run a mock backlog review with moSCoW and produce a negotiated Must-have set",
+    "Feasibility and Risk Report — assess technical, data and resource feasibility with a scored risk register",
+    "Solution Scope and Sign-Off — produce a scoped solution brief with estimates, KPIs and a signed decision record"
+  ],
+  "final_assessment": "Learners sit a scenario-based assessment: given discovery findings and stakeholder constraints, they produce a lean SRS excerpt, a moSCoW-prioritised backlog, a feasibility verdict and a sign-off recommendation within a time limit.",
+  "modules": [
+    {
+      "code": "O2-M01",
+      "title": "Requirements Elicitation, Documentation and Prioritisation",
+      "hours": 10,
+      "description": "This module covers the disciplined capture of what the customer needs. Learners choose elicitation techniques to fit context and constraint, separate functional from non-functional requirements, and express them as user stories with testable acceptance criteria. They prioritise the backlog with moSCoW and value-effort analysis, negotiate a baseline with stakeholders, control scope creep through change control, and maintain traceability in a lean software requirements specification.",
+      "purpose": "To make learner-written requirements so precise, prioritised and traceable that a delivery team can commit to them without further translation.",
+      "concepts_skills": [
+        "Elicitation techniques and when to use each",
+        "Functional and non-functional requirements",
+        "User story writing and the INVEST check",
+        "Acceptance criteria in Given-When-Then form",
+        "moSCoW prioritisation and value-effort analysis",
+        "Scope creep and change control",
+        "Traceability and the lean SRS"
+      ],
+      "why_important": "Ambiguous requirements are the most expensive defect class in enterprise software because they are discovered late and paid for in rework.",
+      "prerequisites": "Learners should have completed course O1, which supplies the discovery interviewing and synthesis practices elicitation builds on.",
+      "objectives": [
+        "Choose elicitation techniques appropriate to context and constraint",
+        "Write functional and non-functional requirements that pass clarity tests",
+        "Express requirements as user stories with acceptance criteria",
+        "Prioritise requirements using moSCoW and value-effort analysis",
+        "Detect and manage scope creep through change control",
+        "Maintain traceability from stakeholder need to test case in a lean SRS"
+      ],
+      "activities": [
+        "Elicitation clinic extracting requirements from a messy recorded stakeholder monologue",
+        "Story-writing laboratory with INVEST peer review",
+        "Mock backlog review negotiating moSCoW categories under time pressure",
+        "Building a traceability matrix for a claims-processing scenario"
+      ],
+      "competencies": [
+        "Writes requirements a stranger could test without asking questions",
+        "Prioritises on stated value and effort evidence rather than volume",
+        "Recognises scope creep early and routes it through change control",
+        "Maintains a living, traceable requirements document"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Eliciting Requirements and Writing the Lean SRS",
+          "hours": 5.0,
+          "description": "Learners gather requirements systematically using interviews, observation, document analysis and workshops, matching each technique to the situation and its constraints. They classify requirements as functional or non-functional, write them so a stranger could test them, and assemble them into a lean software requirements specification that stays maintainable.",
+          "understanding": "Learners will understand that requirements quality is decided by clarity, testability and traceability, and that a lean SRS beats a heavyweight one nobody reads.",
+          "why_important": "The SRS is the contract between customer intent and engineering execution; its clarity determines rework.",
+          "terms": [
+            "elicitation",
+            "functional requirement",
+            "non-functional requirement",
+            "SRS",
+            "traceability",
+            "INVEST"
+          ],
+          "examples": [
+            "Extracting twelve candidate requirements from a 20-minute operations-manager monologue",
+            "Mining a claims-handling manual for non-functional requirements on turnaround time",
+            "A lean SRS for an invoice-processing pilot at a logistics firm"
+          ],
+          "applications": [
+            "Kick-starting requirements for an enterprise AI engagement after discovery",
+            "Auditing an existing requirements document for ambiguity and gaps",
+            "Writing requirements for regulated environments where traceability is mandatory"
+          ],
+          "exercises": [
+            "Rewrite vague requirements until they pass the clarity and testability checks",
+            "Elicit requirements from a recorded stakeholder session and classify them",
+            "Assemble a lean SRS section for the claims-processing scenario"
+          ],
+          "prereq_concepts": "Discovery interviewing and synthesis skills from course O1.",
+          "outcomes": [
+            "Select elicitation techniques suited to context and access constraints",
+            "Distinguish functional from non-functional requirements",
+            "Write requirements that are clear, atomic and testable",
+            "Structure a lean SRS with end-to-end traceability"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Choosing Elicitation Techniques for Each Situation",
+              "description": "Learners select among interviews, observation, document analysis, surveys and workshops based on access, time and the kind of knowledge needed. The lesson covers the trade-offs of each technique and how to combine them across an engagement.",
+              "concepts": [
+                "Elicitation technique selection",
+                "Explicit versus tacit knowledge"
+              ],
+              "topics": [
+                "The technique palette: interview, observation, document analysis, survey, workshop",
+                "Tacit knowledge that only observation surfaces",
+                "Eliciting from many users with limited access",
+                "Planning a mixed-technique elicitation round"
+              ],
+              "terms": [
+                "elicitation",
+                "document analysis",
+                "tacit knowledge"
+              ],
+              "example": "Choosing document analysis of claims-turnaround reports plus two observation sessions when interviews are limited to thirty minutes each.",
+              "hands_on": "Given a constraints card with three sites, two weeks and one expert, learners design a mixed-technique elicitation plan.",
+              "objective": "Learners will be able to match elicitation techniques to context, constraints and knowledge type.",
+              "outcome": "A justified elicitation plan mixing at least three techniques for the claims scenario.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Separating Functional from Non-Functional Requirements",
+              "description": "Learners classify what the system must do against how well it must do it, covering the non-functional categories AI systems most often miss: latency, accuracy, availability, security and explainability. Each requirement is drilled until it carries a measurable threshold.",
+              "concepts": [
+                "Requirement classification",
+                "Quality attributes as measurable requirements"
+              ],
+              "topics": [
+                "Functional and non-functional definitions with enterprise examples",
+                "NFR categories: performance, accuracy, availability, security, usability",
+                "Making NFRs measurable with thresholds and conditions",
+                "AI-specific NFRs: accuracy targets, drift, human-in-the-loop"
+              ],
+              "terms": [
+                "functional requirement",
+                "non-functional requirement",
+                "quality attribute"
+              ],
+              "example": "For a claims triage model: the functional requirement to assign a priority score versus the NFR to score within two seconds at the 95th percentile.",
+              "hands_on": "Learners classify 20 mixed requirement cards, then rewrite two vague NFRs with measurable thresholds.",
+              "objective": "Learners will be able to distinguish, write and quantify functional and non-functional requirements.",
+              "outcome": "A classified requirement set with every NFR carrying a measurable threshold.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Writing User Stories That Pass the INVEST Check",
+              "description": "Learners express requirements as user stories for real enterprise personas — handler, supervisor, auditor — and check each story with INVEST. The lesson covers slicing large stories and knowing where the story format stops working.",
+              "concepts": [
+                "User story format and personas",
+                "INVEST criteria"
+              ],
+              "topics": [
+                "Story syntax: as a persona, I want, so that",
+                "Writing from the enterprise persona's real goal",
+                "Slicing epics into sprint-sized stories",
+                "Where stories fail: constraints, compliance, interfaces"
+              ],
+              "terms": [
+                "user story",
+                "epic",
+                "INVEST"
+              ],
+              "example": "Converting an AI-triage-for-claims epic into eight stories, including one where a claims handler wants high-risk claims flagged first.",
+              "hands_on": "Learners decompose one epic from the claims scenario into six stories and peer-review them against INVEST.",
+              "objective": "Learners will be able to write and slice user stories that pass the INVEST check.",
+              "outcome": "A story set with INVEST review notes and at least one epic correctly sliced.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Writing Testable Acceptance Criteria with Given-When-Then",
+              "description": "Learners attach acceptance criteria to every story using Given-When-Then and rule-based formats, making each criterion executable by a tester who never met the author. Edge cases and negative cases are covered explicitly before any hand-off to testing.",
+              "concepts": [
+                "Acceptance criteria design",
+                "Given-When-Then structure"
+              ],
+              "topics": [
+                "Given-When-Then with enterprise examples",
+                "Rule-based criteria for complex business rules",
+                "Covering negative and edge cases",
+                "Linking criteria to test cases"
+              ],
+              "terms": [
+                "acceptance criteria",
+                "Given-When-Then",
+                "edge case"
+              ],
+              "example": "Criteria for the flagging story: given a claim above the risk threshold, when the handler opens the queue, then the claim appears in the urgent list within five seconds.",
+              "hands_on": "Learners write Given-When-Then criteria, including one negative case, for each story from the previous lesson.",
+              "objective": "Learners will be able to write acceptance criteria precise enough to test without author contact.",
+              "outcome": "A criteria set for six stories that a peer tester can execute unaided.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Structuring the Lean SRS with Traceability",
+              "description": "Learners assemble stories, non-functional requirements and decisions into a lean software requirements specification kept to the pages a team will actually read. The lesson covers document structure, requirement identifiers and a traceability matrix linking needs to stories to tests.",
+              "concepts": [
+                "Lean SRS structure",
+                "Traceability management"
+              ],
+              "topics": [
+                "Sections of a lean SRS and what to cut",
+                "Requirement identifiers and versioning",
+                "Building a needs-stories-tests traceability matrix",
+                "Keeping the SRS alive after baseline"
+              ],
+              "terms": [
+                "lean SRS",
+                "requirement ID",
+                "traceability matrix"
+              ],
+              "example": "A six-page lean SRS for an invoice-processing pilot, with a matrix linking each story to the stakeholder need it serves.",
+              "hands_on": "Learners build a traceability matrix in a spreadsheet linking the scenario's needs, stories and acceptance criteria.",
+              "objective": "Learners will be able to structure a lean SRS and maintain needs-to-tests traceability.",
+              "outcome": "A lean SRS excerpt with a traceability matrix covering at least eight stories.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Prioritising with MoSCoW and Controlling Scope Creep",
+          "hours": 5.0,
+          "description": "Learners prioritise requirements under real-world pressure: too many wants and too little time. The chapter covers moSCoW categorisation, value-effort analysis, and the stakeholder negotiation a first backlog review involves. It closes with recognising scope creep, running change control and keeping the baseline honest.",
+          "understanding": "Learners will understand that prioritisation is a negotiation about value and constraint rather than a paperwork exercise, and that an unprotected baseline always grows.",
+          "why_important": "Unprioritised scope is the leading cause of missed enterprise deadlines; change control is its only defence.",
+          "terms": [
+            "MoSCoW",
+            "value-effort matrix",
+            "backlog",
+            "scope creep",
+            "baseline",
+            "change control"
+          ],
+          "examples": [
+            "A moSCoW session on 40 backlog items for the claims pilot, cutting to a Must-have set of 12",
+            "A value-effort chart exposing nice-to-have dashboards crowding out core triage",
+            "A change request that arrives mid-sprint and is deferred without damaging the relationship"
+          ],
+          "applications": [
+            "Running the first backlog review with a client sponsor",
+            "Rescuing an engagement whose scope has quietly doubled since kick-off",
+            "Justifying a cut list to a steering committee"
+          ],
+          "exercises": [
+            "MoSCoW-sort a 40-item backlog and defend the Must-have set",
+            "Mock backlog review negotiating priorities with role-play stakeholders",
+            "Diagnose a written project history and mark where scope crept in"
+          ],
+          "prereq_concepts": "User stories, acceptance criteria and the lean SRS from Chapter 1.",
+          "outcomes": [
+            "Categorise requirements with moSCoW and defend the result",
+            "Weigh business value against effort with explicit reasoning",
+            "Negotiate a prioritised baseline with stakeholders",
+            "Detect scope creep and route changes through change control"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Prioritising the Backlog with MoSCoW",
+              "description": "Learners sort a backlog into Must, Should, Could and Won't, learning the discipline of a timeboxed Must-have set. The lesson covers the strict definitions of each category and the arguments that resolve boundary disputes.",
+              "concepts": [
+                "MoSCoW categorisation",
+                "Must-have discipline"
+              ],
+              "topics": [
+                "The four categories and their strict definitions",
+                "What makes a Must-have: no delivery without it",
+                "Won't-haves as documented decisions",
+                "The common failure of everything being a Must"
+              ],
+              "terms": [
+                "MoSCoW",
+                "Must-have",
+                "Won't-have"
+              ],
+              "example": "Sorting the 40-item claims backlog so the Must-have set fits the pilot's eight-week window, demoting dashboards to Should.",
+              "hands_on": "Learners moSCoW-sort a 40-card backlog in pairs and present the resulting Must-have set with justifications.",
+              "objective": "Learners will be able to categorise a backlog with moSCoW and defend a timeboxed Must-have set.",
+              "outcome": "A sorted backlog with a Must-have set that fits the stated timebox.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Weighing Business Value Against Effort",
+              "description": "Learners score requirements for business value and effort, plot them on a value-effort matrix, and use the quadrants to challenge moSCoW placements. The lesson covers quick wins, big bets and the thankless tasks that still must be done.",
+              "concepts": [
+                "Value-effort analysis",
+                "Relative scoring"
+              ],
+              "topics": [
+                "Scoring value: money, time, risk, compliance",
+                "Scoring effort: complexity, dependencies, unknowns",
+                "The four quadrants: quick wins, big bets, fill-ins, money pits",
+                "Using the matrix to challenge stakeholder claims"
+              ],
+              "terms": [
+                "value-effort matrix",
+                "quick win",
+                "dependency"
+              ],
+              "example": "A value-effort chart showing automatic claim routing as a big bet and a supervisor override report as a quick win, reversing the sponsor's intuition.",
+              "hands_on": "Learners score and plot their Must-have set on a value-effort matrix and re-examine two placements.",
+              "objective": "Learners will be able to analyse a prioritised backlog with value-effort reasoning.",
+              "outcome": "A completed value-effort chart with two priority changes argued in writing.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Negotiating Priorities in the Backlog Review",
+              "description": "Learners run the meeting where priorities become political: a mock backlog review with stakeholders defending their favourites. The lesson covers preparation, evidence-based argument, trade language and closing with an agreed, recorded baseline.",
+              "concepts": [
+                "Backlog review facilitation",
+                "Negotiation and trade-offs"
+              ],
+              "topics": [
+                "Preparing: evidence, options, walk-away positions",
+                "Handling the everything-is-critical sponsor",
+                "Trade language: if we add this, what comes out",
+                "Recording and communicating the agreed baseline"
+              ],
+              "terms": [
+                "backlog review",
+                "baseline",
+                "trade-off"
+              ],
+              "example": "A mock review where a compliance officer demands audit logging be promoted to Must-have; the facilitator trades it against a delayed dashboard.",
+              "hands_on": "Learners facilitate a 20-minute mock backlog review with peers playing three stakeholder personas and produce the agreed baseline.",
+              "objective": "Learners will be able to facilitate a prioritisation negotiation to an agreed, documented baseline.",
+              "outcome": "A baseline decision log from the mock review, accepted by the role-play stakeholders.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Recognising and Stopping Scope Creep",
+              "description": "Learners study how scope grows: hallway requests, helpful extras and the requirements nobody wrote down. The lesson covers the early signals of creep, the language that resists it politely, and the change-control process that keeps the baseline honest.",
+              "concepts": [
+                "Scope creep patterns",
+                "Change control process"
+              ],
+              "topics": [
+                "Where creep comes from: hallway asks, gold-plating, unwritten assumptions",
+                "Early signals: velocity drop, silent calendar stretch",
+                "Saying no with alternatives",
+                "The change request form and its disposition"
+              ],
+              "terms": [
+                "scope creep",
+                "gold-plating",
+                "change request"
+              ],
+              "example": "A mid-sprint request to also handle German invoices, logged as a change request, estimated and deferred to the next phase.",
+              "hands_on": "Learners triage five written change requests, writing dispositions with reasons and alternatives.",
+              "objective": "Learners will be able to detect scope creep early and process changes through formal change control.",
+              "outcome": "Five completed change-request dispositions with justified decisions.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Tracing Requirements from Need to Test Case",
+              "description": "Learners complete the module by wiring traceability end to end: each stakeholder need linked to stories, acceptance criteria and test cases. The lesson covers using the traceability matrix to answer audit questions and see change impact instantly.",
+              "concepts": [
+                "End-to-end traceability",
+                "Impact analysis"
+              ],
+              "topics": [
+                "Extending the matrix to test cases",
+                "Answering why this exists and what breaks if it changes",
+                "Coverage checks: orphaned needs and untested stories",
+                "Traceability in regulated industries"
+              ],
+              "terms": [
+                "impact analysis",
+                "coverage gap",
+                "audit trail"
+              ],
+              "example": "Using the claims-pilot traceability matrix to show in one minute which test cases a changed risk threshold affects.",
+              "hands_on": "Learners extend their Chapter 1 matrix to test cases and run a coverage check that finds at least one orphaned requirement.",
+              "objective": "Learners will be able to maintain end-to-end traceability and use it for impact analysis.",
+              "outcome": "An extended traceability matrix with a coverage report and identified gaps.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "O2-M02",
+      "title": "Feasibility, Prototyping and Solution Scoping",
+      "hours": 10,
+      "description": "This module turns prioritised requirements into a commitment the team can honour. Learners assess technical, data and resource feasibility for AI solutions, choose between proof of concept, pilot and production, and validate the riskiest requirements with cheap prototypes. They estimate effort with ranges, build a risk register, define success metrics and KPIs, and close the phase with a scoped, signed-off solution.",
+      "purpose": "To teach learners to de-risk commitments before they are made and to close the scoping phase with unambiguous, signed agreement.",
+      "concepts_skills": [
+        "Technical, data and resource feasibility assessment",
+        "PoC versus pilot versus production decisions",
+        "Prototyping to validate requirements",
+        "Effort estimation for deployment engagements",
+        "Risk registers and mitigation planning",
+        "Success metrics and KPI definition",
+        "Solution scoping, statement of work and sign-off",
+        "Change management after baseline"
+      ],
+      "why_important": "Commitments made before feasibility is checked become the crises of the delivery phase; scoping discipline is what keeps promises keepable.",
+      "prerequisites": "Learners should have completed module O2-M01.",
+      "objectives": [
+        "Assess technical, data and resource feasibility for a proposed AI solution",
+        "Select the right validation vehicle: proof of concept, pilot or production",
+        "Build prototypes that validate or kill requirements cheaply",
+        "Estimate effort with explicit uncertainty",
+        "Produce a risk register with owners and mitigations",
+        "Define success metrics and KPIs, then secure formal solution sign-off"
+      ],
+      "activities": [
+        "Feasibility clinic stress-testing a manufacturing defect-detection proposal",
+        "Prototype laboratory building a clickable wireframe and a data-quality probe in one session",
+        "Estimation game running planning poker on a real backlog",
+        "Sign-off simulation presenting the scope pack to a role-play steering committee"
+      ],
+      "competencies": [
+        "Says feasible with conditions rather than a bare yes or no",
+        "Chooses the cheapest artefact that answers the riskiest question",
+        "Estimates with ranges and stated assumptions",
+        "Closes scoping with documented, signed agreement"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Assessing Feasibility and Estimating Effort",
+          "hours": 5.0,
+          "description": "Learners evaluate whether the proposed solution can actually be built and run: technical feasibility against the client's systems, data feasibility against what the data really looks like, and resource feasibility against the people available. They estimate effort with explicit uncertainty and consolidate unknowns into a risk register with owners and mitigations.",
+          "understanding": "Learners will understand that feasibility is a conditional verdict rather than a yes or a no, and that estimates are ranges whose assumptions must be written down.",
+          "why_important": "The most expensive words in an enterprise engagement are 'that should be possible' said before feasibility is checked.",
+          "terms": [
+            "technical feasibility",
+            "data readiness",
+            "resource feasibility",
+            "planning poker",
+            "risk register",
+            "mitigation"
+          ],
+          "examples": [
+            "A data feasibility audit of two years of warranty claims with 30 per cent missing fields",
+            "A technical feasibility check revealing the client's ERP has no usable API for real-time reads",
+            "A risk register for a defect-detection pilot with eight risks and named owners"
+          ],
+          "applications": [
+            "Writing the feasibility section of a forward-deployed proposal",
+            "Deciding whether to accept an engagement at all",
+            "Setting the evidence bar before committing to a client date"
+          ],
+          "exercises": [
+            "Produce a three-axis feasibility verdict with conditions for a stated scenario",
+            "Run planning poker on a 12-story backlog and reconcile outlier estimates",
+            "Draft a risk register with probability, impact and mitigation for eight risks"
+          ],
+          "prereq_concepts": "Prioritised requirements and traceability from module O2-M01.",
+          "outcomes": [
+            "Evaluate technical, data and resource feasibility with evidence",
+            "State feasibility verdicts as conditional commitments",
+            "Estimate effort using structured techniques with uncertainty",
+            "Build and maintain a risk register with owners and mitigations"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Evaluating Technical Feasibility Against Existing Systems",
+              "description": "Learners check whether the proposed solution can integrate with what the client already runs: interfaces, latency budgets, environments and security constraints. The lesson covers finding blocking constraints early and writing verdicts as conditional commitments.",
+              "concepts": [
+                "Technical feasibility analysis",
+                "Integration constraint discovery"
+              ],
+              "topics": [
+                "Inventorying the client's relevant systems and interfaces",
+                "Latency, throughput and environment constraints",
+                "Security and network constraints in enterprise IT",
+                "Writing conditional feasibility verdicts"
+              ],
+              "terms": [
+                "integration constraint",
+                "latency budget",
+                "conditional verdict"
+              ],
+              "example": "Discovering mid-assessment that the manufacturer's inspection camera streams at five frames per second, forcing a change in the defect-detection approach.",
+              "hands_on": "Learners complete a technical feasibility checklist against a written client-systems brief and mark the two riskiest constraints.",
+              "objective": "Learners will be able to evaluate technical feasibility against a client's existing systems.",
+              "outcome": "A technical feasibility verdict with blocking and manageable constraints separated.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Auditing Data Readiness for an AI Solution",
+              "description": "Learners audit the client's data before promising an AI result: availability, quality, volume, labelling and access. The lesson covers profiling data with simple statistics and holding the honest conversation when the data cannot support the promised accuracy target.",
+              "concepts": [
+                "Data readiness assessment",
+                "Data profiling"
+              ],
+              "topics": [
+                "The five data questions: availability, quality, volume, labels, access",
+                "Profiling with counts, missingness and distributions",
+                "Label availability and the cost of creating labels",
+                "Telling the client the data will not support the target"
+              ],
+              "terms": [
+                "data readiness",
+                "missingness",
+                "label quality"
+              ],
+              "example": "Profiling the warranty-claims extract to find 30 per cent of failure codes are free text, so the accuracy target drops unless codes are cleaned.",
+              "hands_on": "Learners profile a supplied sample dataset with a spreadsheet, computing missingness and class balance, then write the data verdict.",
+              "objective": "Learners will be able to audit a dataset's readiness for an AI use case and state the verdict honestly.",
+              "outcome": "A one-page data readiness verdict with profiling numbers and a remediation option.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Checking Resource and Operational Feasibility",
+              "description": "Learners check the human side of feasibility: who will build, who will maintain, who will retrain models, and whether the client can operate the solution after the team leaves. These are the questions vendors skip and support engineers inherit.",
+              "concepts": [
+                "Resource feasibility",
+                "Operational readiness"
+              ],
+              "topics": [
+                "Skills on both teams: build, deploy, maintain",
+                "The operations handover: who fixes it at 2 a.m.",
+                "Budget and licence feasibility",
+                "The who-maintains-this-in-two-years test"
+              ],
+              "terms": [
+                "operational readiness",
+                "handover plan",
+                "total cost of ownership"
+              ],
+              "example": "A defect-detection pilot that works technically but fails resource feasibility because the plant has no engineers to retrain the model quarterly.",
+              "hands_on": "Learners assess a scenario's staffing plan against an operational readiness checklist and recommend one staffing change.",
+              "objective": "Learners will be able to assess resource and operational feasibility including post-handover operation.",
+              "outcome": "An operational readiness assessment with two named risks and a staffing recommendation.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Estimating Effort with Ranges and Assumptions",
+              "description": "Learners estimate backlog effort with planning poker and analogous estimation, always as ranges with written assumptions. The lesson covers the failure modes of single-number estimates and how to present uncertainty without sounding unsure.",
+              "concepts": [
+                "Relative estimation",
+                "Estimate ranges and confidence"
+              ],
+              "topics": [
+                "Planning poker mechanics and outlier reconciliation",
+                "Analogous estimation from past engagements",
+                "Writing assumptions that bound the estimate",
+                "Communicating ranges to clients without losing trust"
+              ],
+              "terms": [
+                "planning poker",
+                "estimate range",
+                "assumption register"
+              ],
+              "example": "Planning poker on the defect-detection backlog producing a 10-to-14-week range, with the camera-reliability assumption written on the estimate.",
+              "hands_on": "Learners run a planning poker round on a 12-story backlog and record the range plus the top three assumptions.",
+              "objective": "Learners will be able to produce effort estimates as ranges with explicit assumptions.",
+              "outcome": "A recorded estimate range with an assumption register for the scenario backlog.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Building the Risk Register with Mitigations",
+              "description": "Learners consolidate every identified unknown into a risk register: probability, impact, owner, mitigation and trigger. The lesson covers reviewing the register at each phase gate rather than filing it away after kick-off.",
+              "concepts": [
+                "Risk identification and scoring",
+                "Mitigation planning"
+              ],
+              "topics": [
+                "Risk statement format: cause, event, consequence",
+                "Scoring probability and impact",
+                "Mitigation, contingency and triggers",
+                "Register review cadence and escalation"
+              ],
+              "terms": [
+                "risk register",
+                "mitigation",
+                "trigger"
+              ],
+              "example": "The register's top risk — if labelled defect images fall below 5,000 the accuracy target slips — with a labelling contingency and a weekly count trigger.",
+              "hands_on": "Learners write eight risk statements for their scenario and assign owners, mitigations and triggers in a register table.",
+              "objective": "Learners will be able to build a risk register with scored risks, owners and mitigations.",
+              "outcome": "A completed risk register with at least eight scored risks and a defined review cadence.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Prototyping, Scoping and Securing Sign-Off",
+          "hours": 5.0,
+          "description": "Learners close the scoping phase of an engagement. They choose between proof of concept, pilot and production as the right validation vehicle, prototype to validate the riskiest requirements, and define success metrics and KPIs with the client. The chapter ends with writing the solution scope, securing formal sign-off and managing change requests afterwards.",
+          "understanding": "Learners will understand that scoping artefacts — prototype, KPI set, scope statement and signature — are what convert a shared conversation into a defensible commitment.",
+          "why_important": "Sign-off converts expectations into contract; without it, every later disagreement is relitigated from memory.",
+          "terms": [
+            "proof of concept",
+            "pilot",
+            "production",
+            "prototype",
+            "KPI",
+            "statement of work",
+            "sign-off"
+          ],
+          "examples": [
+            "Choosing a two-week PoC over a six-month pilot for a document-classification proposal",
+            "A clickable wireframe that kills an unbuildable dashboard requirement in one afternoon",
+            "A signed statement of work for the defect-detection pilot with exit criteria"
+          ],
+          "applications": [
+            "Closing the scoping phase of a forward-deployed engagement",
+            "Agreeing measurable success criteria before an AI pilot begins",
+            "Handling change requests after signature without damaging the relationship"
+          ],
+          "exercises": [
+            "Recommend PoC, pilot or production for three scenarios and defend each choice",
+            "Build a low-fidelity prototype and run a validation session with a peer client",
+            "Draft a statement-of-work scope section with exclusions and exit criteria"
+          ],
+          "prereq_concepts": "Feasibility verdicts, estimates and the risk register from Chapter 3.",
+          "outcomes": [
+            "Choose the appropriate validation vehicle for an engagement",
+            "Prototype cheaply to validate or eliminate requirements",
+            "Define success metrics and KPIs jointly with the client",
+            "Write a solution scope with explicit exclusions and exit criteria",
+            "Secure formal sign-off and manage subsequent change requests"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Choosing Between PoC, Pilot and Production",
+              "description": "Learners match the commitment level to the uncertainty: proof of concept to test feasibility, pilot to test value in one context, production when both are proven. The lesson covers the cost, duration and exit criteria of each vehicle.",
+              "concepts": [
+                "Validation vehicle selection",
+                "Exit criteria design"
+              ],
+              "topics": [
+                "What a PoC proves and what it does not",
+                "Pilots: one site, one process, defined duration",
+                "Production readiness as a decision, not an event",
+                "Writing exit criteria for each vehicle"
+              ],
+              "terms": [
+                "proof of concept",
+                "pilot",
+                "exit criteria"
+              ],
+              "example": "Recommending a four-week PoC on historical data before any pilot of a document-classification engine, because data quality is the dominant unknown.",
+              "hands_on": "Learners recommend a vehicle for three written scenarios and specify exit criteria for each recommendation.",
+              "objective": "Learners will be able to select the appropriate validation vehicle and define its exit criteria.",
+              "outcome": "Three vehicle recommendations with durations and exit criteria, defended in class.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Prototyping to Validate the Riskiest Requirements",
+              "description": "Learners build the cheapest artefact that answers the riskiest question: a clickable wireframe, a Wizard-of-Oz demo or a spreadsheet pipeline. The lesson covers choosing what to fake, running validation sessions and killing requirements that fail them.",
+              "concepts": [
+                "Low-fidelity prototyping",
+                "Requirement validation"
+              ],
+              "topics": [
+                "Choosing the riskiest assumption to prototype",
+                "Fidelity: what to build, what to fake, what to defer",
+                "Running a validation session with a peer client",
+                "Acting on results: iterate, descope or kill"
+              ],
+              "terms": [
+                "low-fidelity prototype",
+                "Wizard-of-Oz",
+                "fidelity"
+              ],
+              "example": "A clickable wireframe of the triage queue that reveals supervisors need a manual override before they will trust the model at all.",
+              "hands_on": "Learners build a paper or digital wireframe for their scenario's riskiest requirement and run a ten-minute validation with a peer client.",
+              "objective": "Learners will be able to prototype the cheapest artefact that validates a risky requirement.",
+              "outcome": "A prototype plus a validation note recording what was confirmed, changed or killed.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Defining Success Metrics and KPIs with the Client",
+              "description": "Learners turn vague goals such as reduce manual work into measurable success metrics and KPIs the client agrees to be judged by. The lesson covers baseline measurement, target setting and guardrail metrics that catch collateral damage.",
+              "concepts": [
+                "Success metric design",
+                "Baselines and targets"
+              ],
+              "topics": [
+                "From goal to metric with operational definitions",
+                "Measuring the baseline before anything ships",
+                "Setting targets that are ambitious and honest",
+                "Guardrail metrics: accuracy, turnaround, adoption, effort"
+              ],
+              "terms": [
+                "success metric",
+                "baseline",
+                "guardrail metric"
+              ],
+              "example": "Converting reduce claims-handling effort into a median handling time from 40 to 25 minutes within eight weeks, with accuracy held at 95 per cent.",
+              "hands_on": "Learners write three KPIs with baselines, targets and guardrails for their scenario and get them agreed by a peer client.",
+              "objective": "Learners will be able to define measurable success metrics and KPIs with baseline and target values.",
+              "outcome": "A KPI sheet with baselines, targets and guardrail metrics, agreed in role-play.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Writing the Solution Scope and Statement of Work",
+              "description": "Learners assemble everything into a solution scope and statement of work: in-scope requirements, explicit exclusions, assumptions, dependencies, deliverables and exit criteria. The lesson covers the language that prevents later reinterpretation.",
+              "concepts": [
+                "Scope statement construction",
+                "Exclusions and dependencies"
+              ],
+              "topics": [
+                "Scope inclusions tied to the prioritised backlog",
+                "Writing exclusions that prevent later disputes",
+                "Assumptions, dependencies and client responsibilities",
+                "Deliverables, milestones and exit criteria"
+              ],
+              "terms": [
+                "statement of work",
+                "exclusion",
+                "deliverable"
+              ],
+              "example": "The defect-detection statement of work excluding historical-image cleanup and listing it as a client responsibility with a start-gate dependency.",
+              "hands_on": "Learners draft the scope, exclusions and dependencies sections of a statement of work for their scenario.",
+              "objective": "Learners will be able to write a solution scope and statement of work with explicit exclusions and dependencies.",
+              "outcome": "A drafted scope section with at least five exclusions and three dependencies, peer-reviewed.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Securing Sign-Off and Managing Change Requests",
+              "description": "Learners close the phase by walking stakeholders through the scope pack, capturing decisions and securing formal sign-off. The lesson covers the post-signature reality: change requests, renegotiation and keeping the baseline visible.",
+              "concepts": [
+                "Sign-off process",
+                "Post-baseline change management"
+              ],
+              "topics": [
+                "The sign-off meeting: walkthrough, objection handling, decision record",
+                "Forms of sign-off: signature, email, committee minute",
+                "Change requests against a signed baseline",
+                "Renegotiation when scope, budget or dates must move"
+              ],
+              "terms": [
+                "sign-off",
+                "decision record",
+                "renegotiation"
+              ],
+              "example": "A sign-off meeting where the sponsor objects to one exclusion; the change is logged, estimated and accepted with a two-week schedule impact, minuted on the spot.",
+              "hands_on": "Learners run a five-minute sign-off walkthrough with a peer sponsor and produce a decision record from the outcome.",
+              "objective": "Learners will be able to secure formal sign-off and manage change requests against the signed baseline.",
+              "outcome": "A signed scope pack and a completed decision record handling one live objection.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

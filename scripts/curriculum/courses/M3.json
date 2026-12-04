@@ -1,0 +1,836 @@
+{
+  "code": "M3",
+  "school": "M",
+  "title": "CI/CD Pipelines and MLOps Foundations",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course automates the path from commit to running software and extends it to machine learning. Learners build GitHub Actions pipelines with triggers, jobs, testing gates and image builds, then manage secrets, environments and protected branches to deliver automatically on merge. The second half covers MLOps foundations: how the ML lifecycle differs from software, experiment tracking and model registration with MLflow, dataset versioning with DVC, model serving with FastAPI and Docker, and drift awareness — closing with a full pipeline from commit to deployed model.",
+  "studies": [
+    "CI/CD concepts: integration, delivery and deployment",
+    "GitHub Actions workflows: triggers, runners, jobs and steps",
+    "Caching, artifacts and marketplace actions",
+    "Testing gates, linting and image builds in the pipeline",
+    "GitHub environments, secrets, protected branches and deploy on merge",
+    "The ML lifecycle versus the software lifecycle",
+    "Experiment tracking, model registration and dataset versioning with MLflow and DVC",
+    "Model serving patterns, drift basics and the monitoring handoff"
+  ],
+  "why_fde": "FDEs deliver continuously into customer environments, and pipelines are what make delivery reliable, repeatable and reviewable. MLOps awareness lets an FDE ship models — not just code — without losing track of what was trained, on which data, and where it is running.",
+  "prerequisites": "Learners should have completed M2 (Docker Containerisation and Cloud Deployment) and F2 (Backend Engineering with Python and FastAPI), including Git branches and pull requests from D2. Basic familiarity with running Python test suites is assumed, while deeper testing practice follows in N1.",
+  "technologies": [
+    "GitHub Actions",
+    "GitHub Environments and Secrets",
+    "YAML",
+    "pytest",
+    "Docker",
+    "MLflow",
+    "DVC",
+    "FastAPI"
+  ],
+  "outcomes": [
+    "Learners can author GitHub Actions workflows with triggers, jobs and steps",
+    "Learners can gate merges on passing tests and lint checks",
+    "Learners can build and publish Docker images from a pipeline",
+    "Learners can manage secrets and environments and deploy automatically on merge",
+    "Learners can track experiments and register model versions with MLflow",
+    "Learners can version datasets with DVC and reproduce a training run",
+    "Learners can serve a model behind a validated API and describe drift monitoring"
+  ],
+  "assignments": [
+    "Pipeline from Scratch — build a GitHub Actions workflow that lints, tests and builds on every pull request to a reference repository",
+    "Deploy on Merge — extend the pipeline with environments, secrets and an automatic deployment of the M2 container stack on merge to main",
+    "Tracked Training Project — train a model with MLflow tracking, register the best run and version its dataset with DVC",
+    "Served Model Endpoint — package a trained model with FastAPI and Docker and serve predictions behind a health-checked endpoint"
+  ],
+  "final_assessment": "A capstone in which learners add an ML stage to a GitHub Actions pipeline: on merge, the workflow tests the code, retrains from the pinned data revision, logs to MLflow, builds the serving image and deploys it, with the full lineage from dataset version to served endpoint documented.",
+  "modules": [
+    {
+      "code": "M3-M01",
+      "title": "Continuous Integration and Delivery with GitHub Actions",
+      "hours": 10,
+      "description": "This module turns manual release rituals into an automated pipeline. Learners study CI/CD concepts, then author GitHub Actions workflows: event triggers, runners, jobs and steps, with caching and artifacts to keep builds fast. They add testing and linting gates, build and publish Docker images from the pipeline, manage secrets and environments, and finish with a complete deploy-on-merge flow tied to a branching strategy.",
+      "purpose": "Make every change automatically tested, built and deployable, so that shipping becomes boring, fast and reversible.",
+      "concepts_skills": [
+        "Continuous integration, delivery and deployment concepts",
+        "Workflow YAML anatomy and the Actions tab",
+        "Event triggers, runners and parallel jobs",
+        "Caching dependencies and passing artifacts between jobs",
+        "Composing pipelines from marketplace actions",
+        "Test suites and linting as merge gates",
+        "Building and publishing Docker images in CI",
+        "Secrets, environments and protected branches",
+        "Deploy on merge and rollback practice"
+      ],
+      "why_important": "Manual deployment is where quality and security leak; pipelines are how professional teams ship daily with confidence.",
+      "prerequisites": "Learners should have completed M2, including image publishing to a registry, and be comfortable with Git branches and pull requests.",
+      "objectives": [
+        "Explain continuous integration, delivery and deployment accurately",
+        "Author workflow files with triggers, jobs and steps",
+        "Gate pull requests on passing tests and lint checks",
+        "Build and push images from the pipeline with stored credentials",
+        "Deploy automatically on merge with protected environments",
+        "Roll back a release to the previous image tag"
+      ],
+      "activities": [
+        "Workflow lab: a first CI pipeline for the reference application",
+        "Gate lab: tests, lint and image build running on pull requests",
+        "Delivery lab: environments, secrets and deploy on merge",
+        "Pipeline review: reading and critiquing real-world workflows"
+      ],
+      "competencies": [
+        "Authors readable, maintainable workflow files",
+        "Configures dependable quality gates",
+        "Manages secrets and environments safely",
+        "Diagnoses failed pipeline runs quickly"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "GitHub Actions Workflows: Triggers, Jobs and Steps",
+          "hours": 5.0,
+          "description": "Learners learn the moving parts of GitHub Actions by building pipelines incrementally. Starting from CI/CD concepts and a first workflow file, they progress to event triggers and runner types, then to job dependencies with artifacts and dependency caching, and finish with pipelines composed from marketplace actions pinned for supply-chain safety.",
+          "understanding": "Learners will understand a workflow file's structure — event triggers, runner jobs and shell steps — and how to compose those parts into a fast, trustworthy pipeline.",
+          "why_important": "The pipeline is the team's quality gate and deployment machine; every engineer must be able to read and write it fluently.",
+          "terms": [
+            "Workflow",
+            "Trigger",
+            "Runner",
+            "Job",
+            "Step",
+            "Artifact",
+            "Cache",
+            "Marketplace action"
+          ],
+          "examples": [
+            "A first CI workflow running pytest on every push",
+            "A matrix job testing two Python versions in parallel",
+            "An artifact passed from a build job to a test job"
+          ],
+          "applications": [
+            "Automated test runs on every pull request",
+            "Nightly image builds on a schedule",
+            "Release automation for a small product team"
+          ],
+          "exercises": [
+            "Write a workflow that runs tests on every push",
+            "Add a matrix build across Python versions",
+            "Add caching that measurably speeds a slow dependency step"
+          ],
+          "prereq_concepts": "Git branches and pull requests from D2 plus YAML basics from earlier courses.",
+          "outcomes": [
+            "Explain the CI/CD pipeline stages and their value",
+            "Author workflow files with correct structure and syntax",
+            "Configure triggers, runners and job dependencies",
+            "Use caching and artifacts to speed and connect jobs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "From Manual Releases to CI/CD Pipelines",
+              "description": "Learners map the pain of manual integration and release onto the automated alternative. The lesson defines continuous integration, delivery and deployment precisely, shows a real pipeline end to end, and sets the module's vocabulary. Failure stories anchor the value in engineering reality.",
+              "concepts": [
+                "CI/CD definitions",
+                "Automation value"
+              ],
+              "topics": [
+                "Integration hell and its modern cure",
+                "Continuous integration defined",
+                "Delivery versus deployment",
+                "Pipeline anatomy: test, build, release",
+                "What automation does to release risk"
+              ],
+              "terms": [
+                "Continuous integration",
+                "Continuous delivery",
+                "Continuous deployment",
+                "Pipeline stage"
+              ],
+              "example": "Side-by-side demo: a manual release checklist versus the same steps executed by a pipeline on every push.",
+              "hands_on": "Learners convert a written manual release checklist into a labelled pipeline diagram, marking what runs when.",
+              "objective": "Learners will be able to define CI, CD and their pipeline stages accurately.",
+              "outcome": "Learners' pipeline diagrams correctly place each step in integration, delivery or deployment.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Anatomy of a GitHub Actions Workflow File",
+              "description": "Learners write their first workflow: a YAML file under .github/workflows that runs steps on a GitHub-hosted runner. The lesson maps the name, on, jobs, runs-on and uses syntax, and shows how to read the Actions tab's live logs. Syntax errors are met with a calm debugging routine.",
+              "concepts": [
+                "Workflow YAML structure",
+                "Runner execution"
+              ],
+              "topics": [
+                "The .github/workflows directory",
+                "Keys: name, on, jobs and steps",
+                "runs-on and hosted runners",
+                "run, uses and shell steps",
+                "Reading run logs in the Actions tab"
+              ],
+              "terms": [
+                "Workflow file",
+                "runs-on",
+                "Step",
+                "Actions tab"
+              ],
+              "example": "Live authoring of hello-ci.yml that checks out code, sets up Python and prints the repository name on every push.",
+              "hands_on": "Learners create, commit and trigger a first workflow on their own repository, then read the log line by line.",
+              "objective": "Learners will be able to author and trigger a minimal GitHub Actions workflow.",
+              "outcome": "Learners' workflows run green on push with each step explained in their notes.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Triggers, Runners and Parallel Jobs",
+              "description": "Pipelines respond to events: pushes, pull requests, schedules and manual dispatch. Learners configure these triggers precisely, choose runner types, and split work into parallel jobs with needs-based ordering. The lesson covers why jobs isolate failure and when parallelism actually pays.",
+              "concepts": [
+                "Event-driven execution",
+                "Job orchestration"
+              ],
+              "topics": [
+                "on: push, pull_request and paths filters",
+                "schedule and workflow_dispatch triggers",
+                "GitHub-hosted versus self-hosted runners",
+                "needs and job fan-out",
+                "Job isolation and failure semantics"
+              ],
+              "terms": [
+                "Event trigger",
+                "Workflow dispatch",
+                "needs",
+                "Self-hosted runner"
+              ],
+              "example": "Demo: a workflow where a pull request runs lint and tests in parallel, and a merge to main additionally runs a package job that needs both.",
+              "hands_on": "Learners add triggers so a workflow runs on pull requests but not on README-only pushes, then split one job into two parallel jobs.",
+              "objective": "Learners will be able to configure triggers and orchestrate parallel, dependent jobs.",
+              "outcome": "Learners' workflows fire exactly on the intended events with correct job ordering.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Caching Dependencies and Passing Artifacts Between Jobs",
+              "description": "Slow pipelines get skipped, and skipped pipelines breed risk. Learners cache pip dependencies, pass build outputs between jobs with upload-artifact and download-artifact, and measure the speed-up. Cache keys and invalidation semantics are demystified with real numbers.",
+              "concepts": [
+                "Dependency caching",
+                "Artifact handoff"
+              ],
+              "topics": [
+                "Cache keys and restore semantics",
+                "Caching pip dependency stores",
+                "Uploading and downloading artifacts",
+                "Artifact retention limits",
+                "Measuring pipeline duration"
+              ],
+              "terms": [
+                "Cache key",
+                "Artifact",
+                "Retention period",
+                "Restore key"
+              ],
+              "example": "Demo: an install step dropping from ninety seconds to eight after a correctly keyed cache is added.",
+              "hands_on": "Learners add caching and an artifact handoff to their test workflow and record before-and-after timings.",
+              "objective": "Learners will be able to speed pipelines with caching and move build outputs between jobs with artifacts.",
+              "outcome": "Learners' measured runs show a clear speed-up with artifacts passing correctly between jobs.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Composing Pipelines from Marketplace Actions",
+              "description": "Marketplace actions turn pipelines into compositions of maintained building blocks. Learners use checkout, setup-python and build-push actions, pin them by commit SHA for supply-chain safety, and judge third-party actions before use. The lesson ends with a personal policy on action usage.",
+              "concepts": [
+                "Action composition",
+                "Supply-chain hygiene"
+              ],
+              "topics": [
+                "Reusing actions with with parameters",
+                "Pinning by tag versus commit SHA",
+                "Evaluating a marketplace action's trust",
+                "Local actions inside the repository",
+                "A written actions policy"
+              ],
+              "terms": [
+                "Marketplace action",
+                "Commit SHA pinning",
+                "Supply chain",
+                "Composite action"
+              ],
+              "example": "Demo: the same test workflow rewritten with pinned setup-python and a third-party lint action, plus a trust evaluation of each.",
+              "hands_on": "Learners compose their pipeline from at least three actions, pin each by SHA and write a three-line trust note per action.",
+              "objective": "Learners will be able to compose pipelines from marketplace actions safely.",
+              "outcome": "Learners' composed pipelines run with every action pinned and evaluated.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Testing Gates, Secrets and Deploy on Merge",
+          "hours": 5.0,
+          "description": "The pipeline earns its keep by stopping bad code and delivering good code. Learners configure test suites and linting as pull-request gates, build and publish Docker images from the pipeline, then handle secrets, environments and protected branches with least-privilege credentials. The module capstone is a complete deploy-on-merge flow for the M2 container stack, with a rollback rehearsal.",
+          "understanding": "Learners will understand a delivery pipeline's quality gates, secret handling and deployment flow as one trustworthy system tied to a branching strategy.",
+          "why_important": "Automated gates and controlled environments are what make daily deployment safe rather than reckless.",
+          "terms": [
+            "Status check",
+            "Branch protection",
+            "Environment",
+            "Secret",
+            "Protection rule",
+            "Smoke test",
+            "Rollback"
+          ],
+          "examples": [
+            "A pull request blocked by a failing test gate",
+            "A pipeline image build pushed to a registry tagged with its SHA",
+            "A production deployment gated by an environment approval"
+          ],
+          "applications": [
+            "Protecting a team's main branch from broken merges",
+            "Publishing build artefacts for every pull request",
+            "Controlled rollouts to staging and production"
+          ],
+          "exercises": [
+            "Configure branch protection requiring passing checks",
+            "Add a job that builds and pushes a SHA-tagged image",
+            "Complete the deploy-on-merge capstone with rollback"
+          ],
+          "prereq_concepts": "Workflow authoring from chapter one and the M2 registry and deployment work.",
+          "outcomes": [
+            "Configure test and lint gates on pull requests",
+            "Build and publish images from the pipeline",
+            "Manage secrets and environments correctly",
+            "Implement deploy on merge with protected branches and a rollback path"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Running Test Suites as Pull-Request Gates",
+              "description": "Learners make the test suite the arbiter of merge. They configure a pull-request-triggered job that runs the repository's pytest suite, require passing checks through branch protection, and read failure logs to fix a deliberately broken commit. The gate's scope and hygiene are discussed.",
+              "concepts": [
+                "Quality gates",
+                "Branch protection"
+              ],
+              "topics": [
+                "Running pytest in a workflow job",
+                "Test summaries on the pull request",
+                "Required status checks",
+                "Reading and fixing a red build",
+                "What belongs in a gate and what does not"
+              ],
+              "terms": [
+                "Status check",
+                "Required check",
+                "Red build",
+                "Quality gate"
+              ],
+              "example": "Demo: a pull request with one failing test is blocked by the required check, then the fix turns it green and merge unlocks.",
+              "hands_on": "Learners enable required checks on their repositories, submit a broken pull request, watch it fail and repair it.",
+              "objective": "Learners will be able to enforce passing tests as a merge requirement.",
+              "outcome": "Learners' repositories block a red pull request and merge only after green.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Linting and Code-Quality Checks in the Pipeline",
+              "description": "Style and static-analysis issues belong to machines. Learners add a fast lint job, configure a minimal sensible rule set, and discuss coverage as a signal rather than a target. The lesson keeps a deliberately light touch: gates should catch real problems without drowning the team in noise.",
+              "concepts": [
+                "Static analysis",
+                "Signal versus noise"
+              ],
+              "topics": [
+                "Running a linter in its own parallel job",
+                "Configuring rule selection for a sane gate",
+                "Coverage reporting in outline",
+                "Keeping gates fast",
+                "What not to gate on"
+              ],
+              "terms": [
+                "Linter",
+                "Static analysis",
+                "Coverage signal"
+              ],
+              "example": "Demo: a lint job completing in seconds and catching three real issues in the reference app with zero noise findings.",
+              "hands_on": "Learners add a lint job with a minimal sensible configuration and clear every finding it reports.",
+              "objective": "Learners will be able to add a fast, quiet linting job to a pipeline.",
+              "outcome": "Learners' lint jobs pass clean with noise findings configured away.",
+              "hours": 0.5
+            },
+            {
+              "n": 3,
+              "title": "Building Docker Images in the Pipeline",
+              "description": "The pipeline becomes the only place images are built. Learners add a job that builds the application image, tags it with the commit SHA and pushes it to the registry using stored credentials. Registry choice between Docker Hub and ECR is exercised, and the image build joins the required checks.",
+              "concepts": [
+                "Pipeline image builds",
+                "Credential management"
+              ],
+              "topics": [
+                "The build-push action in practice",
+                "Tagging with git SHA and branch",
+                "Authenticating to a registry from a job",
+                "Build caching in the pipeline",
+                "Making image build a required check"
+              ],
+              "terms": [
+                "Build-push action",
+                "Registry credential",
+                "SHA tag",
+                "Build cache"
+              ],
+              "example": "Demo: a pull-request job that builds the reference image, pushes it tagged with its SHA and reports the digest on the pull request.",
+              "hands_on": "Learners add an image build job that pushes a SHA-tagged image of their own application on every pull request.",
+              "objective": "Learners will be able to build, tag and publish images automatically from the pipeline.",
+              "outcome": "Learners' pull requests each produce a pushed, SHA-tagged image in the registry.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "GitHub Environments, Secrets and Protected Branches",
+              "description": "Deployment needs credentials and control. Learners store secrets at repository and environment levels, create staging and production environments with protection rules and reviewers, and configure branch protection on main. The least-privilege shape of a deploy credential is examined and justified.",
+              "concepts": [
+                "Secret management",
+                "Environment protection"
+              ],
+              "topics": [
+                "Repository versus environment secrets",
+                "Creating environments with reviewers and tags",
+                "Branch protection rules on main",
+                "Scoping a deploy credential narrowly",
+                "Audit trails for deployments"
+              ],
+              "terms": [
+                "Environment secret",
+                "Protection rule",
+                "Required reviewer",
+                "Deployment audit log"
+              ],
+              "example": "Demo: a production environment that requires one reviewer and holds only a registry-pull key and a deploy key, nothing more.",
+              "hands_on": "Learners create two environments, populate scoped secrets and protect their main branch, then verify that a deployment needs approval.",
+              "objective": "Learners will be able to manage secrets, environments and branch protection for safe delivery.",
+              "outcome": "Learners' production deployments trigger reviews and use only scoped credentials.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "A Complete Pipeline: Deploying on Merge to Main",
+              "description": "The module capstone wires everything together: on merge to main, the pipeline runs the gate suite, builds and pushes a tagged image and deploys the stack to the cloud VM, confirmed by a smoke test. Learners tie the pipeline to their branching strategy and rehearse a rollback.",
+              "concepts": [
+                "Deploy on merge",
+                "Rollback practice"
+              ],
+              "topics": [
+                "The full workflow: test, build, deploy, verify",
+                "Deploying over SSH to the VM and pulling the new image",
+                "Smoke tests against the public URL",
+                "Release tagging and the rollback path",
+                "Branching strategy and merge discipline"
+              ],
+              "terms": [
+                "Deploy job",
+                "Smoke test",
+                "Rollback",
+                "Release tag"
+              ],
+              "example": "Capstone walkthrough: one merge to main producing a green pipeline, a new SHA-tagged image live on the VM behind TLS, and a passing smoke test.",
+              "hands_on": "Learners complete the deploy-on-merge pipeline for their own stack, then perform a documented rollback to the previous tag.",
+              "objective": "Learners will be able to deliver a containerised application automatically on merge and roll it back.",
+              "outcome": "Learners' merges deploy themselves with green smoke tests and a demonstrated rollback.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "M3-M02",
+      "title": "MLOps Foundations: Versioning, Tracking and Model Deployment",
+      "hours": 10,
+      "description": "Machine learning breaks naive software practice: data changes, metrics wobble and models drift. Learners study how the ML lifecycle differs from software, then practise experiment tracking, model registration and dataset versioning with MLflow and DVC. They serve a model behind FastAPI and Docker, learn drift basics, and finish with a full pipeline from commit to deployed model, handing off to monitoring.",
+      "purpose": "Give learners the minimum MLOps discipline to ship models reproducibly — tracked runs, versioned data, registered models, monitored serving — and to talk credibly with ML platform teams.",
+      "concepts_skills": [
+        "The ML lifecycle versus the software lifecycle",
+        "Experiment tracking with MLflow runs, parameters and metrics",
+        "Model registration and versioning in the MLflow registry",
+        "Dataset versioning with DVC",
+        "Reproducing a training run from tracked metadata",
+        "Model serving patterns: batch, API and streaming",
+        "Packaging models with FastAPI and Docker",
+        "Data and concept drift basics and the monitoring handoff"
+      ],
+      "why_important": "Models deployed without tracking and versioning are unexplainable, unreproducible and unfixable — the first thing an FDE must not ship.",
+      "prerequisites": "Learners should have completed H2 (Machine Learning Foundations with scikit-learn) and the pipeline work of M3-M01.",
+      "objectives": [
+        "Contrast the ML lifecycle with the software lifecycle",
+        "Track experiments, parameters and metrics with MLflow",
+        "Version datasets with DVC and register models with MLflow",
+        "Serve a trained model with FastAPI and Docker",
+        "Explain drift basics and hand off to monitoring"
+      ],
+      "activities": [
+        "MLflow tracking lab over a scikit-learn training script with a small sweep",
+        "DVC dataset versioning lab across two data revisions",
+        "Serving lab: a model behind a health-checked FastAPI container",
+        "Capstone: a commit-to-deployed-model pipeline with documented lineage"
+      ],
+      "competencies": [
+        "Tracks every training run with parameters and metrics",
+        "Versions data and models and reproduces results",
+        "Serves models behind production-shaped APIs",
+        "Recognises drift and escalates to monitoring"
+      ],
+      "chapters": [
+        {
+          "n": 3,
+          "title": "Experiment Tracking and Versioning with MLflow",
+          "hours": 5.0,
+          "description": "Learners make training runs auditable. Starting from how the ML lifecycle diverges from software, they instrument a training script with MLflow tracking, compare runs in the UI, version datasets with DVC and register models in the MLflow registry. The chapter closes by reproducing a past run exactly from its tracked metadata.",
+          "understanding": "Learners will understand that reproducibility is built from tracked runs, versioned data and registered models — and will be able to build all three.",
+          "why_important": "When a customer asks which model this is and why, the answer must be one query, not archaeology.",
+          "terms": [
+            "Experiment run",
+            "Parameter",
+            "Metric",
+            "Artifact",
+            "Model registry",
+            "Model version",
+            "DVC remote",
+            "Reproducibility"
+          ],
+          "examples": [
+            "Two training runs compared side by side in the MLflow UI",
+            "A dataset revisioned with DVC and retrained against",
+            "A model registered, staged and loaded by exact version"
+          ],
+          "applications": [
+            "Auditing a model's training lineage for a customer",
+            "Choosing the best run among many experiments",
+            "Handing a data scientist a reproducible training script"
+          ],
+          "exercises": [
+            "Instrument a training script with MLflow logging",
+            "Version a dataset twice with DVC and compare results",
+            "Register a model and load a specific version in a fresh process"
+          ],
+          "prereq_concepts": "Basic scikit-learn training from H2 and Git usage from D2.",
+          "outcomes": [
+            "Explain the ML lifecycle's differences from software",
+            "Log runs, parameters, metrics and artifacts with MLflow",
+            "Version datasets with DVC",
+            "Register and retrieve exact model versions",
+            "Reproduce a training run from tracked metadata"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "How the ML Lifecycle Differs from Software Development",
+              "description": "Machine learning adds data, experimentation and drift to the software lifecycle. Learners map the stages — data preparation, training, evaluation, deployment, monitoring — against classic software, and see why passing tests alone cannot guarantee behaviour. Failure stories make the stakes concrete.",
+              "concepts": [
+                "Lifecycle comparison",
+                "Experimentation discipline"
+              ],
+              "topics": [
+                "Software versus ML pipelines side by side",
+                "Where data enters the lifecycle",
+                "Experiments as first-class artefacts",
+                "Why rerun-the-tests is not enough",
+                "Deployment and monitoring as one loop"
+              ],
+              "terms": [
+                "ML lifecycle",
+                "Experimentation",
+                "Data pipeline",
+                "Model behaviour"
+              ],
+              "example": "Case walkthrough: a model that silently degraded after deployment because the data changed while the code did not.",
+              "hands_on": "Learners annotate a dual-lane lifecycle diagram, marking every stage where ML practice diverges from software practice.",
+              "objective": "Learners will be able to articulate how the ML lifecycle differs from the software lifecycle.",
+              "outcome": "Learners' annotated diagrams capture the key divergences accurately.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Tracking Experiments, Parameters and Metrics with MLflow",
+              "description": "MLflow tracking makes every run a comparable record. Learners instrument a scikit-learn training script to log parameters, metrics, tags and the model artifact, run it with several configurations, then compare runs in the MLflow UI and select the best by metric. A local tracking server is used throughout.",
+              "concepts": [
+                "Run instrumentation",
+                "Run comparison"
+              ],
+              "topics": [
+                "Starting runs and autologging options",
+                "Logging parameters, metrics, tags and artifacts",
+                "The tracking UI: runs, charts and comparisons",
+                "Selecting runs by metric",
+                "Organising runs into experiments"
+              ],
+              "terms": [
+                "MLflow run",
+                "Autologging",
+                "Metric comparison",
+                "Experiment hierarchy"
+              ],
+              "example": "Live coding: one training script run three times with different hyperparameters, then the runs compared in the UI to pick a winner.",
+              "hands_on": "Learners instrument their own training script, execute a small sweep and identify the best run with evidence from the UI.",
+              "objective": "Learners will be able to track and compare training runs with MLflow.",
+              "outcome": "Learners' experiment history shows all runs with parameters and metrics, and a justified winner.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Versioning Datasets with DVC",
+              "description": "If data changes, results change, so data needs version control too. Learners initialise DVC in a repository, version a dataset with dvc add and git-tagged revisions, configure a remote store, and check out an old revision to retrain. The dvc diff command shows exactly what changed between revisions.",
+              "concepts": [
+                "Data versioning",
+                "Revision control"
+              ],
+              "topics": [
+                "Why Git alone cannot hold data",
+                "dvc init, add and .dvc metafiles",
+                "Remote storage configuration",
+                "Tagging data revisions",
+                "dvc diff and checking out a revision"
+              ],
+              "terms": [
+                "DVC",
+                "Data revision",
+                "DVC cache",
+                "Remote storage"
+              ],
+              "example": "Demo: a dataset versioned twice with one feature column added; dvc diff reports the change and the old revision is restored for comparison.",
+              "hands_on": "Learners version a dataset across two revisions, store it remotely and reproduce a training result from the older revision.",
+              "objective": "Learners will be able to version datasets and reproduce results from a specific data revision.",
+              "outcome": "Learners check out an old revision and reproduce its metric from their tracking history.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Registering and Versioning Models in MLflow",
+              "description": "The model registry gives models identities beyond files. Learners register the best run's model, promote it through stages or aliases, and load a specific version by number in a fresh process. They attach descriptions and lineage links back to the run and the data revision it trained on.",
+              "concepts": [
+                "Model identity",
+                "Registry workflow"
+              ],
+              "topics": [
+                "Registering a model from a run",
+                "Model versions, stages and aliases",
+                "Loading models by version in code",
+                "Documenting lineage: run, data revision, metric",
+                "The registry's role in a team workflow"
+              ],
+              "terms": [
+                "Model registry",
+                "Model version",
+                "Stage alias",
+                "Model lineage"
+              ],
+              "example": "Demo: registering the winning run's model, promoting it to a production alias and loading exactly that version in a separate script.",
+              "hands_on": "Learners register their best model, document its lineage and load the pinned version from a clean Python process.",
+              "objective": "Learners will be able to register, document and load specific model versions.",
+              "outcome": "Learners' pinned versions load in a fresh process with matching lineage notes.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Reproducing a Training Run from Tracked Metadata",
+              "description": "The chapter's proof: reproduce yesterday's result exactly. Learners take a recorded run, restore its data revision and parameters, retrain and compare metrics. The short lesson ends with a reproducibility checklist reused in the course capstone.",
+              "concepts": [
+                "Reproducibility verification",
+                "Lineage restoration"
+              ],
+              "topics": [
+                "Extracting parameters from a tracked run",
+                "Restoring the matching data revision",
+                "Environment and random-seed considerations",
+                "Comparing reproduced metrics",
+                "A reusable reproducibility checklist"
+              ],
+              "terms": [
+                "Reproducibility checklist",
+                "Random seed",
+                "Environment pinning"
+              ],
+              "example": "Live reproduction: a chosen run's metric recreated within tolerance from nothing but its recorded metadata.",
+              "hands_on": "Learners reproduce one of their own tracked runs from metadata only and record any mismatch's cause.",
+              "objective": "Learners will be able to reproduce a training run entirely from tracked metadata.",
+              "outcome": "Learners' reproductions match recorded metrics and their checklists capture the steps.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Model Serving, Drift and the Full Pipeline",
+          "hours": 5.0,
+          "description": "A model earns nothing until it answers requests. Learners study serving patterns — batch, real-time API and streaming — then package their registered model with FastAPI and Docker and expose a health-checked prediction endpoint. Drift basics, a full commit-to-deployed-model pipeline and the handoff to monitoring complete the school.",
+          "understanding": "Learners will understand how to serve a versioned model reliably, recognise when its inputs or behaviour drift, and place model deployment inside the same CI/CD discipline as software.",
+          "why_important": "Serving and drift are where ML meets the deployment skills of M2 and M3-M01 — the exact intersection an FDE works in.",
+          "terms": [
+            "Model serving",
+            "Prediction endpoint",
+            "Batch inference",
+            "Latency budget",
+            "Data drift",
+            "Concept drift",
+            "Model rollback",
+            "Monitoring handoff"
+          ],
+          "examples": [
+            "A FastAPI prediction endpoint with input validation",
+            "A nightly batch inference job pattern",
+            "A drift alarm handing off to the monitoring course"
+          ],
+          "applications": [
+            "Serving an ML feature inside a customer product",
+            "Nightly scoring of a data warehouse",
+            "Handing a deployed model to an operations team"
+          ],
+          "exercises": [
+            "Serve a registered model behind FastAPI and Docker",
+            "Add drift checks to a monitoring plan",
+            "Build and demonstrate the full pipeline capstone"
+          ],
+          "prereq_concepts": "MLflow registry work from chapter three and the deployment skills from M2 and M3-M01.",
+          "outcomes": [
+            "Compare batch, real-time and streaming serving patterns",
+            "Serve a registered model with FastAPI and Docker",
+            "Detect and describe data and concept drift",
+            "Assemble a full MLOps pipeline and hand off to monitoring"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Model Serving Patterns: Batch, API and Streaming",
+              "description": "Serving shape follows usage: nightly bulk scoring, request-response APIs or streaming consumption. Learners compare the three patterns on latency, cost and freshness, with real examples of each. The lesson ends by choosing a pattern for the course project with reasons.",
+              "concepts": [
+                "Serving architecture",
+                "Latency versus throughput"
+              ],
+              "topics": [
+                "Batch inference and its schedules",
+                "Request-response API serving",
+                "Streaming and event-driven consumption",
+                "Latency budgets and model warm-up",
+                "Choosing a pattern per use case"
+              ],
+              "terms": [
+                "Batch inference",
+                "Real-time serving",
+                "Streaming inference",
+                "Latency budget"
+              ],
+              "example": "Comparison of three real uses — nightly churn scoring, an in-app recommendation API and fraud checks on a stream — and why each fits its pattern.",
+              "hands_on": "Learners select and defend a serving pattern for two given product scenarios before building.",
+              "objective": "Learners will be able to choose a serving pattern for a given ML use case.",
+              "outcome": "Learners' pattern choices come with correct latency and cost justification.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Serving a Trained Model with FastAPI and Docker",
+              "description": "Learners turn a registered model into a service: a FastAPI application that loads the model at startup, validates input with Pydantic schemas, returns predictions with probabilities and exposes a health endpoint. They containerise the service and smoke-test the endpoint behind the M2 patterns. Everything from M2 converges on ML.",
+              "concepts": [
+                "Model packaging",
+                "Prediction APIs"
+              ],
+              "topics": [
+                "Loading a registered model version at startup",
+                "Pydantic request and response schemas",
+                "Validation errors and sensible status codes",
+                "Containerising the service and its model",
+                "Health endpoints and readiness for probes"
+              ],
+              "terms": [
+                "Prediction endpoint",
+                "Pydantic schema",
+                "Model loading",
+                "Service image"
+              ],
+              "example": "Live build: a predict endpoint returning class probabilities, containerised and answering curl requests locally.",
+              "hands_on": "Learners build, containerise and run their own prediction service, verifying valid and invalid requests behave correctly.",
+              "objective": "Learners will be able to serve a registered model behind a validated, containerised API.",
+              "outcome": "Learners' endpoints answer correct predictions and reject malformed input with clear errors.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Detecting Data Drift and Concept Drift",
+              "description": "Models decay silently as the world moves. Learners distinguish data drift — the inputs change — from concept drift — the relationship changes — and see detection tactics from simple summary statistics to monitoring libraries. The lesson frames drift response as an operational loop, not a one-time fix.",
+              "concepts": [
+                "Drift types",
+                "Detection tactics"
+              ],
+              "topics": [
+                "Data drift: input distribution shifts",
+                "Concept drift: relationship shifts",
+                "Detection with summary statistics and histograms",
+                "Reference data and monitoring windows",
+                "Response: retrain, roll back or investigate"
+              ],
+              "terms": [
+                "Data drift",
+                "Concept drift",
+                "Reference distribution",
+                "Monitoring window"
+              ],
+              "example": "Worked case: a churn model's input distribution drifting over a quarter, caught by a monthly comparison before accuracy visibly dropped.",
+              "hands_on": "Learners compare two sample distributions, identify the drift, and write the operational response they would trigger.",
+              "objective": "Learners will be able to distinguish and detect basic drift and define the response.",
+              "outcome": "Learners' drift analyses name the drift type and a concrete response plan.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "An End-to-End MLOps Pipeline: Commit to Deployed Model",
+              "description": "The school's capstone: extend the M3-M01 pipeline with an ML stage. On merge, the workflow runs tests, retrains the model from the pinned data revision, logs to MLflow, builds the serving image and deploys it behind the smoke test. Learners watch one merge move data, code and model to production.",
+              "concepts": [
+                "Pipeline assembly",
+                "ML-aware delivery"
+              ],
+              "topics": [
+                "Adding training and registration jobs to the workflow",
+                "Tagging serving images with model versions",
+                "Deploying and smoke-testing the model service",
+                "Rolling back a model release",
+                "Documenting the full lineage"
+              ],
+              "terms": [
+                "Training job",
+                "Model release",
+                "Lineage record",
+                "Smoke test"
+              ],
+              "example": "Instructor run-through: one merge triggering tests, training, registration, image build and deployment, with the smoke test green at the public URL.",
+              "hands_on": "Learners assemble the complete pipeline for their own project and demonstrate one green commit-to-model release.",
+              "objective": "Learners will be able to assemble a pipeline that delivers a trained model to production automatically.",
+              "outcome": "Learners' merges produce deployed model versions with full green pipelines.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Handing Off to Monitoring and On-Call",
+              "description": "Deployment starts, not ends, the operational story. This closing lesson maps what a deployed model needs watched — latency, error rates, drift and data quality — and how a handoff to monitoring works. It previews School N's operations courses and writes the handoff document that closes the school.",
+              "concepts": [
+                "Operational handoff",
+                "Model health signals"
+              ],
+              "topics": [
+                "What to monitor on a model service",
+                "Alert routing and ownership",
+                "The handoff document: runbook, lineage and contacts",
+                "Escalation when drift fires",
+                "Where School N continues the story"
+              ],
+              "terms": [
+                "Handoff document",
+                "Alert routing",
+                "Escalation path",
+                "Service-level signal"
+              ],
+              "example": "Walkthrough of a completed handoff document for the capstone service, from lineage table to alert owners.",
+              "hands_on": "Learners write the handoff document for their deployed model, including its lineage and alert plan.",
+              "objective": "Learners will be able to hand a deployed model to monitoring and on-call responsibly.",
+              "outcome": "Learners' handoff documents contain lineage, monitoring signals and named escalation paths.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

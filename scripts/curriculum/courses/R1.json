@@ -1,0 +1,1395 @@
+{
+  "code": "R1",
+  "school": "R",
+  "title": "Capstone Project: End-to-End Customer Solution Delivery",
+  "hours": 70,
+  "tag": "core",
+  "description": "The capstone course simulates a complete forward deployed engineering engagement. Working in teams against a mock-client brief, learners move from discovery and architecture through a go/no-go gate review, then execute three iterative build sprints covering data, API, AI features and integrations, with client demos and change requests along the way. The course ends with hardening, deployment, monitoring, a documentation package, demo day delivery and handover. It is the programme's proof of end-to-end delivery capability.",
+  "studies": [
+    "Mock-client discovery, requirements and proposal writing",
+    "Architecture design documents and go/no-go gate reviews",
+    "Sprint-based builds with weekly milestones and client demos",
+    "AI feature and RAG implementation within a real application",
+    "External integrations with API clients and webhooks",
+    "Hardening, deployment, monitoring and client handover"
+  ],
+  "why_fde": "An FDE's core value is a delivered customer solution, not a component. This course forces learners through the entire engagement lifecycle, including the messy middle of change requests and the final accountability of a live demo, exactly as the role demands.",
+  "prerequisites": "Learners should have completed O1, O2, P1, P2 and the School Q specialisation courses Q1 and Q2, since the capstone applies their discovery, requirements, architecture and vertical-pattern skills to a full build.",
+  "technologies": [
+    "FastAPI",
+    "PostgreSQL",
+    "pgvector",
+    "LLM provider APIs",
+    "Docker",
+    "GitHub Actions",
+    "pytest",
+    "Grafana"
+  ],
+  "outcomes": [
+    "Learners can run discovery on a client brief and produce an approved, scoped proposal",
+    "Learners can write and present an architecture design document that passes a gate review",
+    "Learners can deliver working software in sprints with tests and client demos",
+    "Learners can implement AI features with RAG and external integrations in one application",
+    "Learners can handle client change requests without losing delivery discipline",
+    "Learners can harden, deploy and monitor the solution and hand it over professionally"
+  ],
+  "assignments": [
+    "Discovery and Proposal Pack — interview the mock client and submit requirements, scope and a costed proposal",
+    "Architecture Design Document — design the solution, record decisions and pass the go/no-go gate",
+    "Sprint Build and Demo Increments — deliver three tested, demonstrated increments responding to client feedback",
+    "Deployment and Handover Package — deploy with monitoring and deliver runbook, documentation and the demo day presentation"
+  ],
+  "final_assessment": "Demo day: a live presentation and demonstration of the deployed capstone to a mock client panel, followed by a handover walkthrough and a graded documentation package review.",
+  "modules": [
+    {
+      "code": "R1-M01",
+      "title": "Capstone Discovery, Scoping and Architecture",
+      "hours": 16,
+      "description": "Learners receive a mock-client brief and run a compressed but realistic front-end engagement: structured discovery, requirements, a costed proposal and an architecture design document. The module ends with a go/no-go gate review in which each team pitches its plan before being allowed to build. Deliverables from this module become the contract for the build that follows.",
+      "purpose": "To convert a raw client brief into an approved, risk-assessed build plan and to set the delivery standards for the rest of the capstone.",
+      "concepts_skills": [
+        "Mock-client brief interpretation and stakeholder identification",
+        "Structured discovery interviewing and note synthesis",
+        "Functional and non-functional requirements with acceptance criteria",
+        "Scope boundaries, assumptions and effort estimation",
+        "Architecture design document writing",
+        "Milestone planning and risk registers",
+        "Go/no-go gate preparation and pitch delivery"
+      ],
+      "why_important": "Most failed deployments are scoped before the first line of code is written; disciplined discovery and architecture prevent that failure.",
+      "prerequisites": "Learners should have completed O1, O2, P1 and the School Q specialisation.",
+      "objectives": [
+        "Run a structured discovery interview and synthesise findings into documented requirements",
+        "Draft a proposal with explicit scope, out-of-scope items and estimates",
+        "Produce an architecture design document with diagrams and decision records",
+        "Build a milestone plan and risk register for the build phase",
+        "Pitch the plan and answer challenge questions at the go/no-go gate"
+      ],
+      "activities": [
+        "Discovery interview role-play with an instructor acting as the mock client",
+        "Requirements and proposal workshop using the capstone brief",
+        "Architecture design document clinic with peer review",
+        "Go/no-go gate pitch with panel questioning"
+      ],
+      "competencies": [
+        "Can translate a client brief into an approved scope and proposal",
+        "Can design and document a solution architecture suitable for build",
+        "Can plan milestones and identify delivery risks with mitigations",
+        "Can present and defend a delivery plan under questioning"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The Mock-Client Brief and Structured Discovery Interviews",
+          "hours": 6,
+          "description": "The capstone opens with a realistic client engagement. Learners receive the mock-client brief, identify stakeholders and success criteria, and prepare a discovery plan with open questions. They then run a structured discovery interview, capture notes, and audit the client's data sources and systems. The chapter closes by writing a findings summary that anchors all later scoping.",
+          "understanding": "Learners understand that the brief is only the start of an engagement, and that disciplined discovery is what surfaces the requirements the client did not write down.",
+          "why_important": "Skipping discovery is the most common cause of building the wrong thing for the right client.",
+          "terms": [
+            "mock-client brief",
+            "stakeholder map",
+            "discovery interview",
+            "open questions",
+            "data audit",
+            "findings summary"
+          ],
+          "examples": [
+            "An insurance operations brief with a vague automate-claims request",
+            "A stakeholder map for a three-person client team",
+            "A discovery interview script with open questions",
+            "A data audit table listing source systems and formats"
+          ],
+          "applications": [
+            "Pre-kickoff discovery on an enterprise AI deployment",
+            "Data readiness assessment before an integration project"
+          ],
+          "exercises": [
+            "Highlight unknowns in the brief and list questions",
+            "Role-play the discovery interview in pairs",
+            "Draft the findings summary for instructor review"
+          ],
+          "prereq_concepts": "Learners need the discovery interviewing and stakeholder mapping skills from O1.",
+          "outcomes": [
+            "Identify stakeholders and success criteria from a client brief",
+            "Prepare and run a structured discovery interview",
+            "Audit client data sources and constraints",
+            "Synthesise findings into a written summary"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Reading the Mock-Client Brief and Mapping the Stakeholders",
+              "description": "Learners receive the capstone brief and dissect it like a consultant: what the client says, what they mean, and what they have not said. They map stakeholders, their goals and their influence, and draft the initial question list. The output is a discovery plan ready for the client interview.",
+              "concepts": [
+                "Brief interpretation",
+                "Stakeholder mapping",
+                "Discovery planning"
+              ],
+              "topics": [
+                "Anatomy of the mock-client brief",
+                "Explicit versus implied requirements",
+                "Stakeholder roles, goals and influence",
+                "Drafting open discovery questions"
+              ],
+              "terms": [
+                "client brief",
+                "stakeholder map",
+                "success criteria",
+                "discovery plan"
+              ],
+              "example": "Demo: annotating the sample claims-automation brief line by line to surface hidden assumptions.",
+              "hands_on": "Each team dissects its assigned brief and produces a stakeholder map and a first question list.",
+              "objective": "Learners will be able to break down a client brief into stakeholders, goals and open questions.",
+              "outcome": "A completed brief analysis sheet with stakeholder map and prioritised question list.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Running the Structured Discovery Interview with the Mock Client",
+              "description": "The instructor plays the mock client while teams run a timed, structured discovery interview. Learners practise open questions, active listening and note-taking, and avoid leading questions that plant answers. Afterwards teams compare notes and identify where groups heard different things.",
+              "concepts": [
+                "Open questioning",
+                "Active listening",
+                "Interview note-taking"
+              ],
+              "topics": [
+                "Interview structure and timeboxes",
+                "Open versus leading questions",
+                "Note-taking templates",
+                "Managing client expectations during discovery"
+              ],
+              "terms": [
+                "open question",
+                "leading question",
+                "five whys",
+                "interview notes"
+              ],
+              "example": "Demo: an instructor models a weak interview and then a strong one, against the same brief.",
+              "hands_on": "Teams conduct a twenty-minute recorded discovery interview with the mock client and swap notes for critique.",
+              "objective": "Learners will be able to conduct a structured client interview that surfaces unstated requirements.",
+              "outcome": "A normalised interview notes document listing confirmed facts and open questions.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Auditing Client Data Sources, Systems and Constraints",
+              "description": "Before any promise is made, learners audit what the client actually has: data files, systems, access rules and constraints. They inventory sources, assess quality and flag risks such as missing fields or compliance limits. The audit determines what is feasible in the build phase that follows.",
+              "concepts": [
+                "Data inventory",
+                "Quality assessment",
+                "Constraint analysis"
+              ],
+              "topics": [
+                "Source system inventory",
+                "Data quality dimensions",
+                "Access, privacy and compliance constraints",
+                "Feasibility flags for the proposal"
+              ],
+              "terms": [
+                "data audit",
+                "data quality",
+                "PII",
+                "system inventory"
+              ],
+              "example": "Demo: profiling the sample client dataset to find missing values, duplicates and format drift.",
+              "hands_on": "Teams profile the provided client data pack and complete a data audit table with risk flags.",
+              "objective": "Learners will be able to audit client data and systems and translate findings into feasibility constraints.",
+              "outcome": "A completed data audit table with quality scores and risk flags per source.",
+              "hours": 2.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Requirements, Scope Boundaries and the Costed Proposal",
+          "hours": 5,
+          "description": "Discovery findings become the contract for the build. Learners write functional and non-functional requirements with testable acceptance criteria, draw explicit scope boundaries, and estimate effort per work package. They assemble these into a proposal the mock client can approve, including out-of-scope items and a confirmed assumption log.",
+          "understanding": "Learners understand that a proposal is a risk-management instrument, and that every unclear requirement or unstated assumption becomes a future conflict.",
+          "why_important": "Clear requirements and scope boundaries protect both client and engineer when change arrives mid-project.",
+          "terms": [
+            "functional requirement",
+            "non-functional requirement",
+            "acceptance criterion",
+            "scope creep",
+            "assumption log",
+            "effort estimate"
+          ],
+          "examples": [
+            "A requirements sheet for an AI triage feature",
+            "An in-scope and out-of-scope table for the capstone",
+            "An effort estimate with buffer rationale",
+            "A proposal document with a sign-off block"
+          ],
+          "applications": [
+            "Pre-build contracting on a client engagement",
+            "Change-request baseline for delivered software"
+          ],
+          "exercises": [
+            "Rewrite vague requirements as testable ones",
+            "Defend scope decisions in review",
+            "Assemble the full proposal document"
+          ],
+          "prereq_concepts": "Learners apply the requirements engineering and prioritisation skills from O2.",
+          "outcomes": [
+            "Write testable functional and non-functional requirements",
+            "Define scope boundaries with a confirmed assumption log",
+            "Estimate effort with stated buffers",
+            "Assemble a client-ready proposal"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing Functional and Non-Functional Requirements with Acceptance Criteria",
+              "description": "Learners convert discovery notes into requirements a reviewer can test. Each requirement gets acceptance criteria, and non-functional needs such as latency, cost and privacy are stated explicitly. The requirements sheet becomes the backbone of the proposal and of later acceptance testing.",
+              "concepts": [
+                "Requirements specification",
+                "Acceptance criteria",
+                "Non-functional requirements"
+              ],
+              "topics": [
+                "From interview notes to requirement statements",
+                "Writing testable acceptance criteria",
+                "Non-functional categories: performance, cost, security",
+                "Traceability from stakeholder goal to requirement"
+              ],
+              "terms": [
+                "acceptance criterion",
+                "NFR",
+                "traceability matrix",
+                "requirement ID"
+              ],
+              "example": "Demo: rewriting the system should be fast into a measurable latency requirement with a test.",
+              "hands_on": "Teams draft at least twelve requirements for their capstone and attach acceptance criteria to each.",
+              "objective": "Learners will be able to write testable requirements with measurable acceptance criteria.",
+              "outcome": "A requirements sheet with traceable IDs and acceptance criteria for every requirement.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Drawing the Line: In Scope, Out of Scope and Assumptions",
+              "description": "Scope is defined by what is excluded as much as by what is included. Learners classify candidate features, cut the ones that do not serve the stated goal, and record assumptions the client must confirm. They practise saying no with reasons the client can accept.",
+              "concepts": [
+                "Scope definition",
+                "Prioritisation",
+                "Assumption logging"
+              ],
+              "topics": [
+                "In-scope, out-of-scope and stretch lists",
+                "MoSCoW prioritisation under a fixed deadline",
+                "Assumption and dependency logs",
+                "Communicating a refusal constructively"
+              ],
+              "terms": [
+                "scope boundary",
+                "MoSCoW",
+                "assumption log",
+                "scope creep"
+              ],
+              "example": "Demo: cutting a requested chat feature from the capstone scope with a written rationale and a deferred option.",
+              "hands_on": "Teams produce a scope table for their capstone with explicit out-of-scope items and client-facing justifications.",
+              "objective": "Learners will be able to define and defend explicit scope boundaries for a fixed-time engagement.",
+              "outcome": "A one-page scope statement with out-of-scope items and a confirmed assumption log.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Estimating Effort and Assembling the Capstone Proposal",
+              "description": "With requirements and scope set, learners estimate effort per work package and add honest buffers with rationale. They assemble the proposal document: goals, scope, approach, estimates, risks and a sign-off block. The completed proposal is submitted for the mock client's approval.",
+              "concepts": [
+                "Effort estimation",
+                "Proposal structure",
+                "Risk-aware planning"
+              ],
+              "topics": [
+                "Bottom-up estimation by work package",
+                "Buffers and why they exist",
+                "Proposal sections and narrative flow",
+                "The sign-off block and what approval means"
+              ],
+              "terms": [
+                "work package",
+                "buffer",
+                "proposal",
+                "sign-off"
+              ],
+              "example": "Demo: estimating the RAG feature work package from tasks to hours with a written buffer rationale.",
+              "hands_on": "Teams build a bottom-up estimate for their capstone and assemble the full proposal for submission.",
+              "objective": "Learners will be able to estimate effort per work package and assemble a costed client proposal.",
+              "outcome": "A submitted proposal document with estimates, a risk section and a sign-off block.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Architecture Design Document, Milestones and the Go/No-Go Gate",
+          "hours": 5,
+          "description": "The approved proposal is turned into a buildable design. Learners write the architecture design document with component views and decision records, plan sprints and milestones, and open a risk register. The module closes with the go/no-go gate, where each team pitches its plan and is judged ready, or not, to build.",
+          "understanding": "Learners understand that the architecture document and the gate exist to make risk visible before code is written, and that passing the gate is an earned decision, not a formality.",
+          "why_important": "A written architecture and an honest gate review catch design risks while they are still cheap to fix.",
+          "terms": [
+            "architecture design document",
+            "architecture decision record",
+            "milestone plan",
+            "risk register",
+            "go/no-go gate",
+            "sprint zero"
+          ],
+          "examples": [
+            "A capstone ADD with component and data views",
+            "An ADR choosing FastAPI with rejected alternatives",
+            "A three-sprint milestone plan",
+            "A risk register with mitigations and owners"
+          ],
+          "applications": [
+            "Design authority review before an enterprise build",
+            "Internal gate reviews for delivery readiness"
+          ],
+          "exercises": [
+            "Draft the ADD for the capstone",
+            "Peer-review another team's design",
+            "Pitch and defend the plan at the gate"
+          ],
+          "prereq_concepts": "Learners apply architecture views, ADRs and design review skills from P1 and P2.",
+          "outcomes": [
+            "Produce an architecture design document with diagrams and ADRs",
+            "Plan sprints and milestones with dependencies",
+            "Maintain a risk register with mitigations",
+            "Pitch a delivery plan at a gate review"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Designing the Solution and Writing the Architecture Design Document",
+              "description": "Learners turn requirements into a component design: frontend, API, data stores, AI services and integrations. They capture the design in the ADD with diagrams and at least two architecture decision records. Peer review then challenges every choice before the gate presentation.",
+              "concepts": [
+                "Component decomposition",
+                "Architecture decision records",
+                "Design documentation"
+              ],
+              "topics": [
+                "Mapping requirements to components",
+                "Container and data-flow diagrams",
+                "Writing ADRs with alternatives",
+                "Design review etiquette and challenge questions"
+              ],
+              "terms": [
+                "ADD",
+                "ADR",
+                "container diagram",
+                "design review"
+              ],
+              "example": "Demo: sketching the capstone container diagram and converting one design choice into a completed ADR.",
+              "hands_on": "Teams draft their ADD with two diagrams and two ADRs, then run a structured peer review.",
+              "objective": "Learners will be able to design and document a solution architecture ready for build.",
+              "outcome": "A reviewed architecture design document with diagrams and decision records.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Planning Milestones and Opening the Risk Register",
+              "description": "The build is broken into three sprints with weekly milestones, demo dates and dependencies. Learners identify what could go wrong across data, integration, scope and people, and record risks with likelihood, impact and mitigation. The plan must survive contact with the gate panel.",
+              "concepts": [
+                "Milestone planning",
+                "Dependency mapping",
+                "Risk management"
+              ],
+              "topics": [
+                "Sprint and milestone structure",
+                "Critical path and dependencies",
+                "Risk identification, scoring and mitigation",
+                "Escalation triggers and owners"
+              ],
+              "terms": [
+                "milestone",
+                "critical path",
+                "risk register",
+                "mitigation"
+              ],
+              "example": "Demo: scoring the client-data-arrives-late risk and writing a mitigation that changes the sprint order.",
+              "hands_on": "Teams produce a three-sprint plan with milestone dates and a risk register of at least six scored risks.",
+              "objective": "Learners will be able to plan milestone-based delivery with an actively managed risk register.",
+              "outcome": "A milestone plan plus a scored risk register with mitigation owners.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Pitching the Build Plan at the Go/No-Go Gate",
+              "description": "Each team pitches its proposal, architecture and plan to a panel playing the client and delivery leadership. The panel challenges estimates, risks and design choices in a question round. A documented go, no-go or go-with-conditions decision is issued before any build work begins.",
+              "concepts": [
+                "Executive pitching",
+                "Objection handling",
+                "Gate decision"
+              ],
+              "topics": [
+                "Pitch structure: problem, solution, plan, risks",
+                "Handling challenge questions with evidence",
+                "Go, no-go and conditional decisions",
+                "Recording gate outcomes and conditions"
+              ],
+              "terms": [
+                "gate review",
+                "no-go",
+                "conditional go",
+                "decision log"
+              ],
+              "example": "Demo: a strong gate pitch delivered in six minutes, followed by a panel question sequence with model answers.",
+              "hands_on": "Each team delivers a six-minute gate pitch and answers panel questions; the decision is minuted.",
+              "objective": "Learners will be able to pitch and defend a delivery plan at a decision gate.",
+              "outcome": "A recorded gate decision with conditions and actions assigned to teams.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R1-M02",
+      "title": "Capstone Build: Application, AI Features and Integrations",
+      "hours": 36,
+      "description": "The build core of the capstone: three iterative sprints that take the approved architecture to a feature-complete solution. Sprint one delivers the data layer and core API, sprint two adds the AI features and client integrations, and sprint three completes the user workflow, guardrails and acceptance testing. Tests are written along the way, not afterwards, and every sprint ends with a client demo and a change-request triage.",
+      "purpose": "To give learners the experience of sustained, milestone-driven delivery with real feedback loops, continuous testing and evolving requirements.",
+      "concepts_skills": [
+        "Repository and environment setup to production standards",
+        "Data ingestion, cleaning and storage layer construction",
+        "Core API design and implementation with tests",
+        "AI feature implementation with LLM calls and RAG",
+        "External integrations via API clients and webhooks",
+        "Sprint demos and client change-request handling",
+        "Continuous testing: unit, integration and evaluation suites"
+      ],
+      "why_important": "Forward deployed engineers deliver in front of customers; iterative builds with demos and change control are how that happens without chaos.",
+      "prerequisites": "R1-M01 must be completed: no build starts without an approved architecture and a recorded gate decision.",
+      "objectives": [
+        "Set up a capstone repository with CI, environments and coding standards",
+        "Implement the data layer and core API to the approved design",
+        "Deliver AI features connected to client knowledge via RAG",
+        "Integrate external systems and handle webhook events reliably",
+        "Demo each sprint increment to the mock client and negotiate change requests"
+      ],
+      "activities": [
+        "Sprint planning and demo days with the instructor as client",
+        "Test-driven implementation labs for the API and AI features",
+        "Integration clinic connecting the solution to the mock client systems",
+        "Change-request triage exercise mid-sprint"
+      ],
+      "competencies": [
+        "Can build to an architecture incrementally with working software each sprint",
+        "Can test API, AI and integration layers continuously",
+        "Can present progress to a client and incorporate feedback safely"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Build Sprint One: Repository, Data Layer and the Core API",
+          "hours": 12,
+          "description": "The build begins. Teams set up the shared repository to production standards, then implement the data ingestion and storage layer and the core API endpoints, testing as they go. The sprint ends with the first client demo of the working skeleton and an updated plan. Demo feedback is logged as the first change requests.",
+          "understanding": "Learners understand how an approved architecture is realised in disciplined increments, and why a thin end-to-end skeleton beats complete components built in isolation.",
+          "why_important": "Sprint one proves the whole pipeline, from repository to demo, while the budget for change is still large.",
+          "terms": [
+            "repository standards",
+            "ingestion pipeline",
+            "seed data",
+            "API contract",
+            "CI gate",
+            "walking skeleton"
+          ],
+          "examples": [
+            "A FastAPI skeleton with health and domain endpoints",
+            "An ingestion script loading the client data pack into PostgreSQL",
+            "A pytest suite running in GitHub Actions",
+            "A sprint one demo script listing the three things to show"
+          ],
+          "applications": [
+            "Sprint zero setup on real delivery teams",
+            "Walking-skeleton-first delivery on integration projects"
+          ],
+          "exercises": [
+            "Stand up the repository with CI passing",
+            "Implement ingestion for the client data pack",
+            "Demo the skeleton to the mock client"
+          ],
+          "prereq_concepts": "Learners apply FastAPI, PostgreSQL, Git workflow and CI skills from earlier programme courses.",
+          "outcomes": [
+            "Set up a shared repository with standards and CI",
+            "Implement and test the data ingestion layer",
+            "Deliver core API endpoints against a contract",
+            "Run a client demo of the sprint one increment"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Setting Up the Capstone Repository, Environments and CI",
+              "description": "Teams create the shared repository and enforce the standards the rest of the build depends on: branch rules, commit conventions, linting, formatting, tests and a CI pipeline. Environments for local, staging and production are defined with configuration separation. A Definition of Done is agreed for all sprint work.",
+              "concepts": [
+                "Repository engineering",
+                "Environment configuration",
+                "Definition of Done"
+              ],
+              "topics": [
+                "Branching model and commit conventions",
+                "Linting and formatting hooks",
+                "Secrets and configuration management",
+                "CI pipeline gates",
+                "Definition of Done for the build"
+              ],
+              "terms": [
+                "branch protection",
+                "pre-commit hook",
+                "CI gate",
+                "Definition of Done"
+              ],
+              "example": "Demo: a commit that fails the CI gate and is fixed to pass lint, format and tests in GitHub Actions.",
+              "hands_on": "Teams stand up their repositories, configure CI with lint and test gates, and push a passing skeleton commit.",
+              "objective": "Learners will be able to set up a team repository with CI gates and shared engineering standards.",
+              "outcome": "A repository with passing CI, branch protection and a written Definition of Done.",
+              "hours": 3.0
+            },
+            {
+              "n": 2,
+              "title": "Building the Data Ingestion and Storage Layer",
+              "description": "Teams implement ingestion for the client data pack: loading, cleaning, validating and storing data in the designed schema. Migrations are versioned and seed data makes every environment reproducible. Validation failures are surfaced as actionable errors, not silent drops.",
+              "concepts": [
+                "Data ingestion",
+                "Schema management",
+                "Data validation"
+              ],
+              "topics": [
+                "Loading raw client files",
+                "Cleaning and normalisation rules",
+                "Versioned migrations",
+                "Validation and quarantine patterns",
+                "Seed data for reproducibility"
+              ],
+              "terms": [
+                "ingestion pipeline",
+                "migration",
+                "seed data",
+                "quarantine table"
+              ],
+              "example": "Demo: running the ingestion script on a messy sample file and inspecting the quarantined rows.",
+              "hands_on": "Teams implement and test an ingestion pipeline that loads the client data pack into the designed schema.",
+              "objective": "Learners will be able to build a validated ingestion and storage layer from client data sources.",
+              "outcome": "A tested ingestion pipeline with versioned migrations and reproducible seed data.",
+              "hours": 3.0
+            },
+            {
+              "n": 3,
+              "title": "Implementing the Core API Endpoints with Tests",
+              "description": "The walking skeleton takes shape: core API endpoints are implemented against the contract agreed in the ADD. Learners write unit and integration tests for each route as they code, not afterwards. Error responses and edge cases are defined behaviour rather than accidents.",
+              "concepts": [
+                "API implementation",
+                "Test-driven development",
+                "Error handling"
+              ],
+              "topics": [
+                "Implementing routes against the API contract",
+                "Unit and integration tests per endpoint",
+                "Error response standards",
+                "Test fixtures and factories"
+              ],
+              "terms": [
+                "API contract",
+                "integration test",
+                "fixture",
+                "error schema"
+              ],
+              "example": "Demo: building the ticket-list endpoint test-first and watching it fail meaningfully before implementation.",
+              "hands_on": "Teams implement their core endpoints with a pytest suite covering the happy path and two failure modes each.",
+              "objective": "Learners will be able to implement tested API endpoints that conform to a documented contract.",
+              "outcome": "Core API routes passing a suite of unit and integration tests in CI.",
+              "hours": 3.0
+            },
+            {
+              "n": 4,
+              "title": "Sprint One Demo: Walking the Client Through the Skeleton",
+              "description": "Sprint one closes with the first client demo. Teams rehearse a short narrative covering what works, what is stubbed and what comes next, then run the skeleton live. The mock client reacts with feedback and first change requests, which are captured in a log for triage.",
+              "concepts": [
+                "Incremental demoing",
+                "Feedback capture",
+                "Expectation management"
+              ],
+              "topics": [
+                "Demo narrative for technical and client audiences",
+                "Showing stubs honestly",
+                "Capturing feedback and change requests",
+                "Updating the plan after the demo"
+              ],
+              "terms": [
+                "demo script",
+                "stub",
+                "change-request log",
+                "parking lot"
+              ],
+              "example": "Demo: the first change request of the capstone is logged live in front of the class.",
+              "hands_on": "Teams deliver a ten-minute sprint one demo to the mock client and log every piece of feedback for triage.",
+              "objective": "Learners will be able to deliver an honest sprint demo and capture client feedback systematically.",
+              "outcome": "A delivered sprint one demo with a complete change-request log and an updated milestone plan.",
+              "hours": 3.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Build Sprint Two: AI Features, RAG and Client Integrations",
+          "hours": 14,
+          "description": "Sprint two delivers the intelligence and the connections. Teams implement the first AI feature end to end, wire retrieval-augmented generation to the client's knowledge, and integrate external systems through API clients and webhooks. Continuous testing now includes evaluation suites for AI behaviour, and the sprint demo brings a fresh round of change requests.",
+          "understanding": "Learners understand how AI features and external integrations are added to a working skeleton without destabilising it, and why AI features need evaluation suites as much as code needs tests.",
+          "why_important": "This is the differentiating sprint of the capstone: it demonstrates the AI-plus-integration delivery that defines forward deployed engineering.",
+          "terms": [
+            "LLM feature",
+            "RAG",
+            "chunking strategy",
+            "evaluation suite",
+            "API client",
+            "webhook",
+            "retry policy"
+          ],
+          "examples": [
+            "An AI triage endpoint classifying incoming tickets",
+            "A RAG pipeline answering from the client handbook",
+            "A webhook receiver for the client ticketing system",
+            "An evaluation suite scoring retrieval quality on gold questions"
+          ],
+          "applications": [
+            "Adding generative features to an enterprise workflow",
+            "Integrating SaaS systems into a delivered AI solution"
+          ],
+          "exercises": [
+            "Implement and evaluate the first AI feature",
+            "Build and test one external integration",
+            "Run the sprint two demo and triage change requests"
+          ],
+          "prereq_concepts": "Learners apply LLM engineering, RAG and integration skills from Schools J, K and G.",
+          "outcomes": [
+            "Implement an AI feature end to end with evaluation",
+            "Wire RAG to a client corpus with tested chunking",
+            "Integrate external systems via API clients and webhooks",
+            "Maintain test suites across code and AI behaviour",
+            "Demo the sprint increment and triage change requests"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Implementing the First AI Feature from Prompt to Response",
+              "description": "Teams implement the first AI feature, such as ticket triage or summarisation, from prompt design through an API call to a typed response in the application. Prompts, model parameters and output parsing live in versioned code, and a golden-set evaluation guards behaviour. Latency and cost are measured, not ignored.",
+              "concepts": [
+                "Prompt engineering in code",
+                "LLM API integration",
+                "Output structuring"
+              ],
+              "topics": [
+                "Designing the prompt for the feature",
+                "Calling the LLM API with error handling",
+                "Structured outputs and parsing guards",
+                "Golden-set evaluation basics",
+                "Latency and cost measurement"
+              ],
+              "terms": [
+                "prompt template",
+                "golden set",
+                "structured output",
+                "token cost"
+              ],
+              "example": "Demo: evolving the triage prompt from a weak first version to one that scores above ninety percent on the golden set.",
+              "hands_on": "Teams implement their first AI feature behind an API endpoint with a golden-set evaluation run in CI.",
+              "objective": "Learners will be able to implement a production-shaped AI feature with measured behaviour and costs.",
+              "outcome": "A working AI feature endpoint with a passing golden-set evaluation and a cost estimate.",
+              "hours": 3.0
+            },
+            {
+              "n": 2,
+              "title": "Wiring Retrieval-Augmented Generation to Client Knowledge",
+              "description": "The AI feature is grounded in the client's own documents. Teams build the RAG path: ingestion, chunking, embedding, vector storage and retrieval into the prompt. Retrieval quality is tested with gold questions before the generation layer is judged.",
+              "concepts": [
+                "Chunking strategy",
+                "Embedding pipeline",
+                "Retrieval evaluation"
+              ],
+              "topics": [
+                "Chunking documents for the client corpus",
+                "Embedding and vector storage choices",
+                "Retrieval into the prompt template",
+                "Evaluating retrieval with gold questions",
+                "Hybrid search and reranking options"
+              ],
+              "terms": [
+                "chunking",
+                "embedding",
+                "vector store",
+                "retrieval precision"
+              ],
+              "example": "Demo: comparing three chunk sizes on the client handbook and reading the retrieval scores side by side.",
+              "hands_on": "Teams build the RAG path over the client corpus and evaluate retrieval quality on a set of gold questions.",
+              "objective": "Learners will be able to build a RAG feature grounded in client knowledge with evaluated retrieval.",
+              "outcome": "A RAG pipeline answering from the client corpus with retrieval scores above the agreed threshold.",
+              "hours": 3.0
+            },
+            {
+              "n": 3,
+              "title": "Integrating External Systems with API Clients and Webhooks",
+              "description": "Delivered solutions live inside the client's system landscape. Teams implement one outbound API client and one inbound webhook receiver with authentication, retries and idempotency. Failure modes are tested against a fake service before touching the mock client's sandbox.",
+              "concepts": [
+                "API client design",
+                "Webhook handling",
+                "Resilient integration"
+              ],
+              "topics": [
+                "Authenticated API clients with retries",
+                "Webhook receivers and payload validation",
+                "Idempotency and deduplication",
+                "Testing against a fake service",
+                "Integration configuration and secrets"
+              ],
+              "terms": [
+                "API client",
+                "webhook",
+                "idempotency key",
+                "circuit breaker"
+              ],
+              "example": "Demo: replaying the same webhook payload twice to show why the idempotency key matters.",
+              "hands_on": "Teams implement one API client and one webhook receiver, tested against a local fake of the external system.",
+              "objective": "Learners will be able to integrate external systems reliably with authentication, retries and idempotency.",
+              "outcome": "A working outbound integration and webhook receiver with resilience tests passing in CI.",
+              "hours": 3.0
+            },
+            {
+              "n": 4,
+              "title": "Testing Along the Way: Unit, Integration and Evaluation Suites",
+              "description": "Mid-sprint is the hardest time to keep quality up. Learners consolidate the test pyramid for an AI application: unit tests, integration tests and evaluation suites, all running in CI. Flaky tests are triaged, and the suite must be green before the sprint demo.",
+              "concepts": [
+                "Test pyramid",
+                "AI evaluation",
+                "CI discipline"
+              ],
+              "topics": [
+                "Consolidating the test pyramid",
+                "Where evaluation suites fit",
+                "Triage of flaky tests",
+                "Green-before-demo policy"
+              ],
+              "terms": [
+                "test pyramid",
+                "flaky test",
+                "eval harness",
+                "regression suite"
+              ],
+              "example": "Demo: a flaky integration test is quarantined, root-caused and stabilised within the session.",
+              "hands_on": "Teams audit their suites, fix or quarantine flaky tests, and wire all suites into a pre-demo CI gate.",
+              "objective": "Learners will be able to maintain unit, integration and evaluation suites that gate every sprint demo.",
+              "outcome": "A fully green CI pipeline across unit, integration and evaluation suites before the demo.",
+              "hours": 2.5
+            },
+            {
+              "n": 5,
+              "title": "Sprint Two Demo and Triaging the Client Change Requests",
+              "description": "The sprint two demo shows the AI features working against real client data and the first integration. The mock client then issues structured change requests that conflict with the remaining plan. Teams triage what fits, what is deferred and what costs extra, and update the plan transparently.",
+              "concepts": [
+                "Change-request triage",
+                "Scope negotiation",
+                "Transparent replanning"
+              ],
+              "topics": [
+                "Demo narrative for AI behaviour",
+                "Handling can-it-also requests",
+                "Impact assessment of change requests",
+                "Replanning and communicating the effect",
+                "Recording decisions in the change log"
+              ],
+              "terms": [
+                "change request",
+                "impact assessment",
+                "deferred backlog",
+                "replan"
+              ],
+              "example": "Demo: a change request is scored for impact and answered with three options: absorb, defer or renegotiate.",
+              "hands_on": "Teams deliver the sprint two demo, then triage three injected change requests and present their decisions.",
+              "objective": "Learners will be able to demo AI behaviour and triage client change requests against a fixed plan.",
+              "outcome": "A delivered sprint two demo plus a triaged change-request log with a revised milestone plan.",
+              "hours": 2.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Build Sprint Three: User Workflow, Guardrails and Acceptance",
+          "hours": 10,
+          "description": "The final build sprint makes the solution usable and defensible. Teams build the user-facing workflow around the AI features, add guardrails for prompts, errors and fallbacks, and run acceptance testing against the requirements document. The sprint ends with the scope-freeze demo that admits the build to the hardening phase.",
+          "understanding": "Learners understand that users judge the whole solution by its weakest state, and that guardrails and acceptance testing are how AI features become dependable.",
+          "why_important": "Sprint three converts a working backend into a solution a client can actually use and formally accept.",
+          "terms": [
+            "user workflow",
+            "prompt guardrail",
+            "fallback path",
+            "acceptance testing",
+            "scope freeze",
+            "error state"
+          ],
+          "examples": [
+            "A review workflow with human approval before AI actions",
+            "A guardrail that refuses off-scope requests politely",
+            "An acceptance test matrix traced to requirements",
+            "A scope-freeze checklist for hardening"
+          ],
+          "applications": [
+            "Human-in-the-loop design for enterprise AI",
+            "User acceptance testing on client engagements"
+          ],
+          "exercises": [
+            "Build the user workflow around the AI core",
+            "Run acceptance tests against the requirements sheet",
+            "Agree scope freeze with the mock client"
+          ],
+          "prereq_concepts": "Learners apply frontend workflow and evaluation skills from Schools G, J and K.",
+          "outcomes": [
+            "Build a user-facing workflow around AI features",
+            "Add guardrails, error states and fallbacks",
+            "Run acceptance testing traced to requirements",
+            "Agree and record a scope freeze"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Building the User-Facing Workflow Around the AI Features",
+              "description": "The AI features gain a front line: screens and flows where users trigger AI actions, inspect outputs, edit them and approve outcomes. Teams build the critical user journey end to end with sensible loading and empty states. The workflow keeps a human decision where the risk is highest.",
+              "concepts": [
+                "User journey design",
+                "Human-in-the-loop",
+                "Interface states"
+              ],
+              "topics": [
+                "Mapping the critical user journey",
+                "Review and approve patterns for AI output",
+                "Loading, empty and error states",
+                "Accessibility and copy clarity"
+              ],
+              "terms": [
+                "user journey",
+                "human-in-the-loop",
+                "empty state",
+                "approval step"
+              ],
+              "example": "Demo: the triage screen where an operator edits an AI suggestion before it is committed.",
+              "hands_on": "Teams implement the critical user journey of their solution with a human approval checkpoint.",
+              "objective": "Learners will be able to build a user workflow that wraps AI features in review and approval steps.",
+              "outcome": "A complete critical user journey running against the live API and AI features.",
+              "hours": 3.0
+            },
+            {
+              "n": 2,
+              "title": "Adding Prompt Guardrails, Error States and Fallbacks",
+              "description": "AI features fail strangely: off-scope questions, junk input, upstream outages. Teams add prompt guardrails, input validation and honest error states, and design fallback paths such as rules-based replies or human escalation. Every guardrail gets a test that proves it fires.",
+              "concepts": [
+                "Prompt guardrails",
+                "Input validation",
+                "Graceful degradation"
+              ],
+              "topics": [
+                "Off-scope and prompt-injection defence",
+                "Validation of user inputs",
+                "Fallback and escalation design",
+                "Testing guardrails deliberately"
+              ],
+              "terms": [
+                "guardrail",
+                "prompt injection",
+                "fallback path",
+                "escalation"
+              ],
+              "example": "Demo: a prompt-injection attempt hidden in a ticket field is caught by the guardrail and logged for review.",
+              "hands_on": "Teams implement and test at least three guardrails with defined fallback paths for their AI features.",
+              "objective": "Learners will be able to guard AI features against misuse and failure with tested fallback paths.",
+              "outcome": "Guardrails and fallback paths implemented, tested and demonstrated on adversarial inputs.",
+              "hours": 3.0
+            },
+            {
+              "n": 3,
+              "title": "Acceptance Testing the Build Against the Requirements Document",
+              "description": "The requirements sheet from module one becomes the verdict. Teams walk every acceptance criterion and record pass, fail or waived, with evidence attached. Failures are triaged into the bug list that hardening will resolve, and waivers need the client's explicit agreement.",
+              "concepts": [
+                "Acceptance testing",
+                "Traceability",
+                "Waiver management"
+              ],
+              "topics": [
+                "Building the acceptance test matrix",
+                "Evidence capture per criterion",
+                "Fail, fix and retest cycles",
+                "Waivers and their cost"
+              ],
+              "terms": [
+                "acceptance matrix",
+                "traceability",
+                "waiver",
+                "bug triage"
+              ],
+              "example": "Demo: one acceptance criterion fails, the fix is estimated, and the client agrees to a targeted waiver.",
+              "hands_on": "Teams execute the acceptance matrix over their build and produce a pass-fail report with evidence.",
+              "objective": "Learners will be able to run acceptance testing traced to the original requirements.",
+              "outcome": "A signed acceptance report with evidence per criterion and a triaged defect list.",
+              "hours": 2.0
+            },
+            {
+              "n": 4,
+              "title": "Sprint Three Demo and Freezing Scope for Hardening",
+              "description": "The build phase closes with the sprint three demo of the full user workflow. The mock client reviews the acceptance report and the residual defect list, then agrees the scope freeze. From this point changes are defects, not features, and the team pivots to hardening.",
+              "concepts": [
+                "Scope freeze",
+                "Defect policy",
+                "Delivery milestones"
+              ],
+              "topics": [
+                "Demoing the complete user journey",
+                "Presenting the acceptance report",
+                "Negotiating the freeze line",
+                "Defect-versus-feature policy after freeze"
+              ],
+              "terms": [
+                "scope freeze",
+                "defect policy",
+                "residual risk",
+                "feature backlog"
+              ],
+              "example": "Demo: the client asks for one more feature at freeze and receives a post-launch backlog proposal instead.",
+              "hands_on": "Teams deliver the sprint three demo and secure the mock client's recorded scope-freeze agreement.",
+              "objective": "Learners will be able to close a build phase with a client-agreed scope freeze.",
+              "outcome": "A recorded scope-freeze decision with a prioritised defect list entering hardening.",
+              "hours": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "R1-M03",
+      "title": "Capstone Hardening, Deployment and Client Delivery",
+      "hours": 18,
+      "description": "With the build feature-complete, learners harden and ship it: closing test coverage gaps, running a security review and executing a load sanity check. The solution is deployed with monitoring and alerts, and the client documentation package is assembled. The module and course end with demo day delivery, handover and a structured retrospective.",
+      "purpose": "To take a working build to a deliverable, monitored, documented product and to practise the final client-facing acts of an FDE engagement.",
+      "concepts_skills": [
+        "Test coverage gap analysis and closure",
+        "Security review execution and remediation",
+        "Load sanity checks and performance triage",
+        "Deployment with rollback and cutover planning",
+        "Monitoring, alerting and runbook authoring",
+        "Client documentation package assembly",
+        "Demo day storytelling and live demonstration",
+        "Handover meetings and post-project retrospectives"
+      ],
+      "why_important": "Delivery is not complete when the code works; it is complete when it is deployed, observable, documented and handed over.",
+      "prerequisites": "R1-M02 must be complete with a recorded feature-freeze decision and defect list.",
+      "objectives": [
+        "Close coverage gaps and fix the findings of a security review",
+        "Run a load sanity check and fix identified bottlenecks",
+        "Deploy the solution with monitoring, alerts and a rollback plan",
+        "Assemble and deliver the client documentation package",
+        "Deliver the demo day presentation and run the handover",
+        "Run a retrospective and document lessons for future engagements"
+      ],
+      "activities": [
+        "Security review workshop against the capstone codebase",
+        "Load sanity check laboratory with realistic data volumes",
+        "Deployment dress rehearsal with a forced rollback",
+        "Demo day rehearsal with peer scoring"
+      ],
+      "competencies": [
+        "Can harden a build to delivery standards under time pressure",
+        "Can deploy with observability and a tested rollback path",
+        "Can deliver a client demo and complete a professional handover"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Hardening the Build: Coverage Gaps, Security Review and Load Sanity",
+          "hours": 7,
+          "description": "Between feature-complete and deliverable sits hardening. Teams close test coverage gaps on the riskiest code, run a security review and fix its findings, and execute a load sanity check against expected volumes. The result is a prioritised defect list where must-fix items are closed and deferrals are justified in writing.",
+          "understanding": "Learners understand that hardening is a scoped, time-boxed phase with its own quality gates, not an open-ended polish exercise.",
+          "why_important": "Clients remember the outage at the demo, not the feature that caused it; hardening protects the delivery.",
+          "terms": [
+            "coverage gate",
+            "security finding",
+            "OWASP checklist",
+            "load sanity check",
+            "p95 latency",
+            "must-fix"
+          ],
+          "examples": [
+            "A coverage report driving targeted test writing",
+            "A security checklist review of the API",
+            "A load script hitting the triage endpoint at expected volume",
+            "A defect triage board with must-fix and deferred lanes"
+          ],
+          "applications": [
+            "Pre-go-live hardening sprints on client systems",
+            "Security and performance gates before production access"
+          ],
+          "exercises": [
+            "Close the top coverage gaps",
+            "Fix the security review findings",
+            "Run and interpret the load sanity check"
+          ],
+          "prereq_concepts": "Learners apply testing, security and performance skills from School N.",
+          "outcomes": [
+            "Close targeted coverage gaps on risky code paths",
+            "Run a security review and remediate findings",
+            "Execute and interpret a load sanity check",
+            "Triage defects into must-fix and deferred"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Closing the Test Coverage Gaps Before Delivery",
+              "description": "Coverage reports are read as risk maps, not vanity metrics. Teams identify the riskiest untested paths, such as error handling, permissions and integration edges, and write focused tests to close them. The gate is a stated target on critical modules, not a global percentage.",
+              "concepts": [
+                "Risk-based testing",
+                "Coverage analysis",
+                "Edge-case design"
+              ],
+              "topics": [
+                "Reading coverage reports critically",
+                "Risk-ranking untested paths",
+                "Writing tests for error and permission edges",
+                "Setting a critical-module coverage gate"
+              ],
+              "terms": [
+                "coverage gate",
+                "critical module",
+                "edge case",
+                "regression risk"
+              ],
+              "example": "Demo: a dangerous untested refund path is found in the coverage report and closed with three targeted tests.",
+              "hands_on": "Teams close their top coverage gaps on critical modules and record the gate target reached.",
+              "objective": "Learners will be able to prioritise and close test coverage gaps on the riskiest code paths.",
+              "outcome": "A coverage report meeting the critical-module gate with gaps closed and documented.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Running the Security Review and Fixing the Findings",
+              "description": "Teams review their own solution with a security checklist: authentication, authorisation, input handling, secrets, dependency hygiene and AI-specific risks such as prompt injection. Findings are scored by severity, fixed and retested. Unfixed items are accepted in writing with reasons.",
+              "concepts": [
+                "Security review",
+                "Severity triage",
+                "Secrets hygiene"
+              ],
+              "topics": [
+                "Authentication and authorisation checks",
+                "Input validation and injection risks",
+                "Secrets management and dependency scanning",
+                "AI-specific risks: injection and data leakage",
+                "Severity scoring and remediation"
+              ],
+              "terms": [
+                "OWASP checklist",
+                "severity score",
+                "secret scanning",
+                "prompt injection"
+              ],
+              "example": "Demo: a leaked API key in a commit is caught by secret scanning, rotated and moved to the environment store.",
+              "hands_on": "Teams run the security checklist over the capstone, fix high-severity findings and document residual acceptance.",
+              "objective": "Learners will be able to run a structured security review and remediate or justify every finding.",
+              "outcome": "A security review report with findings fixed, retested or formally accepted.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Executing the Load Sanity Check and Fixing Bottlenecks",
+              "description": "Before deployment, the solution is pushed at expected, not heroic, volumes. Teams script realistic load against the key flows, watch latency and error rates, and fix the first bottleneck they find. The deliverable is a short performance report with p50 and p95 numbers and known limits.",
+              "concepts": [
+                "Load testing",
+                "Latency analysis",
+                "Bottleneck triage"
+              ],
+              "topics": [
+                "Scripting realistic user journeys under load",
+                "Reading latency percentiles and error rates",
+                "Finding the first bottleneck",
+                "Documenting known capacity limits"
+              ],
+              "terms": [
+                "load sanity check",
+                "p95 latency",
+                "throughput",
+                "bottleneck"
+              ],
+              "example": "Demo: the triage endpoint degrades at fifty concurrent users; an index and a cache bring p95 latency back under target.",
+              "hands_on": "Teams run a scripted load check on their key flow, fix the top bottleneck and write the performance report.",
+              "objective": "Learners will be able to run a load sanity check and document realistic capacity numbers.",
+              "outcome": "A performance report with latency percentiles at target volume and remaining limits stated.",
+              "hours": 2.0
+            },
+            {
+              "n": 4,
+              "title": "Triaging the Bug List into Must-Fix and Deferred",
+              "description": "Hardening ends with a decision, not an empty board. Every remaining defect is triaged against demo-day and client risk, and is either fixed with a regression test or deferred with written justification. The mock client signs the deferral list before deployment begins.",
+              "concepts": [
+                "Defect triage",
+                "Risk-based release",
+                "Client sign-off"
+              ],
+              "topics": [
+                "Severity and likelihood scoring for defects",
+                "Demo-day risk assessment",
+                "Writing deferral justifications",
+                "Getting client sign-off on residual defects"
+              ],
+              "terms": [
+                "must-fix",
+                "deferred defect",
+                "residual risk",
+                "sign-off"
+              ],
+              "example": "Demo: two low-severity cosmetic bugs are deferred with a client-approved note in the delivery log.",
+              "hands_on": "Teams triage their full defect list into must-fix and deferred lanes and obtain the mock client's sign-off.",
+              "objective": "Learners will be able to make and communicate defensible release decisions under time pressure.",
+              "outcome": "A signed defect triage list where every deferral has a written justification.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Deployment, Monitoring Setup and the Client Documentation Package",
+          "hours": 6,
+          "description": "The solution goes live in the mock client's environment. Teams rehearse the deployment with cutover and rollback steps, execute it, and activate monitoring and alerting. They then assemble the documentation package, covering runbook, API reference and handover record, that makes the delivery supportable without them.",
+          "understanding": "Learners understand that deployment is a rehearsed procedure with a reversal path, and that documentation is the part of the system that survives the team's departure.",
+          "why_important": "A deployed solution without monitoring or runbooks is a liability handed to the client's operators.",
+          "terms": [
+            "cutover plan",
+            "rollback",
+            "health probe",
+            "alert rule",
+            "runbook",
+            "handover record"
+          ],
+          "examples": [
+            "A cutover checklist with rollback trigger points",
+            "A monitoring dashboard with latency and error panels",
+            "A runbook page for a common incident",
+            "A signed handover record with open items"
+          ],
+          "applications": [
+            "Production go-live on a client engagement",
+            "Operational handover to a client support team"
+          ],
+          "exercises": [
+            "Rehearse the deployment with a forced rollback",
+            "Configure dashboards and alert rules",
+            "Assemble the full documentation package"
+          ],
+          "prereq_concepts": "Learners apply Docker, CI/CD and monitoring skills from Schools L and N.",
+          "outcomes": [
+            "Rehearse a deployment with cutover and rollback steps",
+            "Deploy the solution and activate monitoring",
+            "Configure alert rules with escalation",
+            "Assemble the client documentation package"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Rehearsing the Deployment with Cutover and Rollback Steps",
+              "description": "Deployment is rehearsed before it is performed. Teams write the cutover plan covering pre-checks, deploy steps, smoke tests and rollback triggers, then run it against a staging target including one forced failure. The rehearsal's timings feed the live cutover schedule.",
+              "concepts": [
+                "Cutover planning",
+                "Rollback design",
+                "Smoke testing"
+              ],
+              "topics": [
+                "Cutover checklist structure",
+                "Pre-deployment checks and backups",
+                "Rollback triggers and reversal steps",
+                "Smoke tests proving the system live"
+              ],
+              "terms": [
+                "cutover plan",
+                "rollback trigger",
+                "smoke test",
+                "deployment window"
+              ],
+              "example": "Demo: the rehearsal deliberately deploys a broken build and executes the rollback within five minutes.",
+              "hands_on": "Teams write and rehearse their cutover plan on a staging environment, including one forced rollback.",
+              "objective": "Learners will be able to write and rehearse a deployment plan with tested rollback steps.",
+              "outcome": "A rehearsed cutover plan with recorded timings and a proven rollback path.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Deploying the Solution and Activating Monitoring and Alerts",
+              "description": "The capstone is deployed to the mock client's environment for real. Teams execute the rehearsed cutover, run smoke tests, and activate the monitoring stack: health probes, dashboards and alert rules with escalation paths. The demo-day system is now the deployed system.",
+              "concepts": [
+                "Production deployment",
+                "Observability setup",
+                "Alerting design"
+              ],
+              "topics": [
+                "Executing the cutover checklist",
+                "Health probes and uptime checks",
+                "Dashboards for latency, errors and AI usage",
+                "Alert thresholds and escalation channels"
+              ],
+              "terms": [
+                "health probe",
+                "dashboard",
+                "alert rule",
+                "escalation path"
+              ],
+              "example": "Demo: an alert fires to the team channel when a smoke test drives the error rate above threshold, then resolves.",
+              "hands_on": "Teams deploy the solution live and configure dashboards plus at least three alert rules with owners.",
+              "objective": "Learners will be able to deploy a solution and bring up its monitoring and alerting.",
+              "outcome": "A live deployment with green health probes, dashboards and armed alert rules.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Assembling the Runbook, API Docs and Handover Package",
+              "description": "The delivery is made supportable. Teams write the operations runbook with common incidents and responses, finalise the API reference, and compile the handover record covering architecture decisions, test evidence, deferrals and open items. The package is reviewed as the client's operators would read it.",
+              "concepts": [
+                "Runbook authoring",
+                "API documentation",
+                "Handover record"
+              ],
+              "topics": [
+                "Runbook structure: symptoms, causes, actions",
+                "Keeping API docs honest and current",
+                "Handover record contents and open items",
+                "Writing for operators, not authors"
+              ],
+              "terms": [
+                "runbook",
+                "API reference",
+                "handover record",
+                "open item"
+              ],
+              "example": "Demo: an operator follows the runbook page for alerts firing on ingestion lag without asking the team anything.",
+              "hands_on": "Teams assemble the complete documentation package and have another team resolve an incident using only the runbook.",
+              "objective": "Learners will be able to produce documentation that lets others operate the solution independently.",
+              "outcome": "A complete documentation package validated by an operator-style walkthrough.",
+              "hours": 2.0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Demo Day Delivery, Client Handover and Retrospective",
+          "hours": 5,
+          "description": "The engagement ends in front of an audience. Teams craft and rehearse the demo day story, then deliver it live to a panel including the mock client, fielding questions on design, cost and operations. The course closes with the formal handover meeting and a retrospective that turns the engagement into recorded lessons.",
+          "understanding": "Learners understand that the final demo and handover are the client's last impression and the engineer's first reference project, and that reflection is what makes one project improve the next.",
+          "why_important": "Demo day is the FDE skill in miniature: prove value live, answer honestly, and leave the client able to run the result.",
+          "terms": [
+            "demo day",
+            "narrative arc",
+            "live demo",
+            "handover meeting",
+            "retrospective",
+            "lessons register"
+          ],
+          "examples": [
+            "A five-act demo script from pain to outcome",
+            "A live demo failure handled with composure and a fallback",
+            "A handover agenda with open-item sign-off",
+            "A retrospective board of keep, change and try items"
+          ],
+          "applications": [
+            "Client executive demos on real engagements",
+            "Handover meetings and project close-outs in consultancy"
+          ],
+          "exercises": [
+            "Write and rehearse the demo day script",
+            "Deliver the live demo and answer the panel",
+            "Run the retrospective and publish lessons"
+          ],
+          "prereq_concepts": "Learners apply demo craft and storytelling from P2 to their own delivered project.",
+          "outcomes": [
+            "Craft a demo narrative around client value",
+            "Deliver a live demo and handle panel questions",
+            "Run a formal handover meeting",
+            "Facilitate a retrospective and record lessons"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Crafting and Rehearsing the Demo Day Story",
+              "description": "A demo is a story with a shape: the client's pain, the turning point, the live proof and the numbers. Teams script the acts, decide what runs live versus recorded, and rehearse with timing and a fallback. Peer scoring sharpens the weakest act before the real event.",
+              "concepts": [
+                "Demo narrative",
+                "Rehearsal discipline",
+                "Live-versus-recorded choices"
+              ],
+              "topics": [
+                "The five-act demo structure",
+                "Choosing live proof and preparing fallbacks",
+                "Rehearsal timing and cue cards",
+                "Peer scoring rubrics for demos"
+              ],
+              "terms": [
+                "narrative arc",
+                "live demo",
+                "fallback recording",
+                "rehearsal"
+              ],
+              "example": "Demo: comparing a feature-list demo with a pain-first demo of the same solution, scored side by side.",
+              "hands_on": "Teams script their demo day story, prepare a fallback recording, and complete two timed rehearsals with peer scores.",
+              "objective": "Learners will be able to craft and rehearse a client-centred demo presentation.",
+              "outcome": "A rehearsed demo script with timing, live proofs and a tested fallback.",
+              "hours": 2.0
+            },
+            {
+              "n": 2,
+              "title": "Delivering the Live Demo and Handling the Panel Questions",
+              "description": "Demo day arrives. Each team delivers its story with the deployed system live, then answers panel questions on architecture, cost, operations and what they would do differently. Composure under a failure is scored as highly as the happy path itself.",
+              "concepts": [
+                "Live delivery",
+                "Question and answer handling",
+                "Composure under failure"
+              ],
+              "topics": [
+                "Running the live system in front of an audience",
+                "Answering architecture and cost questions",
+                "Honesty about limitations and deferrals",
+                "Recovering from a live failure gracefully"
+              ],
+              "terms": [
+                "demo day",
+                "panel Q&A",
+                "known limitation",
+                "graceful failure"
+              ],
+              "example": "Demo: an instructor's live demo fails on stage; the fallback recording runs and the recovery is scored.",
+              "hands_on": "Teams deliver the live demo to a panel and answer a question round; scores and feedback are recorded.",
+              "objective": "Learners will be able to deliver a live system demo and handle a client panel's questions.",
+              "outcome": "A delivered demo day presentation with panel scores and question-round feedback.",
+              "hours": 2.0
+            },
+            {
+              "n": 3,
+              "title": "Running the Handover Meeting and the Project Retrospective",
+              "description": "The engagement closes formally. Teams run the handover meeting: walk the documentation package, confirm open items and agree support expectations. A retrospective then converts the whole engagement into keep, change and try lessons recorded in a shared register.",
+              "concepts": [
+                "Handover facilitation",
+                "Open-item closure",
+                "Retrospective facilitation"
+              ],
+              "topics": [
+                "Handover meeting agenda and sign-offs",
+                "Agreeing support and escalation expectations",
+                "Retrospective formats: keep, change, try",
+                "Recording lessons for future engagements"
+              ],
+              "terms": [
+                "handover meeting",
+                "open item",
+                "retrospective",
+                "lessons register"
+              ],
+              "example": "Demo: a handover checklist is walked in ninety seconds, with one open item parked with a named owner.",
+              "hands_on": "Teams run their handover meeting with the mock client and facilitate a keep-change-try retrospective.",
+              "objective": "Learners will be able to close an engagement with a formal handover and a recorded retrospective.",
+              "outcome": "A signed handover record and a retrospective register with actions for future projects.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

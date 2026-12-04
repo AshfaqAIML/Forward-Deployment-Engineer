@@ -1,0 +1,1017 @@
+{
+  "code": "K2",
+  "school": "K",
+  "title": "Retrieval-Augmented Generation: Building Grounded AI Systems",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course assembles everything School K has taught into the pattern customers actually buy: question answering grounded in their own documents. Learners build the full RAG pipeline — ingestion, chunking, embedding, indexing, retrieval, reranking, generation and citations — and then evaluate it honestly with golden datasets, faithfulness and relevance metrics, and automated runs with RAGAS and LLM-as-judge. The course closes with production hardening: failure-mode playbooks, hallucination control, permissions, multi-tenancy, freshness and awareness of advanced patterns such as parent-document retrieval, HyDE and GraphRAG.",
+  "studies": [
+    "The end-to-end RAG pipeline and its architecture diagrams",
+    "Document ingestion with loaders for PDF, HTML and Markdown",
+    "Chunking strategies: fixed-size, token-based and structure-aware",
+    "Query understanding, retrieval, reranking and grounded generation with citations",
+    "RAG evaluation: faithfulness, answer relevance, context precision and recall",
+    "Production hardening: golden datasets, hallucination control, permissions, freshness and advanced patterns"
+  ],
+  "why_fde": "RAG is the deployment pattern Forward Deployed Engineers are most often asked to build in a customer's first week on site. The engineer who can prove with a golden dataset that answers are faithful and citations are real earns a level of customer trust that no demo can.",
+  "prerequisites": "Learners should have completed K1 (embeddings, semantic search and vector databases) and J2 (prompt engineering and structured outputs) before starting this course.",
+  "technologies": [
+    "LangChain",
+    "LlamaIndex",
+    "sentence-transformers",
+    "bge cross-encoder reranker",
+    "Cohere Rerank API",
+    "pgvector and Chroma",
+    "RAGAS",
+    "pypdf and Unstructured",
+    "tiktoken"
+  ],
+  "outcomes": [
+    "Learners can diagram the end-to-end RAG pipeline and each stage's failure surface",
+    "Learners can ingest PDF, HTML and Markdown documents into a metadata-rich chunk store",
+    "Learners can choose and implement chunking strategies per document type",
+    "Learners can retrieve, rerank and generate grounded answers with inline citations",
+    "Learners can build golden datasets and evaluate RAG with faithfulness and relevance metrics",
+    "Learners can diagnose failure modes and apply targeted pipeline improvements",
+    "Learners can design permission, tenancy and freshness strategies for enterprise deployment"
+  ],
+  "assignments": [
+    "Grounded QA over a Real Document Set — build an end-to-end RAG pipeline over a customer-style corpus with reranking and inline citations",
+    "Chunking A/B Study — run three chunking strategies over the same corpus and report evaluation deltas on a golden dataset",
+    "RAG Evaluation Report — build a golden dataset, run RAGAS and LLM-as-judge evaluations, and present a prioritised improvement plan",
+    "Production Hardening Checklist — apply permissions, freshness and guardrail changes to the pipeline and document before-and-after metrics"
+  ],
+  "final_assessment": "Learners deliver a running RAG question-answering service over a realistic corpus, an evaluation report proving retrieval quality and answer faithfulness on a golden dataset, and a production hardening plan covering permissions, freshness and failure modes.",
+  "modules": [
+    {
+      "code": "K2-M01",
+      "title": "The RAG Pipeline: Ingestion, Chunking and Retrieval",
+      "hours": 16,
+      "description": "This module builds the pipeline end to end. Learners diagram the whole system, ingest messy real documents with loaders, turn them into retrievable chunks, embed and index those chunks with metadata, understand and improve the queries users actually type, then retrieve, rerank and generate answers that cite their sources. Each stage is built and tested before the next one depends on it.",
+      "purpose": "To give learners a complete, working, citable question-answering pipeline whose every stage they have personally built and debugged.",
+      "concepts_skills": [
+        "The end-to-end RAG architecture and its diagrams",
+        "Document loaders for PDF, HTML and Markdown",
+        "Chunking strategies: fixed-size, token-based, structure-aware",
+        "Embedding, indexing and metadata for chunks",
+        "Query understanding: rewriting, expansion, routing",
+        "Top-k retrieval with filters and cross-encoder reranking",
+        "Grounded generation prompts and citation mechanics"
+      ],
+      "why_important": "RAG quality is decided in the boring stages — ingestion and chunking — long before the model is ever called, and engineers who only know the generation stage cannot fix the system.",
+      "prerequisites": "Requires K1 (embedding generation, vector stores and hybrid search) and J2 (prompting patterns and structured outputs).",
+      "objectives": [
+        "Diagram a production RAG system and name each stage's failure surface",
+        "Ingest a raw document set into cleaned, chunked and indexed storage",
+        "Select and implement a chunking strategy per document type",
+        "Improve weak user queries with rewriting and expansion",
+        "Retrieve, rerank and generate answers with inline citations"
+      ],
+      "activities": [
+        "Laboratory: ingesting a mixed PDF, HTML and Markdown corpus with pypdf and Unstructured",
+        "Chunking lab: A/B testing three chunking strategies and inspecting retrieval differences",
+        "Reranking workshop: comparing bi-encoder retrieval with cross-encoder reranking on hard queries",
+        "Pipeline assembly: wiring ingestion through generation into a single command-line question-answering tool"
+      ],
+      "competencies": [
+        "Can build each RAG stage and test it in isolation",
+        "Can choose chunking parameters from evidence rather than habit",
+        "Can implement reranking and citation-grounded generation",
+        "Can read a RAG architecture diagram and locate a fault"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "The RAG Architecture and Document Ingestion",
+          "hours": 5.0,
+          "description": "The module opens with the map: the end-to-end RAG architecture, why it beats fine-tuning for knowledge freshness, and where each stage fails. Learners then start at the real beginning of every RAG project — getting messy documents out of PDFs, HTML pages and Markdown files into a clean, structured store with metadata for filtering and citations.",
+          "understanding": "Learners understand that RAG is a pipeline whose quality is set by its weakest stage, and that ingestion — extraction, cleaning and metadata capture — is the stage most often skipped and most often fatal.",
+          "why_important": "Customers hand over untidy documents, not clean JSON, and the engineer who cannot ingest reality cannot deploy anything.",
+          "terms": [
+            "RAG",
+            "grounding",
+            "fine-tuning versus RAG",
+            "document loader",
+            "text extraction",
+            "OCR",
+            "ingestion pipeline"
+          ],
+          "examples": [
+            "Worked example: a ten-page PDF with tables and headers extracted three ways and compared",
+            "Demo: the same article scraped as HTML and read as Markdown, with chunk boundaries diffed",
+            "Architecture sketch: the offline ingestion path and the online query path on one diagram"
+          ],
+          "applications": [
+            "Internal knowledge assistants over policy PDFs and wiki exports",
+            "Customer-support answering over manuals and past tickets"
+          ],
+          "exercises": [
+            "Lab: extract text, tables and metadata from a mixed corpus with pypdf and Unstructured",
+            "Exercise: draw the architecture diagram of a support RAG system and mark two failure points per stage",
+            "Ingestion audit: score extraction quality for each loader on the corpus and choose one per format"
+          ],
+          "prereq_concepts": "Requires embedding and vector store experience from K1 plus LLM API basics from J1.",
+          "outcomes": [
+            "Diagram both the ingestion and query paths of a RAG system",
+            "Justify RAG over fine-tuning for knowledge-intensive use cases",
+            "Extract and clean text from PDF, HTML and Markdown sources",
+            "Design a chunk store schema with metadata captured at ingestion"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why RAG: Grounding LLMs in Documents They Never Saw",
+              "description": "Learners establish the problem RAG solves — models that hallucinate about facts they were never trained on — and the two competing remedies, fine-tuning and retrieval. The lesson ends with the standard architecture diagram the whole course will build on.",
+              "concepts": [
+                "Knowledge cutoff and hallucination",
+                "Fine-tuning versus retrieval",
+                "The RAG architecture"
+              ],
+              "topics": [
+                "Why parametric knowledge fails on private or fresh facts",
+                "Fine-tuning: cost, staleness and when it is still right",
+                "The retrieval loop: retrieve, augment, generate, cite",
+                "The offline ingestion path versus the online query path"
+              ],
+              "terms": [
+                "knowledge cutoff",
+                "grounding",
+                "parametric knowledge",
+                "augmented prompt"
+              ],
+              "example": "Demo: asking a bare LLM about a fictional internal policy, then answering the same question from a retrieved document.",
+              "hands_on": "Learners run the ungrounded query themselves, then hand-augment the prompt with the right passage and compare answers.",
+              "objective": "Learners will be able to explain when RAG is the right pattern and sketch its two-path architecture.",
+              "outcome": "Learners can articulate the hallucination problem RAG addresses and draw the canonical diagram from memory.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reading and Drawing RAG Architecture Diagrams",
+              "description": "Diagrams are the language of deployment. Learners read published RAG architectures, learn the standard symbols and stage names, then draw their own system diagrams annotated with data flow, latency budgets and the failure points they most fear.",
+              "concepts": [
+                "Architecture diagram conventions",
+                "Stage-by-stage data flow",
+                "Failure-surface annotation"
+              ],
+              "topics": [
+                "The canonical diagram: loaders, chunker, embedder, index, retriever, reranker, generator, citation layer",
+                "Reading published architectures and spotting missing safeguards",
+                "Annotating latency budgets per stage",
+                "Presenting a diagram to a mixed technical and business audience"
+              ],
+              "terms": [
+                "ingestion path",
+                "query path",
+                "latency budget",
+                "failure surface"
+              ],
+              "example": "Worked example: annotating a reference diagram with per-stage latency budgets that add up to a two-second target.",
+              "hands_on": "Learners draw the full diagram of their own pipeline, marking two likely failure points per stage.",
+              "objective": "Learners will be able to produce an annotated RAG architecture diagram suitable for a design review.",
+              "outcome": "Learners deliver a reviewed diagram that becomes the blueprint for the rest of the course.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Ingesting PDFs, HTML and Markdown with Document Loaders",
+              "description": "Real corpora arrive as PDFs, web pages and Markdown exports. Learners use pypdf, BeautifulSoup and Unstructured loaders, compare extraction quality, clean the noise extraction leaves behind, and record source metadata for every future citation.",
+              "concepts": [
+                "Document loader selection",
+                "Extraction cleaning",
+                "Source metadata capture"
+              ],
+              "topics": [
+                "pypdf text and page extraction; where tables break",
+                "HTML parsing with BeautifulSoup and boilerplate removal",
+                "Unstructured for mixed formats; Markdown as the clean baseline",
+                "Cleaning: headers, footers, page numbers, hyphenation and encoding damage"
+              ],
+              "terms": [
+                "document loader",
+                "boilerplate",
+                "extraction noise",
+                "source metadata"
+              ],
+              "example": "Coding demo: the same policy PDF extracted with pypdf and Unstructured, with extraction artefacts circled in both.",
+              "hands_on": "Learners ingest the course corpus with one loader per format and produce a cleaned text-plus-metadata store.",
+              "objective": "Learners will be able to extract, clean and metadata-tag text from the three dominant document formats.",
+              "outcome": "Learners deliver an ingested corpus store whose every document carries source metadata for citations.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Designing the Chunk Store Schema",
+              "description": "The ingestion path ends in a store whose schema decides what retrieval can do later. Learners design the chunk record — identifiers, text, source, page, tenant, timestamps — and implement it idempotently in Chroma or pgvector, ready for the chunking strategies of the next chapter.",
+              "concepts": [
+                "Chunk record schema",
+                "Citation-enabling fields",
+                "Store implementation and idempotency"
+              ],
+              "topics": [
+                "Required fields: chunk id, text, source document and page or section anchor",
+                "Filtering fields: tenant, department, dates and document type",
+                "Choosing and creating the store: Chroma collection versus pgvector table",
+                "Migration and idempotency: re-ingesting without duplicates"
+              ],
+              "terms": [
+                "chunk id",
+                "source anchor",
+                "idempotent ingestion",
+                "upsert semantics"
+              ],
+              "example": "Demo: a chunk record in JSON showing every field a future citation and filter will need, ingested idempotently.",
+              "hands_on": "Learners implement the chunk store schema in their chosen backend and verify idempotent re-ingestion.",
+              "objective": "Learners will be able to design a chunk store schema that supports future filtering and citations.",
+              "outcome": "Learners produce a working chunk store whose records round-trip with metadata intact.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Chunking Strategies and Query Understanding",
+          "hours": 5.5,
+          "description": "Chunking is the quiet decision that dominates RAG quality. Learners implement fixed-size, token-aware and structure-aware strategies, understand overlap and boundary trade-offs, and A/B them on the same corpus. The chapter then turns to the query side: rewriting, expanding and routing the messy questions users actually type before retrieval runs.",
+          "understanding": "Learners understand that chunk size trades recall against precision and context completeness, and that query understanding often improves retrieval more than any index change.",
+          "why_important": "No reranker can rescue a chunk that cut the answer in half, and no index can fix a query that never mentioned what the user wanted.",
+          "terms": [
+            "chunk size",
+            "token limit",
+            "overlap",
+            "structure-aware splitting",
+            "semantic chunking",
+            "query rewriting",
+            "query routing"
+          ],
+          "examples": [
+            "Worked example: 256-, 512- and 1024-token chunks of the same page and what each retrieves for one question",
+            "Demo: a heading-aware splitter keeping policy sections intact versus a fixed splitter",
+            "Query rewrite: turning a vague follow-up into a specific, retrievable question"
+          ],
+          "applications": [
+            "Policy documents where a chunk must contain a whole rule to be citable",
+            "Chat interfaces where follow-up questions must be rewritten to stand alone"
+          ],
+          "exercises": [
+            "Lab: implement three chunking strategies and inspect retrieved chunks for the same query set",
+            "A/B study: score retrieval quality per strategy and write up the recommendation",
+            "Lab: build a query rewriter for follow-up questions and measure retrieval improvement"
+          ],
+          "prereq_concepts": "Requires the chunk store schema from Chapter 1 and embedding skills from K1.",
+          "outcomes": [
+            "Implement fixed, token-based and structure-aware chunking",
+            "Choose chunk size and overlap from measured evidence",
+            "Rewrite and expand weak queries before retrieval",
+            "Explain why chunking dominates downstream quality"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Fixed-Size and Token-Aware Chunking with Overlap",
+              "description": "The baseline strategies every RAG system starts with. Learners split by characters and by tokens with tiktoken, set overlap to protect sentences that straddle boundaries, and catalogue the failure cases that motivate structure-aware splitters.",
+              "concepts": [
+                "Character versus token splitting",
+                "Overlap windows",
+                "Boundary failure cases"
+              ],
+              "topics": [
+                "Splitting by characters: the naive baseline and its traps",
+                "Counting tokens with tiktoken and splitting on token budgets",
+                "Overlap: what it protects and what it costs in storage",
+                "Typical budgets: 256, 512 and 1024 tokens and how to pick a starting point"
+              ],
+              "terms": [
+                "token budget",
+                "chunk overlap",
+                "boundary artefact",
+                "tiktoken"
+              ],
+              "example": "Coding demo: 512-token chunks with 50-token overlap over the course corpus, with one severed table circled.",
+              "hands_on": "Learners implement character and token splitters with overlap and log the boundary artefacts they find.",
+              "objective": "Learners will be able to implement token-aware chunking with deliberate overlap settings.",
+              "outcome": "Learners can explain what overlap protects and exhibit the artefacts fixed splitting leaves behind.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Structure-Aware Chunking by Headings, Paragraphs and Tables",
+              "description": "Documents carry structure that naive splitters ignore. Learners split Markdown by headings, keep paragraphs intact, treat tables and code blocks as atomic units, and attach the heading path to every chunk for later citations and filters.",
+              "concepts": [
+                "Heading-hierarchy splitting",
+                "Atomic tables and code blocks",
+                "Section anchors for citation"
+              ],
+              "topics": [
+                "Recursive character splitting with separators, as LangChain does it",
+                "Markdown heading paths as chunk metadata",
+                "Tables and code blocks as never-split units",
+                "Section-aware chunking: the heading path travels with the chunk"
+              ],
+              "terms": [
+                "recursive splitter",
+                "heading path",
+                "atomic block",
+                "section anchor"
+              ],
+              "example": "Demo: the same policy page split naively versus heading-aware, showing one citable rule per chunk in the latter.",
+              "hands_on": "Learners implement a heading-aware splitter that emits chunks with their full heading-path metadata.",
+              "objective": "Learners will be able to implement structure-aware chunking that respects document semantics.",
+              "outcome": "Learners produce chunks that never sever a table or rule and always carry a heading path for citations.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Embedding, Indexing and Versioning the Chunk Store",
+              "description": "With chunks defined, the ingestion path completes. Learners batch-embed every chunk with cost tracking, write vectors and metadata to the chosen store, and design versioned stores so a chunking change can be deployed, compared and rolled back.",
+              "concepts": [
+                "Batch embedding at ingestion",
+                "Index writing with metadata",
+                "Store versioning and rollbacks"
+              ],
+              "topics": [
+                "Batching the embed call over thousands of chunks with progress and cost logging",
+                "Writing chunks, vectors and metadata to pgvector or Chroma",
+                "Version stamps: which embedding model and chunker produced this store",
+                "Re-indexing strategy: build new, compare, then swap"
+              ],
+              "terms": [
+                "batch embedding",
+                "index build",
+                "store version",
+                "re-index strategy"
+              ],
+              "example": "Demo: embedding 5,000 chunks with per-batch cost logging, then writing versioned records to the store.",
+              "hands_on": "Learners embed and index their chunk store with version stamps and prove a clean swap between two versions.",
+              "objective": "Learners will be able to run a full embed-and-index ingestion with versioning and rollback safety.",
+              "outcome": "Learners deliver a versioned, queryable chunk store with reproducible ingestion cost records.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Query Understanding: Rewriting, Expansion and Routing",
+              "description": "Users type follow-ups, slang and underspecified questions. Learners rewrite conversational queries into standalone ones, expand thin queries with synonyms and entities, and route queries to the index or keyword path that serves them best.",
+              "concepts": [
+                "Conversational query rewriting",
+                "Query expansion",
+                "Query routing"
+              ],
+              "topics": [
+                "Rewriting follow-ups with conversation history into standalone queries",
+                "Expansion: adding synonyms, entities and hypothetical answers",
+                "Routing: vector index, hybrid keyword path or metadata-filtered scope",
+                "When to skip rewriting: latency budgets and simple corpora"
+              ],
+              "terms": [
+                "standalone query",
+                "query expansion",
+                "query router",
+                "HyDE"
+              ],
+              "example": "Demo: the follow-up 'and what about last year' rewritten into a standalone query that retrieval can actually answer.",
+              "hands_on": "Learners implement a rewrite-and-route step in front of retrieval and measure hit-rate change on a follow-up query set.",
+              "objective": "Learners will be able to improve weak queries before retrieval with rewriting, expansion and routing.",
+              "outcome": "Learners show measured retrieval improvement from query understanding on a follow-up query set.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Retrieval, Reranking, Grounded Generation and Citations",
+          "hours": 5.5,
+          "description": "The query path completes. Learners retrieve top-k candidates with filters, rerank them with cross-encoders, generate answers constrained to the retrieved context, and attach citations that map every claim to a source chunk. The chapter closes by assembling the whole pipeline into one working question-answering tool and testing it against naive baselines.",
+          "understanding": "Learners understand that generation is only as trustworthy as the ranking that feeds it, and that citations — not confident prose — are what make grounded answers auditable.",
+          "why_important": "Customers believe answers they can verify, and a citation layer is the difference between a demo and a system of record.",
+          "terms": [
+            "top-k retrieval",
+            "cross-encoder",
+            "reranking",
+            "context stuffing",
+            "grounded prompt",
+            "inline citation",
+            "answer span"
+          ],
+          "examples": [
+            "Worked example: bi-encoder top-20 reranked by a cross-encoder to top-5, with rank changes inspected",
+            "Demo: a generated answer with and without citation brackets, audited against its sources",
+            "Failure demo: stuffing thirty chunks into context and watching the model ignore the middle passages"
+          ],
+          "applications": [
+            "Support agents who must click through from an answer to the exact manual page",
+            "Compliance-sensitive answering where every claim needs an auditable source"
+          ],
+          "exercises": [
+            "Lab: add cross-encoder reranking to retrieval and measure top-5 improvement on hard queries",
+            "Lab: build the grounded-generation prompt with numbered sources and citation brackets",
+            "Integration test: run the full pipeline over the golden questions and log failures for the evaluation module"
+          ],
+          "prereq_concepts": "Requires the chunk store and query understanding from Chapter 2 plus prompting skills from J2.",
+          "outcomes": [
+            "Retrieve and rerank candidates with cross-encoders",
+            "Generate answers strictly grounded in retrieved context",
+            "Produce inline citations mapped to source chunks",
+            "Assemble the full pipeline end to end and test it"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Retrieving Top-k Candidates with Filters and Scopes",
+              "description": "Retrieval is the query path's front door. Learners tune top-k, apply metadata scopes, and fetch candidates from the versioned store with full logging — because evaluation later depends on knowing exactly what was retrieved and why.",
+              "concepts": [
+                "Top-k selection",
+                "Filtered retrieval",
+                "Retrieval latency and logging"
+              ],
+              "topics": [
+                "Choosing k: 5, 20 or 50 and what each costs downstream",
+                "Combining metadata scopes with vector queries",
+                "Retrieval latency measurement and budgets",
+                "Logging what was retrieved for later evaluation"
+              ],
+              "terms": [
+                "top-k",
+                "candidate set",
+                "retrieval log",
+                "scope filter"
+              ],
+              "example": "Demo: the same question retrieved with k equals 5 and k equals 50, then reranked down to five, showing why the wider funnel wins.",
+              "hands_on": "Learners implement scoped top-k retrieval with full logging of every retrieved chunk identifier.",
+              "objective": "Learners will be able to implement logged, scoped top-k retrieval feeding a reranker.",
+              "outcome": "Learners can justify their k choice and produce complete retrieval logs for later evaluation.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Reranking with Cross-Encoders and Cohere Rerank",
+              "description": "Bi-encoders are fast but coarse; cross-encoders are slow but precise. Learners rerank candidate lists with a local cross-encoder and the Cohere Rerank API, inspect rank changes, and learn the retrieve-wide, rerank-narrow pattern.",
+              "concepts": [
+                "Bi-encoder versus cross-encoder",
+                "Retrieve-wide, rerank-narrow",
+                "Hosted rerank APIs"
+              ],
+              "topics": [
+                "Why bi-encoders score query and document separately and what they miss",
+                "Cross-encoders: joint attention, better precision, higher latency",
+                "Using a bge reranker locally and the Cohere Rerank API",
+                "Choosing the rerank depth and measuring the quality dividend"
+              ],
+              "terms": [
+                "bi-encoder",
+                "cross-encoder",
+                "rerank depth",
+                "precision dividend"
+              ],
+              "example": "Demo: 25 candidates reranked to five, with the correct chunk jumping from position 11 to position 1.",
+              "hands_on": "Learners add local cross-encoder reranking to their pipeline and log rank movements on a hard query set.",
+              "objective": "Learners will be able to add cross-encoder reranking and tune its depth for latency.",
+              "outcome": "Learners demonstrate measured top-5 improvement and can explain the bi-encoder and cross-encoder trade-off.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Generating Grounded Answers from Retrieved Context",
+              "description": "The generation prompt decides whether retrieved evidence becomes an answer or decoration. Learners build grounded prompts with numbered sources, instruct refusal when evidence is missing, and test the classic context-stuffing failure of ignored middle passages.",
+              "concepts": [
+                "Grounded generation prompts",
+                "Context length control",
+                "Refusal on missing evidence"
+              ],
+              "topics": [
+                "Prompt anatomy: numbered evidence blocks, question and grounding instructions",
+                "Context stuffing and the lost-in-the-middle effect",
+                "Instructing the model to answer only from the sources and refuse otherwise",
+                "Trimming and ordering passages for the model's benefit"
+              ],
+              "terms": [
+                "grounded prompt",
+                "context stuffing",
+                "lost in the middle",
+                "grounded refusal"
+              ],
+              "example": "Demo: the same question answered with five well-ordered passages versus thirty stuffed ones, and the middle-passage failure it causes.",
+              "hands_on": "Learners implement the grounded-generation prompt with numbered evidence and a refusal branch, then test both paths.",
+              "objective": "Learners will be able to write generation prompts that constrain answers to retrieved evidence.",
+              "outcome": "Learners produce answers that quote their evidence and refuse cleanly when evidence is absent.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Citations That Map Every Claim to Its Source",
+              "description": "An answer without a source is an opinion. Learners implement inline citations — numbered markers resolving to document, page and section — using ingestion metadata, and build the small interface that lets a user click from any claim to the exact passage that supports it.",
+              "concepts": [
+                "Inline citation markers",
+                "Source resolution from metadata",
+                "Claim-to-chunk mapping"
+              ],
+              "topics": [
+                "Citation formats: numbered markers, footnotes and source panels",
+                "Resolving markers to document, page and section anchors from chunk metadata",
+                "Prompting the model to cite as it answers",
+                "Interface patterns: clicking a claim reveals its source passage"
+              ],
+              "terms": [
+                "inline citation",
+                "source anchor",
+                "citation panel",
+                "claim mapping"
+              ],
+              "example": "Demo: a generated answer where each sentence carries numbered markers resolving to document titles and page numbers.",
+              "hands_on": "Learners add citation generation and a source-resolution step to the pipeline and audit every marker against real chunks.",
+              "objective": "Learners will be able to produce cited answers whose markers resolve to verifiable source passages.",
+              "outcome": "Learners deliver an answer interface where every claim links to its exact supporting chunk.",
+              "hours": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "K2-M02",
+      "title": "RAG Evaluation, Failure Modes and Production Hardening",
+      "hours": 14,
+      "description": "A RAG pipeline that has never been measured is a rumour. This module teaches learners to find the failures first with a working taxonomy, then to build golden datasets and evaluate faithfulness, answer relevance and retrieval quality with RAGAS and LLM-as-judge. It closes with the production concerns that decide deployments: hallucination controls, iterative improvement, advanced patterns such as parent-document retrieval, HyDE and GraphRAG, and the enterprise questions of permissions and freshness.",
+      "purpose": "To turn a working RAG pipeline into a trustworthy system whose quality is measured, iteratively improved and hardened for a customer's security and freshness requirements.",
+      "concepts_skills": [
+        "RAG failure taxonomy across all pipeline stages",
+        "Golden dataset construction and maintenance",
+        "Faithfulness, answer relevance, context precision and recall metrics",
+        "RAGAS and LLM-as-judge evaluation runs",
+        "Iterative improvement driven by evaluation results",
+        "Hallucination controls and refusal behaviour",
+        "Advanced patterns: parent-document retrieval, HyDE, GraphRAG",
+        "Enterprise concerns: permissions, multi-tenancy and freshness"
+      ],
+      "why_important": "RAG demos are easy; RAG in production must answer questions about trust, access control and stale data that only disciplined evaluation and hardening survive.",
+      "prerequisites": "Requires K2-M01: learners must have a working end-to-end pipeline to evaluate and harden.",
+      "objectives": [
+        "Classify RAG failures by pipeline stage and apply stage-appropriate fixes",
+        "Build a golden dataset of questions, ideal answers and source documents",
+        "Run automated evaluations with RAGAS and interpret every metric",
+        "Apply iterative improvement driven by measured failures rather than guesses",
+        "Implement hallucination controls, refusals and audit trails",
+        "Evaluate permission, tenancy and freshness requirements for a customer deployment"
+      ],
+      "activities": [
+        "Failure hunt: stress the pipeline with hostile queries and classify every failure by stage",
+        "Golden dataset workshop: authoring questions, ideal answers and source labels for the course corpus",
+        "Evaluation runs: RAGAS and LLM-as-judge over the golden dataset, then a prioritised fix plan",
+        "Hardening lab: applying permission filters and freshness logic to the running pipeline"
+      ],
+      "competencies": [
+        "Can diagnose a failing RAG system by stage and metric",
+        "Can build and maintain a golden dataset",
+        "Can run and interpret automated RAG evaluations",
+        "Can design permission and freshness strategies for enterprise deployment"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "RAG Failure Modes and Hallucination Control",
+          "hours": 4.5,
+          "description": "Before metrics, mechanics. Learners stress a pipeline with hostile queries and classify what breaks — extraction noise, bad chunks, retrieval misses, reranking errors, context ignoring and outright hallucination — then apply the correct control for each: prompt-level grounding rules, refusal branches, output constraints and audit logging. The chapter establishes the failure vocabulary the rest of the module measures.",
+          "understanding": "Learners understand that hallucination is a symptom with upstream causes, usually retrieval or chunking, and that controls belong at the stage where the fault originates, not only at generation.",
+          "why_important": "Customers remember the one confidently wrong answer, and engineers who can name its cause in minutes keep the deployment.",
+          "terms": [
+            "failure taxonomy",
+            "retrieval miss",
+            "context ignoring",
+            "hallucination",
+            "grounded refusal",
+            "audit trail",
+            "confidence signal"
+          ],
+          "examples": [
+            "Failure hunt: twenty hostile queries run against the course pipeline, every miss classified by stage",
+            "Demo: a hallucinated policy number traced back to a chunk that never contained it",
+            "Refusal behaviour: the same pipeline refusing cleanly when evidence is absent"
+          ],
+          "applications": [
+            "Medical or legal answering where a wrong answer is worse than no answer",
+            "Support systems where hallucinated policies create real liability"
+          ],
+          "exercises": [
+            "Lab: run the hostile query set and complete the failure classification table",
+            "Exercise: implement a refusal branch and an audit log for every generated answer",
+            "Case study: trace one hallucination to its upstream cause and write the fix plan"
+          ],
+          "prereq_concepts": "Requires the working pipeline from K2-M01 and prompt engineering from J2.",
+          "outcomes": [
+            "Classify RAG failures into stage-level categories",
+            "Trace hallucinations to their upstream causes",
+            "Implement refusal behaviour and grounded constraints",
+            "Build audit logs for every generated answer"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "A Taxonomy of RAG Failure Modes",
+              "description": "Learners get the map of everything that can go wrong, organised by pipeline stage: extraction noise, severed chunks, retrieval misses, reranking errors, context ignoring and hallucination. The taxonomy becomes the shared vocabulary for every diagnosis that follows.",
+              "concepts": [
+                "Stage-organised failure taxonomy",
+                "Upstream versus downstream causes",
+                "Diagnostic vocabulary"
+              ],
+              "topics": [
+                "Ingestion failures: extraction artefacts and lost metadata",
+                "Chunking failures: severed tables and orphaned context",
+                "Retrieval and reranking failures: misses and rank errors",
+                "Generation failures: context ignoring, hallucination and over-answering"
+              ],
+              "terms": [
+                "failure taxonomy",
+                "retrieval miss",
+                "over-answering",
+                "context ignoring"
+              ],
+              "example": "Demo: four prepared failures — one per stage — replayed live and named using the taxonomy.",
+              "hands_on": "Learners classify a set of pre-captured bad answers by failure stage and compare classifications in pairs.",
+              "objective": "Learners will be able to name the failure category of a bad RAG answer and point at the responsible stage.",
+              "outcome": "Learners classify unseen failures correctly by stage on a quiz of captured answers.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "When Retrieval Fails: Misses, Wrong Chunks and Bad Scopes",
+              "description": "Most 'hallucinating model' bugs are retrieval bugs. Learners diagnose retrieval misses, the subtler wrong-chunk problem where retrieved text is similar but irrelevant, and the scope failures that over-restrictive metadata filters quietly cause.",
+              "concepts": [
+                "Retrieval misses",
+                "Similarity versus relevance",
+                "Filter over-restriction"
+              ],
+              "topics": [
+                "Misses: query vocabulary never matches chunk vocabulary",
+                "Wrong chunks: high similarity but low usefulness",
+                "Scope failures: filters silently emptying the candidate set",
+                "Quick fixes: query expansion, hybrid signals and filter audits"
+              ],
+              "terms": [
+                "retrieval miss",
+                "false positive chunk",
+                "over-restrictive filter",
+                "candidate starvation"
+              ],
+              "example": "Demo: a query that retrieves a legally similar but wrong-year policy chunk, and how a date filter fixes it.",
+              "hands_on": "Learners diagnose three seeded retrieval failures and apply one targeted fix each, re-measuring retrieval hits.",
+              "objective": "Learners will be able to distinguish retrieval misses from wrong-chunk retrievals and fix each.",
+              "outcome": "Learners can fix a seeded retrieval failure and explain the mechanism of the miss.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "When Generation Fails: Hallucination and Context Ignoring",
+              "description": "Sometimes retrieval is perfect and the model still ruins the answer. Learners study the two generation failures — inventing facts and ignoring contradicting sources — and apply grounded prompting, output constraints, refusal branches and post-generation faithfulness checks.",
+              "concepts": [
+                "Faithful versus hallucinated content",
+                "Context ignoring under context stuffing",
+                "Generation-stage controls"
+              ],
+              "topics": [
+                "Hallucination types: invented facts, distorted facts and unsourced specifics",
+                "Context ignoring: why models prefer priors over retrieved passages",
+                "Controls: grounding instructions, quote-first formats and refusal branches",
+                "Post-generation checks: claim verification against retrieved sources"
+              ],
+              "terms": [
+                "hallucination",
+                "faithfulness",
+                "grounding instruction",
+                "claim verification"
+              ],
+              "example": "Demo: a model ignoring a retrieved clause that contradicts its prior, fixed with a quote-first output format.",
+              "hands_on": "Learners add a faithfulness check that compares generated claims against retrieved chunks and flags unsupported sentences.",
+              "objective": "Learners will be able to apply generation-stage controls that measurably reduce unsupported claims.",
+              "outcome": "Learners can demonstrate reduced hallucination rates after applying the controls on the hostile query set.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Guardrails, Refusals and Audit Trails",
+              "description": "Production RAG needs the discipline to say nothing rather than say something wrong. Learners implement refusal behaviour on weak evidence, confidence signals, and per-interaction audit trails that make every past answer reconstructible for review.",
+              "concepts": [
+                "Refusal behaviour",
+                "Confidence signalling",
+                "Interaction audit logging"
+              ],
+              "topics": [
+                "Refusal design: answer only with sufficient evidence, otherwise escalate",
+                "Confidence signals: retrieval scores and coverage heuristics",
+                "Audit trail design: what to record per interaction",
+                "Using audit logs for post-incident review and regression hunting"
+              ],
+              "terms": [
+                "refusal branch",
+                "confidence signal",
+                "audit trail",
+                "escalation path"
+              ],
+              "example": "Demo: an audit log entry — question, chunk ids, prompt hash, answer and verdict — replayed to reconstruct a complaint.",
+              "hands_on": "Learners implement per-interaction audit logging and a refusal branch keyed on retrieval coverage.",
+              "objective": "Learners will be able to implement refusals, confidence signals and complete audit trails.",
+              "outcome": "Learners can reconstruct any past answer's full evidence trail from their logs in minutes.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Evaluating RAG with Golden Datasets and Honest Metrics",
+          "hours": 5.0,
+          "description": "Opinions about RAG quality are worthless; measurements are contracts. Learners build golden datasets of questions, ideal answers and source labels, then run the two evaluation lenses: retrieval quality with context precision and recall, and generation quality with faithfulness and answer relevance. Automated runs with RAGAS and an LLM-as-judge close the loop from measurement to a prioritised improvement plan.",
+          "understanding": "Learners understand that retrieval and generation must be evaluated separately — a fluent answer from wrong sources is as dangerous as a fluent lie — and that golden datasets, not vibes, drive iteration.",
+          "why_important": "Every improvement claim made to a customer must be a number from a golden dataset, or it is not a claim.",
+          "terms": [
+            "golden dataset",
+            "faithfulness",
+            "answer relevance",
+            "context precision",
+            "context recall",
+            "RAGAS",
+            "LLM-as-judge"
+          ],
+          "examples": [
+            "Worked example: a 50-question golden set with ideal answers and source document labels",
+            "Demo: a RAGAS run producing the four core metrics and what each one implicates",
+            "LLM-as-judge scoring: rubric, prompt and the consistency checks that keep it honest"
+          ],
+          "applications": [
+            "Regression gates that block retrieval quality drops before release",
+            "Customer-facing quality reports built on the same metrics every sprint"
+          ],
+          "exercises": [
+            "Lab: author a 50-item golden dataset for the course corpus with source labels",
+            "Lab: run RAGAS over the pipeline and interpret all four metrics",
+            "Judging workshop: build an LLM-as-judge rubric and check its consistency against human labels",
+            "Improvement plan: turn the two worst metric scores into a prioritised fix backlog"
+          ],
+          "prereq_concepts": "Requires the working pipeline and failure taxonomy from Chapter 4.",
+          "outcomes": [
+            "Build a golden dataset with ideal answers and source labels",
+            "Compute and interpret faithfulness, answer relevance, context precision and recall",
+            "Run RAGAS and LLM-as-judge evaluations with consistency checks",
+            "Turn evaluation results into a prioritised improvement backlog"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Building a Golden Dataset of Questions, Answers and Sources",
+              "description": "The foundation of all RAG evaluation. Learners author questions that mirror real users, write ideal answers, label the source documents a correct answer must use, and test the set for coverage across difficulty and topics.",
+              "concepts": [
+                "Golden set authoring",
+                "Source labelling",
+                "Coverage and maintenance"
+              ],
+              "topics": [
+                "Question design: easy factual, multi-hop and adversarial negatives",
+                "Writing ideal answers without overfitting to one model's phrasing",
+                "Labelling required source documents for context recall",
+                "Set maintenance: versioning, growth and avoiding teaching to the test"
+              ],
+              "terms": [
+                "golden question",
+                "ideal answer",
+                "source label",
+                "negative sample"
+              ],
+              "example": "Worked example: five golden items spanning single-fact, multi-document and unanswerable cases, fully labelled.",
+              "hands_on": "Learners author a 50-item golden dataset with answers, source labels and at least five unanswerable traps.",
+              "objective": "Learners will be able to construct a labelled golden dataset representative of real usage.",
+              "outcome": "Learners deliver a reviewed golden dataset ready to gate every evaluation run that follows.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Faithfulness and Answer Relevance: Judging the Generated Answer",
+              "description": "Two metrics examine the answer itself: faithfulness asks whether every claim is supported by context, and answer relevance asks whether the answer addresses the question. Learners compute both with rubrics and an LLM-as-judge, validated for consistency.",
+              "concepts": [
+                "Faithfulness measurement",
+                "Answer relevance measurement",
+                "Rubric-based judging"
+              ],
+              "topics": [
+                "Faithfulness: decomposing the answer into claims and verifying each against context",
+                "Answer relevance: scoring against the question, penalising evasion and padding",
+                "LLM-as-judge design: rubrics, anchors and consistency checks",
+                "The high-faithfulness, low-relevance answer: true but useless"
+              ],
+              "terms": [
+                "claim decomposition",
+                "faithfulness score",
+                "answer relevance",
+                "judge rubric"
+              ],
+              "example": "Demo: an answer scoring perfectly on faithfulness while completely dodging the question, and how relevance catches it.",
+              "hands_on": "Learners implement claim decomposition and an LLM-as-judge for both metrics over their golden set.",
+              "objective": "Learners will be able to measure faithfulness and answer relevance reproducibly.",
+              "outcome": "Learners produce answer-level metric reports and can explain each score in plain language.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Context Precision and Recall: Judging the Retrieval",
+              "description": "Retrieval gets its own metrics. Context recall asks whether the needed chunks were fetched at all; context precision asks whether they deserved their rank positions. Learners compute both against source labels and map each failure to the stage it implicates.",
+              "concepts": [
+                "Context recall",
+                "Context precision",
+                "Retrieval diagnosis patterns"
+              ],
+              "topics": [
+                "Context recall: did the right chunks appear anywhere in the candidate set",
+                "Context precision: did the right chunks rank above the noise",
+                "Diagnostic mapping: recall failures implicate chunking and embeddings; precision failures implicate ranking",
+                "Setting target thresholds and reading trend lines over time"
+              ],
+              "terms": [
+                "context recall",
+                "context precision",
+                "rank position",
+                "threshold"
+              ],
+              "example": "Demo: a pipeline with 0.55 context recall traced to chunk size, versus one with high recall but 0.3 precision traced to ranking.",
+              "hands_on": "Learners compute context precision and recall over their golden set and map each failure to its implicated stage.",
+              "objective": "Learners will be able to compute and interpret retrieval-level metrics and trace failures to stages.",
+              "outcome": "Learners can read a metric report and name the pipeline stage each number implicates.",
+              "hours": 1.5
+            },
+            {
+              "n": 4,
+              "title": "Automating Evaluation with RAGAS and LLM-as-Judge",
+              "description": "Measurement must be repeatable to be useful. Learners wire RAGAS and a validated LLM-as-judge into a single automated run over the golden dataset, producing the report that becomes a regression gate for every pipeline change.",
+              "concepts": [
+                "Automated evaluation runs",
+                "RAGAS integration",
+                "Regression gating"
+              ],
+              "topics": [
+                "Running RAGAS over question, answer, contexts and ground-truth arrays",
+                "Validating judge consistency against a human-labelled sample",
+                "Packaging the evaluation as a repeatable script",
+                "Using evaluation as a release gate for pipeline changes"
+              ],
+              "terms": [
+                "RAGAS",
+                "evaluation script",
+                "regression gate",
+                "judge consistency"
+              ],
+              "example": "Demo: one command running the full evaluation and printing a four-metric report with pass and fail thresholds.",
+              "hands_on": "Learners integrate RAGAS and their judge into a single evaluation script and run it as a gate over a deliberate regression.",
+              "objective": "Learners will be able to automate RAG evaluation and gate pipeline changes with it.",
+              "outcome": "Learners deliver an evaluation script whose report catches an intentionally degraded pipeline.",
+              "hours": 0.5
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Advanced Patterns and Production Hardening",
+          "hours": 4.5,
+          "description": "The final chapter takes the measured pipeline toward production. Learners practise the core advanced patterns — parent-document retrieval, HyDE and GraphRAG — knowing when each earns its complexity, then confront the enterprise questions that decide deployments: per-user permissions and multi-tenancy, data freshness with incremental sync and re-embedding, and the monitoring and handover documentation that keep a system alive after the engineer leaves.",
+          "understanding": "Learners understand that advanced patterns are complexity purchases that only evaluation can justify, and that permissions and freshness are not features but deployment gates.",
+          "why_important": "The most common cause of death for deployed RAG is not accuracy; it is a customer asking who can see which answer and having no answer.",
+          "terms": [
+            "parent-document retrieval",
+            "HyDE",
+            "GraphRAG",
+            "multi-tenancy",
+            "access control list",
+            "incremental sync",
+            "re-embedding"
+          ],
+          "examples": [
+            "Worked example: parent-document retrieval returning an embeddable small chunk that cites a readable large section",
+            "Demo: HyDE turning a thin query into a hypothetical answer that retrieves better",
+            "Permissions walk-through: the same question answered differently for two tenants from one index"
+          ],
+          "applications": [
+            "Enterprise assistants over permission-controlled document exports",
+            "Product documentation answering where the index must follow weekly releases"
+          ],
+          "exercises": [
+            "Lab: implement parent-document retrieval and compare it with plain chunking on the golden set",
+            "Exercise: design the permission model — index-time versus query-time filtering — for a two-tenant corpus",
+            "Freshness lab: implement incremental sync that re-embeds only changed documents",
+            "Capstone: assemble the hardening checklist and defend it in review"
+          ],
+          "prereq_concepts": "Requires the evaluated pipeline from Chapter 5 and the failure taxonomy from Chapter 4.",
+          "outcomes": [
+            "Implement parent-document retrieval and HyDE and evaluate their worth",
+            "Design permission and multi-tenancy models for filtered retrieval",
+            "Implement incremental sync and re-embedding for freshness",
+            "Deliver a production hardening checklist for a customer deployment"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Iterative Improvement Driven by Evaluation",
+              "description": "The loop professionals actually run: evaluate, find the worst metric, fix the implicated stage, re-evaluate. Learners run two full improvement cycles, each fix justified by a metric and confirmed by a re-run, and stop when gains flatten.",
+              "concepts": [
+                "The evaluate-fix-reevaluate loop",
+                "Stage-implicated fixes",
+                "Marginal gain analysis"
+              ],
+              "topics": [
+                "Reading the metric report to select the next fix",
+                "Typical fix levers per stage: chunking, hybrid signals, rerank depth and prompt changes",
+                "Confirming improvement without regressing other metrics",
+                "Knowing when to stop: effort versus remaining gain"
+              ],
+              "terms": [
+                "improvement loop",
+                "fix lever",
+                "regression check",
+                "diminishing returns"
+              ],
+              "example": "Demo: one documented improvement cycle — context recall rising from 0.55 to 0.78 via heading-aware chunking — with before-and-after reports.",
+              "hands_on": "Learners run two improvement cycles on their pipelines and document each with before-and-after metric reports.",
+              "objective": "Learners will be able to run disciplined improvement cycles justified entirely by evaluation results.",
+              "outcome": "Learners deliver two documented fix cycles with metric evidence and no regressions.",
+              "hours": 1.5
+            },
+            {
+              "n": 2,
+              "title": "Parent-Document Retrieval, HyDE and GraphRAG",
+              "description": "Three patterns every RAG engineer should know, each solving a specific retrieval failure. Learners implement parent-document retrieval and HyDE, study GraphRAG for multi-hop questions, and measure whether each pattern's complexity pays for itself.",
+              "concepts": [
+                "Parent-document retrieval",
+                "Hypothetical document embeddings",
+                "Graph-based retrieval awareness"
+              ],
+              "topics": [
+                "Parent-document: embed small, return the larger readable section",
+                "HyDE: generating a hypothetical answer to embed instead of the raw query",
+                "GraphRAG: entity and relationship extraction for multi-hop questions",
+                "Cost-benefit: when each pattern's complexity is justified"
+              ],
+              "terms": [
+                "parent document",
+                "small-to-big retrieval",
+                "hypothetical document",
+                "multi-hop question"
+              ],
+              "example": "Demo: HyDE rescuing a jargon-free user query whose plain words matched nothing in the corpus.",
+              "hands_on": "Learners implement parent-document retrieval and HyDE and measure both against the baseline on the golden set.",
+              "objective": "Learners will be able to implement two advanced retrieval patterns and evaluate their worth.",
+              "outcome": "Learners produce a measured keep-or-drop decision for each pattern with golden-set evidence.",
+              "hours": 1.5
+            },
+            {
+              "n": 3,
+              "title": "Permissions, Multi-Tenancy and Access Control",
+              "description": "Enterprise RAG answers must respect who is asking. Learners design permission models — query-time filters versus index-time separation — implement tenant-scoped retrieval, and confront mixed-visibility documents and the audit questions security reviews ask.",
+              "concepts": [
+                "Permission-aware retrieval",
+                "Index-time versus query-time controls",
+                "Tenant isolation"
+              ],
+              "topics": [
+                "Where to enforce permissions: index, retriever or generator",
+                "Query-time filtering by user and group; ACL fields in metadata",
+                "Index-time separation: per-tenant collections and their operational costs",
+                "Audit and compliance questions a security review will ask"
+              ],
+              "terms": [
+                "access control list",
+                "tenant isolation",
+                "query-time filter",
+                "security review"
+              ],
+              "example": "Demo: the same question asked by two users from different departments returning correctly different citations from one index.",
+              "hands_on": "Learners implement user-scoped retrieval over a two-department corpus and verify zero cross-tenant leakage.",
+              "objective": "Learners will be able to design and implement permission-aware retrieval.",
+              "outcome": "Learners demonstrate a permissioned pipeline that passes a scripted cross-tenant leakage test.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Freshness, Re-Embedding and Ongoing Operations",
+              "description": "Documents change; indexes must follow. Learners implement incremental sync that detects changed and deleted documents and re-embeds only what moved, then set up the monitoring and handover documentation that keeps a system alive.",
+              "concepts": [
+                "Incremental synchronisation",
+                "Selective re-embedding",
+                "Operational monitoring and handover"
+              ],
+              "topics": [
+                "Change detection: hashes, timestamps and deletion handling",
+                "Selective re-embedding and index updates without downtime",
+                "Monitoring retrieval health, cost and latency over time",
+                "Handover documentation: the engineer leaves, the system stays"
+              ],
+              "terms": [
+                "content hash",
+                "incremental sync",
+                "index rebuild",
+                "handover document"
+              ],
+              "example": "Demo: a nightly sync job that detects ten changed documents among ten thousand and re-embeds only those ten.",
+              "hands_on": "Learners implement a change-detection sync over a mutated corpus and verify only changed documents were re-embedded.",
+              "objective": "Learners will be able to keep a RAG index fresh and observable without full rebuilds.",
+              "outcome": "Learners deliver an incremental sync job and a one-page operations handover document.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

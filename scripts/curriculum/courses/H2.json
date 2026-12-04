@@ -1,0 +1,1358 @@
+{
+  "code": "H2",
+  "school": "H",
+  "title": "Machine Learning Foundations with scikit-learn",
+  "hours": 30,
+  "tag": "core",
+  "description": "This course turns mathematical intuition into working machine learning practice with scikit-learn. Learners build the discipline of the machine learning workflow: honest train/test splits, the fit, predict and transform API, regression and classification models, and pipelines that prevent preprocessing mistakes. Evaluation is treated as a business decision, with metrics matched to the real cost of errors, and the course closes with tuning, leakage hunting and model documentation.",
+  "studies": [
+    "The machine learning workflow from raw table to honest predictions",
+    "Linear regression, logistic regression, k-nearest neighbors, decision trees and random forests",
+    "Encoding categorical features and building scikit-learn pipelines",
+    "Overfitting, underfitting, cross-validation and baseline-first thinking",
+    "Classification and regression metrics matched to business costs",
+    "Hyperparameter tuning, data leakage, k-means clustering and model cards"
+  ],
+  "why_fde": "FDEs are usually the first to ship a working model on a customer site, long before specialists arrive. This course teaches the classical models, the evaluation discipline and the honest reporting habits that make that first model trustworthy rather than merely impressive.",
+  "prerequisites": "Learners should have completed H1 (Mathematics and Statistics for Machine Learning) and be comfortable with NumPy arrays, basic probability and basic statistics.",
+  "technologies": [
+    "scikit-learn",
+    "NumPy",
+    "pandas",
+    "Matplotlib",
+    "Jupyter Notebook"
+  ],
+  "outcomes": [
+    "Learners can frame a business problem as a supervised learning task with features and labels",
+    "Learners can build regression and classification models with scikit-learn",
+    "Learners can assemble preprocessing and models into leakage-safe pipelines",
+    "Learners can evaluate models with metrics matched to the business cost of errors",
+    "Learners can diagnose and fix overfitting, underfitting and data leakage",
+    "Learners can tune hyperparameters with cross-validated grid search",
+    "Learners can document a finished model in a model card for handover"
+  ],
+  "assignments": [
+    "First Model from CSV to Score — run the complete scikit-learn workflow on a pricing dataset and report an honest holdout score",
+    "Churn Classifier with Pipelines — build a leakage-safe churn classifier with categorical encoding and compare three model families",
+    "Evaluation, Tuning and Model Card — select metrics that match stated business costs, tune the champion model and write its model card"
+  ],
+  "final_assessment": "A practical examination in which learners receive an unseen dataset and business brief, deliver a tuned and honestly evaluated model, and defend their metric choices in a short review.",
+  "modules": [
+    {
+      "code": "H2-M01",
+      "title": "Machine Learning Concepts and the scikit-learn Workflow",
+      "hours": 9,
+      "description": "This module defines what machine learning is and is not, establishes the vocabulary of tasks, features and labels, and builds the workflow discipline that the rest of the school follows. Learners meet the scikit-learn estimator API of fit, predict and transform, then train and honestly score their first supervised models on a properly split dataset.",
+      "purpose": "To give learners the conceptual map and the hands-on habits that separate trustworthy machine learning from impressive-looking demos.",
+      "concepts_skills": [
+        "Machine learning versus hand-written rules",
+        "Supervised, unsupervised, regression and classification tasks",
+        "Features, labels and examples",
+        "Train/test discipline and data snooping",
+        "The fit, predict and transform API",
+        "Transformers and scalers",
+        "First end-to-end models"
+      ],
+      "why_important": "Every project in the AI stage reuses this exact workflow, and mistakes made here compound silently in everything that follows.",
+      "prerequisites": "Learners should have completed H1, particularly the probability and statistics modules.",
+      "objectives": [
+        "Distinguish machine learning from rule-based programming",
+        "Classify tasks as supervised, unsupervised, regression or classification",
+        "Apply the fit, predict and transform interface",
+        "Split data and explain why holdout prevents self-deception",
+        "Train and score a first model end to end"
+      ],
+      "activities": [
+        "A rules-versus-learning lab on spam-style data",
+        "An estimator API drill that swaps models with unchanged code",
+        "A first end-to-end model run on a delivery-pricing dataset"
+      ],
+      "competencies": [
+        "Can frame problems in machine learning vocabulary",
+        "Can use any scikit-learn estimator from its documentation",
+        "Can run an honest train/test workflow without snooping"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "What Machine Learning Is and Is Not: Concepts and Vocabulary",
+          "hours": 3.0,
+          "description": "This chapter sets honest expectations: machine learning is programs that improve from data, not magic and not statistics renamed. Learners classify tasks as supervised or unsupervised and regression or classification, and learn to name features, labels and examples in any dataset they meet.",
+          "understanding": "Learners understand machine learning as fitting functions to data, can place any task on the supervised/unsupervised and regression/classification map, and can identify features and labels in a raw business table.",
+          "why_important": "Correct task framing determines every later choice of model, metric and validation strategy.",
+          "terms": [
+            "machine learning",
+            "supervised learning",
+            "unsupervised learning",
+            "feature",
+            "label",
+            "regression",
+            "classification"
+          ],
+          "examples": [
+            "Spam rules written by hand versus rules learned from examples",
+            "Predicting next-month support volume",
+            "Grouping tickets without labels"
+          ],
+          "applications": [
+            "Deciding whether a customer request is a machine learning problem at all",
+            "Choosing regression or classification for a forecast request"
+          ],
+          "exercises": [
+            "Sorting ten business requests into machine learning task categories",
+            "Identifying features and labels in three raw CSV files",
+            "Writing the data requirements for a stated task"
+          ],
+          "prereq_concepts": "Basic statistics vocabulary from H1; no prior machine learning experience is assumed.",
+          "outcomes": [
+            "Define machine learning precisely, with its limits",
+            "Classify tasks by supervision type and output type",
+            "Identify features, labels and examples in datasets",
+            "Reject requests that are not machine learning problems"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "What Machine Learning Is and Is Not: Learning from Data Instead of Rules",
+              "description": "Machine learning replaces hand-written rules with functions fitted to examples, which excels where rules are unmanageable and fails where data is absent. Learners calibrate expectations, see where machine learning genuinely beats rules, and tour realistic FDE use cases.",
+              "concepts": [
+                "Learning from data",
+                "Rules versus models",
+                "Machine learning suitability"
+              ],
+              "topics": [
+                "The rules-versus-data trade-off",
+                "What machine learning needs to work",
+                "Where machine learning fails visibly",
+                "Realistic FDE machine learning use cases"
+              ],
+              "terms": [
+                "machine learning",
+                "rule-based system",
+                "training data",
+                "generalization"
+              ],
+              "example": "Demo: hand-writing spam rules for ten minutes, then training a classifier that beats them in five lines of code.",
+              "hands_on": "Learners classify a sheet of twelve customer requests as machine-learning-suitable, rules-suitable or neither, with one-line reasons.",
+              "objective": "Learners will be able to explain what machine learning offers and where it is the wrong tool.",
+              "outcome": "Learners deliver a suitability verdict sheet with defensible reasons for all twelve requests.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Supervised and Unsupervised: Labels, Clusters and Everything Between",
+              "description": "Supervised learning predicts labels from features; unsupervised finds structure without labels, and most immediate business value starts supervised. Learners sort tasks into families, meet regression versus classification outputs, and match each family to concrete business scenarios.",
+              "concepts": [
+                "Supervised learning",
+                "Unsupervised learning",
+                "Regression versus classification"
+              ],
+              "topics": [
+                "Learning with and without labels",
+                "Continuous outputs versus class outputs",
+                "Examples of each family in business",
+                "Where the rest of this course sits"
+              ],
+              "terms": [
+                "supervised learning",
+                "unsupervised learning",
+                "regression",
+                "classification"
+              ],
+              "example": "Demo: contrasting churn prediction, which is supervised classification, with ticket grouping, which is unsupervised, on the same support dataset.",
+              "hands_on": "Learners place eight project briefs on a supervised/unsupervised and regression/classification grid and defend each placement.",
+              "objective": "Learners will be able to classify machine learning tasks into the correct family and output type.",
+              "outcome": "Learners correctly place seven of eight project briefs on the task grid.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Features, Labels and Examples: Speaking the Language of Models",
+              "description": "Every supervised dataset is a table of examples described by features with a label to predict, and naming these parts precisely matters more than beginners expect. Learners dissect real datasets and translate customer language into feature and label terms.",
+              "concepts": [
+                "Features",
+                "Labels",
+                "Examples and datasets"
+              ],
+              "topics": [
+                "Rows as examples, columns as features",
+                "Choosing the label from a business question",
+                "Feature types: numeric and categorical",
+                "From customer request to feature-label table"
+              ],
+              "terms": [
+                "feature",
+                "label",
+                "example",
+                "target variable"
+              ],
+              "example": "Demo: turning a vague request to spot failing customers into a churn table with five features and one label.",
+              "hands_on": "Learners convert two raw customer CSV exports into documented feature-label tables with data types.",
+              "objective": "Learners will be able to translate a business question into a features-and-labels table.",
+              "outcome": "Learners present a documented feature-label table for two separate business questions.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "The scikit-learn Estimator API: fit, predict and transform",
+          "hours": 3.0,
+          "description": "scikit-learn's power comes from one consistent interface: every model is an estimator with fit and predict, and every preprocessing step is a transformer with fit and transform. Learners master this contract once and gain access to hundreds of models with essentially unchanged code.",
+          "understanding": "Learners understand the estimator and transformer contracts well enough to use any scikit-learn class from its documentation, and can explain what fit stores inside a fitted object.",
+          "why_important": "API consistency is what makes swapping models, building pipelines and systematic tuning possible in the later modules.",
+          "terms": [
+            "estimator",
+            "fit",
+            "predict",
+            "transform",
+            "transformer",
+            "hyperparameter",
+            "StandardScaler"
+          ],
+          "examples": [
+            "Fitting and predicting with two different models through identical code",
+            "Scaling features with StandardScaler before and after fitting",
+            "Reading a model's learned parameters after fit"
+          ],
+          "applications": [
+            "Prototyping several models on a customer dataset in one afternoon",
+            "Applying the documented interface to any new estimator"
+          ],
+          "exercises": [
+            "An API contract drill across three different estimators",
+            "Swapping a classifier without changing the surrounding code",
+            "Extracting and interpreting fitted attributes"
+          ],
+          "prereq_concepts": "Machine learning vocabulary from the previous chapter plus NumPy arrays from H1.",
+          "outcomes": [
+            "Apply fit, predict and transform correctly",
+            "Explain what fitting stores in an estimator",
+            "Swap models with minimal code change",
+            "Read scikit-learn documentation productively"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The fit and predict Contract Every Model Shares",
+              "description": "Fitting is learning from data; predicting is applying what was learned, and scikit-learn insists that every model expose both in the same shape. Learners fit their first estimator, inspect what it learned, and predict on genuinely new data.",
+              "concepts": [
+                "Estimator API",
+                "Fitting",
+                "Prediction"
+              ],
+              "topics": [
+                "The estimator interface",
+                "What fit computes and stores",
+                "Calling predict on unseen rows",
+                "Score as the built-in quick check"
+              ],
+              "terms": [
+                "estimator",
+                "fit",
+                "predict",
+                "fitted attribute"
+              ],
+              "example": "Demo: fitting LinearRegression on ten rows, printing coef_ and intercept_, and predicting for three new customers.",
+              "hands_on": "Learners fit a model of their choice from documentation, list its fitted attributes and use predict on held-back rows.",
+              "objective": "Learners will be able to fit any scikit-learn estimator and use it to predict on new data.",
+              "outcome": "Learners demonstrate a fitted model whose predictions and attributes they can explain.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Transformers: Scaling and Preparing Features with fit and transform",
+              "description": "Before modeling, data usually needs transforming, and scikit-learn gives every preprocessing step the same fit and transform contract as models. Learners scale features with StandardScaler, connect it to the scaling intuition from H1, and fit transformers on training data only.",
+              "concepts": [
+                "Transformer API",
+                "Feature scaling",
+                "Fitting on training data only"
+              ],
+              "topics": [
+                "Why transformers mirror the estimator interface",
+                "StandardScaler as a fitted transformer",
+                "Transform versus predict",
+                "The training-only rule for fitted preprocessing"
+              ],
+              "terms": [
+                "transformer",
+                "fit_transform",
+                "StandardScaler",
+                "data leakage"
+              ],
+              "example": "Demo: scaling a feature matrix with StandardScaler and showing the before-and-after means and standard deviations.",
+              "hands_on": "Learners fit a scaler on one half of a dataset, transform both halves, and observe why the halves must play different roles.",
+              "objective": "Learners will be able to apply fitted transformers to prepare features without leaking test information.",
+              "outcome": "Learners correctly apply fit on the training half and transform on the held-back half in a guided exercise.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "One Interface, Many Models: Swapping Estimators Without Rewriting",
+              "description": "Because every estimator honors the same contract, comparing models is a two-line change rather than a rewrite. Learners swap three different estimators into identical training code, record results, and experience the consistency that makes scikit-learn productive.",
+              "concepts": [
+                "API consistency",
+                "Model comparison",
+                "Hyperparameters as constructor arguments"
+              ],
+              "topics": [
+                "Swapping estimators in code",
+                "Constructor arguments as hyperparameters",
+                "Comparing initial results fairly",
+                "Choosing candidates from documentation"
+              ],
+              "terms": [
+                "hyperparameter",
+                "estimator",
+                "model comparison",
+                "constructor argument"
+              ],
+              "example": "Demo: running LinearRegression, KNeighborsRegressor and DecisionTreeRegressor through one shared train-and-score script.",
+              "hands_on": "Learners extend the shared script with a fourth estimator chosen from documentation and add its result row.",
+              "objective": "Learners will be able to compare multiple estimators through one consistent code path.",
+              "outcome": "Learners deliver a comparison table of four estimators produced by one reusable script.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "First Models End-to-End: Splitting Data Honestly",
+          "hours": 3.0,
+          "description": "A model must be judged on data it has not seen, and this chapter makes that discipline physical. Learners split datasets into training and test sets, resist data snooping, train their first complete models from CSV to predictions, and sanity-check outputs that look plausible but make no business sense.",
+          "understanding": "Learners understand why holdout evaluation is non-negotiable, how snooping quietly inflates scores, and how to run and question a first model end to end.",
+          "why_important": "The train/test split is the single habit that separates honest models from self-deception.",
+          "terms": [
+            "training set",
+            "test set",
+            "holdout",
+            "data snooping",
+            "random state",
+            "holdout score",
+            "sanity check"
+          ],
+          "examples": [
+            "A model evaluated on its training data that looks brilliant and is not",
+            "Predictions of negative prices exposed by a sanity check",
+            "A split that leaks time by shuffling chronology"
+          ],
+          "applications": [
+            "Reporting an honest first score to a customer",
+            "Setting up the first notebook of any engagement"
+          ],
+          "exercises": [
+            "Splitting datasets with train_test_split and defending the ratio",
+            "Spotting snooping in a flawed notebook",
+            "Interrogating a first model's predictions for nonsense"
+          ],
+          "prereq_concepts": "The estimator API from the previous chapter and basic statistics from H1.",
+          "outcomes": [
+            "Split data into training and test sets correctly",
+            "Explain holdout scores to a stakeholder",
+            "Run a first model from CSV to score",
+            "Sanity-check predictions against business reality"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Why We Split: Training Sets, Test Sets and Data Snooping",
+              "description": "Evaluating a model on the data it learned from is grading your own exam, and snooping on the test set is nearly as bad. Learners split data, lock the test set away, and watch both failure modes demonstrated.",
+              "concepts": [
+                "Train/test split",
+                "Holdout evaluation",
+                "Data snooping"
+              ],
+              "topics": [
+                "The self-grading trap of training-set evaluation",
+                "train_test_split mechanics and stratification",
+                "What data snooping looks like in practice",
+                "Reporting the honest holdout number"
+              ],
+              "terms": [
+                "training set",
+                "test set",
+                "data snooping",
+                "stratification"
+              ],
+              "example": "Demo: scoring one model on training data and then on holdout data, and watching the gap expose the earlier optimism.",
+              "hands_on": "Learners split a churn dataset with and without stratification and compare the class balance in each resulting set.",
+              "objective": "Learners will be able to split data honestly and explain why the test set must stay untouched.",
+              "outcome": "Learners produce a correctly split dataset with a written justification of the chosen ratio.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "First Model End-to-End: From CSV to Holdout Score",
+              "description": "This lesson runs the complete workflow for the first time: load, split, fit, predict, score and reflect. The focus stays on the sequence of steps rather than the algorithm inside, which the next module unpacks in depth.",
+              "concepts": [
+                "End-to-end workflow",
+                "Holdout scoring",
+                "Reproducible splits"
+              ],
+              "topics": [
+                "Loading and preparing a pricing dataset",
+                "Fitting and predicting with LinearRegression",
+                "Scoring on the holdout set",
+                "Recording the workflow in a clean notebook"
+              ],
+              "terms": [
+                "workflow",
+                "holdout score",
+                "random state",
+                "R-squared"
+              ],
+              "example": "Demo: a nine-line notebook that loads a delivery-pricing CSV, trains a model and prints its holdout score.",
+              "hands_on": "Learners reproduce and extend the notebook on a second dataset, keeping every step in order and documented.",
+              "objective": "Learners will be able to execute the complete model workflow from raw file to holdout score.",
+              "outcome": "Learners submit a clean, reproducible notebook that achieves a holdout score on a second dataset.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Sanity-Checking Predictions: When Output Makes No Business Sense",
+              "description": "Numbers that score well can still be nonsense: negative prices, impossible durations, predictions for customers who do not exist. Learners build a checklist for interrogating predictions before anyone else sees them, catching the errors that metrics miss.",
+              "concepts": [
+                "Prediction sanity checks",
+                "Domain plausibility",
+                "Error inspection"
+              ],
+              "topics": [
+                "Inspecting prediction ranges and units",
+                "Negative prices and impossible values",
+                "Spot-checking individual predictions by hand",
+                "A pre-delivery sanity checklist"
+              ],
+              "terms": [
+                "sanity check",
+                "plausibility",
+                "prediction range",
+                "spot check"
+              ],
+              "example": "Demo: a scored model that predicts negative delivery prices, and the three lines that catch it before a customer does.",
+              "hands_on": "Learners apply the sanity checklist to their own first-model predictions and log every failure they find.",
+              "objective": "Learners will be able to interrogate model output for business plausibility before delivery.",
+              "outcome": "Learners deliver a completed sanity-check log for their first model with fixes noted.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "H2-M02",
+      "title": "Supervised Learning: Regression and Classification",
+      "hours": 11,
+      "description": "This module teaches the classical supervised models that solve most business problems: linear regression for numeric targets, logistic regression and k-nearest neighbors for classes, and decision trees and random forests for both. Learners encode categorical features, chain preprocessing and models into pipelines, and learn when classical approaches beat deep learning on cost, speed and explainability.",
+      "purpose": "To make learners productive with the model families an FDE deploys most often, inside pipelines that prevent preprocessing mistakes.",
+      "concepts_skills": [
+        "Least-squares linear regression",
+        "Coefficients, R-squared and residuals",
+        "Logistic regression and probabilities",
+        "k-nearest neighbors and decision boundaries",
+        "Decision trees and random forests",
+        "One-hot and ordinal encoding",
+        "Pipelines",
+        "When classical beats deep learning"
+      ],
+      "why_important": "These are the workhorse models of real deployments: they train in seconds, explain well and win most tabular business problems.",
+      "prerequisites": "Learners should have completed H2-M01 and be comfortable with the estimator API and train/test discipline.",
+      "objectives": [
+        "Fit and interpret linear regression models",
+        "Fit logistic regression and k-nearest neighbors for classification",
+        "Explain trees, forests and their trade-offs",
+        "Encode categorical features correctly",
+        "Assemble preprocessing and models into pipelines",
+        "Choose classical or deep approaches with reasons"
+      ],
+      "activities": [
+        "A regression lab on delivery pricing with residual analysis",
+        "A classification lab on churn with two model families",
+        "A pipeline-building lab that encodes, scales and models in one object"
+      ],
+      "competencies": [
+        "Can fit and interpret the core supervised models",
+        "Can build leakage-safe pipelines for mixed data",
+        "Can justify model choices to a customer"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Linear Regression: Fitting Lines and Reading Coefficients",
+          "hours": 3.0,
+          "description": "Linear regression is the first model to try on any numeric target and a permanent reference point for everything else. Learners fit least-squares lines, extend to multiple features, and read coefficients, R-squared and residual plots as a diagnostic conversation with the data.",
+          "understanding": "Learners understand least squares as minimizing squared errors, can fit simple and multiple regressions in scikit-learn, and can interpret coefficients and residuals well enough to catch a broken model.",
+          "why_important": "Coefficients are the most explainable output in machine learning, which makes linear regression the default first model for customer-facing work.",
+          "terms": [
+            "least squares",
+            "coefficient",
+            "intercept",
+            "residual",
+            "R-squared",
+            "multiple regression",
+            "feature scaling"
+          ],
+          "examples": [
+            "Predicting delivery cost from distance and weight",
+            "Reading a coefficient as dollars-per-unit for a customer",
+            "A residual plot that exposes a missing variable"
+          ],
+          "applications": [
+            "Transparent pricing estimates for a customer proposal",
+            "Quick baselines that set the bar for fancier models"
+          ],
+          "exercises": [
+            "Fitting and interpreting a two-feature regression",
+            "Computing R-squared and residual plots for a provided model",
+            "Repairing a model whose residuals show structure"
+          ],
+          "prereq_concepts": "Slope-intercept form from H1-M01 and the estimator API from H2-M01.",
+          "outcomes": [
+            "Fit linear regressions with scikit-learn",
+            "Interpret coefficients in business units",
+            "Use R-squared and residuals to judge fit",
+            "Recognize when linearity assumptions break"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Fitting a Line to Points: The Least-Squares Idea",
+              "description": "Linear regression chooses the line that minimizes the sum of squared vertical errors, a rule learners can see before they can compute it. The lesson builds the intuition, then lets scikit-learn do the arithmetic while learners check the result visually.",
+              "concepts": [
+                "Least squares",
+                "Residuals as errors",
+                "Line of best fit"
+              ],
+              "topics": [
+                "Errors as vertical distances",
+                "Why errors are squared before summing",
+                "The best-fit line by eye versus by formula",
+                "What fit stores: coef_ and intercept_"
+              ],
+              "terms": [
+                "least squares",
+                "residual",
+                "line of best fit",
+                "squared error"
+              ],
+              "example": "Demo: overlaying the fitted line on a scatter of delivery distance versus cost and shading the residuals.",
+              "hands_on": "Learners fit a one-feature regression, sketch the residuals by hand, and verify the sketch against a plotted version.",
+              "objective": "Learners will be able to explain what least squares optimizes and fit a simple regression.",
+              "outcome": "Learners produce a fitted-line plot with correctly labeled residuals.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Multiple Linear Regression: More Features, Same Discipline",
+              "description": "Real predictions use many features at once, and multiple regression extends the line to a plane while keeping the same API. Learners add features, watch coefficients adjust, and confront what happens when features live on wildly different scales.",
+              "concepts": [
+                "Multiple regression",
+                "Coefficients per feature",
+                "Scale effects on interpretation"
+              ],
+              "topics": [
+                "From one feature to many",
+                "Reading each coefficient with others held fixed",
+                "Why feature scale matters for interpretation",
+                "Choosing features deliberately"
+              ],
+              "terms": [
+                "multiple regression",
+                "coefficient",
+                "feature matrix",
+                "held fixed"
+              ],
+              "example": "Demo: predicting delivery cost from distance, weight and stop count and interpreting each coefficient in dollars.",
+              "hands_on": "Learners extend a one-feature model to four features and write a plain-English explanation of every coefficient.",
+              "objective": "Learners will be able to fit multiple regressions and interpret each coefficient responsibly.",
+              "outcome": "Learners submit a coefficient interpretation table for a four-feature model.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Reading R-squared and Residuals: Judging a Regression Honestly",
+              "description": "R-squared states how much variation the model explains, and residual plots show where it fails; together they prevent overconfidence. Learners read both, learn what R-squared cannot say, and practice spotting patterns in residuals that demand a better model.",
+              "concepts": [
+                "R-squared",
+                "Residual analysis",
+                "Model adequacy"
+              ],
+              "topics": [
+                "Interpreting R-squared values and their limits",
+                "Residual plots as pattern detectors",
+                "Curvature and funnel shapes in residuals",
+                "Deciding when good enough is good enough"
+              ],
+              "terms": [
+                "R-squared",
+                "residual plot",
+                "model adequacy",
+                "funnel pattern"
+              ],
+              "example": "Demo: two models with the same R-squared where only the residual plot exposes one of them as broken.",
+              "hands_on": "Learners diagnose three regression models from their residual plots alone and prescribe fixes for each.",
+              "objective": "Learners will be able to judge regression quality using R-squared and residual plots together.",
+              "outcome": "Learners deliver three written diagnoses with a prescribed action for each broken model.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Classification: Logistic Regression and k-Nearest Neighbors",
+          "hours": 3.0,
+          "description": "Classification predicts which class a case belongs to, and this chapter teaches two contrasting first tools: logistic regression, which draws decision boundaries with probabilities, and k-nearest neighbors, which lets similar historical cases vote. Learners work through churn prediction and see where each model wins.",
+          "understanding": "Learners understand classification as drawing boundaries between classes, can explain logistic regression's probabilities and thresholds, and know why k-nearest neighbors behaves the way it does from the distance intuition built in H1.",
+          "why_important": "Churn, spam, routing and triage are classification problems an FDE meets on day one of an engagement.",
+          "terms": [
+            "classification",
+            "logistic regression",
+            "sigmoid",
+            "decision boundary",
+            "probability threshold",
+            "k-nearest neighbors",
+            "class balance"
+          ],
+          "examples": [
+            "Predicting customer churn from usage features",
+            "A spam classifier with an adjustable threshold",
+            "Ticket triage by nearest historical cases"
+          ],
+          "applications": [
+            "Prioritizing retention outreach by churn probability",
+            "Routing support tickets to the right queue"
+          ],
+          "exercises": [
+            "Fitting logistic regression and inspecting predicted probabilities",
+            "Tuning k in k-nearest neighbors and observing the effect",
+            "Mapping a decision boundary for a two-feature dataset"
+          ],
+          "prereq_concepts": "Linear regression from the previous chapter and distance metrics from H1-M02.",
+          "outcomes": [
+            "Frame business questions as classification",
+            "Fit and interpret logistic regression",
+            "Fit k-nearest neighbors and choose k",
+            "Explain decision boundaries to a stakeholder"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Predicting Classes: How Classification Differs from Regression",
+              "description": "Classification outputs classes or class probabilities rather than numbers, which changes both the models and the mistakes. Learners set up a churn problem, meet class imbalance, and see why accuracy alone will mislead them later.",
+              "concepts": [
+                "Classification tasks",
+                "Class probabilities",
+                "Class imbalance"
+              ],
+              "topics": [
+                "From numeric targets to class labels",
+                "Predicting probabilities instead of hard calls",
+                "Imbalanced classes in business data",
+                "Why the threshold is a business decision"
+              ],
+              "terms": [
+                "class label",
+                "class probability",
+                "class imbalance",
+                "threshold"
+              ],
+              "example": "Demo: predicting churn probabilities for ten customers and discussing where to draw the cutoff line and why.",
+              "hands_on": "Learners prepare a churn dataset, tally the class balance, and draft the cost of each error type.",
+              "objective": "Learners will be able to set up a classification problem and articulate the cost of each error type.",
+              "outcome": "Learners deliver a problem brief with class balance and error-cost notes.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Logistic Regression and the Sigmoid: Drawing the Boundary",
+              "description": "Logistic regression squeezes a linear score through the sigmoid curve to output probabilities between zero and one, then a threshold turns probabilities into decisions. Learners connect the exponential intuition from H1 to the S-shaped curve they now fit.",
+              "concepts": [
+                "Logistic regression",
+                "Sigmoid function",
+                "Thresholds and boundaries"
+              ],
+              "topics": [
+                "From linear score to probability",
+                "The sigmoid curve revisited from H1",
+                "What the threshold does to predictions",
+                "Reading coefficients as direction and strength"
+              ],
+              "terms": [
+                "logistic regression",
+                "sigmoid",
+                "decision boundary",
+                "log-odds"
+              ],
+              "example": "Demo: fitting churn probabilities with LogisticRegression and plotting predicted probabilities against the threshold line.",
+              "hands_on": "Learners fit logistic regression on churn data, move the threshold, and record the trade-off in a table.",
+              "objective": "Learners will be able to fit logistic regression and explain how the threshold shapes decisions.",
+              "outcome": "Learners produce a probability plot with three thresholds and their business trade-offs.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "k-Nearest Neighbors: Lazy Learning and Decision Boundaries",
+              "description": "k-nearest neighbors memorizes the training data and lets the k most similar cases decide, making it the most literal use of the distance mathematics from H1. Learners tune k, watch boundaries flex, and meet the costs of memorization at scale.",
+              "concepts": [
+                "k-nearest neighbors",
+                "Distance-based voting",
+                "Effect of k"
+              ],
+              "topics": [
+                "Majority vote over nearest cases",
+                "Choosing k and its trade-offs",
+                "Why feature scaling is essential here",
+                "Decision boundary shapes and flexibility"
+              ],
+              "terms": [
+                "k-nearest neighbors",
+                "majority vote",
+                "decision boundary",
+                "feature scaling"
+              ],
+              "example": "Demo: classifying a new ticket by its five nearest historical tickets using the distances computed in H1-M02.",
+              "hands_on": "Learners train k-nearest neighbors for k from 1 to 25 and plot training and holdout accuracy against k.",
+              "objective": "Learners will be able to fit k-nearest neighbors, choose k sensibly, and explain the scaling requirement.",
+              "outcome": "Learners deliver an accuracy-versus-k plot with a justified choice of k.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Trees, Forests, Pipelines and Knowing When Classical Wins",
+          "hours": 5.0,
+          "description": "This chapter completes the supervised toolbox with decision trees and random forests, then assembles everything into scikit-learn pipelines that encode, scale and model in one object. It closes with the engineering judgment of when a classical model beats deep learning on cost, speed, data volume and explainability.",
+          "understanding": "Learners understand how trees split and forests average, can encode categorical features safely, can chain preprocessing and models into pipelines, and can argue from evidence when classical models are the right deployment choice.",
+          "why_important": "Pipelines prevent the preprocessing mistakes behind most failed deployments, and random forests remain the strongest tabular baseline in practice.",
+          "terms": [
+            "decision tree",
+            "split",
+            "random forest",
+            "one-hot encoding",
+            "ordinal encoding",
+            "pipeline",
+            "feature importance"
+          ],
+          "examples": [
+            "A tree that learns support-routing rules in readable if-then form",
+            "Encoding ticket categories with one-hot columns",
+            "A pipeline that processes mixed data without leakage"
+          ],
+          "applications": [
+            "Ticket routing with explainable rules a customer can sign off",
+            "A robust baseline model delivered on day two of an engagement"
+          ],
+          "exercises": [
+            "Training and reading a decision tree's learned rules",
+            "Comparing a single tree with a random forest",
+            "Building a mixed-feature pipeline end to end",
+            "Writing a short classical-versus-deep recommendation"
+          ],
+          "prereq_concepts": "Regression and classification models from the earlier chapters of this module.",
+          "outcomes": [
+            "Train and interpret decision trees",
+            "Train random forests and use feature importance",
+            "Encode categorical features correctly",
+            "Build pipelines that chain preprocessing and models",
+            "Recommend classical or deep approaches with reasons"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Decision Trees: Learning If-Then Rules from Data",
+              "description": "A decision tree asks a sequence of yes-or-no questions learned from data, producing rules a customer can read and audit. Learners grow a tree, read its splits, and watch what happens when it grows too deep.",
+              "concepts": [
+                "Decision tree splits",
+                "Readability of rules",
+                "Depth control"
+              ],
+              "topics": [
+                "How splits are chosen",
+                "Reading a tree as nested if-then rules",
+                "Why deeper is not always better",
+                "Trees on mixed feature types"
+              ],
+              "terms": [
+                "decision tree",
+                "split",
+                "leaf",
+                "tree depth"
+              ],
+              "example": "Demo: training a routing tree on ticket data and printing its rules as readable if-then text.",
+              "hands_on": "Learners train trees of depth 1, 3 and 10 on the same data and compare readability against holdout accuracy.",
+              "objective": "Learners will be able to train decision trees, interpret their rules and control their depth.",
+              "outcome": "Learners deliver three depth variants with a written readability-versus-accuracy verdict.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Random Forests: Averaging Many Trees for Stability",
+              "description": "One deep tree overfits; many slightly different trees voting together do not, and that is the random forest idea. Learners train forests, use feature importance for explainability, and see why this remains the go-to tabular baseline.",
+              "concepts": [
+                "Ensemble averaging",
+                "Random forests",
+                "Feature importance"
+              ],
+              "topics": [
+                "Why one tree is unstable",
+                "Randomness in rows and features",
+                "Feature importance as explainability",
+                "Forests versus single trees in practice"
+              ],
+              "terms": [
+                "random forest",
+                "ensemble",
+                "feature importance",
+                "overfitting"
+              ],
+              "example": "Demo: comparing one deep tree and a 100-tree forest on holdout data and ranking the feature importances.",
+              "hands_on": "Learners train forests of several sizes, plot holdout accuracy, and write a two-line summary of the top features.",
+              "objective": "Learners will be able to train random forests and read their feature importances.",
+              "outcome": "Learners produce an accuracy curve and a ranked feature-importance chart with commentary.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Encoding Categorical Features: One-Hot and Ordinal Encoding",
+              "description": "Models need numbers, so text categories must be encoded, and the encoding choice silently shapes model behavior. Learners apply one-hot and ordinal encoding, learn when each is correct, and handle categories that appear only at prediction time.",
+              "concepts": [
+                "One-hot encoding",
+                "Ordinal encoding",
+                "Unknown categories"
+              ],
+              "topics": [
+                "Why categories cannot be fed as text",
+                "One-hot columns and their column-count cost",
+                "Ordinal encoding and its ordering trap",
+                "Handling unseen categories safely"
+              ],
+              "terms": [
+                "one-hot encoding",
+                "ordinal encoding",
+                "unknown category",
+                "dummy variable"
+              ],
+              "example": "Demo: encoding ticket priority and product line columns and showing the resulting widened feature matrix.",
+              "hands_on": "Learners encode a mixed dataset two ways, train the same model on each, and compare results and column counts.",
+              "objective": "Learners will be able to encode categorical features appropriately for different feature types.",
+              "outcome": "Learners deliver an encoding comparison with a justified choice per column.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Chaining Steps with scikit-learn Pipelines",
+              "description": "A pipeline bundles encoding, scaling and model into one fitted object, which kills a whole class of leakage and deployment bugs. Learners build pipelines for mixed data, cross-check them against manual steps, and make their notebooks order-proof.",
+              "concepts": [
+                "Pipeline assembly",
+                "Preprocessing in one object",
+                "Leakage prevention"
+              ],
+              "topics": [
+                "Why manual preprocessing breaks in production",
+                "Building a Pipeline step by step",
+                "Fitting and predicting through the pipeline",
+                "Rebuilding the day-two model as a pipeline"
+              ],
+              "terms": [
+                "pipeline",
+                "step",
+                "fit_transform",
+                "ColumnTransformer"
+              ],
+              "example": "Demo: a pipeline that one-hot encodes categories, scales numerics and fits a forest in four lines.",
+              "hands_on": "Learners rebuild their churn classifier as a single pipeline and confirm it reproduces their earlier results exactly.",
+              "objective": "Learners will be able to assemble preprocessing and model into a single scikit-learn pipeline.",
+              "outcome": "Learners submit a working mixed-data pipeline that reproduces their earlier results.",
+              "hours": 1.5
+            },
+            {
+              "n": 5,
+              "title": "When Classical Machine Learning Beats Deep Learning",
+              "description": "Deep learning dominates headlines but loses on small data, latency budgets and explainability more often than expected. This short lesson gives learners a decision frame for choosing classical models and the confidence to defend that choice to customers.",
+              "concepts": [
+                "Classical versus deep",
+                "Data size and compute realities",
+                "Explainability requirements"
+              ],
+              "topics": [
+                "Where deep learning genuinely wins",
+                "Small data and tabular reality",
+                "Latency and cost constraints",
+                "A one-page decision frame"
+              ],
+              "terms": [
+                "deep learning",
+                "explainability",
+                "latency",
+                "tabular data"
+              ],
+              "example": "Demo: a side-by-side cost and accuracy comparison of a forest and a deep model on the same 50,000-row ticket dataset.",
+              "hands_on": "Learners apply the decision frame to three project briefs and write their recommendation with reasons.",
+              "objective": "Learners will be able to recommend classical or deep approaches with explicit, defensible reasons.",
+              "outcome": "Learners deliver three one-paragraph model-choice recommendations grounded in the decision frame.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "H2-M03",
+      "title": "Model Evaluation, Tuning and Failure Modes",
+      "hours": 10,
+      "description": "This module is about not fooling yourself or the customer. Learners recognize overfitting and underfitting, validate with cross-validation, always beat a baseline first, and choose metrics that reflect the real cost of errors. They then tune hyperparameters with grid search, hunt the data leakage that inflates scores, meet k-means clustering, and finish with model cards for handover.",
+      "purpose": "To make evaluation and honest communication the learner's reflex, and to close the school with models that are tuned, trustworthy and documented.",
+      "concepts_skills": [
+        "Overfitting and underfitting",
+        "Cross-validation",
+        "Baseline-first thinking",
+        "Classification metrics",
+        "Regression metrics",
+        "Hyperparameter tuning",
+        "Data leakage",
+        "k-means clustering",
+        "Model cards"
+      ],
+      "why_important": "Most failed deployments fail here: inflated metrics, wrong metrics, or leakage that production quietly punishes.",
+      "prerequisites": "Learners should have completed H2-M02 and arrive with trained models and pipelines to evaluate and tune.",
+      "objectives": [
+        "Diagnose overfitting and underfitting from evidence",
+        "Validate with cross-validation correctly",
+        "Select metrics that match business costs",
+        "Tune hyperparameters with grid search",
+        "Detect and fix data leakage",
+        "Document models in model cards"
+      ],
+      "activities": [
+        "A metric-selection workshop tied to error costs",
+        "A leakage hunt through a deliberately flawed notebook",
+        "A tuning lab that beats the untuned baseline"
+      ],
+      "competencies": [
+        "Can diagnose model failure modes from curves and scores",
+        "Can tune models with cross-validated search",
+        "Can hand over documented, trustworthy models"
+      ],
+      "chapters": [
+        {
+          "n": 7,
+          "title": "Overfitting, Underfitting and the Cross-Validation Discipline",
+          "hours": 3.0,
+          "description": "This chapter teaches the central tension of machine learning: models must fit the training data without memorizing it. Learners recognize overfitting and underfitting from evidence, adopt cross-validation as the honest way to spend limited data, and always compare against a simple baseline before celebrating.",
+          "understanding": "Learners understand the fit-versus-memorize trade-off, can diagnose both failure directions from train-versus-test evidence, and can run and interpret cross-validation.",
+          "why_important": "Every claim about a model's quality is only as good as the validation behind it.",
+          "terms": [
+            "overfitting",
+            "underfitting",
+            "generalization gap",
+            "cross-validation",
+            "learning curve",
+            "baseline",
+            "DummyRegressor"
+          ],
+          "examples": [
+            "A deep tree scoring perfectly on training data and failing on holdout",
+            "A learning curve showing the gap widen with model complexity",
+            "A dummy baseline that the fancy model barely beats"
+          ],
+          "applications": [
+            "Deciding whether a customer's dataset supports the model complexity they want",
+            "Presenting honest expected performance in a proposal"
+          ],
+          "exercises": [
+            "Diagnosing fit from train and test scores alone",
+            "Running k-fold cross-validation on three models",
+            "Building the baseline a report forgot to include"
+          ],
+          "prereq_concepts": "Train/test discipline from H2-M01 and any fitted model from H2-M02.",
+          "outcomes": [
+            "Diagnose overfitting and underfitting from evidence",
+            "Run and interpret k-fold cross-validation",
+            "Build and beat honest baselines",
+            "Explain the generalization gap to stakeholders"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Overfitting and Underfitting: The Two Ways Models Fail",
+              "description": "An overfit model memorizes noise and collapses on new data; an underfit model is too simple to capture the pattern at all. Learners produce both failures deliberately and learn to read the train-versus-test gap the way a doctor reads a chart.",
+              "concepts": [
+                "Overfitting",
+                "Underfitting",
+                "Train versus test gap"
+              ],
+              "topics": [
+                "Memorizing noise versus learning signal",
+                "The gap as a symptom",
+                "Model complexity and the failure direction",
+                "Quick fixes for each direction"
+              ],
+              "terms": [
+                "overfitting",
+                "underfitting",
+                "generalization gap",
+                "model complexity"
+              ],
+              "example": "Demo: training trees from depth 1 to 20 and charting training and holdout accuracy diverging in opposite directions.",
+              "hands_on": "Learners produce their own overfit and underfit models and label the gap signature of each.",
+              "objective": "Learners will be able to diagnose overfitting and underfitting from train and test evidence.",
+              "outcome": "Learners deliver a complexity chart with both failure regions correctly annotated.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Cross-Validation: Rotating the Holdout Set",
+              "description": "A single split wastes data and can mislead by luck; k-fold cross-validation rotates the holdout role through the data to use all of it. Learners run cross-validation, read its score spread, and learn when its assumptions break.",
+              "concepts": [
+                "k-fold cross-validation",
+                "Score variation",
+                "Honest reporting"
+              ],
+              "topics": [
+                "Why one split is not enough",
+                "How k folds rotate",
+                "Reading the mean and spread of scores",
+                "Pitfalls with time-ordered data"
+              ],
+              "terms": [
+                "k-fold",
+                "cross-validation",
+                "fold",
+                "score spread"
+              ],
+              "example": "Demo: five-fold cross-validation on the churn model, reporting a mean and range instead of a single lucky number.",
+              "hands_on": "Learners cross-validate three model families and present results as a mean plus range, not a single figure.",
+              "objective": "Learners will be able to run k-fold cross-validation and report its results honestly.",
+              "outcome": "Learners deliver a three-model comparison table with score means and ranges.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Baseline-First Thinking: Beat the Dumb Model First",
+              "description": "A model must beat the trivial alternative before it earns any complexity: predicting the mean, the majority class or last month's value. Learners build these baselines, use them as the bar, and practice reporting improvements against them.",
+              "concepts": [
+                "Baselines",
+                "Dummy estimators",
+                "Honest improvement claims"
+              ],
+              "topics": [
+                "Why baselines anchor every claim",
+                "DummyRegressor and DummyClassifier",
+                "Naive alternatives such as last value",
+                "Reporting lift over the baseline"
+              ],
+              "terms": [
+                "baseline",
+                "dummy estimator",
+                "lift",
+                "trivial predictor"
+              ],
+              "example": "Demo: a dummy classifier achieving 88 percent accuracy on imbalanced data, which the new model must clearly beat.",
+              "hands_on": "Learners build two baselines for their project dataset and restate their model's value as lift over them.",
+              "objective": "Learners will be able to construct baselines and evaluate every model as an improvement over them.",
+              "outcome": "Learners submit a results section in which each score sits beside its baseline.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Metrics That Match the Business Problem",
+          "hours": 4.0,
+          "description": "A single accuracy number hides the errors that matter, and choosing metrics is a business decision as much as a technical one. This chapter teaches the classification metrics accuracy, precision, recall, F1 and ROC-AUC, then the regression metrics MAE and RMSE, each anchored to dollars and customer consequences.",
+          "understanding": "Learners understand what each metric rewards and ignores, can compute them from a confusion matrix, and can choose and defend the metric that matches the cost of errors in a given business.",
+          "why_important": "Optimizing the wrong metric ships the wrong model; the metric is where business meets mathematics.",
+          "terms": [
+            "confusion matrix",
+            "accuracy",
+            "precision",
+            "recall",
+            "F1 score",
+            "ROC curve",
+            "AUC"
+          ],
+          "examples": [
+            "A fraud model where a missed fraud costs a hundred times a false alarm",
+            "A churn outreach list where precision saves budget",
+            "Delivery predictions compared in dollars with MAE and RMSE"
+          ],
+          "applications": [
+            "Agreeing the success metric with a customer before training",
+            "Explaining a model's error trade-off in a review meeting"
+          ],
+          "exercises": [
+            "Computing all classification metrics by hand from a confusion matrix",
+            "Choosing metrics for three error-cost scenarios",
+            "Comparing regression metrics on the same predictions"
+          ],
+          "prereq_concepts": "Classification and regression models from H2-M02 and cross-validation from the previous chapter.",
+          "outcomes": [
+            "Build and read a confusion matrix",
+            "Compute precision, recall, F1 and AUC",
+            "Compute MAE and RMSE and explain the difference",
+            "Choose metrics that match stated business costs"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Accuracy Trap: Confusion Matrices and Class Imbalance",
+              "description": "On imbalanced data, predicting the majority class scores high and helps nobody. Learners build confusion matrices, discover where accuracy hides failure, and learn to ask which errors are expensive before trusting any headline number.",
+              "concepts": [
+                "Confusion matrix",
+                "Accuracy limitations",
+                "Class imbalance"
+              ],
+              "topics": [
+                "The four cells of a confusion matrix",
+                "Accuracy's blind spot on rare classes",
+                "The 99 percent useless model",
+                "Asking about error costs first"
+              ],
+              "terms": [
+                "confusion matrix",
+                "true positive",
+                "false positive",
+                "class imbalance"
+              ],
+              "example": "Demo: a model that predicts every customer will not churn, scores 92 percent, and catches zero churners.",
+              "hands_on": "Learners compute confusion matrices for two provided models and write the business consequence of each cell.",
+              "objective": "Learners will be able to construct a confusion matrix and explain why accuracy alone misleads.",
+              "outcome": "Learners deliver annotated confusion matrices with cell-by-cell business consequences.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Precision, Recall and the F1 Score",
+              "description": "Precision asks how many flagged cases were worth flagging; recall asks how many real cases were caught; F1 balances both. Learners compute each from a confusion matrix and map them to outreach budgets and missed customers.",
+              "concepts": [
+                "Precision",
+                "Recall",
+                "F1 score"
+              ],
+              "topics": [
+                "Computing precision from the confusion matrix",
+                "Computing recall from the confusion matrix",
+                "The trade-off between them",
+                "F1 as the balanced compromise"
+              ],
+              "terms": [
+                "precision",
+                "recall",
+                "F1 score",
+                "false negative"
+              ],
+              "example": "Demo: computing precision and recall for the churn model and translating each point change into outreach cost.",
+              "hands_on": "Learners hand-compute precision, recall and F1 for two matrices, then verify against scikit-learn's classification report.",
+              "objective": "Learners will be able to compute and interpret precision, recall and F1 for any classifier.",
+              "outcome": "Learners produce a hand-checked metrics table that matches scikit-learn's output exactly.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "ROC Curves, AUC and Choosing the Operating Threshold",
+              "description": "Every threshold gives a different precision-recall trade-off, and the ROC curve maps them all while AUC summarizes the model in one number. Learners read ROC curves, compare models by AUC and pick thresholds from stated business costs.",
+              "concepts": [
+                "ROC curve",
+                "AUC",
+                "Threshold selection"
+              ],
+              "topics": [
+                "Sweeping the threshold",
+                "Reading a ROC curve",
+                "AUC as ranking quality",
+                "Choosing an operating point from costs"
+              ],
+              "terms": [
+                "ROC curve",
+                "AUC",
+                "operating point",
+                "true positive rate"
+              ],
+              "example": "Demo: plotting ROC curves for two churn models and selecting the threshold where outreach budget caps at 500 customers.",
+              "hands_on": "Learners plot ROC curves, compute AUC, and defend a chosen operating threshold in two sentences.",
+              "objective": "Learners will be able to read ROC curves, compare models with AUC and select a threshold deliberately.",
+              "outcome": "Learners deliver an annotated ROC plot with a cost-justified operating point.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Regression Metrics: MAE and RMSE in Dollars",
+              "description": "Regression errors need units: MAE states the average miss in the target's own units, while RMSE punishes large misses much harder. Learners compute both, translate them into money, and learn which mistake their customer actually cares about.",
+              "concepts": [
+                "Mean absolute error",
+                "Root mean squared error",
+                "Error cost translation"
+              ],
+              "topics": [
+                "Computing MAE and RMSE from residuals",
+                "Why RMSE grows with outliers",
+                "Translating error into dollars",
+                "Choosing the metric that matches the pain"
+              ],
+              "terms": [
+                "MAE",
+                "RMSE",
+                "residual",
+                "outlier sensitivity"
+              ],
+              "example": "Demo: the same delivery-time model reported as an MAE of 4 minutes and an RMSE of 11, and what each number hides.",
+              "hands_on": "Learners compute both metrics for two regression models and write the one-sentence summary they would give a customer.",
+              "objective": "Learners will be able to compute MAE and RMSE and choose between them based on error costs.",
+              "outcome": "Learners submit a two-model, two-metric comparison with customer-facing summaries.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Tuning, Leakage, Clustering and Handover-Ready Models",
+          "hours": 3.0,
+          "description": "This closing chapter makes models dependable: systematic hyperparameter tuning with cross-validated grid search, a rigorous hunt for data leakage, a first look at k-means clustering for unlabeled data, and model cards that let a customer receive a model with confidence and context.",
+          "understanding": "Learners understand tuning as disciplined search rather than guessing, can find and fix leakage that inflates scores, know how clustering differs from supervised learning, and can document a model so others can operate it responsibly.",
+          "why_important": "Tuning and honest validation decide whether the model that reaches production resembles the model that was promised.",
+          "terms": [
+            "hyperparameter tuning",
+            "grid search",
+            "data leakage",
+            "k-means clustering",
+            "inertia",
+            "model card",
+            "intended use"
+          ],
+          "examples": [
+            "A grid search over forest depth and tree count",
+            "A leakage bug where a column encodes the answer",
+            "Clustering customers into segments with k-means"
+          ],
+          "applications": [
+            "Delivering a tuned model with its validation evidence",
+            "Onboarding a customer team through a model card"
+          ],
+          "exercises": [
+            "Tuning a model with GridSearchCV and reporting the cross-validated result",
+            "Finding three planted leakage bugs",
+            "Clustering and naming customer segments",
+            "Writing a model card for handover"
+          ],
+          "prereq_concepts": "Cross-validation and metrics from the earlier chapters of this module.",
+          "outcomes": [
+            "Tune models with cross-validated grid search",
+            "Detect and fix data leakage",
+            "Cluster unlabeled data with k-means",
+            "Write a model card for handover"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Tuning Hyperparameters with GridSearchCV",
+              "description": "Hyperparameters are set before training, and tuning them by hand invites self-deception. Learners define search grids, let cross-validated grid search find the best combination, and report the tuned model's honest score from untouched test data.",
+              "concepts": [
+                "Hyperparameters",
+                "Grid search",
+                "Cross-validated selection"
+              ],
+              "topics": [
+                "Parameters versus hyperparameters",
+                "Defining a search grid",
+                "Cross-validation inside the search",
+                "The untouched final test set"
+              ],
+              "terms": [
+                "hyperparameter",
+                "grid search",
+                "GridSearchCV",
+                "best parameters"
+              ],
+              "example": "Demo: a grid search over forest depth and tree count that beats the untuned model on cross-validated score.",
+              "hands_on": "Learners tune their churn or pricing model with a three-by-three grid and record the improvement over the defaults.",
+              "objective": "Learners will be able to tune hyperparameters with cross-validated grid search without contaminating the final test.",
+              "outcome": "Learners deliver a tuned model with its grid, cross-validated scores and final test score.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Data Leakage: The Bug That Inflates Your Metrics",
+              "description": "Data leakage lets information from the answer sneak into training, producing brilliant validation scores that collapse in production. Learners hunt classic leaks such as target-derived columns, fitted scalers and shuffled time splits, and fix each one properly.",
+              "concepts": [
+                "Target leakage",
+                "Preprocessing leakage",
+                "Time-based splits"
+              ],
+              "topics": [
+                "Columns that encode the answer",
+                "Fitting preprocessing on all the data",
+                "Shuffling time-ordered data",
+                "A leakage checklist for reviews"
+              ],
+              "terms": [
+                "data leakage",
+                "target leakage",
+                "train-test contamination",
+                "time-based split"
+              ],
+              "example": "Demo: a 98 percent accurate churn model whose feature is updated after the churn event, and the fix that drops it.",
+              "hands_on": "Learners find and fix three planted leakage bugs in a notebook, documenting each one before repairing it.",
+              "objective": "Learners will be able to detect data leakage in features, preprocessing and splits, and fix it.",
+              "outcome": "Learners deliver a debugged notebook with a written post-mortem of all three leaks.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Finding Segments with k-Means Clustering",
+              "description": "Not every problem has labels. This short introduction runs k-means on unlabeled customer data, chooses k with inertia and judgment, and names the resulting segments for a business audience.",
+              "concepts": [
+                "Unsupervised clustering",
+                "k-means",
+                "Segment interpretation"
+              ],
+              "topics": [
+                "The k-means recipe in plain steps",
+                "Choosing k with inertia and sense",
+                "Describing and naming clusters",
+                "Where clustering fits an FDE engagement"
+              ],
+              "terms": [
+                "k-means",
+                "cluster",
+                "centroid",
+                "inertia"
+              ],
+              "example": "Demo: clustering 5,000 customers into four segments and drafting a plain-language profile of each one.",
+              "hands_on": "Learners cluster a customer dataset at three values of k and write a one-line profile for the best grouping.",
+              "objective": "Learners will be able to run k-means clustering and interpret segments for a business audience.",
+              "outcome": "Learners deliver segment profiles for their chosen k with a short justification.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "Writing a Model Card for Handover",
+              "description": "A model card states what a model does, how it was validated, where it fails and how it should be used. Learners write one for their course project model and practice receiving a model critically through a peer's card.",
+              "concepts": [
+                "Model documentation",
+                "Intended use",
+                "Limitations"
+              ],
+              "topics": [
+                "What belongs in a model card",
+                "Stating intended use and out-of-scope use",
+                "Documenting data, metrics and caveats",
+                "Reviewing a card as the receiver"
+              ],
+              "terms": [
+                "model card",
+                "intended use",
+                "limitations",
+                "validation evidence"
+              ],
+              "example": "Demo: completing a model card for the tuned churn classifier, from training data description to known failure cases.",
+              "hands_on": "Learners write a model card for their own project model and review a peer's card against a checklist.",
+              "objective": "Learners will be able to write a model card that lets a customer operate a model responsibly.",
+              "outcome": "Learners deliver a completed model card that passes the class review checklist.",
+              "hours": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

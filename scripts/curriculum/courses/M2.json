@@ -1,0 +1,1046 @@
+{
+  "code": "M2",
+  "school": "M",
+  "title": "Docker Containerisation and Cloud Deployment",
+  "hours": 25,
+  "tag": "core",
+  "description": "This course takes learners from it-works-on-my-machine to reproducible, deployed software. Learners master images, containers, Dockerfiles, volumes and networks, then orchestrate multi-service applications with Docker Compose and manage configuration through the environment. The course ends in production territory: publishing images to Docker Hub and Amazon ECR, deploying a stack to a free-tier cloud VM behind an Nginx reverse proxy, securing it with Let's Encrypt TLS certificates and keeping it alive with health checks, logging and a repeatable troubleshooting method.",
+  "studies": [
+    "Why containers, images versus containers, and containers versus virtual machines",
+    "Dockerfile anatomy, layer caching, building and tagging images",
+    "Volumes, container networks and debugging live containers",
+    "Multi-service applications with Docker Compose and environment-driven configuration",
+    "Image registries: Docker Hub and Amazon ECR, tagging strategy and scanning",
+    "Deploying to a cloud VM with a reverse proxy, TLS, health checks and troubleshooting"
+  ],
+  "why_fde": "FDEs ship software into environments they do not control, and containers are the packaging that makes delivery deterministic. A working public deployment with TLS, health checks and a troubleshooting runbook is precisely the artefact that turns code into delivered customer value.",
+  "prerequisites": "Learners should have completed M1 (Cloud Computing Foundations and Architecture) and F2 (Backend Engineering with Python and FastAPI), since this course deploys a FastAPI application to cloud infrastructure provisioned in M1. Comfort with Linux and the command line from D1 is assumed.",
+  "technologies": [
+    "Docker Engine and Docker CLI",
+    "Dockerfile",
+    "Docker Compose",
+    "Docker Hub",
+    "Amazon ECR",
+    "Nginx",
+    "Let's Encrypt and Certbot",
+    "Amazon EC2"
+  ],
+  "outcomes": [
+    "Learners can explain images, containers and container isolation and run containers fluently",
+    "Learners can build, tag and version images from clean, cache-friendly Dockerfiles",
+    "Learners can persist data with volumes and connect services over container networks",
+    "Learners can define and run multi-service applications with Docker Compose",
+    "Learners can push images to Docker Hub and Amazon ECR and pull them elsewhere",
+    "Learners can deploy a containerised application to a cloud VM behind Nginx with TLS",
+    "Learners can health-check, log and troubleshoot a broken deployment methodically"
+  ],
+  "assignments": [
+    "Containerised FastAPI Service — write a production-quality Dockerfile for the reference API and run it locally with volume-backed data and a database container",
+    "Compose Stack — orchestrate app, database and reverse proxy locally with Docker Compose and environment-driven configuration, proving data survives re-creation",
+    "Public TLS Deployment — deploy the compose stack to a free-tier cloud VM with Nginx, a Let's Encrypt certificate and health checks, and write the troubleshooting runbook"
+  ],
+  "final_assessment": "A practical deployment exam: containerise an unfamiliar application, publish its image to a registry, deploy it to a cloud VM behind Nginx with valid TLS, and demonstrate recovery from an injected failure within a time budget.",
+  "modules": [
+    {
+      "code": "M2-M01",
+      "title": "Docker Fundamentals: Images, Containers and Dockerfiles",
+      "hours": 12,
+      "description": "This module builds the container mental model and the everyday hands-on habits. Learners see why containers solve the deployment problem, distinguish images from containers through layers and copy-on-write, and contrast containers with virtual machines. They then write Dockerfiles that exploit layer caching, build and tag images properly, and finish with volumes, container networking and live debugging — capped by containerising a real Python web application end to end.",
+      "purpose": "Make containers a daily tool: learners should build, run and debug single containers with complete confidence before composing and deploying systems.",
+      "concepts_skills": [
+        "The deployment problem containers solve",
+        "Images versus containers and layer composition",
+        "Container isolation versus virtual machines",
+        "The container lifecycle with docker run, stop and rm",
+        "Dockerfile instructions and layer order",
+        "Build context, layer caching and .dockerignore",
+        "Image tagging and versioning",
+        "Volumes, bind mounts and container networking",
+        "Debugging with docker exec, logs and inspect"
+      ],
+      "why_important": "Every later deployment skill — compose, registries, CI pipelines and model serving — rests directly on this foundation.",
+      "prerequisites": "Learners should have completed M1 and be comfortable running and terminating processes on the Linux command line.",
+      "objectives": [
+        "Explain the problems containers solve and how they differ from VMs",
+        "Run, inspect and clean up containers with the Docker CLI",
+        "Write Dockerfiles that build small images with effective caching",
+        "Persist data with volumes and connect containers over networks",
+        "Debug a running container with exec, logs and inspect",
+        "Containerise a real application end to end without assistance"
+      ],
+      "activities": [
+        "Container lifecycle lab: run, stop, restart and clean up first containers",
+        "Dockerfile clinic: iterative builds of a Python web app with cache-friendly layer order",
+        "Persistence and networking lab: a database container with a volume on a bridge network",
+        "Debug dojo: diagnose three deliberately broken containers using exec, logs and inspect"
+      ],
+      "competencies": [
+        "Builds and tags images from clean Dockerfiles",
+        "Manages container lifecycles without leaving orphans",
+        "Connects containers over user-defined networks",
+        "Diagnoses container failures methodically"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Images, Containers and Isolation",
+          "hours": 4.0,
+          "description": "Learners meet the core abstraction: an immutable image of stacked layers, instantiated as an isolated running container. The chapter contrasts containers with virtual machines to fix the isolation model, then drills the container lifecycle with the Docker CLI until running, stopping and cleaning up is muscle memory.",
+          "understanding": "Learners will understand images as layered, immutable blueprints and containers as their isolated, ephemeral running instances, and exactly where container isolation differs from virtual machines.",
+          "why_important": "Confusing images with containers, or containers with VMs, undermines everything from debugging to deployment design.",
+          "terms": [
+            "Image",
+            "Container",
+            "Layer",
+            "Copy-on-write",
+            "Namespace",
+            "Docker daemon",
+            "Docker Hub"
+          ],
+          "examples": [
+            "Running the same nginx image as three isolated containers",
+            "Pulling an image and inspecting its layers with docker history",
+            "The full run-stop-rm cycle on a short-lived container"
+          ],
+          "applications": [
+            "Running a disposable tool without installing it on the host",
+            "Reproducing a customer's environment on a laptop",
+            "Spinning up throwaway test dependencies"
+          ],
+          "exercises": [
+            "Diagram the image-to-container relationship for a web server",
+            "Run and clean up five practice containers leaving zero orphans",
+            "Contrast container and VM isolation in a short written answer"
+          ],
+          "prereq_concepts": "Linux command line and processes, plus the cloud compute options met in M1.",
+          "outcomes": [
+            "Explain images, containers and layers precisely",
+            "Distinguish container isolation from virtual-machine isolation",
+            "Manage the full container lifecycle with CLI commands",
+            "Clean up containers and images responsibly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "The Deployment Problem Containers Solve",
+              "description": "Learners revisit the works-on-my-machine failure and see how packaging an application with its dependencies removes it. The lesson covers determinism, environment parity and the journey from shipping physical servers to shipping images. A before-and-after deployment demonstration sets the stakes.",
+              "concepts": [
+                "Environment parity",
+                "Reproducible packaging"
+              ],
+              "topics": [
+                "Dependency drift and works-on-my-machine failures",
+                "Containers as packaging for app plus dependencies",
+                "Determinism across laptop, CI and cloud",
+                "A brief history: from VMs to containers",
+                "Where containers fit in the M1 compute menu"
+              ],
+              "terms": [
+                "Environment parity",
+                "Dependency drift",
+                "Container image"
+              ],
+              "example": "Demo: an app that fails on a clean laptop runs identically from an image, then breaks again when its dependency is removed.",
+              "hands_on": "Learners document a works-on-my-machine failure from their own experience and map how a container would have prevented it.",
+              "objective": "Learners will be able to explain the deployment problem containers solve and where they fit among compute options.",
+              "outcome": "Learners articulate the container value proposition accurately in their own words.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Images Versus Containers: Layers and Copy-on-Write",
+              "description": "Images are read-only stacks of layers; containers add a thin writable one on top. Learners pull an image, inspect its layers with docker history and docker image inspect, and watch copy-on-write keep instant containers cheap. Tags and digests are introduced as image identity.",
+              "concepts": [
+                "Layered images",
+                "Copy-on-write"
+              ],
+              "topics": [
+                "Image layers and read-only composition",
+                "The writable container layer",
+                "docker history and docker image inspect",
+                "Tags versus digests",
+                "Why images stay portable"
+              ],
+              "terms": [
+                "Layer",
+                "Writable layer",
+                "Digest",
+                "Registry tag"
+              ],
+              "example": "Inspecting the official Python image's layers and sizes, then running two containers from it to demonstrate shared storage.",
+              "hands_on": "Learners pull an image, list its layers, run a container, create a file inside and prove the change is copy-on-write.",
+              "objective": "Learners will be able to explain and inspect the image-layer and copy-on-write model.",
+              "outcome": "Learners predict correctly which changes live in the image and which in the container.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Containers Versus Virtual Machines",
+              "description": "Virtual machines virtualise hardware and carry whole operating systems; containers share the host kernel. This short lesson fixes the isolation difference, the resulting size and start-up gaps, and why both models still coexist in real deployments. Security nuance is stated honestly.",
+              "concepts": [
+                "Virtualisation levels",
+                "Isolation trade-offs"
+              ],
+              "topics": [
+                "Hypervisors versus shared kernels",
+                "Boot time and image size contrast",
+                "Isolation strength and security implications",
+                "Why VMs and containers coexist in cloud platforms"
+              ],
+              "terms": [
+                "Hypervisor",
+                "Guest OS",
+                "Shared kernel"
+              ],
+              "example": "A comparison table built live: an Ubuntu VM image versus an Ubuntu-based container, by size, start time and isolation boundary.",
+              "hands_on": "Learners annotate a VM-versus-container diagram, marking every shared and isolated component.",
+              "objective": "Learners will be able to contrast container and virtual-machine isolation crisply.",
+              "outcome": "Learners' annotated diagrams correctly mark shared and isolated components.",
+              "hours": 0.5
+            },
+            {
+              "n": 4,
+              "title": "The Container Lifecycle: run, stop, restart and rm",
+              "description": "Learners drill the everyday Docker commands: docker run with ports, names, environment variables and detached mode, then stop, start, restart, rm and container pruning. They practise reading docker ps output and use --rm for throwaway runs. The clean-up habit becomes automatic by the end of the session.",
+              "concepts": [
+                "Container lifecycle",
+                "Port publishing"
+              ],
+              "topics": [
+                "docker run flags: -d, -p, -e, --name and --rm",
+                "Foreground versus detached containers",
+                "Following output with docker logs",
+                "Stopping, restarting and removing containers",
+                "Pruning and orphan hygiene"
+              ],
+              "terms": [
+                "Detached mode",
+                "Port publishing",
+                "Container name",
+                "Prune"
+              ],
+              "example": "Live session: run nginx detached on a published port, browse it, restart it, watch its logs, then remove it without leaving orphans.",
+              "hands_on": "Learners complete a lifecycle obstacle course of ten tasks, ending with docker ps -a showing zero leftovers.",
+              "objective": "Learners will be able to run, manage and clean up containers fluently with the Docker CLI.",
+              "outcome": "Learners finish the obstacle course with no orphaned containers and no flag errors.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Writing Dockerfiles: From Instructions to Tagged Images",
+          "hours": 4.0,
+          "description": "The Dockerfile is a container's source code. Learners study each core instruction, then order instructions to exploit layer caching, trim the build context with .dockerignore, and build, tag and version images deliberately. The chapter closes with the classic Dockerfile pitfalls and their standard fixes.",
+          "understanding": "Learners will understand a Dockerfile as an ordered recipe where instruction order, context hygiene and tagging decisions determine build speed, image size and reliability.",
+          "why_important": "A poor Dockerfile wastes minutes on every build and every pipeline run — a cost multiplied by the whole team and every deployment.",
+          "terms": [
+            "Dockerfile",
+            "Build context",
+            "Layer cache",
+            ".dockerignore",
+            "Multistage build",
+            "Image tag",
+            "Non-root user"
+          ],
+          "examples": [
+            "A cache-friendly Dockerfile for a Python web application",
+            "A .dockerignore that cuts a bloated build context to kilobytes",
+            "A multistage build shrinking a large image"
+          ],
+          "applications": [
+            "Packaging a team's service for CI and deployment",
+            "Delivering a deterministic build to a customer",
+            "Shrinking image pull times for deployments"
+          ],
+          "exercises": [
+            "Write a Dockerfile for a FastAPI service from scratch",
+            "Reorder a badly cached Dockerfile and measure the speed-up",
+            "Fix three broken Dockerfiles and explain each defect"
+          ],
+          "prereq_concepts": "Linux file permissions and basic shell commands, plus the image-layer model from chapter one.",
+          "outcomes": [
+            "Write clear Dockerfiles using the core instructions",
+            "Order instructions for effective layer caching",
+            "Keep build contexts small with .dockerignore",
+            "Build, tag and version images deliberately"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Dockerfile Anatomy: FROM, RUN, COPY and CMD",
+              "description": "Learners read and write the core instructions: FROM for a base image, RUN for build-time commands, COPY for files, plus ENV, WORKDIR, EXPOSE and CMD versus ENTRYPOINT for start-up. The mapping from instructions to image layers is made explicit throughout the lesson.",
+              "concepts": [
+                "Instruction semantics",
+                "Build-time versus run-time"
+              ],
+              "topics": [
+                "FROM and base-image choice",
+                "RUN, COPY, ADD and ENV",
+                "WORKDIR and EXPOSE conventions",
+                "CMD versus ENTRYPOINT",
+                "How each instruction becomes a layer"
+              ],
+              "terms": [
+                "Base image",
+                "CMD",
+                "ENTRYPOINT",
+                "Build-time command"
+              ],
+              "example": "Line-by-line build of a small FastAPI image, predicting the layer each instruction creates before running docker history.",
+              "hands_on": "Learners write a Dockerfile for a small Python application and verify its predicted layer list against docker history.",
+              "objective": "Learners will be able to write a correct Dockerfile using the core instructions.",
+              "outcome": "Learners' images build on the first attempt and start with the intended command.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Build Context, Layer Caching and .dockerignore",
+              "description": "Builds send a context directory to the daemon, and one cache miss invalidates everything after it. Learners trace cache behaviour, move dependency installation before code copies, and write a .dockerignore that keeps secrets and junk out of images. Cache-busting failures are diagnosed live.",
+              "concepts": [
+                "Layer caching",
+                "Build context hygiene"
+              ],
+              "topics": [
+                "What the build context actually contains",
+                "Cache hits, misses and invalidation order",
+                "Copying dependency manifests first",
+                "Writing an effective .dockerignore",
+                "Keeping secrets out of images"
+              ],
+              "terms": [
+                "Build context",
+                "Cache invalidation",
+                ".dockerignore",
+                "Cache bust"
+              ],
+              "example": "Before-and-after demo: a one-character code change triggers a full dependency reinstall until COPY requirements.txt moves above COPY .",
+              "hands_on": "Learners fix a badly ordered Dockerfile and measure the rebuild-time difference with build timing output.",
+              "objective": "Learners will be able to structure Dockerfiles and build contexts for fast, clean builds.",
+              "outcome": "Learners' rebuilt images reuse cached dependency layers and contain no context junk.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Building, Tagging and Versioning Images",
+              "description": "A docker build with good tags is a release act. Learners build images, tag them with meaningful names and versions instead of a drifting latest, and learn that tags are mutable pointers while digests are permanent identity. A simple tagging convention is adopted for the course's later pipelines.",
+              "concepts": [
+                "Image identity",
+                "Tagging conventions"
+              ],
+              "topics": [
+                "docker build and docker tag",
+                "Repository naming and version semantics",
+                "Why latest is a trap",
+                "Tags versus immutable digests",
+                "A tagging convention for CI"
+              ],
+              "terms": [
+                "Image tag",
+                "Digest",
+                "Repository name",
+                "latest"
+              ],
+              "example": "Demo: one image built and tagged with version, git SHA and latest, then showing how latest drifts while the SHA tag stays put.",
+              "hands_on": "Learners build and tag their app image three ways, recording each tag's digest to prove which are stable.",
+              "objective": "Learners will be able to build images and apply a sane tagging and versioning convention.",
+              "outcome": "Learners' tagged images are traceable from version number to digest to build.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Common Dockerfile Pitfalls and Their Fixes",
+              "description": "Most Dockerfile failures repeat. Learners diagnose running as root, giant single-layer RUN chains, package caches left inside images, secrets passed via build arguments and missing .dockerignore entries. Multistage builds and non-root users are introduced as the standard fixes.",
+              "concepts": [
+                "Failure patterns",
+                "Hygiene fixes"
+              ],
+              "topics": [
+                "Root-user containers and the USER instruction",
+                "Layer bloat from leftover caches",
+                "Secrets leaking through build args and history",
+                "Multistage builds for smaller images",
+                "Pinning base image versions"
+              ],
+              "terms": [
+                "Non-root user",
+                "Multistage build",
+                "Build argument",
+                "Pinned version"
+              ],
+              "example": "Autopsy of a bloated 1.2 GB image shrunk to 180 MB by multistage builds and cache cleanup in a single session.",
+              "hands_on": "Learners audit a deliberately bad Dockerfile, list its defects and produce a fixed, smaller image.",
+              "objective": "Learners will be able to recognise and fix the classic Dockerfile pitfalls.",
+              "outcome": "Learners' fixed images are smaller, run as non-root and leak no secrets.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Volumes, Networks and Live Container Debugging",
+          "hours": 4.0,
+          "description": "Real applications carry state and talk to each other. Learners persist data with named volumes and bind mounts, then connect containers over user-defined bridge networks using container DNS. A debugging lesson brings exec, logs and inspect together into a triage routine, and the module capstone containerises a Python web application end to end.",
+          "understanding": "Learners will understand where container data actually lives, how containers find each other on networks, and how to debug a live container without rebuilding it.",
+          "why_important": "Statelessness myths and silent network defaults are behind most beginner deployment failures.",
+          "terms": [
+            "Named volume",
+            "Bind mount",
+            "User-defined network",
+            "Container DNS",
+            "docker exec",
+            "docker logs",
+            "Exit code"
+          ],
+          "examples": [
+            "A Postgres container whose data survives re-creation",
+            "Two containers talking by name on a bridge network",
+            "Debugging a crash-looping application from its logs"
+          ],
+          "applications": [
+            "Local development stacks with persistent databases",
+            "Connecting an application to a cache or database container",
+            "Incident triage on a containerised service"
+          ],
+          "exercises": [
+            "Set up a database container that survives deletion",
+            "Connect two containers over a user-defined network by name",
+            "Debug three failing containers from logs and inspect output"
+          ],
+          "prereq_concepts": "The image, container and Dockerfile work from chapters one and two.",
+          "outcomes": [
+            "Persist container data with volumes and bind mounts",
+            "Create networks and connect containers by name",
+            "Debug live containers with exec, logs and inspect",
+            "Containerise a real application unaided"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Persisting Data with Volumes and Bind Mounts",
+              "description": "Deleting a container deletes its writable layer, so state must live outside it. Learners use named volumes for database files and bind mounts for live source code, learning when each mechanism fits. They destroy and re-create containers to prove the data survives.",
+              "concepts": [
+                "Persistent state",
+                "Volume types"
+              ],
+              "topics": [
+                "What happens to the writable layer on rm",
+                "Named volumes for data",
+                "Bind mounts for source code",
+                "Volume inspection and cleanup",
+                "Choosing between the two mechanisms"
+              ],
+              "terms": [
+                "Named volume",
+                "Bind mount",
+                "Writable layer",
+                "Mount point"
+              ],
+              "example": "Demo: a Postgres container with a named volume is destroyed and re-created, and its tables are still there.",
+              "hands_on": "Learners run a database with a named volume, insert data, remove the container, re-create it and verify the data.",
+              "objective": "Learners will be able to persist container data with the right volume mechanism.",
+              "outcome": "Learners' data survives container deletion, demonstrated live.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Container-to-Container Networking with Bridge Networks",
+              "description": "Containers on the same user-defined network reach each other by name. Learners create a network, attach an application and a database, and replace fragile IP addresses with DNS names. The default bridge's limits and port publishing are contrasted with the user-defined pattern.",
+              "concepts": [
+                "User-defined networks",
+                "Container DNS"
+              ],
+              "topics": [
+                "docker network create and connect",
+                "DNS aliases by container name",
+                "Why the default bridge disappoints",
+                "Port publishing versus internal networks",
+                "Inspecting network membership"
+              ],
+              "terms": [
+                "Bridge network",
+                "Container DNS",
+                "Published port",
+                "Network alias"
+              ],
+              "example": "Demo: a FastAPI container reaching postgres://db:5432 by container name on a shared network, with no IP addresses anywhere.",
+              "hands_on": "Learners build a two-container app-plus-database pair on a user-defined network using names only, then deliberately break and fix the DNS link.",
+              "objective": "Learners will be able to connect containers over user-defined networks by name.",
+              "outcome": "Learners' containers communicate by name with no hardcoded IP addresses.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Debugging Live Containers with exec, logs and inspect",
+              "description": "When a container misbehaves, three commands tell the story. Learners use docker logs to read output, docker exec to open a shell and look around, and docker inspect for state and configuration. They practise a triage order and translate exit codes such as 137 into probable causes.",
+              "concepts": [
+                "Container triage",
+                "State inspection"
+              ],
+              "topics": [
+                "Reading docker logs including past output",
+                "docker exec -it for interactive shells",
+                "docker inspect for mounts, networks and state",
+                "Exit codes and their meanings",
+                "A repeatable triage order"
+              ],
+              "terms": [
+                "docker exec",
+                "Exit code",
+                "Stdout logs",
+                "Inspection state"
+              ],
+              "example": "Live triage: a crash-looping container diagnosed from its logs as a missing environment variable, then fixed with a re-run.",
+              "hands_on": "Learners triage three seeded failures — a crash loop, a missing variable and a dead dependency — using only the three commands.",
+              "objective": "Learners will be able to diagnose a failing container methodically with logs, exec and inspect.",
+              "outcome": "Learners correctly name each seeded failure's cause and fix.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Containerising a Python Web Application End to End",
+              "description": "The module capstone: learners containerise the FastAPI reference application — Dockerfile, .dockerignore, non-root user, health endpoint — run it against a database container on a shared network, and prove restart safety. Everything from the three previous chapters converges into one working artefact.",
+              "concepts": [
+                "End-to-end containerisation",
+                "Verification practice"
+              ],
+              "topics": [
+                "Writing the service's Dockerfile",
+                "Wiring the database container with a volume",
+                "Connecting over a user-defined network",
+                "Verifying with curl and logs",
+                "Recording a runbook of commands"
+              ],
+              "terms": [
+                "Runbook",
+                "Health endpoint",
+                "Service image"
+              ],
+              "example": "Instructor reference build of the FastAPI app, followed by a deliberate learner rebuild with differences discussed.",
+              "hands_on": "Learners containerise the app themselves, connect it to a persistent database container and verify a full stop-and-start cycle.",
+              "objective": "Learners will be able to containerise a real application end to end without assistance.",
+              "outcome": "Learners' containerised app runs, persists data and survives restarts, verified by checklist.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "M2-M02",
+      "title": "Compose, Registries and Deploying Containerised Applications",
+      "hours": 13,
+      "description": "This module scales single containers into deployed systems. Learners define multi-service applications with Docker Compose and manage configuration through environment variables and .env files, then publish images through Docker Hub and Amazon ECR with a deliberate tagging strategy. The course capstone deploys a compose stack to a free-tier cloud VM behind an Nginx reverse proxy with a Let's Encrypt TLS certificate, health checks, restart policies and a repeatable troubleshooting routine.",
+      "purpose": "Move learners from I can run a container to I can ship a multi-service application to a public URL with valid TLS — the deployment skill set an FDE is hired for.",
+      "concepts_skills": [
+        "Docker Compose service definitions",
+        "Environment-driven configuration with .env files",
+        "Service dependencies, healthchecks and networks in Compose",
+        "Registries: Docker Hub and Amazon ECR",
+        "Tagging strategy and image scanning",
+        "Reverse proxying with Nginx",
+        "TLS certificates with Let's Encrypt",
+        "Health checks, restart policies and deployment troubleshooting"
+      ],
+      "why_important": "A public, secure, observable deployment is the difference between a project and a product.",
+      "prerequisites": "Learners should have completed M2-M01 and be able to provision a free-tier EC2 instance from M1.",
+      "objectives": [
+        "Define and run multi-service applications with Docker Compose",
+        "Externalise configuration with environment variables and .env files",
+        "Push and pull images through Docker Hub and Amazon ECR",
+        "Deploy a stack to a cloud VM behind Nginx with TLS",
+        "Add health checks and restart policies and troubleshoot failures"
+      ],
+      "activities": [
+        "Compose lab: run the three-service reference stack locally with environment-driven configuration",
+        "Registry lab: publish images to Docker Hub and to Amazon ECR",
+        "Deployment lab: cloud VM, Nginx reverse proxy and a Let's Encrypt certificate",
+        "Failure clinic: diagnose and fix three broken deployments with a triage method"
+      ],
+      "competencies": [
+        "Composes multi-service applications confidently",
+        "Publishes and retrieves images from registries under IAM control",
+        "Deploys behind a reverse proxy with valid TLS",
+        "Restores a broken deployment from symptoms to fix"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Multi-Service Applications with Docker Compose",
+          "hours": 4.5,
+          "description": "Compose turns a page of docker run commands into a declarative file. Learners write a compose file for an application and its database, then grow it into a three-service stack with a reverse proxy, managing environment configuration and service dependencies along the way. The chapter ends with the complete stack running reliably on a laptop.",
+          "understanding": "Learners will understand a compose file as the executable description of a multi-service application, and environment-driven configuration as the key to running one file in many places.",
+          "why_important": "A single compose file gives a team — and a customer — an identical, reproducible stack started with one command.",
+          "terms": [
+            "docker-compose.yml",
+            "Service definition",
+            "Environment variable",
+            "depends_on",
+            "Healthcheck",
+            "Named volume",
+            "Compose network"
+          ],
+          "examples": [
+            "A compose file for FastAPI plus Postgres with a named volume",
+            "A three-service stack with Nginx in front",
+            "Development and production variants driven by .env files"
+          ],
+          "applications": [
+            "Local development environments for a team",
+            "Reproducing a customer's stack on a laptop",
+            "Single-command deployment bundles for pilots"
+          ],
+          "exercises": [
+            "Write a compose file for the reference app and database",
+            "Add an Nginx service in front of the application",
+            "Configure development and production .env variants and verify both run"
+          ],
+          "prereq_concepts": "Docker volumes, networks and image tagging from module one.",
+          "outcomes": [
+            "Write compose files for multi-service applications",
+            "Manage configuration with .env files and variables",
+            "Model dependencies, readiness and networks in Compose",
+            "Run and manage a stack with compose commands"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Writing a Compose File for App and Database",
+              "description": "Learners convert their run commands into a docker-compose.yml: services for the application and Postgres, a named volume for data and a shared network. They bring the stack up and down with compose up, down and ps, and read the combined service logs.",
+              "concepts": [
+                "Service definitions",
+                "Declarative stacks"
+              ],
+              "topics": [
+                "Service keys: image, build, ports and environment",
+                "Named volumes in Compose",
+                "The Compose default network",
+                "up, down, ps and logs commands",
+                "Rebuild flags when code changes"
+              ],
+              "terms": [
+                "docker-compose.yml",
+                "Service definition",
+                "compose up",
+                "compose down"
+              ],
+              "example": "Demo: the reference FastAPI app plus Postgres stack started with one command after the compose file is written live.",
+              "hands_on": "Learners write their own compose file for the module-one capstone app and bring the pair up and down cleanly.",
+              "objective": "Learners will be able to define and run a two-service stack with Docker Compose.",
+              "outcome": "Learners' stacks start with one command and their data survives compose down.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Environment Variables, .env Files and Configuration in Compose",
+              "description": "The same image must run in development and in production, so configuration moves to the environment. Learners inject variables into services, read them in code, keep secrets in .env files and template values such as database URLs from them. Variable precedence rules are tested empirically.",
+              "concepts": [
+                "Environment-driven configuration",
+                "Secret hygiene"
+              ],
+              "topics": [
+                "The environment key and variable substitution",
+                ".env files and the --env-file flag",
+                "Reading configuration in Python applications",
+                "Never baking secrets into images",
+                "Precedence: file, shell and compose"
+              ],
+              "terms": [
+                "Environment variable",
+                ".env file",
+                "Variable substitution",
+                "Configuration precedence"
+              ],
+              "example": "Live demo: one compose file running against a local Postgres, then a second environment pointing at a different database URL from a .env file.",
+              "hands_on": "Learners refactor the reference stack so every environment-specific value comes from .env, then run two distinct variants.",
+              "objective": "Learners will be able to externalise all environment-specific configuration from a compose stack.",
+              "outcome": "Learners' stacks run correctly against two distinct .env files with no file edits.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Service Dependencies, Volumes and Networks in Compose",
+              "description": "Real stacks have ordering and wiring problems. Learners use depends_on with health conditions, define multiple named volumes and networks, and see why the database is up does not mean the database is ready. Port exposure decisions are made deliberately rather than by habit.",
+              "concepts": [
+                "Startup ordering",
+                "Compose networking"
+              ],
+              "topics": [
+                "depends_on and condition: service_healthy",
+                "Healthcheck definitions in Compose",
+                "Multiple networks for tier isolation",
+                "Exposing versus publishing ports",
+                "Volume ownership between services"
+              ],
+              "terms": [
+                "depends_on",
+                "Healthcheck",
+                "Condition",
+                "Internal network"
+              ],
+              "example": "Walkthrough: the application waits for Postgres's healthcheck before starting, eliminating the classic connection-refused crash loop.",
+              "hands_on": "Learners add a healthcheck and a readiness condition to their stack and prove the app no longer races the database.",
+              "objective": "Learners will be able to model dependencies, readiness and network isolation in Compose.",
+              "outcome": "Learners' stacks start in the right order with no race-condition failures.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Running a Three-Service Stack Locally",
+              "description": "The chapter capstone assembles the reference stack: Nginx in front, FastAPI in the middle and Postgres behind, all defined in one compose file. Learners add the reverse-proxy service, configure proxying to the application and exercise the running stack with curl and a browser. This stack becomes the course's deployment unit.",
+              "concepts": [
+                "Full-stack composition",
+                "Reverse proxy basics"
+              ],
+              "topics": [
+                "Adding an Nginx service with a custom config",
+                "Proxying requests to the application service",
+                "Compose project names and resource isolation",
+                "Reading logs across all services",
+                "Documenting the stack's layout"
+              ],
+              "terms": [
+                "Reverse proxy",
+                "Proxy pass",
+                "Compose project",
+                "Gateway service"
+              ],
+              "example": "Capstone build: docker compose up on a three-service stack, with Nginx answering on port 80 while app and database stay invisible outside the stack.",
+              "hands_on": "Learners build, run and verify the three-service stack, capturing a request trace from browser through proxy to app.",
+              "objective": "Learners will be able to compose and run a complete three-service application stack locally.",
+              "outcome": "Learners' stacks serve requests through the proxy with the database unreachable from outside.",
+              "hours": 1.5
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Image Registries: Docker Hub and Amazon ECR",
+          "hours": 4.0,
+          "description": "Images must travel between machines, and registries are the postal service. Learners study repositories, tags and digests, then publish images to Docker Hub and to Amazon ECR with CLI authentication under IAM control. A deliberate tagging strategy and basic vulnerability scanning close the chapter.",
+          "understanding": "Learners will understand registries as the distribution layer of containerisation and will be able to publish and retrieve images from both public and private registries.",
+          "why_important": "Deployment pipelines and customer deliveries both reduce to pull this image from that registry — the registry is where trust begins.",
+          "terms": [
+            "Registry",
+            "Repository",
+            "Tag",
+            "Digest",
+            "Docker Hub",
+            "Amazon ECR",
+            "Vulnerability scan"
+          ],
+          "examples": [
+            "Pushing the reference app image to Docker Hub and pulling it on a second machine",
+            "Authenticating the Docker CLI to ECR and pushing the same image",
+            "Comparing scan results before and after a base-image bump"
+          ],
+          "applications": [
+            "Distributing a service to a deployment server",
+            "Delivering a containerised build to a customer",
+            "Feeding a CI pipeline's image store"
+          ],
+          "exercises": [
+            "Publish an image to Docker Hub and pull it from a clean machine",
+            "Push the same image to ECR from the CLI under a restricted IAM policy",
+            "Define a team tagging strategy on one page"
+          ],
+          "prereq_concepts": "Image building and tagging from module one; IAM credentials from M1.",
+          "outcomes": [
+            "Explain repositories, tags and digests precisely",
+            "Push and pull images through Docker Hub",
+            "Authenticate to and use Amazon ECR",
+            "Apply a tagging strategy and act on scan results"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "How Registries Work: Repositories, Tags and Digests",
+              "description": "Registries store repositories of tagged images, and digests pin exact content. Learners map image references to registry, repository and tag parts, see how pulls resolve layers, and why pulling by digest guarantees reproducibility. Public and private repositories are contrasted.",
+              "concepts": [
+                "Registry anatomy",
+                "Content addressing"
+              ],
+              "topics": [
+                "Registry, repository and tag structure",
+                "Digests as immutable identity",
+                "How pulls and pushes move layers",
+                "Public versus private repositories",
+                "Rate limits and anonymous pulls"
+              ],
+              "terms": [
+                "Registry",
+                "Repository",
+                "Digest",
+                "Rate limit"
+              ],
+              "example": "Demo: pulling the same tag twice to show the digest is identical, then pulling by digest after the tag has moved.",
+              "hands_on": "Learners decode five image references into registry, repository and tag parts, then pull two of them by digest.",
+              "objective": "Learners will be able to read image references and use tags and digests deliberately.",
+              "outcome": "Learners correctly explain and use tags versus digests in a pull exercise.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Pushing and Pulling Images on Docker Hub",
+              "description": "Docker Hub is the default public registry and the fastest sharing route. Learners create a repository, log in from the CLI, push their tagged application image and pull it back on a second machine, then manage repository visibility. Rate-limit awareness is included for team realities.",
+              "concepts": [
+                "Public registry workflow",
+                "Repository management"
+              ],
+              "topics": [
+                "docker login and credential handling",
+                "Tagging images for Hub namespaces",
+                "Pushing and pulling images",
+                "Public and private repository settings",
+                "Hub rate limits"
+              ],
+              "terms": [
+                "docker login",
+                "Namespace",
+                "Repository visibility",
+                "Rate limit"
+              ],
+              "example": "Demo: the reference app image pushed to a learner's Hub repository and pulled fresh on a second machine to run.",
+              "hands_on": "Learners push their capstone image to their own Hub repository, pull it back and run it from a clean state.",
+              "objective": "Learners will be able to publish and retrieve images through Docker Hub.",
+              "outcome": "Learners' images run from a clean machine using only their Hub reference.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Authenticating and Pushing to Amazon ECR",
+              "description": "Private cloud registries add access control and integration with cloud IAM. Learners create an ECR repository, authenticate the Docker CLI with a temporary token, push their image and pull it back under IAM control. ECR's role in the course's later pipelines is previewed.",
+              "concepts": [
+                "Private registry workflow",
+                "IAM-backed access"
+              ],
+              "topics": [
+                "Creating an ECR repository",
+                "Authenticating with get-login-password",
+                "Tagging images with registry URIs",
+                "Pushing and pulling under IAM policies",
+                "Lifecycle policies in outline"
+              ],
+              "terms": [
+                "Amazon ECR",
+                "Login token",
+                "Registry URI",
+                "Repository policy"
+              ],
+              "example": "Demo: the same app image pushed to ECR and pulled to a cloud VM, gated by an IAM policy that allows only that repository.",
+              "hands_on": "Learners create an ECR repository, authenticate, push their image and pull it back under a second, restricted profile.",
+              "objective": "Learners will be able to authenticate to Amazon ECR and publish images under IAM control.",
+              "outcome": "Learners' ECR pushes succeed and their restricted pull test enforces the policy.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Tagging Strategy and Basic Image Scanning",
+              "description": "Which tag goes where decides what production runs. Learners define a strategy of immutable tags per build, semantic releases and no floating latest, then run basic vulnerability scans and read the results proportionately. The strategy feeds directly into the CI/CD course.",
+              "concepts": [
+                "Immutable tagging",
+                "Vulnerability triage"
+              ],
+              "topics": [
+                "Build tags derived from git SHAs",
+                "Semantic version tags and releases",
+                "Avoiding latest in deployments",
+                "Scanning with Trivy and ECR's built-in scanner",
+                "Triaging findings by severity"
+              ],
+              "terms": [
+                "Immutable tag",
+                "Semantic version",
+                "Vulnerability scan",
+                "Severity triage"
+              ],
+              "example": "Worked example: a scan of a popular base image showing real findings, then a base-image bump clearing the critical ones.",
+              "hands_on": "Learners scan their own image, bump the base image to clear criticals and re-scan to verify.",
+              "objective": "Learners will be able to apply a deployable tagging strategy and act on scan results.",
+              "outcome": "Learners' re-scan shows critical findings resolved and their tag plan is written down.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Deploying Containerised Applications with TLS",
+          "hours": 4.5,
+          "description": "The course capstone chapter takes the compose stack public. Learners survey serverless container options, provision and harden a free-tier cloud VM, run their stack behind an Nginx reverse proxy and secure it with a Let's Encrypt TLS certificate. Health checks, logging and a troubleshooting method make the deployment supportable.",
+          "understanding": "Learners will understand the full path from a local compose stack to a public, TLS-secured deployment, and the operational habits that keep it alive.",
+          "why_important": "A public, secure, observable deployment is the artefact that proves an engineer can ship.",
+          "terms": [
+            "Cloud VM",
+            "Reverse proxy",
+            "TLS certificate",
+            "Let's Encrypt",
+            "Certbot",
+            "Health check",
+            "Restart policy",
+            "DNS A record"
+          ],
+          "examples": [
+            "Provisioning and hardening a free-tier EC2 host for Docker",
+            "Nginx proxying the compose stack on ports 80 and 443",
+            "Certbot issuing and auto-renewing a certificate"
+          ],
+          "applications": [
+            "Deploying a customer pilot to a public URL",
+            "Hosting a demo environment for a sales cycle",
+            "Running a small production service on a single VM"
+          ],
+          "exercises": [
+            "Provision and harden a deployment VM",
+            "Deploy the compose stack behind Nginx with TLS",
+            "Inject three failures and recover the deployment"
+          ],
+          "prereq_concepts": "The compose stack from chapter four, registry access from chapter five and EC2 skills from M1.",
+          "outcomes": [
+            "Provision and harden a cloud VM for containers",
+            "Run a stack behind an Nginx reverse proxy",
+            "Obtain and renew TLS certificates with Let's Encrypt",
+            "Add health checks and restart policies",
+            "Troubleshoot a broken deployment methodically"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Serverless Containers with AWS Fargate and App Runner",
+              "description": "Before deploying to a VM, learners see the managed alternative. Fargate runs containers without servers to patch; App Runner turns an image into a URL in one step. The lesson positions both against VM deployment on cost and control, framing the trade-off the capstone must justify.",
+              "concepts": [
+                "Managed container platforms",
+                "Deployment trade-offs"
+              ],
+              "topics": [
+                "Fargate's serverless container model",
+                "App Runner's image-to-URL flow",
+                "Cost and control comparison with a VM",
+                "When a single VM is the right answer",
+                "Shared responsibility for containers"
+              ],
+              "terms": [
+                "AWS Fargate",
+                "App Runner",
+                "Serverless container",
+                "Managed platform"
+              ],
+              "example": "Console walkthrough of an App Runner service going from an ECR image to a public URL with no visible server.",
+              "hands_on": "Learners deploy a sample image with App Runner and record where the responsibility boundary moves.",
+              "objective": "Learners will be able to compare serverless container platforms with VM deployment for a given project.",
+              "outcome": "Learners write a short trade-off note justifying the capstone's VM choice.",
+              "hours": 0.5
+            },
+            {
+              "n": 2,
+              "title": "Provisioning and Hardening a Cloud VM for Docker",
+              "description": "Learners provision a free-tier EC2 instance as a Docker host and harden it: SSH key-only login under a non-root user, firewall rules admitting only ports 80, 443 and SSH, and Docker installed from the official repository. The VM becomes the course's standing deployment target.",
+              "concepts": [
+                "Deployment host setup",
+                "Host hardening"
+              ],
+              "topics": [
+                "Free-tier instance choice and sizing",
+                "Key-only SSH and a non-root user",
+                "Firewall rules for 80, 443 and 22",
+                "Installing Docker and the compose plugin",
+                "Updates and unattended upgrades"
+              ],
+              "terms": [
+                "Host hardening",
+                "Key-only SSH",
+                "Firewall rule",
+                "Docker installation"
+              ],
+              "example": "Demo: a fresh instance taken from launch to running the hello-world container, with every hardening step shown.",
+              "hands_on": "Learners provision and harden their own VM, ending with Docker running and a port scan showing only allowed ports open.",
+              "objective": "Learners will be able to provision and harden a cloud VM as a Docker host.",
+              "outcome": "Learners' VMs run Docker with only permitted ports reachable.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Running Nginx as a Reverse Proxy in Front of Containers",
+              "description": "One hostname, one port 443, many services: the reverse proxy pattern. Learners configure Nginx to proxy outside requests to the application service inside the stack, forward headers correctly and serve static assets efficiently. They deploy the chapter-four compose stack to the VM and route traffic through the proxy.",
+              "concepts": [
+                "Reverse proxying",
+                "Header forwarding"
+              ],
+              "topics": [
+                "Nginx server blocks and proxy_pass",
+                "X-Forwarded-For and Host headers",
+                "Serving static assets at the proxy",
+                "Deploying compose files to the VM",
+                "One proxy in front of several backend services"
+              ],
+              "terms": [
+                "proxy_pass",
+                "X-Forwarded-For",
+                "Upstream service",
+                "Server block"
+              ],
+              "example": "Demo: the three-service stack deployed to the VM with Nginx routing both the API path and the static site path correctly.",
+              "hands_on": "Learners deploy their stack to their VM and configure Nginx to proxy it, verifying header forwarding with curl.",
+              "objective": "Learners will be able to deploy a compose stack behind an Nginx reverse proxy.",
+              "outcome": "Learners' deployments answer on port 80 with correct routing to the application service.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Free TLS Certificates with Let's Encrypt",
+              "description": "TLS is table stakes and Let's Encrypt makes it free. Learners point a domain name at their VM, obtain a certificate with Certbot, configure Nginx to serve HTTPS, and set up automatic renewal. HTTP-to-HTTPS redirection and renewal dry-runs complete the setup.",
+              "concepts": [
+                "Public TLS",
+                "Certificate lifecycle"
+              ],
+              "topics": [
+                "DNS A records and propagation",
+                "Certbot and the HTTP-01 challenge",
+                "Nginx TLS configuration",
+                "Redirecting HTTP to HTTPS",
+                "Renewal timers and dry runs"
+              ],
+              "terms": [
+                "Let's Encrypt",
+                "Certbot",
+                "HTTP-01 challenge",
+                "Certificate renewal"
+              ],
+              "example": "Demo: a real domain pointed at the VM, a certificate issued in minutes, and the padlock verified in a browser.",
+              "hands_on": "Learners obtain a certificate for their own hostname, enable HTTPS with redirect, and prove renewal works with a dry run.",
+              "objective": "Learners will be able to secure a deployment with a free, auto-renewing TLS certificate.",
+              "outcome": "Learners' deployments serve valid HTTPS with a passing renewal dry run.",
+              "hours": 1.0
+            },
+            {
+              "n": 5,
+              "title": "Health Checks and Troubleshooting a Broken Deployment",
+              "description": "Learners make the deployment supportable: health endpoints and compose healthchecks with restart policies, centralised logs, and injected failures — a dead container, a wrong environment variable, a blocked port — worked through with a repeatable triage method. The course ends with a working public site and a runbook.",
+              "concepts": [
+                "Operational readiness",
+                "Deployment triage"
+              ],
+              "topics": [
+                "Health endpoints and compose healthchecks",
+                "Restart policies and self-healing",
+                "Reading logs across services on a VM",
+                "A five-step triage method",
+                "Writing the deployment runbook"
+              ],
+              "terms": [
+                "Healthcheck",
+                "Restart policy",
+                "Runbook",
+                "Triage order"
+              ],
+              "example": "Failure clinic: three broken deployments — a crash loop, a bad proxy config and expired DNS — each diagnosed and fixed live with the method.",
+              "hands_on": "Learners add healthchecks and restart policies to their stacks, then fix all three injected failures and record their triage notes.",
+              "objective": "Learners will be able to health-check, monitor and repair a deployed stack methodically.",
+              "outcome": "Learners' public deployments survive all three failures and their runbooks cover them.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

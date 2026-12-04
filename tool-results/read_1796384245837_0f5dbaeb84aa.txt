@@ -1,0 +1,402 @@
+     1→     1→COURSE = {
+     2→     2→    "title": "The Forward Deployed Engineer: Role, Industry and Professional Foundations",
+     3→     3→    "stage": 1,
+     4→     4→    "track": "Core",
+     5→     5→    "description": (
+     6→     6→        "This course introduces the profession the entire programme trains for. Learners study where the Forward "
+     7→     7→        "Deployed Engineer role came from, what the enterprise AI industry looks like, and what happens during a real "
+     8→     8→        "customer engagement. They then build the professional toolkit of a customer-facing engineer: structured "
+     9→     9→        "communication, stakeholder awareness, ethical judgment and disciplined learning habits. The course closes "
+    10→    10→        "with a guided tour of the 18 schools ahead and the design of a personal study system that will carry the "
+    11→    11→        "learner through the programme."
+    12→    12→    ),
+    13→    13→    "study": [
+    14→    14→        "The origin and evolution of the Forward Deployed Engineer role",
+    15→    15→        "The enterprise software and AI industry landscape: vendors, model providers and delivery models",
+    16→    16→        "The anatomy of a customer engagement, from discovery call to production handover",
+    17→    17→        "How FDE work differs from software engineering, data science and solutions engineering",
+    18→    18→        "Business communication: meetings, questioning, written updates and demonstrations",
+    19→    19→        "Stakeholder mapping, professional ethics and handling sensitive customer information",
+    20→    20→        "Evidence-based learning techniques for long technical programmes",
+    21→    21→        "Personal study systems: scheduling, tracking, spaced review and project retrospectives",
+    22→    22→    ],
+    23→    23→    "why_fde": (
+    24→    24→        "An FDE is hired to be useful in front of customers from day one, which means the professional context is as "
+    25→    25→        "important as the technical stack. Learners who understand the engagement lifecycle, communicate clearly and "
+    26→    26→        "study systematically complete this programme far faster and interview far better than those who start with "
+    27→    27→        "code alone."
+    28→    28→    ),
+    29→    29→    "prerequisites": [],
+    30→    30→    "tech": [
+    31→    31→        "Video conferencing tools (Zoom, Google Meet or Microsoft Teams)",
+    32→    32→        "A note-taking system (Notion, Obsidian or structured documents)",
+    33→    33→        "Team messaging (Slack, Microsoft Teams or Discord)",
+    34→    34→        "A calendar and task manager for study planning",
+    35→    35→        "GitHub (account creation only - used in later schools)",
+    36→    36→    ],
+    37→    37→    "outcomes": [
+    38→    38→        "Explain the Forward Deployed Engineer role, its history and its value to AI companies",
+    39→    39→        "Describe the enterprise AI industry structure and how FDE-led delivery differs from standard SaaS support",
+    40→    40→        "Walk through the phases of an engagement and name the artifact each phase produces",
+    41→    41→        "Adapt communication style to executives, end users, IT staff and security reviewers",
+    42→    42→        "Run effective meetings: agendas, note-taking, follow-ups and timekeeping",
+    43→    43→        "Apply confidentiality and data-handling rules that govern customer work",
+    44→    44→        "Build and operate a personal study system with weekly reviews and progress tracking",
+    45→    45→        "Navigate the 18-school programme structure and choose a realistic pace and specialization path",
+    46→    46→    ],
+    47→    47→    "assessments": [
+    48→    48→        "Knowledge checks after each chapter: short-answer questions on the role, industry and engagement lifecycle",
+    49→    49→        "A stakeholder mapping exercise for a simulated customer, graded on completeness and communication fit",
+    50→    50→        "A written communication portfolio: meeting agenda, meeting notes and one weekly status update",
+    51→    51→        "A study plan presentation: schedule, tracking method and review cadence for the whole programme",
+    52→    52→        "Course project: a role analysis document comparing FDE with three adjacent roles, defended in a 5-minute talk",
+    53→    53→    ],
+    54→    54→    "assignments": [
+    55→    55→        "Research and summarize three real FDE job postings and extract the common competency pattern",
+    56→    56→        "Draft a one-page industry landscape note covering model providers, AI application vendors and system integrators",
+    57→    57→        "Run a 20-minute simulated discovery call with a peer or mentor acting as the customer",
+    58→    58→        "Keep a one-week learning journal and review it against evidence-based study techniques",
+    59→    59→    ],
+    60→    60→    "project": "FDE Role and Industry Analysis - a written analysis of the FDE role, the industry it serves and a simulated engagement walkthrough, presented to peers as the first portfolio artifact.",
+    61→    61→    "modules": [
+    62→    62→        {
+    63→    63→            "title": "The Forward Deployed Engineer Role and the Enterprise AI Industry",
+    64→    64→            "description": (
+    65→    65→                "This module establishes the professional identity of the learner. It covers the origin of the Forward "
+    66→    66→                "Deployed Engineer role, the structure of the enterprise AI industry, and the day-to-day reality of "
+    67→    67→                "customer engagements. By the end, learners can articulate why companies hire FDEs and where their "
+    68→    68→                "work creates value."
+    69→    69→            ),
+    70→    70→            "purpose": "Give learners a precise, current picture of the job they are training for and the market around it.",
+    71→    71→            "concepts": [
+    72→    72→                "The Forward Deployed Engineer role and its Palantir origin story",
+    73→    73→                "Differences between FDE, software engineer, data scientist, solutions engineer and consultant roles",
+    74→    74→                "The enterprise AI landscape: model providers, application vendors, cloud platforms and integrators",
+    75→    75→                "The customer engagement lifecycle: discovery, proof of value, build, deploy, handover, support",
+    76→    76→                "The artifact trail of an engagement: notes, requirements, blueprints, runbooks and status reports",
+    77→    77→            ],
+    78→    78→            "why": "Learners who understand the destination make better decisions in every later technical school.",
+    79→    79→            "prerequisites": [
+    80→    80→                "Basic professional communication ability",
+    81→    81→                "Ability to read business articles and summarize them",
+    82→    82→            ],
+    83→    83→            "objectives": [
+    84→    84→                "Define the FDE role and trace its history from forward-deployed consulting to AI-native delivery",
+    85→    85→                "Distinguish FDE responsibilities from adjacent engineering and consulting roles",
+    86→    86→                "Map the enterprise AI industry and identify where FDEs sit in the value chain",
+    87→    87→                "Describe each phase of a customer engagement and its outputs",
+    88→    88→            ],
+    89→    89→            "activities": [
+    90→    90→                "Role comparison clinic: analyze three real job postings and build a responsibility matrix",
+    91→    91→                "Industry mapping workshop: draw the enterprise AI landscape with named example companies",
+    92→    92→                "Engagement walkthrough: trace a realistic case study from first call to handover",
+    93→    93→            ],
+    94→    94→            "competencies": [
+    95→    95→                "Can explain the FDE role to a non-technical listener in two minutes",
+    96→    96→                "Can identify which role a job description refers to and why",
+    97→    97→                "Can name engagement phases and their artifacts",
+    98→    98→                "Can read an industry article and place events in the landscape",
+    99→    99→            ],
+   100→   100→            "chapters": [
+   101→   101→                {
+   102→   102→                    "title": "What a Forward Deployed Engineer Is and Where the Role Came From",
+   103→   103→                    "description": (
+   104→   104→                        "This chapter defines the role by function rather than by title. It covers the Palantir "
+   105→   105→                        "origin of forward deployment, the rise of AI-native companies that ship engineers with their "
+   106→   106→                        "products, and the specific responsibilities that separate an FDE from a back-office developer."
+   107→   107→                    ),
+   108→   108→                    "understand": "Learners will understand what FDEs do, why the role emerged, and what success looks like.",
+   109→   109→                    "why": "Every later school maps its skills onto this role definition.",
+   110→   110→                    "topics": [
+   111→   111→                        "Definition and day-to-day work of a Forward Deployed Engineer",
+   112→   112→                        "The Palantir origin: engineers embedded with customers",
+   113→   113→                        "Why AI products need deployment engineers: the last-mile problem",
+   114→   114→                        "FDE responsibilities: discovery, build, deploy, operate, communicate",
+   115→   115→                        "Success profiles: what managers praise in strong FDEs",
+   116→   116→                    ],
+   117→   117→                    "terms": [
+   118→   118→                        "Forward Deployed Engineer (FDE)", "forward deployment", "last-mile problem",
+   119→   119→                        "customer engagement", "proof of value", "production handover",
+   120→   120→                    ],
+   121→   121→                    "examples": [
+   122→   122→                        "A Palantir-style analyst enablement deployment at a logistics company",
+   123→   123→                        "A modern AI-startup FDE shipping a document pipeline for a bank",
+   124→   124→                    ],
+   125→   125→                    "demos": [],
+   126→   126→                    "applications": [
+   127→   127→                        "Interpreting FDE job postings and career paths",
+   128→   128→                        "Choosing projects that build FDE-relevant evidence",
+   129→   129→                    ],
+   130→   130→                    "exercises": [
+   131→   131→                        "Write a two-paragraph definition of the FDE role in your own words",
+   132→   132→                        "List five responsibilities from three real job postings and mark overlaps",
+   133→   133→                    ],
+   134→   134→                    "prerequisites": ["None - this is the first chapter of the programme"],
+   135→   135→                    "outcomes": [
+   136→   136→                        "Define the FDE role and its core responsibilities",
+   137→   137→                        "Explain why AI products create demand for deployment engineers",
+   138→   138→                        "Recognize FDE work patterns in job descriptions",
+   139→   139→                    ],
+   140→   140→                    "lessons": [
+   141→   141→                        {
+   142→   142→                            "title": "What Does a Forward Deployed Engineer Actually Do?",
+   143→   143→                            "description": (
+   144→   144→                                "This lesson walks through a realistic week in the life of an FDE: customer calls, "
+   145→   145→                                "coding sessions, deployments, documentation and internal team syncs, showing how the "
+   146→   146→                                "role blends engineering with direct customer impact."
+   147→   147→                            ),
+   148→   148→                            "concepts": ["Daily responsibilities of an FDE", "Balance between building and customer work"],
+   149→   149→                            "topics": [
+   150→   150→                                "A day-by-day walkthrough of a typical FDE week",
+   151→   151→                                "Building: coding, testing and integrating customer systems",
+   152→   152→                                "Serving: discovery calls, demos and status updates",
+   153→   153→                                "Operating: deployments, monitoring and incident response",
+   154→   154→                            ],
+   155→   155→                            "objectives": [
+   156→   156→                                "Describe the main activity categories in an FDE week",
+   157→   157→                                "Contrast FDE work with back-office development work",
+   158→   158→                                "Identify which activities the programme's later schools train",
+   159→   159→                            ],
+   160→   160→                            "terms": ["discovery call", "demo", "stand-up", "runbook"],
+   161→   161→                            "examples": [
+   162→   162→                                "A Monday-to-Friday schedule of a real-world style FDE at an AI vendor",
+   163→   163→                                "An example calendar contrasting FDE and product engineer weeks",
+   164→   164→                            ],
+   165→   165→                            "demos": [],
+   166→   166→                            "activities": [
+   167→   167→                                "Draft your own ideal FDE week schedule and annotate each block with the school that trains it",
+   168→   168→                            ],
+   169→   169→                            "outcome": "The learner can describe an FDE week and map each activity type to the programme.",
+   170→   170→                            "hours": 0.75,
+   171→   171→                        },
+   172→   172→                        {
+   173→   173→                            "title": "The Palantir Origin Story: Engineers Embedded with Customers",
+   174→   174→                            "description": (
+   175→   175→                                "The lesson explains how Palantir pioneered forward deployment by sending engineers "
+   176→   176→                                "into customer environments, and why that model spread to analytics and AI companies."
+   177→   177→                            ),
+   178→   178→                            "concepts": ["Origin of forward deployment", "Embedded engineering model"],
+   179→   179→                            "topics": [
+   180→   180→                                "Palantir's deployment philosophy in the 2000s",
+   181→   181→                                "Embedded engineers versus support tickets",
+   182→   182→                                "Why deep customer context produces better software",
+   183→   183→                                "Spread of the model to data and AI companies",
+   184→   184→                            ],
+   185→   185→                            "objectives": [
+   186→   186→                                "Recount the history of forward deployment",
+   187→   187→                                "Explain the trade-offs of embedding engineers with customers",
+   188→   188→                                "Connect historical practice to modern FDE roles",
+   189→   189→                            ],
+   190→   190→                            "terms": ["forward deployment", "embedded engineer", "customer context"],
+   191→   191→                            "examples": [
+   192→   192→                                "A historical case of analysts and engineers working side by side at a government agency",
+   193→   193→                            ],
+   194→   194→                            "demos": [],
+   195→   195→                            "activities": [
+   196→   196→                                "Write five interview-style questions you would ask an early forward-deployed engineer",
+   197→   197→                            ],
+   198→   198→                            "outcome": "The learner can tell the origin story of the role and its rationale.",
+   199→   199→                            "hours": 0.75,
+   200→   200→                        },
+   201→   201→                        {
+   202→   202→                            "title": "Why AI Products Need Deployment Engineers: The Last-Mile Problem",
+   203→   203→                            "description": (
+   204→   204→                                "AI products fail in the gap between a working model and a working business process. "
+   205→   205→                                "This lesson explains that last-mile gap with concrete examples of AI pilots that "
+   206→   206→                                "stalled without engineering follow-through."
+   207→   207→                            ),
+   208→   208→                            "concepts": ["Last-mile problem", "Pilot purgatory", "Production gap"],
+   209→   209→                            "topics": [
+   210→   210→                                "Why a good model is not a working product",
+   211→   211→                                "Integration with data sources, systems of record and user workflows",
+   212→   212→                                "Pilot purgatory: stalled AI projects and their causes",
+   213→   213→                                "How FDEs close the gap from prototype to daily use",
+   214→   214→                            ],
+   215→   215→                            "objectives": [
+   216→   216→                                "Explain the last-mile problem in AI delivery",
+   217→   217→                                "List the integration points an FDE must handle",
+   218→   218→                                "Diagnose why AI pilots stall without deployment work",
+   219→   219→                            ],
+   220→   220→                            "terms": ["last mile", "system of record", "pilot purgatory", "integration"],
+   221→   221→                            "examples": [
+   222→   222→                                "A customer-service copilot that worked in demos but failed on real tickets",
+   223→   223→                                "A document extraction pilot that stalled because outputs never reached the CRM",
+   224→   224→                            ],
+   225→   225→                            "demos": [],
+   226→   226→                            "activities": [
+   227→   227→                                "Pick a publicized AI failure story and identify the missing last-mile work",
+   228→   228→                            ],
+   229→   229→                            "outcome": "The learner can articulate why AI vendors need engineers who finish the delivery.",
+   230→   230→                            "hours": 0.75,
+   231→   231→                        },
+   232→   232→                        {
+   233→   233→                            "title": "FDE versus Software Engineer, Data Scientist and Solutions Engineer",
+   234→   234→                            "description": (
+   235→   235→                                "Learners compare the FDE with four adjacent roles across responsibility, skill "
+   236→   236→                                "emphasis and career trajectory, using a comparison matrix they will refine all course."
+   237→   237→                            ),
+   238→   238→                            "concepts": ["Role boundaries", "Competency comparison", "Career trajectories"],
+   239→   239→                            "topics": [
+   240→   240→                                "Software engineer: product codebase ownership",
+   241→   241→                                "Data scientist: analysis and modeling focus",
+   242→   242→                                "Solutions engineer: pre-sales technical support",
+   243→   243→                                "Consultant: advisory without necessarily building",
+   244→   244→                                "FDE: build-and-deliver blend with customer ownership",
+   245→   245→                            ],
+   246→   246→                            "objectives": [
+   247→   247→                                "Build a role comparison matrix across five dimensions",
+   248→   248→                                "Classify a described job into the correct role family",
+   249→   249→                                "State which FDE competencies the programme trains hardest",
+   250→   250→                            ],
+   251→   251→                            "terms": ["pre-sales", "post-sales", "generalist", "specialist"],
+   252→   252→                            "examples": [
+   253→   253→                                "A product feature delivered by a software engineer versus a customer workflow delivered by an FDE",
+   254→   254→                            ],
+   255→   255→                            "demos": [],
+   256→   256→                            "activities": [
+   257→   257→                                "Complete the role comparison matrix from three real job postings",
+   258→   258→                            ],
+   259→   259→                            "outcome": "The learner can position the FDE role against adjacent careers precisely.",
+   260→   260→                            "hours": 1,
+   261→   261→                        },
+   262→   262→                    ],
+   263→   263→                },
+   264→   264→                {
+   265→   265→                    "title": "The Enterprise AI Industry Landscape and Why the FDE Role Exists",
+   266→   266→                    "description": (
+   267→   267→                        "This chapter maps the industry an FDE serves: model providers, AI application vendors, "
+   268→   268→                        "cloud platforms, open-source ecosystems and system integrators, and explains how each "
+   269→   269→                        "reaches customers and where deployment engineers fit."
+   270→   270→                    ),
+   271→   271→                    "understand": "Learners will understand the market structure that produces FDE jobs and the vocabulary of the industry.",
+   272→   272→                    "why": "Industry fluency makes technical decisions later in the programme much easier to justify.",
+   273→   273→                    "topics": [
+   274→   274→                        "Model providers and foundation model APIs",
+   275→   275→                        "AI application vendors and their delivery motion",
+   276→   276→                        "Cloud platforms and managed AI services",
+   277→   277→                        "Open-source models and self-hosted delivery",
+   278→   278→                        "Systems integrators and boutique consultancies",
+   279→   279→                    ],
+   280→   280→                    "terms": [
+   281→   281→                        "foundation model", "API", "SaaS", "AI-native company", "systems integrator",
+   282→   282→                        "managed service", "self-hosting",
+   283→   283→                    ],
+   284→   284→                    "examples": [
+   285→   285→                        "A bank choosing between an API model provider and a self-hosted open model",
+   286→   286→                        "A retailer buying an AI application versus building one on a cloud platform",
+   287→   287→                    ],
+   288→   288→                    "demos": [],
+   289→   289→                    "applications": [
+   290→   290→                        "Reading vendor marketing critically before a customer conversation",
+   291→   291→                        "Choosing build versus buy in a solution blueprint",
+   292→   292→                    ],
+   293→   293→                    "exercises": [
+   294→   294→                        "Draw the industry landscape with one named example company per category",
+   295→   295→                        "Classify five real companies into the landscape categories",
+   296→   296→                    ],
+   297→   297→                    "prerequisites": ["Chapter 1: the FDE role definition"],
+   298→   298→                    "outcomes": [
+   299→   299→                        "Name the industry categories and their business models",
+   300→   300→                        "Explain where FDE roles concentrate and why",
+   301→   301→                        "Analyze a vendor announcement in industry terms",
+   302→   302→                    ],
+   303→   303→                    "lessons": [
+   304→   304→                        {
+   305→   305→                            "title": "Who Sells AI: Providers, Platforms and Integrators",
+   306→   306→                            "description": (
+   307→   307→                                "A guided tour of the sellers in enterprise AI: model providers selling access to "
+   308→   308→                                "models, platforms selling infrastructure and managed services, application vendors "
+   309→   309→                                "selling finished products, and integrators selling delivery capacity."
+   310→   310→                            ),
+   311→   311→                            "concepts": ["Industry categories", "Business models of AI sellers"],
+   312→   312→                            "topics": [
+   313→   313→                                "Model providers and their API businesses",
+   314→   314→                                "Cloud platforms: infrastructure plus managed AI services",
+   315→   315→                                "Application vendors: products built on models",
+   316→   316→                                "Integrators and consultancies: delivery as a service",
+   317→   317→                            ],
+   318→   318→                            "objectives": [
+   319→   319→                                "Categorize AI sellers into four groups with examples",
+   320→   320→                                "Explain what each group sells and to whom",
+   321→   321→                                "Describe where FDEs appear in each category",
+   322→   322→                            ],
+   323→   323→                            "terms": ["model provider", "cloud platform", "application vendor", "integrator"],
+   324→   324→                            "examples": [
+   325→   325→                                "One named example company per category and its delivery motion",
+   326→   326→                            ],
+   327→   327→                            "demos": [],
+   328→   328→                            "activities": [
+   329→   329→                                "Build the industry landscape diagram with named examples",
+   330→   330→                            ],
+   331→   331→                            "outcome": "The learner can map any AI company into the landscape correctly.",
+   332→   332→                            "hours": 0.75,
+   333→   333→                        },
+   334→   334→                        {
+   335→   335→                            "title": "From SaaS Support to Deployed Delivery: How the Role Market Changed",
+   336→   336→                            "description": (
+   337→   337→                                "Traditional software companies support customers through tickets and success teams. "
+   338→   338→                                "This lesson shows why AI products pushed vendors toward deployed engineering teams "
+   339→   339→                                "and what that shift means for hiring."
+   340→   340→                            ),
+   341→   341→                            "concepts": ["Support model shift", "AI-native delivery"],
+   342→   342→                            "topics": [
+   343→   343→                                "Classic SaaS support: tickets, success managers, knowledge bases",
+   344→   344→                                "Why AI outcomes depend on data and workflow engineering",
+   345→   345→                                "AI-native companies staffing FDE teams as a competitive edge",
+   346→   346→                                "Hiring signals: what FDE job ads reveal about company maturity",
+   347→   347→                            ],
+   348→   348→                            "objectives": [
+   349→   349→                                "Contrast ticket-based support with deployed delivery",
+   350→   350→                                "Explain why AI outcomes require engineering follow-through",
+   351→   351→                                "Read an FDE job ad for signals about the employer's delivery model",
+   352→   352→                            ],
+   353→   353→                            "terms": ["customer success manager", "support ticket", "AI-native"],
+   354→   354→                            "examples": [
+   355→   355→                                "A support-driven SaaS company versus an AI-native competitor with deployed engineers",
+   356→   356→                            ],
+   357→   357→                            "demos": [],
+   358→   358→                            "activities": [
+   359→   359→                                "Compare one traditional SaaS support page with one FDE job posting",
+   360→   360→                            ],
+   361→   361→                            "outcome": "The learner can explain the market shift that created FDE demand.",
+   362→   362→                            "hours": 0.75,
+   363→   363→                        },
+   364→   364→                        {
+   365→   365→                            "title": "Open Weights versus Managed APIs: The Delivery Decision",
+   366→   366→                            "description": (
+   367→   367→                                "Customers constantly choose between calling hosted model APIs and running open-weight "
+   368→   368→                                "models themselves. The lesson explains the cost, privacy and capability trade-offs "
+   369→   369→                                "that shape this decision and how it changes the FDE's work."
+   370→   370→                            ),
+   371→   371→                            "concepts": ["Open-weight models", "Managed APIs", "Data privacy trade-offs"],
+   372→   372→                            "topics": [
+   373→   373→                                "What open weights are and what remains closed",
+   374→   374→                                "Cost structures: per-token pricing versus infrastructure",
+   375→   375→                                "Privacy, residency and compliance drivers",
+   376→   376→                                "Impact on FDE work: integration depth versus infrastructure work",
+   377→   377→                            ],
+   378→   378→                            "objectives": [
+   379→   379→                                "Explain the hosted API versus open-weight trade-off",
+   380→   380→                                "List the privacy and compliance reasons customers self-host",
+   381→   381→                                "Describe how the choice changes an FDE's project work",
+   382→   382→                            ],
+   383→   383→                            "terms": ["open weights", "per-token pricing", "data residency", "self-hosting"],
+   384→   384→                            "examples": [
+   385→   385→                                "A hospital choosing self-hosting for patient data",
+   386→   386→                                "A startup choosing a managed API for speed",
+   387→   387→                            ],
+   388→   388→                            "demos": [],
+   389→   389→                            "activities": [
+   390→   390→                                "Write a one-page recommendation for a simulated customer choosing between the two",
+   391→   391→                            ],
+   392→   392→                            "outcome": "The learner can reason through the hosted versus self-hosted decision.",
+   393→   393→                            "hours": 0.75,
+   394→   394→                        },
+   395→   395→                        {
+   396→   396→                            "title": "Reading the Job Market: What FDE Postings Tell You",
+   397→   397→                            "description": (
+   398→   398→                                "Learners dissect real FDE job postings to extract the recurring competency pattern: "
+   399→   399→                                "full-stack basics, data and AI literacy, cloud deployment, and customer "
+   400→   400→                                "communication, which together preview the whole programme."
+
+[showing lines 1-400 of 1725; use offset=401 with limit to continue reading]

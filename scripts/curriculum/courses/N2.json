@@ -1,0 +1,875 @@
+{
+  "code": "N2",
+  "school": "N",
+  "title": "Application Security, Privacy and Responsible AI",
+  "hours": 20,
+  "tag": "core",
+  "description": "This course makes security and privacy a daily engineering practice rather than a compliance afterthought. Learners adopt an attacker mindset, work through the dominant OWASP risks for applications and APIs, and defend LLM features against prompt injection. They then build privacy into pipelines: identifying and masking personal data, and applying GDPR and India DPDP awareness to engineering decisions. The course closes with responsible AI practice, from bias checking and transparency documentation to guardrails and the basics of AI incident response.",
+  "studies": [
+    "Threat modelling with STRIDE and the attacker mindset",
+    "OWASP risks: injection, broken authentication, broken access control",
+    "Secrets management, dependency scanning and secure defaults",
+    "Prompt injection defence for LLM applications",
+    "PII identification, masking and data protection regulation awareness",
+    "Responsible AI: bias, fairness, transparency, guardrails and incident response"
+  ],
+  "why_fde": "FDEs work inside customer environments with customer data, where one leaked secret or exposed record damages trust permanently. Security and privacy competence is the entry ticket to enterprise delivery.",
+  "prerequisites": "Learners should have completed F2, N1 and J2, so they arrive with APIs, LLM features and test suites that are ready to secure.",
+  "technologies": [
+    "OWASP Top 10",
+    "bandit",
+    "pip-audit",
+    "SQLAlchemy",
+    "FastAPI",
+    "hashlib",
+    "python-dotenv",
+    "Presidio"
+  ],
+  "outcomes": [
+    "Learners can threat model an application and prioritise mitigations",
+    "Learners can exploit and then prevent injection, broken authentication and broken access control flaws",
+    "Learners can manage secrets and scan dependencies in their projects",
+    "Learners can defend an LLM feature against prompt injection attacks",
+    "Learners can identify, classify and mask personal data in datasets and pipelines",
+    "Learners can apply GDPR and India DPDP awareness to engineering choices",
+    "Learners can document AI systems for transparency and respond to AI incidents"
+  ],
+  "assignments": [
+    "Break It First — exploit a deliberately vulnerable app's OWASP flaws, then fix each one with tests proving the fix",
+    "Secrets Audit — find and eliminate hardcoded credentials in a sample repository and move them to proper management",
+    "PII Pipeline — build a masking pipeline that protects a sample customer dataset before analysis",
+    "Responsible AI Dossier — document a model's risks, guardrails and incident response plan"
+  ],
+  "final_assessment": "A security review examination in which learners attack, harden and document a small API-backed AI application. Learners then defend their privacy and responsible AI decisions in a short panel review.",
+  "modules": [
+    {
+      "code": "N2-M01",
+      "title": "Application Security Fundamentals and OWASP Risks",
+      "hours": 10,
+      "description": "This module builds defensive instincts from first principles. Learners adopt the attacker mindset and threat model a real application, then work through the dominant OWASP risks for applications and APIs: injection, broken authentication and broken access control. The module closes with the hygiene that underpins every deployment: secrets management, dependency scanning, secure defaults and prompt injection defence.",
+      "purpose": "To ensure every system an FDE delivers resists the attacks that actually occur in the wild.",
+      "concepts_skills": [
+        "Threat modelling with STRIDE",
+        "Injection attacks and parameterised defences",
+        "Authentication and session security",
+        "Access control testing and IDOR",
+        "Secrets management",
+        "Dependency and supply chain scanning",
+        "Secure default configuration",
+        "Prompt injection defence"
+      ],
+      "why_important": "Customer environments are hostile by default; security fundamentals are non-negotiable for on-site delivery.",
+      "prerequisites": "Learners should have completed F2 and N1, which provide the applications and test habits they will secure.",
+      "objectives": [
+        "Threat model an application and rank the risks found",
+        "Exploit and prevent injection flaws in code",
+        "Evaluate authentication and session handling for weaknesses",
+        "Test and fix broken access control including IDOR",
+        "Move secrets out of code into managed configuration",
+        "Scan and remediate vulnerable dependencies",
+        "Harden an LLM feature against prompt injection"
+      ],
+      "activities": [
+        "Laboratory: threat modelling a sample FastAPI application",
+        "Exploit lab: guided attacks on a deliberately vulnerable app",
+        "Workshop: secrets hygiene and dependency scanning on a real repository",
+        "Red and blue exercise: attacking and defending a chat-with-documents feature"
+      ],
+      "competencies": [
+        "Can reason about threats before writing code",
+        "Can exploit and then remediate the top OWASP risks",
+        "Can establish secrets and dependency hygiene in any project",
+        "Can apply layered defences to LLM features"
+      ],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Thinking Like an Attacker: Threat Modelling and Secure Defaults",
+          "hours": 3.0,
+          "description": "Defence begins with imagining the attack. Learners adopt the attacker mindset around assets, motives and entry points, then threat model a real application with STRIDE. The chapter ends with secure-by-default configuration: fail closed, least privilege and no debug surface in production.",
+          "understanding": "Learners will understand that security is a design activity driven by enumerated threats, and that defaults decide most real breaches.",
+          "why_important": "Engineers who cannot model attacks build systems that accidentally trust the wrong actors.",
+          "terms": [
+            "attack surface",
+            "STRIDE",
+            "threat model",
+            "least privilege",
+            "secure default"
+          ],
+          "examples": [
+            "A STRIDE pass over a document upload service surfacing six distinct threats",
+            "A misconfigured debug endpoint leaking stack traces in production"
+          ],
+          "applications": [
+            "Threat modelling a customer integration before build",
+            "Configuring a new service securely from day one"
+          ],
+          "exercises": [
+            "Produce a STRIDE threat model for a sample API",
+            "Rank ten findings by exploitability and impact",
+            "Harden a sample service against a configuration checklist"
+          ],
+          "prereq_concepts": "Web application architecture from F2 and API design from G1.",
+          "outcomes": [
+            "Enumerate assets, actors and entry points",
+            "Apply STRIDE to a real application",
+            "Rank threats by risk",
+            "Configure services with secure defaults"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Adopting the Attacker Mindset: Assets, Motives and Entry Points",
+              "description": "Attackers do not read the friendly documentation; they read the attack surface. Learners inventory a sample application's assets, guess attacker motives from opportunists to insiders, and map every entry point from routes to environment variables. Trust boundaries are drawn explicitly.",
+              "concepts": [
+                "attack surface",
+                "trust boundaries",
+                "asset inventory"
+              ],
+              "topics": [
+                "What attackers want: data, access, disruption",
+                "Inventorying assets and their values",
+                "Entry points beyond HTTP: jobs, environment variables, webhooks",
+                "Drawing trust boundaries"
+              ],
+              "terms": [
+                "attack surface",
+                "trust boundary",
+                "asset inventory"
+              ],
+              "example": "Demo: enumerating the entry points of a small FastAPI service and discovering an undocumented admin route.",
+              "hands_on": "Learners produce an asset and entry-point map for a sample application.",
+              "objective": "Learners will be able to inventory an application's assets, actors and entry points.",
+              "outcome": "Learners map includes every route, job and configuration source of the sample app.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Threat Modelling a Web Application with STRIDE",
+              "description": "STRIDE turns worry into categories: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. Learners run a structured modelling session on a sample app, generate threats per element, and connect each to a concrete mitigation. Output feeds the whole module's labs.",
+              "concepts": [
+                "STRIDE categories",
+                "data flow diagrams",
+                "mitigation mapping"
+              ],
+              "topics": [
+                "Drawing a data flow diagram",
+                "Generating threats per STRIDE category",
+                "Mapping threats to controls",
+                "Documenting and prioritising findings"
+              ],
+              "terms": [
+                "STRIDE",
+                "data flow diagram",
+                "mitigation"
+              ],
+              "example": "Demo: modelling an upload feature that reveals an unvalidated redirect and a missing audit trail.",
+              "hands_on": "Learners complete a STRIDE worksheet for a sample booking application in pairs.",
+              "objective": "Learners will be able to run a STRIDE threat modelling session unaided.",
+              "outcome": "Each pair produces at least eight documented threats with mitigations.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Hardening Services with Secure-by-Default Configuration",
+              "description": "Most breaches exploit defaults nobody changed. Learners audit a deliberately sloppy service for open ports, verbose errors, debug flags, over-permissive CORS and stale admin accounts, then apply fail-closed alternatives. The lesson establishes least privilege as a configuration habit rather than an afterthought.",
+              "concepts": [
+                "least privilege",
+                "fail-closed behaviour",
+                "configuration hygiene"
+              ],
+              "topics": [
+                "Common dangerous defaults in web services",
+                "Error handling that does not leak internals",
+                "CORS, cookies and headers done properly",
+                "Removing debug and admin surface from production"
+              ],
+              "terms": [
+                "least privilege",
+                "fail closed",
+                "CORS policy"
+              ],
+              "example": "Demo: a verbose 500 response leaking a SQL fragment, fixed into a generic error with a logged correlation identifier.",
+              "hands_on": "Learners harden a sample service against a provided configuration checklist and re-test.",
+              "objective": "Learners will be able to audit and harden service configuration to secure defaults.",
+              "outcome": "Learners hardened service passes every item on the class checklist.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "The OWASP Top Risks: Injection, Broken Auth and Access Control",
+          "hours": 4.0,
+          "description": "This chapter walks the dominant risks in the OWASP lists for applications and APIs. Learners exploit injection, broken authentication and broken access control in a deliberately vulnerable app, then fix each flaw with parameterised queries, proper token handling and server-side authorisation. A survey lesson rounds out the wider risk list with API-specific failures.",
+          "understanding": "Learners will understand how the top exploits actually work, and why the standard defences neutralise whole bug classes rather than single instances.",
+          "why_important": "These three risk families cause the majority of real-world application breaches.",
+          "terms": [
+            "SQL injection",
+            "IDOR",
+            "broken authentication",
+            "parameterised query",
+            "authorisation"
+          ],
+          "examples": [
+            "A login bypass through SQL injection and its parameterised fix",
+            "Changing a user identifier in a URL to read another customer's invoice"
+          ],
+          "applications": [
+            "Pre-launch security review of a customer portal",
+            "Fixing an inherited internal tool's access control"
+          ],
+          "exercises": [
+            "Exploit and fix injection in a search form",
+            "Audit session handling for fixation and logout flaws",
+            "Write authorisation tests that fail on IDOR attempts"
+          ],
+          "prereq_concepts": "Threat modelling from chapter 1 and SQL fundamentals from E1.",
+          "outcomes": [
+            "Exploit and prevent injection flaws",
+            "Evaluate and harden authentication flows",
+            "Test and fix broken access control",
+            "Map findings to OWASP risk categories"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Exploiting and Preventing SQL Injection",
+              "description": "String-built SQL turns user input into code. Learners walk an injection from a single quote character to a full authentication bypass, then fix the flaw with parameterised queries and ORM usage. Detection, impact and the myth of input filtering are covered with live examples.",
+              "concepts": [
+                "SQL injection",
+                "parameterised queries",
+                "input trust"
+              ],
+              "topics": [
+                "How injection payloads restructure queries",
+                "Authentication bypass and data exfiltration impacts",
+                "Parameterised queries and ORM bound parameters",
+                "Why blacklist filtering keeps failing"
+              ],
+              "terms": [
+                "SQL injection",
+                "prepared statement",
+                "payload"
+              ],
+              "example": "Demo: the classic quote-injection login bypass, then the same payload failing against a bound parameter.",
+              "hands_on": "Learners exploit three planted injection points, then patch each with parameterised statements.",
+              "objective": "Learners will be able to exploit and then eliminate SQL injection in database code.",
+              "outcome": "Learners patched module passes an injection test battery without exception.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Breaking Authentication: Passwords, Tokens and Sessions",
+              "description": "Authentication fails in familiar ways: weak password rules, unsalted hashes, predictable tokens and sessions that never die. Learners attack a sample authentication flow, then rebuild it with proper hashing, expiring JWTs, secure cookies and real logout. Common API mistakes such as secrets in URLs are catalogued.",
+              "concepts": [
+                "password hashing",
+                "token security",
+                "session management"
+              ],
+              "topics": [
+                "Password storage: salting, stretching and argon2",
+                "JWT structure, expiry and revocation trade-offs",
+                "Secure cookie flags and session fixation",
+                "API key and secret hygiene"
+              ],
+              "terms": [
+                "password hashing",
+                "JWT",
+                "session fixation"
+              ],
+              "example": "Demo: cracking a leaked unsalted hash table in seconds, then failing against properly salted hashes.",
+              "hands_on": "Learners audit and repair the authentication flow of a deliberately weak sample service.",
+              "objective": "Learners will be able to evaluate and harden authentication and session handling.",
+              "outcome": "Learners fixed auth flow passes an audit checklist covering storage, expiry and logout.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Testing Broken Access Control with IDOR Attacks",
+              "description": "Access control is the risk automation notices least and attackers notice most. Learners perform insecure direct object reference attacks by editing URLs and request bodies, then implement server-side authorisation tied to the authenticated user. Tests are written so regressions fail loudly, continuing N1's discipline.",
+              "concepts": [
+                "IDOR",
+                "server-side authorisation",
+                "authorisation testing"
+              ],
+              "topics": [
+                "Direct object reference pitfalls in URLs and bodies",
+                "Deny-by-default authorisation patterns",
+                "Role and ownership checks at the data layer",
+                "Writing tests that prove access control"
+              ],
+              "terms": [
+                "IDOR",
+                "authorisation",
+                "deny by default"
+              ],
+              "example": "Demo: fetching another customer's invoice by changing one path parameter, then blocking it server-side.",
+              "hands_on": "Learners execute IDOR probes against a sample API and fix every gap with ownership checks and tests.",
+              "objective": "Learners will be able to detect and remediate broken access control in APIs.",
+              "outcome": "Learners authorisation test suite blocks all cross-tenant access attempts.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Auditing the Wider OWASP API Risk List",
+              "description": "Beyond the big three, APIs fail in characteristic ways: unrestricted resource consumption, function-level authorisation gaps, mass assignment and excessive data exposure. Learners run a structured audit of a sample API against a condensed OWASP API checklist, producing a ranked remediation plan.",
+              "concepts": [
+                "OWASP API risks",
+                "rate limiting",
+                "mass assignment"
+              ],
+              "topics": [
+                "Unrestricted resource consumption and rate limits",
+                "Excessive data exposure in responses",
+                "Mass assignment through unvalidated fields",
+                "Consuming third-party APIs responsibly"
+              ],
+              "terms": [
+                "rate limiting",
+                "mass assignment",
+                "data exposure"
+              ],
+              "example": "Demo: a paginated endpoint leaking full customer records when the client only needs names.",
+              "hands_on": "Learners complete an OWASP API checklist audit of a sample service and rank the findings.",
+              "objective": "Learners will be able to audit an API against the OWASP risk list and prioritise fixes.",
+              "outcome": "Learners deliver a ranked audit report with remediation estimates.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Secrets, Dependencies and Prompt Injection Defence",
+          "hours": 3.0,
+          "description": "The final chapter covers the hygiene layer around code. Learners move secrets out of repositories into environment-backed management, scan dependencies for known vulnerabilities, and confront prompt injection: the LLM-era injection risk, defended in layers from input handling to output filtering and least-privilege tools.",
+          "understanding": "Learners will understand that credentials in code are breaches in waiting, that dependencies are inherited risk, and that prompt injection is injection aimed at models.",
+          "why_important": "Leaked keys and vulnerable packages breach otherwise hardened systems, and LLM features add a brand-new injection surface.",
+          "terms": [
+            "secrets management",
+            "CVE",
+            "supply chain",
+            "prompt injection",
+            "output filtering"
+          ],
+          "examples": [
+            "A public repository whose leaked API key is discovered and abused within hours",
+            "A chat-with-documents app tricked into ignoring its instructions via a malicious PDF"
+          ],
+          "applications": [
+            "Locking down a customer engagement's repository",
+            "Securing an LLM feature before launch"
+          ],
+          "exercises": [
+            "Purge secrets from a sample repository and rotate them",
+            "Run a dependency scan and remediate the findings",
+            "Defend a sample assistant against a prompt injection battery"
+          ],
+          "prereq_concepts": "Authentication and API risks from chapter 2, plus LLM application patterns from J2.",
+          "outcomes": [
+            "Manage secrets safely across environments",
+            "Scan and remediate dependency vulnerabilities",
+            "Apply layered prompt injection defences",
+            "Document residual risk honestly"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Managing Secrets with Environment Variables and Vault Tools",
+              "description": "Every hardcoded credential is a future incident. Learners hunt secrets in a sample repository, understand scanning and rotation, then adopt environment-based configuration and a secrets manager. The lesson covers what counts as a secret and how it flows through CI into production.",
+              "concepts": [
+                "secrets hygiene",
+                "configuration management",
+                "credential rotation"
+              ],
+              "topics": [
+                "What counts as a secret, including tokens and connection strings",
+                "Environment variables and .env discipline with gitignore",
+                "Vault-style tools and least-privilege access",
+                "Rotation and revocation practice"
+              ],
+              "terms": [
+                "secret",
+                "vault",
+                "rotation"
+              ],
+              "example": "Demo: a repository history exercise showing why a pushed secret must be rotated, not merely deleted.",
+              "hands_on": "Learners purge all secrets from a sample repository, rotate them, and wire proper configuration loading.",
+              "objective": "Learners will be able to eliminate hardcoded secrets and manage credentials safely.",
+              "outcome": "Learners repository passes an automated secret scan with zero findings.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Scanning Dependencies for Known Vulnerabilities",
+              "description": "Modern applications are mostly other people's code. Learners scan a project's dependency tree with audit tools, read CVE records and severity scores, and decide patch versus accept with written reasoning. Lockfiles, minimal dependency choice and review habits complete the supply chain picture.",
+              "concepts": [
+                "supply chain risk",
+                "CVE and CVSS",
+                "lockfile discipline"
+              ],
+              "topics": [
+                "Auditing Python dependencies with pip-audit",
+                "Reading CVE records and severity scores",
+                "Upgrade, pin or accept: remediation decisions",
+                "Lockfiles and reproducible environments"
+              ],
+              "terms": [
+                "CVE",
+                "CVSS",
+                "transitive dependency"
+              ],
+              "example": "Demo: a scan surfacing a vulnerable transitive package, resolved by a one-line constraint change.",
+              "hands_on": "Learners audit a sample project, triage every finding, and produce a remediation commit.",
+              "objective": "Learners will be able to audit project dependencies and remediate known vulnerabilities.",
+              "outcome": "Learners project rescans clean or documents accepted risks with reasons.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Defending LLM Features Against Prompt Injection",
+              "description": "Prompt injection is SQL injection's heir: untrusted text becomes instructions. Learners attack a chat-with-documents app through embedded content, then apply layered defences: input delimiting, instruction hierarchy, output filtering and least-privilege tool design. Perfect prevention is framed honestly as unsolved; mitigation and monitoring are the goal.",
+              "concepts": [
+                "prompt injection",
+                "instruction hierarchy",
+                "least-privilege tools"
+              ],
+              "topics": [
+                "Direct and indirect injection vectors",
+                "Delimiting and labelling untrusted content",
+                "Output filtering and human confirmation gates",
+                "Designing tools an attacked model cannot abuse"
+              ],
+              "terms": [
+                "prompt injection",
+                "untrusted content",
+                "confirmation gate"
+              ],
+              "example": "Demo: a malicious document telling an assistant to email data outward, blunted by a confirmation gate and output filter.",
+              "hands_on": "Learners run an injection battery against a sample assistant, then harden it in three layers.",
+              "objective": "Learners will be able to apply layered defences against prompt injection in LLM applications.",
+              "outcome": "Learners hardened feature blocks or safely contains a standard injection battery.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "N2-M02",
+      "title": "Privacy, Compliance and Responsible AI Practice",
+      "hours": 10,
+      "description": "Security keeps data from attackers; privacy governs what collected data may do. This module applies privacy principles to engineering: identifying and masking personal data, and practising GDPR and India DPDP awareness including data residency. It closes with responsible AI practice: bias and fairness checks, transparency documentation, guardrails, and the basics of AI incident response.",
+      "purpose": "To ensure learner-built systems handle personal data lawfully, ethically and with documented accountability.",
+      "concepts_skills": [
+        "Privacy principles: minimisation, purpose limitation, retention",
+        "PII identification and classification",
+        "Masking, hashing and pseudonymisation techniques",
+        "GDPR core obligations awareness",
+        "India DPDP Act awareness",
+        "Data residency and cross-border transfer design",
+        "AI bias and fairness checking",
+        "Transparency documentation and guardrails",
+        "AI incident response basics"
+      ],
+      "why_important": "FDEs handle customer personal data under customer contracts; privacy mistakes are contractual and legal events.",
+      "prerequisites": "Learners should have completed N2-M01 and the data processing course E3.",
+      "objectives": [
+        "Apply data minimisation and purpose limitation to a feature design",
+        "Identify and classify personal data across datasets and logs",
+        "Implement masking, hashing and pseudonymisation in a pipeline",
+        "State the core GDPR and DPDP obligations affecting an FDE",
+        "Design for data residency requirements",
+        "Run a bias check and document fairness findings",
+        "Install guardrails and document a system for transparency",
+        "Draft a basic AI incident response plan"
+      ],
+      "activities": [
+        "Laboratory: personal data discovery across a sample dataset and log stream",
+        "Workshop: building a masking pipeline with hash consistency",
+        "Case study: residency design for a two-country deployment",
+        "Studio: writing model documentation and guardrail configuration"
+      ],
+      "competencies": [
+        "Can engineer with personal data lawfully and carefully",
+        "Can operationalise personal data protection in code",
+        "Can evaluate and document AI fairness and transparency",
+        "Can respond appropriately to AI-related incidents"
+      ],
+      "chapters": [
+        {
+          "n": 4,
+          "title": "Privacy by Design: PII Identification and Masking",
+          "hours": 3.0,
+          "description": "This chapter makes personal data visible and then harmless. Learners apply privacy principles to what systems collect, learn to identify and classify personal data including the less obvious identifiers, and build pipeline stages that mask, hash or pseudonymise before data reaches analytics. Retention and deletion complete the loop.",
+          "understanding": "Learners will understand that protecting personal data starts with knowing exactly where it lives, and that good masking preserves utility while removing identifiability.",
+          "why_important": "Every downstream compliance duty depends on first finding and classifying personal data correctly.",
+          "terms": [
+            "PII",
+            "data minimisation",
+            "pseudonymisation",
+            "tokenisation",
+            "retention policy"
+          ],
+          "examples": [
+            "A free-text support log containing emails and phone numbers found by pattern and entity scanning",
+            "A masked dataset that still supports joins through consistent salted hashes"
+          ],
+          "applications": [
+            "Preparing a customer dataset for an AI feature",
+            "Cleaning logs before shipping them to a vendor"
+          ],
+          "exercises": [
+            "Classify fields in a sample dataset into personal data categories",
+            "Build a masking stage with format-preserving and hashed variants",
+            "Write a retention and deletion policy for a sample product"
+          ],
+          "prereq_concepts": "Data pipeline processing from E3 and security fundamentals from module one.",
+          "outcomes": [
+            "Classify personal data with correct categories",
+            "Implement masking and pseudonymisation pipelines",
+            "Preserve analytical utility while removing identifiability",
+            "Define retention and deletion behaviour"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Applying Core Privacy Principles to Data Collection",
+              "description": "Privacy begins before the first byte is stored. Learners work through minimisation, purpose limitation, storage limitation and consent, applying each to a feature that wants to collect everything. The lesson shows how principles reduce both risk and cost, and where they conflict with convenience.",
+              "concepts": [
+                "data minimisation",
+                "purpose limitation",
+                "consent"
+              ],
+              "topics": [
+                "Collect only what the stated purpose needs",
+                "Purpose limitation and secondary use",
+                "Storage limitation and retention",
+                "Consent and notice in practice"
+              ],
+              "terms": [
+                "data minimisation",
+                "purpose limitation",
+                "retention"
+              ],
+              "example": "Demo: trimming an over-collecting signup form from eighteen fields to six with no loss of function.",
+              "hands_on": "Learners audit a sample feature's data collection and cut it to the justified minimum.",
+              "objective": "Learners will be able to apply privacy principles to collection decisions.",
+              "outcome": "Learners produce a minimised data model with a justification per field.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Identifying and Classifying PII in Datasets",
+              "description": "You cannot protect what you cannot see. Learners scan structured datasets and free text for direct identifiers, quasi-identifiers and sensitive categories, using pattern matching and named-entity detection. A classification rubric assigns handling levels that drive the masking choices of the next lesson.",
+              "concepts": [
+                "PII categories",
+                "quasi-identifiers",
+                "sensitivity classification"
+              ],
+              "topics": [
+                "Direct identifiers versus quasi-identifiers",
+                "Sensitive categories: health, finance, beliefs",
+                "Pattern and entity-based detection in text",
+                "Assigning handling levels to data classes"
+              ],
+              "terms": [
+                "direct identifier",
+                "quasi-identifier",
+                "sensitive data"
+              ],
+              "example": "Demo: a detection pass over support tickets surfacing emails, phone numbers and one leaked card number.",
+              "hands_on": "Learners run identification passes on a sample dataset and log every finding with a handling level.",
+              "objective": "Learners will be able to identify and classify personal data across structured and unstructured sources.",
+              "outcome": "Learners deliver a classified data inventory with handling levels assigned.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Masking, Hashing and Pseudonymising PII in Pipelines",
+              "description": "Protection is a pipeline stage, not a promise. Learners implement format-preserving masking for display, salted hashing for joins, and tokenisation for re-linkable analytics, then verify utility survives. The lesson closes with where each technique belongs and where each still leaks.",
+              "concepts": [
+                "format-preserving masking",
+                "salted hashing",
+                "tokenisation"
+              ],
+              "topics": [
+                "Masking techniques for text, dates and numbers",
+                "Salted hashes for consistent pseudonyms",
+                "Tokenisation and re-identification risk",
+                "Testing that utility and privacy both survive"
+              ],
+              "terms": [
+                "masking",
+                "salted hash",
+                "tokenisation"
+              ],
+              "example": "Demo: a pipeline stage turning emails into consistent salted hashes so analytics still count unique users.",
+              "hands_on": "Learners build a three-technique masking stage and validate it against utility and leak tests.",
+              "objective": "Learners will be able to implement masking and pseudonymisation appropriate to each use case.",
+              "outcome": "Learners pipeline passes leak tests while preserving agreed analytical outputs.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "GDPR, India DPDP and Data Residency Awareness",
+          "hours": 3.0,
+          "description": "Regulation shapes engineering choices. Learners tour the GDPR obligations that touch code: lawful bases, subject rights, records and breach duties, then map the India DPDP Act's consent and notice model. The chapter closes with data residency: keeping data in required geographies across storage, processing and vendors.",
+          "understanding": "Learners will understand which legal duties translate directly into features such as export, deletion and audit logging, and how residency constrains architecture.",
+          "why_important": "FDE deployments cross jurisdictions; engineers who understand the duties build systems customers can legally run.",
+          "terms": [
+            "lawful basis",
+            "data subject rights",
+            "DPDP consent",
+            "data residency",
+            "cross-border transfer"
+          ],
+          "examples": [
+            "An automated data-subject export and deletion endpoint design",
+            "Choosing storage regions so an Indian customer's data never leaves India"
+          ],
+          "applications": [
+            "Designing deletion features for a European customer",
+            "Selecting cloud regions for a regulated deployment"
+          ],
+          "exercises": [
+            "Map a product's data flows to lawful bases",
+            "Design an export-and-delete fulfilment flow",
+            "Draw a residency-compliant architecture for a two-country deployment"
+          ],
+          "prereq_concepts": "Personal data classification from chapter 4 and cloud basics from M1.",
+          "outcomes": [
+            "State the GDPR duties that affect an FDE",
+            "Explain the DPDP consent-and-notice model",
+            "Design data subject export and deletion flows",
+            "Architect for data residency requirements"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Meeting Core GDPR Obligations as an Engineer",
+              "description": "GDPR becomes concrete in endpoints, logs and retention jobs. Learners connect lawful bases to data collection, then implement the rights that drive code: access, rectification, erasure and portability. Breach notification timelines explain why audit logs and school N3's alerting belong together.",
+              "concepts": [
+                "lawful basis",
+                "subject rights",
+                "breach notification"
+              ],
+              "topics": [
+                "Lawful bases and what each permits",
+                "Rights as engineering: export, delete, correct",
+                "Records of processing and audit trails",
+                "The seventy-two hour breach clock"
+              ],
+              "terms": [
+                "lawful basis",
+                "right to erasure",
+                "breach notification"
+              ],
+              "example": "Demo: a deletion endpoint that cascades across three tables and writes an auditable record.",
+              "hands_on": "Learners design an export-and-delete fulfilment flow for a sample product.",
+              "objective": "Learners will be able to translate GDPR duties into engineering features.",
+              "outcome": "Learners flow design covers export, deletion and audit with stated timelines.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Understanding the India DPDP Act for Building Products",
+              "description": "India's DPDP Act centres on notice and consent for digital personal data. Learners walk its core duties: itemised notices, consent manager awareness, withdrawal effects and children's data, comparing each with the GDPR baseline. The aim is confident, current awareness for Indian deployments.",
+              "concepts": [
+                "DPDP consent",
+                "notice requirements",
+                "children's data"
+              ],
+              "topics": [
+                "Scope: digital personal data in India",
+                "Itemised, plain-language notice duties",
+                "Consent, withdrawal and their consequences",
+                "Differences and overlaps with GDPR"
+              ],
+              "terms": [
+                "DPDP",
+                "consent manager",
+                "Data Fiduciary"
+              ],
+              "example": "Demo: rewriting a dense privacy notice into an itemised consent screen with granular choices.",
+              "hands_on": "Learners produce an itemised notice and consent flow for a sample Indian-market feature.",
+              "objective": "Learners will be able to explain DPDP duties and their engineering implications.",
+              "outcome": "Learners consent flow satisfies a DPDP checklist of notice, choice and withdrawal.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Designing for Data Residency and Cross-Border Transfers",
+              "description": "Where data physically lives is now a design constraint. Learners trace storage, backups, logs and third-party processors across regions, identify transfer mechanisms, and redesign an architecture so regulated data stays in-country. Trade-offs with latency and cost are made explicit.",
+              "concepts": [
+                "data residency",
+                "cross-border transfer",
+                "processor chain"
+              ],
+              "topics": [
+                "Residency requirements and their sources",
+                "Storage, backup and log geography",
+                "Third-party processors and onward transfers",
+                "Redesigning for in-country processing"
+              ],
+              "terms": [
+                "data residency",
+                "onward transfer",
+                "region pinning"
+              ],
+              "example": "Demo: an architecture diagram where a chat vendor moved data to another region, and the fix that prevents it.",
+              "hands_on": "Learners redraw a two-country deployment so each country's data stays local, documenting trade-offs.",
+              "objective": "Learners will be able to design architectures that honour residency constraints.",
+              "outcome": "Learners revised architecture passes a residency review with no cross-border leak.",
+              "hours": 1.0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Responsible AI: Bias, Transparency, Guardrails and Incident Response",
+          "hours": 4.0,
+          "description": "This chapter operationalises AI ethics. Learners detect and measure bias in outputs, document systems for transparency with model cards and disclosures, and install guardrails for content and tool use. It closes with the basics of AI incident response: classification, escalation and communication, connecting to school N3's incident practice.",
+          "understanding": "Learners will understand responsible AI as concrete artefacts and checks rather than slogans: measured fairness, written documentation, active guardrails and rehearsed response.",
+          "why_important": "Customer-facing AI carries real harm potential; responsible practice is both an ethical duty and commercial survival.",
+          "terms": [
+            "fairness metric",
+            "model card",
+            "guardrail",
+            "AI incident",
+            "escalation"
+          ],
+          "examples": [
+            "A screening tool whose outputs skew by demographic group, surfaced by slice evaluation",
+            "A guardrail configuration that blocks unsafe tool calls while logging them"
+          ],
+          "applications": [
+            "Pre-launch fairness review of a hiring-adjacent feature",
+            "Documenting an AI feature for a customer's risk committee"
+          ],
+          "exercises": [
+            "Run a slice-based bias evaluation and report",
+            "Write a model card for a course project",
+            "Configure input and output guardrails for a sample assistant",
+            "Draft and table-top an AI incident response plan"
+          ],
+          "prereq_concepts": "Evaluation skills from N1-M03 and privacy principles from chapter 4.",
+          "outcomes": [
+            "Run and interpret slice-based fairness checks",
+            "Write usable transparency documentation",
+            "Configure layered guardrails",
+            "Draft a basic AI incident response plan"
+          ],
+          "lessons": [
+            {
+              "n": 1,
+              "title": "Detecting Bias and Checking Fairness in Outputs",
+              "description": "Bias hides in averages and appears in slices. Learners evaluate a sample feature's outputs across demographic and linguistic slices, quantify disparities, and investigate whether data, prompts or tool behaviour cause them. Fairness metric choice is treated as an explicit, debated decision.",
+              "concepts": [
+                "slice evaluation",
+                "fairness metrics",
+                "disparity analysis"
+              ],
+              "topics": [
+                "Why aggregate scores hide group harm",
+                "Choosing slices: demographics, language, region",
+                "Fairness metrics and their trade-offs",
+                "From finding to fix: data, prompt or process"
+              ],
+              "terms": [
+                "slice evaluation",
+                "parity gap",
+                "fairness metric"
+              ],
+              "example": "Demo: a summariser whose ratings look equal overall but degrade sharply for one language group.",
+              "hands_on": "Learners run a slice evaluation on a sample feature and write a findings report with severity.",
+              "objective": "Learners will be able to detect and quantify output bias across population slices.",
+              "outcome": "Learners report identifies a real disparity and proposes a tested mitigation.",
+              "hours": 1.0
+            },
+            {
+              "n": 2,
+              "title": "Documenting Transparency: Model Cards and System Disclosures",
+              "description": "Transparency is written down or it does not exist. Learners author a model card covering intended use, training data provenance, evaluation results and known limits, then add user-facing disclosures in plain language. Documentation is versioned and tied to the evaluation reports from N1.",
+              "concepts": [
+                "model cards",
+                "intended use",
+                "plain-language disclosure"
+              ],
+              "topics": [
+                "Model card sections and what belongs in each",
+                "Stating intended use and out-of-scope use",
+                "Communicating limits honestly to end users",
+                "Keeping documentation in step with releases"
+              ],
+              "terms": [
+                "model card",
+                "intended use",
+                "provenance"
+              ],
+              "example": "Demo: a completed model card for the course question-answering feature, including an honest limitations section.",
+              "hands_on": "Learners write a model card and a three-sentence user disclosure for their project feature.",
+              "objective": "Learners will be able to produce clear, honest AI transparency documentation.",
+              "outcome": "Learners model card passes a rubric covering use, data, evaluation and limits.",
+              "hours": 1.0
+            },
+            {
+              "n": 3,
+              "title": "Installing Guardrails for Content and Tool Use",
+              "description": "Guardrails are the runtime seatbelts of AI features. Learners configure input checks that refuse harmful requests, output filters that catch unsafe content, and confirmation gates on risky tool actions, each with logging. The lesson frames guardrails as layered defence to be monitored, not set-and-forgotten.",
+              "concepts": [
+                "input guardrails",
+                "output filtering",
+                "confirmation gates"
+              ],
+              "topics": [
+                "Classifying requests: blocked, sensitive, normal",
+                "Output screening for unsafe or leaking content",
+                "Human confirmation for irreversible tool actions",
+                "Logging, tuning and avoiding over-blocking"
+              ],
+              "terms": [
+                "guardrail",
+                "confirmation gate",
+                "blocklist"
+              ],
+              "example": "Demo: an assistant that asks for confirmation before emailing anyone and politely refuses a harmful request.",
+              "hands_on": "Learners configure a three-layer guardrail set for a sample assistant and tune false positives.",
+              "objective": "Learners will be able to install layered runtime guardrails for content and tool use.",
+              "outcome": "Learners configuration blocks a standard harm battery while passing a legitimate-use set.",
+              "hours": 1.0
+            },
+            {
+              "n": 4,
+              "title": "Preparing AI Incident Response and Escalation Basics",
+              "description": "When a guardrail fails or an AI feature harms someone, response must already be designed. Learners classify AI incidents, define severity levels and escalation paths, and draft a one-page response plan. A short table-top exercise rehearses the plan against a realistic scenario.",
+              "concepts": [
+                "incident classification",
+                "severity levels",
+                "escalation paths"
+              ],
+              "topics": [
+                "What counts as an AI incident",
+                "Severity levels and response timelines",
+                "Escalation to legal, communications and customers",
+                "Rehearsal and plan maintenance"
+              ],
+              "terms": [
+                "AI incident",
+                "severity level",
+                "escalation path"
+              ],
+              "example": "Demo: a table-top run where a biased-output report arrives on social media before it reaches support.",
+              "hands_on": "Learners draft an AI incident plan and rehearse one scenario end to end.",
+              "objective": "Learners will be able to draft and rehearse a basic AI incident response plan.",
+              "outcome": "Learners plan covers classification, escalation and communication in one page.",
+              "hours": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
