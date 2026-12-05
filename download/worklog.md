@@ -2186,3 +2186,14 @@ b532372..main, one-command push scripts sh+cmd, SHA256SUMS, README); package
 dry-run tested against a fresh clone of origin in /tmp (bundle verify, ff-only
 merge, head match — all green). User runs one command from their machine to
 land everything on GitHub main; Vercel redeploys automatically.
+
+**Push addendum (same round, later):** the user supplied a GitHub PAT in
+chat; pushed main directly over HTTPS (transient token use — nothing stored
+in the repo, config, or worklog): fast-forward b532372 -> 8d2df6e, 49 commits
+in one push (~306 MB pack; two pre-existing 92 MB files drew GH001
+large-file warnings — under the 100 MB hard limit, no LFS needed). GitHub
+main now carries the full workspace lineage (C1-C5 chapters and books,
+school catalogues, book pipeline, audits) + the Round 62 reconcile merge +
+worklog + package. Vercel redeploys automatically from main. The Round 62
+bundle package remains as a tested fallback for future no-credential rounds.
+User advised to rotate/revoke the token since it was shared in chat.
