@@ -2160,3 +2160,29 @@ figures, 3/4/5-column tables, answer key last, clean endings — all pass.
 2. Debts: C4 M2-M5 (28ch); C3 M2-M8 (51ch); C2 cross-ref remap + M3-M9 (43ch),
    C2 book compile.
 3. fm/al/lg/ps map status sync each round.
+
+---
+
+## Round 62 — GitHub reconcile + push package (2026-12-05)
+
+**Why:** user asked to commit and push to GitHub. Local main had 46 workspace
+commits (Rounds 45b-61) that GitHub lacked; GitHub main had 4 commits the
+workspace lacked (5245184 + 9d32c55 C1 book via push_work clone, 73ede22
+seven-school catalogue, b532372 PR #1 merge). Histories had diverged at
+4a3f02a — a plain push was impossible either direction.
+
+**Reconcile:** fetched origin (b532372); computed the true-conflict set
+(files changed on BOTH sides since the merge base AND differing between the
+two tips) = EMPTY — every both-side path ended byte-identical (the GitHub
+lineage was pushed from this workspace; C1 book sha256 ef87acd6/088601c8
+matches on all three copies: C1 folder, download/, origin/main). Merged
+origin/main --no-ff (35d5f45): clean 'ort' merge, zero conflicts; spot checks
+pass (book sha unchanged, scripts/web/data6.js + Frontend.html present).
+
+**Push:** sandbox has no GitHub credentials (no git-credentials, no netrc, no
+SSH, no GITHUB_* env, no credential helper) — CLI push impossible, same as
+Rounds 53/55. Built the Round 62 sync package instead (incremental bundle
+b532372..main, one-command push scripts sh+cmd, SHA256SUMS, README); package
+dry-run tested against a fresh clone of origin in /tmp (bundle verify, ff-only
+merge, head match — all green). User runs one command from their machine to
+land everything on GitHub main; Vercel redeploys automatically.
