@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1178" viewBox="0 0 1760 1178" font-family="Calibri, 'DejaVu Sans', 'Noto Sans', Arial, sans-serif">
+<rect width="1760" height="1178" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1760" height="118" fill="#1F3864"/>
+<text x="44" y="52" font-size="27" font-weight="bold" fill="#FFFFFF">Forward Deployed Engineer - Entry-Level to Job-Ready Programme</text>
+<text x="44" y="84" font-size="15" fill="#C7D5E2">Master Curriculum v1.0 - programme architecture: 18 schools, 61 courses, 299 modules, 598 chapters, 1,353 lessons</text>
+<text x="44" y="104" font-size="12.5" fill="#8FA3B8">Stages run left to right; every school card lists its courses. Estimated study hours: 1,063 - 1,827 (45-75 min per lesson; project lessons longer).</text>
+<rect x="44" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="56" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Orientation</text>
+<text x="295.6666666666667" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">28-50 h</text>
+<rect x="44" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="44" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="60" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="78" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A</text>
+<text x="108" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Introduction to Forward</text>
+<text x="108" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Deployed Engineering</text>
+<text x="108" y="318" font-size="11.5" fill="#5A6B80">2 courses: A1 A2</text>
+<text x="108" y="336" font-size="11.5" fill="#5A6B80">7 modules, 39 lessons</text>
+<text x="295.6666666666667" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">28-50 h</text>
+<path d="M 311.6666666666667 162 L 321.6666666666667 167 L 311.6666666666667 172 Z" fill="#6FB5B4"/>
+<rect x="325.6666666666667" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="337.6666666666667" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Beginner</text>
+<text x="577.3333333333334" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">120-212 h</text>
+<rect x="325.6666666666667" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="325.6666666666667" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="341.6666666666667" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="359.6666666666667" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B</text>
+<text x="389.6666666666667" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Computer Science and Computing</text>
+<text x="389.6666666666667" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Foundations</text>
+<text x="389.6666666666667" y="318" font-size="11.5" fill="#5A6B80">2 courses: B1 B2</text>
+<text x="389.6666666666667" y="336" font-size="11.5" fill="#5A6B80">6 modules, 36 lessons</text>
+<text x="577.3333333333334" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">25-47 h</text>
+<rect x="325.6666666666667" y="380" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="325.6666666666667" y="380" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="341.6666666666667" y="394" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="359.6666666666667" y="419" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">C</text>
+<text x="389.6666666666667" y="404" font-size="13.5" font-weight="bold" fill="#1F2A3A">Programming Foundations and</text>
+<text x="389.6666666666667" y="422" font-size="13.5" font-weight="bold" fill="#1F2A3A">Python Engineering</text>
+<text x="389.6666666666667" y="498" font-size="11.5" fill="#5A6B80">2 courses: C1 C2</text>
+<text x="389.6666666666667" y="516" font-size="11.5" fill="#5A6B80">9 modules, 68 lessons</text>
+<text x="577.3333333333334" y="526" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">50-86 h</text>
+<rect x="325.6666666666667" y="560" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="325.6666666666667" y="560" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="341.6666666666667" y="574" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="359.6666666666667" y="599" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">D</text>
+<text x="389.6666666666667" y="584" font-size="13.5" font-weight="bold" fill="#1F2A3A">Developer Tools, Linux and</text>
+<text x="389.6666666666667" y="602" font-size="13.5" font-weight="bold" fill="#1F2A3A">Software Engineering</text>
+<text x="389.6666666666667" y="678" font-size="11.5" fill="#5A6B80">3 courses: D1 D2 D3</text>
+<text x="389.6666666666667" y="696" font-size="11.5" fill="#5A6B80">11 modules, 62 lessons</text>
+<text x="577.3333333333334" y="706" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">44-80 h</text>
+<path d="M 593.3333333333334 162 L 603.3333333333334 167 L 593.3333333333334 172 Z" fill="#6FB5B4"/>
+<rect x="607.3333333333334" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="619.3333333333334" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Core</text>
+<text x="859.0" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">228-392 h</text>
+<rect x="607.3333333333334" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="607.3333333333334" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="623.3333333333334" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="641.3333333333334" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">E</text>
+<text x="671.3333333333334" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Data Management, SQL and Data</text>
+<text x="671.3333333333334" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Engineering</text>
+<text x="671.3333333333334" y="318" font-size="11.5" fill="#5A6B80">3 courses: E1 E2 E3</text>
+<text x="671.3333333333334" y="336" font-size="11.5" fill="#5A6B80">16 modules, 89 lessons</text>
+<text x="859.0" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">65-113 h</text>
+<rect x="607.3333333333334" y="380" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="607.3333333333334" y="380" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="623.3333333333334" y="394" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="641.3333333333334" y="419" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">F</text>
+<text x="671.3333333333334" y="404" font-size="13.5" font-weight="bold" fill="#1F2A3A">Web Development and Full-Stack</text>
+<text x="671.3333333333334" y="422" font-size="13.5" font-weight="bold" fill="#1F2A3A">Engineering</text>
+<text x="671.3333333333334" y="498" font-size="11.5" fill="#5A6B80">4 courses: F1 F2 F3 F4</text>
+<text x="671.3333333333334" y="516" font-size="11.5" fill="#5A6B80">18 modules, 75 lessons</text>
+<text x="859.0" y="526" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">56-94 h</text>
+<rect x="607.3333333333334" y="560" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="607.3333333333334" y="560" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="623.3333333333334" y="574" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="641.3333333333334" y="599" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">G</text>
+<text x="671.3333333333334" y="584" font-size="13.5" font-weight="bold" fill="#1F2A3A">APIs, Integrations and</text>
+<text x="671.3333333333334" y="602" font-size="13.5" font-weight="bold" fill="#1F2A3A">Enterprise Systems</text>
+<text x="671.3333333333334" y="678" font-size="11.5" fill="#5A6B80">3 courses: G1 G2 G3</text>
+<text x="671.3333333333334" y="696" font-size="11.5" fill="#5A6B80">15 modules, 62 lessons</text>
+<text x="859.0" y="706" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">46-78 h</text>
+<rect x="607.3333333333334" y="740" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="607.3333333333334" y="740" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="623.3333333333334" y="754" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="641.3333333333334" y="779" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">H</text>
+<text x="671.3333333333334" y="764" font-size="13.5" font-weight="bold" fill="#1F2A3A">Mathematics, Statistics and</text>
+<text x="671.3333333333334" y="782" font-size="13.5" font-weight="bold" fill="#1F2A3A">Machine Learning Foundations</text>
+<text x="671.3333333333334" y="858" font-size="11.5" fill="#5A6B80">4 courses: H1 H2 H3 H4</text>
+<text x="671.3333333333334" y="876" font-size="11.5" fill="#5A6B80">20 modules, 84 lessons</text>
+<text x="859.0" y="886" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">62-106 h</text>
+<path d="M 875.0 162 L 885.0 167 L 875.0 172 Z" fill="#6FB5B4"/>
+<rect x="889.0" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="901.0" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Intermediate</text>
+<text x="1140.6666666666667" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">232-390 h</text>
+<rect x="889.0" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="889.0" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="905.0" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="923.0" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">I</text>
+<text x="953.0" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Deep Learning and AI</text>
+<text x="953.0" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Engineering Foundations</text>
+<text x="953.0" y="318" font-size="11.5" fill="#5A6B80">3 courses: I1 I2 I3</text>
+<text x="953.0" y="336" font-size="11.5" fill="#5A6B80">14 modules, 57 lessons</text>
+<text x="1140.6666666666667" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">42-72 h</text>
+<rect x="889.0" y="380" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="889.0" y="380" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="905.0" y="394" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="923.0" y="419" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">J</text>
+<text x="953.0" y="404" font-size="13.5" font-weight="bold" fill="#1F2A3A">Generative AI and Large</text>
+<text x="953.0" y="422" font-size="13.5" font-weight="bold" fill="#1F2A3A">Language Model Engineering</text>
+<text x="953.0" y="498" font-size="11.5" fill="#5A6B80">4 courses: J1 J2 J3 J4</text>
+<text x="953.0" y="516" font-size="11.5" fill="#5A6B80">19 modules, 83 lessons</text>
+<text x="1140.6666666666667" y="526" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">62-104 h</text>
+<rect x="889.0" y="560" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="889.0" y="560" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="905.0" y="574" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="923.0" y="599" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">K</text>
+<text x="953.0" y="584" font-size="13.5" font-weight="bold" fill="#1F2A3A">Embeddings,</text>
+<text x="953.0" y="602" font-size="13.5" font-weight="bold" fill="#1F2A3A">Retrieval-Augmented Generation</text>
+<text x="953.0" y="620" font-size="13.5" font-weight="bold" fill="#1F2A3A">and Vector Databases</text>
+<text x="953.0" y="678" font-size="11.5" fill="#5A6B80">4 courses: K1 K2 K3 K4</text>
+<text x="953.0" y="696" font-size="11.5" fill="#5A6B80">22 modules, 91 lessons</text>
+<text x="1140.6666666666667" y="706" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">68-114 h</text>
+<rect x="889.0" y="740" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="889.0" y="740" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="905.0" y="754" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="923.0" y="779" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">L</text>
+<text x="953.0" y="764" font-size="13.5" font-weight="bold" fill="#1F2A3A">AI Agents and Intelligent</text>
+<text x="953.0" y="782" font-size="13.5" font-weight="bold" fill="#1F2A3A">Workflow Automation</text>
+<text x="953.0" y="858" font-size="11.5" fill="#5A6B80">4 courses: L1 L2 L3 L4</text>
+<text x="953.0" y="876" font-size="11.5" fill="#5A6B80">20 modules, 80 lessons</text>
+<text x="1140.6666666666667" y="886" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">60-100 h</text>
+<path d="M 1156.6666666666667 162 L 1166.6666666666667 167 L 1156.6666666666667 172 Z" fill="#6FB5B4"/>
+<rect x="1170.6666666666667" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="1182.6666666666667" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Advanced</text>
+<text x="1422.3333333333335" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">310-524 h</text>
+<rect x="1170.6666666666667" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1170.6666666666667" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1186.6666666666667" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1204.6666666666667" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="1234.6666666666667" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Cloud Computing, Docker and</text>
+<text x="1234.6666666666667" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Deployment Engineering</text>
+<text x="1234.6666666666667" y="318" font-size="11.5" fill="#5A6B80">4 courses: M1 M2 M3 M4</text>
+<text x="1234.6666666666667" y="336" font-size="11.5" fill="#5A6B80">21 modules, 86 lessons</text>
+<text x="1422.3333333333335" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">64-108 h</text>
+<rect x="1170.6666666666667" y="380" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1170.6666666666667" y="380" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1186.6666666666667" y="394" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1204.6666666666667" y="419" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">N</text>
+<text x="1234.6666666666667" y="404" font-size="13.5" font-weight="bold" fill="#1F2A3A">Production Engineering,</text>
+<text x="1234.6666666666667" y="422" font-size="13.5" font-weight="bold" fill="#1F2A3A">Security and Observability</text>
+<text x="1234.6666666666667" y="498" font-size="11.5" fill="#5A6B80">4 courses: N1 N2 N3 N4</text>
+<text x="1234.6666666666667" y="516" font-size="11.5" fill="#5A6B80">20 modules, 81 lessons</text>
+<text x="1422.3333333333335" y="526" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">60-102 h</text>
+<rect x="1170.6666666666667" y="560" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1170.6666666666667" y="560" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1186.6666666666667" y="574" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1204.6666666666667" y="599" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O</text>
+<text x="1234.6666666666667" y="584" font-size="13.5" font-weight="bold" fill="#1F2A3A">Customer Discovery, Business</text>
+<text x="1234.6666666666667" y="602" font-size="13.5" font-weight="bold" fill="#1F2A3A">Analysis and Solution</text>
+<text x="1234.6666666666667" y="620" font-size="13.5" font-weight="bold" fill="#1F2A3A">Engineering</text>
+<text x="1234.6666666666667" y="678" font-size="11.5" fill="#5A6B80">4 courses: O1 O2 O3 O4</text>
+<text x="1234.6666666666667" y="696" font-size="11.5" fill="#5A6B80">20 modules, 88 lessons</text>
+<text x="1422.3333333333335" y="706" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">65-111 h</text>
+<rect x="1170.6666666666667" y="740" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1170.6666666666667" y="740" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1186.6666666666667" y="754" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1204.6666666666667" y="779" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+<text x="1234.6666666666667" y="764" font-size="13.5" font-weight="bold" fill="#1F2A3A">System Design, Architecture</text>
+<text x="1234.6666666666667" y="782" font-size="13.5" font-weight="bold" fill="#1F2A3A">and Integration Strategy</text>
+<text x="1234.6666666666667" y="858" font-size="11.5" fill="#5A6B80">4 courses: P1 P2 P3 P4</text>
+<text x="1234.6666666666667" y="876" font-size="11.5" fill="#5A6B80">22 modules, 90 lessons</text>
+<text x="1422.3333333333335" y="886" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">67-113 h</text>
+<rect x="1170.6666666666667" y="920" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1170.6666666666667" y="920" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1186.6666666666667" y="934" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1204.6666666666667" y="959" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Q</text>
+<text x="1234.6666666666667" y="944" font-size="13.5" font-weight="bold" fill="#1F2A3A">Industry Applications and</text>
+<text x="1234.6666666666667" y="962" font-size="13.5" font-weight="bold" fill="#1F2A3A">Enterprise AI Solutions</text>
+<text x="1234.6666666666667" y="1038" font-size="11.5" fill="#5A6B80">3 courses: Q1 Q2 Q3</text>
+<text x="1234.6666666666667" y="1056" font-size="11.5" fill="#5A6B80">18 modules, 72 lessons</text>
+<text x="1422.3333333333335" y="1066" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">54-90 h</text>
+<path d="M 1438.3333333333335 162 L 1448.3333333333335 167 L 1438.3333333333335 172 Z" fill="#6FB5B4"/>
+<rect x="1452.3333333333335" y="150" width="263.6666666666667" height="34" rx="6" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="1464.3333333333335" y="172" font-size="14.5" font-weight="bold" fill="#1F3864">Job readiness</text>
+<text x="1704.0000000000002" y="172" font-size="12" fill="#0E7C7B" text-anchor="end">146-258 h</text>
+<rect x="1452.3333333333335" y="200" width="263.6666666666667" height="158" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.2"/>
+<rect x="1452.3333333333335" y="200" width="6" height="158" rx="3" fill="#0E7C7B"/>
+<rect x="1468.3333333333335" y="214" width="36" height="36" rx="7" fill="#1F3864"/>
+<text x="1486.3333333333335" y="239" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R</text>
+<text x="1516.3333333333335" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">FDE Capstone Projects,</text>
+<text x="1516.3333333333335" y="242" font-size="13.5" font-weight="bold" fill="#1F2A3A">Portfolio and Career</text>
+<text x="1516.3333333333335" y="260" font-size="13.5" font-weight="bold" fill="#1F2A3A">Preparation</text>
+<text x="1516.3333333333335" y="318" font-size="11.5" fill="#5A6B80">4 courses: R1 R2 R3 R4</text>
+<text x="1516.3333333333335" y="336" font-size="11.5" fill="#5A6B80">21 modules, 110 lessons</text>
+<text x="1704.0000000000002" y="346" font-size="12" font-weight="bold" fill="#0E7C7B" text-anchor="end">146-258 h</text>
+<line x1="44" y1="1126" x2="1716" y2="1126" stroke="#E8F1F5" stroke-width="2"/>
+<text x="44" y="1144" font-size="12" fill="#5A6B80">ID convention: [Course]-M[NN] = module, [Course]-C[NN] = chapter (numbered continuously within the course), [Course]-C[NN]-L[NN] = lesson. Example chain: A1-M01, A1-C01, A1-C01-L01.</text>
+<text x="1716" y="1144" font-size="12" fill="#5A6B80" text-anchor="end">Master Curriculum v1.0 - 6 December 2026 - corrected per the quality audit of 4 December 2026</text>
+</svg>

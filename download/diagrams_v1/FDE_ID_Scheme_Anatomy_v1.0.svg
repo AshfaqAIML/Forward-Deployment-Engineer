@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="970" viewBox="0 0 1080 970" font-family="Calibri, 'DejaVu Sans', 'Noto Sans', Arial, sans-serif">
+<rect width="1080" height="970" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1080" height="118" fill="#1F3864"/>
+<text x="56" y="52" font-size="24" font-weight="bold" fill="#FFFFFF">The Seven Levels and the Identification Code Scheme</text>
+<text x="56" y="82" font-size="14" fill="#C7D5E2">Master Curriculum v1.0 - unified convention (quality-audit correction C-01): one scheme, applied to all 299 modules, 598 chapters and 1,353 lessons</text>
+<rect x="56" y="170" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#1F3864" stroke-width="1.4"/>
+<rect x="56" y="170" width="150" height="78" rx="8" fill="#1F3864"/>
+<text x="131" y="214.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PROGRAMME</text>
+<text x="231" y="200" font-size="13.5" fill="#5A6B80">The complete learning system</text>
+<text x="231" y="224" font-size="13.5" font-weight="bold" fill="#1F2A3A">Forward Deployed Engineer - Entry-Level to Job-Ready Programme</text>
+<path d="M 126 250 L 131 258 L 136 250 Z" fill="#6FB5B4"/>
+<rect x="56" y="262" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.4"/>
+<rect x="56" y="262" width="150" height="78" rx="8" fill="#2C4A7C"/>
+<text x="131" y="306.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SCHOOL</text>
+<text x="231" y="292" font-size="13.5" fill="#5A6B80">A major learning domain</text>
+<text x="231" y="316" font-size="13.5" font-weight="bold" fill="#1F2A3A">School A - Introduction to Forward Deployed Engineering</text>
+<path d="M 126 342 L 131 350 L 136 342 Z" fill="#6FB5B4"/>
+<rect x="56" y="354" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#2C4A7C" stroke-width="1.4"/>
+<rect x="56" y="354" width="150" height="78" rx="8" fill="#2C4A7C"/>
+<text x="131" y="398.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">COURSE</text>
+<text x="231" y="384" font-size="13.5" fill="#5A6B80">A complete subject</text>
+<text x="231" y="408" font-size="13.5" font-weight="bold" fill="#1F2A3A">Course A1 - Foundations of Forward Deployed Engineering</text>
+<path d="M 126 434 L 131 442 L 136 434 Z" fill="#6FB5B4"/>
+<rect x="56" y="446" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#0E7C7B" stroke-width="1.4"/>
+<rect x="56" y="446" width="150" height="78" rx="8" fill="#0E7C7B"/>
+<text x="131" y="490.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MODULE</text>
+<text x="231" y="476" font-size="13.5" fill="#5A6B80">A major topic within a course</text>
+<text x="231" y="500" font-size="13.5" font-weight="bold" fill="#1F2A3A">Module A1-M01 - Understanding FDE</text>
+<path d="M 126 526 L 131 534 L 136 526 Z" fill="#6FB5B4"/>
+<rect x="56" y="538" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#0E7C7B" stroke-width="1.4"/>
+<rect x="56" y="538" width="150" height="78" rx="8" fill="#0E7C7B"/>
+<text x="131" y="582.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CHAPTER</text>
+<text x="231" y="568" font-size="13.5" fill="#5A6B80">A focused learning unit</text>
+<text x="231" y="592" font-size="13.5" font-weight="bold" fill="#1F2A3A">Chapter A1-C01 - Introduction to FDE</text>
+<path d="M 126 618 L 131 626 L 136 618 Z" fill="#6FB5B4"/>
+<rect x="56" y="630" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#0E7C7B" stroke-width="1.4"/>
+<rect x="56" y="630" width="150" height="78" rx="8" fill="#0E7C7B"/>
+<text x="131" y="674.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LESSON</text>
+<text x="231" y="660" font-size="13.5" fill="#5A6B80">An individual teaching unit</text>
+<text x="231" y="684" font-size="13.5" font-weight="bold" fill="#1F2A3A">Lesson A1-C01-L01 - What Is a Forward Deployed Engineer?</text>
+<path d="M 126 710 L 131 718 L 136 710 Z" fill="#6FB5B4"/>
+<rect x="56" y="722" width="968" height="78" rx="8" fill="#F5FAFA" stroke="#6FB5B4" stroke-width="1.4"/>
+<rect x="56" y="722" width="150" height="78" rx="8" fill="#6FB5B4"/>
+<text x="131" y="766.0" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SUBTOPICS</text>
+<text x="231" y="752" font-size="13.5" fill="#5A6B80">Topics inside each lesson (lesson template field 4)</text>
+<text x="231" y="776" font-size="13.5" font-weight="bold" fill="#1F2A3A">The twelve syllabus points of the worked example, unchanged</text>
+<rect x="56" y="820" width="968" height="66" rx="8" fill="#E8F1F5" stroke="#1F3864" stroke-width="1"/>
+<text x="72" y="846" font-size="13.5" font-weight="bold" fill="#1F3864">ID grammar</text>
+<text x="72" y="864" font-size="12" fill="#1F2A3A">[Course]-M[NN] modules (A1-M01)   |   [Course]-C[NN] chapters, numbered continuously within each course (A1-C01)   |   [Course]-C[NN]-L[NN] lessons (A1-C01-L01)</text>
+<text x="72" y="880" font-size="12" fill="#1F2A3A">IDs are unique, immutable and never reused; retired content keeps its ID reserved.</text>
+</svg>
