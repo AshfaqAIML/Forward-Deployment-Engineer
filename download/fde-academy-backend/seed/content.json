@@ -46,14 +46,19 @@
       "position": 8
     },
     {
+      "key": "security",
+      "name": "Security",
+      "position": 9
+    },
+    {
       "key": "ai",
       "name": "AI",
-      "position": 9
+      "position": 10
     },
     {
       "key": "fde",
       "name": "FDE Practice",
-      "position": 10
+      "position": 11
     }
   ],
   "stages": [
@@ -181,24 +186,32 @@
       ],
       "prereqNote": "None — this is the front door.",
       "sortOrder": 0,
-      "status": "live"
+      "status": "published",
+      "catalogueCode": null,
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
       "code": "lit1",
-      "title": "Computer Literacy & Digital Confidence",
+      "title": "Computer Literacy and Digital Fundamentals",
       "subjectKey": "literacy",
       "stageNumber": 1,
       "difficulty": "Beginner",
-      "blurb": "Files, folders, settings, safe accounts and small fixes — feeling in control of the machine before writing a single line of code.",
+      "blurb": "From first keypress to confident daily use: the machine, its parts, software, files and folders, the internet and staying safe — the complete beginner's course.",
       "objectives": [
+        "Understand what a computer is and how it works",
+        "Name the hardware parts and what each one does",
         "Organise files and folders so nothing is ever lost",
-        "Use spreadsheets, cloud storage and settings without fear",
-        "Protect accounts with strong passwords and two-step login",
-        "Fix the small everyday problems that stop beginners"
+        "Use the internet, email and cloud storage safely"
       ],
       "prereqNote": "Start Here (can be taken in parallel).",
       "sortOrder": 1,
-      "status": "planned"
+      "status": "in_progress",
+      "catalogueCode": "A1",
+      "availability": "in_progress",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
       "code": "fm",
@@ -214,43 +227,15 @@
       ],
       "prereqNote": "[object Object] (Start Here) only.",
       "sortOrder": 2,
-      "status": "live"
-    },
-    {
-      "code": "dlit1",
-      "title": "Data Literacy: Reading Business Numbers",
-      "subjectKey": "data",
-      "stageNumber": 2,
-      "difficulty": "Beginner",
-      "blurb": "Averages that mislead, charts that lie, growth rates that hide the base — learning to read the numbers customers quote every day.",
-      "objectives": [
-        "Interpret averages, spreads and trends correctly",
-        "Spot misleading charts and headline statistics",
-        "Ask the questions that verify a number before trusting it"
-      ],
-      "prereqNote": "Foundation Mathematics (in progress is enough).",
-      "sortOrder": 3,
-      "status": "planned"
-    },
-    {
-      "code": "spr1",
-      "title": "Spreadsheet Engineering",
-      "subjectKey": "data",
-      "stageNumber": 2,
-      "difficulty": "Beginner",
-      "blurb": "The FDE's fastest analysis tool done properly: structured tables, honest formulas, checks that catch errors.",
-      "objectives": [
-        "Build structured, formula-driven spreadsheet models",
-        "Design a spreadsheet another person can read and audit",
-        "Add error checks that catch broken inputs automatically"
-      ],
-      "prereqNote": "Foundation Mathematics.",
-      "sortOrder": 4,
-      "status": "planned"
+      "status": "published",
+      "catalogueCode": "A2",
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
       "code": "algebra",
-      "title": "Algebra Essentials",
+      "title": "Algebra: From Expressions to Quadratics",
       "subjectKey": "mathematics",
       "stageNumber": 3,
       "difficulty": "Beginner",
@@ -261,60 +246,36 @@
         "Read and interpret straight-line and quadratic graphs"
       ],
       "prereqNote": "Stage 2 — Foundation Mathematics.",
-      "sortOrder": 5,
-      "status": "live"
-    },
-    {
-      "code": "ct1",
-      "title": "Computational Thinking",
-      "subjectKey": "cs",
-      "stageNumber": 3,
-      "difficulty": "Beginner",
-      "blurb": "Programming is thinking before typing: decomposition, patterns, precise steps and self-checking — taught entirely on paper.",
-      "objectives": [
-        "Break a messy problem into solvable pieces",
-        "Write step-by-step instructions a stranger could follow",
-        "Trace and debug a process before it becomes code"
-      ],
-      "prereqNote": "Algebra Essentials (in progress is enough).",
-      "sortOrder": 6,
-      "status": "planned"
+      "sortOrder": 3,
+      "status": "published",
+      "catalogueCode": "A3",
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
       "code": "logic",
-      "title": "Logic & Proof",
+      "title": "Logic, Sets and Proof",
       "subjectKey": "mathematics",
       "stageNumber": 4,
       "difficulty": "Intermediate",
-      "blurb": "Statements, truth tables and proof techniques — the reasoning layer behind every reliable system.",
+      "blurb": "Statements, truth tables, sets and proof techniques — the reasoning layer behind every reliable system.",
       "objectives": [
         "Write precise statements with and, or, not and if-then",
         "Test claims with truth tables and counterexamples",
         "Apply direct proof and proof by cases to small claims"
       ],
-      "prereqNote": "Stage 3 — Algebra Essentials.",
-      "sortOrder": 7,
-      "status": "live"
-    },
-    {
-      "code": "graphs",
-      "title": "Graphs & Networks",
-      "subjectKey": "mathematics",
-      "stageNumber": 5,
-      "difficulty": "Intermediate",
-      "blurb": "Shortest paths, connectivity and flows — modelling roads, deliveries and networks mathematically.",
-      "objectives": [
-        "Model real situations as graphs (nodes and edges)",
-        "Find shortest paths and explain what they assume",
-        "Judge reachability and redundancy in small networks"
-      ],
-      "prereqNote": "Stage 3 and Stage 4.",
-      "sortOrder": 8,
-      "status": "live"
+      "prereqNote": "Stage 3 — Algebra.",
+      "sortOrder": 4,
+      "status": "published",
+      "catalogueCode": "A4",
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
       "code": "ps",
-      "title": "Problem Solving",
+      "title": "Mathematical Problem Solving",
       "subjectKey": "mathematics",
       "stageNumber": 5,
       "difficulty": "Intermediate",
@@ -324,109 +285,146 @@
         "Estimate quantities sensibly and state assumptions",
         "Check answers for plausibility before trusting them"
       ],
-      "prereqNote": "Stages 2–5 (Graphs & Networks in particular).",
-      "sortOrder": 9,
-      "status": "live"
+      "prereqNote": "Stages 2–5 (Graphs and Networks in particular).",
+      "sortOrder": 5,
+      "status": "published",
+      "catalogueCode": "A5",
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
-      "code": "stat1",
-      "title": "Business Statistics & Estimation",
+      "code": "graphs",
+      "title": "Graphs and Networks",
       "subjectKey": "mathematics",
       "stageNumber": 5,
       "difficulty": "Intermediate",
-      "blurb": "Sampling, variation and honest comparison — the statistics an FDE needs before touching real data or machine learning.",
+      "blurb": "Shortest paths, connectivity and flows — modelling roads, deliveries and networks mathematically (graph theory, not internet networking).",
+      "objectives": [
+        "Model real situations as graphs (nodes and edges)",
+        "Find shortest paths and explain what they assume",
+        "Judge reachability and redundancy in small networks"
+      ],
+      "prereqNote": "Stage 3 and Stage 4.",
+      "sortOrder": 6,
+      "status": "published",
+      "catalogueCode": "A6",
+      "availability": "published",
+      "optional": false,
+      "schoolKey": "A"
+    },
+    {
+      "code": "stat1",
+      "title": "Probability and Statistics",
+      "subjectKey": "mathematics",
+      "stageNumber": 5,
+      "difficulty": "Intermediate",
+      "blurb": "Sampling, variation, probability and honest comparison — the statistics an FDE needs before touching real data or machine learning.",
       "objectives": [
         "Summarise data with the right measure for the question",
         "Reason about samples, variation and uncertainty",
         "Compare options honestly (including A/B basics)"
       ],
-      "prereqNote": "Problem Solving (in progress is enough).",
-      "sortOrder": 10,
-      "status": "planned"
+      "prereqNote": "Mathematical Problem Solving (in progress is enough).",
+      "sortOrder": 7,
+      "status": "planned",
+      "catalogueCode": "A7",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "A"
     },
     {
-      "code": "prog1",
-      "title": "Programming Foundations I",
-      "subjectKey": "programming",
+      "code": "lin1",
+      "title": "Linear Algebra for AI",
+      "subjectKey": "mathematics",
+      "stageNumber": 5,
+      "difficulty": "Intermediate",
+      "blurb": "Vectors, matrices and the geometry behind data and machine learning — the language AI models are written in.",
+      "objectives": [],
+      "prereqNote": "Algebra; Probability and Statistics (in progress is enough).",
+      "sortOrder": 8,
+      "status": "planned",
+      "catalogueCode": "A8",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "A"
+    },
+    {
+      "code": "calc1",
+      "title": "Calculus for AI and Optimisation",
+      "subjectKey": "mathematics",
+      "stageNumber": 5,
+      "difficulty": "Advanced",
+      "blurb": "Rates of change and gradients: how learning algorithms know which way to improve. Optional — for learners who want the mathematical depth.",
+      "objectives": [],
+      "prereqNote": "Algebra. Optional — take it only if you want the extra depth.",
+      "sortOrder": 9,
+      "status": "planned",
+      "catalogueCode": "A9",
+      "availability": "planned",
+      "optional": true,
+      "schoolKey": "A"
+    },
+    {
+      "code": "ct1",
+      "title": "Computational Thinking and Problem Solving",
+      "subjectKey": "cs",
       "stageNumber": 6,
       "difficulty": "Beginner",
-      "blurb": "First programs with variables, decisions and loops — written, run and tested in the browser sandbox.",
+      "blurb": "Programming is thinking before typing: decomposition, patterns, precise steps and self-checking — taught entirely on paper.",
       "objectives": [
-        "Write and run small JavaScript programs in the sandboxed lab",
-        "Use variables, decisions and loops correctly",
-        "Predict program output before running it — then verify"
+        "Break a messy problem into solvable pieces",
+        "Write step-by-step instructions a stranger could follow",
+        "Trace and debug a process before it becomes code"
       ],
-      "prereqNote": "Stage 5 — Problem Solving recommended; Foundation Mathematics required.",
-      "sortOrder": 11,
-      "status": "live"
+      "prereqNote": "Mathematical Problem Solving (in progress is enough).",
+      "sortOrder": 10,
+      "status": "planned",
+      "catalogueCode": "B1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
     },
     {
       "code": "py1",
-      "title": "Python I: First Programs",
+      "title": "Python Programming — Beginner to Advanced",
       "subjectKey": "programming",
       "stageNumber": 6,
       "difficulty": "Beginner",
-      "blurb": "The curriculum's main working language starts early: variables, decisions, loops and functions in real Python on your own machine.",
+      "blurb": "The curriculum's main working language, from first programs on your own machine to files, data, automation and multi-file projects — beginner to advanced in one course.",
       "objectives": [
         "Write and run Python programs from an empty file",
         "Use variables, decisions, loops and functions correctly",
-        "Read a Python error message and fix the usual bugs"
-      ],
-      "prereqNote": "Programming Foundations I (concepts); Algebra Essentials.",
-      "sortOrder": 12,
-      "status": "planned"
-    },
-    {
-      "code": "py2",
-      "title": "Python II: Files, Data & Automation",
-      "subjectKey": "programming",
-      "stageNumber": 7,
-      "difficulty": "Beginner",
-      "blurb": "Lists, dictionaries, files and modules — the Python that turns boring manual work into repeatable scripts.",
-      "objectives": [
         "Process text and CSV files into summary reports",
-        "Choose between lists and dictionaries and justify it",
         "Structure a multi-file script a teammate could run"
       ],
-      "prereqNote": "Python I.",
-      "sortOrder": 13,
-      "status": "planned"
+      "prereqNote": "Computational Thinking and Problem Solving; Algebra.",
+      "sortOrder": 11,
+      "status": "planned",
+      "catalogueCode": "B2",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
     },
     {
-      "code": "tools1",
-      "title": "Developer Tools: Terminal, Editor & Git",
+      "code": "oop1",
+      "title": "Object-Oriented Programming and Software Design",
       "subjectKey": "programming",
       "stageNumber": 7,
-      "difficulty": "Beginner",
-      "blurb": "The professional environment: the command line, a proper editor and version control — taught gently, one command at a time.",
-      "objectives": [
-        "Move, inspect and organise files from the terminal",
-        "Commit work in small steps with clear messages",
-        "Branch, pull-request and merge on GitHub"
-      ],
-      "prereqNote": "Python I (in progress is enough).",
-      "sortOrder": 14,
-      "status": "planned"
-    },
-    {
-      "code": "cs1",
-      "title": "Computer Science Foundations",
-      "subjectKey": "cs",
-      "stageNumber": 8,
       "difficulty": "Intermediate",
-      "blurb": "Bits and memory, programs as instructions, why things are slow — the machine explained to the person who will debug it.",
-      "objectives": [
-        "Explain bytes, memory and storage in plain words",
-        "Trace what happens between typing a URL and seeing a page",
-        "Say why a program is slow using evidence, not guesses"
-      ],
-      "prereqNote": "Python II.",
-      "sortOrder": 15,
-      "status": "planned"
+      "blurb": "Classes, objects and design that keeps programs manageable as they grow — structure with reasons, not rituals.",
+      "objectives": [],
+      "prereqNote": "Python Programming (in progress is enough).",
+      "sortOrder": 12,
+      "status": "planned",
+      "catalogueCode": "B3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
     },
     {
       "code": "algo1",
-      "title": "Algorithms & Data Structures in Practice",
+      "title": "Data Structures and Algorithms",
       "subjectKey": "cs",
       "stageNumber": 8,
       "difficulty": "Intermediate",
@@ -436,45 +434,113 @@
         "Choose data structures from evidence",
         "Reason about algorithm cost in plain language"
       ],
-      "prereqNote": "Computer Science Foundations.",
-      "sortOrder": 16,
-      "status": "planned"
+      "prereqNote": "Computer Architecture and Operating Systems.",
+      "sortOrder": 13,
+      "status": "planned",
+      "catalogueCode": "B4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
     },
     {
-      "code": "db1",
-      "title": "Databases & SQL",
-      "subjectKey": "data",
-      "stageNumber": 9,
+      "code": "tools1",
+      "title": "Git, GitHub, Linux and Developer Tools",
+      "subjectKey": "programming",
+      "stageNumber": 7,
       "difficulty": "Beginner",
-      "blurb": "Relational thinking, then real SQL: design a small schema, join tables, change data safely — practised on a sales dataset.",
+      "blurb": "The professional environment: the command line, a proper editor and version control — taught gently, one command at a time.",
       "objectives": [
-        "Answer multi-table business questions in SQL",
-        "Design a small schema with keys and relationships",
-        "Change data inside a transaction and explain what it protected"
+        "Move, inspect and organise files from the terminal",
+        "Commit work in small steps with clear messages",
+        "Branch, pull-request and merge on GitHub"
       ],
-      "prereqNote": "Python II (in progress is enough).",
-      "sortOrder": 17,
-      "status": "planned"
+      "prereqNote": "Python Programming (in progress is enough).",
+      "sortOrder": 14,
+      "status": "planned",
+      "catalogueCode": "B5",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
+    },
+    {
+      "code": "cs1",
+      "title": "Computer Architecture and Operating Systems",
+      "subjectKey": "cs",
+      "stageNumber": 8,
+      "difficulty": "Intermediate",
+      "blurb": "Bits and memory, programs as instructions, the operating system's job and why things are slow — the machine explained to the person who will debug it.",
+      "objectives": [
+        "Explain bytes, memory and storage in plain words",
+        "Trace what happens between typing a URL and seeing a page",
+        "Say why a program is slow using evidence, not guesses"
+      ],
+      "prereqNote": "Python Programming — the automation half.",
+      "sortOrder": 15,
+      "status": "planned",
+      "catalogueCode": "B6",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "B"
     },
     {
       "code": "web1",
-      "title": "Web Development: HTML, CSS & JavaScript",
+      "title": "HTML, CSS and Web Fundamentals",
       "subjectKey": "web",
       "stageNumber": 10,
       "difficulty": "Beginner",
       "blurb": "How the web works, then clean pages that work on a phone and a desktop — ending with a published site.",
       "objectives": [
         "Build multi-section pages with clean HTML and CSS",
-        "Make pages react to input with JavaScript",
+        "Make pages work beautifully on every screen size",
         "Publish a website others can open"
       ],
-      "prereqNote": "Programming Foundations I; Developer Tools.",
+      "prereqNote": "JavaScript and TypeScript; Git, GitHub, Linux and Developer Tools.",
+      "sortOrder": 16,
+      "status": "planned",
+      "catalogueCode": "C1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
+    },
+    {
+      "code": "prog1",
+      "title": "JavaScript and TypeScript",
+      "subjectKey": "programming",
+      "stageNumber": 10,
+      "difficulty": "Beginner",
+      "blurb": "JavaScript from first principles — values, decisions, loops and functions in the browser sandbox — growing into typed, structured frontends.",
+      "objectives": [
+        "Write and run small JavaScript programs in the sandboxed lab",
+        "Use variables, decisions and loops correctly",
+        "Predict program output before running it — then verify"
+      ],
+      "prereqNote": "Stage 5 — Mathematical Problem Solving recommended; Foundation Mathematics required.",
+      "sortOrder": 17,
+      "status": "in_progress",
+      "catalogueCode": "C2",
+      "availability": "in_progress",
+      "optional": false,
+      "schoolKey": "C"
+    },
+    {
+      "code": "react1",
+      "title": "Frontend Development with React",
+      "subjectKey": "web",
+      "stageNumber": 10,
+      "difficulty": "Intermediate",
+      "blurb": "Component-based interfaces: building rich, stateful frontends the way modern teams do.",
+      "objectives": [],
+      "prereqNote": "HTML, CSS and Web Fundamentals; JavaScript and TypeScript.",
       "sortOrder": 18,
-      "status": "planned"
+      "status": "planned",
+      "catalogueCode": "C3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
     },
     {
       "code": "api1",
-      "title": "Backend Engineering & REST APIs",
+      "title": "Backend Development with Python and FastAPI",
       "subjectKey": "backend",
       "stageNumber": 11,
       "difficulty": "Intermediate",
@@ -484,13 +550,58 @@
         "Validate input and return useful error responses",
         "Connect an API to a database with safe queries"
       ],
-      "prereqNote": "Databases & SQL; Web Development.",
+      "prereqNote": "SQL, PostgreSQL and Database Engineering; HTML, CSS and Web Fundamentals.",
       "sortOrder": 19,
-      "status": "planned"
+      "status": "planned",
+      "catalogueCode": "C4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
+    },
+    {
+      "code": "auth1",
+      "title": "APIs, HTTP, Authentication and Integrations",
+      "subjectKey": "backend",
+      "stageNumber": 11,
+      "difficulty": "Advanced",
+      "blurb": "How customer systems talk and stay safe: HTTP, accounts, sessions, tokens, permissions, webhooks and integrations that survive the other system's bad days.",
+      "objectives": [
+        "Hash passwords properly and explain why",
+        "Protect routes with sessions or tokens",
+        "Receive and verify a webhook safely",
+        "Design retries and idempotency into a connector"
+      ],
+      "prereqNote": "Backend Development with Python and FastAPI; Software Engineering, Testing and Debugging.",
+      "sortOrder": 20,
+      "status": "planned",
+      "catalogueCode": "C5",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
+    },
+    {
+      "code": "db1",
+      "title": "SQL, PostgreSQL and Database Engineering",
+      "subjectKey": "data",
+      "stageNumber": 9,
+      "difficulty": "Beginner",
+      "blurb": "Relational thinking, then real SQL: design a small schema, join tables, change data safely — practised on a sales dataset.",
+      "objectives": [
+        "Answer multi-table business questions in SQL",
+        "Design a small schema with keys and relationships",
+        "Change data inside a transaction and explain what it protected"
+      ],
+      "prereqNote": "Python Programming (in progress is enough).",
+      "sortOrder": 21,
+      "status": "planned",
+      "catalogueCode": "C6",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
     },
     {
       "code": "swe1",
-      "title": "Software Quality: Testing, Debugging & Review",
+      "title": "Software Engineering, Testing and Debugging",
       "subjectKey": "backend",
       "stageNumber": 11,
       "difficulty": "Intermediate",
@@ -500,45 +611,37 @@
         "Debug systematically instead of guessing",
         "Refactor behaviour-preserving and review kindly"
       ],
-      "prereqNote": "Backend Engineering & REST APIs.",
-      "sortOrder": 20,
-      "status": "planned"
+      "prereqNote": "Backend Development with Python and FastAPI.",
+      "sortOrder": 22,
+      "status": "planned",
+      "catalogueCode": "C7",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
     },
     {
-      "code": "auth1",
-      "title": "Authentication & Authorization",
-      "subjectKey": "backend",
+      "code": "sec1",
+      "title": "Application Security Fundamentals",
+      "subjectKey": "security",
       "stageNumber": 11,
       "difficulty": "Intermediate",
-      "blurb": "Accounts, sessions, tokens and permissions — the security boundary almost every customer system needs.",
+      "blurb": "The attacker's view and the defender's checklist: secrets, least privilege, HTTPS and the habits that prevent incidents.",
       "objectives": [
-        "Hash passwords properly and explain why",
-        "Protect routes with sessions or tokens",
-        "Apply role-based permissions without guesswork"
+        "Keep secrets out of code and Git",
+        "Apply least privilege to a real setup",
+        "Explain what HTTPS protects and what it does not"
       ],
-      "prereqNote": "Backend Engineering & REST APIs.",
-      "sortOrder": 21,
-      "status": "planned"
-    },
-    {
-      "code": "int1",
-      "title": "Integration Patterns & Webhooks",
-      "subjectKey": "backend",
-      "stageNumber": 11,
-      "difficulty": "Advanced",
-      "blurb": "How customer systems actually talk: polling vs webhooks, retries, idempotency and surviving the other system's bad days.",
-      "objectives": [
-        "Receive and verify a webhook safely",
-        "Design retries and idempotency into a connector",
-        "Diagnose where an integration broke and say so plainly"
-      ],
-      "prereqNote": "Backend Engineering & REST APIs; Software Quality.",
-      "sortOrder": 22,
-      "status": "planned"
+      "prereqNote": "Computer Networking and Internet Protocols; APIs, HTTP, Authentication and Integrations.",
+      "sortOrder": 23,
+      "status": "planned",
+      "catalogueCode": "C8",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "C"
     },
     {
       "code": "net1",
-      "title": "Networking Explained Simply",
+      "title": "Computer Networking and Internet Protocols",
       "subjectKey": "cloud",
       "stageNumber": 12,
       "difficulty": "Intermediate",
@@ -548,29 +651,17 @@
         "Use ping, curl and DNS tools to locate a failure",
         "Read raw HTTP traffic and spot the problem"
       ],
-      "prereqNote": "Computer Science Foundations.",
-      "sortOrder": 23,
-      "status": "planned"
-    },
-    {
-      "code": "sec1",
-      "title": "Security Fundamentals",
-      "subjectKey": "cloud",
-      "stageNumber": 12,
-      "difficulty": "Intermediate",
-      "blurb": "The attacker's view and the defender's checklist: secrets, least privilege, HTTPS and the habits that prevent incidents.",
-      "objectives": [
-        "Keep secrets out of code and Git",
-        "Apply least privilege to a real setup",
-        "Explain what HTTPS protects and what it does not"
-      ],
-      "prereqNote": "Networking Explained Simply.",
+      "prereqNote": "Computer Architecture and Operating Systems.",
       "sortOrder": 24,
-      "status": "planned"
+      "status": "planned",
+      "catalogueCode": "D1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
     },
     {
       "code": "cloud1",
-      "title": "Cloud Computing Step by Step",
+      "title": "Cloud Computing — AWS, Azure and GCP",
       "subjectKey": "cloud",
       "stageNumber": 13,
       "difficulty": "Intermediate",
@@ -580,29 +671,69 @@
         "Deploy an API with configuration outside the code",
         "Set billing alerts and estimate monthly cost"
       ],
-      "prereqNote": "Networking & Security; Software Quality.",
+      "prereqNote": "Computer Networking and Internet Protocols; Software Engineering, Testing and Debugging.",
       "sortOrder": 25,
-      "status": "planned"
+      "status": "planned",
+      "catalogueCode": "D2",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
+    },
+    {
+      "code": "docker1",
+      "title": "Docker and Containerisation",
+      "subjectKey": "cloud",
+      "stageNumber": 13,
+      "difficulty": "Intermediate",
+      "blurb": "Packaging applications with everything they need to run — identically, anywhere.",
+      "objectives": [],
+      "prereqNote": "Cloud Computing — AWS, Azure and GCP (in progress is enough).",
+      "sortOrder": 26,
+      "status": "planned",
+      "catalogueCode": "D3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
     },
     {
       "code": "ops1",
-      "title": "DevOps: Pipelines, Containers & Releases",
+      "title": "DevOps, CI/CD and Infrastructure as Code",
       "subjectKey": "cloud",
       "stageNumber": 13,
       "difficulty": "Intermediate",
       "blurb": "Ship repeatedly and safely: CI on every push, containers, environments and a rehearsed restore from backup.",
       "objectives": [
         "Build a pipeline that tests and deploys on every push",
-        "Containerise an application and explain the image",
+        "Describe infrastructure as version-controlled code",
         "Restore a system from backup and prove it works"
       ],
-      "prereqNote": "Cloud Computing Step by Step.",
-      "sortOrder": 26,
-      "status": "planned"
+      "prereqNote": "Cloud Computing — AWS, Azure and GCP; Docker and Containerisation.",
+      "sortOrder": 27,
+      "status": "planned",
+      "catalogueCode": "D4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
+    },
+    {
+      "code": "sysd1",
+      "title": "System Design and Distributed Systems",
+      "subjectKey": "cloud",
+      "stageNumber": 13,
+      "difficulty": "Advanced",
+      "blurb": "Designing systems that span many machines — scale, consistency, failure and the trade-offs between them.",
+      "objectives": [],
+      "prereqNote": "DevOps, CI/CD and Infrastructure as Code; Software Engineering, Testing and Debugging.",
+      "sortOrder": 28,
+      "status": "planned",
+      "catalogueCode": "D5",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
     },
     {
       "code": "obs1",
-      "title": "Observability & Incident Response",
+      "title": "Monitoring, Reliability and Production Operations",
       "subjectKey": "cloud",
       "stageNumber": 13,
       "difficulty": "Advanced",
@@ -612,45 +743,33 @@
         "Tell signal from noise in monitoring dashboards",
         "Run a written incident drill and write the honest postmortem"
       ],
-      "prereqNote": "DevOps: Pipelines, Containers & Releases.",
-      "sortOrder": 27,
-      "status": "planned"
-    },
-    {
-      "code": "de1",
-      "title": "Data Engineering: Cleaning & Pipelines",
-      "subjectKey": "data",
-      "stageNumber": 14,
-      "difficulty": "Intermediate",
-      "blurb": "The FDE's opening move in almost every engagement: move it, clean it, prove it can be rerun safely.",
-      "objectives": [
-        "Clean a genuinely messy file with pandas",
-        "Write a pipeline that reruns without duplicating data",
-        "Add checks that notice bad input early"
-      ],
-      "prereqNote": "Databases & SQL; Python II.",
-      "sortOrder": 28,
-      "status": "planned"
-    },
-    {
-      "code": "sqla1",
-      "title": "Analytical SQL & Data Modelling",
-      "subjectKey": "data",
-      "stageNumber": 14,
-      "difficulty": "Intermediate",
-      "blurb": "Window functions, aggregations and star schemas — SQL that answers business questions, not just stores rows.",
-      "objectives": [
-        "Answer analytical business questions in one query",
-        "Model a small star schema for reporting",
-        "Explain grain, keys and slowly changing basics"
-      ],
-      "prereqNote": "Databases & SQL; Data Engineering (in progress).",
+      "prereqNote": "DevOps, CI/CD and Infrastructure as Code.",
       "sortOrder": 29,
-      "status": "planned"
+      "status": "planned",
+      "catalogueCode": "D6",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "D"
+    },
+    {
+      "code": "da1",
+      "title": "Data Analysis with Python",
+      "subjectKey": "data",
+      "stageNumber": 14,
+      "difficulty": "Intermediate",
+      "blurb": "Loading, exploring, questioning and summarising real datasets with Python — the analysis half of data work.",
+      "objectives": [],
+      "prereqNote": "Python Programming; Probability and Statistics (in progress is enough).",
+      "sortOrder": 30,
+      "status": "planned",
+      "catalogueCode": "E1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "E"
     },
     {
       "code": "bi1",
-      "title": "Dashboards & Business Intelligence",
+      "title": "Data Visualisation and Business Intelligence",
       "subjectKey": "data",
       "stageNumber": 14,
       "difficulty": "Intermediate",
@@ -660,25 +779,54 @@
         "Pick charts that answer the question asked",
         "Write captions that state what the numbers mean — and don't"
       ],
-      "prereqNote": "Data Engineering; Data Literacy.",
-      "sortOrder": 30,
-      "status": "planned"
+      "prereqNote": "Data Analysis with Python; Data Engineering and ETL Pipelines.",
+      "sortOrder": 31,
+      "status": "planned",
+      "catalogueCode": "E2",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "E"
+    },
+    {
+      "code": "de1",
+      "title": "Data Engineering and ETL Pipelines",
+      "subjectKey": "data",
+      "stageNumber": 14,
+      "difficulty": "Intermediate",
+      "blurb": "The FDE's opening move in almost every engagement: move it, clean it, prove it can be rerun safely.",
+      "objectives": [
+        "Clean a genuinely messy file with pandas",
+        "Write a pipeline that reruns without duplicating data",
+        "Add checks that notice bad input early"
+      ],
+      "prereqNote": "SQL, PostgreSQL and Database Engineering; Python Programming.",
+      "sortOrder": 32,
+      "status": "planned",
+      "catalogueCode": "E3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "E"
     },
     {
       "code": "dq1",
-      "title": "Data Quality & Governance",
+      "title": "Data Warehousing, Data Quality and Governance",
       "subjectKey": "data",
       "stageNumber": 14,
       "difficulty": "Advanced",
-      "blurb": "Trust as an engineering property: freshness, lineage, ownership and the tests that catch silent breakage.",
+      "blurb": "Trust as an engineering property: warehouse modelling, freshness, lineage, ownership and the tests that catch silent breakage.",
       "objectives": [
+        "Model a small star schema for reporting",
         "Define quality checks for a real pipeline",
         "Track lineage from source to dashboard",
         "Write the data contract a team can actually keep"
       ],
-      "prereqNote": "Data Engineering; Analytical SQL.",
-      "sortOrder": 31,
-      "status": "planned"
+      "prereqNote": "Data Engineering and ETL Pipelines; Data Analysis with Python.",
+      "sortOrder": 33,
+      "status": "planned",
+      "catalogueCode": "E4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "E"
     },
     {
       "code": "ml1",
@@ -692,13 +840,33 @@
         "Train and evaluate a regression and a classification model",
         "Detect overfitting and argue for or against ML on a real problem"
       ],
-      "prereqNote": "Data Engineering; Business Statistics.",
-      "sortOrder": 32,
-      "status": "planned"
+      "prereqNote": "Data Engineering and ETL Pipelines; Probability and Statistics.",
+      "sortOrder": 34,
+      "status": "planned",
+      "catalogueCode": "F1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
+    },
+    {
+      "code": "mlp1",
+      "title": "Practical Machine Learning with Scikit-learn",
+      "subjectKey": "ai",
+      "stageNumber": 15,
+      "difficulty": "Intermediate",
+      "blurb": "The hands-on ML workflow with scikit-learn: prepare, train, evaluate, iterate — on realistic business datasets.",
+      "objectives": [],
+      "prereqNote": "Machine Learning Foundations.",
+      "sortOrder": 35,
+      "status": "planned",
+      "catalogueCode": "F2",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
       "code": "dl1",
-      "title": "Deep Learning & Neural Networks",
+      "title": "Deep Learning and Neural Networks",
       "subjectKey": "ai",
       "stageNumber": 15,
       "difficulty": "Advanced",
@@ -709,28 +877,52 @@
         "Judge when deep learning is overkill"
       ],
       "prereqNote": "Machine Learning Foundations.",
-      "sortOrder": 33,
-      "status": "planned"
+      "sortOrder": 36,
+      "status": "planned",
+      "catalogueCode": "F3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
-      "code": "ai1",
-      "title": "AI Engineering I: Grounded Assistants",
+      "code": "cvnlp1",
+      "title": "Computer Vision and Natural Language Processing",
       "subjectKey": "ai",
       "stageNumber": 16,
       "difficulty": "Advanced",
-      "blurb": "How retrieval-grounded assistants really work: sources, grounding, refusals and honest evaluation.",
+      "blurb": "How machines see images and read text — the applied deep-learning domains customers ask for by name.",
+      "objectives": [],
+      "prereqNote": "Deep Learning and Neural Networks.",
+      "sortOrder": 37,
+      "status": "planned",
+      "catalogueCode": "F4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
+    },
+    {
+      "code": "ai1",
+      "title": "Generative AI and Large Language Models",
+      "subjectKey": "ai",
+      "stageNumber": 16,
+      "difficulty": "Advanced",
+      "blurb": "What large language models are, why they hallucinate, and how grounded assistants are built on top of them — honestly evaluated.",
       "objectives": [
         "Explain retrieval, grounding and refusals in plain language",
         "Build a tiny FAQ assistant with a grounded answer rule",
         "Evaluate answers with a small test set"
       ],
       "prereqNote": "Stages 6–15 (or strong programming background).",
-      "sortOrder": 34,
-      "status": "live"
+      "sortOrder": 38,
+      "status": "in_progress",
+      "catalogueCode": "F5",
+      "availability": "in_progress",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
       "code": "gen1",
-      "title": "Working with LLMs: Prompts & Structured Outputs",
+      "title": "Prompt Engineering and Structured Outputs",
       "subjectKey": "ai",
       "stageNumber": 16,
       "difficulty": "Advanced",
@@ -740,13 +932,17 @@
         "Design prompts with the right context and output structure",
         "Call an LLM API from Python and handle its failures"
       ],
-      "prereqNote": "AI Engineering I; Deep Learning (in progress).",
-      "sortOrder": 35,
-      "status": "planned"
+      "prereqNote": "Generative AI and Large Language Models (in progress); Deep Learning and Neural Networks.",
+      "sortOrder": 39,
+      "status": "planned",
+      "catalogueCode": "F6",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
       "code": "rag1",
-      "title": "Retrieval-Augmented Generation & Search",
+      "title": "Embeddings, Vector Databases and Retrieval-Augmented Generation (RAG)",
       "subjectKey": "ai",
       "stageNumber": 16,
       "difficulty": "Advanced",
@@ -756,13 +952,17 @@
         "Choose chunking and retrieval settings from evidence",
         "Return answers with citations a customer can check"
       ],
-      "prereqNote": "Working with LLMs.",
-      "sortOrder": 36,
-      "status": "planned"
+      "prereqNote": "Prompt Engineering and Structured Outputs.",
+      "sortOrder": 40,
+      "status": "planned",
+      "catalogueCode": "F7",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
       "code": "ag1",
-      "title": "AI Agents & Tool Use",
+      "title": "AI Agents, Tools and Workflow Orchestration",
       "subjectKey": "ai",
       "stageNumber": 16,
       "difficulty": "Advanced",
@@ -772,45 +972,78 @@
         "Design an agent loop that fails safely",
         "Test agent behaviour before trusting it"
       ],
-      "prereqNote": "Retrieval-Augmented Generation & Search.",
-      "sortOrder": 37,
-      "status": "planned"
+      "prereqNote": "Embeddings, Vector Databases and RAG.",
+      "sortOrder": 41,
+      "status": "planned",
+      "catalogueCode": "F8",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
-      "code": "pev1",
-      "title": "Production AI: Evaluation, Safety & Cost",
+      "code": "eth1",
+      "title": "LLM Evaluation, AI Safety and Guardrails",
       "subjectKey": "ai",
       "stageNumber": 16,
       "difficulty": "Advanced",
-      "blurb": "Shipping AI responsibly: eval sets, guardrails, monitoring drift and the monthly cost estimate before the customer asks.",
+      "blurb": "The questions customers now ask in every meeting: measuring AI quality, privacy, fairness, guardrails and the honest limits of AI systems.",
+      "objectives": [
+        "Apply data-protection thinking to a real project",
+        "Spot fairness and privacy risks in a data or AI design",
+        "State an AI system's limits honestly to a customer"
+      ],
+      "prereqNote": "Python Programming onward — concepts apply from the first data course.",
+      "sortOrder": 42,
+      "status": "planned",
+      "catalogueCode": "F9",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
+    },
+    {
+      "code": "pev1",
+      "title": "Production AI Engineering and LLMOps",
+      "subjectKey": "ai",
+      "stageNumber": 16,
+      "difficulty": "Advanced",
+      "blurb": "Shipping AI responsibly: eval sets, monitoring drift, incident playbooks and the monthly cost estimate before the customer asks.",
       "objectives": [
         "Build an evaluation set that catches regressions",
         "Add guardrails and monitor drift in production",
         "Estimate and reduce cost and latency"
       ],
-      "prereqNote": "Retrieval-Augmented Generation & Search.",
-      "sortOrder": 38,
-      "status": "planned"
+      "prereqNote": "Embeddings, Vector Databases and RAG; Monitoring, Reliability and Production Operations.",
+      "sortOrder": 43,
+      "status": "planned",
+      "catalogueCode": "F10",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "F"
     },
     {
       "code": "fde1",
-      "title": "Customer Discovery & Communication",
+      "title": "Business Analysis and Customer Discovery",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Intermediate",
-      "blurb": "Hearing what the customer means rather than what they say: interviews, observation and findings they confirm.",
+      "blurb": "Hearing what the customer means rather than what they say — and reading the business around it: interviews, observation, findings they confirm, and the customer's P&L.",
       "objectives": [
         "Run a discovery interview without leading the answers",
         "Write findings the customer confirms are true",
-        "Separate the stated request from the underlying problem"
+        "Read a simple profit-and-loss statement",
+        "Connect a technical choice to its cost and revenue effect"
       ],
-      "prereqNote": "Python I onward — start practising early with real or role-played customers.",
-      "sortOrder": 39,
-      "status": "planned"
+      "prereqNote": "Python Programming onward — start practising early with real or role-played customers.",
+      "sortOrder": 44,
+      "status": "planned",
+      "catalogueCode": "G1",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
       "code": "fde2",
-      "title": "Scoping, Estimation & Proposals",
+      "title": "Requirements Engineering and Problem Definition",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Intermediate",
@@ -820,29 +1053,54 @@
         "Give an estimate with its assumptions stated",
         "Define success metrics before building, not after"
       ],
-      "prereqNote": "Customer Discovery; one build course (APIs or Data Engineering).",
-      "sortOrder": 40,
-      "status": "planned"
+      "prereqNote": "Business Analysis and Customer Discovery; one build course (APIs or Data Engineering).",
+      "sortOrder": 45,
+      "status": "planned",
+      "catalogueCode": "G2",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
       "code": "fde3",
-      "title": "Demos, Difficult News & Trust",
+      "title": "Technical Communication and Client Collaboration",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Intermediate",
-      "blurb": "Demos that land, setbacks delivered early, and the trust that survives both — practised in role-play.",
+      "blurb": "Demos that land, setbacks delivered early, and the writing that outlives the project: READMEs, runbooks and handover documents.",
       "objectives": [
         "Run a demo that shows the customer their problem solved",
         "Deliver bad news early without losing trust",
-        "Handle scope change and pushback professionally"
+        "Write a README a stranger can follow",
+        "Keep a runbook that survives an incident"
       ],
-      "prereqNote": "Scoping, Estimation & Proposals.",
-      "sortOrder": 41,
-      "status": "planned"
+      "prereqNote": "Requirements Engineering and Problem Definition.",
+      "sortOrder": 46,
+      "status": "planned",
+      "catalogueCode": "G3",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
+    },
+    {
+      "code": "ent1",
+      "title": "Enterprise Systems and Legacy Integrations",
+      "subjectKey": "fde",
+      "stageNumber": 17,
+      "difficulty": "Advanced",
+      "blurb": "Working with the systems real customers already have: ERP, legacy APIs and careful, reversible integration.",
+      "objectives": [],
+      "prereqNote": "APIs, HTTP, Authentication and Integrations; Requirements Engineering and Problem Definition.",
+      "sortOrder": 47,
+      "status": "planned",
+      "catalogueCode": "G4",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
       "code": "sa1",
-      "title": "Solution Architecture for FDEs",
+      "title": "Solution Architecture and Technical Decision-Making",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Advanced",
@@ -852,77 +1110,49 @@
         "Choose boring, maintainable technology under constraints",
         "Document architecture so a successor can extend it"
       ],
-      "prereqNote": "Cloud & DevOps; Data Engineering; Production AI.",
-      "sortOrder": 42,
-      "status": "planned"
+      "prereqNote": "Cloud, DevOps and System Design; Data Engineering; Production AI Engineering and LLMOps.",
+      "sortOrder": 48,
+      "status": "planned",
+      "catalogueCode": "G5",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
-      "code": "eth1",
-      "title": "Ethics, Privacy & Responsible AI",
+      "code": "deploy1",
+      "title": "Production Deployment, Customer Adoption and Handover",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Intermediate",
-      "blurb": "The questions customers now ask in every meeting: fairness, privacy, data protection and honest limits of AI systems.",
-      "objectives": [
-        "Apply data-protection thinking to a real project",
-        "Spot fairness and privacy risks in a data or AI design",
-        "State an AI system's limits honestly to a customer"
-      ],
-      "prereqNote": "Python II onward — concepts apply from the first data course.",
-      "sortOrder": 43,
-      "status": "planned"
+      "blurb": "Taking a working system live at the customer, winning adoption, and handing it over cleanly.",
+      "objectives": [],
+      "prereqNote": "Cloud Computing; Technical Communication and Client Collaboration.",
+      "sortOrder": 49,
+      "status": "planned",
+      "catalogueCode": "G6",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
-      "code": "bus1",
-      "title": "Business & Finance Fluency",
+      "code": "pm1",
+      "title": "Project Management and Delivery",
       "subjectKey": "fde",
       "stageNumber": 17,
       "difficulty": "Beginner",
-      "blurb": "Margin, unit economics and the customer's P&L — the language that makes technical decisions make business sense.",
-      "objectives": [
-        "Read a simple profit-and-loss statement",
-        "Connect a technical choice to its cost and revenue effect",
-        "Speak the customer's financial language in proposals"
-      ],
-      "prereqNote": "Foundation Mathematics.",
-      "sortOrder": 44,
-      "status": "planned"
-    },
-    {
-      "code": "tw1",
-      "title": "Technical Writing & Documentation",
-      "subjectKey": "fde",
-      "stageNumber": 17,
-      "difficulty": "Beginner",
-      "blurb": "The deliverable that outlives the project: READMEs, runbooks and handover documents a stranger can follow.",
-      "objectives": [
-        "Write a README a stranger can follow",
-        "Keep a runbook that survives an incident",
-        "Document decisions and their reasons, not just steps"
-      ],
-      "prereqNote": "Developer Tools; any build course.",
-      "sortOrder": 45,
-      "status": "planned"
-    },
-    {
-      "code": "cap1",
-      "title": "Capstone: End-to-End FDE Deployment",
-      "subjectKey": "fde",
-      "stageNumber": 18,
-      "difficulty": "Advanced",
-      "blurb": "The full engagement, start to finish: understand the problem, design, build, integrate, test, deploy, monitor, explain, hand over.",
-      "objectives": [
-        "Deliver a working system that solves a stated business need",
-        "Integrate APIs, a database and AI where they genuinely help",
-        "Test, deploy, monitor and hand over the system professionally"
-      ],
-      "prereqNote": "Solution Architecture; Production AI; Demos & Trust — the whole programme converges here.",
-      "sortOrder": 46,
-      "status": "planned"
+      "blurb": "Planning, tracking and delivering work customers can rely on — scope, risk and honest status reporting.",
+      "objectives": [],
+      "prereqNote": "Requirements Engineering and Problem Definition.",
+      "sortOrder": 50,
+      "status": "planned",
+      "catalogueCode": "G7",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     },
     {
       "code": "career1",
-      "title": "Career Launch: Portfolio & Interviews",
+      "title": "FDE Career Preparation and Technical Interviews",
       "subjectKey": "fde",
       "stageNumber": 18,
       "difficulty": "Beginner",
@@ -932,9 +1162,13 @@
         "Present a portfolio in five minutes",
         "Complete mock technical and behavioural interviews"
       ],
-      "prereqNote": "Capstone (in progress).",
-      "sortOrder": 47,
-      "status": "planned"
+      "prereqNote": "The FDE practice courses (in progress) — the capstone project runs alongside.",
+      "sortOrder": 51,
+      "status": "planned",
+      "catalogueCode": "G8",
+      "availability": "planned",
+      "optional": false,
+      "schoolKey": "G"
     }
   ],
   "coursePrereqs": [
@@ -947,20 +1181,8 @@
       "start"
     ],
     [
-      "dlit1",
-      "fm"
-    ],
-    [
-      "spr1",
-      "fm"
-    ],
-    [
       "algebra",
       "fm"
-    ],
-    [
-      "ct1",
-      "algebra"
     ],
     [
       "logic",
@@ -979,15 +1201,27 @@
       "ps"
     ],
     [
-      "prog1",
+      "lin1",
+      "algebra"
+    ],
+    [
+      "lin1",
+      "stat1"
+    ],
+    [
+      "calc1",
+      "algebra"
+    ],
+    [
+      "ct1",
       "ps"
     ],
     [
       "py1",
-      "prog1"
+      "ct1"
     ],
     [
-      "py2",
+      "oop1",
       "py1"
     ],
     [
@@ -996,15 +1230,15 @@
     ],
     [
       "cs1",
-      "py2"
+      "py1"
     ],
     [
       "algo1",
       "cs1"
     ],
     [
-      "db1",
-      "py2"
+      "prog1",
+      "ps"
     ],
     [
       "web1",
@@ -1013,6 +1247,18 @@
     [
       "web1",
       "tools1"
+    ],
+    [
+      "react1",
+      "web1"
+    ],
+    [
+      "react1",
+      "prog1"
+    ],
+    [
+      "db1",
+      "py1"
     ],
     [
       "api1",
@@ -1031,16 +1277,8 @@
       "api1"
     ],
     [
-      "int1",
-      "api1"
-    ],
-    [
-      "int1",
+      "auth1",
       "swe1"
-    ],
-    [
-      "net1",
-      "cs1"
     ],
     [
       "sec1",
@@ -1051,6 +1289,10 @@
       "auth1"
     ],
     [
+      "net1",
+      "cs1"
+    ],
+    [
       "cloud1",
       "net1"
     ],
@@ -1059,36 +1301,52 @@
       "swe1"
     ],
     [
+      "docker1",
+      "cloud1"
+    ],
+    [
       "ops1",
       "cloud1"
+    ],
+    [
+      "ops1",
+      "docker1"
+    ],
+    [
+      "sysd1",
+      "ops1"
+    ],
+    [
+      "sysd1",
+      "swe1"
     ],
     [
       "obs1",
       "ops1"
     ],
     [
+      "da1",
+      "py1"
+    ],
+    [
+      "da1",
+      "stat1"
+    ],
+    [
       "de1",
       "db1"
     ],
     [
       "de1",
-      "py2"
+      "py1"
     ],
     [
-      "sqla1",
-      "db1"
-    ],
-    [
-      "sqla1",
-      "de1"
+      "bi1",
+      "da1"
     ],
     [
       "bi1",
       "de1"
-    ],
-    [
-      "bi1",
-      "dlit1"
     ],
     [
       "dq1",
@@ -1096,7 +1354,7 @@
     ],
     [
       "dq1",
-      "sqla1"
+      "da1"
     ],
     [
       "ml1",
@@ -1107,8 +1365,16 @@
       "stat1"
     ],
     [
+      "mlp1",
+      "ml1"
+    ],
+    [
       "dl1",
       "ml1"
+    ],
+    [
+      "cvnlp1",
+      "dl1"
     ],
     [
       "ai1",
@@ -1131,6 +1397,10 @@
       "rag1"
     ],
     [
+      "eth1",
+      "py1"
+    ],
+    [
       "pev1",
       "rag1"
     ],
@@ -1151,6 +1421,14 @@
       "fde2"
     ],
     [
+      "ent1",
+      "auth1"
+    ],
+    [
+      "ent1",
+      "fde2"
+    ],
+    [
       "sa1",
       "cloud1"
     ],
@@ -1163,43 +1441,35 @@
       "pev1"
     ],
     [
-      "eth1",
-      "py2"
+      "deploy1",
+      "cloud1"
     ],
     [
-      "bus1",
-      "fm"
-    ],
-    [
-      "tw1",
-      "tools1"
-    ],
-    [
-      "cap1",
-      "sa1"
-    ],
-    [
-      "cap1",
-      "pev1"
-    ],
-    [
-      "cap1",
+      "deploy1",
       "fde3"
     ],
     [
+      "pm1",
+      "fde2"
+    ],
+    [
       "career1",
-      "cap1"
+      "sa1"
+    ],
+    [
+      "career1",
+      "fde3"
     ]
   ],
   "moduleChapters": {
     "start": [
       {
-        "title": "Getting ready",
         "position": 1,
+        "title": "Getting ready",
         "chapters": [
           {
-            "title": "Orientation",
             "position": 1,
+            "title": "Orientation",
             "lessonCodes": [
               "st-1",
               "st-2",
@@ -1212,32 +1482,226 @@
     "lit1": [
       {
         "position": 1,
-        "title": "The machine in front of you",
+        "title": "Getting to Know Computers",
         "chapters": [
           {
             "position": 1,
-            "title": "1. Files, folders and drives",
+            "title": "What Is a Computer?",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "2. Memory, storage and settings",
+            "title": "Why Do We Use Computers?",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "How Does a Computer Work?",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "Input, Processing, Output and Storage",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Different Types of Computers",
             "lessonCodes": []
           }
         ]
       },
       {
         "position": 2,
-        "title": "Working confidently",
+        "title": "Understanding Computer Hardware",
         "chapters": [
           {
             "position": 1,
-            "title": "3. Spreadsheets and documents",
+            "title": "What Is Computer Hardware?",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "4. Staying safe and recoverable",
+            "title": "The CPU: The Brain of the Computer",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "Understanding RAM and Memory",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "Hard Drives, SSDs and Storage",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Input Devices and Output Devices",
+            "lessonCodes": []
+          },
+          {
+            "position": 6,
+            "title": "Ports, Cables and Other Computer Parts",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "title": "Understanding Software",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "What Is Software?",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "System Software and Application Software",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "What Is an Operating System?",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "How Windows and Linux Work",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Installing, Updating and Removing Applications",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "title": "Working with Files and Folders",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "What Is a File?",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "What Is a Folder?",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "Creating and Organising Folders",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "File Names, Extensions and File Types",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Copying, Moving, Renaming and Deleting Files",
+            "lessonCodes": []
+          },
+          {
+            "position": 6,
+            "title": "Understanding File Paths",
+            "lessonCodes": []
+          },
+          {
+            "position": 7,
+            "title": "Backups and File Recovery",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 5,
+        "title": "Understanding the Internet",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "What Is the Internet?",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "What Is the World Wide Web?",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "Websites and Web Browsers",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "Understanding Web Addresses (URLs)",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Searching for Information Online",
+            "lessonCodes": []
+          },
+          {
+            "position": 6,
+            "title": "Uploading and Downloading Files",
+            "lessonCodes": []
+          },
+          {
+            "position": 7,
+            "title": "Email and Online Communication",
+            "lessonCodes": []
+          },
+          {
+            "position": 8,
+            "title": "Cloud Storage and Online Collaboration",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 6,
+        "title": "Digital Safety and Productivity",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "Creating Strong Passwords",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "Understanding Two-Factor Authentication",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "Online Scams, Phishing and Malware",
+            "lessonCodes": []
+          },
+          {
+            "position": 4,
+            "title": "Protecting Personal Information",
+            "lessonCodes": []
+          },
+          {
+            "position": 5,
+            "title": "Safe Software Installation and Updates",
+            "lessonCodes": []
+          },
+          {
+            "position": 6,
+            "title": "Digital Documents and Productivity Tools",
+            "lessonCodes": []
+          },
+          {
+            "position": 7,
+            "title": "Introduction to the Command Line",
             "lessonCodes": []
           }
         ]
@@ -1245,12 +1709,12 @@
     ],
     "fm": [
       {
-        "title": "Numbers and operations",
         "position": 1,
+        "title": "Numbers and operations",
         "chapters": [
           {
-            "title": "1. Numbers and operations",
             "position": 1,
+            "title": "1. Numbers and operations",
             "lessonCodes": [
               "fm-1",
               "fm-2",
@@ -1260,12 +1724,12 @@
         ]
       },
       {
-        "title": "Ratios, percentages and money",
         "position": 2,
+        "title": "Ratios, percentages and money",
         "chapters": [
           {
-            "title": "2. Ratios and proportions",
             "position": 1,
+            "title": "2. Ratios and proportions",
             "lessonCodes": [
               "fm-4",
               "fm-5",
@@ -1275,82 +1739,14 @@
         ]
       }
     ],
-    "dlit1": [
-      {
-        "position": 1,
-        "title": "Reading numbers",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "3. Averages and spread",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "4. Trends and comparisons",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Reading pictures",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "5. Charts that answer questions",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "6. Lying with statistics (defence)",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "spr1": [
-      {
-        "position": 1,
-        "title": "Structured sheets",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "7. Tables and references",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "8. Formulas that scale",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Trustworthy sheets",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "9. Checks and errors",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "10. Sharing",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
     "algebra": [
       {
-        "title": "Expressions and patterns",
         "position": 1,
+        "title": "Expressions and patterns",
         "chapters": [
           {
-            "title": "3. Expressions",
             "position": 1,
+            "title": "3. Expressions",
             "lessonCodes": [
               "al-1",
               "al-2"
@@ -1359,12 +1755,12 @@
         ]
       },
       {
-        "title": "Equations and graphs",
         "position": 2,
+        "title": "Equations and graphs",
         "chapters": [
           {
-            "title": "4. Equations",
             "position": 1,
+            "title": "4. Equations",
             "lessonCodes": [
               "al-3",
               "al-4"
@@ -1373,48 +1769,14 @@
         ]
       }
     ],
-    "ct1": [
-      {
-        "position": 1,
-        "title": "Decomposition and patterns",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "11. Breaking problems down",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "12. Rules as conditions",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Algorithms on paper",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "13. Steps and traces",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "14. Debugging before code",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
     "logic": [
       {
-        "title": "Statements and truth",
         "position": 1,
+        "title": "Statements and truth",
         "chapters": [
           {
-            "title": "5. Statements",
             "position": 1,
+            "title": "5. Statements",
             "lessonCodes": [
               "lo-1",
               "lo-2"
@@ -1423,12 +1785,12 @@
         ]
       },
       {
-        "title": "Proof techniques",
         "position": 2,
+        "title": "Proof techniques",
         "chapters": [
           {
-            "title": "6. Reasoning",
             "position": 1,
+            "title": "6. Reasoning",
             "lessonCodes": [
               "lo-3",
               "lo-4"
@@ -1437,44 +1799,14 @@
         ]
       }
     ],
-    "graphs": [
-      {
-        "title": "Graphs and paths",
-        "position": 1,
-        "chapters": [
-          {
-            "title": "7. Graphs",
-            "position": 1,
-            "lessonCodes": [
-              "gr-1",
-              "gr-2"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Flows and networks",
-        "position": 2,
-        "chapters": [
-          {
-            "title": "8. Connectivity",
-            "position": 1,
-            "lessonCodes": [
-              "gr-3",
-              "gr-4"
-            ]
-          }
-        ]
-      }
-    ],
     "ps": [
       {
-        "title": "Problem-solving method",
         "position": 1,
+        "title": "Problem-solving method",
         "chapters": [
           {
-            "title": "9. The method",
             "position": 1,
+            "title": "9. The method",
             "lessonCodes": [
               "ps-1",
               "ps-2"
@@ -1483,15 +1815,45 @@
         ]
       },
       {
-        "title": "Modelling and estimation",
         "position": 2,
+        "title": "Modelling and estimation",
         "chapters": [
           {
-            "title": "10. Estimation",
             "position": 1,
+            "title": "10. Estimation",
             "lessonCodes": [
               "ps-3",
               "ps-4"
+            ]
+          }
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "position": 1,
+        "title": "Graphs and paths",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "7. Graphs",
+            "lessonCodes": [
+              "gr-1",
+              "gr-2"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Flows and networks",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "8. Connectivity",
+            "lessonCodes": [
+              "gr-3",
+              "gr-4"
             ]
           }
         ]
@@ -1531,33 +1893,36 @@
         ]
       }
     ],
-    "prog1": [
+    "ct1": [
       {
-        "title": "First programs",
         "position": 1,
+        "title": "Decomposition and patterns",
         "chapters": [
           {
-            "title": "11. First programs",
             "position": 1,
-            "lessonCodes": [
-              "pg-1",
-              "pg-2",
-              "pg-3"
-            ]
+            "title": "11. Breaking problems down",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "12. Rules as conditions",
+            "lessonCodes": []
           }
         ]
       },
       {
-        "title": "Loops and functions",
         "position": 2,
+        "title": "Algorithms on paper",
         "chapters": [
           {
-            "title": "12. Functions",
             "position": 1,
-            "lessonCodes": [
-              "pg-4",
-              "pg-5"
-            ]
+            "title": "13. Steps and traces",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "14. Debugging before code",
+            "lessonCodes": []
           }
         ]
       }
@@ -1594,11 +1959,9 @@
             "lessonCodes": []
           }
         ]
-      }
-    ],
-    "py2": [
+      },
       {
-        "position": 1,
+        "position": 3,
         "title": "Files and data",
         "chapters": [
           {
@@ -1614,7 +1977,7 @@
         ]
       },
       {
-        "position": 2,
+        "position": 4,
         "title": "Automation",
         "chapters": [
           {
@@ -1625,6 +1988,40 @@
           {
             "position": 2,
             "title": "28. Automation patterns",
+            "lessonCodes": []
+          }
+        ]
+      }
+    ],
+    "algo1": [
+      {
+        "position": 1,
+        "title": "Searching and sorting",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "37. Search",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "38. Sort",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Structures and cost",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "39. Structures",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "40. Cost",
             "lessonCodes": []
           }
         ]
@@ -1698,35 +2095,156 @@
         ]
       }
     ],
-    "algo1": [
+    "web1": [
       {
         "position": 1,
-        "title": "Searching and sorting",
+        "title": "How the web works",
         "chapters": [
           {
             "position": 1,
-            "title": "37. Search",
+            "title": "45. Documents",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "38. Sort",
+            "title": "46. Style",
             "lessonCodes": []
           }
         ]
       },
       {
         "position": 2,
-        "title": "Structures and cost",
+        "title": "Interactive pages",
         "chapters": [
           {
             "position": 1,
-            "title": "39. Structures",
+            "title": "47. JavaScript in the page",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "40. Cost",
+            "title": "48. Shipping",
+            "lessonCodes": []
+          }
+        ]
+      }
+    ],
+    "prog1": [
+      {
+        "position": 1,
+        "title": "First programs",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "11. First programs",
+            "lessonCodes": [
+              "pg-1",
+              "pg-2",
+              "pg-3"
+            ]
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Loops and functions",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "12. Functions",
+            "lessonCodes": [
+              "pg-4",
+              "pg-5"
+            ]
+          }
+        ]
+      }
+    ],
+    "api1": [
+      {
+        "position": 1,
+        "title": "Servers and routes",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "49. HTTP from the server side",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "50. Correct input handling",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Real services",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "51. Persistence",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "52. Deployment",
+            "lessonCodes": []
+          }
+        ]
+      }
+    ],
+    "auth1": [
+      {
+        "position": 1,
+        "title": "Accounts",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "57. Passwords",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "58. Sessions",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Permissions",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "59. Authorization",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "title": "Talking systems",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "60. Push vs pull",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "61. Surviving bad days",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 4,
+        "title": "When it breaks",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "62. Diagnosis",
             "lessonCodes": []
           }
         ]
@@ -1766,74 +2284,6 @@
         ]
       }
     ],
-    "web1": [
-      {
-        "position": 1,
-        "title": "How the web works",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "45. Documents",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "46. Style",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Interactive pages",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "47. JavaScript in the page",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "48. Shipping",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "api1": [
-      {
-        "position": 1,
-        "title": "Servers and routes",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "49. HTTP from the server side",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "50. Correct input handling",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Real services",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "51. Persistence",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "52. Deployment",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
     "swe1": [
       {
         "position": 1,
@@ -1868,59 +2318,35 @@
         ]
       }
     ],
-    "auth1": [
+    "sec1": [
       {
         "position": 1,
-        "title": "Accounts",
+        "title": "Thinking like a defender",
         "chapters": [
           {
             "position": 1,
-            "title": "57. Passwords",
+            "title": "67. Threats",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "58. Sessions",
+            "title": "68. Secrets",
             "lessonCodes": []
           }
         ]
       },
       {
         "position": 2,
-        "title": "Permissions",
+        "title": "Hardening",
         "chapters": [
           {
             "position": 1,
-            "title": "59. Authorization",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "int1": [
-      {
-        "position": 1,
-        "title": "Talking systems",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "60. Push vs pull",
+            "title": "69. Dependencies",
             "lessonCodes": []
           },
           {
             "position": 2,
-            "title": "61. Surviving bad days",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "When it breaks",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "62. Diagnosis",
+            "title": "70. Response",
             "lessonCodes": []
           }
         ]
@@ -1955,40 +2381,6 @@
           {
             "position": 2,
             "title": "66. Incidents",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "sec1": [
-      {
-        "position": 1,
-        "title": "Thinking like a defender",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "67. Threats",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "68. Secrets",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Hardening",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "69. Dependencies",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "70. Response",
             "lessonCodes": []
           }
         ]
@@ -2091,74 +2483,6 @@
         ]
       }
     ],
-    "de1": [
-      {
-        "position": 1,
-        "title": "Mess is normal",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "82. Formats",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "83. Cleaning with pandas",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Pipelines",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "84. ETL thinking",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "85. Quality checks",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "sqla1": [
-      {
-        "position": 1,
-        "title": "Analytical SQL",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "86. Aggregation power",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "87. Modelling for analysis",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Trustworthy reporting",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "88. Change over time",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "89. Practice",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
     "bi1": [
       {
         "position": 1,
@@ -2193,9 +2517,75 @@
         ]
       }
     ],
+    "de1": [
+      {
+        "position": 1,
+        "title": "Mess is normal",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "82. Formats",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "83. Cleaning with pandas",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Pipelines",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "84. ETL thinking",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "85. Quality checks",
+            "lessonCodes": []
+          }
+        ]
+      }
+    ],
     "dq1": [
       {
         "position": 1,
+        "title": "Analytical SQL",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "86. Aggregation power",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "87. Modelling for analysis",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Trustworthy reporting",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "88. Change over time",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "89. Practice",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 3,
         "title": "Trust as engineering",
         "chapters": [
           {
@@ -2211,7 +2601,7 @@
         ]
       },
       {
-        "position": 2,
+        "position": 4,
         "title": "Agreements",
         "chapters": [
           {
@@ -2292,12 +2682,12 @@
     ],
     "ai1": [
       {
-        "title": "Grounded assistants",
         "position": 1,
+        "title": "Grounded assistants",
         "chapters": [
           {
-            "title": "15. Grounding",
             "position": 1,
+            "title": "15. Grounding",
             "lessonCodes": [
               "ai-1",
               "ai-2"
@@ -2306,12 +2696,12 @@
         ]
       },
       {
-        "title": "Evaluation",
         "position": 2,
+        "title": "Evaluation",
         "chapters": [
           {
-            "title": "16. Evaluation",
             "position": 1,
+            "title": "16. Evaluation",
             "lessonCodes": [
               "ai-3",
               "ai-4"
@@ -2422,6 +2812,35 @@
         ]
       }
     ],
+    "eth1": [
+      {
+        "position": 1,
+        "title": "Data protection",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "134. Personal data",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "135. Fairness",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Responsibility",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "136. Honest AI",
+            "lessonCodes": []
+          }
+        ]
+      }
+    ],
     "pev1": [
       {
         "position": 1,
@@ -2488,6 +2907,22 @@
             "lessonCodes": []
           }
         ]
+      },
+      {
+        "position": 3,
+        "title": "The customer's money",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "137. Statements",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "138. Value",
+            "lessonCodes": []
+          }
+        ]
       }
     ],
     "fde2": [
@@ -2546,6 +2981,22 @@
             "lessonCodes": []
           }
         ]
+      },
+      {
+        "position": 3,
+        "title": "Documents",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "139. README",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "140. Decisions",
+            "lessonCodes": []
+          }
+        ]
       }
     ],
     "sa1": [
@@ -2572,121 +3023,6 @@
           {
             "position": 1,
             "title": "133. The architecture doc",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "eth1": [
-      {
-        "position": 1,
-        "title": "Data protection",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "134. Personal data",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "135. Fairness",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "Responsibility",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "136. Honest AI",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "bus1": [
-      {
-        "position": 1,
-        "title": "The customer's money",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "137. Statements",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "138. Value",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "tw1": [
-      {
-        "position": 1,
-        "title": "Documents",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "139. README",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "140. Decisions",
-            "lessonCodes": []
-          }
-        ]
-      }
-    ],
-    "cap1": [
-      {
-        "position": 1,
-        "title": "The engagement",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "141. Understand",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "142. Design",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 2,
-        "title": "The build",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "143. Build",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "144. Prove",
-            "lessonCodes": []
-          }
-        ]
-      },
-      {
-        "position": 3,
-        "title": "The handover",
-        "chapters": [
-          {
-            "position": 1,
-            "title": "145. Operate",
-            "lessonCodes": []
-          },
-          {
-            "position": 2,
-            "title": "146. Close",
             "lessonCodes": []
           }
         ]
@@ -10286,6 +10622,50 @@
       "minutes": 15,
       "solution": "Area 12×8 = 96 cm². Doubling area needs BOTH sides ×√2 (not +4!). Perimeter doubles only if both sides double.",
       "linkedLessonCode": "fm-1"
+    }
+  ],
+  "schools": [
+    {
+      "key": "A",
+      "name": "Mathematics and Digital Foundations",
+      "purpose": "Build basic computer knowledge, mathematical understanding and logical reasoning before advanced technical study.",
+      "position": 0
+    },
+    {
+      "key": "B",
+      "name": "Programming and Computer Science",
+      "purpose": "Teach learners how to think computationally, write programs and understand the foundations of computer science.",
+      "position": 1
+    },
+    {
+      "key": "C",
+      "name": "Full-Stack Software Engineering",
+      "purpose": "Teach learners to design and build complete software applications.",
+      "position": 2
+    },
+    {
+      "key": "D",
+      "name": "Networks, Cloud and Production Engineering",
+      "purpose": "Teach learners how applications communicate, run in cloud environments and operate reliably in production.",
+      "position": 3
+    },
+    {
+      "key": "E",
+      "name": "Data Engineering and Analytics",
+      "purpose": "Teach learners how to collect, prepare, analyse, transform and manage data.",
+      "position": 4
+    },
+    {
+      "key": "F",
+      "name": "Artificial Intelligence and AI Engineering",
+      "purpose": "Teach learners to understand, build, integrate, evaluate and deploy AI systems.",
+      "position": 5
+    },
+    {
+      "key": "G",
+      "name": "Forward Deployed Engineering and Professional Practice",
+      "purpose": "Teach learners how to understand customer problems, design suitable technical solutions, deliver working systems and support them in real environments.",
+      "position": 6
     }
   ]
 }

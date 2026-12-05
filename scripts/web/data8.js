@@ -113,15 +113,31 @@ syllabus({
       { title: "120. Economics", lessons: [L("Cost per query, modelled honestly", 25), L("Latency budgets and perceived speed", 25), L("The monthly cost estimate before they ask", 25)] } ] },
   ],
 });
+syllabus({
+  id: "mlp1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who understand ML foundations and want the hands-on scikit-learn workflow.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["ml1"],
+  modules: [],
+});
+syllabus({
+  id: "cvnlp1", status: "planned", pending: true, hours: 0,
+  audience: "Learners taking deep learning into its two flagship application domains.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["dl1"],
+  modules: [],
+});
 
 /* ================= SCHOOL G — Forward Deployed Engineering and Professional Practice ================= */
 
 syllabus({
-  id: "fde1", status: "planned", hours: 20, audience: "Every learner — start practising with real or role-played customers early (from Python I onward).",
-  outcomes: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Separate the stated request from the underlying problem"],
-  tools: ["A notebook (paper works)", "A recording you are permitted to make", "A partner for role-play"],
-  assessment: "A recorded (consented) or role-played discovery interview with findings the 'customer' confirms.",
-  projects: [], prereqCodes: [],
+  id: "fde1", status: "planned", hours: 32, audience: "Every learner — start practising with real or role-played customers early, and read the business around them.",
+  outcomes: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Separate the stated request from the underlying problem", "Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect"],
+  tools: ["A notebook (paper works)", "A recording you are permitted to make", "A partner for role-play", "A sample P&L"],
+  assessment: "A recorded (consented) or role-played discovery interview with findings the 'customer' confirms; a one-page business case for a technical decision.",
+  projects: [], prereqCodes: ["fm"],
   modules: [
     { title: "Listening", chapters: [
       { title: "121. The interview", lessons: [L("Open questions and comfortable silence", 25), L("The five whys, without interrogating", 25), L("Watching the work, not just asking about it", 25)] },
@@ -129,6 +145,9 @@ syllabus({
     { title: "Framing", chapters: [
       { title: "123. The real problem", lessons: [L("Stated request vs underlying problem", 25), L("Constraints: money, time, skills, politics", 25)] },
       { title: "124. Practice", lessons: [L("The role-played discovery call", 35)] } ] },
+    { title: "The customer's money", chapters: [
+      { title: "137. Statements", lessons: [L("Revenue, cost, margin — the five-line P&L", 25), L("Unit economics: cost per thing", 25)] },
+      { title: "138. Value", lessons: [L("How technical choices show up in the P&L", 25), L("The business case, one page", 25)] } ] },
   ],
 });
 
@@ -148,17 +167,20 @@ syllabus({
 });
 
 syllabus({
-  id: "fde3", status: "planned", hours: 15, audience: "Learners who will stand in front of a customer demo, and who will one day deliver bad news.",
-  outcomes: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Handle scope change and pushback professionally"],
-  tools: ["Your working software", "A demo script template", "A partner for the difficult-conversation drill"],
-  assessment: "A demo delivered to a role-playing customer plus a written setback update.",
-  projects: [], prereqCodes: ["fde2"],
+  id: "fde3", status: "planned", hours: 30, audience: "Learners who will stand in front of a customer demo, deliver bad news one day, and leave documents that outlive the project.",
+  outcomes: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Handle scope change and pushback professionally", "Write a README a stranger can follow", "Keep a runbook that survives an incident"],
+  tools: ["Your working software", "A demo script template", "A partner for the difficult-conversation drill", "Markdown"],
+  assessment: "A demo delivered to a role-playing customer, a written setback update, and a documentation pack: README, runbook and one ADR.",
+  projects: [], prereqCodes: ["fde2", "tools1"],
   modules: [
     { title: "Showing", chapters: [
       { title: "128. Demos", lessons: [L("The demo script: their problem, your screen", 25), L("Live demos: rehearsed, but honest", 25)] },
       { title: "129. Difficult moments", lessons: [L("Bad news early: the trust arithmetic", 25), L("Scope pushback without confrontation", 25)] } ] },
     { title: "Practice", chapters: [
       { title: "130. Role-plays", lessons: [L("The demo, delivered (recorded)", 35), L("The setback update, written and delivered", 30)] } ] },
+    { title: "Documents", chapters: [
+      { title: "139. README", lessons: [L("The README a stranger can follow", 25), L("Runbooks: instructions for 3am", 25)] },
+      { title: "140. Decisions", lessons: [L("ADRs: decisions and their reasons", 25), L("The handover document checklist", 25)] } ] },
   ],
 });
 
@@ -176,6 +198,30 @@ syllabus({
       { title: "133. The architecture doc", lessons: [L("The one-page architecture diagram", 30), L("Decisions and their reasons (ADRs)", 25), L("The handover-ready repository", 25)] } ] },
   ],
 });
+syllabus({
+  id: "ent1", status: "planned", pending: true, hours: 0,
+  audience: "Learners facing the systems real customers already run.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["auth1", "fde2"],
+  modules: [],
+});
+syllabus({
+  id: "deploy1", status: "planned", pending: true, hours: 0,
+  audience: "Learners taking a working system to a live customer environment.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["cloud1", "fde3"],
+  modules: [],
+});
+syllabus({
+  id: "pm1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who will own delivery, not just code.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["fde2"],
+  modules: [],
+});
 
 syllabus({
   id: "eth1", status: "planned", hours: 15, audience: "Everyone building with customer data or AI — the questions arrive in every meeting now.",
@@ -192,57 +238,15 @@ syllabus({
   ],
 });
 
-syllabus({
-  id: "bus1", status: "planned", hours: 12, audience: "Elective: learners who want their technical choices to make business sense out loud.",
-  outcomes: ["Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect", "Speak the customer's financial language in proposals"],
-  tools: ["A sample P&L", "Your project cost estimates"],
-  assessment: "A one-page business case for a technical decision in your own portfolio.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "The customer's money", chapters: [
-      { title: "137. Statements", lessons: [L("Revenue, cost, margin — the five-line P&L", 25), L("Unit economics: cost per thing", 25)] },
-      { title: "138. Value", lessons: [L("How technical choices show up in the P&L", 25), L("The business case, one page", 25)] } ] },
-  ],
-});
 
-syllabus({
-  id: "tw1", status: "planned", hours: 15, audience: "Everyone — the deliverable that outlives every project.",
-  outcomes: ["Write a README a stranger can follow", "Keep a runbook that survives an incident", "Document decisions and their reasons"],
-  tools: ["Markdown", "Your existing repositories"],
-  assessment: "A documentation pack for one project: README, runbook and one ADR.",
-  projects: [], prereqCodes: ["tools1"],
-  modules: [
-    { title: "Documents", chapters: [
-      { title: "139. README", lessons: [L("The README a stranger can follow", 25), L("Runbooks: instructions for 3am", 25)] },
-      { title: "140. Decisions", lessons: [L("ADRs: decisions and their reasons", 25), L("The handover document checklist", 25)] } ] },
-  ],
-});
 
-syllabus({
-  id: "cap1", status: "planned", hours: 60, audience: "Graduates of the technical programme — the whole curriculum converges here.",
-  outcomes: ["Deliver a working system that solves a stated business need", "Integrate APIs, a database and AI where they genuinely help", "Test, deploy, monitor and hand over professionally"],
-  tools: ["Everything from Schools B–G", "The FDE capstone brief pack"],
-  assessment: "The capstone rubric: ten checkpoints from problem understanding to documented handover, each evidenced.",
-  projects: ["P7-4 The End-to-End FDE Capstone (10 checkpoints)"], prereqCodes: ["sa1", "pev1", "fde3"],
-  modules: [
-    { title: "The engagement", chapters: [
-      { title: "141. Understand", lessons: [L("The brief, the customer, the real problem", 30), L("Requirements and constraints, written down", 30)] },
-      { title: "142. Design", lessons: [L("The solution design and its trade-offs", 40), L("The plan: stages, risks, success metrics", 30)] } ] },
-    { title: "The build", chapters: [
-      { title: "143. Build", lessons: [L("Building the application (guided sprint I)", 60), L("Integrating the API, database and AI parts (sprint II)", 60)] },
-      { title: "144. Prove", lessons: [L("Testing correctness, security and reliability", 45), L("Deploying the system", 40)] } ] },
-    { title: "The handover", chapters: [
-      { title: "145. Operate", lessons: [L("Monitoring its performance", 30), L("Explaining the solution to the customer (the demo)", 30)] },
-      { title: "146. Close", lessons: [L("Documentation and handover pack", 30), L("The retrospective and the honest self-review", 25)] } ] },
-  ],
-});
 
 syllabus({
   id: "career1", status: "planned", hours: 20, audience: "Learners finishing the programme and entering the market.",
   outcomes: ["Write case studies that explain decisions, not just results", "Present a portfolio in five minutes", "Complete mock technical and behavioural interviews"],
   tools: ["Your portfolio (projects + capstone)", "A resume template", "The Career Centre"],
   assessment: "Mock interviews with written feedback; a final portfolio review against the rubric.",
-  projects: [], prereqCodes: ["cap1"],
+  projects: [], prereqCodes: ["sa1", "fde3"],
   modules: [
     { title: "The portfolio", chapters: [
       { title: "147. Case studies", lessons: [L("The case study: problem, decisions, results", 25), L("The portfolio a stranger can navigate in five minutes", 25)] },

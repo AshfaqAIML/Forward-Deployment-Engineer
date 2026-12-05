@@ -27,7 +27,7 @@ test("migrations apply, are idempotent, and create the full schema", async () =>
   pgl = new PGlite();
   const db = makeDb();
   const up = await migrate(db, "up");
-  assert.equal(up.applied.length, 11);
+  assert.equal(up.applied.length, 12);
   const again = await migrate(db, "up");
   assert.equal(again.applied.length, 0, "already-applied migrations must be skipped");
   const t = await db.query(
@@ -46,9 +46,9 @@ test("migrations revert cleanly and can be re-applied", async () => {
   assert.equal(up.applied.length, 2);
   // revert EVERYTHING then re-apply everything:
   const downAll = await migrate(db, "down", 99);
-  assert.equal(downAll.reverted.length, 11);
+  assert.equal(downAll.reverted.length, 12);
   const upAll = await migrate(db, "up");
-  assert.equal(upAll.applied.length, 11);
+  assert.equal(upAll.applied.length, 12);
 });
 
 test("tampering with an applied migration is detected", async () => {
@@ -72,7 +72,7 @@ test("status lists applied and pending migrations", async () => {
   await migrate(db, "up", 3);
   const mid = await migrate(db, "status");
   assert.equal(mid.filter(r => r.applied).length, 3);
-  assert.equal(mid.filter(r => !r.applied).length, 8);
+  assert.equal(mid.filter(r => !r.applied).length, 9);
 });
 
 test("driver resolution: DATABASE_URL selects pg, otherwise pglite", () => {

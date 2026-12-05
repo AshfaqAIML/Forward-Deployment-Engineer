@@ -2,6 +2,18 @@
 "use strict";
 
 function chip(on, label) { return `<button class="chip${on ? " on" : ""}" data-chip="${esc(label)}">${esc(label)}</button>`; }
+/* Availability status helpers — the honest four-state system.
+   published (teal) · in progress (amber) · planned (outline) · optional (dashed). */
+const STATUS_LABEL = c => c.status === "published" ? "Published" : c.status === "in_progress" ? "In Progress" : "Planned";
+const STATUS_CLASS = c => c.status === "published" ? "teal" : c.status === "in_progress" ? "amber" : "";
+function statusChips(c) {
+  return `<span class="chip ${STATUS_CLASS(c)}">${STATUS_LABEL(c)}</span>${c.optional ? `<span class="chip dashed">Optional</span>` : ""}`;
+}
+const STATUS_SUMMARY = () => {
+  const p = COURSES.filter(c => c.status === "published").length;
+  const i = COURSES.filter(c => c.status === "in_progress").length;
+  return `${p} published, ${i} in progress, ${COURSES.length - p - i} planned`;
+};
 function renderProseBlock(b) {
   switch (b.t) {
     case "p": return `<p>${b.x}</p>`;
@@ -36,7 +48,7 @@ route("", {
       <div class="wrap">
         <span class="chip">For absolute beginners — no computer science background needed</span>
         <h1 style="margin:14px 0 10px">FDE Academy</h1>
-        <p>From Zero Knowledge to Real-World Engineering. An 18-stage, seven-school guided path from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
+        <p>From Zero Knowledge to Real-World Engineering. A seven-school, 18-stage guided path — organised as Schools, Courses, Modules, Chapters and Lessons — from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
         <div class="row" style="margin-top:22px;flex-wrap:wrap">
           <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "signin"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
           <button class="btn" style="background:transparent;color:#E9EDF2;border-color:#8B95A1" data-nav="roadmap">Explore the 18-stage roadmap</button>
@@ -51,10 +63,11 @@ route("", {
         <div class="grid g3">
           ${SCHOOLS.map(sk => {
             const cs = COURSES.filter(c => c.school === sk.key);
-            const live = cs.filter(c => c.status === "live").length;
+            const pub = cs.filter(c => c.status === "published").length;
+            const prog = cs.filter(c => c.status === "in_progress").length;
             return `<div class="card click" data-nav="courses" role="link" tabindex="0">
-            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.blurb)}</p>
-            <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span><span class="chip ${live ? "teal" : ""}">${live} live</span></div>
+            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.purpose)}</p>
+            <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span>${pub ? `<span class="chip teal">${pub} published</span>` : ""}${prog ? `<span class="chip amber">${prog} in progress</span>` : ""}</div>
           </div>`; }).join("")}
         </div>
       </section>
@@ -69,7 +82,7 @@ route("", {
       </section>
       <section class="section">
         <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 18 stages</button></div>
-        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${COURSES.filter(c => c.status === "live").length} of ${COURSES.length} courses are live today; the rest publish their complete syllabi while authoring proceeds.</p>
+        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
         <div class="row" style="flex-wrap:wrap">
           ${STAGES.slice(0, 9).map(st => `<button class="chip${st.n <= stageN ? " on" : ""}" data-nav="stage/${st.id}">Stage ${st.n} · ${st.title.split(":")[0].split("—")[0]}</button>`).join("")}
           <button class="chip" data-nav="roadmap">+ 9 more</button>
@@ -103,7 +116,7 @@ route("", {
         <div class="h2">Why learners stay</div>
         <div class="grid g4">
           <div class="kpi"><div class="v">${store.totalLessons()}</div><div class="l">real lessons with verified knowledge checks</div></div>
-          <div class="kpi"><div class="v">${COURSES.filter(c => c.status === "live").length}/${COURSES.length}</div><div class="l">courses live, syllabi complete — honest status, no padding</div></div>
+          <div class="kpi"><div class="v">${COURSES.filter(c => c.status === "published").length}/${COURSES.length}</div><div class="l">courses published · ${COURSES.filter(c => c.status === "in_progress").length} in progress — honest status, no padding</div></div>
           <div class="kpi"><div class="v">${PROJECTS.length}</div><div class="l">portfolio projects with rubrics</div></div>
           <div class="kpi"><div class="v">Honest</div><div class="l">demos are never called production-ready</div></div>
         </div>
@@ -124,26 +137,28 @@ route("roadmap", {
   title: () => "Learning roadmap",
   render() {
     const cur = store.currentStageId();
-    const liveC = COURSES.filter(c => c.status === "live").length;
     return `<div class="wrap">
     <div class="page-head"><h1>Your learning roadmap</h1>
-    <p class="lede">Eighteen stages grouped into seven schools — computer comfort and mathematics first, Python early, then databases, APIs and the web, production engineering, data, AI, and finally the forward-deployed craft itself. ${liveC} of ${COURSES.length} courses are live with full lessons today; the rest publish their complete syllabi now and open as authoring proceeds in stage order.</p></div>
+    <p class="lede">Seven schools, taken in order — each one prepares the next. Mathematics and computer confidence come first; programming starts early; then software, production, data and AI — and finally the customer-facing craft of forward deployed engineering itself. Under the schools sit the 18 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
     <div class="split-r" style="margin:16px 0 40px">
       <div class="card" style="padding:6px 20px">
-        ${SCHOOLS.map(sk => {
+        ${SCHOOLS.map((sk, si) => {
           const stages = STAGES.filter(s => s.phase === sk.key);
           const courses = COURSES.filter(c => c.school === sk.key);
-          const live = courses.filter(c => c.status === "live").length;
-          return `<div style="margin:14px 0 6px;font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${live}/${courses.length} LIVE</div>
+          const pub = courses.filter(c => c.status === "published").length;
+          const prog = courses.filter(c => c.status === "in_progress").length;
+          return `<div style="margin:20px 0 6px"><div style="font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">${si + 1}. SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${esc(sk.range.toUpperCase())}</div>
+          <p class="sub" style="margin:4px 0 2px">${esc(sk.purpose)}</p>
+          <p style="font-size:12px;color:var(--slate-500);margin:0 0 8px">${si < SCHOOLS.length - 1 ? "Prepares you for School " + SCHOOLS[si + 1].key + ": " + esc(sk.prepares) : "The finish: " + esc(sk.prepares)} <span style="white-space:nowrap">· ${courses.length} courses${pub ? ` · <span style="color:var(--teal-700);font-weight:700">${pub} published</span>` : ""}${prog ? ` · <span style="color:var(--amber-800);font-weight:700">${prog} in progress</span>` : ""}</span></p></div>
           ${stages.map(st => {
-            const state = store.stageState(st.id), prog = store.stageProgress(st.id);
+            const state = store.stageState(st.id), prog2 = store.stageProgress(st.id);
             const cls = state === "done" ? "done" : st.id === cur ? "current" : "locked";
             const stageCourses = COURSES.filter(c => c.stage === st.id);
-            const stageLive = stageCourses.filter(c => c.status === "live").length;
+            const stagePub = stageCourses.filter(c => c.status === "published").length;
             const chipTxt = state === "done" ? `<span class="chip teal">Completed</span>` : st.id === cur ? `<span class="chip amber">Current</span>` : `<span class="chip">Upcoming</span>`;
             return `<div class="stage ${cls}"><div class="num">${st.n}</div>
             <div class="st-body"><div class="st-name"><button style="background:none;border:none;padding:0;font:inherit;cursor:pointer;color:inherit" data-nav="stage/${st.id}">${esc(st.title)}</button></div>
-            <div class="st-meta">${esc(st.meta)}${stageCourses.length ? ` · ${stageLive}/${stageCourses.length} courses live` : ""}${prog.total ? ` · ${prog.done}/${prog.total} lessons (${prog.pct}%)` : ""}</div></div>
+            <div class="st-meta">${esc(st.meta)}${stageCourses.length ? ` · ${stagePub}/${stageCourses.length} courses published` : ""}${prog2.total ? ` · ${prog2.done}/${prog2.total} lessons (${prog2.pct}%)` : ""}</div></div>
             ${chipTxt}</div>`;
           }).join("")}`;
         }).join("")}
@@ -162,7 +177,7 @@ route("roadmap", {
             ${rec && rec.stage.id === st.id ? `<div class="statebox info" style="margin-top:10px"><b>Recommended next:</b> ${esc(rec.lesson.title)}<div style="margin-top:8px"><button class="btn small primary" data-nav="lesson/${rec.lesson.id}">Open lesson</button></div></div>` : ""}
           </div>
           <div class="card" style="margin-bottom:16px"><h4>${I("grad")} Courses at this stage</h4>
-            ${stageCourses.length ? stageCourses.map(c => `<div class="qrow"><b>${esc(c.title)}</b>${c.status === "live" ? '<span class="chip teal" style="margin-left:8px">Live</span>' : '<span class="chip" style="margin-left:8px">Planned</span>'}<button class="btn small" style="margin-left:auto" data-nav="course/${c.id}">Open</button></div>`).join("") : "<p>No courses mapped yet.</p>"}
+            ${stageCourses.length ? stageCourses.map(c => `<div class="qrow"><b>${esc(c.title)}</b>${statusChips(c)}<button class="btn small" style="margin-left:auto" data-nav="course/${c.id}">Open</button></div>`).join("") : "<p>No courses mapped yet.</p>"}
           </div>
           <div class="card" style="margin-bottom:16px"><h4>${I("book")} Related books</h4>
             ${books.length ? books.map(b => `<div class="row" style="margin-bottom:8px"><div class="cover" style="width:42px;min-width:42px;height:56px;font-size:9px">${esc(b.title.split(" ")[0])}</div><div style="font-size:12.5px"><b>${esc(b.title)}</b><br>${plural(b.chapters.length, "chapter")} · ${b.pages} pages<br><button class="btn small" style="margin-top:4px" data-nav="book/${b.id}">Open book</button></div></div>`).join("") : `<p>No dedicated textbook — this stage's material lives in its lessons, labs and projects.</p>`}
@@ -182,7 +197,7 @@ route("stage/:id", {
     const st = stageById(p.id); if (!st) return `<div class="wrap"><div class="empty">No such stage.</div></div>`;
     const ls = DATA_lessonsOf_courseLessons(st.id);
     const stageCourses = COURSES.filter(c => c.stage === st.id);
-    const liveCourses = stageCourses.filter(c => c.status === "live");
+    const availableCourses = stageCourses.filter(c => c.status === "published" || c.status === "in_progress");
     const school = schoolOfStage(st);
     return `<div class="wrap"><div class="breadcrumb"><button data-nav="roadmap">Roadmap</button> › Stage ${st.n}</div>
     <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. ${esc(school.name)} (School ${st.phase}).</p></div>
@@ -191,11 +206,11 @@ route("stage/:id", {
         return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span><div><b>${esc(l.title)}</b><br><span style="font-size:12px;color:var(--slate-500)">${esc(l.module)} · ${l.minutes} min · knowledge check ${plural(l.quiz.length, "question")}</span></div>
         <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")
       : `<div class="empty"><b>Live lessons at this stage: coming with the stage's authoring round.</b><br>Every course below publishes its complete syllabus now — see what each course will teach and how it is assessed.</div>`}
-      ${stageCourses.length ? `<div class="h3" style="margin-top:20px">Courses at this stage (${liveCourses.length}/${stageCourses.length} live)</div>
-      ${stageCourses.map(c => `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
-        <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${c.status === "live" ? "teal" : ""}">${c.status === "live" ? "Live now" : "Planned"}</span></div>
+      ${stageCourses.length ? `<div class="h3" style="margin-top:20px">Courses at this stage (${availableCourses.length}/${stageCourses.length} published or in progress)</div>
+      ${stageCourses.map(c => `<div class="card click${c.status === "planned" ? " planned" : ""}" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+        <div class="row spread"><h4>${c.code ? `<span style="color:var(--amber-800)">${esc(c.code)}</span> · ` : ""}${esc(c.title)}</h4>${statusChips(c)}</div>
         <p>${esc(c.blurb)}</p>
-        <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>${c.status === "live" ? `<span class="chip">${plural(DATA.lessonsOf(c.id).length, "lesson")}</span>` : `<span class="chip">≈ ${DATA.syllabusOf(c.id).hours} h planned</span>`}</div>
+        <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>${DATA.lessonsOf(c.id).length ? `<span class="chip">${plural(DATA.lessonsOf(c.id).length, "lesson")}</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
       </div>`).join("")}` : ""}
     </div><div>
       <div class="card" style="margin-bottom:16px"><h4>${I("book")} Books</h4>${BOOKS.filter(b => b.stage === st.id).map(b => `<div class="qrow">${esc(b.title)}<button class="btn small" style="margin-left:auto" data-nav="book/${b.id}">Open</button></div>`).join("") || "<p>—</p>"}</div>
@@ -216,40 +231,43 @@ route("courses", {
   render() {
     const subjects = ["All", ...SUBJECTS.map(s => s.name)];
     const diffs = ["All", ...new Set(COURSES.map(c => c.difficulty))];
-    const statuses = ["All", "Live now", "Planned"];
-    const statusOf = c => c.status === "live" ? "Live now" : "Planned";
+    const statuses = ["All", "Published", "In Progress", "Planned", "Optional"];
+    const matchesStatus = (c, f) => f === "All" ? true : f === "Optional" ? !!c.optional : STATUS_LABEL(c) === f;
     const list = COURSES.filter(c => (courseFilter.subject === "All" || c.subject === courseFilter.subject)
       && (courseFilter.difficulty === "All" || c.difficulty === courseFilter.difficulty)
-      && (courseFilter.status === "All" || statusOf(c) === courseFilter.status));
-    const live = COURSES.filter(c => c.status === "live").length;
+      && matchesStatus(c, courseFilter.status));
+    const pub = COURSES.filter(c => c.status === "published").length;
+    const prog = COURSES.filter(c => c.status === "in_progress").length;
+    const opt = COURSES.filter(c => c.optional).length;
     return `<div class="wrap">
     <div class="page-head"><h1>Course library</h1>
-    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses. ${live} are live today with full lessons, quizzes and progress tracking; the rest are published as complete syllabi and are being authored in stage order. Nothing is shown as finished before it is.</p></div>
+    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
     <div class="split" style="margin-bottom:40px">
       <div class="card">
         <h4>${I("settings")} Filters</h4>
         <div class="flabel">Subject</div><div>${subjects.map(s => `<button class="chip${courseFilter.subject === s ? " on" : ""}" data-cf-subject="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="flabel">Difficulty</div><div>${diffs.map(s => `<button class="chip${courseFilter.difficulty === s ? " on" : ""}" data-cf-diff="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="flabel">Status</div><div>${statuses.map(s => `<button class="chip${courseFilter.status === s ? " on" : ""}" data-cf-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-        <div class="meta">Filters apply instantly; the count below reflects them.</div>
+        <div class="meta">Filters apply instantly; the count below reflects them. Dashed cards are planned courses — in the catalogue, not yet authored.</div>
       </div>
       <div>
-        <p class="sub" id="course-count">${plural(list.length, "course")} shown · ${live} live · ${COURSES.length - live} planned</p>
+        <p class="sub" id="course-count">${plural(list.length, "course")} shown · ${pub} published · ${prog} in progress · ${COURSES.length - pub - prog} planned · ${opt} optional</p>
         ${SCHOOLS.filter(sk => list.some(c => c.school === sk.key)).map(sk => {
           const cs = list.filter(c => c.school === sk.key);
           return `<div style="margin-bottom:28px">
           <div class="row spread" style="margin-bottom:10px"><h4 style="margin:0">School ${sk.key} — ${esc(sk.name)}</h4><span class="meta">${esc(sk.range)} · ${cs.length} ${cs.length === 1 ? "course" : "courses"}</span></div>
-          <p class="sub" style="margin:0 0 10px">${esc(sk.blurb)}</p>
+          <p class="sub" style="margin:0 0 10px">${esc(sk.purpose)}</p>
           ${cs.map(c => {
             const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
             const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
-            const isLive = c.status === "live";
-            return `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
-            <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned"}</span></div>
+            const isAvail = c.status === "published" || c.status === "in_progress";
+            return `<div class="card click${isAvail ? "" : " planned"}" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+            <div class="row spread"><h4>${c.code ? `<span style="color:var(--amber-800)">${esc(c.code)}</span> · ` : ""}${esc(c.title)}</h4>${statusChips(c)}</div>
             <p>${esc(c.blurb)}</p>
-            <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${isLive ? `<span class="chip">${plural(ls.length, "lesson")}</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
-            ${isLive && ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
+            <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${ls.length ? `<span class="chip teal">${plural(ls.length, "lesson")} live</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
+            ${ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
           </div>`; }).join("")}
+          ${sk.key === "A" ? `<div class="card tint" style="padding:14px 18px"><h4>${I("book")} Companion resource — FDE Project Handbook</h4><p style="margin:0">Not a course: the academy's project handbook supports every school. It lives in the <button class="btn small" style="margin-left:6px" data-nav="books">book library</button>.</p></div>` : ""}
         </div>`; }).join("")
         || `<div class="empty"><b>No courses match those filters.</b><br>Try a different subject, difficulty or status combination.</div>`}
       </div>
@@ -265,7 +283,6 @@ route("course/:id", {
   title: p => DATA.courseById(p.id)?.title || "Course",
   render(p) {
     const c = DATA.courseById(p.id); if (!c) return `<div class="wrap"><div class="empty">No such course.</div></div>`;
-    const isLive = c.status === "live";
     const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
     const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
     const book = BOOKS.find(b => b.course === c.id);
@@ -275,52 +292,67 @@ route("course/:id", {
     const school = SCHOOLS.find(s => s.key === c.school);
     const prereqCourses = (DATA.coursePrereqs || []).filter(([, pre]) => pre === c.id).map(([cc]) => DATA.courseById(cc)).filter(Boolean);
     const unlocks = (DATA.unlocksOf ? DATA.unlocksOf(c.id) : []).map(u => DATA.courseById(u)).filter(Boolean);
-    /* live courses list their real lessons; planned courses list the syllabus */
-    const moduleGroups = isLive
+    const isAvail = c.status === "published" || c.status === "in_progress";
+    const isPending = !!(syl && syl.pending);
+    /* available courses list their real lessons first; modules beyond them (and
+       fully planned courses) list the authored syllabus; pending courses show
+       no module structure at all — none has been approved yet. */
+    const liveModules = isAvail && ls.length
       ? [...new Set(ls.map(l => l.module))].map(mn => ({ title: mn, chapters: null, lessons: ls.filter(l => l.module === mn) }))
-      : syl.modules.map(m => ({ title: m.title, chapters: m.chapters, lessons: [] }));
-    const listedLessons = isLive ? ls.length : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
-    const plannedMin = isLive ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.reduce((s, l) => s + l.m, 0), 0), 0);
+      : [];
+    const plannedModules = (!isPending ? syl.modules : [])
+      .filter(m => !liveModules.some(lm => lm.title === m.title))
+      .map(m => ({ title: m.title, chapters: m.chapters, lessons: [] }));
+    const listedLessons = isPending ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
+    const plannedMin = isPending ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.reduce((s, l) => s + l.m, 0), 0), 0);
+    const statusBox = c.status === "in_progress"
+      ? `<div class="statebox info" style="margin-bottom:16px"><b>In progress.</b> ${ls.length ? plural(ls.length, "real lesson") + " live below (verified by knowledge checks) — " : ""}the remaining modules publish as they are authored.${syl.note ? " " + esc(syl.note) : ""}</div>`
+      : c.status === "planned" && isPending
+        ? `<div class="statebox info" style="margin-bottom:16px"><b>Syllabus in preparation.</b> This course is in the approved catalogue. Its module and chapter structure will be published here as soon as the detailed syllabus is approved — nothing is invented in the meantime.</div>`
+        : c.status === "planned"
+          ? `<div class="statebox info" style="margin-bottom:16px"><b>Authoring status: not yet published.</b> The syllabus below is the complete, approved plan — modules, chapters, lesson topics, exercises and assessment. Courses are authored in stage order; this one opens when its stage's authoring round completes. The ${plural(listedLessons, "planned lesson")} total ≈ ${Math.round(plannedMin / 60 * 10) / 10} hours of core material.</div>`
+          : "";
     return `<div class="wrap">
     <div class="breadcrumb"><button data-nav="courses">Courses</button> › ${esc(c.title)}</div>
     <div class="page-head"><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p>
-      <div style="margin-top:10px"><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned — full syllabus published"}</span><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span>${c.track !== "core" ? `<span class="chip">${c.track === "advanced" ? "Advanced track" : "Elective"}</span>` : ""}</div></div>
-    ${isLive ? "" : `<div class="statebox info" style="margin-bottom:16px"><b>Authoring status: not yet live.</b> The syllabus below is the complete, approved plan — modules, chapters, lesson topics, exercises and assessment. Courses are authored in stage order; this one opens when its stage's authoring round completes. The ${plural(listedLessons, "planned lesson")} total ≈ ${Math.round(plannedMin / 60 * 10) / 10} hours of core material.</div>`}
+      <div style="margin-top:10px">${c.code ? `<span class="chip">${esc(c.code)}</span>` : ""}${statusChips(c)}<span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span></div></div>
+    ${statusBox}
     <div class="split-r" style="margin-bottom:40px">
       <div>
         <div class="card" style="margin-bottom:16px"><h4>${I("star")} Learning objectives</h4>
-          <ul style="margin-left:18px;font-size:14px">${c.objectives.map(o => `<li style="margin-bottom:5px">${esc(o)}</li>`).join("")}</ul></div>
+          ${c.objectives.length ? `<ul style="margin-left:18px;font-size:14px">${c.objectives.map(o => `<li style="margin-bottom:5px">${esc(o)}</li>`).join("")}</ul>` : `<p style="font-size:14px">Published together with the detailed syllabus, once approved.</p>`}</div>
         <div class="card" style="margin-bottom:16px"><h4>${I("target")} Who this is for</h4><p style="font-size:14px">${esc(syl.audience)}</p></div>
         <div class="card" style="margin-bottom:16px"><h4>${I("lock")} Prerequisites</h4>
-          ${prereqCourses.length ? `<div class="row" style="flex-wrap:wrap">${prereqCourses.map(pc => `<button class="chip" data-nav="course/${pc.id}">${esc(pc.title)}${pc.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>` : `<p style="font-size:14px">${esc(c.prereq)}</p>`}
+          ${prereqCourses.length ? `<div class="row" style="flex-wrap:wrap">${prereqCourses.map(pc => `<button class="chip" data-nav="course/${pc.id}">${esc(pc.title)}${pc.status === "planned" ? " (planned)" : pc.status === "in_progress" ? " (in progress)" : ""}</button>`).join("")}</div>` : `<p style="font-size:14px">${esc(c.prereq)}</p>`}
           <p style="font-size:12px;color:var(--slate-500);margin-top:8px">${esc(c.prereq)}</p></div>
         ${unlocks.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("right")} Unlocks</h4>
-          <div class="row" style="flex-wrap:wrap">${unlocks.map(u => `<button class="chip" data-nav="course/${u.id}">${esc(u.title)}${u.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>
+          <div class="row" style="flex-wrap:wrap">${unlocks.map(u => `<button class="chip" data-nav="course/${u.id}">${esc(u.title)}${u.status === "planned" ? " (planned)" : u.status === "in_progress" ? " (in progress)" : ""}</button>`).join("")}</div>
           <p style="font-size:12px;color:var(--slate-500);margin-top:8px">Courses that list this one as a prerequisite.</p></div>` : ""}
-        <div class="h3">Modules and chapters</div>
-        ${moduleGroups.map(g => isLive ? `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+        ${isPending ? `<div class="card" style="margin-bottom:14px"><h4>Modules and chapters</h4><p style="font-size:13.5px">The module and chapter structure publishes here once the detailed syllabus is approved. Check the ${esc(school.name)} purpose above for what this course will cover.</p></div>` : `<div class="h3">Modules and chapters</div>
+        ${liveModules.map(g => `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
           ${g.lessons.map(l => { const L = store.lesson(l.id);
             return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span>
             <div style="min-width:0"><b>${esc(l.title)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${esc(l.chapter)} · ${l.minutes} min · ${L.done ? "completed" : L.quizBest ? "attempted — best " + L.quizBest + "%" : "not started"}</span></div>
             <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")}
-          </div>` : `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+          </div>`).join("")}
+        ${plannedModules.map(g => `<div class="card planned" style="margin-bottom:14px"><h4>${esc(g.title)}${liveModules.length ? ` <span class="chip" style="margin-left:6px">planned</span>` : ""}</h4>
           ${g.chapters.map(ch => `<div style="margin-bottom:12px"><div style="font-size:12.5px;font-weight:700;color:var(--slate-600)">${esc(ch.title)}</div>
           ${ch.lessons.map(pl => `<div class="qrow"><span class="tick"></span><div style="min-width:0"><b>${esc(pl.t)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${pl.m} min · planned</span></div></div>`).join("")}</div>`).join("")}
-          </div>`).join("")}
+          </div>`).join("")}`}
       </div>
       <div>
-        ${isLive ? `<div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
+        ${isAvail && ls.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
           <div class="bar"><i style="width:${pct}%"></i></div>
           <div class="meta">${done} of ${ls.length} lessons · verified by knowledge checks</div>
           ${test ? `<div class="meta" style="margin-top:10px"><button class="btn small primary" data-nav="assessments">Take the topic test</button></div>` : ""}</div>` : ""}
         <div class="card" style="margin-bottom:16px"><h4>${I("calc")} Syllabus at a glance</h4>
-          <div class="qrow"><b>Effort</b><span style="margin-left:auto">${isLive ? plural(ls.reduce((s, l) => s + l.minutes, 0), "minute") + " of lessons (+ exercises)" : `≈ ${syl.hours} guided hours`}</span></div>
+          ${isPending ? `<p style="font-size:13px">The detailed syllabus for this course has not been approved yet. When it is, the modules, chapters, lesson count, assessment and tools appear here — the same hour.</p>` : `<div class="qrow"><b>Effort</b><span style="margin-left:auto">${ls.length ? plural(ls.reduce((s, l) => s + l.minutes, 0), "minute") + " of live lessons (+ planned modules)" : `≈ ${syl.hours} guided hours`}</span></div>
           <div class="qrow"><b>Modules</b><span style="margin-left:auto">${syl.modules.length}</span></div>
-          <div class="qrow"><b>Lessons</b><span style="margin-left:auto">${isLive ? ls.length : listedLessons + " planned"}</span></div>
+          <div class="qrow"><b>Lessons</b><span style="margin-left:auto">${ls.length ? ls.length + " live" : listedLessons + " planned"}</span></div>
           <div class="qrow"><b>Assessment</b></div>
           <p style="font-size:12.5px">${esc(syl.assessment)}</p>
           <div class="qrow" style="margin-top:6px"><b>Tools</b></div>
-          <p style="font-size:12.5px">${syl.tools.map(t => esc(t)).join(" · ")}</p></div>
+          <p style="font-size:12.5px">${syl.tools.map(t => esc(t)).join(" · ")}</p>`}</div>
         ${book ? `<div class="card" style="margin-bottom:16px"><h4>${I("book")} Companion book</h4>
           <div class="bookcard"><div class="cover">${esc(book.title.split(" ").slice(0, 2).join(" "))}<small>FDE</small></div>
           <div style="font-size:12.5px"><b>${esc(book.title)}</b><br>${plural(book.chapters.length, "chapter")} · ${book.pages} pages<br>DOCX · PDF · online</div></div>

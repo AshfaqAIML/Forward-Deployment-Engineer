@@ -35,6 +35,14 @@ syllabus({
       { title: "48. Shipping", lessons: [L("Inspecting your page with devtools", 25), L("Publishing and the link you can share", 20)] } ] },
   ],
 });
+syllabus({
+  id: "react1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who can build pages and want to build applications.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["web1", "prog1"],
+  modules: [],
+});
 
 syllabus({
   id: "api1", status: "planned", hours: 45, audience: "Learners building their first service — the FDE's daily bread.",
@@ -69,27 +77,17 @@ syllabus({
 });
 
 syllabus({
-  id: "auth1", status: "planned", hours: 20, audience: "Anyone building a system with accounts — which is nearly every customer system.",
-  outcomes: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Apply role-based permissions without guesswork"],
-  tools: ["Flask/FastAPI", "bcrypt or argon2", "JWT libraries (for understanding)"],
-  assessment: "Adding secure accounts to the Task Tracker API, reviewed against a security checklist.",
-  projects: [], prereqCodes: ["api1"],
+  id: "auth1", status: "planned", hours: 40, audience: "Anyone building a system with accounts — or connecting two systems that were never designed to meet — which is nearly every customer system.",
+  outcomes: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Apply role-based permissions without guesswork", "Receive and verify a webhook safely", "Design retries and idempotency into a connector", "Diagnose where an integration broke"],
+  tools: ["Flask/FastAPI", "bcrypt or argon2", "JWT libraries (for understanding)", "A webhook test service", "Request logs"],
+  assessment: "Adding secure accounts to the Task Tracker API, reviewed against a security checklist; a connector with a written failure playbook.",
+  projects: [], prereqCodes: ["api1", "swe1"],
   modules: [
     { title: "Accounts", chapters: [
       { title: "57. Passwords", lessons: [L("Why plain-text storage is the original sin", 25), L("Hashing with salt (bcrypt/argon2)", 30)] },
       { title: "58. Sessions", lessons: [L("Cookies and sessions", 25), L("Tokens: stateless sessions (JWT)", 30)] } ] },
     { title: "Permissions", chapters: [
       { title: "59. Authorization", lessons: [L("Authentication vs authorization", 20), L("Roles and the permission matrix", 30), L("Testing that the locks work", 25)] } ] },
-  ],
-});
-
-syllabus({
-  id: "int1", status: "planned", hours: 20, audience: "Advanced learners connecting two systems that were never designed to meet.",
-  outcomes: ["Receive and verify a webhook safely", "Design retries and idempotency into a connector", "Diagnose where an integration broke"],
-  tools: ["Your API", "A webhook test service", "Request logs"],
-  assessment: "A connector between the Task Tracker and an external service, with a written failure playbook.",
-  projects: [], prereqCodes: ["api1", "swe1"],
-  modules: [
     { title: "Talking systems", chapters: [
       { title: "60. Push vs pull", lessons: [L("Polling: simple, wasteful, sometimes right", 25), L("Webhooks: receiving push correctly", 30), L("Verifying the caller (signatures)", 30)] },
       { title: "61. Surviving bad days", lessons: [L("Retries with backoff", 25), L("Idempotency: doing it twice, once", 30)] } ] },
@@ -97,6 +95,7 @@ syllabus({
       { title: "62. Diagnosis", lessons: [L("Correlation IDs and request logs", 25), L("The integration outage playbook", 30)] } ] },
   ],
 });
+
 
 /* ================= SCHOOL D — Networks, Cloud and Production Engineering ================= */
 
@@ -178,6 +177,22 @@ syllabus({
       { title: "81. Incidents", lessons: [L("The incident drill (role-played)", 35), L("The honest postmortem: what happened, why, what changes", 30)] } ] },
   ],
 });
+syllabus({
+  id: "docker1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who want their application to run identically on their machine, in CI and in production.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["cloud1"],
+  modules: [],
+});
+syllabus({
+  id: "sysd1", status: "planned", pending: true, hours: 0,
+  audience: "Learners designing systems bigger than one machine.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["ops1", "swe1"],
+  modules: [],
+});
 
 /* ================= SCHOOL E — Data Engineering and Analytics ================= */
 
@@ -196,29 +211,22 @@ syllabus({
       { title: "85. Quality checks", lessons: [L("Expectations: the contract data must keep", 25), L("Failing loudly on bad input", 25), L("Scheduling and the daily run", 25)] } ] },
   ],
 });
-
 syllabus({
-  id: "sqla1", status: "planned", hours: 25, audience: "Learners whose SQL must now answer business questions, not just store rows.",
-  outcomes: ["Answer analytical questions in one query", "Model a small star schema for reporting", "Explain grain, keys and slowly changing basics"],
-  tools: ["PostgreSQL", "The cleaned sales dataset"],
-  assessment: "Ten analytical questions answered over the star schema with query walkthroughs.",
-  projects: [], prereqCodes: ["db1", "de1"],
-  modules: [
-    { title: "Analytical SQL", chapters: [
-      { title: "86. Aggregation power", lessons: [L("GROUP BY beyond the basics", 30), L("Window functions: rows in context", 35), L("CTEs: readable analytical queries", 25)] },
-      { title: "87. Modelling for analysis", lessons: [L("Star schemas: facts and dimensions", 30), L("Grain: the question that prevents double counting", 25)] } ] },
-    { title: "Trustworthy reporting", chapters: [
-      { title: "88. Change over time", lessons: [L("Slowly changing dimensions (the basic patterns)", 30), L("Cohorts and retention, gently", 25)] },
-      { title: "89. Practice", lessons: [L("Ten questions, one dataset (workshop)", 40)] } ] },
-  ],
+  id: "da1", status: "planned", pending: true, hours: 0,
+  audience: "Learners meeting a dataset for the first time and expected to say something true about it.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["py1", "stat1"],
+  modules: [],
 });
+
 
 syllabus({
   id: "bi1", status: "planned", hours: 20, audience: "Learners whose numbers must be read and trusted by a customer.",
   outcomes: ["Design a dashboard around a real decision", "Pick charts that answer the question asked", "Write captions that state what numbers mean — and don't"],
   tools: ["A BI tool (Metabase, Superset or Grafana — free tiers)", "The star schema from sqla1"],
   assessment: "A dashboard reviewed against the 'would a busy manager trust this?' rubric.",
-  projects: ["PE-1 The Sales Insights Dashboard"], prereqCodes: ["de1", "dlit1"],
+  projects: ["PE-1 The Sales Insights Dashboard"], prereqCodes: ["da1", "de1"],
   modules: [
     { title: "Designing for decisions", chapters: [
       { title: "90. The decision first", lessons: [L("What choice will this screen change?", 25), L("The one number that matters (KPIs honestly)", 25)] },
@@ -230,12 +238,18 @@ syllabus({
 });
 
 syllabus({
-  id: "dq1", status: "planned", hours: 20, audience: "Advanced learners responsible for pipelines others depend on.",
-  outcomes: ["Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can keep"],
-  tools: ["Your pipeline from de1", "Great Expectations (or hand-rolled checks)", "A lineage diagram tool (even a whiteboard)"],
-  assessment: "A data contract plus quality checks wired into the pipeline, with a lineage diagram.",
-  projects: [], prereqCodes: ["de1", "sqla1"],
+  id: "dq1", status: "planned", hours: 45, audience: "Learners responsible for the numbers a whole team depends on — warehousing, quality and governance as one discipline.",
+  outcomes: ["Model a small star schema for reporting", "Answer analytical questions in one query", "Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can actually keep"],
+  tools: ["PostgreSQL", "The cleaned sales dataset", "Great Expectations (or hand-rolled checks)", "A lineage diagram tool (even a whiteboard)"],
+  assessment: "A data contract plus quality checks wired into the pipeline, with a lineage diagram; ten analytical questions answered over the star schema.",
+  projects: [], prereqCodes: ["de1", "da1"],
   modules: [
+    { title: "Analytical SQL", chapters: [
+      { title: "86. Aggregation power", lessons: [L("GROUP BY beyond the basics", 30), L("Window functions: rows in context", 35), L("CTEs: readable analytical queries", 25)] },
+      { title: "87. Modelling for analysis", lessons: [L("Star schemas: facts and dimensions", 30), L("Grain: the question that prevents double counting", 25)] } ] },
+    { title: "Trustworthy reporting", chapters: [
+      { title: "88. Change over time", lessons: [L("Slowly changing dimensions (the basic patterns)", 30), L("Cohorts and retention, gently", 25)] },
+      { title: "89. Practice", lessons: [L("Ten questions, one dataset (workshop)", 40)] } ] },
     { title: "Trust as engineering", chapters: [
       { title: "94. Quality", lessons: [L("Dimensions of data quality", 25), L("Checks that run where data flows", 25)] },
       { title: "95. Lineage", lessons: [L("Where did this number come from?", 25), L("Ownership: who answers when it breaks?", 25)] } ] },

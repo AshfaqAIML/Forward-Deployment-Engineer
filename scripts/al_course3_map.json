@@ -1,0 +1,138 @@
+{
+  "course": "Algebra: From Expressions to Quadratics",
+  "courseId": "Course 3 of 10 \u00b7 School A \u2014 Mathematics and Digital Foundations",
+  "purpose": "Teach the learner how to use symbols and mathematical relationships to represent and solve problems.",
+  "savedFromClientBrief": "2026-12-04 (Round 59)",
+  "format": "16-section house format per chapter (3 lessons x 3-4 concepts, 14-18 terms, 3 verified worked examples, 3 WM-1 figures, 6 mistakes, 3 guided activities, 9 exercises + 9-answer key, 5 engineering connections). Deliverables: DOCX+PDF per chapter in download/.",
+  "narrative": "Ben promoted to stall planner after Foundation Mathematics; Amara's stall generalizes \u2014 letters as numbers-yet-unknown, expressions as recipes, the box as the unknown. Continues the C2 world.",
+  "pipeline": {
+    "generator": "scripts/al_ch_textbook_docx.mjs <chNo> <data a-e> <out.docx> (reads assets/al_m{M}_ch{C}_figs.json, MOD from meta.moduleNo)",
+    "toc": "python3 skills/docx/scripts/add_toc_placeholders.py <docx> --auto",
+    "pdf": "soffice --headless --convert-to pdf",
+    "postcheck": "python3 skills/docx/scripts/postcheck.py",
+    "battery": "python3 scripts/lit1_m1_verify.py <ch> <pdf> <figs> '<spec>'",
+    "figures": "scripts/al_m{M}_figures.py (WM-1 palette, PIL-verify, per-ch manifests)",
+    "mathcheck": "scripts/al_m{M}_math_check.py"
+  },
+  "modules": [
+    {
+      "no": 1,
+      "title": "Introduction to Algebra",
+      "chapters": [
+        "What Is Algebra?",
+        "Why Do We Need Algebra?",
+        "Understanding Variables",
+        "Constants and Coefficients",
+        "Terms in Algebra",
+        "Writing Simple Algebraic Expressions"
+      ],
+      "status": "generated+verified (Round 59, commit 1fedc27); 12 files in download/, 30 data files, 18 figures, 34/34 math checks; battery 6/6"
+    },
+    {
+      "no": 2,
+      "title": "Working with Expressions",
+      "chapters": [
+        "Understanding Algebraic Expressions",
+        "Like and Unlike Terms",
+        "Simplifying Expressions",
+        "Adding Algebraic Expressions",
+        "Subtracting Algebraic Expressions",
+        "Multiplying Expressions",
+        "Dividing Simple Expressions",
+        "The Distributive Property"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 3,
+      "title": "Understanding Equations",
+      "chapters": [
+        "What Is an Equation?",
+        "Understanding the Equals Sign",
+        "Solving One-Step Equations",
+        "Solving Two-Step Equations",
+        "Solving Multi-Step Equations",
+        "Equations with Variables on Both Sides",
+        "Solving Equations from Word Problems"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 4,
+      "title": "Inequalities",
+      "chapters": [
+        "What Is an Inequality?",
+        "Understanding Inequality Symbols",
+        "Solving Simple Inequalities",
+        "Solving Multi-Step Inequalities",
+        "Representing Inequalities on a Number Line",
+        "Real-Life Uses of Inequalities"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 5,
+      "title": "Coordinate Geometry and Graphs",
+      "chapters": [
+        "Understanding the Coordinate Plane",
+        "The X-Axis and Y-Axis",
+        "Ordered Pairs",
+        "Plotting Points",
+        "Understanding Straight-Line Graphs",
+        "Slope and Intercepts",
+        "Graphing Linear Equations"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 6,
+      "title": "Functions and Relationships",
+      "chapters": [
+        "What Is a Function?",
+        "Input and Output",
+        "Function Notation",
+        "Domain and Range",
+        "Tables and Graphs of Functions",
+        "Linear Functions",
+        "Understanding Different Types of Relationships"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 7,
+      "title": "Powers and Polynomials",
+      "chapters": [
+        "Understanding Algebraic Powers",
+        "Introduction to Polynomials",
+        "Monomials, Binomials and Trinomials",
+        "Adding and Subtracting Polynomials",
+        "Multiplying Polynomials",
+        "Factorising Simple Expressions"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 8,
+      "title": "Quadratic Expressions and Equations",
+      "chapters": [
+        "What Is a Quadratic Expression?",
+        "Understanding Quadratic Equations",
+        "Expanding Simple Quadratic Expressions",
+        "Factorising Quadratics",
+        "Solving Quadratic Equations by Factorisation",
+        "Solving Quadratics by Completing the Square",
+        "The Quadratic Formula",
+        "Understanding the Discriminant",
+        "Graphs of Quadratic Functions",
+        "Real-Life Applications of Quadratic Equations"
+      ],
+      "status": "not generated"
+    }
+  ],
+  "totals": {
+    "modules": 8,
+    "chapters": 57,
+    "generated": 6,
+    "remaining": 51
+  }
+}

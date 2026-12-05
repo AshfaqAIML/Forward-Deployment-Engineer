@@ -1,0 +1,94 @@
+{
+  "course": "Logic, Sets and Proof",
+  "courseId": "Course 4 of 10 \u00b7 School A \u2014 Mathematics and Digital Foundations",
+  "purpose": "Develop clear reasoning and the logical foundations used in mathematics and computing.",
+  "savedFromClientBrief": "2026-12-04 (Round 60)",
+  "format": "16-section house format per chapter (3 lessons x 4 concepts, 14-18 terms, 3 verified worked examples, 3 WM-1 figures, 6 mistakes, 3 guided activities, 9 exercises + 9-answer key, 5 engineering connections). Deliverables: DOCX+PDF per chapter in download/.",
+  "narrative": "The stall goes digital: Dee, an FDE engineer, builds StallLine (the market's online ordering app) \u2014 the app speaks logic. Ben (C3's planner) meets statements, truth values, connectives, truth tables, conditionals, quantifiers, then sets. Continuity: Amara the owner, Ben the planner, Dee the app-builder. Canon statements: 'the morning crate has arrived', 'the till is open', 'it is Tuesday', 'the awning is up', 'the queue is longer than five'.",
+  "pipeline": {
+    "generator": "scripts/lg_ch_textbook_docx.mjs <chNo> <data a-e> <out.docx> (reads assets/lg_m{M}_ch{C}_figs.json, MOD from meta.moduleNo)",
+    "toc": "python3 skills/docx/scripts/add_toc_placeholders.py <docx> --auto",
+    "pdf": "soffice --headless --convert-to pdf",
+    "postcheck": "python3 skills/docx/scripts/postcheck.py",
+    "battery": "python3 scripts/lit1_m1_verify.py <ch> <pdf> <figs> '<spec>'",
+    "figures": "scripts/lg_m{M}_figures.py (WM-1 palette, PIL-verify, per-ch manifests)",
+    "mathcheck": "scripts/lg_m{M}_math_check.py"
+  },
+  "note": "Client brief listed 5 modules (33 chapters). Course title mentions Proof \u2014 proof modules expected in a later brief; map extended then.",
+  "modules": [
+    {
+      "no": 1,
+      "title": "Foundations of Logic",
+      "chapters": [
+        "What Is Logic?",
+        "What Is a Statement?",
+        "Propositions and Their Truth Values",
+        "Simple and Compound Statements",
+        "Negation: Making a Statement Negative"
+      ],
+      "status": "generated+verified (Round 60): 10 files in download/, 25 data files, 15 figures, 26/26 checks; battery 5/5"
+    },
+    {
+      "no": 2,
+      "title": "Logical Operations",
+      "chapters": [
+        "Logical AND (Conjunction)",
+        "Logical OR (Disjunction)",
+        "Logical NOT (Negation)",
+        "Exclusive OR (XOR)",
+        "Combining Logical Operations",
+        "Understanding Boolean Values"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 3,
+      "title": "Truth Tables and Logical Equivalence",
+      "chapters": [
+        "What Is a Truth Table?",
+        "Building Truth Tables",
+        "Truth Tables for AND, OR and NOT",
+        "Truth Tables for Compound Statements",
+        "Understanding Logical Equivalence",
+        "Basic Laws of Boolean Logic"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 4,
+      "title": "Conditional Statements and Quantifiers",
+      "chapters": [
+        "Conditional Statements: If and Then",
+        "Converse, Inverse and Contrapositive",
+        "Biconditional Statements",
+        "Necessary and Sufficient Conditions",
+        "Universal Quantifiers",
+        "Existential Quantifiers",
+        "Negating Statements with Quantifiers"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 5,
+      "title": "Introduction to Sets",
+      "chapters": [
+        "What Is a Set?",
+        "Elements and Set Notation",
+        "Empty Sets and Universal Sets",
+        "Subsets and Proper Subsets",
+        "Union of Sets",
+        "Intersection of Sets",
+        "Difference and Complement of Sets",
+        "Venn Diagrams",
+        "Cartesian Products"
+      ],
+      "status": "not generated"
+    }
+  ],
+  "totals": {
+    "modules": 5,
+    "chapters": 33,
+    "generated": 5,
+    "remaining": 28
+  }
+}

@@ -84,12 +84,15 @@ button.chip{cursor:pointer}
 .chip.amber{background:var(--amber-50);border-color:var(--amber-500);color:var(--amber-800)}
 .chip.teal{background:var(--teal-50);border-color:var(--teal-700);color:var(--teal-700)}
 .chip.red{background:var(--red-50);border-color:var(--red-700);color:var(--red-700)}
+.chip.dashed{border-style:dashed;color:var(--slate-500)}
 .card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-m);padding:18px;box-shadow:var(--sh-1)}
 .card.tint{background:var(--surface)}
 .card h4{font-size:15px;font-weight:700;color:var(--ink-900);margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .card p{font-size:13.5px;color:var(--slate-600)}
 .card.click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .card.click:hover{border-color:var(--amber-500);box-shadow:var(--sh-2)}
+.card.planned{border-style:dashed;background:var(--surface)}
+.card.planned:hover{border-color:var(--line-strong)}
 .kpi{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-m);padding:16px;text-align:center}
 .kpi .v{font-size:26px;font-weight:800;color:var(--ink-900)}
 .kpi .l{font-size:12px;color:var(--slate-500);margin-top:4px}
@@ -873,21 +876,36 @@ const STAGES = [
 ];
 /* The seven schools. A stage's phase letter IS its school: the database
    stores phase A–G on learning_stages, so the school grouping has a single
-   source of truth in both the SPA and PostgreSQL. */
+   source of truth in both the SPA and PostgreSQL. `purpose` is the approved
+   master-catalogue wording; `prepares` states how each school feeds the next. */
 const SCHOOLS = [
   { key: "A", name: "Mathematics and Digital Foundations", range: "Stages 1–5",
+    purpose: "Build basic computer knowledge, mathematical understanding and logical reasoning before advanced technical study.",
+    prepares: "Confident number work, precise statements and a machine you control — the base that programming assumes.",
     blurb: "Everyday mathematics, data literacy, computer confidence and precise thinking — the base every later school stands on." },
   { key: "B", name: "Programming and Computer Science", range: "Stages 6–8",
+    purpose: "Teach learners how to think computationally, write programs and understand the foundations of computer science.",
+    prepares: "Computational thinking and working code — the raw material that software engineering shapes into products.",
     blurb: "From first programs in the browser sandbox to working Python, professional tools and the computer science that explains the machine." },
   { key: "C", name: "Full-Stack Software Engineering", range: "Stages 9–11",
+    purpose: "Teach learners to design and build complete software applications.",
+    prepares: "Applications that work on one machine — ready to communicate, deploy and survive production.",
     blurb: "Databases, web frontends, backend APIs and the quality habits that make software a team can trust." },
   { key: "D", name: "Networks, Cloud and Production Engineering", range: "Stages 12–13",
+    purpose: "Teach learners how applications communicate, run in cloud environments and operate reliably in production.",
+    prepares: "Running systems that generate real data — and the reliability habits trustworthy analysis needs.",
     blurb: "How systems connect and stay safe, and how software is deployed, pipelined, watched and recovered in production." },
   { key: "E", name: "Data Engineering and Analytics", range: "Stage 14",
+    purpose: "Teach learners how to collect, prepare, analyse, transform and manage data.",
+    prepares: "Clean, understood data — the one thing honest machine learning cannot exist without.",
     blurb: "Turning messy customer data into trusted numbers: cleaning, pipelines, analytical SQL and dashboards." },
   { key: "F", name: "Artificial Intelligence and AI Engineering", range: "Stages 15–16",
+    purpose: "Teach learners to understand, build, integrate, evaluate and deploy AI systems.",
+    prepares: "Working AI and software you can demo — the technical substance customer work demands.",
     blurb: "Machine learning and deep learning with honest evaluation, then the generative stack: LLMs, RAG, agents and production AI." },
   { key: "G", name: "Forward Deployed Engineering and Professional Practice", range: "Stages 17–18",
+    purpose: "Teach learners how to understand customer problems, design suitable technical solutions, deliver working systems and support them in real environments.",
+    prepares: "The finish: every school converges into real engagements, delivery and a career.",
     blurb: "The customer-facing craft that defines the role — discovery, scoping, demos, handover — and the end-to-end capstone." },
 ];
 const schoolOfStage = st => SCHOOLS.find(s => s.key === st.phase);
@@ -907,251 +925,295 @@ const SUBJECTS = [
   { key: "web", name: "Web Development" },
   { key: "backend", name: "Backend & Software" },
   { key: "cloud", name: "Networks, Cloud & Ops" },
+  { key: "security", name: "Security" },
   { key: "ai", name: "AI" },
   { key: "fde", name: "FDE Practice" },
 ];
 const subjectByKey = k => SUBJECTS.find(s => s.key === k) || { key: k, name: k };
 
+/* The master course registry — the approved seven-school catalogue.
+   `code` is the approved catalogue identifier (A1…G8); the internal `id`
+   preserves the original course identifier and all database relationships.
+   Availability statuses (honest, never padded):
+     published   — complete verified learning content exists on the platform
+     in_progress — real content exists, more is being authored or entered
+     planned     — in the approved catalogue; no platform lessons yet
+   `optional: true` marks the optional courses (A9 Calculus). */
 const COURSES = [
-  { id: "start", stage: "s1", school: "A", subjectKey: "orientation", status: "live", track: "core", sort: 0,
+  /* ---------- Start Here (unnumbered orientation — the front door) ---------- */
+  { id: "start", code: null, stage: "s1", school: "A", subjectKey: "orientation", status: "published", sort: 0,
     title: "Start Here: Study Skills & Orientation", subject: "Orientation", difficulty: "Beginner",
     blurb: "How the academy works, how to study maths and code honestly, and how progress is verified.",
     prereq: "None — this is the front door.",
     objectives: ["Understand what a Forward Deployed Engineer does and does not do", "Set up a working study routine you can keep", "Navigate the academy: roadmap, courses, books, labs, projects"] },
-  { id: "lit1", stage: "s1", school: "A", subjectKey: "literacy", status: "planned", track: "core", sort: 1,
-    title: "Computer Literacy & Digital Confidence", subject: "Computer Literacy", difficulty: "Beginner",
-    blurb: "Files, folders, settings, safe accounts and small fixes — feeling in control of the machine before writing a single line of code.",
+
+  /* ---------- SCHOOL A — Mathematics and Digital Foundations ---------- */
+  { id: "lit1", code: "A1", stage: "s1", school: "A", subjectKey: "literacy", status: "in_progress", sort: 1,
+    title: "Computer Literacy and Digital Fundamentals", subject: "Computer Literacy", difficulty: "Beginner",
+    blurb: "From first keypress to confident daily use: the machine, its parts, software, files and folders, the internet and staying safe — the complete beginner's course.",
     prereq: "Start Here (can be taken in parallel).",
-    objectives: ["Organise files and folders so nothing is ever lost", "Use spreadsheets, cloud storage and settings without fear", "Protect accounts with strong passwords and two-step login", "Fix the small everyday problems that stop beginners"] },
-  { id: "fm", stage: "s2", school: "A", subjectKey: "mathematics", status: "live", track: "core", sort: 2,
+    objectives: ["Understand what a computer is and how it works", "Name the hardware parts and what each one does", "Organise files and folders so nothing is ever lost", "Use the internet, email and cloud storage safely"] },
+  { id: "fm", code: "A2", stage: "s2", school: "A", subjectKey: "mathematics", status: "published", sort: 2,
     title: "Foundation Mathematics", subject: "Mathematics", difficulty: "Beginner",
     blurb: "Arithmetic, ratios and percentages taught through market-stall, delivery and budget stories. No prior confidence assumed.",
     prereq: T('stage', 'Stage 1') + " (Start Here) only.",
     objectives: ["Compute confidently with whole numbers, fractions and percentages", "Model cost, revenue and break-even for a small business", "Read and build simple tables and charts"] },
-  { id: "dlit1", stage: "s2", school: "A", subjectKey: "data", status: "planned", track: "core", sort: 3,
-    title: "Data Literacy: Reading Business Numbers", subject: "Data & Analytics", difficulty: "Beginner",
-    blurb: "Averages that mislead, charts that lie, growth rates that hide the base — learning to read the numbers customers quote every day.",
-    prereq: "Foundation Mathematics (in progress is enough).",
-    objectives: ["Interpret averages, spreads and trends correctly", "Spot misleading charts and headline statistics", "Ask the questions that verify a number before trusting it"] },
-  { id: "spr1", stage: "s2", school: "A", subjectKey: "data", status: "planned", track: "elective", sort: 4,
-    title: "Spreadsheet Engineering", subject: "Data & Analytics", difficulty: "Beginner",
-    blurb: "The FDE's fastest analysis tool done properly: structured tables, honest formulas, checks that catch errors.",
-    prereq: "Foundation Mathematics.",
-    objectives: ["Build structured, formula-driven spreadsheet models", "Design a spreadsheet another person can read and audit", "Add error checks that catch broken inputs automatically"] },
-  { id: "algebra", stage: "s3", school: "A", subjectKey: "mathematics", status: "live", track: "core", sort: 5,
-    title: "Algebra Essentials", subject: "Mathematics", difficulty: "Beginner",
+  { id: "algebra", code: "A3", stage: "s3", school: "A", subjectKey: "mathematics", status: "published", sort: 3,
+    title: "Algebra: From Expressions to Quadratics", subject: "Mathematics", difficulty: "Beginner",
     blurb: "From expressions to quadratics: letters that stand for numbers, and equations that answer business questions.",
     prereq: "Stage 2 — Foundation Mathematics.",
     objectives: ["Build and simplify expressions from word problems", "Solve linear equations and check solutions", "Read and interpret straight-line and quadratic graphs"] },
-  { id: "ct1", stage: "s3", school: "A", subjectKey: "cs", status: "planned", track: "core", sort: 6,
-    title: "Computational Thinking", subject: "Computer Science", difficulty: "Beginner",
-    blurb: "Programming is thinking before typing: decomposition, patterns, precise steps and self-checking — taught entirely on paper.",
-    prereq: "Algebra Essentials (in progress is enough).",
-    objectives: ["Break a messy problem into solvable pieces", "Write step-by-step instructions a stranger could follow", "Trace and debug a process before it becomes code"] },
-  { id: "logic", stage: "s4", school: "A", subjectKey: "mathematics", status: "live", track: "core", sort: 7,
-    title: "Logic & Proof", subject: "Mathematics", difficulty: "Intermediate",
-    blurb: "Statements, truth tables and proof techniques — the reasoning layer behind every reliable system.",
-    prereq: "Stage 3 — Algebra Essentials.",
+  { id: "logic", code: "A4", stage: "s4", school: "A", subjectKey: "mathematics", status: "published", sort: 4,
+    title: "Logic, Sets and Proof", subject: "Mathematics", difficulty: "Intermediate",
+    blurb: "Statements, truth tables, sets and proof techniques — the reasoning layer behind every reliable system.",
+    prereq: "Stage 3 — Algebra.",
     objectives: ["Write precise statements with and, or, not and if-then", "Test claims with truth tables and counterexamples", "Apply direct proof and proof by cases to small claims"] },
-  { id: "graphs", stage: "s5", school: "A", subjectKey: "mathematics", status: "live", track: "core", sort: 8,
-    title: "Graphs & Networks", subject: "Mathematics", difficulty: "Intermediate",
-    blurb: "Shortest paths, connectivity and flows — modelling roads, deliveries and networks mathematically.",
+  { id: "ps", code: "A5", stage: "s5", school: "A", subjectKey: "mathematics", status: "published", sort: 5,
+    title: "Mathematical Problem Solving", subject: "Mathematics", difficulty: "Intermediate",
+    blurb: "A repeatable method: understand, plan, solve, check — applied to messy, realistic questions.",
+    prereq: "Stages 2–5 (Graphs and Networks in particular).",
+    objectives: ["Apply the four-step method to unfamiliar problems", "Estimate quantities sensibly and state assumptions", "Check answers for plausibility before trusting them"] },
+  { id: "graphs", code: "A6", stage: "s5", school: "A", subjectKey: "mathematics", status: "published", sort: 6,
+    title: "Graphs and Networks", subject: "Mathematics", difficulty: "Intermediate",
+    blurb: "Shortest paths, connectivity and flows — modelling roads, deliveries and networks mathematically (graph theory, not internet networking).",
     prereq: "Stage 3 and Stage 4.",
     objectives: ["Model real situations as graphs (nodes and edges)", "Find shortest paths and explain what they assume", "Judge reachability and redundancy in small networks"] },
-  { id: "ps", stage: "s5", school: "A", subjectKey: "mathematics", status: "live", track: "core", sort: 9,
-    title: "Problem Solving", subject: "Mathematics", difficulty: "Intermediate",
-    blurb: "A repeatable method: understand, plan, solve, check — applied to messy, realistic questions.",
-    prereq: "Stages 2–5 (Graphs & Networks in particular).",
-    objectives: ["Apply the four-step method to unfamiliar problems", "Estimate quantities sensibly and state assumptions", "Check answers for plausibility before trusting them"] },
-  { id: "stat1", stage: "s5", school: "A", subjectKey: "mathematics", status: "planned", track: "advanced", sort: 10,
-    title: "Business Statistics & Estimation", subject: "Mathematics", difficulty: "Intermediate",
-    blurb: "Sampling, variation and honest comparison — the statistics an FDE needs before touching real data or machine learning.",
-    prereq: "Problem Solving (in progress is enough).",
+  { id: "stat1", code: "A7", stage: "s5", school: "A", subjectKey: "mathematics", status: "planned", sort: 7,
+    title: "Probability and Statistics", subject: "Mathematics", difficulty: "Intermediate",
+    blurb: "Sampling, variation, probability and honest comparison — the statistics an FDE needs before touching real data or machine learning.",
+    prereq: "Mathematical Problem Solving (in progress is enough).",
     objectives: ["Summarise data with the right measure for the question", "Reason about samples, variation and uncertainty", "Compare options honestly (including A/B basics)"] },
-  { id: "prog1", stage: "s6", school: "B", subjectKey: "programming", status: "live", track: "core", sort: 11,
-    title: "Programming Foundations I", subject: "Programming", difficulty: "Beginner",
-    blurb: "First programs with variables, decisions and loops — written, run and tested in the browser sandbox.",
-    prereq: "Stage 5 — Problem Solving recommended; Foundation Mathematics required.",
-    objectives: ["Write and run small JavaScript programs in the sandboxed lab", "Use variables, decisions and loops correctly", "Predict program output before running it — then verify"] },
-  { id: "py1", stage: "s6", school: "B", subjectKey: "programming", status: "planned", track: "core", sort: 12,
-    title: "Python I: First Programs", subject: "Programming", difficulty: "Beginner",
-    blurb: "The curriculum's main working language starts early: variables, decisions, loops and functions in real Python on your own machine.",
-    prereq: "Programming Foundations I (concepts); Algebra Essentials.",
-    objectives: ["Write and run Python programs from an empty file", "Use variables, decisions, loops and functions correctly", "Read a Python error message and fix the usual bugs"] },
-  { id: "py2", stage: "s7", school: "B", subjectKey: "programming", status: "planned", track: "core", sort: 13,
-    title: "Python II: Files, Data & Automation", subject: "Programming", difficulty: "Beginner",
-    blurb: "Lists, dictionaries, files and modules — the Python that turns boring manual work into repeatable scripts.",
-    prereq: "Python I.",
-    objectives: ["Process text and CSV files into summary reports", "Choose between lists and dictionaries and justify it", "Structure a multi-file script a teammate could run"] },
-  { id: "tools1", stage: "s7", school: "B", subjectKey: "programming", status: "planned", track: "core", sort: 14,
-    title: "Developer Tools: Terminal, Editor & Git", subject: "Programming", difficulty: "Beginner",
-    blurb: "The professional environment: the command line, a proper editor and version control — taught gently, one command at a time.",
-    prereq: "Python I (in progress is enough).",
-    objectives: ["Move, inspect and organise files from the terminal", "Commit work in small steps with clear messages", "Branch, pull-request and merge on GitHub"] },
-  { id: "cs1", stage: "s8", school: "B", subjectKey: "cs", status: "planned", track: "core", sort: 15,
-    title: "Computer Science Foundations", subject: "Computer Science", difficulty: "Intermediate",
-    blurb: "Bits and memory, programs as instructions, why things are slow — the machine explained to the person who will debug it.",
-    prereq: "Python II.",
-    objectives: ["Explain bytes, memory and storage in plain words", "Trace what happens between typing a URL and seeing a page", "Say why a program is slow using evidence, not guesses"] },
-  { id: "algo1", stage: "s8", school: "B", subjectKey: "cs", status: "planned", track: "advanced", sort: 16,
-    title: "Algorithms & Data Structures in Practice", subject: "Computer Science", difficulty: "Intermediate",
+  { id: "lin1", code: "A8", stage: "s5", school: "A", subjectKey: "mathematics", status: "planned", sort: 8,
+    title: "Linear Algebra for AI", subject: "Mathematics", difficulty: "Intermediate",
+    blurb: "Vectors, matrices and the geometry behind data and machine learning — the language AI models are written in.",
+    prereq: "Algebra; Probability and Statistics (in progress is enough).",
+    objectives: [] },
+  { id: "calc1", code: "A9", stage: "s5", school: "A", subjectKey: "mathematics", status: "planned", optional: true, sort: 9,
+    title: "Calculus for AI and Optimisation", subject: "Mathematics", difficulty: "Advanced",
+    blurb: "Rates of change and gradients: how learning algorithms know which way to improve. Optional — for learners who want the mathematical depth.",
+    prereq: "Algebra. Optional — take it only if you want the extra depth.",
+    objectives: [] },
+
+  /* ---------- SCHOOL B — Programming and Computer Science ---------- */
+  { id: "ct1", code: "B1", stage: "s6", school: "B", subjectKey: "cs", status: "planned", sort: 10,
+    title: "Computational Thinking and Problem Solving", subject: "Computer Science", difficulty: "Beginner",
+    blurb: "Programming is thinking before typing: decomposition, patterns, precise steps and self-checking — taught entirely on paper.",
+    prereq: "Mathematical Problem Solving (in progress is enough).",
+    objectives: ["Break a messy problem into solvable pieces", "Write step-by-step instructions a stranger could follow", "Trace and debug a process before it becomes code"] },
+  { id: "py1", code: "B2", stage: "s6", school: "B", subjectKey: "programming", status: "planned", sort: 11,
+    title: "Python Programming — Beginner to Advanced", subject: "Programming", difficulty: "Beginner",
+    blurb: "The curriculum's main working language, from first programs on your own machine to files, data, automation and multi-file projects — beginner to advanced in one course.",
+    prereq: "Computational Thinking and Problem Solving; Algebra.",
+    objectives: ["Write and run Python programs from an empty file", "Use variables, decisions, loops and functions correctly", "Process text and CSV files into summary reports", "Structure a multi-file script a teammate could run"] },
+  { id: "oop1", code: "B3", stage: "s7", school: "B", subjectKey: "programming", status: "planned", sort: 12,
+    title: "Object-Oriented Programming and Software Design", subject: "Programming", difficulty: "Intermediate",
+    blurb: "Classes, objects and design that keeps programs manageable as they grow — structure with reasons, not rituals.",
+    prereq: "Python Programming (in progress is enough).",
+    objectives: [] },
+  { id: "algo1", code: "B4", stage: "s8", school: "B", subjectKey: "cs", status: "planned", sort: 13,
+    title: "Data Structures and Algorithms", subject: "Computer Science", difficulty: "Intermediate",
     blurb: "Searching, sorting, hashing and complexity — measured on real data in Python, not memorised for an exam.",
-    prereq: "Computer Science Foundations.",
+    prereq: "Computer Architecture and Operating Systems.",
     objectives: ["Implement and time search and sort in Python", "Choose data structures from evidence", "Reason about algorithm cost in plain language"] },
-  { id: "db1", stage: "s9", school: "C", subjectKey: "data", status: "planned", track: "core", sort: 17,
-    title: "Databases & SQL", subject: "Data & Analytics", difficulty: "Beginner",
-    blurb: "Relational thinking, then real SQL: design a small schema, join tables, change data safely — practised on a sales dataset.",
-    prereq: "Python II (in progress is enough).",
-    objectives: ["Answer multi-table business questions in SQL", "Design a small schema with keys and relationships", "Change data inside a transaction and explain what it protected"] },
-  { id: "web1", stage: "s10", school: "C", subjectKey: "web", status: "planned", track: "core", sort: 18,
-    title: "Web Development: HTML, CSS & JavaScript", subject: "Web Development", difficulty: "Beginner",
+  { id: "tools1", code: "B5", stage: "s7", school: "B", subjectKey: "programming", status: "planned", sort: 14,
+    title: "Git, GitHub, Linux and Developer Tools", subject: "Programming", difficulty: "Beginner",
+    blurb: "The professional environment: the command line, a proper editor and version control — taught gently, one command at a time.",
+    prereq: "Python Programming (in progress is enough).",
+    objectives: ["Move, inspect and organise files from the terminal", "Commit work in small steps with clear messages", "Branch, pull-request and merge on GitHub"] },
+  { id: "cs1", code: "B6", stage: "s8", school: "B", subjectKey: "cs", status: "planned", sort: 15,
+    title: "Computer Architecture and Operating Systems", subject: "Computer Science", difficulty: "Intermediate",
+    blurb: "Bits and memory, programs as instructions, the operating system's job and why things are slow — the machine explained to the person who will debug it.",
+    prereq: "Python Programming — the automation half.",
+    objectives: ["Explain bytes, memory and storage in plain words", "Trace what happens between typing a URL and seeing a page", "Say why a program is slow using evidence, not guesses"] },
+
+  /* ---------- SCHOOL C — Full-Stack Software Engineering ---------- */
+  { id: "web1", code: "C1", stage: "s10", school: "C", subjectKey: "web", status: "planned", sort: 16,
+    title: "HTML, CSS and Web Fundamentals", subject: "Web Development", difficulty: "Beginner",
     blurb: "How the web works, then clean pages that work on a phone and a desktop — ending with a published site.",
-    prereq: "Programming Foundations I; Developer Tools.",
-    objectives: ["Build multi-section pages with clean HTML and CSS", "Make pages react to input with JavaScript", "Publish a website others can open"] },
-  { id: "api1", stage: "s11", school: "C", subjectKey: "backend", status: "planned", track: "core", sort: 19,
-    title: "Backend Engineering & REST APIs", subject: "Backend & Software", difficulty: "Intermediate",
+    prereq: "JavaScript and TypeScript; Git, GitHub, Linux and Developer Tools.",
+    objectives: ["Build multi-section pages with clean HTML and CSS", "Make pages work beautifully on every screen size", "Publish a website others can open"] },
+  { id: "prog1", code: "C2", stage: "s10", school: "C", subjectKey: "programming", status: "in_progress", sort: 17,
+    title: "JavaScript and TypeScript", subject: "Programming", difficulty: "Beginner",
+    blurb: "JavaScript from first principles — values, decisions, loops and functions in the browser sandbox — growing into typed, structured frontends.",
+    prereq: "Stage 5 — Mathematical Problem Solving recommended; Foundation Mathematics required.",
+    objectives: ["Write and run small JavaScript programs in the sandboxed lab", "Use variables, decisions and loops correctly", "Predict program output before running it — then verify"] },
+  { id: "react1", code: "C3", stage: "s10", school: "C", subjectKey: "web", status: "planned", sort: 18,
+    title: "Frontend Development with React", subject: "Web Development", difficulty: "Intermediate",
+    blurb: "Component-based interfaces: building rich, stateful frontends the way modern teams do.",
+    prereq: "HTML, CSS and Web Fundamentals; JavaScript and TypeScript.",
+    objectives: [] },
+  { id: "api1", code: "C4", stage: "s11", school: "C", subjectKey: "backend", status: "planned", sort: 19,
+    title: "Backend Development with Python and FastAPI", subject: "Backend & Software", difficulty: "Intermediate",
     blurb: "The FDE's daily bread: real APIs with routes, validation, honest errors, a database behind them and a public deployment.",
-    prereq: "Databases & SQL; Web Development.",
+    prereq: "SQL, PostgreSQL and Database Engineering; HTML, CSS and Web Fundamentals.",
     objectives: ["Build and run a REST API with five or more routes", "Validate input and return useful error responses", "Connect an API to a database with safe queries"] },
-  { id: "swe1", stage: "s11", school: "C", subjectKey: "backend", status: "planned", track: "core", sort: 20,
-    title: "Software Quality: Testing, Debugging & Review", subject: "Backend & Software", difficulty: "Intermediate",
+  { id: "auth1", code: "C5", stage: "s11", school: "C", subjectKey: "backend", status: "planned", sort: 20,
+    title: "APIs, HTTP, Authentication and Integrations", subject: "Backend & Software", difficulty: "Advanced",
+    blurb: "How customer systems talk and stay safe: HTTP, accounts, sessions, tokens, permissions, webhooks and integrations that survive the other system's bad days.",
+    prereq: "Backend Development with Python and FastAPI; Software Engineering, Testing and Debugging.",
+    objectives: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Receive and verify a webhook safely", "Design retries and idempotency into a connector"] },
+  { id: "db1", code: "C6", stage: "s9", school: "C", subjectKey: "data", status: "planned", sort: 21,
+    title: "SQL, PostgreSQL and Database Engineering", subject: "Data & Analytics", difficulty: "Beginner",
+    blurb: "Relational thinking, then real SQL: design a small schema, join tables, change data safely — practised on a sales dataset.",
+    prereq: "Python Programming (in progress is enough).",
+    objectives: ["Answer multi-table business questions in SQL", "Design a small schema with keys and relationships", "Change data inside a transaction and explain what it protected"] },
+  { id: "swe1", code: "C7", stage: "s11", school: "C", subjectKey: "backend", status: "planned", sort: 22,
+    title: "Software Engineering, Testing and Debugging", subject: "Backend & Software", difficulty: "Intermediate",
     blurb: "Code a team can trust: tests that catch real bugs, debugging by narrowing, refactoring and useful review.",
-    prereq: "Backend Engineering & REST APIs.",
+    prereq: "Backend Development with Python and FastAPI.",
     objectives: ["Write tests that fail before the fix and pass after", "Debug systematically instead of guessing", "Refactor behaviour-preserving and review kindly"] },
-  { id: "auth1", stage: "s11", school: "C", subjectKey: "backend", status: "planned", track: "core", sort: 21,
-    title: "Authentication & Authorization", subject: "Backend & Software", difficulty: "Intermediate",
-    blurb: "Accounts, sessions, tokens and permissions — the security boundary almost every customer system needs.",
-    prereq: "Backend Engineering & REST APIs.",
-    objectives: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Apply role-based permissions without guesswork"] },
-  { id: "int1", stage: "s11", school: "C", subjectKey: "backend", status: "planned", track: "advanced", sort: 22,
-    title: "Integration Patterns & Webhooks", subject: "Backend & Software", difficulty: "Advanced",
-    blurb: "How customer systems actually talk: polling vs webhooks, retries, idempotency and surviving the other system's bad days.",
-    prereq: "Backend Engineering & REST APIs; Software Quality.",
-    objectives: ["Receive and verify a webhook safely", "Design retries and idempotency into a connector", "Diagnose where an integration broke and say so plainly"] },
-  { id: "net1", stage: "s12", school: "D", subjectKey: "cloud", status: "planned", track: "core", sort: 23,
-    title: "Networking Explained Simply", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
-    blurb: "Addresses, DNS, ports and HTTPS — and the diagnostic checklist that turns \"it's down\" into \"it's here\".",
-    prereq: "Computer Science Foundations.",
-    objectives: ["Explain the full path of a request in correct, simple terms", "Use ping, curl and DNS tools to locate a failure", "Read raw HTTP traffic and spot the problem"] },
-  { id: "sec1", stage: "s12", school: "D", subjectKey: "cloud", status: "planned", track: "core", sort: 24,
-    title: "Security Fundamentals", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
+  { id: "sec1", code: "C8", stage: "s11", school: "C", subjectKey: "security", status: "planned", sort: 23,
+    title: "Application Security Fundamentals", subject: "Security", difficulty: "Intermediate",
     blurb: "The attacker's view and the defender's checklist: secrets, least privilege, HTTPS and the habits that prevent incidents.",
-    prereq: "Networking Explained Simply.",
+    prereq: "Computer Networking and Internet Protocols; APIs, HTTP, Authentication and Integrations.",
     objectives: ["Keep secrets out of code and Git", "Apply least privilege to a real setup", "Explain what HTTPS protects and what it does not"] },
-  { id: "cloud1", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", track: "core", sort: 25,
-    title: "Cloud Computing Step by Step", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
+
+  /* ---------- SCHOOL D — Networks, Cloud and Production Engineering ---------- */
+  { id: "net1", code: "D1", stage: "s12", school: "D", subjectKey: "cloud", status: "planned", sort: 24,
+    title: "Computer Networking and Internet Protocols", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
+    blurb: "Addresses, DNS, ports and HTTPS — and the diagnostic checklist that turns \"it's down\" into \"it's here\".",
+    prereq: "Computer Architecture and Operating Systems.",
+    objectives: ["Explain the full path of a request in correct, simple terms", "Use ping, curl and DNS tools to locate a failure", "Read raw HTTP traffic and spot the problem"] },
+  { id: "cloud1", code: "D2", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", sort: 25,
+    title: "Cloud Computing — AWS, Azure and GCP", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
     blurb: "Virtual machines, object storage, managed databases and the bill — safety-first, with billing alarms on day one.",
-    prereq: "Networking & Security; Software Quality.",
+    prereq: "Computer Networking and Internet Protocols; Software Engineering, Testing and Debugging.",
     objectives: ["Run and secure a small virtual machine, then shut it down cleanly", "Deploy an API with configuration outside the code", "Set billing alerts and estimate monthly cost"] },
-  { id: "ops1", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", track: "core", sort: 26,
-    title: "DevOps: Pipelines, Containers & Releases", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
+  { id: "docker1", code: "D3", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", sort: 26,
+    title: "Docker and Containerisation", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
+    blurb: "Packaging applications with everything they need to run — identically, anywhere.",
+    prereq: "Cloud Computing — AWS, Azure and GCP (in progress is enough).",
+    objectives: [] },
+  { id: "ops1", code: "D4", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", sort: 27,
+    title: "DevOps, CI/CD and Infrastructure as Code", subject: "Networks, Cloud & Ops", difficulty: "Intermediate",
     blurb: "Ship repeatedly and safely: CI on every push, containers, environments and a rehearsed restore from backup.",
-    prereq: "Cloud Computing Step by Step.",
-    objectives: ["Build a pipeline that tests and deploys on every push", "Containerise an application and explain the image", "Restore a system from backup and prove it works"] },
-  { id: "obs1", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", track: "advanced", sort: 27,
-    title: "Observability & Incident Response", subject: "Networks, Cloud & Ops", difficulty: "Advanced",
+    prereq: "Cloud Computing — AWS, Azure and GCP; Docker and Containerisation.",
+    objectives: ["Build a pipeline that tests and deploys on every push", "Describe infrastructure as version-controlled code", "Restore a system from backup and prove it works"] },
+  { id: "sysd1", code: "D5", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", sort: 28,
+    title: "System Design and Distributed Systems", subject: "Networks, Cloud & Ops", difficulty: "Advanced",
+    blurb: "Designing systems that span many machines — scale, consistency, failure and the trade-offs between them.",
+    prereq: "DevOps, CI/CD and Infrastructure as Code; Software Engineering, Testing and Debugging.",
+    objectives: [] },
+  { id: "obs1", code: "D6", stage: "s13", school: "D", subjectKey: "cloud", status: "planned", sort: 29,
+    title: "Monitoring, Reliability and Production Operations", subject: "Networks, Cloud & Ops", difficulty: "Advanced",
     blurb: "Logs, metrics and alerts that mean something — and the calm, written incident drill customers remember.",
-    prereq: "DevOps: Pipelines, Containers & Releases.",
+    prereq: "DevOps, CI/CD and Infrastructure as Code.",
     objectives: ["Instrument a service with logs and one useful alert", "Tell signal from noise in monitoring dashboards", "Run a written incident drill and write the honest postmortem"] },
-  { id: "de1", stage: "s14", school: "E", subjectKey: "data", status: "planned", track: "core", sort: 28,
-    title: "Data Engineering: Cleaning & Pipelines", subject: "Data & Analytics", difficulty: "Intermediate",
-    blurb: "The FDE's opening move in almost every engagement: move it, clean it, prove it can be rerun safely.",
-    prereq: "Databases & SQL; Python II.",
-    objectives: ["Clean a genuinely messy file with pandas", "Write a pipeline that reruns without duplicating data", "Add checks that notice bad input early"] },
-  { id: "sqla1", stage: "s14", school: "E", subjectKey: "data", status: "planned", track: "core", sort: 29,
-    title: "Analytical SQL & Data Modelling", subject: "Data & Analytics", difficulty: "Intermediate",
-    blurb: "Window functions, aggregations and star schemas — SQL that answers business questions, not just stores rows.",
-    prereq: "Databases & SQL; Data Engineering (in progress).",
-    objectives: ["Answer analytical business questions in one query", "Model a small star schema for reporting", "Explain grain, keys and slowly changing basics"] },
-  { id: "bi1", stage: "s14", school: "E", subjectKey: "data", status: "planned", track: "core", sort: 30,
-    title: "Dashboards & Business Intelligence", subject: "Data & Analytics", difficulty: "Intermediate",
+
+  /* ---------- SCHOOL E — Data Engineering and Analytics ---------- */
+  { id: "da1", code: "E1", stage: "s14", school: "E", subjectKey: "data", status: "planned", sort: 30,
+    title: "Data Analysis with Python", subject: "Data & Analytics", difficulty: "Intermediate",
+    blurb: "Loading, exploring, questioning and summarising real datasets with Python — the analysis half of data work.",
+    prereq: "Python Programming; Probability and Statistics (in progress is enough).",
+    objectives: [] },
+  { id: "bi1", code: "E2", stage: "s14", school: "E", subjectKey: "data", status: "planned", sort: 31,
+    title: "Data Visualisation and Business Intelligence", subject: "Data & Analytics", difficulty: "Intermediate",
     blurb: "Numbers a customer trusts and actually reads: the right chart, the honest caption, the one number that matters.",
-    prereq: "Data Engineering; Data Literacy.",
+    prereq: "Data Analysis with Python; Data Engineering and ETL Pipelines.",
     objectives: ["Design a dashboard around a real decision", "Pick charts that answer the question asked", "Write captions that state what the numbers mean — and don't"] },
-  { id: "dq1", stage: "s14", school: "E", subjectKey: "data", status: "planned", track: "advanced", sort: 31,
-    title: "Data Quality & Governance", subject: "Data & Analytics", difficulty: "Advanced",
-    blurb: "Trust as an engineering property: freshness, lineage, ownership and the tests that catch silent breakage.",
-    prereq: "Data Engineering; Analytical SQL.",
-    objectives: ["Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can actually keep"] },
-  { id: "ml1", stage: "s15", school: "F", subjectKey: "ai", status: "planned", track: "core", sort: 32,
+  { id: "de1", code: "E3", stage: "s14", school: "E", subjectKey: "data", status: "planned", sort: 32,
+    title: "Data Engineering and ETL Pipelines", subject: "Data & Analytics", difficulty: "Intermediate",
+    blurb: "The FDE's opening move in almost every engagement: move it, clean it, prove it can be rerun safely.",
+    prereq: "SQL, PostgreSQL and Database Engineering; Python Programming.",
+    objectives: ["Clean a genuinely messy file with pandas", "Write a pipeline that reruns without duplicating data", "Add checks that notice bad input early"] },
+  { id: "dq1", code: "E4", stage: "s14", school: "E", subjectKey: "data", status: "planned", sort: 33,
+    title: "Data Warehousing, Data Quality and Governance", subject: "Data & Analytics", difficulty: "Advanced",
+    blurb: "Trust as an engineering property: warehouse modelling, freshness, lineage, ownership and the tests that catch silent breakage.",
+    prereq: "Data Engineering and ETL Pipelines; Data Analysis with Python.",
+    objectives: ["Model a small star schema for reporting", "Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can actually keep"] },
+
+  /* ---------- SCHOOL F — Artificial Intelligence and AI Engineering ---------- */
+  { id: "ml1", code: "F1", stage: "s15", school: "F", subjectKey: "ai", status: "planned", sort: 34,
     title: "Machine Learning Foundations", subject: "AI", difficulty: "Intermediate",
     blurb: "Learning from data without the hype: what models are, how they learn, and when the honest answer is \"not ML\".",
-    prereq: "Data Engineering; Business Statistics.",
+    prereq: "Data Engineering and ETL Pipelines; Probability and Statistics.",
     objectives: ["Explain in plain words how a model learns from examples", "Train and evaluate a regression and a classification model", "Detect overfitting and argue for or against ML on a real problem"] },
-  { id: "dl1", stage: "s15", school: "F", subjectKey: "ai", status: "planned", track: "core", sort: 33,
-    title: "Deep Learning & Neural Networks", subject: "AI", difficulty: "Advanced",
+  { id: "mlp1", code: "F2", stage: "s15", school: "F", subjectKey: "ai", status: "planned", sort: 35,
+    title: "Practical Machine Learning with Scikit-learn", subject: "AI", difficulty: "Intermediate",
+    blurb: "The hands-on ML workflow with scikit-learn: prepare, train, evaluate, iterate — on realistic business datasets.",
+    prereq: "Machine Learning Foundations.",
+    objectives: [] },
+  { id: "dl1", code: "F3", stage: "s15", school: "F", subjectKey: "ai", status: "planned", sort: 36,
+    title: "Deep Learning and Neural Networks", subject: "AI", difficulty: "Advanced",
     blurb: "Why deep learning took over: layers, gradients and training dynamics — built small, watched closely, explained honestly.",
     prereq: "Machine Learning Foundations.",
     objectives: ["Build and train a small neural network", "Explain gradients and why training fails", "Judge when deep learning is overkill"] },
-  { id: "ai1", stage: "s16", school: "F", subjectKey: "ai", status: "live", track: "core", sort: 34,
-    title: "AI Engineering I: Grounded Assistants", subject: "AI", difficulty: "Advanced",
-    blurb: "How retrieval-grounded assistants really work: sources, grounding, refusals and honest evaluation.",
+  { id: "cvnlp1", code: "F4", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 37,
+    title: "Computer Vision and Natural Language Processing", subject: "AI", difficulty: "Advanced",
+    blurb: "How machines see images and read text — the applied deep-learning domains customers ask for by name.",
+    prereq: "Deep Learning and Neural Networks.",
+    objectives: [] },
+  { id: "ai1", code: "F5", stage: "s16", school: "F", subjectKey: "ai", status: "in_progress", sort: 38,
+    title: "Generative AI and Large Language Models", subject: "AI", difficulty: "Advanced",
+    blurb: "What large language models are, why they hallucinate, and how grounded assistants are built on top of them — honestly evaluated.",
     prereq: "Stages 6–15 (or strong programming background).",
     objectives: ["Explain retrieval, grounding and refusals in plain language", "Build a tiny FAQ assistant with a grounded answer rule", "Evaluate answers with a small test set"] },
-  { id: "gen1", stage: "s16", school: "F", subjectKey: "ai", status: "planned", track: "core", sort: 35,
-    title: "Working with LLMs: Prompts & Structured Outputs", subject: "AI", difficulty: "Advanced",
+  { id: "gen1", code: "F6", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 39,
+    title: "Prompt Engineering and Structured Outputs", subject: "AI", difficulty: "Advanced",
     blurb: "Tokens, context windows, system prompts and reliable output structure — the working knowledge behind every AI feature.",
-    prereq: "AI Engineering I; Deep Learning (in progress).",
+    prereq: "Generative AI and Large Language Models (in progress); Deep Learning and Neural Networks.",
     objectives: ["Explain what an LLM does and where it fails, without hype", "Design prompts with the right context and output structure", "Call an LLM API from Python and handle its failures"] },
-  { id: "rag1", stage: "s16", school: "F", subjectKey: "ai", status: "planned", track: "core", sort: 36,
-    title: "Retrieval-Augmented Generation & Search", subject: "AI", difficulty: "Advanced",
+  { id: "rag1", code: "F7", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 40,
+    title: "Embeddings, Vector Databases and Retrieval-Augmented Generation (RAG)", subject: "AI", difficulty: "Advanced",
     blurb: "The workhorse of customer AI: chunking, embeddings, vector search and cited answers over the customer's own documents.",
-    prereq: "Working with LLMs.",
+    prereq: "Prompt Engineering and Structured Outputs.",
     objectives: ["Build a RAG pipeline over a document set", "Choose chunking and retrieval settings from evidence", "Return answers with citations a customer can check"] },
-  { id: "ag1", stage: "s16", school: "F", subjectKey: "ai", status: "planned", track: "advanced", sort: 37,
-    title: "AI Agents & Tool Use", subject: "AI", difficulty: "Advanced",
+  { id: "ag1", code: "F8", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 41,
+    title: "AI Agents, Tools and Workflow Orchestration", subject: "AI", difficulty: "Advanced",
     blurb: "LLMs that act: tools, plans and guardrails — with the failure modes that make agents exciting and dangerous.",
-    prereq: "Retrieval-Augmented Generation & Search.",
+    prereq: "Embeddings, Vector Databases and RAG.",
     objectives: ["Give an LLM tools and bound its permissions", "Design an agent loop that fails safely", "Test agent behaviour before trusting it"] },
-  { id: "pev1", stage: "s16", school: "F", subjectKey: "ai", status: "planned", track: "core", sort: 38,
-    title: "Production AI: Evaluation, Safety & Cost", subject: "AI", difficulty: "Advanced",
-    blurb: "Shipping AI responsibly: eval sets, guardrails, monitoring drift and the monthly cost estimate before the customer asks.",
-    prereq: "Retrieval-Augmented Generation & Search.",
-    objectives: ["Build an evaluation set that catches regressions", "Add guardrails and monitor drift in production", "Estimate and reduce cost and latency"] },
-  { id: "fde1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 39,
-    title: "Customer Discovery & Communication", subject: "FDE Practice", difficulty: "Intermediate",
-    blurb: "Hearing what the customer means rather than what they say: interviews, observation and findings they confirm.",
-    prereq: "Python I onward — start practising early with real or role-played customers.",
-    objectives: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Separate the stated request from the underlying problem"] },
-  { id: "fde2", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 40,
-    title: "Scoping, Estimation & Proposals", subject: "FDE Practice", difficulty: "Intermediate",
-    blurb: "Turning vague requests into staged, honest proposals — with assumptions written down and success defined before building.",
-    prereq: "Customer Discovery; one build course (APIs or Data Engineering).",
-    objectives: ["Scope a project into stages with clear boundaries", "Give an estimate with its assumptions stated", "Define success metrics before building, not after"] },
-  { id: "fde3", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 41,
-    title: "Demos, Difficult News & Trust", subject: "FDE Practice", difficulty: "Intermediate",
-    blurb: "Demos that land, setbacks delivered early, and the trust that survives both — practised in role-play.",
-    prereq: "Scoping, Estimation & Proposals.",
-    objectives: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Handle scope change and pushback professionally"] },
-  { id: "sa1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 42,
-    title: "Solution Architecture for FDEs", subject: "FDE Practice", difficulty: "Advanced",
-    blurb: "Putting the pieces together under real constraints: data, backend, AI, deployment — and the trade-offs written down.",
-    prereq: "Cloud & DevOps; Data Engineering; Production AI.",
-    objectives: ["Design a small system end to end and justify each piece", "Choose boring, maintainable technology under constraints", "Document architecture so a successor can extend it"] },
-  { id: "eth1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 43,
-    title: "Ethics, Privacy & Responsible AI", subject: "FDE Practice", difficulty: "Intermediate",
-    blurb: "The questions customers now ask in every meeting: fairness, privacy, data protection and honest limits of AI systems.",
-    prereq: "Python II onward — concepts apply from the first data course.",
+  { id: "eth1", code: "F9", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 42,
+    title: "LLM Evaluation, AI Safety and Guardrails", subject: "AI", difficulty: "Advanced",
+    blurb: "The questions customers now ask in every meeting: measuring AI quality, privacy, fairness, guardrails and the honest limits of AI systems.",
+    prereq: "Python Programming onward — concepts apply from the first data course.",
     objectives: ["Apply data-protection thinking to a real project", "Spot fairness and privacy risks in a data or AI design", "State an AI system's limits honestly to a customer"] },
-  { id: "bus1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "elective", sort: 44,
-    title: "Business & Finance Fluency", subject: "FDE Practice", difficulty: "Beginner",
-    blurb: "Margin, unit economics and the customer's P&L — the language that makes technical decisions make business sense.",
-    prereq: "Foundation Mathematics.",
-    objectives: ["Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect", "Speak the customer's financial language in proposals"] },
-  { id: "tw1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 45,
-    title: "Technical Writing & Documentation", subject: "FDE Practice", difficulty: "Beginner",
-    blurb: "The deliverable that outlives the project: READMEs, runbooks and handover documents a stranger can follow.",
-    prereq: "Developer Tools; any build course.",
-    objectives: ["Write a README a stranger can follow", "Keep a runbook that survives an incident", "Document decisions and their reasons, not just steps"] },
-  { id: "cap1", stage: "s18", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 46,
-    title: "Capstone: End-to-End FDE Deployment", subject: "FDE Practice", difficulty: "Advanced",
-    blurb: "The full engagement, start to finish: understand the problem, design, build, integrate, test, deploy, monitor, explain, hand over.",
-    prereq: "Solution Architecture; Production AI; Demos & Trust — the whole programme converges here.",
-    objectives: ["Deliver a working system that solves a stated business need", "Integrate APIs, a database and AI where they genuinely help", "Test, deploy, monitor and hand over the system professionally"] },
-  { id: "career1", stage: "s18", school: "G", subjectKey: "fde", status: "planned", track: "core", sort: 47,
-    title: "Career Launch: Portfolio & Interviews", subject: "FDE Practice", difficulty: "Beginner",
+  { id: "pev1", code: "F10", stage: "s16", school: "F", subjectKey: "ai", status: "planned", sort: 43,
+    title: "Production AI Engineering and LLMOps", subject: "AI", difficulty: "Advanced",
+    blurb: "Shipping AI responsibly: eval sets, monitoring drift, incident playbooks and the monthly cost estimate before the customer asks.",
+    prereq: "Embeddings, Vector Databases and RAG; Monitoring, Reliability and Production Operations.",
+    objectives: ["Build an evaluation set that catches regressions", "Add guardrails and monitor drift in production", "Estimate and reduce cost and latency"] },
+
+  /* ---------- SCHOOL G — Forward Deployed Engineering and Professional Practice ---------- */
+  { id: "fde1", code: "G1", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 44,
+    title: "Business Analysis and Customer Discovery", subject: "FDE Practice", difficulty: "Intermediate",
+    blurb: "Hearing what the customer means rather than what they say — and reading the business around it: interviews, observation, findings they confirm, and the customer's P&L.",
+    prereq: "Python Programming onward — start practising early with real or role-played customers.",
+    objectives: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect"] },
+  { id: "fde2", code: "G2", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 45,
+    title: "Requirements Engineering and Problem Definition", subject: "FDE Practice", difficulty: "Intermediate",
+    blurb: "Turning vague requests into staged, honest proposals — with assumptions written down and success defined before building.",
+    prereq: "Business Analysis and Customer Discovery; one build course (APIs or Data Engineering).",
+    objectives: ["Scope a project into stages with clear boundaries", "Give an estimate with its assumptions stated", "Define success metrics before building, not after"] },
+  { id: "fde3", code: "G3", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 46,
+    title: "Technical Communication and Client Collaboration", subject: "FDE Practice", difficulty: "Intermediate",
+    blurb: "Demos that land, setbacks delivered early, and the writing that outlives the project: READMEs, runbooks and handover documents.",
+    prereq: "Requirements Engineering and Problem Definition.",
+    objectives: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Write a README a stranger can follow", "Keep a runbook that survives an incident"] },
+  { id: "ent1", code: "G4", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 47,
+    title: "Enterprise Systems and Legacy Integrations", subject: "FDE Practice", difficulty: "Advanced",
+    blurb: "Working with the systems real customers already have: ERP, legacy APIs and careful, reversible integration.",
+    prereq: "APIs, HTTP, Authentication and Integrations; Requirements Engineering and Problem Definition.",
+    objectives: [] },
+  { id: "sa1", code: "G5", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 48,
+    title: "Solution Architecture and Technical Decision-Making", subject: "FDE Practice", difficulty: "Advanced",
+    blurb: "Putting the pieces together under real constraints: data, backend, AI, deployment — and the trade-offs written down.",
+    prereq: "Cloud, DevOps and System Design; Data Engineering; Production AI Engineering and LLMOps.",
+    objectives: ["Design a small system end to end and justify each piece", "Choose boring, maintainable technology under constraints", "Document architecture so a successor can extend it"] },
+  { id: "deploy1", code: "G6", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 49,
+    title: "Production Deployment, Customer Adoption and Handover", subject: "FDE Practice", difficulty: "Intermediate",
+    blurb: "Taking a working system live at the customer, winning adoption, and handing it over cleanly.",
+    prereq: "Cloud Computing; Technical Communication and Client Collaboration.",
+    objectives: [] },
+  { id: "pm1", code: "G7", stage: "s17", school: "G", subjectKey: "fde", status: "planned", sort: 50,
+    title: "Project Management and Delivery", subject: "FDE Practice", difficulty: "Beginner",
+    blurb: "Planning, tracking and delivering work customers can rely on — scope, risk and honest status reporting.",
+    prereq: "Requirements Engineering and Problem Definition.",
+    objectives: [] },
+  { id: "career1", code: "G8", stage: "s18", school: "G", subjectKey: "fde", status: "planned", sort: 51,
+    title: "FDE Career Preparation and Technical Interviews", subject: "FDE Practice", difficulty: "Beginner",
     blurb: "Turning the work into offers: case studies, a portfolio a stranger can navigate, and honest interview practice.",
-    prereq: "Capstone (in progress).",
+    prereq: "The FDE practice courses (in progress) — the capstone project runs alongside.",
     objectives: ["Write case studies that explain decisions, not just results", "Present a portfolio in five minutes", "Complete mock technical and behavioural interviews"] },
 ];
 
@@ -2586,8 +2648,11 @@ const DATA = {
   subjectByKey, schoolOfStage,
   courseById: id => COURSES.find(c => c.id === id),
   coursesOfSchool: k => COURSES.filter(c => c.school === k),
-  liveCourses: () => COURSES.filter(c => c.status === "live"),
-  plannedCourses: () => COURSES.filter(c => c.status !== "live"),
+  publishedCourses: () => COURSES.filter(c => c.status === "published"),
+  inProgressCourses: () => COURSES.filter(c => c.status === "in_progress"),
+  plannedCourses: () => COURSES.filter(c => c.status === "planned"),
+  optionalCourses: () => COURSES.filter(c => c.optional),
+  availableCourses: () => COURSES.filter(c => c.status === "published" || c.status === "in_progress"),
   syllabusOf: id => SYLLABI[id] || null,
   lessonsOf: cid => LESSONS.filter(l => l.course === cid),
   lessonById: id => LESSONS.find(l => l.id === id),
@@ -2643,18 +2708,64 @@ syllabus({
 });
 
 syllabus({
-  id: "lit1", status: "planned", hours: 25, audience: "Learners who use a computer for browsing and messages but do not feel in control of it.",
-  outcomes: ["Organise files and folders so nothing is lost", "Use settings, cloud storage and spreadsheets calmly", "Protect accounts with strong passwords and two-step login", "Fix small everyday problems and know when to ask for help"],
-  tools: ["Windows or macOS computer", "A browser", "A free cloud storage account", "A spreadsheet app (Excel, Google Sheets or LibreOffice)"],
-  assessment: "Practical checklist tasks (folder tree, backup habit, password manager) plus a final knowledge check per module.",
+  id: "lit1", status: "planned", hours: 57,
+  note: "The complete textbook — 6 modules, 38 chapters, 114 lessons — is written and verified. Interactive lessons are being entered into the platform module by module.",
+  audience: "Absolute beginners who use a computer for browsing and messages but do not feel in control of it.",
+  outcomes: ["Understand what a computer is and how it works", "Name the hardware parts and what each one does", "Work confidently with software, files and folders", "Use the internet, email and cloud storage safely", "Protect accounts, data and personal information"],
+  tools: ["Windows or macOS computer", "A browser", "The Course 1 textbook (FDE Academy)"],
+  assessment: "A knowledge check per chapter in the platform edition; practical checklist tasks per module.",
   projects: ["P1.0 Personal learning setup (folder structure + backup habit)"], prereqCodes: [],
   modules: [
-    { title: "The machine in front of you", chapters: [
-      { title: "1. Files, folders and drives", lessons: [L("What a file really is", 20), L("Folder trees that stay findable", 25), L("Naming things so future-you understands", 15)] },
-      { title: "2. Memory, storage and settings", lessons: [L("Memory vs storage in plain words", 20), L("The settings you actually need", 20), L("Installing and removing software safely", 25)] } ] },
-    { title: "Working confidently", chapters: [
-      { title: "3. Spreadsheets and documents", lessons: [L("A first table with a formula", 25), L("Formats: CSV, PDF, DOCX and what they are for", 20)] },
-      { title: "4. Staying safe and recoverable", lessons: [L("Passwords, managers and two-step login", 25), L("Backups: the 3-2-1 habit", 20), L("A troubleshooting journal of your own", 15)] } ] },
+    { title: "Getting to Know Computers", chapters: [
+      { title: "What Is a Computer?", lessons: [L("Lesson 1 — What a computer really does", 30), L("Lesson 2 — Hardware and software: the two halves", 30), L("Lesson 3 — The operating system: your computer's manager", 30)] },
+      { title: "Why Do We Use Computers?", lessons: [L("Lesson 1 — Four big reasons people use computers", 30), L("Lesson 2 — The partnership: what machines do best, what people do best", 30), L("Lesson 3 — The honest price: costs, dependence, and safety", 30)] },
+      { title: "How Does a Computer Work?", lessons: [L("Lesson 1 — The instruction cycle: the processor's routine", 30), L("Lesson 2 — Switches and the binary system: how a machine counts", 30), L("Lesson 3 — From list to app: one program's journey", 30)] },
+      { title: "Input, Processing, Output and Storage", lessons: [L("Lesson 1 — Input and processing: the front of the house", 30), L("Lesson 2 — Output and storage: the back of the house, and its arithmetic", 30), L("Lesson 3 — The four stages as one journey, and its limits", 30)] },
+      { title: "Different Types of Computers", lessons: [L("Lesson 1 — The four personal shapes", 30), L("Lesson 2 — Beyond your pocket: servers, hidden computers, and the cloud", 30), L("Lesson 3 — The module's close: one story, and what comes next", 30)] },
+    ] },
+    { title: "Understanding Computer Hardware", chapters: [
+      { title: "What Is Computer Hardware?", lessons: [L("Lesson 1 — Sorting hardware by the four stages", 30), L("Lesson 2 — Inside and outside: internal parts and peripherals", 30), L("Lesson 3 — The connectors' corridor: a first look at ports and cables", 30)] },
+      { title: "The CPU: The Brain of the Computer", lessons: [L("Lesson 1 — The chip and its neighbourhood", 30), L("Lesson 2 — Speed: what the GHz number honestly says", 30), L("Lesson 3 — Cores: the workers inside one worker", 30)] },
+      { title: "Understanding RAM and Memory", lessons: [L("Lesson 1 — RAM: the desk, defined at last", 30), L("Lesson 2 — The overflow: what slow actually is", 30), L("Lesson 3 — How much desk does a life need?", 30)] },
+      { title: "Hard Drives, SSDs and Storage", lessons: [L("Lesson 1 — The cabinet and its two designs", 30), L("Lesson 2 — The numbers: what a terabyte holds, and what full means", 30), L("Lesson 3 — The keeper's duty: backup as a system", 30)] },
+      { title: "Input Devices and Output Devices", lessons: [L("Lesson 1 — The gate: input devices, one by one", 30), L("Lesson 2 — The delivery: output devices, with the screen as centrepiece", 30), L("Lesson 3 — The merger: touchscreens, and choosing your devices", 30)] },
+      { title: "Ports, Cables and Other Computer Parts", lessons: [L("Lesson 1 — The wall: ports, named and recognised", 30), L("Lesson 2 — The corridors: cables, wireless, and the quiet services", 30), L("Lesson 3 — The whole machine: the module's close", 30)] },
+    ] },
+    { title: "Understanding Software", chapters: [
+      { title: "What Is Software?", lessons: [L("Lesson 1 — The invisible half: software defined and sorted", 30), L("Lesson 2 — The journey: from click to running app", 30), L("Lesson 3 — The honest character: copied, updated, broken", 30)] },
+      { title: "System Software and Application Software", lessons: [L("Lesson 1 — The household: system software at work", 30), L("Lesson 2 — The guests: application software and its families", 30), L("Lesson 3 — The etiquette: layers, handshakes, and discipline", 30)] },
+      { title: "What Is an Operating System?", lessons: [L("Lesson 1 — The manager's job, examined", 30), L("Lesson 2 — The manager's faces: what you see and touch", 30), L("Lesson 3 — One manager idea, many machines", 30)] },
+      { title: "How Windows and Linux Work", lessons: [L("Lesson 1 — Two households, one job", 30), L("Lesson 2 — The five duties, side by side", 30), L("Lesson 3 — Living with a household", 30)] },
+      { title: "Installing, Updating and Removing Applications", lessons: [L("Lesson 1 — Installing: seating a guest properly", 30), L("Lesson 2 — Updating: the mends, in order", 30), L("Lesson 3 — Removing: leaving cleanly, and the module's close", 30)] },
+    ] },
+    { title: "Working with Files and Folders", chapters: [
+      { title: "What Is a File?", lessons: [L("Lesson 1 — The file: a named piece of information, kept", 30), L("Lesson 2 — The family's files and the machine's files", 30), L("Lesson 3 — Files everywhere, copies and originals, and the module's road", 30)] },
+      { title: "What Is a Folder?", lessons: [L("Lesson 1 — The folder: a container that holds containers", 30), L("Lesson 2 — Working with folders: create, fill, read, discipline", 30), L("Lesson 3 — The family's own tree, and the module's road", 30)] },
+      { title: "Creating and Organising Folders", lessons: [L("Lesson 1 — Building the tree: the sketch becomes wood", 30), L("Lesson 2 — The gathering: every parcel home, or honestly waiting", 30), L("Lesson 3 — Keeping the tree: the rhythm, the rule, and the road", 30)] },
+      { title: "File Names, Extensions and File Types", lessons: [L("Lesson 1 — The two-part name: label, dot, extension", 30), L("Lesson 2 — Working the name: rename, costume, setting, search", 30), L("Lesson 3 — The types in the wild, and the wait folder's promised end", 30)] },
+      { title: "Copying, Moving, Renaming and Deleting Files", lessons: [L("Lesson 1 — Copy and move: the two great acts", 30), L("Lesson 2 — Rename in batches, delete to the bin, and the stick", 30), L("Lesson 3 — The safe-handling rules, and the module's road", 30)] },
+      { title: "Understanding File Paths", lessons: [L("Lesson 1 — The path: the tree's address, written", 30), L("Lesson 2 — Using the path: the save dialog, the shortcuts, the wild", 30), L("Lesson 3 — The path habit, the stale address, and the road", 30)] },
+      { title: "Backups and File Recovery", lessons: [L("Lesson 1 — Why files die, and the rule that answers", 30), L("Lesson 2 — The copies' ceremonies, the rhythms, and the recovery", 30), L("Lesson 3 — The family's plan, the ladder walked, and the module's close", 30)] },
+    ] },
+    { title: "Understanding the Internet", chapters: [
+      { title: "What Is the Internet?", lessons: [L("Lesson 1 — A world of connected computers", 30), L("Lesson 2 — A page's journey: what happens when a website opens", 30), L("Lesson 3 — Everything rides the roads, and the module's map", 30)] },
+      { title: "What Is the World Wide Web?", lessons: [L("Lesson 1 — The web: the pages-and-links service", 30), L("Lesson 2 — The page's journey: fetched, drawn, opened", 30), L("Lesson 3 — Websites, the file nature, and the module's road", 30)] },
+      { title: "Websites and Web Browsers", lessons: [L("Lesson 1 — The window: the browser's furniture, owned", 30), L("Lesson 2 — Walking the sites: the roof, the door, the rooms", 30), L("Lesson 3 — Making the browser the family's: the shelf, and the road", 30)] },
+      { title: "Understanding Web Addresses (URLs)", lessons: [L("Lesson 1 — The address, read part by part", 30), L("Lesson 2 — The trust checklist: six questions, in order", 30), L("Lesson 3 — Judgement in the wild, and trust as a scale", 30)] },
+      { title: "Searching for Information Online", lessons: [L("Lesson 1 — The index: what the search engine honestly is", 30), L("Lesson 2 — The asking: keywords, the results page, the loop", 30), L("Lesson 3 — The search in the wild, and the trust connection", 30)] },
+      { title: "Uploading and Downloading Files", lessons: [L("Lesson 1 — The two directions: arriving and leaving", 30), L("Lesson 2 — The ceremonies: the download's beats, the upload's doors", 30), L("Lesson 3 — The fleet's transfers, the discipline's summary, and the road", 30)] },
+      { title: "Email and Online Communication", lessons: [L("Lesson 1 — The anatomy of an email that gets read", 30), L("Lesson 2 — Attachments: the parcel discipline, both directions", 30), L("Lesson 3 — The inbox in the wild, and the module's road", 30)] },
+      { title: "Cloud Storage and Online Collaboration", lessons: [L("Lesson 1 — The vault: what the cloud honestly is", 30), L("Lesson 2 — The doors: sharing with exactly the right permission", 30), L("Lesson 3 — Working together, and the module's close", 30)] },
+    ] },
+    { title: "Digital Safety and Productivity", chapters: [
+      { title: "Creating Strong Passwords", lessons: [L("Lesson 1 — The locks: what the keys guard, and why they fail", 30), L("Lesson 2 — The craft: the passphrase, the manager, the invented answers", 30), L("Lesson 3 — The audit: the family's doors, listed and re-keyed", 30)] },
+      { title: "Understanding Two-Factor Authentication", lessons: [L("Lesson 1 — The two locks: knowing and having", 30), L("Lesson 2 — The craft: turn it on, log in with it, print the spares", 30), L("Lesson 3 — The audit and the drill: every important door, two locks", 30)] },
+      { title: "Online Scams, Phishing and Malware", lessons: [L("Lesson 1 — The attacks, named: the script, the costume, the harm", 30), L("Lesson 2 — The defences: the refusal drilled, the guards standing", 30), L("Lesson 3 — The six red flags, the response plan, and the road", 30)] },
+      { title: "Protecting Personal Information", lessons: [L("Lesson 1 — The ladder: what the details are, and where they live", 30), L("Lesson 2 — The sharing: the checklist, the sweep, the constitution", 30), L("Lesson 3 — The sweep's audit, the breach morning, and the road", 30)] },
+      { title: "Safe Software Installation and Updates", lessons: [L("Lesson 1 — The doors: the official sources, and the fake buttons", 30), L("Lesson 2 — The patches: the walls' maintenance, scheduled", 30), L("Lesson 3 — The audit: the guests, their sources, their walls", 30)] },
+      { title: "Digital Documents and Productivity Tools", lessons: [L("Lesson 1 — The wardrobe: the formats, and the live table", 30), L("Lesson 2 — The kit: one tool per job, the shortcuts, the time machine", 30), L("Lesson 3 — The tool audit, the first live table, and the road", 30)] },
+      { title: "Introduction to the Command Line", lessons: [L("Lesson 1 — The direct line: the terminal, the prompt, the sentence", 30), L("Lesson 2 — The five verbs: the household's vocabulary", 30), L("Lesson 3 — The first session, the right tool, and the course's close", 30)] },
+    ] },
   ],
 });
 
@@ -2672,37 +2783,7 @@ syllabus({
   ],
 });
 
-syllabus({
-  id: "dlit1", status: "planned", hours: 15, audience: "Learners comfortable with Foundation Mathematics who want to read business numbers critically.",
-  outcomes: ["Interpret averages, spreads and trends correctly", "Spot misleading charts and headline statistics", "Ask the questions that verify a number"],
-  tools: ["A spreadsheet app", "Real published charts (news, reports)"],
-  assessment: "Knowledge checks per chapter; a critique task on a real published chart.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "Reading numbers", chapters: [
-      { title: "3. Averages and spread", lessons: [L("Mean, median and the skew that chooses between them", 25), L("Spread: how different the numbers really are", 20)] },
-      { title: "4. Trends and comparisons", lessons: [L("Percentage change and the base it hides", 25), L("Index numbers and 'up 12% since when?'", 20)] } ] },
-    { title: "Reading pictures", chapters: [
-      { title: "5. Charts that answer questions", lessons: [L("The right chart for the question", 25), L("Axes, baselines and truncated bars", 20)] },
-      { title: "6. Lying with statistics (defence)", lessons: [L("Correlation is not causation", 25), L("Sampling: who is missing from the number?", 20)] } ] },
-  ],
-});
 
-syllabus({
-  id: "spr1", status: "planned", hours: 18, audience: "Learners who will deliver their first analyses as spreadsheets before any code.",
-  outcomes: ["Build structured, formula-driven spreadsheet models", "Design sheets another person can audit", "Add checks that catch broken inputs"],
-  tools: ["Excel, Google Sheets or LibreOffice Calc"],
-  assessment: "Knowledge checks; a graded model build with an audit trail.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "Structured sheets", chapters: [
-      { title: "7. Tables and references", lessons: [L("One fact in one place: input blocks", 25), L("Lookups that do not quietly break", 25)] },
-      { title: "8. Formulas that scale", lessons: [L("Absolute and relative references", 20), L("Named ranges and self-documenting models", 20)] } ] },
-    { title: "Trustworthy sheets", chapters: [
-      { title: "9. Checks and errors", lessons: [L("Cross-checks and control totals", 25), L("Conditional formats that flag trouble", 20)] },
-      { title: "10. Sharing", lessons: [L("Protecting cells and sheets", 20), L("Printing and PDF exports that fit", 15)] } ] },
-  ],
-});
 
 syllabus({
   id: "algebra", status: "live", hours: 2, audience: "Learners who finished Foundation Mathematics and need letters-that-stand-for-numbers.",
@@ -2791,6 +2872,22 @@ syllabus({
       { title: "20. Practice", lessons: [L("Reading a real results table", 25), L("Writing the honest summary", 20)] } ] },
   ],
 });
+syllabus({
+  id: "lin1", status: "planned", pending: true, hours: 0,
+  audience: "Learners completing the mathematics school who will work with data, machine learning or AI.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["algebra", "stat1"],
+  modules: [],
+});
+syllabus({
+  id: "calc1", status: "planned", pending: true, hours: 0, optional: true,
+  audience: "Learners who want the mathematical depth behind optimisation and learning algorithms. Optional course.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["algebra"],
+  modules: [],
+});
 
 /* ================= SCHOOL B — Programming and Computer Science ================= */
 
@@ -2809,11 +2906,11 @@ syllabus({
 });
 
 syllabus({
-  id: "py1", status: "planned", hours: 40, audience: "Learners who finished Programming Foundations I (or can already read basic code) and are starting Python.",
-  outcomes: ["Write and run Python from an empty file", "Use variables, decisions, loops and functions", "Read error messages and fix the usual bugs"],
-  tools: ["Python 3 installed on your machine", "A proper editor (VS Code)", "The terminal"],
-  assessment: "Per-chapter exercises with worked solutions; three mini-programs reviewed against checklists.",
-  projects: ["P2.1 The Expense Tracker (Python edition)"], prereqCodes: ["prog1"],
+  id: "py1", status: "planned", hours: 85, audience: "Learners who finished Computational Thinking and are starting Python — one course from first program to advanced automation.",
+  outcomes: ["Write and run Python from an empty file", "Use variables, decisions, loops and functions", "Read error messages and fix the usual bugs", "Process text and CSV files into summaries", "Structure a multi-file script a teammate could run"],
+  tools: ["Python 3 installed on your machine", "A proper editor (VS Code)", "The terminal", "The csv, pathlib and json modules", "A virtual environment"],
+  assessment: "Per-chapter exercises with worked solutions; three mini-programs reviewed against checklists; graded scripts (auto-checked outputs) plus a code-review exchange.",
+  projects: ["P2.1 The Expense Tracker (Python edition)", "P2.2 The Sales Report Automator"], prereqCodes: ["ct1"],
   modules: [
     { title: "Python from zero", chapters: [
       { title: "21. First steps", lessons: [L("Install Python and run your first file", 25), L("Variables, numbers and strings", 30), L("Decisions and loops, in Python", 30)] },
@@ -2821,24 +2918,15 @@ syllabus({
     { title: "Real little programs", chapters: [
       { title: "23. Collections", lessons: [L("Lists: ordered workhorses", 30), L("Dictionaries: labelled data", 30), L("Choosing between them, with reasons", 25)] },
       { title: "24. Mini-projects", lessons: [L("Expense calculator", 35), L("A small text game", 35), L("A file-based report generator (preview)", 35)] } ] },
-  ],
-});
-
-syllabus({
-  id: "py2", status: "planned", hours: 45, audience: "Learners with Python I who want automation: files, data and reusable structure.",
-  outcomes: ["Process text and CSV files into summaries", "Choose data structures from evidence", "Structure a multi-file script a teammate could run"],
-  tools: ["Python 3 + VS Code", "The csv, pathlib and json modules", "A virtual environment"],
-  assessment: "Graded scripts (auto-checked outputs) plus a code-review exchange.",
-  projects: ["P2.2 The Sales Report Automator"], prereqCodes: ["py1"],
-  modules: [
     { title: "Files and data", chapters: [
       { title: "25. Files", lessons: [L("Reading and writing text files", 30), L("CSV in, tidy tables out", 30), L("JSON: data that travels", 25)] },
       { title: "26. Comprehensions and errors", lessons: [L("Comprehensions: loops that build data", 30), L("Exceptions: failing usefully", 30)] } ] },
     { title: "Automation", chapters: [
-      { title: "27. Modules and structure", lessons: [L("Splitting code into modules", 30), L("Virtual environments and packages", 25), L(" argparse: scripts with knobs", 25)] },
+      { title: "27. Modules and structure", lessons: [L("Splitting code into modules", 30), L("Virtual environments and packages", 25), L("argparse: scripts with knobs", 25)] },
       { title: "28. Automation patterns", lessons: [L("Walking folders safely", 30), L("Logging what a script did", 25), L("Scheduling on your own machine (cron/task manager)", 25)] } ] },
   ],
 });
+
 
 syllabus({
   id: "tools1", status: "planned", hours: 25, audience: "Learners about to work the way working engineers work.",
@@ -2888,6 +2976,15 @@ syllabus({
   ],
 });
 
+syllabus({
+  id: "oop1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who can write working Python and now need structure that scales beyond one file.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["py1"],
+  modules: [],
+});
+
 ;
 /* ============ FDE Academy — data part 7: master syllabus registry II (Schools C–E) ============ */
 "use strict";
@@ -2926,6 +3023,14 @@ syllabus({
       { title: "48. Shipping", lessons: [L("Inspecting your page with devtools", 25), L("Publishing and the link you can share", 20)] } ] },
   ],
 });
+syllabus({
+  id: "react1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who can build pages and want to build applications.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["web1", "prog1"],
+  modules: [],
+});
 
 syllabus({
   id: "api1", status: "planned", hours: 45, audience: "Learners building their first service — the FDE's daily bread.",
@@ -2960,27 +3065,17 @@ syllabus({
 });
 
 syllabus({
-  id: "auth1", status: "planned", hours: 20, audience: "Anyone building a system with accounts — which is nearly every customer system.",
-  outcomes: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Apply role-based permissions without guesswork"],
-  tools: ["Flask/FastAPI", "bcrypt or argon2", "JWT libraries (for understanding)"],
-  assessment: "Adding secure accounts to the Task Tracker API, reviewed against a security checklist.",
-  projects: [], prereqCodes: ["api1"],
+  id: "auth1", status: "planned", hours: 40, audience: "Anyone building a system with accounts — or connecting two systems that were never designed to meet — which is nearly every customer system.",
+  outcomes: ["Hash passwords properly and explain why", "Protect routes with sessions or tokens", "Apply role-based permissions without guesswork", "Receive and verify a webhook safely", "Design retries and idempotency into a connector", "Diagnose where an integration broke"],
+  tools: ["Flask/FastAPI", "bcrypt or argon2", "JWT libraries (for understanding)", "A webhook test service", "Request logs"],
+  assessment: "Adding secure accounts to the Task Tracker API, reviewed against a security checklist; a connector with a written failure playbook.",
+  projects: [], prereqCodes: ["api1", "swe1"],
   modules: [
     { title: "Accounts", chapters: [
       { title: "57. Passwords", lessons: [L("Why plain-text storage is the original sin", 25), L("Hashing with salt (bcrypt/argon2)", 30)] },
       { title: "58. Sessions", lessons: [L("Cookies and sessions", 25), L("Tokens: stateless sessions (JWT)", 30)] } ] },
     { title: "Permissions", chapters: [
       { title: "59. Authorization", lessons: [L("Authentication vs authorization", 20), L("Roles and the permission matrix", 30), L("Testing that the locks work", 25)] } ] },
-  ],
-});
-
-syllabus({
-  id: "int1", status: "planned", hours: 20, audience: "Advanced learners connecting two systems that were never designed to meet.",
-  outcomes: ["Receive and verify a webhook safely", "Design retries and idempotency into a connector", "Diagnose where an integration broke"],
-  tools: ["Your API", "A webhook test service", "Request logs"],
-  assessment: "A connector between the Task Tracker and an external service, with a written failure playbook.",
-  projects: [], prereqCodes: ["api1", "swe1"],
-  modules: [
     { title: "Talking systems", chapters: [
       { title: "60. Push vs pull", lessons: [L("Polling: simple, wasteful, sometimes right", 25), L("Webhooks: receiving push correctly", 30), L("Verifying the caller (signatures)", 30)] },
       { title: "61. Surviving bad days", lessons: [L("Retries with backoff", 25), L("Idempotency: doing it twice, once", 30)] } ] },
@@ -2988,6 +3083,7 @@ syllabus({
       { title: "62. Diagnosis", lessons: [L("Correlation IDs and request logs", 25), L("The integration outage playbook", 30)] } ] },
   ],
 });
+
 
 /* ================= SCHOOL D — Networks, Cloud and Production Engineering ================= */
 
@@ -3069,6 +3165,22 @@ syllabus({
       { title: "81. Incidents", lessons: [L("The incident drill (role-played)", 35), L("The honest postmortem: what happened, why, what changes", 30)] } ] },
   ],
 });
+syllabus({
+  id: "docker1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who want their application to run identically on their machine, in CI and in production.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["cloud1"],
+  modules: [],
+});
+syllabus({
+  id: "sysd1", status: "planned", pending: true, hours: 0,
+  audience: "Learners designing systems bigger than one machine.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["ops1", "swe1"],
+  modules: [],
+});
 
 /* ================= SCHOOL E — Data Engineering and Analytics ================= */
 
@@ -3087,29 +3199,22 @@ syllabus({
       { title: "85. Quality checks", lessons: [L("Expectations: the contract data must keep", 25), L("Failing loudly on bad input", 25), L("Scheduling and the daily run", 25)] } ] },
   ],
 });
-
 syllabus({
-  id: "sqla1", status: "planned", hours: 25, audience: "Learners whose SQL must now answer business questions, not just store rows.",
-  outcomes: ["Answer analytical questions in one query", "Model a small star schema for reporting", "Explain grain, keys and slowly changing basics"],
-  tools: ["PostgreSQL", "The cleaned sales dataset"],
-  assessment: "Ten analytical questions answered over the star schema with query walkthroughs.",
-  projects: [], prereqCodes: ["db1", "de1"],
-  modules: [
-    { title: "Analytical SQL", chapters: [
-      { title: "86. Aggregation power", lessons: [L("GROUP BY beyond the basics", 30), L("Window functions: rows in context", 35), L("CTEs: readable analytical queries", 25)] },
-      { title: "87. Modelling for analysis", lessons: [L("Star schemas: facts and dimensions", 30), L("Grain: the question that prevents double counting", 25)] } ] },
-    { title: "Trustworthy reporting", chapters: [
-      { title: "88. Change over time", lessons: [L("Slowly changing dimensions (the basic patterns)", 30), L("Cohorts and retention, gently", 25)] },
-      { title: "89. Practice", lessons: [L("Ten questions, one dataset (workshop)", 40)] } ] },
-  ],
+  id: "da1", status: "planned", pending: true, hours: 0,
+  audience: "Learners meeting a dataset for the first time and expected to say something true about it.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["py1", "stat1"],
+  modules: [],
 });
+
 
 syllabus({
   id: "bi1", status: "planned", hours: 20, audience: "Learners whose numbers must be read and trusted by a customer.",
   outcomes: ["Design a dashboard around a real decision", "Pick charts that answer the question asked", "Write captions that state what numbers mean — and don't"],
   tools: ["A BI tool (Metabase, Superset or Grafana — free tiers)", "The star schema from sqla1"],
   assessment: "A dashboard reviewed against the 'would a busy manager trust this?' rubric.",
-  projects: ["PE-1 The Sales Insights Dashboard"], prereqCodes: ["de1", "dlit1"],
+  projects: ["PE-1 The Sales Insights Dashboard"], prereqCodes: ["da1", "de1"],
   modules: [
     { title: "Designing for decisions", chapters: [
       { title: "90. The decision first", lessons: [L("What choice will this screen change?", 25), L("The one number that matters (KPIs honestly)", 25)] },
@@ -3121,12 +3226,18 @@ syllabus({
 });
 
 syllabus({
-  id: "dq1", status: "planned", hours: 20, audience: "Advanced learners responsible for pipelines others depend on.",
-  outcomes: ["Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can keep"],
-  tools: ["Your pipeline from de1", "Great Expectations (or hand-rolled checks)", "A lineage diagram tool (even a whiteboard)"],
-  assessment: "A data contract plus quality checks wired into the pipeline, with a lineage diagram.",
-  projects: [], prereqCodes: ["de1", "sqla1"],
+  id: "dq1", status: "planned", hours: 45, audience: "Learners responsible for the numbers a whole team depends on — warehousing, quality and governance as one discipline.",
+  outcomes: ["Model a small star schema for reporting", "Answer analytical questions in one query", "Define quality checks for a real pipeline", "Track lineage from source to dashboard", "Write the data contract a team can actually keep"],
+  tools: ["PostgreSQL", "The cleaned sales dataset", "Great Expectations (or hand-rolled checks)", "A lineage diagram tool (even a whiteboard)"],
+  assessment: "A data contract plus quality checks wired into the pipeline, with a lineage diagram; ten analytical questions answered over the star schema.",
+  projects: [], prereqCodes: ["de1", "da1"],
   modules: [
+    { title: "Analytical SQL", chapters: [
+      { title: "86. Aggregation power", lessons: [L("GROUP BY beyond the basics", 30), L("Window functions: rows in context", 35), L("CTEs: readable analytical queries", 25)] },
+      { title: "87. Modelling for analysis", lessons: [L("Star schemas: facts and dimensions", 30), L("Grain: the question that prevents double counting", 25)] } ] },
+    { title: "Trustworthy reporting", chapters: [
+      { title: "88. Change over time", lessons: [L("Slowly changing dimensions (the basic patterns)", 30), L("Cohorts and retention, gently", 25)] },
+      { title: "89. Practice", lessons: [L("Ten questions, one dataset (workshop)", 40)] } ] },
     { title: "Trust as engineering", chapters: [
       { title: "94. Quality", lessons: [L("Dimensions of data quality", 25), L("Checks that run where data flows", 25)] },
       { title: "95. Lineage", lessons: [L("Where did this number come from?", 25), L("Ownership: who answers when it breaks?", 25)] } ] },
@@ -3251,15 +3362,31 @@ syllabus({
       { title: "120. Economics", lessons: [L("Cost per query, modelled honestly", 25), L("Latency budgets and perceived speed", 25), L("The monthly cost estimate before they ask", 25)] } ] },
   ],
 });
+syllabus({
+  id: "mlp1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who understand ML foundations and want the hands-on scikit-learn workflow.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["ml1"],
+  modules: [],
+});
+syllabus({
+  id: "cvnlp1", status: "planned", pending: true, hours: 0,
+  audience: "Learners taking deep learning into its two flagship application domains.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["dl1"],
+  modules: [],
+});
 
 /* ================= SCHOOL G — Forward Deployed Engineering and Professional Practice ================= */
 
 syllabus({
-  id: "fde1", status: "planned", hours: 20, audience: "Every learner — start practising with real or role-played customers early (from Python I onward).",
-  outcomes: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Separate the stated request from the underlying problem"],
-  tools: ["A notebook (paper works)", "A recording you are permitted to make", "A partner for role-play"],
-  assessment: "A recorded (consented) or role-played discovery interview with findings the 'customer' confirms.",
-  projects: [], prereqCodes: [],
+  id: "fde1", status: "planned", hours: 32, audience: "Every learner — start practising with real or role-played customers early, and read the business around them.",
+  outcomes: ["Run a discovery interview without leading the answers", "Write findings the customer confirms are true", "Separate the stated request from the underlying problem", "Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect"],
+  tools: ["A notebook (paper works)", "A recording you are permitted to make", "A partner for role-play", "A sample P&L"],
+  assessment: "A recorded (consented) or role-played discovery interview with findings the 'customer' confirms; a one-page business case for a technical decision.",
+  projects: [], prereqCodes: ["fm"],
   modules: [
     { title: "Listening", chapters: [
       { title: "121. The interview", lessons: [L("Open questions and comfortable silence", 25), L("The five whys, without interrogating", 25), L("Watching the work, not just asking about it", 25)] },
@@ -3267,6 +3394,9 @@ syllabus({
     { title: "Framing", chapters: [
       { title: "123. The real problem", lessons: [L("Stated request vs underlying problem", 25), L("Constraints: money, time, skills, politics", 25)] },
       { title: "124. Practice", lessons: [L("The role-played discovery call", 35)] } ] },
+    { title: "The customer's money", chapters: [
+      { title: "137. Statements", lessons: [L("Revenue, cost, margin — the five-line P&L", 25), L("Unit economics: cost per thing", 25)] },
+      { title: "138. Value", lessons: [L("How technical choices show up in the P&L", 25), L("The business case, one page", 25)] } ] },
   ],
 });
 
@@ -3286,17 +3416,20 @@ syllabus({
 });
 
 syllabus({
-  id: "fde3", status: "planned", hours: 15, audience: "Learners who will stand in front of a customer demo, and who will one day deliver bad news.",
-  outcomes: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Handle scope change and pushback professionally"],
-  tools: ["Your working software", "A demo script template", "A partner for the difficult-conversation drill"],
-  assessment: "A demo delivered to a role-playing customer plus a written setback update.",
-  projects: [], prereqCodes: ["fde2"],
+  id: "fde3", status: "planned", hours: 30, audience: "Learners who will stand in front of a customer demo, deliver bad news one day, and leave documents that outlive the project.",
+  outcomes: ["Run a demo that shows the customer their problem solved", "Deliver bad news early without losing trust", "Handle scope change and pushback professionally", "Write a README a stranger can follow", "Keep a runbook that survives an incident"],
+  tools: ["Your working software", "A demo script template", "A partner for the difficult-conversation drill", "Markdown"],
+  assessment: "A demo delivered to a role-playing customer, a written setback update, and a documentation pack: README, runbook and one ADR.",
+  projects: [], prereqCodes: ["fde2", "tools1"],
   modules: [
     { title: "Showing", chapters: [
       { title: "128. Demos", lessons: [L("The demo script: their problem, your screen", 25), L("Live demos: rehearsed, but honest", 25)] },
       { title: "129. Difficult moments", lessons: [L("Bad news early: the trust arithmetic", 25), L("Scope pushback without confrontation", 25)] } ] },
     { title: "Practice", chapters: [
       { title: "130. Role-plays", lessons: [L("The demo, delivered (recorded)", 35), L("The setback update, written and delivered", 30)] } ] },
+    { title: "Documents", chapters: [
+      { title: "139. README", lessons: [L("The README a stranger can follow", 25), L("Runbooks: instructions for 3am", 25)] },
+      { title: "140. Decisions", lessons: [L("ADRs: decisions and their reasons", 25), L("The handover document checklist", 25)] } ] },
   ],
 });
 
@@ -3314,6 +3447,30 @@ syllabus({
       { title: "133. The architecture doc", lessons: [L("The one-page architecture diagram", 30), L("Decisions and their reasons (ADRs)", 25), L("The handover-ready repository", 25)] } ] },
   ],
 });
+syllabus({
+  id: "ent1", status: "planned", pending: true, hours: 0,
+  audience: "Learners facing the systems real customers already run.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["auth1", "fde2"],
+  modules: [],
+});
+syllabus({
+  id: "deploy1", status: "planned", pending: true, hours: 0,
+  audience: "Learners taking a working system to a live customer environment.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["cloud1", "fde3"],
+  modules: [],
+});
+syllabus({
+  id: "pm1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who will own delivery, not just code.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["fde2"],
+  modules: [],
+});
 
 syllabus({
   id: "eth1", status: "planned", hours: 15, audience: "Everyone building with customer data or AI — the questions arrive in every meeting now.",
@@ -3330,57 +3487,15 @@ syllabus({
   ],
 });
 
-syllabus({
-  id: "bus1", status: "planned", hours: 12, audience: "Elective: learners who want their technical choices to make business sense out loud.",
-  outcomes: ["Read a simple profit-and-loss statement", "Connect a technical choice to its cost and revenue effect", "Speak the customer's financial language in proposals"],
-  tools: ["A sample P&L", "Your project cost estimates"],
-  assessment: "A one-page business case for a technical decision in your own portfolio.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "The customer's money", chapters: [
-      { title: "137. Statements", lessons: [L("Revenue, cost, margin — the five-line P&L", 25), L("Unit economics: cost per thing", 25)] },
-      { title: "138. Value", lessons: [L("How technical choices show up in the P&L", 25), L("The business case, one page", 25)] } ] },
-  ],
-});
 
-syllabus({
-  id: "tw1", status: "planned", hours: 15, audience: "Everyone — the deliverable that outlives every project.",
-  outcomes: ["Write a README a stranger can follow", "Keep a runbook that survives an incident", "Document decisions and their reasons"],
-  tools: ["Markdown", "Your existing repositories"],
-  assessment: "A documentation pack for one project: README, runbook and one ADR.",
-  projects: [], prereqCodes: ["tools1"],
-  modules: [
-    { title: "Documents", chapters: [
-      { title: "139. README", lessons: [L("The README a stranger can follow", 25), L("Runbooks: instructions for 3am", 25)] },
-      { title: "140. Decisions", lessons: [L("ADRs: decisions and their reasons", 25), L("The handover document checklist", 25)] } ] },
-  ],
-});
 
-syllabus({
-  id: "cap1", status: "planned", hours: 60, audience: "Graduates of the technical programme — the whole curriculum converges here.",
-  outcomes: ["Deliver a working system that solves a stated business need", "Integrate APIs, a database and AI where they genuinely help", "Test, deploy, monitor and hand over professionally"],
-  tools: ["Everything from Schools B–G", "The FDE capstone brief pack"],
-  assessment: "The capstone rubric: ten checkpoints from problem understanding to documented handover, each evidenced.",
-  projects: ["P7-4 The End-to-End FDE Capstone (10 checkpoints)"], prereqCodes: ["sa1", "pev1", "fde3"],
-  modules: [
-    { title: "The engagement", chapters: [
-      { title: "141. Understand", lessons: [L("The brief, the customer, the real problem", 30), L("Requirements and constraints, written down", 30)] },
-      { title: "142. Design", lessons: [L("The solution design and its trade-offs", 40), L("The plan: stages, risks, success metrics", 30)] } ] },
-    { title: "The build", chapters: [
-      { title: "143. Build", lessons: [L("Building the application (guided sprint I)", 60), L("Integrating the API, database and AI parts (sprint II)", 60)] },
-      { title: "144. Prove", lessons: [L("Testing correctness, security and reliability", 45), L("Deploying the system", 40)] } ] },
-    { title: "The handover", chapters: [
-      { title: "145. Operate", lessons: [L("Monitoring its performance", 30), L("Explaining the solution to the customer (the demo)", 30)] },
-      { title: "146. Close", lessons: [L("Documentation and handover pack", 30), L("The retrospective and the honest self-review", 25)] } ] },
-  ],
-});
 
 syllabus({
   id: "career1", status: "planned", hours: 20, audience: "Learners finishing the programme and entering the market.",
   outcomes: ["Write case studies that explain decisions, not just results", "Present a portfolio in five minutes", "Complete mock technical and behavioural interviews"],
   tools: ["Your portfolio (projects + capstone)", "A resume template", "The Career Centre"],
   assessment: "Mock interviews with written feedback; a final portfolio review against the rubric.",
-  projects: [], prereqCodes: ["cap1"],
+  projects: [], prereqCodes: ["sa1", "fde3"],
   modules: [
     { title: "The portfolio", chapters: [
       { title: "147. Case studies", lessons: [L("The case study: problem, decisions, results", 25), L("The portfolio a stranger can navigate in five minutes", 25)] },
@@ -3393,8 +3508,9 @@ syllabus({
 ;
 /* ============ FDE Academy — data part 9: prerequisite DAG + load-time validation ============
    Runs after all courses and syllabi are registered (data1-8). Any authoring
-   error — unknown ids, cycles, empty chapters, live/planned mismatches,
-   school/phase inconsistency — must fail the build loudly. */
+   error — unknown ids, cycles, empty chapters, status mismatches, school/phase
+   inconsistency, invented modules on a pending syllabus — must fail the build
+   loudly. */
 "use strict";
 
 /* ---- Course prerequisite DAG (machine-checkable edges) ----
@@ -3402,31 +3518,33 @@ syllabus({
    unknown ids or cycles are authoring bugs and must fail loudly. */
 const COURSE_PREREQS = [
   /* School A */
-  ["lit1", "start"], ["fm", "start"], ["dlit1", "fm"], ["spr1", "fm"],
-  ["algebra", "fm"], ["ct1", "algebra"], ["logic", "algebra"],
-  ["graphs", "logic"], ["ps", "graphs"], ["stat1", "ps"],
+  ["lit1", "start"], ["fm", "start"], ["algebra", "fm"],
+  ["logic", "algebra"], ["graphs", "logic"], ["ps", "graphs"], ["stat1", "ps"],
+  ["lin1", "algebra"], ["lin1", "stat1"], ["calc1", "algebra"],
   /* School B */
-  ["prog1", "ps"], ["py1", "prog1"], ["py2", "py1"], ["tools1", "py1"],
-  ["cs1", "py2"], ["algo1", "cs1"],
+  ["ct1", "ps"], ["py1", "ct1"], ["oop1", "py1"],
+  ["tools1", "py1"], ["cs1", "py1"], ["algo1", "cs1"],
   /* School C */
-  ["db1", "py2"], ["web1", "prog1"], ["web1", "tools1"],
-  ["api1", "db1"], ["api1", "web1"], ["swe1", "api1"], ["auth1", "api1"],
-  ["int1", "api1"], ["int1", "swe1"],
+  ["prog1", "ps"], ["web1", "prog1"], ["web1", "tools1"], ["react1", "web1"], ["react1", "prog1"],
+  ["db1", "py1"], ["api1", "db1"], ["api1", "web1"], ["swe1", "api1"],
+  ["auth1", "api1"], ["auth1", "swe1"], ["sec1", "net1"], ["sec1", "auth1"],
   /* School D */
-  ["net1", "cs1"], ["sec1", "net1"], ["sec1", "auth1"],
-  ["cloud1", "net1"], ["cloud1", "swe1"], ["ops1", "cloud1"], ["obs1", "ops1"],
+  ["net1", "cs1"], ["cloud1", "net1"], ["cloud1", "swe1"],
+  ["docker1", "cloud1"], ["ops1", "cloud1"], ["ops1", "docker1"],
+  ["sysd1", "ops1"], ["sysd1", "swe1"], ["obs1", "ops1"],
   /* School E */
-  ["de1", "db1"], ["de1", "py2"], ["sqla1", "db1"], ["sqla1", "de1"],
-  ["bi1", "de1"], ["bi1", "dlit1"], ["dq1", "de1"], ["dq1", "sqla1"],
+  ["da1", "py1"], ["da1", "stat1"], ["de1", "db1"], ["de1", "py1"],
+  ["bi1", "da1"], ["bi1", "de1"], ["dq1", "de1"], ["dq1", "da1"],
   /* School F */
-  ["ml1", "de1"], ["ml1", "stat1"], ["dl1", "ml1"], ["ai1", "ml1"],
-  ["gen1", "ai1"], ["gen1", "dl1"], ["rag1", "gen1"], ["ag1", "rag1"],
-  ["pev1", "rag1"], ["pev1", "obs1"],
+  ["ml1", "de1"], ["ml1", "stat1"], ["mlp1", "ml1"], ["dl1", "ml1"], ["cvnlp1", "dl1"],
+  ["ai1", "ml1"], ["gen1", "ai1"], ["gen1", "dl1"], ["rag1", "gen1"], ["ag1", "rag1"],
+  ["eth1", "py1"], ["pev1", "rag1"], ["pev1", "obs1"],
   /* School G */
   ["fde1", "prog1"], ["fde2", "fde1"], ["fde3", "fde2"],
+  ["ent1", "auth1"], ["ent1", "fde2"],
   ["sa1", "cloud1"], ["sa1", "de1"], ["sa1", "pev1"],
-  ["eth1", "py2"], ["bus1", "fm"], ["tw1", "tools1"],
-  ["cap1", "sa1"], ["cap1", "pev1"], ["cap1", "fde3"], ["career1", "cap1"],
+  ["deploy1", "cloud1"], ["deploy1", "fde3"], ["pm1", "fde2"],
+  ["career1", "sa1"], ["career1", "fde3"],
 ];
 DATA.coursePrereqs = COURSE_PREREQS;
 DATA.prereqsOf = id => COURSE_PREREQS.filter(([, c]) => c === id).map(([course]) => course);
@@ -3434,23 +3552,40 @@ DATA.unlocksOf = id => COURSE_PREREQS.filter(([course]) => course === id).map(([
 
 /* Load-time validation: fail loudly on authoring errors. */
 (function validateCurriculum() {
+  const STATUSES = new Set(["published", "in_progress", "planned"]);
   const ids = new Set(COURSES.map(c => c.id));
   const errs = [];
   if (ids.size !== COURSES.length) errs.push("duplicate course ids");
+  const CODES = COURSES.filter(c => c.code).map(c => c.code);
+  if (new Set(CODES).size !== CODES.length) errs.push("duplicate catalogue codes");
   for (const c of COURSES) {
     if (!STAGES.some(s => s.id === c.stage)) errs.push(c.id + ": bad stage " + c.stage);
     if (!SYLLABI[c.id]) errs.push(c.id + ": no syllabus");
-    if (c.status !== "live" && c.status !== "planned") errs.push(c.id + ": bad status");
+    if (!STATUSES.has(c.status)) errs.push(c.id + ": bad status " + c.status);
+    if (c.code && !/^[A-G](?:[1-9]|10)$/.test(c.code)) errs.push(c.id + ": bad catalogue code " + c.code);
   }
+  /* exactly the approved catalogue codes A1…G8, and exactly 51 of them */
+  const want = { A: 9, B: 6, C: 8, D: 6, E: 4, F: 10, G: 8 };
+  const have = {};
+  for (const code of CODES) have[code[0]] = (have[code[0]] || 0) + 1;
+  for (const k of Object.keys(want)) if (have[k] !== want[k]) errs.push("school " + k + ": expected " + want[k] + " catalogue codes, found " + (have[k] || 0));
+  if (CODES.length !== 51) errs.push("expected 51 catalogue courses, found " + CODES.length);
   for (const s of Object.values(SYLLABI)) {
     if (!ids.has(s.id)) errs.push("syllabus for unknown course " + s.id);
     if (s.status !== "live" && s.status !== "planned") errs.push(s.id + " syllabus: bad status");
-    if (!s.audience || !s.outcomes?.length || !s.modules?.length) errs.push(s.id + " syllabus: incomplete");
-    for (const m of s.modules) for (const ch of m.chapters) {
-      if (!ch.lessons?.length) errs.push(s.id + "/" + m.title + "/" + ch.title + ": empty chapter");
+    if (s.pending) {
+      /* pending = detailed syllabus not yet approved: no invented structure allowed */
+      if (s.modules && s.modules.length) errs.push(s.id + " syllabus: pending but has modules (invented structure)");
+      const c = COURSES.find(x => x.id === s.id);
+      if (c && c.status !== "planned") errs.push(s.id + " syllabus: pending but course is " + c.status);
+      if (!s.audience) errs.push(s.id + " syllabus: pending without audience");
+    } else {
+      if (!s.audience || !s.outcomes?.length || !s.modules?.length) errs.push(s.id + " syllabus: incomplete");
+      for (const m of s.modules) for (const ch of m.chapters) {
+        if (!ch.lessons?.length) errs.push(s.id + "/" + m.title + "/" + ch.title + ": empty chapter");
+      }
     }
   }
-  const stageByIdNum = n => STAGES.find(s => s.n === n);
   for (const [course, pre] of COURSE_PREREQS) {
     if (!ids.has(course)) errs.push("prereq edge: unknown course " + course);
     if (!ids.has(pre)) errs.push("prereq edge: " + course + " needs unknown course " + pre);
@@ -3467,31 +3602,49 @@ DATA.unlocksOf = id => COURSE_PREREQS.filter(([course]) => course === id).map(([
     color[n] = 2;
   }
   for (const c of COURSES) visit(c.id);
-  /* live courses must have live syllabi and every lesson covered */
-  for (const c of COURSES.filter(x => x.status === "live")) {
-    if (SYLLABI[c.id].status !== "live") errs.push(c.id + ": course live but syllabus not marked live");
+  /* the syllabus lesson-count contract:
+     - published courses: the syllabus lists EXACTLY the course's real lessons
+     - in_progress courses with real lessons: the syllabus must COVER them all
+     - any course with real lessons has a live-marked syllabus; without, planned */
+  for (const c of COURSES) {
     const real = LESSONS.filter(l => l.course === c.id).length;
-    const listed = SYLLABI[c.id].modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
-    if (real !== listed) errs.push(c.id + ": syllabus lists " + listed + " lessons but course has " + real);
-  }
-  /* planned courses must not claim live status */
-  for (const c of COURSES.filter(x => x.status !== "live")) {
-    if (SYLLABI[c.id].status === "live") errs.push(c.id + ": planned course has live syllabus");
+    const syl = SYLLABI[c.id];
+    const listed = syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
+    if (c.status === "published" && real !== listed) errs.push(c.id + ": published course lists " + listed + " lessons but has " + real);
+    if (c.status === "in_progress" && real > listed) errs.push(c.id + ": in-progress course has " + real + " real lessons but syllabus lists only " + listed);
+    if (real > 0 && syl.status !== "live") errs.push(c.id + ": has real lessons but syllabus not marked live");
+    if (real === 0 && syl.status !== "planned") errs.push(c.id + ": no real lessons but syllabus marked live");
+    if (c.status === "published" && real === 0) errs.push(c.id + ": published course with no real lessons");
   }
   /* stage/school consistency */
   for (const c of COURSES) {
     const st = STAGES.find(s => s.id === c.stage);
     if (st && st.phase !== c.school) errs.push(c.id + ": school " + c.school + " != stage phase " + st.phase);
   }
+  /* optional flag sanity: only planned courses may be optional */
+  for (const c of COURSES.filter(x => x.optional)) {
+    if (c.status !== "planned") errs.push(c.id + ": optional but not planned");
+  }
   if (errs.length) throw new Error("Curriculum validation failed:\n  - " + errs.join("\n  - "));
 })();
-
 
 ;
 /* ============ FDE Academy — views part 1: home, roadmap, courses, lesson reader ============ */
 "use strict";
 
 function chip(on, label) { return `<button class="chip${on ? " on" : ""}" data-chip="${esc(label)}">${esc(label)}</button>`; }
+/* Availability status helpers — the honest four-state system.
+   published (teal) · in progress (amber) · planned (outline) · optional (dashed). */
+const STATUS_LABEL = c => c.status === "published" ? "Published" : c.status === "in_progress" ? "In Progress" : "Planned";
+const STATUS_CLASS = c => c.status === "published" ? "teal" : c.status === "in_progress" ? "amber" : "";
+function statusChips(c) {
+  return `<span class="chip ${STATUS_CLASS(c)}">${STATUS_LABEL(c)}</span>${c.optional ? `<span class="chip dashed">Optional</span>` : ""}`;
+}
+const STATUS_SUMMARY = () => {
+  const p = COURSES.filter(c => c.status === "published").length;
+  const i = COURSES.filter(c => c.status === "in_progress").length;
+  return `${p} published, ${i} in progress, ${COURSES.length - p - i} planned`;
+};
 function renderProseBlock(b) {
   switch (b.t) {
     case "p": return `<p>${b.x}</p>`;
@@ -3526,7 +3679,7 @@ route("", {
       <div class="wrap">
         <span class="chip">For absolute beginners — no computer science background needed</span>
         <h1 style="margin:14px 0 10px">FDE Academy</h1>
-        <p>From Zero Knowledge to Real-World Engineering. An 18-stage, seven-school guided path from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
+        <p>From Zero Knowledge to Real-World Engineering. A seven-school, 18-stage guided path — organised as Schools, Courses, Modules, Chapters and Lessons — from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
         <div class="row" style="margin-top:22px;flex-wrap:wrap">
           <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "signin"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
           <button class="btn" style="background:transparent;color:#E9EDF2;border-color:#8B95A1" data-nav="roadmap">Explore the 18-stage roadmap</button>
@@ -3541,10 +3694,11 @@ route("", {
         <div class="grid g3">
           ${SCHOOLS.map(sk => {
             const cs = COURSES.filter(c => c.school === sk.key);
-            const live = cs.filter(c => c.status === "live").length;
+            const pub = cs.filter(c => c.status === "published").length;
+            const prog = cs.filter(c => c.status === "in_progress").length;
             return `<div class="card click" data-nav="courses" role="link" tabindex="0">
-            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.blurb)}</p>
-            <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span><span class="chip ${live ? "teal" : ""}">${live} live</span></div>
+            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.purpose)}</p>
+            <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span>${pub ? `<span class="chip teal">${pub} published</span>` : ""}${prog ? `<span class="chip amber">${prog} in progress</span>` : ""}</div>
           </div>`; }).join("")}
         </div>
       </section>
@@ -3559,7 +3713,7 @@ route("", {
       </section>
       <section class="section">
         <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 18 stages</button></div>
-        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${COURSES.filter(c => c.status === "live").length} of ${COURSES.length} courses are live today; the rest publish their complete syllabi while authoring proceeds.</p>
+        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
         <div class="row" style="flex-wrap:wrap">
           ${STAGES.slice(0, 9).map(st => `<button class="chip${st.n <= stageN ? " on" : ""}" data-nav="stage/${st.id}">Stage ${st.n} · ${st.title.split(":")[0].split("—")[0]}</button>`).join("")}
           <button class="chip" data-nav="roadmap">+ 9 more</button>
@@ -3593,7 +3747,7 @@ route("", {
         <div class="h2">Why learners stay</div>
         <div class="grid g4">
           <div class="kpi"><div class="v">${store.totalLessons()}</div><div class="l">real lessons with verified knowledge checks</div></div>
-          <div class="kpi"><div class="v">${COURSES.filter(c => c.status === "live").length}/${COURSES.length}</div><div class="l">courses live, syllabi complete — honest status, no padding</div></div>
+          <div class="kpi"><div class="v">${COURSES.filter(c => c.status === "published").length}/${COURSES.length}</div><div class="l">courses published · ${COURSES.filter(c => c.status === "in_progress").length} in progress — honest status, no padding</div></div>
           <div class="kpi"><div class="v">${PROJECTS.length}</div><div class="l">portfolio projects with rubrics</div></div>
           <div class="kpi"><div class="v">Honest</div><div class="l">demos are never called production-ready</div></div>
         </div>
@@ -3614,26 +3768,28 @@ route("roadmap", {
   title: () => "Learning roadmap",
   render() {
     const cur = store.currentStageId();
-    const liveC = COURSES.filter(c => c.status === "live").length;
     return `<div class="wrap">
     <div class="page-head"><h1>Your learning roadmap</h1>
-    <p class="lede">Eighteen stages grouped into seven schools — computer comfort and mathematics first, Python early, then databases, APIs and the web, production engineering, data, AI, and finally the forward-deployed craft itself. ${liveC} of ${COURSES.length} courses are live with full lessons today; the rest publish their complete syllabi now and open as authoring proceeds in stage order.</p></div>
+    <p class="lede">Seven schools, taken in order — each one prepares the next. Mathematics and computer confidence come first; programming starts early; then software, production, data and AI — and finally the customer-facing craft of forward deployed engineering itself. Under the schools sit the 18 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
     <div class="split-r" style="margin:16px 0 40px">
       <div class="card" style="padding:6px 20px">
-        ${SCHOOLS.map(sk => {
+        ${SCHOOLS.map((sk, si) => {
           const stages = STAGES.filter(s => s.phase === sk.key);
           const courses = COURSES.filter(c => c.school === sk.key);
-          const live = courses.filter(c => c.status === "live").length;
-          return `<div style="margin:14px 0 6px;font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${live}/${courses.length} LIVE</div>
+          const pub = courses.filter(c => c.status === "published").length;
+          const prog = courses.filter(c => c.status === "in_progress").length;
+          return `<div style="margin:20px 0 6px"><div style="font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">${si + 1}. SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${esc(sk.range.toUpperCase())}</div>
+          <p class="sub" style="margin:4px 0 2px">${esc(sk.purpose)}</p>
+          <p style="font-size:12px;color:var(--slate-500);margin:0 0 8px">${si < SCHOOLS.length - 1 ? "Prepares you for School " + SCHOOLS[si + 1].key + ": " + esc(sk.prepares) : "The finish: " + esc(sk.prepares)} <span style="white-space:nowrap">· ${courses.length} courses${pub ? ` · <span style="color:var(--teal-700);font-weight:700">${pub} published</span>` : ""}${prog ? ` · <span style="color:var(--amber-800);font-weight:700">${prog} in progress</span>` : ""}</span></p></div>
           ${stages.map(st => {
-            const state = store.stageState(st.id), prog = store.stageProgress(st.id);
+            const state = store.stageState(st.id), prog2 = store.stageProgress(st.id);
             const cls = state === "done" ? "done" : st.id === cur ? "current" : "locked";
             const stageCourses = COURSES.filter(c => c.stage === st.id);
-            const stageLive = stageCourses.filter(c => c.status === "live").length;
+            const stagePub = stageCourses.filter(c => c.status === "published").length;
             const chipTxt = state === "done" ? `<span class="chip teal">Completed</span>` : st.id === cur ? `<span class="chip amber">Current</span>` : `<span class="chip">Upcoming</span>`;
             return `<div class="stage ${cls}"><div class="num">${st.n}</div>
             <div class="st-body"><div class="st-name"><button style="background:none;border:none;padding:0;font:inherit;cursor:pointer;color:inherit" data-nav="stage/${st.id}">${esc(st.title)}</button></div>
-            <div class="st-meta">${esc(st.meta)}${stageCourses.length ? ` · ${stageLive}/${stageCourses.length} courses live` : ""}${prog.total ? ` · ${prog.done}/${prog.total} lessons (${prog.pct}%)` : ""}</div></div>
+            <div class="st-meta">${esc(st.meta)}${stageCourses.length ? ` · ${stagePub}/${stageCourses.length} courses published` : ""}${prog2.total ? ` · ${prog2.done}/${prog2.total} lessons (${prog2.pct}%)` : ""}</div></div>
             ${chipTxt}</div>`;
           }).join("")}`;
         }).join("")}
@@ -3652,7 +3808,7 @@ route("roadmap", {
             ${rec && rec.stage.id === st.id ? `<div class="statebox info" style="margin-top:10px"><b>Recommended next:</b> ${esc(rec.lesson.title)}<div style="margin-top:8px"><button class="btn small primary" data-nav="lesson/${rec.lesson.id}">Open lesson</button></div></div>` : ""}
           </div>
           <div class="card" style="margin-bottom:16px"><h4>${I("grad")} Courses at this stage</h4>
-            ${stageCourses.length ? stageCourses.map(c => `<div class="qrow"><b>${esc(c.title)}</b>${c.status === "live" ? '<span class="chip teal" style="margin-left:8px">Live</span>' : '<span class="chip" style="margin-left:8px">Planned</span>'}<button class="btn small" style="margin-left:auto" data-nav="course/${c.id}">Open</button></div>`).join("") : "<p>No courses mapped yet.</p>"}
+            ${stageCourses.length ? stageCourses.map(c => `<div class="qrow"><b>${esc(c.title)}</b>${statusChips(c)}<button class="btn small" style="margin-left:auto" data-nav="course/${c.id}">Open</button></div>`).join("") : "<p>No courses mapped yet.</p>"}
           </div>
           <div class="card" style="margin-bottom:16px"><h4>${I("book")} Related books</h4>
             ${books.length ? books.map(b => `<div class="row" style="margin-bottom:8px"><div class="cover" style="width:42px;min-width:42px;height:56px;font-size:9px">${esc(b.title.split(" ")[0])}</div><div style="font-size:12.5px"><b>${esc(b.title)}</b><br>${plural(b.chapters.length, "chapter")} · ${b.pages} pages<br><button class="btn small" style="margin-top:4px" data-nav="book/${b.id}">Open book</button></div></div>`).join("") : `<p>No dedicated textbook — this stage's material lives in its lessons, labs and projects.</p>`}
@@ -3672,7 +3828,7 @@ route("stage/:id", {
     const st = stageById(p.id); if (!st) return `<div class="wrap"><div class="empty">No such stage.</div></div>`;
     const ls = DATA_lessonsOf_courseLessons(st.id);
     const stageCourses = COURSES.filter(c => c.stage === st.id);
-    const liveCourses = stageCourses.filter(c => c.status === "live");
+    const availableCourses = stageCourses.filter(c => c.status === "published" || c.status === "in_progress");
     const school = schoolOfStage(st);
     return `<div class="wrap"><div class="breadcrumb"><button data-nav="roadmap">Roadmap</button> › Stage ${st.n}</div>
     <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. ${esc(school.name)} (School ${st.phase}).</p></div>
@@ -3681,11 +3837,11 @@ route("stage/:id", {
         return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span><div><b>${esc(l.title)}</b><br><span style="font-size:12px;color:var(--slate-500)">${esc(l.module)} · ${l.minutes} min · knowledge check ${plural(l.quiz.length, "question")}</span></div>
         <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")
       : `<div class="empty"><b>Live lessons at this stage: coming with the stage's authoring round.</b><br>Every course below publishes its complete syllabus now — see what each course will teach and how it is assessed.</div>`}
-      ${stageCourses.length ? `<div class="h3" style="margin-top:20px">Courses at this stage (${liveCourses.length}/${stageCourses.length} live)</div>
-      ${stageCourses.map(c => `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
-        <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${c.status === "live" ? "teal" : ""}">${c.status === "live" ? "Live now" : "Planned"}</span></div>
+      ${stageCourses.length ? `<div class="h3" style="margin-top:20px">Courses at this stage (${availableCourses.length}/${stageCourses.length} published or in progress)</div>
+      ${stageCourses.map(c => `<div class="card click${c.status === "planned" ? " planned" : ""}" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+        <div class="row spread"><h4>${c.code ? `<span style="color:var(--amber-800)">${esc(c.code)}</span> · ` : ""}${esc(c.title)}</h4>${statusChips(c)}</div>
         <p>${esc(c.blurb)}</p>
-        <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>${c.status === "live" ? `<span class="chip">${plural(DATA.lessonsOf(c.id).length, "lesson")}</span>` : `<span class="chip">≈ ${DATA.syllabusOf(c.id).hours} h planned</span>`}</div>
+        <div class="meta"><span class="chip">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span>${DATA.lessonsOf(c.id).length ? `<span class="chip">${plural(DATA.lessonsOf(c.id).length, "lesson")}</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
       </div>`).join("")}` : ""}
     </div><div>
       <div class="card" style="margin-bottom:16px"><h4>${I("book")} Books</h4>${BOOKS.filter(b => b.stage === st.id).map(b => `<div class="qrow">${esc(b.title)}<button class="btn small" style="margin-left:auto" data-nav="book/${b.id}">Open</button></div>`).join("") || "<p>—</p>"}</div>
@@ -3706,40 +3862,43 @@ route("courses", {
   render() {
     const subjects = ["All", ...SUBJECTS.map(s => s.name)];
     const diffs = ["All", ...new Set(COURSES.map(c => c.difficulty))];
-    const statuses = ["All", "Live now", "Planned"];
-    const statusOf = c => c.status === "live" ? "Live now" : "Planned";
+    const statuses = ["All", "Published", "In Progress", "Planned", "Optional"];
+    const matchesStatus = (c, f) => f === "All" ? true : f === "Optional" ? !!c.optional : STATUS_LABEL(c) === f;
     const list = COURSES.filter(c => (courseFilter.subject === "All" || c.subject === courseFilter.subject)
       && (courseFilter.difficulty === "All" || c.difficulty === courseFilter.difficulty)
-      && (courseFilter.status === "All" || statusOf(c) === courseFilter.status));
-    const live = COURSES.filter(c => c.status === "live").length;
+      && matchesStatus(c, courseFilter.status));
+    const pub = COURSES.filter(c => c.status === "published").length;
+    const prog = COURSES.filter(c => c.status === "in_progress").length;
+    const opt = COURSES.filter(c => c.optional).length;
     return `<div class="wrap">
     <div class="page-head"><h1>Course library</h1>
-    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses. ${live} are live today with full lessons, quizzes and progress tracking; the rest are published as complete syllabi and are being authored in stage order. Nothing is shown as finished before it is.</p></div>
+    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
     <div class="split" style="margin-bottom:40px">
       <div class="card">
         <h4>${I("settings")} Filters</h4>
         <div class="flabel">Subject</div><div>${subjects.map(s => `<button class="chip${courseFilter.subject === s ? " on" : ""}" data-cf-subject="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="flabel">Difficulty</div><div>${diffs.map(s => `<button class="chip${courseFilter.difficulty === s ? " on" : ""}" data-cf-diff="${esc(s)}">${esc(s)}</button>`).join("")}</div>
         <div class="flabel">Status</div><div>${statuses.map(s => `<button class="chip${courseFilter.status === s ? " on" : ""}" data-cf-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-        <div class="meta">Filters apply instantly; the count below reflects them.</div>
+        <div class="meta">Filters apply instantly; the count below reflects them. Dashed cards are planned courses — in the catalogue, not yet authored.</div>
       </div>
       <div>
-        <p class="sub" id="course-count">${plural(list.length, "course")} shown · ${live} live · ${COURSES.length - live} planned</p>
+        <p class="sub" id="course-count">${plural(list.length, "course")} shown · ${pub} published · ${prog} in progress · ${COURSES.length - pub - prog} planned · ${opt} optional</p>
         ${SCHOOLS.filter(sk => list.some(c => c.school === sk.key)).map(sk => {
           const cs = list.filter(c => c.school === sk.key);
           return `<div style="margin-bottom:28px">
           <div class="row spread" style="margin-bottom:10px"><h4 style="margin:0">School ${sk.key} — ${esc(sk.name)}</h4><span class="meta">${esc(sk.range)} · ${cs.length} ${cs.length === 1 ? "course" : "courses"}</span></div>
-          <p class="sub" style="margin:0 0 10px">${esc(sk.blurb)}</p>
+          <p class="sub" style="margin:0 0 10px">${esc(sk.purpose)}</p>
           ${cs.map(c => {
             const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
             const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
-            const isLive = c.status === "live";
-            return `<div class="card click" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
-            <div class="row spread"><h4>${esc(c.title)}</h4><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned"}</span></div>
+            const isAvail = c.status === "published" || c.status === "in_progress";
+            return `<div class="card click${isAvail ? "" : " planned"}" style="margin-bottom:14px" data-nav="course/${c.id}" role="link" tabindex="0">
+            <div class="row spread"><h4>${c.code ? `<span style="color:var(--amber-800)">${esc(c.code)}</span> · ` : ""}${esc(c.title)}</h4>${statusChips(c)}</div>
             <p>${esc(c.blurb)}</p>
-            <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${isLive ? `<span class="chip">${plural(ls.length, "lesson")}</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
-            ${isLive && ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
+            <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${ls.length ? `<span class="chip teal">${plural(ls.length, "lesson")} live</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
+            ${ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
           </div>`; }).join("")}
+          ${sk.key === "A" ? `<div class="card tint" style="padding:14px 18px"><h4>${I("book")} Companion resource — FDE Project Handbook</h4><p style="margin:0">Not a course: the academy's project handbook supports every school. It lives in the <button class="btn small" style="margin-left:6px" data-nav="books">book library</button>.</p></div>` : ""}
         </div>`; }).join("")
         || `<div class="empty"><b>No courses match those filters.</b><br>Try a different subject, difficulty or status combination.</div>`}
       </div>
@@ -3755,7 +3914,6 @@ route("course/:id", {
   title: p => DATA.courseById(p.id)?.title || "Course",
   render(p) {
     const c = DATA.courseById(p.id); if (!c) return `<div class="wrap"><div class="empty">No such course.</div></div>`;
-    const isLive = c.status === "live";
     const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
     const pct = ls.length ? Math.round(100 * done / ls.length) : 0;
     const book = BOOKS.find(b => b.course === c.id);
@@ -3765,52 +3923,67 @@ route("course/:id", {
     const school = SCHOOLS.find(s => s.key === c.school);
     const prereqCourses = (DATA.coursePrereqs || []).filter(([, pre]) => pre === c.id).map(([cc]) => DATA.courseById(cc)).filter(Boolean);
     const unlocks = (DATA.unlocksOf ? DATA.unlocksOf(c.id) : []).map(u => DATA.courseById(u)).filter(Boolean);
-    /* live courses list their real lessons; planned courses list the syllabus */
-    const moduleGroups = isLive
+    const isAvail = c.status === "published" || c.status === "in_progress";
+    const isPending = !!(syl && syl.pending);
+    /* available courses list their real lessons first; modules beyond them (and
+       fully planned courses) list the authored syllabus; pending courses show
+       no module structure at all — none has been approved yet. */
+    const liveModules = isAvail && ls.length
       ? [...new Set(ls.map(l => l.module))].map(mn => ({ title: mn, chapters: null, lessons: ls.filter(l => l.module === mn) }))
-      : syl.modules.map(m => ({ title: m.title, chapters: m.chapters, lessons: [] }));
-    const listedLessons = isLive ? ls.length : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
-    const plannedMin = isLive ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.reduce((s, l) => s + l.m, 0), 0), 0);
+      : [];
+    const plannedModules = (!isPending ? syl.modules : [])
+      .filter(m => !liveModules.some(lm => lm.title === m.title))
+      .map(m => ({ title: m.title, chapters: m.chapters, lessons: [] }));
+    const listedLessons = isPending ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.length, 0), 0);
+    const plannedMin = isPending ? 0 : syl.modules.reduce((n, m) => n + m.chapters.reduce((k, ch) => k + ch.lessons.reduce((s, l) => s + l.m, 0), 0), 0);
+    const statusBox = c.status === "in_progress"
+      ? `<div class="statebox info" style="margin-bottom:16px"><b>In progress.</b> ${ls.length ? plural(ls.length, "real lesson") + " live below (verified by knowledge checks) — " : ""}the remaining modules publish as they are authored.${syl.note ? " " + esc(syl.note) : ""}</div>`
+      : c.status === "planned" && isPending
+        ? `<div class="statebox info" style="margin-bottom:16px"><b>Syllabus in preparation.</b> This course is in the approved catalogue. Its module and chapter structure will be published here as soon as the detailed syllabus is approved — nothing is invented in the meantime.</div>`
+        : c.status === "planned"
+          ? `<div class="statebox info" style="margin-bottom:16px"><b>Authoring status: not yet published.</b> The syllabus below is the complete, approved plan — modules, chapters, lesson topics, exercises and assessment. Courses are authored in stage order; this one opens when its stage's authoring round completes. The ${plural(listedLessons, "planned lesson")} total ≈ ${Math.round(plannedMin / 60 * 10) / 10} hours of core material.</div>`
+          : "";
     return `<div class="wrap">
     <div class="breadcrumb"><button data-nav="courses">Courses</button> › ${esc(c.title)}</div>
     <div class="page-head"><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p>
-      <div style="margin-top:10px"><span class="chip ${isLive ? "teal" : ""}">${isLive ? "Live now" : "Planned — full syllabus published"}</span><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span>${c.track !== "core" ? `<span class="chip">${c.track === "advanced" ? "Advanced track" : "Elective"}</span>` : ""}</div></div>
-    ${isLive ? "" : `<div class="statebox info" style="margin-bottom:16px"><b>Authoring status: not yet live.</b> The syllabus below is the complete, approved plan — modules, chapters, lesson topics, exercises and assessment. Courses are authored in stage order; this one opens when its stage's authoring round completes. The ${plural(listedLessons, "planned lesson")} total ≈ ${Math.round(plannedMin / 60 * 10) / 10} hours of core material.</div>`}
+      <div style="margin-top:10px">${c.code ? `<span class="chip">${esc(c.code)}</span>` : ""}${statusChips(c)}<span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span></div></div>
+    ${statusBox}
     <div class="split-r" style="margin-bottom:40px">
       <div>
         <div class="card" style="margin-bottom:16px"><h4>${I("star")} Learning objectives</h4>
-          <ul style="margin-left:18px;font-size:14px">${c.objectives.map(o => `<li style="margin-bottom:5px">${esc(o)}</li>`).join("")}</ul></div>
+          ${c.objectives.length ? `<ul style="margin-left:18px;font-size:14px">${c.objectives.map(o => `<li style="margin-bottom:5px">${esc(o)}</li>`).join("")}</ul>` : `<p style="font-size:14px">Published together with the detailed syllabus, once approved.</p>`}</div>
         <div class="card" style="margin-bottom:16px"><h4>${I("target")} Who this is for</h4><p style="font-size:14px">${esc(syl.audience)}</p></div>
         <div class="card" style="margin-bottom:16px"><h4>${I("lock")} Prerequisites</h4>
-          ${prereqCourses.length ? `<div class="row" style="flex-wrap:wrap">${prereqCourses.map(pc => `<button class="chip" data-nav="course/${pc.id}">${esc(pc.title)}${pc.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>` : `<p style="font-size:14px">${esc(c.prereq)}</p>`}
+          ${prereqCourses.length ? `<div class="row" style="flex-wrap:wrap">${prereqCourses.map(pc => `<button class="chip" data-nav="course/${pc.id}">${esc(pc.title)}${pc.status === "planned" ? " (planned)" : pc.status === "in_progress" ? " (in progress)" : ""}</button>`).join("")}</div>` : `<p style="font-size:14px">${esc(c.prereq)}</p>`}
           <p style="font-size:12px;color:var(--slate-500);margin-top:8px">${esc(c.prereq)}</p></div>
         ${unlocks.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("right")} Unlocks</h4>
-          <div class="row" style="flex-wrap:wrap">${unlocks.map(u => `<button class="chip" data-nav="course/${u.id}">${esc(u.title)}${u.status === "live" ? "" : " (planned)"}</button>`).join("")}</div>
+          <div class="row" style="flex-wrap:wrap">${unlocks.map(u => `<button class="chip" data-nav="course/${u.id}">${esc(u.title)}${u.status === "planned" ? " (planned)" : u.status === "in_progress" ? " (in progress)" : ""}</button>`).join("")}</div>
           <p style="font-size:12px;color:var(--slate-500);margin-top:8px">Courses that list this one as a prerequisite.</p></div>` : ""}
-        <div class="h3">Modules and chapters</div>
-        ${moduleGroups.map(g => isLive ? `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+        ${isPending ? `<div class="card" style="margin-bottom:14px"><h4>Modules and chapters</h4><p style="font-size:13.5px">The module and chapter structure publishes here once the detailed syllabus is approved. Check the ${esc(school.name)} purpose above for what this course will cover.</p></div>` : `<div class="h3">Modules and chapters</div>
+        ${liveModules.map(g => `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
           ${g.lessons.map(l => { const L = store.lesson(l.id);
             return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span>
             <div style="min-width:0"><b>${esc(l.title)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${esc(l.chapter)} · ${l.minutes} min · ${L.done ? "completed" : L.quizBest ? "attempted — best " + L.quizBest + "%" : "not started"}</span></div>
             <button class="btn small ${L.done ? "" : "primary"}" style="margin-left:auto" data-nav="lesson/${l.id}">${L.done ? "Review" : "Open"}</button></div>`; }).join("")}
-          </div>` : `<div class="card" style="margin-bottom:14px"><h4>${esc(g.title)}</h4>
+          </div>`).join("")}
+        ${plannedModules.map(g => `<div class="card planned" style="margin-bottom:14px"><h4>${esc(g.title)}${liveModules.length ? ` <span class="chip" style="margin-left:6px">planned</span>` : ""}</h4>
           ${g.chapters.map(ch => `<div style="margin-bottom:12px"><div style="font-size:12.5px;font-weight:700;color:var(--slate-600)">${esc(ch.title)}</div>
           ${ch.lessons.map(pl => `<div class="qrow"><span class="tick"></span><div style="min-width:0"><b>${esc(pl.t)}</b><br><span style="font-size:11.5px;color:var(--slate-500)">${pl.m} min · planned</span></div></div>`).join("")}</div>`).join("")}
-          </div>`).join("")}
+          </div>`).join("")}`}
       </div>
       <div>
-        ${isLive ? `<div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
+        ${isAvail && ls.length ? `<div class="card" style="margin-bottom:16px"><h4>${I("chart")} Your progress in this course</h4>
           <div class="bar"><i style="width:${pct}%"></i></div>
           <div class="meta">${done} of ${ls.length} lessons · verified by knowledge checks</div>
           ${test ? `<div class="meta" style="margin-top:10px"><button class="btn small primary" data-nav="assessments">Take the topic test</button></div>` : ""}</div>` : ""}
         <div class="card" style="margin-bottom:16px"><h4>${I("calc")} Syllabus at a glance</h4>
-          <div class="qrow"><b>Effort</b><span style="margin-left:auto">${isLive ? plural(ls.reduce((s, l) => s + l.minutes, 0), "minute") + " of lessons (+ exercises)" : `≈ ${syl.hours} guided hours`}</span></div>
+          ${isPending ? `<p style="font-size:13px">The detailed syllabus for this course has not been approved yet. When it is, the modules, chapters, lesson count, assessment and tools appear here — the same hour.</p>` : `<div class="qrow"><b>Effort</b><span style="margin-left:auto">${ls.length ? plural(ls.reduce((s, l) => s + l.minutes, 0), "minute") + " of live lessons (+ planned modules)" : `≈ ${syl.hours} guided hours`}</span></div>
           <div class="qrow"><b>Modules</b><span style="margin-left:auto">${syl.modules.length}</span></div>
-          <div class="qrow"><b>Lessons</b><span style="margin-left:auto">${isLive ? ls.length : listedLessons + " planned"}</span></div>
+          <div class="qrow"><b>Lessons</b><span style="margin-left:auto">${ls.length ? ls.length + " live" : listedLessons + " planned"}</span></div>
           <div class="qrow"><b>Assessment</b></div>
           <p style="font-size:12.5px">${esc(syl.assessment)}</p>
           <div class="qrow" style="margin-top:6px"><b>Tools</b></div>
-          <p style="font-size:12.5px">${syl.tools.map(t => esc(t)).join(" · ")}</p></div>
+          <p style="font-size:12.5px">${syl.tools.map(t => esc(t)).join(" · ")}</p>`}</div>
         ${book ? `<div class="card" style="margin-bottom:16px"><h4>${I("book")} Companion book</h4>
           <div class="bookcard"><div class="cover">${esc(book.title.split(" ").slice(0, 2).join(" "))}<small>FDE</small></div>
           <div style="font-size:12.5px"><b>${esc(book.title)}</b><br>${plural(book.chapters.length, "chapter")} · ${book.pages} pages<br>DOCX · PDF · online</div></div>

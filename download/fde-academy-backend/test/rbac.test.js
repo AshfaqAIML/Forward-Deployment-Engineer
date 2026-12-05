@@ -39,9 +39,10 @@ test("public catalog content works anonymously; drafts stay invisible", async ()
   try {
     const courses = await h.call("GET", "/api/v1/catalog/courses");
     assert.equal(courses.status, 200);
-    // 48 courses exist in the registry; 8 are live (published) — the
-    // remaining 40 seed as draft and must stay invisible to students.
-    assert.equal(courses.json.courses.length, 8);
+    // 52 courses exist in the registry; 9 are available (6 published +
+    // 3 in progress — all carry real lesson content) — the remaining 43
+    // seed as draft and must stay invisible to students.
+    assert.equal(courses.json.courses.length, 9);
     const lesson = await h.call("GET", "/api/v1/catalog/lessons/fm-1");
     assert.equal(lesson.status, 200);
     assert.equal(lesson.json.lesson.state.completed, false);

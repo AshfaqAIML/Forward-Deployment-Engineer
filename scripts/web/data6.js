@@ -23,18 +23,64 @@ syllabus({
 });
 
 syllabus({
-  id: "lit1", status: "planned", hours: 25, audience: "Learners who use a computer for browsing and messages but do not feel in control of it.",
-  outcomes: ["Organise files and folders so nothing is lost", "Use settings, cloud storage and spreadsheets calmly", "Protect accounts with strong passwords and two-step login", "Fix small everyday problems and know when to ask for help"],
-  tools: ["Windows or macOS computer", "A browser", "A free cloud storage account", "A spreadsheet app (Excel, Google Sheets or LibreOffice)"],
-  assessment: "Practical checklist tasks (folder tree, backup habit, password manager) plus a final knowledge check per module.",
+  id: "lit1", status: "planned", hours: 57,
+  note: "The complete textbook — 6 modules, 38 chapters, 114 lessons — is written and verified. Interactive lessons are being entered into the platform module by module.",
+  audience: "Absolute beginners who use a computer for browsing and messages but do not feel in control of it.",
+  outcomes: ["Understand what a computer is and how it works", "Name the hardware parts and what each one does", "Work confidently with software, files and folders", "Use the internet, email and cloud storage safely", "Protect accounts, data and personal information"],
+  tools: ["Windows or macOS computer", "A browser", "The Course 1 textbook (FDE Academy)"],
+  assessment: "A knowledge check per chapter in the platform edition; practical checklist tasks per module.",
   projects: ["P1.0 Personal learning setup (folder structure + backup habit)"], prereqCodes: [],
   modules: [
-    { title: "The machine in front of you", chapters: [
-      { title: "1. Files, folders and drives", lessons: [L("What a file really is", 20), L("Folder trees that stay findable", 25), L("Naming things so future-you understands", 15)] },
-      { title: "2. Memory, storage and settings", lessons: [L("Memory vs storage in plain words", 20), L("The settings you actually need", 20), L("Installing and removing software safely", 25)] } ] },
-    { title: "Working confidently", chapters: [
-      { title: "3. Spreadsheets and documents", lessons: [L("A first table with a formula", 25), L("Formats: CSV, PDF, DOCX and what they are for", 20)] },
-      { title: "4. Staying safe and recoverable", lessons: [L("Passwords, managers and two-step login", 25), L("Backups: the 3-2-1 habit", 20), L("A troubleshooting journal of your own", 15)] } ] },
+    { title: "Getting to Know Computers", chapters: [
+      { title: "What Is a Computer?", lessons: [L("Lesson 1 — What a computer really does", 30), L("Lesson 2 — Hardware and software: the two halves", 30), L("Lesson 3 — The operating system: your computer's manager", 30)] },
+      { title: "Why Do We Use Computers?", lessons: [L("Lesson 1 — Four big reasons people use computers", 30), L("Lesson 2 — The partnership: what machines do best, what people do best", 30), L("Lesson 3 — The honest price: costs, dependence, and safety", 30)] },
+      { title: "How Does a Computer Work?", lessons: [L("Lesson 1 — The instruction cycle: the processor's routine", 30), L("Lesson 2 — Switches and the binary system: how a machine counts", 30), L("Lesson 3 — From list to app: one program's journey", 30)] },
+      { title: "Input, Processing, Output and Storage", lessons: [L("Lesson 1 — Input and processing: the front of the house", 30), L("Lesson 2 — Output and storage: the back of the house, and its arithmetic", 30), L("Lesson 3 — The four stages as one journey, and its limits", 30)] },
+      { title: "Different Types of Computers", lessons: [L("Lesson 1 — The four personal shapes", 30), L("Lesson 2 — Beyond your pocket: servers, hidden computers, and the cloud", 30), L("Lesson 3 — The module's close: one story, and what comes next", 30)] },
+    ] },
+    { title: "Understanding Computer Hardware", chapters: [
+      { title: "What Is Computer Hardware?", lessons: [L("Lesson 1 — Sorting hardware by the four stages", 30), L("Lesson 2 — Inside and outside: internal parts and peripherals", 30), L("Lesson 3 — The connectors' corridor: a first look at ports and cables", 30)] },
+      { title: "The CPU: The Brain of the Computer", lessons: [L("Lesson 1 — The chip and its neighbourhood", 30), L("Lesson 2 — Speed: what the GHz number honestly says", 30), L("Lesson 3 — Cores: the workers inside one worker", 30)] },
+      { title: "Understanding RAM and Memory", lessons: [L("Lesson 1 — RAM: the desk, defined at last", 30), L("Lesson 2 — The overflow: what slow actually is", 30), L("Lesson 3 — How much desk does a life need?", 30)] },
+      { title: "Hard Drives, SSDs and Storage", lessons: [L("Lesson 1 — The cabinet and its two designs", 30), L("Lesson 2 — The numbers: what a terabyte holds, and what full means", 30), L("Lesson 3 — The keeper's duty: backup as a system", 30)] },
+      { title: "Input Devices and Output Devices", lessons: [L("Lesson 1 — The gate: input devices, one by one", 30), L("Lesson 2 — The delivery: output devices, with the screen as centrepiece", 30), L("Lesson 3 — The merger: touchscreens, and choosing your devices", 30)] },
+      { title: "Ports, Cables and Other Computer Parts", lessons: [L("Lesson 1 — The wall: ports, named and recognised", 30), L("Lesson 2 — The corridors: cables, wireless, and the quiet services", 30), L("Lesson 3 — The whole machine: the module's close", 30)] },
+    ] },
+    { title: "Understanding Software", chapters: [
+      { title: "What Is Software?", lessons: [L("Lesson 1 — The invisible half: software defined and sorted", 30), L("Lesson 2 — The journey: from click to running app", 30), L("Lesson 3 — The honest character: copied, updated, broken", 30)] },
+      { title: "System Software and Application Software", lessons: [L("Lesson 1 — The household: system software at work", 30), L("Lesson 2 — The guests: application software and its families", 30), L("Lesson 3 — The etiquette: layers, handshakes, and discipline", 30)] },
+      { title: "What Is an Operating System?", lessons: [L("Lesson 1 — The manager's job, examined", 30), L("Lesson 2 — The manager's faces: what you see and touch", 30), L("Lesson 3 — One manager idea, many machines", 30)] },
+      { title: "How Windows and Linux Work", lessons: [L("Lesson 1 — Two households, one job", 30), L("Lesson 2 — The five duties, side by side", 30), L("Lesson 3 — Living with a household", 30)] },
+      { title: "Installing, Updating and Removing Applications", lessons: [L("Lesson 1 — Installing: seating a guest properly", 30), L("Lesson 2 — Updating: the mends, in order", 30), L("Lesson 3 — Removing: leaving cleanly, and the module's close", 30)] },
+    ] },
+    { title: "Working with Files and Folders", chapters: [
+      { title: "What Is a File?", lessons: [L("Lesson 1 — The file: a named piece of information, kept", 30), L("Lesson 2 — The family's files and the machine's files", 30), L("Lesson 3 — Files everywhere, copies and originals, and the module's road", 30)] },
+      { title: "What Is a Folder?", lessons: [L("Lesson 1 — The folder: a container that holds containers", 30), L("Lesson 2 — Working with folders: create, fill, read, discipline", 30), L("Lesson 3 — The family's own tree, and the module's road", 30)] },
+      { title: "Creating and Organising Folders", lessons: [L("Lesson 1 — Building the tree: the sketch becomes wood", 30), L("Lesson 2 — The gathering: every parcel home, or honestly waiting", 30), L("Lesson 3 — Keeping the tree: the rhythm, the rule, and the road", 30)] },
+      { title: "File Names, Extensions and File Types", lessons: [L("Lesson 1 — The two-part name: label, dot, extension", 30), L("Lesson 2 — Working the name: rename, costume, setting, search", 30), L("Lesson 3 — The types in the wild, and the wait folder's promised end", 30)] },
+      { title: "Copying, Moving, Renaming and Deleting Files", lessons: [L("Lesson 1 — Copy and move: the two great acts", 30), L("Lesson 2 — Rename in batches, delete to the bin, and the stick", 30), L("Lesson 3 — The safe-handling rules, and the module's road", 30)] },
+      { title: "Understanding File Paths", lessons: [L("Lesson 1 — The path: the tree's address, written", 30), L("Lesson 2 — Using the path: the save dialog, the shortcuts, the wild", 30), L("Lesson 3 — The path habit, the stale address, and the road", 30)] },
+      { title: "Backups and File Recovery", lessons: [L("Lesson 1 — Why files die, and the rule that answers", 30), L("Lesson 2 — The copies' ceremonies, the rhythms, and the recovery", 30), L("Lesson 3 — The family's plan, the ladder walked, and the module's close", 30)] },
+    ] },
+    { title: "Understanding the Internet", chapters: [
+      { title: "What Is the Internet?", lessons: [L("Lesson 1 — A world of connected computers", 30), L("Lesson 2 — A page's journey: what happens when a website opens", 30), L("Lesson 3 — Everything rides the roads, and the module's map", 30)] },
+      { title: "What Is the World Wide Web?", lessons: [L("Lesson 1 — The web: the pages-and-links service", 30), L("Lesson 2 — The page's journey: fetched, drawn, opened", 30), L("Lesson 3 — Websites, the file nature, and the module's road", 30)] },
+      { title: "Websites and Web Browsers", lessons: [L("Lesson 1 — The window: the browser's furniture, owned", 30), L("Lesson 2 — Walking the sites: the roof, the door, the rooms", 30), L("Lesson 3 — Making the browser the family's: the shelf, and the road", 30)] },
+      { title: "Understanding Web Addresses (URLs)", lessons: [L("Lesson 1 — The address, read part by part", 30), L("Lesson 2 — The trust checklist: six questions, in order", 30), L("Lesson 3 — Judgement in the wild, and trust as a scale", 30)] },
+      { title: "Searching for Information Online", lessons: [L("Lesson 1 — The index: what the search engine honestly is", 30), L("Lesson 2 — The asking: keywords, the results page, the loop", 30), L("Lesson 3 — The search in the wild, and the trust connection", 30)] },
+      { title: "Uploading and Downloading Files", lessons: [L("Lesson 1 — The two directions: arriving and leaving", 30), L("Lesson 2 — The ceremonies: the download's beats, the upload's doors", 30), L("Lesson 3 — The fleet's transfers, the discipline's summary, and the road", 30)] },
+      { title: "Email and Online Communication", lessons: [L("Lesson 1 — The anatomy of an email that gets read", 30), L("Lesson 2 — Attachments: the parcel discipline, both directions", 30), L("Lesson 3 — The inbox in the wild, and the module's road", 30)] },
+      { title: "Cloud Storage and Online Collaboration", lessons: [L("Lesson 1 — The vault: what the cloud honestly is", 30), L("Lesson 2 — The doors: sharing with exactly the right permission", 30), L("Lesson 3 — Working together, and the module's close", 30)] },
+    ] },
+    { title: "Digital Safety and Productivity", chapters: [
+      { title: "Creating Strong Passwords", lessons: [L("Lesson 1 — The locks: what the keys guard, and why they fail", 30), L("Lesson 2 — The craft: the passphrase, the manager, the invented answers", 30), L("Lesson 3 — The audit: the family's doors, listed and re-keyed", 30)] },
+      { title: "Understanding Two-Factor Authentication", lessons: [L("Lesson 1 — The two locks: knowing and having", 30), L("Lesson 2 — The craft: turn it on, log in with it, print the spares", 30), L("Lesson 3 — The audit and the drill: every important door, two locks", 30)] },
+      { title: "Online Scams, Phishing and Malware", lessons: [L("Lesson 1 — The attacks, named: the script, the costume, the harm", 30), L("Lesson 2 — The defences: the refusal drilled, the guards standing", 30), L("Lesson 3 — The six red flags, the response plan, and the road", 30)] },
+      { title: "Protecting Personal Information", lessons: [L("Lesson 1 — The ladder: what the details are, and where they live", 30), L("Lesson 2 — The sharing: the checklist, the sweep, the constitution", 30), L("Lesson 3 — The sweep's audit, the breach morning, and the road", 30)] },
+      { title: "Safe Software Installation and Updates", lessons: [L("Lesson 1 — The doors: the official sources, and the fake buttons", 30), L("Lesson 2 — The patches: the walls' maintenance, scheduled", 30), L("Lesson 3 — The audit: the guests, their sources, their walls", 30)] },
+      { title: "Digital Documents and Productivity Tools", lessons: [L("Lesson 1 — The wardrobe: the formats, and the live table", 30), L("Lesson 2 — The kit: one tool per job, the shortcuts, the time machine", 30), L("Lesson 3 — The tool audit, the first live table, and the road", 30)] },
+      { title: "Introduction to the Command Line", lessons: [L("Lesson 1 — The direct line: the terminal, the prompt, the sentence", 30), L("Lesson 2 — The five verbs: the household's vocabulary", 30), L("Lesson 3 — The first session, the right tool, and the course's close", 30)] },
+    ] },
   ],
 });
 
@@ -52,37 +98,7 @@ syllabus({
   ],
 });
 
-syllabus({
-  id: "dlit1", status: "planned", hours: 15, audience: "Learners comfortable with Foundation Mathematics who want to read business numbers critically.",
-  outcomes: ["Interpret averages, spreads and trends correctly", "Spot misleading charts and headline statistics", "Ask the questions that verify a number"],
-  tools: ["A spreadsheet app", "Real published charts (news, reports)"],
-  assessment: "Knowledge checks per chapter; a critique task on a real published chart.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "Reading numbers", chapters: [
-      { title: "3. Averages and spread", lessons: [L("Mean, median and the skew that chooses between them", 25), L("Spread: how different the numbers really are", 20)] },
-      { title: "4. Trends and comparisons", lessons: [L("Percentage change and the base it hides", 25), L("Index numbers and 'up 12% since when?'", 20)] } ] },
-    { title: "Reading pictures", chapters: [
-      { title: "5. Charts that answer questions", lessons: [L("The right chart for the question", 25), L("Axes, baselines and truncated bars", 20)] },
-      { title: "6. Lying with statistics (defence)", lessons: [L("Correlation is not causation", 25), L("Sampling: who is missing from the number?", 20)] } ] },
-  ],
-});
 
-syllabus({
-  id: "spr1", status: "planned", hours: 18, audience: "Learners who will deliver their first analyses as spreadsheets before any code.",
-  outcomes: ["Build structured, formula-driven spreadsheet models", "Design sheets another person can audit", "Add checks that catch broken inputs"],
-  tools: ["Excel, Google Sheets or LibreOffice Calc"],
-  assessment: "Knowledge checks; a graded model build with an audit trail.",
-  projects: [], prereqCodes: ["fm"],
-  modules: [
-    { title: "Structured sheets", chapters: [
-      { title: "7. Tables and references", lessons: [L("One fact in one place: input blocks", 25), L("Lookups that do not quietly break", 25)] },
-      { title: "8. Formulas that scale", lessons: [L("Absolute and relative references", 20), L("Named ranges and self-documenting models", 20)] } ] },
-    { title: "Trustworthy sheets", chapters: [
-      { title: "9. Checks and errors", lessons: [L("Cross-checks and control totals", 25), L("Conditional formats that flag trouble", 20)] },
-      { title: "10. Sharing", lessons: [L("Protecting cells and sheets", 20), L("Printing and PDF exports that fit", 15)] } ] },
-  ],
-});
 
 syllabus({
   id: "algebra", status: "live", hours: 2, audience: "Learners who finished Foundation Mathematics and need letters-that-stand-for-numbers.",
@@ -171,6 +187,22 @@ syllabus({
       { title: "20. Practice", lessons: [L("Reading a real results table", 25), L("Writing the honest summary", 20)] } ] },
   ],
 });
+syllabus({
+  id: "lin1", status: "planned", pending: true, hours: 0,
+  audience: "Learners completing the mathematics school who will work with data, machine learning or AI.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["algebra", "stat1"],
+  modules: [],
+});
+syllabus({
+  id: "calc1", status: "planned", pending: true, hours: 0, optional: true,
+  audience: "Learners who want the mathematical depth behind optimisation and learning algorithms. Optional course.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["algebra"],
+  modules: [],
+});
 
 /* ================= SCHOOL B — Programming and Computer Science ================= */
 
@@ -189,11 +221,11 @@ syllabus({
 });
 
 syllabus({
-  id: "py1", status: "planned", hours: 40, audience: "Learners who finished Programming Foundations I (or can already read basic code) and are starting Python.",
-  outcomes: ["Write and run Python from an empty file", "Use variables, decisions, loops and functions", "Read error messages and fix the usual bugs"],
-  tools: ["Python 3 installed on your machine", "A proper editor (VS Code)", "The terminal"],
-  assessment: "Per-chapter exercises with worked solutions; three mini-programs reviewed against checklists.",
-  projects: ["P2.1 The Expense Tracker (Python edition)"], prereqCodes: ["prog1"],
+  id: "py1", status: "planned", hours: 85, audience: "Learners who finished Computational Thinking and are starting Python — one course from first program to advanced automation.",
+  outcomes: ["Write and run Python from an empty file", "Use variables, decisions, loops and functions", "Read error messages and fix the usual bugs", "Process text and CSV files into summaries", "Structure a multi-file script a teammate could run"],
+  tools: ["Python 3 installed on your machine", "A proper editor (VS Code)", "The terminal", "The csv, pathlib and json modules", "A virtual environment"],
+  assessment: "Per-chapter exercises with worked solutions; three mini-programs reviewed against checklists; graded scripts (auto-checked outputs) plus a code-review exchange.",
+  projects: ["P2.1 The Expense Tracker (Python edition)", "P2.2 The Sales Report Automator"], prereqCodes: ["ct1"],
   modules: [
     { title: "Python from zero", chapters: [
       { title: "21. First steps", lessons: [L("Install Python and run your first file", 25), L("Variables, numbers and strings", 30), L("Decisions and loops, in Python", 30)] },
@@ -201,24 +233,15 @@ syllabus({
     { title: "Real little programs", chapters: [
       { title: "23. Collections", lessons: [L("Lists: ordered workhorses", 30), L("Dictionaries: labelled data", 30), L("Choosing between them, with reasons", 25)] },
       { title: "24. Mini-projects", lessons: [L("Expense calculator", 35), L("A small text game", 35), L("A file-based report generator (preview)", 35)] } ] },
-  ],
-});
-
-syllabus({
-  id: "py2", status: "planned", hours: 45, audience: "Learners with Python I who want automation: files, data and reusable structure.",
-  outcomes: ["Process text and CSV files into summaries", "Choose data structures from evidence", "Structure a multi-file script a teammate could run"],
-  tools: ["Python 3 + VS Code", "The csv, pathlib and json modules", "A virtual environment"],
-  assessment: "Graded scripts (auto-checked outputs) plus a code-review exchange.",
-  projects: ["P2.2 The Sales Report Automator"], prereqCodes: ["py1"],
-  modules: [
     { title: "Files and data", chapters: [
       { title: "25. Files", lessons: [L("Reading and writing text files", 30), L("CSV in, tidy tables out", 30), L("JSON: data that travels", 25)] },
       { title: "26. Comprehensions and errors", lessons: [L("Comprehensions: loops that build data", 30), L("Exceptions: failing usefully", 30)] } ] },
     { title: "Automation", chapters: [
-      { title: "27. Modules and structure", lessons: [L("Splitting code into modules", 30), L("Virtual environments and packages", 25), L(" argparse: scripts with knobs", 25)] },
+      { title: "27. Modules and structure", lessons: [L("Splitting code into modules", 30), L("Virtual environments and packages", 25), L("argparse: scripts with knobs", 25)] },
       { title: "28. Automation patterns", lessons: [L("Walking folders safely", 30), L("Logging what a script did", 25), L("Scheduling on your own machine (cron/task manager)", 25)] } ] },
   ],
 });
+
 
 syllabus({
   id: "tools1", status: "planned", hours: 25, audience: "Learners about to work the way working engineers work.",
@@ -266,4 +289,13 @@ syllabus({
       { title: "39. Structures", lessons: [L("Arrays vs linked lists, honestly", 25), L("Hash tables: the trick behind dictionaries", 30), L("Trees and when they earn their keep", 25)] },
       { title: "40. Cost", lessons: [L("Big-O as a weather report", 25), L("Space-time trade-offs in one worked example", 25)] } ] },
   ],
+});
+
+syllabus({
+  id: "oop1", status: "planned", pending: true, hours: 0,
+  audience: "Learners who can write working Python and now need structure that scales beyond one file.",
+  outcomes: [], tools: [],
+  assessment: "To be published when the detailed syllabus is approved.",
+  projects: [], prereqCodes: ["py1"],
+  modules: [],
 });
