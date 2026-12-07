@@ -2297,3 +2297,12 @@ credential files, gh CLI all checked — same as Rounds 53/55/62); the user
 supplied a personal access token in chat (Round 62 precedent). Token used
 transiently over HTTPS — never written to the repo, the git config, or this
 worklog; user advised to rotate/revoke it after the push.
+
+**Push completed (same round, later):** pushed over HTTPS with the transient
+token — GitHub main fast-forwarded 74afab4 -> 2a87ef8 (7 commits: the recycled
+local lineage + the rebuild state commit + the reconcile merge; 332 files
+added, 3 updated, 0 deleted; the 14 C5-M2 deliverables, all curriculum
+planning data and the restored origin files verified on GitHub afterwards).
+Vercel redeploys automatically from main. This addendum commit follows the
+push (Round 62c pattern). Token once more advised to be rotated/revoked
+(shared in chat).
