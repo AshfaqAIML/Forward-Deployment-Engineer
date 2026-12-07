@@ -81,8 +81,8 @@ separately below.
 | Platform `published` | 6 | s1-c0, s1-c2, s1-c3, s1-c4, s1-c5, s1-c6 |
 | Platform `in progress` | 3 | s1-c1, s3-c2, s6-c5 |
 | Platform `planned` | 43 | of which 12 have no authored syllabus yet |
-| Book chapters generated (s1, courses 1–5) | **103** | C1 38/38 · C2 15/58 · C3 6/57 · C4 5/33 · C5 39/39 |
-| Book chapters remaining in opened courses | 122 | C2 43 · C3 51 · C4 28 |
+| Book chapters generated (s1, courses 1–5) | **109** | C1 38/38 · C2 15/58 · C3 6/57 · C4 11/33 · C5 39/39 |
+| Book chapters remaining in opened courses | 116 | C2 43 · C3 51 · C4 22 |
 | Book courses not yet opened | 5 | s1-c6 … s1-c10 |
 
 **Book programme scoreboard (School A):**
@@ -92,7 +92,7 @@ separately below.
 | Course 1 — Computer Literacy | `s1-c1` | 6 | 38 | 38 | **complete** (single-volume book compiled) |
 | Course 2 — Foundation Mathematics | `s1-c2` | 9 | 58 | 15 | in production (m1, m2 done) |
 | Course 3 — Algebra | `s1-c3` | 8 | 57 | 6 | in production (m1 done) |
-| Course 4 — Logic, Sets and Proof | `s1-c4` | 5 | 33 | 5 | in production (m1 done) |
+| Course 4 — Logic, Sets and Proof | `s1-c4` | 5 | 33 | 11 | in production (m1, m2 done) |
 | Course 5 — Mathematical Problem Solving | `s1-c5` | 6 | 39 | 39 | **complete** (closed Round 69) |
 | Course 6 — Graphs and Networks | `s1-c6` | — | — | 0 | not opened |
 | Course 7 — Probability and Statistics | `s1-c7` | — | — | 0 | not opened |
@@ -169,13 +169,13 @@ graphs — 4 lessons). Book in production: 8 modules, 57 chapters, 6 done.
 ### s1-c4 — Logic, Sets and Proof (A4, `logic`)
 
 Platform `published` (distilled: m1 Statements and truth · m2 Proof techniques
-— 4 lessons). Book in production: 5 modules, 33 chapters, 5 done. (Proof
+— 4 lessons). Book in production: 5 modules, 33 chapters, 11 done. (Proof
 modules beyond the client's 5-module list are expected in a later brief.)
 
 | Module | Chapters | Status | Titles (ch1, ch2, …) |
 |---|---|---|---|
 | `m1` Foundations of Logic | 5 | **done** (R60) | What Is Logic? · What Is a Statement? · Propositions and Their Truth Values · Simple and Compound Statements · Negation: Making a Statement Negative |
-| `m2` Logical Operations | 6 | pending | Logical AND (Conjunction) · Logical OR (Disjunction) · Logical NOT (Negation) · Exclusive OR (XOR) · Combining Logical Operations · Understanding Boolean Values |
+| `m2` Logical Operations | 6 | **done** (R71) | Logical AND (Conjunction) · Logical OR (Disjunction) · Logical NOT (Negation) · Exclusive OR (XOR) · Combining Logical Operations · Understanding Boolean Values |
 | `m3` Truth Tables and Logical Equivalence | 6 | pending | What Is a Truth Table? · Building Truth Tables · Truth Tables for AND, OR and NOT · Truth Tables for Compound Statements · Understanding Logical Equivalence · Basic Laws of Boolean Logic |
 | `m4` Conditional Statements and Quantifiers | 7 | pending | Conditional Statements: If and Then · Converse, Inverse and Contrapositive · Biconditional Statements · Necessary and Sufficient Conditions · Universal Quantifiers · Existential Quantifiers · Negating Statements with Quantifiers |
 | `m5` Introduction to Sets | 9 | pending | What Is a Set? · Elements and Set Notation · Empty Sets and Universal Sets · Subsets and Proper Subsets · Union of Sets · Intersection of Sets · Difference and Complement of Sets · Venn Diagrams · Cartesian Products |
