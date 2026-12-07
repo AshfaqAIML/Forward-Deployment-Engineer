@@ -15,6 +15,7 @@ database adapter with **PostgreSQL for production** and **embedded PGlite**
 
 | Path | Contents |
 |---|---|
+| `TRACKING.md` | The curriculum tracker: the `s/c/m/ch` code system — schools `s1`–`s7`, courses `c1, c2…`, modules `m1…`, chapters `ch1…` — with per-module production status for every opened course |
 | `download/fde-academy-backend/` | The deployable backend: `src/`, 11 migrations (50 tables + 5 views), `seed/content.json` (the canonical curriculum payload), `test/` (111 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), `README.md`, plus the Vercel serverless entry (`api/` + `vercel.json`) |
 | `download/fde-book-pipeline/` | Book production pipeline: turns the curriculum into the print editions (`build.py`, `publish.py`, `pipeline/`, output in `dist/`) |
 | `download/fde_projects/` | Project Handbook companion: datasets and per-level project source code (levels 1–7) |
