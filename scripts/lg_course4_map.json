@@ -1,10 +1,10 @@
 {
   "course": "Logic, Sets and Proof",
-  "courseId": "Course 4 of 10 \u00b7 School A \u2014 Mathematics and Digital Foundations",
+  "courseId": "Course 4 of 10 · School A — Mathematics and Digital Foundations",
   "purpose": "Develop clear reasoning and the logical foundations used in mathematics and computing.",
   "savedFromClientBrief": "2026-12-04 (Round 60)",
   "format": "16-section house format per chapter (3 lessons x 4 concepts, 14-18 terms, 3 verified worked examples, 3 WM-1 figures, 6 mistakes, 3 guided activities, 9 exercises + 9-answer key, 5 engineering connections). Deliverables: DOCX+PDF per chapter in download/.",
-  "narrative": "The stall goes digital: Dee, an FDE engineer, builds StallLine (the market's online ordering app) \u2014 the app speaks logic. Ben (C3's planner) meets statements, truth values, connectives, truth tables, conditionals, quantifiers, then sets. Continuity: Amara the owner, Ben the planner, Dee the app-builder. Canon statements: 'the morning crate has arrived', 'the till is open', 'it is Tuesday', 'the awning is up', 'the queue is longer than five'.",
+  "narrative": "The stall goes digital: Dee, an FDE engineer, builds StallLine (the market's online ordering app) — the app speaks logic. Ben (C3's planner) meets statements, truth values, connectives, truth tables, conditionals, quantifiers, then sets. Continuity: Amara the owner, Ben the planner, Dee the app-builder. Canon statements: 'the morning crate has arrived', 'the till is open', 'it is Tuesday', 'the awning is up', 'the queue is longer than five'.",
   "pipeline": {
     "generator": "scripts/lg_ch_textbook_docx.mjs <chNo> <data a-e> <out.docx> (reads assets/lg_m{M}_ch{C}_figs.json, MOD from meta.moduleNo)",
     "toc": "python3 skills/docx/scripts/add_toc_placeholders.py <docx> --auto",
@@ -14,7 +14,7 @@
     "figures": "scripts/lg_m{M}_figures.py (WM-1 palette, PIL-verify, per-ch manifests)",
     "mathcheck": "scripts/lg_m{M}_math_check.py"
   },
-  "note": "Client brief listed 5 modules (33 chapters). Course title mentions Proof \u2014 proof modules expected in a later brief; map extended then.",
+  "note": "Client brief listed 5 modules (33 chapters). Course title mentions Proof — proof modules expected in a later brief; map extended then.",
   "modules": [
     {
       "no": 1,
@@ -39,7 +39,7 @@
         "Combining Logical Operations",
         "Understanding Boolean Values"
       ],
-      "status": "not generated"
+      "status": "generated+verified (Round 71): 12 files in download/, 30 data files, 18 figures, 72/72 checks; battery 6/6; ~84k words"
     },
     {
       "no": 3,
@@ -88,7 +88,7 @@
   "totals": {
     "modules": 5,
     "chapters": 33,
-    "generated": 5,
-    "remaining": 28
+    "generated": 11,
+    "remaining": 22
   }
 }
