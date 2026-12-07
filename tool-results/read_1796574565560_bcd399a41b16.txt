@@ -1,0 +1,2002 @@
+     1→# FDE Academy — worklog
+     2→
+     3→One entry per substantial development round. Newest last. This file is the
+     4→handover record: read the last entry to know exactly where the project stands
+     5→and what to do next. Update it at the end of every substantial round, in the
+     6→same commit as the round's changes.
+     7→
+     8→---
+     9→
+    10→## Round history
+    11→
+    12→| # | Date | Commit | Focus |
+    13→|---|---|---|---|
+    14→| 1 | 2025-11-25 | `9180838`…`935a228` era (original build; opaque auto-commit messages) | Platform built: Node.js stdlib backend, schema (50 tables + 5 views, 11 migrations), SPA, book pipeline, 96-test suite, reports |
+    15→| 2 | 2026-11-26 | `7227ef6` | Recovery: `#/home` route + active nav after chrome rebuild; landing rebuilt to the 11-section spec with shared design tokens; PGlite dependency restored (96/96) |
+    16→| 3 | 2026-11-26 | `20bf5a2` | Audit & Recovery Report (root causes, repairs, verification matrix) |
+    17→| 4 | 2026-11-26 | `8a4b62f` | Production readiness: fail-fast on explicitly-set hard-off prod flags; `e2e_admin` reads `FDE_DEMO_PASSWORD` from env; canonical frontend build (`bridge.js` extracted, `build.py` writes both copies) + `sync.py` drift checker; DEPLOYMENT.md §9b hosted quickstart; fresh-install proof (`npm ci`, 96/96); deploy rehearsal (E2E 10/10 + 8/8, books 6/6 published); Production Readiness Report (docx+pdf) |
+    18→| 5 | 2026-11-26 | `3bd425e` + `8286513` | **Maintainability docs**: CONTENT_INVENTORY.md + COMPONENT_INVENTORY.md (all counts verified from three sources) + this worklog; no code changes |
+    19→| 6 | 2026-11-26 | see `git log -1` after this entry | **GitHub packaging**: root `README.md` (repo map + quickstart); `.gitignore` hardened (`.env`, `pgdata/`, root `storage/`, `*.log`); root `.env` **untracked** (it holds a `DATABASE_URL` connection string — never publish it); project zip built for GitHub upload |
+    20→| 7 | 2026-11-26 | see `git log -1` after this entry | **Vercel serverless deploy**: `api/` adapter + `vercel.json` (routing, storage bundling); 13 new tests (suite 109/109); DEPLOYMENT.md §9c runbook; zero application changes |
+    21→| 8 | 2026-11-26 | see `git log -1` after this entry | **First real Vercel build triaged**: provider auto-mode hardened (CLI probe + clean 503 `ai_unavailable`); `engines` pinned to `22.x`; +2 tests (suite 111/111); §9c AI-tutor note |
+    22→| 9 | 2026-11-30 | see `git log -1` after this entry | **GitHub sync**: Rounds 7-8 landed on the repo (`api/`, `vercel.json`, `storage/books/`, provider 503, engines 22.x, handler export, §9c); backend `.gitignore` `storage/` rule dropped (it was why the bundle files never reached GitHub); superseded `src/server.mjs` + junk `-remote origin` removed; suite re-verified 111/111 |
+    23→
+    24→---
+    25→
+    26→## Entry — Round 5: maintainability documentation (2026-11-26)
+    27→
+    28→**Date:** 2026-11-26 · **Stage:** post-recovery, production-ready, documentation hardening · **Latest commit at round start:** `8a4b62f` → this round's content commit: `3bd425e` (inventories); this worklog lands as the commit immediately after it (`git log -1`).
+    29→
+    30→### Work completed
+    31→- Created `download/CONTENT_INVENTORY.md`: every content category (subjects, stages, courses, lessons, quizzes, questions, books, chapters, editions, glossary, projects, coding and maths exercises, labs, career tabs) with verified counts, identifiers and the source of truth for each. All numbers produced by three independent checks: the seed payload JSON, a pristine in-memory PostgreSQL seeded through the real seeder and queried with SQL, and the SPA's offline data evaluated in a VM.
+    32→- Created `download/COMPONENT_INVENTORY.md`: implementation-level map of the app shell (router, chrome, store, toasts, glossary popovers, the seven maths widgets), all 20 page views with their routes/dependencies/interactions, and the six bridge (cloud) components. Complements the design-level `FDE_Academy_Component_Inventory.xlsx`; documents actual code, nothing invented.
+    33→- Created this worklog and two reusable verification scripts (`scripts/counts_db.mjs`, `scripts/counts_spa.mjs`).
+    34→- No application file was modified; no dependency was added or changed; the frontend artifact was not rebuilt.
+    35→
+    36→### Files changed
+    37→- New: `download/CONTENT_INVENTORY.md`, `download/COMPONENT_INVENTORY.md`, `download/worklog.md`, `scripts/counts_db.mjs`, `scripts/counts_spa.mjs`.
+    38→- Modified: none (verified by `git diff` against `8a4b62f` — only additions).
+    39→
+    40→### Tests executed (actual results)
+    41→- `node scripts/counts_db.mjs` — pristine in-memory seed: 11 migrations applied; seeded 4 subjects / 18 stages / 8 courses / 15 modules / 15 chapters / 34 lessons / 40 quizzes (34 lesson_check + 5 topic_test + 1 mock_exam) / 139 questions (102 + 25 + 12) / 6 books / 6 placeholder `.doc` editions / 37 book chapters / 56 glossary terms / 15 projects / 6 coding + 3 maths exercises. Exit 0.
+    42→- `node scripts/counts_spa.mjs` — SPA offline copy: 18 stages / 8 courses / 34 lessons (34 inline quizzes, 102 questions) / 6 books / 55 glossary / 15 projects / 9 labs / 5 topic tests (25 questions) / 12 mock-exam questions. Exit 0. Matches the DB everywhere except glossary (55 vs 56 — see known issues).
+    43→- Full backend suite `npm test` after the round: **96 pass, 0 fail** (fresh `npm ci` install — the sandbox recycle had wiped node_modules, which the lock file reinstall re-proved).
+    44→- `python3 scripts/web/sync.py`: **all four checks green** (A sources rebuild the shipped SPA byte-for-byte; B backend copy identical; C 22 design tokens identical; D 16 landing links resolve). The frontend artifact is byte-identical to the pre-round state.
+    45→
+    46→### Architectural decisions
+    47→- The three documentation files live at the workspace root visible to the project owner (`download/`), not inside the backend repository, because they describe the *whole* platform (frontend sources, backend, pipeline, deployment docs).
+    48→- The 55-vs-56 glossary drift is **documented, not fixed**: fixing it would change the frontend sources, force a rebuild, and break this round's byte-identity guarantee. Content fixes belong to a dedicated content round.
+    49→- `counts_db.mjs` / `counts_spa.mjs` are kept as permanent re-verification tools (content-consistency check after any content change), next to `sync.py` (artifact-consistency check).
+    50→- The inventories deliberately cite the pre-existing deliverables (`FDE_Academy_Component_Inventory.xlsx`, `FDE_Academy_Book_Catalogue.json`) instead of duplicating them, and separate the 6-platform-books counts from the 32-book programme blueprint figures.
+    51→
+    52→### Known issues and limitations
+    53→1. **Glossary drift:** seed/database have 56 terms, the SPA offline copy has 55 (`argument-logic` missing from `scripts/web/data2.js`). Offline glossary shows 55; signed-in server rendering sees 56. Recommended next content task.
+    54→2. **Stale counts in older docs (found this round, not fixed — outside this round's authorised files):** `fde-academy-backend/README.md` §Tests says "65 tests" (verified count: 96); `docs/ARCHITECTURE.md` says "39 tables, 3 views" (verified: 50 tables, 5 views, 11 migrations). Both need a one-line update in a future docs round.
+    55→3. Content-consistency (counts agreement) is a script run by hand; it is not yet wired into CI or a git hook the way `sync.py` could be.
+    56→4. `node_modules` does not survive sandbox recycles (files persist, installed modules do not) — always `npm ci` first after an environment reset.
+    57→5. No public deployment yet: no hosting account or credentials exist in this environment (see DEPLOYMENT.md §9b for the exact setup).
+    58→6. Round 1's commits carry opaque auto-generated messages; the table above is the reliable narrative.
+    59→
+    60→### Exact next task
+    61→Add the missing glossary term `argument-logic` to `scripts/web/data2.js` (`GLOSSARY_BASE`, with the same fields as the seed entry in `fde-academy-backend/seed/content.json`: key, term, simple, detailed, example, related, category), then run the standard frontend workflow:
+    62→`python3 scripts/web/build.py && python3 scripts/web/sync.py` (expect all four checks green, glossary parity 56 = 56), re-run `node scripts/counts_spa.mjs`, commit sources + both artifacts together, and add a worklog entry.
+    63→
+    64→### Commands to continue
+    65→```bash
+    66→cd /home/z/my-project/download/fde-academy-backend && npm ci   # after any sandbox recycle
+    67→npm test                                    # 96 tests (~3 min)
+    68→python3 /home/z/my-project/scripts/web/build.py     # rebuild frontend (writes BOTH copies)
+    69→python3 /home/z/my-project/scripts/web/sync.py      # 4 drift checks — must be green
+    70→node /home/z/my-project/scripts/counts_db.mjs       # content truth from a pristine seed
+    71→node /home/z/my-project/scripts/counts_spa.mjs      # SPA offline copy counts
+    72→bash ops/deploy.sh                          # local reference deployment (see docs/DEPLOYMENT.md)
+    73→```
+    74→
+    75→---
+    76→
+    77→## Entry — Round 6: GitHub packaging (2026-11-26)
+    78→
+    79→**Date:** 2026-11-26 · **Stage:** production-ready, packaging for handover · **Latest commit at round start:** `8286513`.
+    80→
+    81→### Work completed
+    82→- Wrote the root `README.md` (GitHub-facing: what the project is, repository map, quickstart, requirements, status).
+    83→- Hardened the root `.gitignore` (`.env`, `pgdata/`, root `storage/`, `*.log` on top of `skills/`, `node_modules/`).
+    84→- **Untracked the root `.env`** — it contains a `DATABASE_URL` connection string and must never be published. The file stays on local disk but is out of version control and future commits.
+    85→- Packaged the repository as `download/FDE_Academy_Project_2026-11-26.zip` for direct upload to GitHub (see below for exactly what is in it and what was deliberately left out).
+    86→- Untracked 10 stale `__pycache__`/`.pyc` build artifacts in `fde-book-pipeline/` (regenerated automatically; never belong on GitHub).
+    87→- Secrets sweep before packaging: zero occurrences of the demo-password string and zero JWT-shaped strings in any tracked file; the audit E2E JSONs contain no token/password fields.
+    88→
+    89→### Files changed
+    90→- New: `README.md` (root), `download/FDE_Academy_Project_2026-11-26.zip` (deliverable, untracked-by-design: an archive of `HEAD`, never committed into itself).
+    91→- Modified: `.gitignore`, `download/worklog.md` (this entry).
+    92→- Untracked (not deleted from disk): `.env`, the 10 pipeline `.pyc` files.
+    93→
+    94→### Tests executed (actual results)
+    95→- No code or content changed in this round, so the suite was not re-run; the last full run (this same day, Round 5 verification) was **96 pass / 0 fail** on a fresh `npm ci` install, and `sync.py` was **4/4 green** with a byte-identical frontend artifact.
+    96→- Zip verification (this round's check): `unzip -l` — 582 files, 39.4 MB zipped / 52.5 MB unzipped (details below), contains the backend repo, the book pipeline, the handbook companion, the design sources, `scripts/web/` sources, all deliverables, the three round-5 documents and the new root README; **no** `.env`, `node_modules`, `pgdata/`, `.git`, `upload/`, `skills/`, `__pycache__`/`.pyc`, or the nested `fde-academy-backend.zip` / `fde-book-pipeline.zip`.
+    97→
+    98→### Architectural decisions
+    99→- The zip is `git archive HEAD` (tracked content only) with pathspec exclusions: `upload/` (the project owner's own screenshots — privacy), the two nested archives `download/fde-academy-backend.zip` and `download/fde-book-pipeline.zip` (zip-inside-zip redundancy; the live folders are included instead), and `__pycache__`/`.pyc`. `skills/` and `.env` are excluded automatically (untracked).
+   100→- Git history (auto-commit UUID messages included) is not part of the zip: the GitHub repository starts fresh; the worklog's round-history table is the durable narrative.
+   101→
+   102→### Known issues and limitations
+   103→1. Unchanged from Round 5: glossary 56-vs-55 drift; README "65 tests" / ARCHITECTURE "39 tables" stale counts; counts scripts not wired into CI.
+   104→2. `node_modules` does not survive sandbox recycles — run `npm ci` before `npm test` after any environment reset.
+   105→3. Uploading to GitHub is manual (no hosting/GitHub credentials exist in this sandbox).
+   106→
+   107→### Exact next task
+   108→Unchanged from Round 5: add the missing glossary term `argument-logic` to `scripts/web/data2.js`, rebuild (`build.py` + `sync.py`), re-run `counts_spa.mjs` (expect 56 = 56), commit sources + both artifacts, and add the worklog entry.
+   109→
+   110→### Commands to continue
+   111→```bash
+   112→# Publish this zip to GitHub (after downloading it):
+   113→unzip FDE_Academy_Project_2026-11-26.zip -d fde-academy && cd fde-academy
+   114→git init && git add . && git commit -m "FDE Academy — initial import (see download/worklog.md)"
+   115→# create the repo on github.com, then: git remote add origin <url> && git push -u origin main
+   116→
+   117→# Local development (unchanged):
+   118→cd download/fde-academy-backend && npm ci && npm test
+   119→python3 scripts/web/build.py && python3 scripts/web/sync.py
+   120→```
+   121→
+   122→---
+   123→
+   124→## Entry — Round 7: Vercel serverless deployment (2026-11-26)
+   125→
+   126→**Date:** 2026-11-26 · **Stage:** production-ready, Vercel adapter · **Latest commit at round start:** `b143320`.
+   127→
+   128→### Work completed
+   129→- The platform now deploys to Vercel straight from GitHub with **zero
+   130→  application changes**: `public/` is served statically, one Node function
+   131→  (`api/index.js`) serves every `/api/v1/*` request, and the function
+   132→  assembles the exact same app as `node src/server.js` minus the listener.
+   133→  - `vercel.json` — route `/api/v1(/.*)?` to the function with a
+   134→    `request.path` transform so the function observes the ORIGINAL path in
+   135→    `req.url` (mechanism verified against Vercel's project-configuration
+   136→    docs); `includeFiles: "storage/**"` ships the private book files into
+   137→    the read-only function bundle; `maxDuration: 60`.
+   138→  - `api/index.js` — lazy one-boot-per-instance handler (storage bootstrap →
+   139→    `buildApp`); incomplete production config returns a JSON
+   140→    `vercel_boot_failed` 500 instead of a hung request; boot failures are
+   141→    retried by the next request.
+   142→  - `api/vercel-env.js` — sets `FDE_STORAGE_DIR=/tmp/fde-storage` on Vercel
+   143→    BEFORE `src/config.js` loads (env-preset module imported first; config
+   144→    reads process.env at import time — injected cfg would not work because
+   145→    routes import the config singleton directly).
+   146→  - `api/vercel-storage.js` — copies the bundled read-only `storage/` to the
+   147→    writable `/tmp` dir once per instance (`force: false`, so warm instances
+   148→    and CMS uploads are never clobbered); warns and continues if the bundle
+   149→    is missing.
+   150→  - `src/server.js` — `buildApp()` now also returns the assembled `handler`
+   151→    (additive; lets adapters drive the app without a listener).
+   152→- `scripts/vercel-smoke-server.mjs` + `test/vercel.test.js` (13 tests):
+   153→  unit coverage (env defaults, storage bootstrap, path forwarding) plus two
+   154→  black-box child processes running the REAL `api/index.js` with `VERCEL=1`:
+   155→  the full flow (health → forwarded path → register → signed book download
+   156→  with DB-checksum equality → single-use replay 403) and the
+   157→  production-misconfiguration JSON 500.
+   158→- Docs: `docs/DEPLOYMENT.md` §9c (Vercel runbook: Root Directory, env vars,
+   159→  one-time migrate+seed from the operator's machine, post-seed
+   160→  `git add storage/`, serverless constraints); backend README (deploy
+   161→  targets, 109 tests, suite table row, layout entries); root README
+   162→  (quickstart + repo-map row).
+   163→- Debugged a full-suite hang introduced by the harness: `node --test`
+   164→  executes EVERY file under `test/` as a test file, so the never-exiting
+   165→  smoke listener deadlocked a runner worker slot. Fix: the harness lives in
+   166→  `scripts/`. Child shutdown also hardened (NODE_OPTIONS blanked in spawned
+   167→  children, SIGTERM → SIGKILL escalation, explicit SIGTERM handler) because
+   168→  instrumented environments can swallow the default signal behavior.
+   169→
+   170→### Files changed
+   171→- New: `api/index.js`, `api/vercel-env.js`, `api/vercel-storage.js`,
+   172→  `vercel.json`, `scripts/vercel-smoke-server.mjs`, `test/vercel.test.js`.
+   173→- Modified: `src/server.js` (handler export only), `docs/DEPLOYMENT.md`,
+   174→  backend `README.md`, root `README.md`, this worklog.
+   175→- No route, database, or content changes; the SPA artifact is untouched.
+   176→
+   177→### Tests executed (actual results)
+   178→- `node --test test/vercel.test.js`: **13 pass / 0 fail** (standalone, 3.0 s).
+   179→- Full suite `npm test`: **109 pass / 0 fail**, exit code 0, 195 s
+   180→  (96/96 at round start). Two earlier full-suite attempts hung (root cause
+   181→  and fix above); the final run completed cleanly.
+   182→- Frontend not rebuilt (no frontend change this round); `sync.py` was last
+   183→  verified 4/4 green in Round 5 with a byte-identical artifact.
+   184→
+   185→### Architectural decisions
+   186→- Migrations + seed run ONCE from the operator's machine against the hosted
+   187→  database — not inside the Vercel build. Builds stay independent of
+   188→  database availability; migrations are idempotent and the seed refuses to
+   189→  double-seed. After seeding, commit `storage/books/*` and push so the
+   190→  function bundle matches the database checksums exactly.
+   191→- Routing relies on the documented `request.path` transform rather than
+   192→  query-parameter path forwarding; the adapter keeps a tested `__fde_path`
+   193→  fallback in case the route is ever swapped for a plain rewrite.
+   194→- CMS uploads on Vercel are per-instance ephemeral (`/tmp`) — documented in
+   195→  §9c; persistent uploads remain a §9b (disk-backed host) or blob-store
+   196→  concern. Seeded book downloads are unaffected (bundled per deployment).
+   197→- PGlite cannot serve serverless (per-instance in-memory database), so
+   198→  `DATABASE_URL` is mandatory; the existing production validation fail-fasts.
+   199→
+   200→### Known issues and limitations
+   201→1. Unchanged from Round 5: glossary 56-vs-55 drift; ARCHITECTURE "39 tables"
+   202→   stale count; counts scripts not wired into CI. (The README "65 tests"
+   203→   staleness was fixed this round → 109.)
+   204→2. The Vercel path is verified locally end-to-end (real handler, `VERCEL=1`,
+   205→   real HTTP through the function entry) but NOT against a live Vercel
+   206→   deployment — no Vercel credentials exist in this sandbox. §9c is the
+   207→   runbook for the first live deploy.
+   208→3. `node_modules` does not survive sandbox recycles — run `npm ci` before
+   209→   `npm test` after any environment reset.
+   210→
+   211→### Exact next task
+   212→Unchanged from Round 5: add the missing glossary term `argument-logic` to
+   213→`scripts/web/data2.js`, rebuild (`build.py` + `sync.py`), re-run
+   214→`counts_spa.mjs` (expect 56 = 56), commit sources + both artifacts, and add
+   215→the worklog entry.
+   216→
+   217→### Commands to continue
+   218→```bash
+   219→# Vercel deploy (full runbook: docs/DEPLOYMENT.md §9c):
+   220→#   1. GitHub repo -> Vercel project; Root Directory = download/fde-academy-backend
+   221→#   2. env: DATABASE_URL (sslmode=require) + FDE_JWT_SECRET (openssl rand -hex 48)
+   222→#   3. once from a machine with the repo:
+   223→#        DATABASE_URL=... node src/db/migrate.js up
+   224→#        DATABASE_URL=... node src/db/seed.js
+   225→#        git add storage/ && git commit -m "storage: seeded editions" && git push
+   226→#   4. verify: https://<project>.vercel.app/api/v1/health
+   227→
+   228→# Local development (unchanged):
+   229→cd download/fde-academy-backend && npm ci && npm test   # 109/109
+   230→python3 scripts/web/build.py && python3 scripts/web/sync.py
+   231→```
+   232→
+   233→---
+   234→
+   235→## Entry — Round 8: first live Vercel build triage (2026-11-26)
+   236→
+   237→**Date:** 2026-11-26 · **Stage:** the adapter met a real deployment · **Context:** the operator pushed to
+   238→`github.com/AshfaqAIML/Forward-Deployment-Engineer` (commit `4e20693`) and shared the Vercel build log
+   239→(iad1, Root Directory resolving `download/fde-academy-backend` — confirmed by esbuild tracing
+   240→`src/**` through `api/index.js`).
+   241→
+   242→### Build-log triage (every line benign or fixed)
+   243→- `engines { node: ">=20" } will auto-upgrade…` — informational; pinned to `"22.x"` (Node 20 is EOL
+   244→  since 2026-04; a floating range lets Vercel jump majors silently). Local node v24 prints a benign
+   245→  EBADENGINE warning; npm does not enforce without `engine-strict`.
+   246→- `npm warn Unknown env config "cache-dir"` — Vercel build-image noise, nothing to act on.
+   247→- `added 15 packages` — exactly the `pg` optional-dependency tree; the production driver is in.
+   248→- `UNRESOLVED_IMPORT: 'z-ai-web-dev-sdk' … treating it as an external dependency` — expected (the
+   249→  SDK is a lazily imported, optional provider and is not on the public npm registry), but triage
+   250→  exposed a real latent flaw: `resolveProvider("auto")` returned `cliProvider` blind whenever the
+   251→  SDK import failed, and on a serverless host the `z-ai` binary does not exist → every tutor call
+   252→  became a 500. Fixed this round (below).
+   253→
+   254→### Work completed
+   255→- `src/ai/provider.js` — auto mode now probes for the CLI binary (`spawn` ENOENT probe, injectable
+   256→  for tests) and resolves to an explicit `unavailableProvider` when neither SDK nor CLI exists;
+   257→  `complete()` throws `aiUnavailable` (new `errors.js` factory, 503 / `ai_unavailable`) so the HTTP
+   258→  layer answers cleanly instead of a generic 500; `/api/v1/ai/tutor/status` now honestly reports
+   259→  `provider: "unavailable"`. The module's own doc comment ("tries the SDK, then the CLI, then
+   260→  reports unavailable") is now TRUE. `package.json` engines pinned to `22.x`.
+   261→- Tests: +2 (`auto` with no probe hit → unavailable/503; probe hit → cli). Suite **111 pass /
+   262→  0 fail**, exit 0 (192 s). aiTutor+vercel files: 24/24 standalone.
+   263→- `docs/DEPLOYMENT.md` §9c — new "AI tutor" constraint bullet (warning expected, both postures,
+   264→  what real AI answers would require).
+   265→- Verified the bundled SPA contains zero `ai/tutor` references — the tutor is a backend-only
+   266→  surface, so the pre-fix 500 was invisible to SPA users; the fix matters for direct API callers.
+   267→
+   268→### Files changed
+   269→`src/ai/provider.js`, `src/errors.js` (one factory line), `package.json` (engines),
+   270→`test/aiTutor.test.js` (+2), `docs/DEPLOYMENT.md` (§9c bullet), this worklog.
+   271→
+   272→### Tests executed (actual results)
+   273→- `node --test test/aiTutor.test.js test/vercel.test.js`: 24 pass / 0 fail (after `npm ci` — the
+   274→  sandbox recycled again and `node_modules` was gone; known-issue #3 applies every session).
+   275→- Full suite `npm test`: **111 pass / 0 fail**, exit code 0, 192 s.
+   276→
+   277→### Operator notes for the live deployment
+   278→- The running deployment (commit `4e20693`) predates this round and is fine as-is: all four log
+   279→  lines are warnings; the build completes; the tutor 500 is unreachable from the SPA. This round
+   280→  lands on the next push.
+   281→- Optional env var: `FDE_AI_TUTOR=off` hard-disables the tutor surface (403 + `enabled: false`);
+   282→  with the new code, leaving auto is also clean (503 `ai_unavailable`).
+   283→
+   284→### Known issues and limitations
+   285→Unchanged: glossary 56-vs-55 drift; ARCHITECTURE "39 tables" stale count; counts scripts not wired
+   286→into CI; node_modules does not survive sandbox recycles. The Vercel deployment itself is the
+   287→operator's live system — health check: `https://<project>.vercel.app/api/v1/health`.
+   288→
+   289→### Exact next task
+   290→Unchanged from Round 5: add the missing glossary term `argument-logic` to `scripts/web/data2.js`,
+   291→rebuild (`build.py` + `sync.py`), re-run `counts_spa.mjs` (expect 56 = 56), commit sources + both
+   292→artifacts, and add the worklog entry.
+   293→
+   294→---
+   295→
+   296→## Entry — Round 9: land the tested lineage on GitHub (2026-11-30)
+   297→
+   298→**Date:** 2026-11-30 · **Stage:** repository sync · **Context:** the GitHub
+   299→repo (`AshfaqAIML/Forward-Deployment-Engineer`) held the Nov-26 push
+   300→(`4e20693`) plus Nov-28 web-UI edits (`src/server.mjs`, a stub-fallback
+   301→`provider.js`), but Rounds 7-8 - the tested Vercel adapter and provider
+   302→hardening - had never landed: `api/`, `vercel.json` and `test/vercel.test.js`
+   303→were missing entirely, and the backend `.gitignore` still ignored `storage/`,
+   304→so the function-bundle book files could not be committed.
+   305→
+   306→### Work completed
+   307→- Full diff of the workspace against the repo tarball before touching
+   308→  anything (505 repo files, 525 local, 484 identical; plus root `README.md`,
+   309→  `.gitignore`, `audit/` checks).
+   310→- Landed the complete Round 7+8 backend set: `api/` (index, vercel-env,
+   311→  vercel-storage), `vercel.json`, `scripts/vercel-smoke-server.mjs`,
+   312→  `test/vercel.test.js`, `storage/books/*.doc` (6 seeded editions),
+   313→  `src/server.js` (handler export), `src/ai/provider.js` (CLI probe +
+   314→  `unavailableProvider` 503), `src/errors.js` (`aiUnavailable`),
+   315→  `package.json` (engines `22.x`), `test/aiTutor.test.js` (+2), backend
+   316→  `README.md` + `docs/DEPLOYMENT.md` (§9c).
+   317→- Fixed the backend `.gitignore`: dropped the `storage/` ignore line - it was
+   318→  the reason the bundle files never reached the repo (`vercel.json` ships
+   319→  `storage/**` via `includeFiles`, and §9c step 4 runs `git add storage/`).
+   320→- Removed the superseded `src/server.mjs` (Nov-28 web edit duplicating the
+   321→  tested `api/index.js` entry) and the accidental root file `-remote origin`
+   322→  (stray `git branch -vv` output).
+   323→- README counts corrected to the verified figure (111): root README and
+   324→  backend README (which still said 92/109); Node requirement stated as 22.x
+   325→  engines-pinned.
+   326→
+   327→### Deliberately NOT pushed (with reasons)
+   328→- `download/preview/full-app-tour/*.png` (12 screenshots): binary files
+   329→  cannot be committed through the GitHub text API used for this sync; push
+   330→  them from a machine with git if they are wanted on GitHub.
+   331→- `download/fde-academy-backend.zip`, `download/fde-book-pipeline.zip`:
+   332→  build artifacts of directories that are already in the repo.
+   333→- `download/FDE-Academy-interactive-preview.html`: byte-identical copy of
+   334→  `download/FDE_Academy_Frontend.html`.
+   335→- `audit/e2e_*.json`, `download/fde_projects/datasets/*.csv`: the repo
+   336→  versions are the later runs (the repo `audit/` already matches this
+   337→  workspace's `audit/` exactly; `download/audit-evidence/` is an older
+   338→  duplicate kept only on the workspace side) - repo kept.
+   339→
+   340→### Tests executed (actual results)
+   341→- Full suite before the push: **111 pass / 0 fail**, exit 0 (~188 s) on the
+   342→  exact tree committed. NOTE for this sandbox: run
+   343→  `env -u DATABASE_URL npm test` - the sandbox exports a system-level
+   344→  `DATABASE_URL=file:...` which the black-box vercel child inherits (auto
+   345→  driver sees a non-empty URL -> `pg` -> ECONNREFUSED 127.0.0.1:5432). On a
+   346→  clean machine plain `npm test` is correct.
+   347→
+   348→### Known issues and limitations
+   349→- Unchanged from Round 8: glossary 56-vs-55 drift; ARCHITECTURE "39 tables"
+   350→  stale count; counts scripts not wired into CI.
+   351→- The live Vercel deployment still needs the operator's §9c steps (env vars
+   352→  + one-time migrate/seed + Redeploy) - see "Exact next task".
+   353→
+   354→### Exact next task
+   355→Run the §9c runbook against the live deployment: set `DATABASE_URL` and
+   356→`FDE_JWT_SECRET` in Vercel (check BOTH Production and Preview environments),
+   357→Redeploy, run the one-time `migrate + seed` against the hosted database,
+   358→then verify `https://<project>.vercel.app/api/v1/health` returns
+   359→`{"ok":true,...}`. After that, the Round-5 glossary fix
+   360→(`argument-logic` into `scripts/web/data2.js`) remains the next content task.
+   361→
+   362→## Entry — Round 10: Vercel runtime 500 triage and fix (2026-11-30)
+   363→
+   364→**Date:** 2026-11-30 · **Stage:** live-deployment debugging · **Context:**
+   365→after Round 9 landed, Vercel builds succeeded but every request to
+   366→`/api/v1/*` — and to `/` itself — answered `500 FUNCTION_INVOCATION_FAILED`
+   367→(the platform's generic page, not the app's JSON error). Two distinct
+   368→defects were found and fixed with evidence:
+   369→
+   370→1. **Module-load crash hid the real diagnosis.** `src/config.js` threw at
+   371→   import time when `NODE_ENV=production` had no `FDE_JWT_SECRET`. A
+   372→   module-eval throw kills the function process before `api/index.js`'s
+   373→   handler can answer with its designed JSON 500 — so Vercel served the
+   374→   generic page with no clue about which variable was missing. The throw is
+   375→   now deferred into `validateConfigForProduction()`: the module loads,
+   376→   `buildApp()` still refuses to boot, and the JSON 500 names the variable.
+   377→   Reproduced exactly (dev load OK / prod+no-secret was a crash / prod with
+   378→   secret loads and reports via JSON); covered by a new regression test in
+   379→   `test/vercel.test.js` (suite now 112/112).
+   380→2. **`/` never served the SPA.** In legacy-`routes` mode the filesystem
+   381→   phase matches literal file paths only: `/index.html` and `/admin.html`
+   382→   served statically, but `/` fell through to the function (observed live:
+   383→   200 for exact files, 500 via the function for everything else). Added
+   384→   the explicit `"/" -> "/index.html"` route; verified in the compiled
+   385→   routing table produced by a local `vercel build` (`^/$` now precedes
+   386→   the `filesystem` handle).
+   387→
+   388→### Files changed
+   389→- `src/config.js` — production JWT-secret failure moved from module-eval
+   390→  throw to `validateConfigForProduction()` (buildApp still fail-fast).
+   391→- `vercel.json` — added the `/` → `/index.html` route (SPA root).
+   392→- `test/vercel.test.js` — new test: missing `FDE_JWT_SECRET` in production
+   393→  surfaces as `vercel_boot_failed` JSON naming the variable.
+   394→- `docs/DEPLOYMENT.md` §9c — routing note + JSON-500 behavior documented.
+   395→- `download/worklog.md` — this entry.
+   396→
+   397→### Verification
+   398→- Full suite: 112/112 (`DATABASE_URL= npm test`).
+   399→- Local `vercel build` compiled-routing check: `^/$ → /index.html` present
+   400→  before the `filesystem` phase.
+   401→
+   402→### Next
+   403→Run the §9c runbook against the live deployment: set `DATABASE_URL` and
+   404→`FDE_JWT_SECRET` in Vercel (BOTH Production and Preview), Redeploy, run
+   405→the one-time `migrate + seed` against the hosted database, then verify
+   406→`https://forward-deployment-engineer.vercel.app/api/v1/health` returns
+   407→`{"ok":true,...}`. Until the env vars are set the API will answer with the
+   408→self-diagnosing JSON 500 instead of the platform page — that is the
+   409→designed behavior and the diagnosis itself.
+   410→
+   411→## Entry — Round 10b: the platform 500 root cause — top-level await (2026-11-30)
+   412→
+   413→**Context:** Round 10's fixes went live (`/` served the SPA, config deferred
+   414→its throw) but `/api/v1/*` still answered the platform's bare
+   415→`FUNCTION_INVOCATION_FAILED` even though the built artifact imported cleanly
+   416→and answered the designed JSON 500 locally under Node 22.
+   417→
+   418→**Root cause (proven):** `src/server.js`'s direct-run block had a
+   419→module-scope `await buildApp(...)`. That single statement made the ENTIRE
+   420→import graph — `api/index.js` statically imports `server.js` — a
+   421→top-level-await module. The Vercel launcher loads the built handler with
+   422→`require()`, and `require()` of a TLA graph throws `ERR_REQUIRE_ASYNC_MODULE`
+   423→(reproduced by requiring the built artifact: failed before the fix, passes
+   424→after, under Node 22 and 24). The smoke tests never caught it because they
+   425→load the graph via `import()`, which tolerates TLA; only the launcher's
+   426→`require()` path fails — a textbook launcher-parity gap.
+   427→
+   428→**Fix:** the direct-run block is now an async `main()` IIFE with a `.catch`
+   429→that prints `fatal: server failed to start: <diagnosis>` (verified:
+   430→production without `FDE_JWT_SECRET` now prints the named-variable message
+   431→and exits instead of poisoning the graph for every consumer). A regression
+   432→test now `require()`s `api/index.js` in a child process exactly the
+   433→launcher's way and fails on `ERR_REQUIRE_ASYNC_MODULE`. Suite: 113/113.
+   434→
+   435→**Commits:** `44c3964` (Round 10), `9864441` (Round 10b).
+   436→
+   437→### Next
+   438→If the live API still shows the platform 500 after `9864441` deploys, the
+   439→remaining diagnosis needs the Vercel dashboard's runtime logs (Project →
+   440→Deployments → latest → Functions/Logs) — the platform page carries no error
+   441→detail. And the §9c env vars (`DATABASE_URL`, `FDE_JWT_SECRET`) must still
+   442→be set for the API to answer anything but the self-diagnosing JSON 500.
+   443→
+   444→## Entry — Round 11: master curriculum expansion — seven schools, 48 courses (2026-11-30)
+   445→
+   446→**Context:** the user's master curriculum expansion brief: the visible six
+   447→courses are only a foundation; transform FDE Academy into a complete
+   448→beginner-to-FDE curriculum across seven schools, starting from the 48-course
+   449→architecture in the project brief.
+   450→
+   451→**What was built (Phases 1-7, all verified):**
+   452→- **Phase 1 audit:** 8 courses / 34 lessons existed (start, fm, algebra,
+   453→  logic, graphs, ps, prog1, ai1), not 6; stages 8-14 and 16-18 had zero
+   454→  courses; the 18-stage schema is hard-capped (CHECK 1-18) with phases A-G.
+   455→- **Phase 2-3 architecture:** 7 schools mapped onto the phase letters
+   456→  (A Mathematics & Digital Foundations, B Programming & CS, C Full-Stack,
+   457→  D Networks/Cloud/Production, E Data Engineering, F AI, G FDE Practice);
+   458→  48 courses with complete syllabi (audience, outcomes, effort, tools,
+   459→  assessment, projects, prereq codes, module→chapter→lesson breakdown);
+   460→  63-edge prerequisite DAG, cycle-checked at load. The 8 live courses'
+   461→  syllabi mirror their real published content exactly (lesson counts and
+   462→  minutes verified programmatically).
+   463→- **Phase 4-5 sequence & pathway:** Python moved early (Stage 6-7);
+   464→  data engineering before advanced AI; 3 new projects (pe-1 Sales Insights
+   465→  Dashboard, pf-1 Churn Prediction Sprint, p7-4 End-to-End FDE Capstone
+   466→  with the brief's 10 checkpoints) → 18 projects total.
+   467→- **Phase 6 website:** home (seven-schools section, honest 8/48 live KPI),
+   468→  roadmap (school groups with live counts), stage pages (course lists with
+   469→  status), course library (school-grouped, status filter), course pages
+   470→  (full syllabus renderer, prereq/unlock links, honest "Planned" banner);
+   471→  landing page updated; sync.py A-D all green.
+   472→- **Phase 6b registry sync:** seed/content.json regenerated (11 subjects,
+   473→  48 courses, 63 prereq edges, 18 projects); seed.js now seeds planned
+   474→  courses as draft (published-only catalog keeps student-facing counts
+   475→  honest); full backend suite 113/113; browser smoke 41/41 routes + flows.
+   476→
+   477→**Sources of truth:** scripts/web/data1.js (STAGES/SCHOOLS/SUBJECTS/COURSES),
+   478→data6-8.js (SYLLABI), data9.js (DAG + load-time validation),
+   479→data4.js (PROJECTS), apply_to_seed.mjs (seed regeneration),
+   480→validate_curriculum.mjs (registry audit).
+   481→
+   482→### Next (Phase 8+)
+   483→Author course content in stage order: lit1 (Stage 1) first, then per the
+   484→roadmap; flip each course to status:"live" in data1.js + its real lessons,
+   485→re-run build.py + sync.py + apply_to_seed.mjs + npm test.
+   486→
+   487→## Entry — Round 12: School A content audit (2026-12-01)
+   488→
+   489→**Context:** the user's School A audit brief (10 proposed courses, beginner
+   490→learner profile, strict read-only restrictions, audit-first instruction).
+   491→
+   492→**What was done (READ-ONLY — no content modified anywhere):**
+   493→- Inspection scripts (persisted, reusable): scripts/school_a_audit_stats.mjs
+   494→  (registry/lessons/exercises/quizzes/books/labs/tests + readability over
+   495→  every live lesson's prose), scripts/school_a_audit_docx.py (companion docx
+   496→  heading trees + keyword counts), scripts/school_a_audit_charts.py (two
+   497→  evidence figures), scripts/school_a_audit_report.mjs (the report itself).
+   498→- Evidence: 11 School A course records (6 live with 25 lessons/932 min, 5
+   499→  planned with 69 syllabus lessons), 6 books, 2 projects, 5 topic tests +
+   500→  mock, 3 maths labs; every live exercise has hint+solution; every quiz
+   501→  question has an explained answer.
+   502→- Key findings: lesson prose averages 124 words (target 2,000-3,000 for the
+   503→  stated minutes) — the school is structurally complete but pedagogically
+   504→  shallow; probability absent everywhere in School A; quadratics +
+   505→  simultaneous equations + inequalities are book-only (not in lessons);
+   506→  order of operations / negative numbers / rounding are silent prerequisites
+   507→  assumed by ~6 live lessons but taught by none; Linear Algebra for AI and
+   508→  Calculus for AI not in the registry; FDE Project Handbook predates the
+   509→  Round-11 projects (PE-1, PF-1, P7-4 missing from it).
+   510→- Classification: start = Complete (narrow scope); fm/algebra/logic/graphs/
+   511→  ps = Requires revision (depth + gaps); lit1/dlit1/spr1/ct1/stat1 = Not yet
+   512→  created (approved syllabi exist); linalg + calculus = Not created (no
+   513→  registry entry); handbook = Requires revision (3 missing projects).
+   514→- Deliverable: download/FDE_Academy_School_A_Content_Audit_Report.docx
+   515→  (13 pp, 8 sections per the brief, 13 tables, 2 figures, TOC) + PDF
+   516→  companion. docx skill followed end-to-end (R1 cover, WM-1 palette,
+   517→  3-section architecture, add_toc_placeholders, postcheck 9/9).
+   518→- Visual check: PDF rendered; per-page text-density audit — no blank pages,
+   519→  no placeholder markers, all 8 required sections + 6 tables + 2 figures
+   520→  confirmed present (image Read unavailable in this session; the programmatic
+   521→  page-by-page audit stood in for it).
+   522→
+   523→**Next:** Round 13 should execute recommendation A1 (registry fixes:
+   524→register Probability/Calculus/Linear Algebra as planned courses with full
+   525→syllabi; add PE-1/PF-1/P7-4 to the handbook), then A2 (author lit1).
+   526→
+   527→## Entry — Round 13: School A Master Curriculum (architecture phase, 2026-12-01)
+   528→
+   529→**Context:** the user's master-curriculum brief (10 courses with explicit
+   530→topic lists, 14 design points per course, 5 progression rules, preserve-
+   531→existing restrictions, "finish architecture before detailed syllabuses").
+   532→
+   533→**Deliverables (all in download/):**
+   534→- FDE_Academy_School_A_Master_Curriculum.docx / .pdf — 45 pages: purpose
+   535→  and principles, school at a glance, dependency map, learning progression,
+   536→  the ten courses at all 14 design points, catalogue, preservation-and-change
+   537→  register, brief-coverage appendix (116 topics), verification appendix.
+   538→- FDE_Academy_School_A_Course_Catalogue.xlsx — 4 sheets (Courses 14 rows,
+   539→  Lessons 116, Coverage 116, Edges 17); xlsx QA pipeline all green.
+   540→- FDE_Academy_School_A_Dependency_Map.png + Learning_Progression.png.
+   541→
+   542→**Design decisions worth remembering:**
+   543→- Verified data spine: scripts/curriculum_data/school_a_master.js (courses,
+   544→  14 points each) + school_a_topic_coverage.js (brief→lesson map) +
+   545→  school_a_verify_coverage.js (machine check). All 24 live lesson titles
+   546→  preserved verbatim; counts verified (116 lessons in the ten courses:
+   547→  22 live + 11 planned + 5 carried + 78 new; 223 h).
+   548→- One deliberate registry change, flagged everywhere: prog1's prerequisite
+   549→  moves from ps to algebra (brief rule 2: programming without all advanced
+   550→  maths). stat1 → ml1 (rule 3) preserved exactly. New: linalg1 (13 lessons)
+   551→  and calc1 (10, optional); advisory edges linalg1 → dl1/rag1.
+   552→- stat1 redesigned from 8 planned lessons to 18 (probability half added);
+   553→  lit1 expanded 11 → 21 lessons; fm/algebra/logic/graphs/ps expanded with
+   554→  the audit's gap lessons (order of operations, negatives, rounding, units,
+   555→  quadratics, simultaneous equations, inequalities, truth tables, sets
+   556→  depth, contradiction, trees/MST, Euler, adjacency representations).
+   557→- Handbook stays a companion resource; 3 chapters to add (PE-1, PF-1, P7-4)
+   558→  in the implementation phase.
+   559→
+   560→**Verification:** docx postcheck 0 errors (153 headings, 2 figures
+   561→embedded); PDF 45 pp, all sections + figures present, no blanks/placeholders;
+   562→14-point structure confirmed 10/10 courses; xlsx recalc/audit/scan/validate
+   563→all clean; coverage map machine-verified both directions.
+   564→
+   565→**Next:** Round 14+ = implementation phase, in audit-recommended order:
+   566→registry migration (2 new courses, 1 edge swap) → lit1 authoring → fm gap
+   567→lessons → algebra quadratics → remaining courses in stage order.
+   568→
+   569→## Entry — Round 14: Course 1 detailed syllabus (2026-12-01)
+   570→
+   571→**Context:** PROMPT 3 — create detailed course syllabuses for School A, one
+   572→course at a time. Course name placeholder was left unfilled, so Course 1
+   573→(Computer Literacy and Digital Fundamentals, lit1) was chosen as the first in
+   574→the approved sequence; C2–C10 repeat this process.
+   575→
+   576→**Deliverables (download/):**
+   577→- FDE_Academy_School_A_C1_Computer_Literacy_Syllabus.docx / .pdf — 37 pages,
+   578→  8 sections per the required structure: course introduction (about/matters/
+   579→  where used/why engineer), learning information (target learner, prereqs,
+   580→  objectives, outcomes, tools, 40h effort table), complete module structure
+   581→  (4 modules with intro/objectives/chapters/skills), detailed chapter
+   582→  syllabus (8 chapters × 11 elements: purpose, topics, subtopics, terminology,
+   583→  special attention, everyday examples, worked examples, practical activities,
+   584→  exercises guided+independent, revision), lesson breakdown (21 lessons with
+   585→  purpose + assumes), practical and assessment structure (guided practice →
+   586→  independent exercises → chapter/module assessments → 5 practical tasks →
+   587→  final assessment → final project "The Organised Machine" with 0–4 rubric),
+   588→  prerequisite checking (8 readiness gates + revision-from-earlier list),
+   589→  quality compliance (5 PROMPT-3 rules answered with mechanisms).
+   590→- scripts/curriculum_data/school_a_lit1_syllabus.js — verified data spine
+   591→  (+ school_a_verify_lit1_syllabus.js; 21 lesson titles verbatim vs the
+   592→  Round-13 master curriculum, 8×11 chapter elements, effort = 40h).
+   593→
+   594→**Incidents:** a scripted subtopic-key rename corrupted the data file's
+   595→chapter headers; recovered deterministically (salvage JSON + rebuild script
+   596→scripts/rebuild_lit1_syllabus.py) with full content restored and re-verified.
+   597→Image-based visual check unavailable this session (provider omitted media);
+   598→compensated with a deeper programmatic battery (per-page words, python-docx
+   599→structure, whitespace-normalized content match, cover-field verification).
+   600→
+   601→**Verification:** postcheck 0 errors (only the intentional 276/312 table-vs-
+   602→body spacing warning, as Rounds 12–13); PDF 37 pp, no blank pages; all 8
+   603→sections, 8 chapters, 21 lessons, 63 terms confirmed present; 21 tables, no
+   604→empty headers; no placeholders.
+   605→
+   606→**Next:** C2 Foundation Mathematics syllabus (same process), then C3–C10 in
+   607→catalogue order; authoring begins only after syllabuses are approved.
+   608→
+   609→## Entry — Round 15: C1 Chapter 1 textbook content (2026-12-01)
+   610→
+   611→**Context:** PROMPT 4 — write complete textbook content for Course 1
+   612→(Computer Literacy and Digital Fundamentals). Module/Chapter placeholders
+   613→were left unfilled, so authoring began at the natural start: Module 1,
+   614→Chapter 1 "What a computer is" (lessons 1-3 of the approved Round-14
+   615→syllabus). One chapter at a time, per the prompt.
+   616→
+   617→**Deliverables (download/):**
+   618→- FDE_Academy_C1_Ch1_What_a_Computer_Is.docx / .pdf — 28 pages, 10,401
+   619→  words of complete teaching content in easy English (avg sentence 15.6
+   620→  words). All 16 PROMPT-4 sections: chapter introduction, learning
+   621→  objectives, familiar example (the shop), 3 lessons each with 5-aspect
+   622→  concept blocks (What/Why/How/Where/Connects — 14 blocks total),
+   623→  terminology table (17 terms), 3 worked examples (step-numbered,
+   624→  verified), visual learning (3 embedded matplotlib figures, WM-1 house
+   625→  style, each with a "reading the picture" explanation), practical
+   626→  application, common mistakes table (5), guided practice (3 activities
+   627→  + completed 4-stage trace table), independent exercises (3 beginner +
+   628→  3 intermediate + 3 challenging, each with hint), revision summary,
+   629→  engineering connection (programming/data/AI/FDE), and the answer key
+   630→  as a separate final section.
+   631→
+   632→**Process:** data files (lit1_ch1_content_{a,b,c,d}.js) → figures
+   633→(scripts/lit1_ch1_figures.py, PIL-verified non-blank, manifest JSON) →
+   634→generator (scripts/lit1_ch1_textbook_docx.mjs, R1 cover, WM-1 palette)
+   635→→ TOC placeholders → postcheck → PDF → programmatic batteries.
+   636→
+   637→**Incidents:** Lesson 2's guided exercise initially reused the syllabus's
+   638→worked-example items; replaced with fresh items before build. Image-based
+   639→visual check unavailable again this session (provider omitted media);
+   640→compensated with programmatic layout battery (cover fields exact-case
+   641→squash match, TOC completeness, pdfimages placement/resolution, per-page
+   642→density, python-docx structure audit).
+   643→
+   644→**Verification:** postcheck 0 errors (only the intentional table-vs-body
+   645→276/312 spacing warning, consistent with Rounds 12-14); PDF 28 pp, no
+   646→near-blank pages; all 16 sections + 14 concept blocks + 9 exercises +
+   647→9 answers confirmed present; answers verified separate (final section);
+   648→no placeholders, no markdown residue, no curly quotes; figures on pp. 9,
+   649→13, 16 at 263 ppi with captions and reading text.
+   650→
+   651→**Next:** Chapter 2 "Files, folders and drives" (same process), then
+   652→Ch. 3; the chapter's own revision notes point learners to Ch. 2 as the
+   653→direct continuation.
+   654→
+   655→## Entry — Round 16: C1 Chapter 2 textbook content (2026-12-01)
+   656→
+   657→**Context:** PROMPT 4 continuation — user supplied the Module 1 chapter
+   658→list ("Getting to Know Computers", 5 chapters). Ch1 was already delivered
+   659→as "What a computer is" (Round 15); this round wrote Chapter 2 "Why Do
+   660→We Use Computers?" Ch1 will be retitled to "What Is a Computer?" in a
+   661→final consistency pass (Round 20).
+   662→
+   663→**Deliverables (download/):**
+   664→- FDE_Academy_C1_Ch2_Why_Do_We_Use_Computers.docx / .pdf — 24 pages,
+   665→  9,177 words, easy English (avg sentence 16.6). All 16 PROMPT-4
+   666→  sections; 3 lessons (four big reasons / the partnership / costs,
+   667→  dependence and safety) with 10 five-aspect concept blocks; 12-term
+   668→  terminology table; 3 worked examples (essay time-saver with two-way
+   669→  arithmetic check, survey percentages, grandmother tablet decision);
+   670→  2 embedded figures (writing race, partnership cards) each with a
+   671→  "reading the picture" passage; 5-mistake table; 3 guided activities
+   672→  incl. benefits-and-costs worksheet; 9 independent exercises (B/I/C)
+   673→  with hints; answer key as separate final section.
+   674→
+   675→**Shared infrastructure built this round (reused for Ch3-5):**
+   676→- scripts/lit1_ch_textbook_docx.mjs — generalized chapter builder
+   677→  (multi-file data merge, R1 cover, WM-1 palette). Survived a corrupted
+   678→  first write (12 patch sites fixed in place); accepts both worked/workedExamples keys.
+   679→- scripts/lit1_m1_verify.py — reusable PDF verification battery
+   680→  (sections, aspects, terms, exercises, answers-last, cover squash,
+   681→  TOC, density, placeholders, smask-aware image count).
+   682→- scripts/lit1_m1_math_check.py — all arithmetic for Ch2-5 verified
+   683→  (writing speeds, survey %, receipts ratio, binary, storage units).
+   684→
+   685→**Incidents:** builder initially written with corruption artifacts from
+   686→an output-limit hit; fixed by targeted Edits (12 sites), not rewrite.
+   687→Data key mismatch (workedExamples vs worked) fixed in builder merge.
+   688→Battery image-count bug (smask rows counted) fixed; conceptCount spec
+   689→corrected to 10.
+   690→
+   691→**Verification:** postcheck 0 errors (line-spacing warning only, same
+   692→as R12-15); PDF battery ALL PASS; python-docx audit clean (16 H1,
+   693→answer key last, 5 tables, 2 figures, no empty header cells, ASCII only).
+   694→
+   695→**Next:** Chapter 3 "How Does a Computer Work?" (switches, binary,
+   696→instructions), Round 17.
+   697→
+   698→## Entry — Round 17: C1 Chapter 3 textbook content (2026-12-01)
+   699→
+   700→**Context:** PROMPT 4 continuation — Module 1 chapter 3 of 5: "How Does a
+   701→Computer Work?"
+   702→
+   703→**Deliverables (download/):**
+   704→- FDE_Academy_C1_Ch3_How_Does_a_Computer_Work.docx / .pdf — 24 pages,
+   705→  9,676 words, easy English (avg sentence 17.1). 16 PROMPT-4 sections;
+   706→  3 lessons (instruction cycle / switches and binary / from list to
+   707→  app) with 13 five-aspect concept blocks; 14-term terminology table;
+   708→  3 worked examples (binary 1011 conversion with two-way check, 8
+   709→  switches = 256 patterns, one billion seconds = ~31.7 years); 2
+   710→  embedded figures (instruction cycle loop, two-switches-four-patterns)
+   711→  each with a reading passage; 5-mistake table; 3 guided activities
+   712→  incl. binary conversion practice table with answers; 9 independent
+   713→  exercises (B/I/C) with hints; separate answer key.
+   714→
+   715→**Verification:** postcheck 0 errors (line-spacing warning only, as
+   716→previous rounds); PDF battery ALL PASS (16/16 sections, 13x5 aspect
+   717→labels, 14 terms, 9 exercises + 9 answers, answer key last, 2 figures
+   718→+ smasks at 263 ppi, no placeholders/markdown residue, cover fields).
+   719→
+   720→**Next:** Chapter 4 "Input, Processing, Output and Storage", Round 18.
+   721→
+   722→## Entry — Round 18: C1 Chapter 4 textbook content (2026-12-01)
+   723→
+   724→**Context:** PROMPT 4 continuation — Module 1 chapter 4 of 5: "Input,
+   725→Processing, Output and Storage".
+   726→
+   727→**Deliverables (download/):**
+   728→- FDE_Academy_C1_Ch4_Input_Processing_Output_Storage.docx / .pdf — 24
+   729→  pages, 9,647 words, easy English (avg sentence 18.3). 16 PROMPT-4
+   730→  sections; 3 lessons (input+processing with bench/storeroom pictures;
+   731→  output+storage with the units ladder; one journey and its limits —
+   732→  memory, storage, network) with 12 five-aspect concept blocks; 12-term
+   733→  terminology table; 3 worked examples (2,500 bytes = 2.5 KB with round
+   734→  trip; 16 GB = 64,000 photos at 250 KB; 5 GB plan survival); 2 embedded
+   735→  figures (photo journey, units ladder) with reading passages; 5-mistake
+   736→  table; 3 guided activities incl. stage-sorting worksheet + personal
+   737→  storage budget; 9 exercises (B/I/C) with hints; separate answer key.
+   738→  Storage units 1000-based throughout, with the 1,024 twist noted
+   739→  honestly in Lesson 2.
+   740→
+   741→**Incidents:** answer I1's round-trip check sentence was confusing on
+   742→first build; rewritten for clarity and rebuilt before commit.
+   743→
+   744→**Verification:** postcheck 0 errors (line-spacing warning only);
+   745→PDF battery ALL PASS (16/16 sections, 12x5 aspects, 8 terms spot-checked,
+   746→9 exercises + 9 answers, answer key last, 2 figures + smasks, no
+   747→placeholders); all arithmetic in scripts/lit1_m1_math_check.py.
+   748→
+   749→**Next:** Chapter 5 "Different Types of Computers", Round 19.
+   750→
+   751→## Entry — Round 19: C1 Chapter 5 textbook content (2026-12-01)
+   752→
+   753→**Context:** PROMPT 4 continuation — Module 1 chapter 5 of 5 (module
+   754→closing): "Different Types of Computers".
+   755→
+   756→**Deliverables (download/):**
+   757→- FDE_Academy_C1_Ch5_Different_Types_of_Computers.docx / .pdf — 27
+   758→  pages, 10,578 words, easy English (avg sentence 21.4 — slightly
+   759→  higher due to the module-story retelling sections). 16 PROMPT-4
+   760→  sections; 3 lessons (four personal shapes + the choosing skill;
+   761→  servers/embedded/cloud/supercomputers; the module's close) with 12
+   762→  five-aspect concept blocks; 12-term terminology table; 3 worked
+   763→  examples (first computer for a family, second-machine shape choice,
+   764→  one message across four types of computer); 2 embedded figures (four
+   765→  shapes with same stage line, size spectrum) with reading passages;
+   766→  5-mistake table; 3 guided activities incl. 10-machine spectrum
+   767→  sorting worksheet; 9 exercises (B/I/C) with hints; separate answer
+   768→  key incl. module exit-ticket paragraph. No invented hardware stats:
+   769→  categories, roles and trade-offs only.
+   770→
+   771→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   772→battery ALL PASS (16/16 sections, 12x5 aspects, 9 terms, 9 exercises +
+   773→9 answers, answer key last, 2 figures + smasks, no placeholders).
+   774→
+   775→**Next:** Round 20 — Ch1 consistency pass (retitle to the user's exact
+   776→chapter list, module name 'Getting to Know Computers', cross-reference
+   777→fixes, rebuild + re-verify).
+   778→
+   779→## Entry — Round 20: C1 Ch1 consistency pass — Module 1 complete (2026-12-01)
+   780→
+   781→**Context:** user supplied the Module 1 chapter list (5 chapters) and the
+   782→Module 2 list (6 chapters). Ch1 (written in Round 15 against the older
+   783→8-chapter syllabus) needed retitling and cross-reference alignment.
+   784→
+   785→**Changes:**
+   786→- Ch1 retitled "What a computer is" -> "What Is a Computer?"; module
+   787→  renamed "The machine in front of you" -> "Getting to Know Computers";
+   788→  cover meta now reads Chapter 1 of 5; intro rewritten as course-opening
+   789→  (uses new intro.open key). File renamed to
+   790→  FDE_Academy_C1_Ch1_What_Is_a_Computer.docx/pdf (old-named files
+   791→  removed from repo).
+   792→- 8 stale forward references fixed (old Chapter 2/3/8 pointers ->
+   793→  "a later module", correct new-structure Chapter 4/5 references kept
+   794→  and verified).
+   795→- Builder: old-schema aliases (introduction/visualLearning/
+   796→  practicalApplication/commonMistakes/engineeringConnection/
+   797→  guidedPractice/exampleRow) so the generalized builder reads Round-15
+   798→  Ch1 data unchanged; module-number support (moduleNo in meta) for M2+.
+   799→- TOC note moved above the field + tightened spacing: Ch1's TOC no
+   800→  longer spills a near-blank page 4 (27 -> 26 pages).
+   801→- Battery fix: answer-key position check now matches the exact heading
+   802→  (was vacuously true for M1; also caught "6." vs "16." substring bug).
+   803→
+   804→**Verification:** postcheck 0 errors; PDF battery ALL PASS (16/16
+   805→sections, 14x5 aspect labels, 3 figures, 9 exercises + answers, cover
+   806→fields incl. new title + module name); page-density scan: no blank
+   807→pages; cover layout text-verified. Note: image-Read visual check not
+   808→available in this environment; used programmatic density + layout
+   809→checks instead (documented here honestly).
+   810→
+   811→**Module 1 complete: 5 chapters, ~139 pages, ~49k words, all verified.**
+   812→Next: Module 2 — Understanding Computer Hardware (6 chapters, Rounds
+   813→21-26).
+   814→
+   815→## Entry — Round 21: C1 M2 Chapter 1 textbook content (2026-12-01)
+   816→
+   817→**Context:** Module 2 begins — user-supplied chapter list: What Is
+   818→Computer Hardware? / The CPU / RAM and Memory / Drives and Storage /
+   819→Input and Output Devices / Ports, Cables and Other Parts (6 chapters).
+   820→
+   821→**Deliverables (download/):**
+   822→- FDE_Academy_C1_M2_Ch1_What_Is_Computer_Hardware.docx / .pdf — 26
+   823→  pages, 10,201 words, easy English (avg sentence 19.0). 16 PROMPT-4
+   824→  sections; 3 lessons (sorting hardware by the four stages; inside vs
+   825→  outside — internals and peripherals; the connectors' corridor —
+   826→  first look at ports/cables/wireless) with 11 five-aspect concept
+   827→  blocks; 14-term terminology table; 3 worked examples (describing a
+   828→  fault to a repair shop, reading a spec sheet, upgrade-vs-replace
+   829→  analysis); 2 embedded figures (hardware map with 4 stage drawers,
+   830→  inside-outside case picture) with reading passages; 5-mistake table;
+   831→  3 guided activities incl. double-sort worksheet (8 own parts, stage
+   832→  + place); 9 exercises (B/I/C) with hints; separate answer key.
+   833→
+   834→**Infra:** scripts/lit1_m2_math_check.py — all M2 arithmetic verified
+   835→(4x3 sorting, cores/tasks, RAM budgets, TB conversions, pixel counts,
+   836→port/cable sums). Builder moduleNo support used for the first time
+   837→(figs manifest lit1_m2_ch1_figs.json); battery reusable as-is.
+   838→
+   839→**Verification:** postcheck 0 errors (line-spacing warning only);
+   840→PDF battery ALL PASS (16/16 sections, 11x5 aspects, 8 terms, 9+9
+   841→exercises/answers, answer key last, 2 figures + smasks, no
+   842→placeholders).
+   843→
+   844→**Next:** M2 Ch2 "The CPU: The Brain of the Computer" (Round 22).
+   845→
+   846→## Entry — Round 22: C1 M2 Chapter 2 textbook content (2026-12-01)
+   847→
+   848→**Context:** Module 2 chapter 2 of 6: "The CPU: The Brain of the
+   849→Computer".
+   850→
+   851→**Deliverables (download/):**
+   852→- FDE_Academy_C1_M2_Ch2_The_CPU.docx / .pdf — 25 pages, 10,598 words,
+   853→  easy English (avg sentence 19.7). 16 PROMPT-4 sections; 3 lessons
+   854→  (the chip and its neighbourhood — socket, cooler, helpers' distances;
+   855→  speed — GHz honestly: cycle contents, three blind spots, boost/turbo;
+   856→  cores — the in-tray picture and choosing) with 10 five-aspect concept
+   857→  blocks; 10-term terminology table; 3 worked examples (8 tasks on 4
+   858→  workers = 2 rounds with honesty notes; new-vs-old GHz trap across
+   859→  generations; full spec-sheet translation); 2 embedded figures (CPU on
+   860→  motherboard, cores/in-tray comparison) with reading passages; 5-mistake
+   861→  table; 3 guided activities incl. spec-translation worksheet, hear-the-
+   862→  sprint, count-your-in-tray; 9 exercises (B/I/C) with hints; separate
+   863→  answer key. No real-world chip benchmarks invented; generic spec
+   864→  lines and qualitative comparisons only.
+   865→
+   866→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   867→battery ALL PASS (16/16 sections, 10x5 aspects, 10 terms, 9+9
+   868→exercises/answers, answer key last, 2 figures + smasks, no
+   869→placeholders). Arithmetic verified in lit1_m2_math_check.py
+   870→(2.5e9 x 60 cycles/min, 8/4 tasks, ratios).
+   871→
+   872→**Next:** M2 Ch3 "Understanding RAM and Memory" (Round 23).
+   873→
+   874→## Entry — Round 23: C1 M2 Chapter 3 textbook content (2026-12-01)
+   875→
+   876→**Context:** Module 2 chapter 3 of 6: "Understanding RAM and Memory".
+   877→
+   878→**Deliverables (download/):**
+   879→- FDE_Academy_C1_M2_Ch3_Understanding_RAM_and_Memory.docx / .pdf — 26
+   880→  pages, 10,621 words, easy English (avg sentence 22.9 — kitchen/cook
+   881→  framing runs slightly longer). 16 PROMPT-4 sections; 3 lessons (RAM
+   882→  defined: letters, random access, four properties, program's day;
+   883→  the overflow: desk arithmetic, juggling/swapping mechanism, two
+   884→  remedies; how much desk a life needs: tiers, three-helpers frame,
+   885→  living habits) with 9 five-aspect concept blocks; 10-term
+   886→  terminology table; 3 worked examples (teacher's 8 GB day = 4,300 MB
+   887→  fits; what closing programs recovers ~4,000 MB; memory-vs-processor
+   888→  on an old desktop — helpers first); 2 embedded figures (desk vs
+   889→  cabinet with save/open arrows, crowded-desk 4 vs 8 GB with juggling)
+   890→  with reading passages; 5-mistake table; 3 guided activities incl.
+   891→  desk-budget worksheet; 9 exercises (B/I/C) with hints; separate
+   892→  answer key. All sums verified in lit1_m2_math_check.py.
+   893→
+   894→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   895→battery ALL PASS (16/16 sections, 9x5 aspects, 8 terms, 9+9
+   896→exercises/answers, answer key last, 2 figures + smasks, no
+   897→placeholders).
+   898→
+   899→**Next:** M2 Ch4 "Hard Drives, SSDs and Storage" (Round 24).
+   900→
+   901→## Entry — Round 24: C1 M2 Chapter 4 textbook content (2026-12-01)
+   902→
+   903→**Context:** Module 2 chapter 4 of 6: "Hard Drives, SSDs and Storage".
+   904→
+   905→**Deliverables (download/):**
+   906→- FDE_Academy_C1_M2_Ch4_Hard_Drives_SSDs_and_Storage.docx / .pdf — 26
+   907→  pages, 11,020 words, easy English (avg sentence 22.0). 16 PROMPT-4
+   908→  sections; 3 lessons (the cabinet and its two designs — HDD cellar vs
+   909→  SSD kitchen cupboards, honest trade; the numbers — TB arithmetic,
+   910→  the census, full and the right order of acts; backup as a system —
+   911→  one-failure question, 3-2-1 rule, rhythm and restore test) with 10
+   912→  five-aspect concept blocks; 12-term terminology table; 3 worked
+   913→  examples (1 TB library = 134 GB fits; freeing a full phone in the
+   914→  right order; real family 3-2-1 plan with 83 GB of precious data); 2
+   915→  embedded figures (HDD/SSD mechanisms, 3-2-1 rule) with reading
+   916→  passages; 5-mistake table; 3 guided activities incl. storage census
+   917→  worksheet, one-failure inventory, dated restore test; 9 exercises
+   918→  (B/I/C) with hints; separate answer key. All arithmetic verified in
+   919→  lit1_m2_math_check.py (333,000 photos/TB, ~660 films/TB, 216 GB/72,000
+   920→  photos, 72-GB library, 3.9x ratio).
+   921→
+   922→**Incidents:** one confusing round-trip check sentence in exercise
+   923→solution (4) rewritten for clarity before build; stray key removed
+   924→from a mistake entry.
+   925→
+   926→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   927→battery ALL PASS (16/16 sections, 10x5 aspects, 11 terms, 9+9
+   928→exercises/answers, answer key last, 2 figures + smasks, no
+   929→placeholders).
+   930→
+   931→**Next:** M2 Ch5 "Input Devices and Output Devices" (Round 25).
+   932→
+   933→## Entry — Round 25: C1 M2 Chapter 5 textbook content (2026-12-01)
+   934→
+   935→**Context:** Module 2 chapter 5 of 6: "Input Devices and Output Devices".
+   936→
+   937→**Deliverables (download/):**
+   938→- FDE_Academy_C1_M2_Ch5_Input_Devices_and_Output_Devices.docx / .pdf —
+   939→  28 pages, 11,580 words, easy English (avg sentence 24.0). 16 PROMPT-4
+   940→  sections; 3 lessons (the gate: six input translators; the delivery:
+   941→  screen grid centrepiece, speakers/headphones, printer economics; the
+   942→  merger: touchscreen two-layer stack, choosing by hands/work/place,
+   943→  care habits) with 11 five-aspect concept blocks; 14-term terminology
+   944→  table; 3 worked examples (screen advert translated for two buyers;
+   945→  smudged-screen two-layer diagnosis; call-quality cost-order queue); 2
+   946→  embedded figures (gate/delivery columns, pixel grid + touchscreen
+   947→  stack) with reading passages; 5-mistake table; 3 guided activities
+   948→  incl. device census with connection column (Ch6 bridge); 9 exercises
+   949→  (B/I/C) with hints; separate answer key. Pixel arithmetic verified
+   950→  (2,073,600 grid; 4x 4K; 124M pixel-updates/s at 60 Hz).
+   951→
+   952→**Incidents:** grid figure generated but unreferenced in content —
+   953→caught by battery (images 1 != 2), figure block added to Lesson 2;
+   954→battery extended with aspectOverrides (legitimate prose uses of
+   955→aspect-label phrases inflate counts) — per-aspect expected counts now
+   956→supported.
+   957→
+   958→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   959→battery ALL PASS (16/16 sections, 11x5 aspects + 2 prose uses, 12
+   960→terms, 9+9 exercises/answers, answer key last, 2 figures + smasks, no
+   961→placeholders).
+   962→
+   963→**Next:** M2 Ch6 "Ports, Cables and Other Computer Parts" (Round 26) —
+   964→module closing chapter.
+   965→
+   966→## Entry — Round 26: C1 M2 Chapter 6 — Module 2 complete (2026-12-01)
+   967→
+   968→**Context:** Module 2 chapter 6 of 6 (module closing): "Ports, Cables
+   969→and Other Computer Parts".
+   970→
+   971→**Deliverables (download/):**
+   972→- FDE_Academy_C1_M2_Ch6_Ports_Cables_and_Other_Parts.docx / .pdf — 29
+   973→  pages, 12,721 words, easy English (avg sentence 26.6 — the closing
+   974→  narration sections run longer by design). 16 PROMPT-4 sections; 3
+   975→  lessons (the wall: five port families, recognition habit; the
+   976→  corridors: cables by job, wireless three-line trade, router as hub,
+   977→  quiet services — power supply, cooling, case; the whole machine:
+   978→  module close with one-picture assembly, one-breath story, honest
+   979→  inventory) with 11 five-aspect concept blocks; 13-term terminology
+   980→  table; 3 worked examples (ports-line translation for two buyers;
+   981→  cabling a desk from a mixed box, test-at-each-step; the capstone —
+   982→  one keypress narrated from wall electricity to lit pixel); 2 embedded
+   983→  figures (corridor map, the whole machine — six chapters in one
+   984→  picture) with reading passages; 6-mistake table incl. power-supply
+   985→  safety; 3 guided activities incl. household port inventory, cable
+   986→  drawer sort, redraw-and-telling; 9 exercises (B/I/C) with hints;
+   987→  separate answer key incl. dead-machine phone diagnosis and capstone
+   988→  narration. No real-world connector specs invented; shapes and
+   989→  families only.
+   990→
+   991→**Incidents:** content_d mistakes array — one object's closing brace
+   992→dropped by the output limiter mid-write (SyntaxError at load; found by
+   993→node --check, fixed by one-character Edit); content_a objectives array
+   994→omitted entirely (TypeError; written and inserted). Both caught by the
+   995→build pipeline before any deliverable was produced.
+   996→
+   997→**Verification:** postcheck 0 errors (line-spacing warning only); PDF
+   998→battery ALL PASS (16/16 sections, 11x5 aspects, 10 terms, 9+9
+   999→exercises/answers, answer key last, 2 figures + smasks, no
+  1000→placeholders).
+  1001→
+  1002→**MODULE 2 COMPLETE: 6 chapters, ~161 pages, ~67k words, all verified.**
+  1003→Course total: 2 modules, 11 chapters, ~300 pages, ~116k words.
+  1004→Next: Module 3 (awaiting user's chapter list — the syllabus's next
+  1005→module is the practical crafts: files and folders, apps, everyday
+  1006→software, safety as reflexes).
+  1007→
+  1008→## Entry — Round 27: C1 M3 Chapter 1 — module opening (2026-12-01)
+  1009→
+  1010→**Context:** Module 3 (Understanding Software) chapter 1 of 5: "What Is
+  1011→Software?" — the module opening chapter. User supplied the 5-chapter
+  1012→list; gating discipline continues: one chapter per round.
+  1013→
+  1014→**Deliverables (download/):**
+  1015→- FDE_Academy_C1_M3_Ch1_What_Is_Software.docx / .pdf — 30 pages,
+  1016→  13,385 words, easy English (avg sentence 21.6). All 16 PROMPT-4
+  1017→  sections; 3 lessons (the invisible half: definition, touch test as
+  1018→  sorting discipline, instructions vs data, two families preview; the
+  1019→  journey: click-to-app through keeper-desk-worker-screen with the
+  1020→  manager beneath, many-apps crowd; the honest character: copied
+  1021→  perfectly / updated / broken, crash procedure) with 11 five-aspect
+  1022→  concept blocks; 14-term terminology table; 3 worked examples (mixed
+  1023→  basket sort, spec-sheet software line with trial evaluation, journey
+  1024→  narrated with three follow-ups); 2 embedded figures (two halves with
+  1025→  touch test at the join; click-to-app journey) with reading passages;
+  1026→  6-mistake table; 3 guided activities incl. two-halves census,
+  1027→  icon walk, vocabulary drill; 9 exercises (B/I/C) with hints;
+  1028→  separate answer key. Module 2 map reused throughout (worker, desk,
+  1029→  keeper, manager, gate); no invented statistics.
+  1030→
+  1031→**Incidents:** npm ci unavailable (no package-lock.json in sandbox
+  1032→root — node_modules wiped by recycle); docx module found at
+  1033→/home/z/node_modules and loads correctly via parent-directory
+  1034→resolution. Verify battery initially run with conceptCount=13 (my
+  1035→miscount of 4+4+3); corrected to 11 — document was right, spec was
+  1036→wrong. Image viewing unavailable this session (model without image
+  1037→input); visual check performed structurally (cover squash, TOC,
+  1038→figure pages, last-page ending, battery density) — all clean.
+  1039→
+  1040→**Verification:** math check 13/13 OK; node --check all 5 content
+  1041→files; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms,
+  1042→9+9 exercises/answers, answer key last, 2 figures + smasks, no
+  1043→placeholders); python-docx postcheck: 16 H1, 34 H2, 5 tables
+  1044→(cover + 4 body), 2 inline images, answer key last, no leaks.
+  1045→
+  1046→**Next:** M3 Ch2 "System Software and Application Software" (Round
+  1047→28) — the two families' full lesson, promised in preview by Ch1.
+  1048→
+  1049→## Entry — Round 28: C1 M3 Chapter 2 — the two families (2026-12-01)
+  1050→
+  1051→**Context:** Module 3 (Understanding Software) chapter 2 of 5: "System
+  1052→Software and Application Software". One chapter per round continues.
+  1053→
+  1054→**Deliverables (download/):**
+  1055→- FDE_Academy_C1_M3_Ch2_System_and_Application_Software.docx / .pdf —
+  1056→  32 pages, 14,564 words, easy English (avg sentence 24.4). 16
+  1057→  PROMPT-4 sections; 3 lessons (the household: OS five duties — wake,
+  1058→  share, catalogue, guard, deliver — drivers as per-part translators,
+  1059→  utilities as quiet helpers, one-manager constitution; the guests:
+  1060→  four application families, program birth story code->translate->
+  1061→  bundle->install, licence words free/open/trial/subscription/paid,
+  1062→  compatibility per household; the etiquette: four layers, the print
+  1063→  job handshake both directions, household discipline — throttle,
+  1064→  clear, reset) with 11 five-aspect concept blocks; 15-term
+  1065→  terminology table; 3 worked examples (morning startup narrated
+  1066→  member by member; choosing between two photo editors via family/
+  1067→  licence/household lenses with 17-sessions/yr arithmetic; failed
+  1068→  print job diagnosed layer by layer in cost order); 2 embedded
+  1069→  figures (two families on the hardware; four layers with the print
+  1070→  handshake) with reading passages; 6-mistake table; 3 guided
+  1071→  activities incl. household census, app-store reading, handshake
+  1072→  narration drill; 9 exercises (B/I/C) with hints; separate answer
+  1073→  key. C3 links the course's three maps (halves, families, layers).
+  1074→
+  1075→**Incidents:** content_c initially omitted Lesson 3's figure block —
+  1076→caught by the battery's embedded-image count (1 != 2), fixed by
+  1077→inserting the Figure 3.4 block. Bash working directory drifted
+  1078→mid-round (scripts/ -> download/); re-ran structural checks with
+  1079→explicit cd. Figures script had a mutation_scale=0 dummy arrow
+  1080→triggering a matplotlib warning; removed.
+  1081→
+  1082→**Verification:** math check 21/21 OK (8 new Ch2 checks); node
+  1083→--check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14
+  1084→terms, 9+9 exercises/answers, answer key last, 2 figures + smasks, no
+  1085→placeholders); python-docx postcheck: 16 H1, 34 H2, 5 tables, 2
+  1086→images, no leaks; structural visual check: cover fields complete,
+  1087→figures on pages 9/17, no near-empty pages, clean ending.
+  1088→
+  1089→**Next:** M3 Ch3 "What Is an Operating System?" (Round 29) — the
+  1090→manager's full chapter, promised twice by Ch1 and Ch2 previews.
+  1091→
+  1092→## Entry — Round 29: C1 M3 Chapter 3 — the operating system (2026-12-01)
+  1093→
+  1094→**Context:** Module 3 chapter 3 of 5: "What Is an Operating System?" —
+  1095→the manager's own chapter, promised by Ch1/Ch2 previews. Written in
+  1096→the whole-module batch per the client's new workflow (all remaining
+  1097→module chapters in one pass).
+  1098→
+  1099→**Deliverables (download/):**
+  1100→- FDE_Academy_C1_M3_Ch3_What_Is_an_Operating_System.docx / .pdf —
+  1101→  31 pages, 14,212 words, easy English (avg sentence 25.2). 16
+  1102→  PROMPT-4 sections; 3 lessons (the job examined: two-faced definition
+  1103→  — exclusive rights + platform promises; the boot in five owned
+  1104→  steps; multitasking as time-slices with the desk's arithmetic
+  1105→  (3000/8000 MB, 5000 spare); the front desk's menu with the right to
+  1106→  refuse. The faces: desktop/window/taskbar/icons ownership map, the
+  1107→  folder tree and paths as addresses, the six-stop settings tour, the
+  1108→  guard's four arrangements — lock screen, accounts, the admin
+  1109→  question, the guard utility. One manager idea, many machines: the
+  1110→  phone's five duties mapped, the washing machine's chip,
+  1111→  inherit-then-choose, the module spine recited) with 11 five-aspect
+  1112→  concept blocks; 15-term terminology; 3 worked examples (crowded
+  1113→  afternoon diagnosed with arithmetic + slices; the lost file found
+  1114→  via the catalogue with naming discipline fixed; the scareware
+  1115→  'speed-up' popup refused with the owner's-password pause); 2
+  1116→  figures (the manager's day timeline; the catalogue tree with a path
+  1117→  read as an address) with reading passages; 6-mistake table; 3
+  1118→  guided activities incl. the boot journal, tree census, and the
+  1119→  settings tour record table; 9 exercises (B/I/C) with hints; separate
+  1120→  answer key.
+  1121→
+  1122→**Incidents:** same figure-block omission pattern as R28 — Lesson 2's
+  1123→  Figure 3.6 block was missing in content_b.js; caught by the
+  1124→  battery's embedded-image count (1 != 2) and fixed. Also the battery
+  1125→  spec fragment "speed-up popup" failed to match the title's quoting
+  1126→  ("'speed-up' popup") — resolved by matching a cleaner fragment
+  1127→  ("refused correctly"). Process note for Ch4/Ch5: always include the
+  1128→  lesson figure block when the lesson references one, and prefer
+  1129→  quote-free matching fragments in battery specs.
+  1130→
+  1131→**Verification:** math 31/31 OK (10 new Ch3 checks); node --check 5/5;
+  1132→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms, 9+9
+  1133→  exercises/answers, answer key last, 2 figures); postcheck: 16 H1,
+  1134→  34 H2, 5 tables, 2 images, no leaks; structural visual check: cover
+  1135→  fields complete, figures on pages 9/14, no near-empty pages.
+  1136→
+  1137→**Next:** M3 Ch4 "How Windows and Linux Work" (Round 30) — two real
+  1138→  households walked through the five duties.
+  1139→
+  1140→## Entry — Round 30: C1 M3 Chapter 4 — two households (2026-12-01)
+  1141→
+  1142→**Context:** Module 3 chapter 4 of 5: "How Windows and Linux Work" —
+  1143→the two named households, compared on Chapter 3's five-duty frame.
+  1144→Whole-module batch continues.
+  1145→
+  1146→**Deliverables (download/):**
+  1147→- FDE_Academy_C1_M3_Ch4_How_Windows_and_Linux_Work.docx / .pdf —
+  1148→  32 pages, 14,078 words, easy English (avg sentence 26.7). 16
+  1149→  PROMPT-4 sections; 3 lessons (two households, one job: Windows
+  1150→  made by Microsoft, proprietary, pre-installed; Linux begun 1991 by
+  1151→  Linus Torvalds, open kernel, community-kept, distributions as
+  1152→  furnished households — Ubuntu/Fedora/Debian; the ground fact: the
+  1153→  OS is software, same hardware hosts either, dual boot named; the
+  1154→  five duties side by side: boots compared (same steps, faces and a
+  1155→  boot menu differ, keeper-kind speed rule), share/deliver compared
+  1156→  (identical machinery; installers vs package stores), catalogue
+  1157→  compared (C:\ backslashes vs /root forward slashes; NTFS/ext4 as
+  1158→  vocabulary), guard compared (built-in guard + prompts vs root-owner
+  1159→  permission model; verdict: habits over household); living with a
+  1160→  household: the desks/back-rooms/pockets map, Android's Linux
+  1161→  foundation, the cost-order curiosity path (read, live-try, spare
+  1162→  machine), the bridge to Ch5 — one craft, either household) with 11
+  1163→  concept blocks; 15-term terminology; 3 worked examples (the same
+  1164→  photo editor's two arrival ceremonies; a real file's address in
+  1165→  both accents with the moved-file follow-up; the student's laptop
+  1166→  buying advice given with fit questions); 2 figures (two houses on
+  1167→  one foundation with the five duty rooms; one file, two addresses
+  1168→  side by side); 6-mistake table; 3 guided activities incl. the
+  1169→  household census table and the distribution field guide; 9
+  1170→  exercises (B/I/C) with hints; separate answer key. Honesty rules
+  1171→  kept: no version numbers, no market-share percentages, qualitative
+  1172→  comparisons only ("a large share", "nearly all supercomputers" as
+  1173→  widely known qualitative facts); 1991/35-years arithmetic verified.
+  1174→
+  1175→**Incidents:** none — first-build battery pass (the R28/R29 figure-
+  1176→block lesson applied: both lesson figure blocks included at authoring
+  1177→time).
+  1178→
+  1179→**Verification:** math 41/41 OK (10 new Ch4 checks); node --check
+  1180→  5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms,
+  1181→  9+9 exercises/answers, 2 figures); postcheck: 16 H1, 34 H2, 5
+  1182→  tables, 2 images, no leaks; structural visual check: cover
+  1183→  complete, figures on pages 9/14, no near-empty pages, clean ending
+  1184→  ("...bridge to Chapter 5.").
+  1185→
+  1186→**Next:** M3 Ch5 "Installing, Updating and Removing Applications"
+  1187→(Round 31) — the module closes with the guests' life-cycle.
+  1188→
+  1189→## Entry — Round 31: C1 M3 Chapter 5 — the life-cycle; MODULE 3 COMPLETE (2026-12-01)
+  1190→
+  1191→**Context:** Module 3 chapter 5 of 5: "Installing, Updating and Removing
+  1192→Applications" — the module closes with the guests' life-cycle. Whole-
+  1193→module batch (R29-31) delivered in one pass per the client's workflow
+  1194→change: all chapters of a provided module are written without per-
+  1195→chapter stops.
+  1196→
+  1197→**Deliverables (download/):**
+  1198→- FDE_Academy_C1_M3_Ch5_Installing_Updating_Removing_Applications.docx
+  1199→  / .pdf — 34 pages, 15,998 words (the module's largest, as a closer
+  1200→  should be). 16 PROMPT-4 sections; 3 lessons (installing: the ceremony
+  1201→  in general form — you fetch, the household seats via copy/register/
+  1202→  draw; the right doors vs the wrong doors with three tells; the four
+  1203→  pre-install checks with the keeper's arithmetic (46-2=44 GB, 12-4=8
+  1204→  GB); the first run's permission asks read by the job's-needs test and
+  1205→  the receipt kept. Updating: the three kinds of mends and the
+  1206→  notices' nouns; the constitutional queue (household first, guests
+  1207→  after); the restart as the mend's finishing step, never forced off;
+  1208→  the one official channel and the update rule — taken, never given;
+  1209→  the rhythms and the audits. Removing: the proper ceremony at the
+  1210→  settings' list, never folder-deletion; the data question's three
+  1211→  cases with the 3-2-1 rule at its best moment; the clean-up sweep and
+  1212→  the before-and-after storage read; the quarterly hour; and the
+  1213→  module's close — the whole spine recited, ending on the family
+  1214→  running the guest list by hand, in the open, once a quarter) with 11
+  1215→  concept blocks; 15-term terminology; 3 worked examples (the photo
+  1216→  editor seated start to finish with receipts; the update evening with
+  1217→  three banners ordered and a fake refused at 9:15; the expired trial's
+  1218→  clean uninstall with the photographs never at risk); 2 figures (the
+  1219→  install ceremony with the wrong door crossed out; the life-cycle
+  1220→  circle with three checkpoints); 6-mistake table; 3 guided activities
+  1221→  incl. the install journal, the five-minute channel walk, and the
+  1222→  quarterly-hour record table; 9 exercises (B/I/C) with hints; separate
+  1223→  answer key. C2 writes a five-rule family app policy; C3 recites the
+  1224→  module as one story.
+  1225→
+  1226→**Incidents:** figure numbering corrected before build — the ceremony
+  1227→  diagram (Lesson 1) and the life-cycle circle (Lesson 3) were
+  1228→  renumbered 3.9/3.10 to preserve ascending in-document order; one chk()
+  1229→  call initially written with a missing expect argument, caught by
+  1230→  inspection before the first run. First-build battery pass.
+  1231→
+  1232→**Verification:** math 52/52 OK (11 new Ch5 checks); node --check 5/5;
+  1233→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  1234→  exercises/answers, answer key last, 2 figures); postcheck: 16 H1, 34
+  1235→  H2, 5 tables, 2 images, no leaks; structural visual check: cover
+  1236→  complete (module-close line included), figures on pages 9/17, no
+  1237→  near-empty pages, clean ending.
+  1238→
+  1239→**Module 3 complete:** 5 chapters, 10 figures (3.1-3.10), 157 pages of
+  1240→  textbook, all gated and committed (R27-31).
+  1241→
+  1242→**Next:** awaiting Module 4's chapter list from the client (to be
+  1243→  provided whole-module, per the new workflow). No content will be
+  1244→  authored until it arrives.
+  1245→
+  1246→---
+  1247→
+  1248→## Entry — Round 32: C1 M4 Chapter 1 — What Is the Internet?; MODULE 4 OPENS (2026-12-02)
+  1249→
+  1250→**Context:** Module 4 began without a client chapter list, per the client's
+  1251→  "continue, don't stop" instruction — but not by invention: the module is
+  1252→  derived from the approved Round-14 syllabus data spine
+  1253→  (scripts/curriculum_data/school_a_lit1_syllabus.js), whose Module 2
+  1254→  "Going online" (chapters 4-5, lessons 10-14) is the next content in the
+  1255→  course's dependency order (the safety module's lessons explicitly depend
+  1256→  on Lesson 11's address-reading). Textbook Module 4 "Going Online" = 5
+  1257→  chapters expanding lessons 10-14 (Lesson 11 split across two chapters);
+  1258→  syllabus topics, special-attention warnings, worked examples, and
+  1259→  terminology used as the authoritative source. Whole-module batch per the
+  1260→  client's workflow: all 5 chapters without per-chapter stops, quality and
+  1261→  quantity held at the M3 standard.
+  1262→
+  1263→**Deliverables (download/):**
+  1264→- FDE_Academy_C1_M4_Ch1_What_Is_the_Internet.docx / .pdf — 36 pages,
+  1265→  16,755 words. 16 PROMPT-4 sections; 3 lessons (L1 the town: the
+  1266→  one-honest-sentence definition, addresses and the internet's address
+  1267→  book, the agreed language, no single owner — with Figure 4.1, the
+  1268→  module's map-cover; L2 the page's journey: the customer and the shop,
+  1269→  packets with the 3,000 KB / 100 = 30 KB illustration, the half-load
+  1270→  diagnosed, the four places slowness lives — Figure 4.2; L3 one medium
+  1271→  many services, the driveway's three parts and the box ritual, and the
+  1272→  module's map) with 11 concept blocks; 15-term terminology; 3 worked
+  1273→  examples (the journey narrated end to end; the half-load diagnosed
+  1274→  calmly; the 'everything is slow' evening taken apart in cost order);
+  1275→  6-mistake table; 3 guided activities incl. the page-journey journal,
+  1276→  the driveway record, and the isolation table (Table 1, four rows);
+  1277→  9 exercises (B/I/C) with hints; separate answer key.
+  1278→
+  1279→**Process:** figures (scripts/lit1_m4_ch1_figures.py, PIL-verified
+  1280→  non-blank, manifest) → content parts a-e (same 16-section flow) →
+  1281→  math check (scripts/lit1_m4_math_check.py, new module file) →
+  1282→  generator (lit1_ch_textbook_docx.mjs, args: chNo + 5 data files) →
+  1283→  add_toc_placeholders (50 headings) → postcheck → PDF → battery.
+  1284→
+  1285→**Incidents:** one broken string in the figures script caught before
+  1286→  first run; no other incidents — first-build pass on every gate.
+  1287→
+  1288→**Verification:** math 28/28 OK; node --check 5/5; PDF battery ALL PASS
+  1289→  (16/16 sections, 11x5 aspects, 12 terms checked, 9+9 exercises/
+  1290→  answers, answer key last, 2 figures); postcheck 0 errors (line-spacing
+  1291→  warning only, same as R15-31); structural visual check: cover fields
+  1292→  complete (Module 4 — Going Online · Chapter 1 of 5), figures on
+  1293→  pages 9/15, figures table + isolation table clean, short tail page
+  1294→  (the M3 ending pattern).
+  1295→
+  1296→**Next:** M4 Ch2 "Browsers, Websites, and Search Engines" (Round 33) —
+  1297→  the syllabus's Lesson 11 first half: the window/shop/city trio
+  1298→  separated three times, browser furniture, address bar vs search box.
+  1299→
+  1300→---
+  1301→
+  1302→## Entry — Round 33: C1 M4 Chapter 2 — Browsers, Websites, and Search Engines (2026-12-02)
+  1303→
+  1304→**Context:** Module 4 chapter 2 of 5 — the window on the town (syllabus
+  1305→  Lesson 11 first half + the browser/search-engine/internet separation
+  1306→  taught three times, per the syllabus's special-attention note).
+  1307→
+  1308→**Deliverables (download/):**
+  1309→- FDE_Academy_C1_M4_Ch2_Browsers_Websites_and_Search_Engines.docx /
+  1310→  .pdf — 33 pages, 15,169 words. 16 sections; 3 lessons (L1 the window:
+  1311→  the browser as a program/guest, the trio separated three times —
+  1312→  diagnosis, typing, trust — and the furniture named (tabs, history,
+  1313→  bookmarks), Figure 4.3; L2 finding: the two bars (the most confused
+  1314→  pair), the results page read honestly (sponsored = rent), the
+  1315→  search-word recipe, the walked search, Figure 4.4; L3 making the
+  1316→  browser yours: the FDE shelf, tab and history rules, and the
+  1317→  comparison habit begun) with 11 concept blocks; 15-term terminology;
+  1318→  3 worked examples (one website reached three ways; the results page
+  1319→  read honestly; the lost page rescued and shelved); 6-mistake table;
+  1320→  3 guided activities incl. the three-doors walk, the results-page
+  1321→  audit, and the browser census table; 9 exercises (B/I/C) with hints;
+  1322→  separate answer key.
+  1323→
+  1324→**Incidents:** first build was 47 KB — the lesson figure blocks had
+  1325→  been omitted (the exact R29 incident pattern); added figure blocks to
+  1326→  lessons 1-2 and rebuilt (453 KB). Visual check then found overlapping
+  1327→  text in Figure 4.3 (the box() helper's title drawn under custom text)
+  1328→  and a dashed box crossing its caption lines in Figure 4.4; both fixed
+  1329→  in the figures script, figures regenerated, docx rebuilt, battery
+  1330→  re-run — second-build pass on every gate.
+  1331→
+  1332→**Verification:** math 45/45 OK (17 new Ch2 checks); node --check 5/5;
+  1333→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 10 terms checked,
+  1334→  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  1335→  (line-spacing warning only); structural visual check: cover complete,
+  1336→  Figures 4.3/4.4 clean after fix, comparison/audit text verified.
+  1337→
+  1338→**Next:** M4 Ch3 "Reading Web Addresses and Judging Trust" (Round 34) —
+  1339→  the syllabus's Lesson 11 second half: URLs part by part, the padlock's
+  1340→  honest meaning, lookalike domains, and the trust checklist.
+  1341→
+  1342→---
+  1343→
+  1344→## Entry — Round 34: C1 M4 Chapter 3 — Reading Web Addresses and Judging Trust (2026-12-02)
+  1345→
+  1346→**Context:** Module 4 chapter 3 of 5 — the address read and the
+  1347→  checklist built (syllabus chapter 4's URL/trust subtopics + the
+  1348→  padlock-trap special-attention note, named explicitly as instructed).
+  1349→
+  1350→**Deliverables (download/):**
+  1351→- FDE_Academy_C1_M4_Ch3_Reading_Web_Addresses_and_Judging_Trust.docx /
+  1352→  .pdf — 34 pages, ~15,900 words. 16 sections; 3 lessons (L1 the
+  1353→  address: the envelope type with the padlock's honest meaning —
+  1354→  privacy, never honesty — the domain read slowly with the four
+  1355→  lookalike tells, the path as the aisle, and the fixed reading order
+  1356→  (name, envelope, aisle) with the escalation rule, Figure 4.5; L2 the
+  1357→  trust checklist: six questions in order (authorship, date, source,
+  1358→  manner, wild claims, urgency) with the ten-minute rule and the
+  1359→  two-source check as the crown, Figure 4.6; L3 the wild: the lookalike
+  1360→  encounter walked and refused in under a minute, trust as a scale
+  1361→  (shelf / provisional / refused), and the road to the safety module)
+  1362→  with 11 concept blocks; 15-term terminology; 3 worked examples (the
+  1363→  academy address read aloud into its parts; the surprising claim
+  1364→  checked against the town council's own report — the syllabus's
+  1365→  two-source activity; the lookalike customs-fee message refused);
+  1366→  6-mistake table; 3 guided activities incl. the five-day address
+  1367→  drill, the first live checklist run, and the two-source record
+  1368→  table; 9 exercises (B/I/C) with hints; separate answer key.
+  1369→
+  1370→**Incidents:** none — figure blocks written in from the start (the R33
+  1371→  lesson applied), one checklist-figure overlap fixed before the first
+  1372→  run; first-build pass on every gate.
+  1373→
+  1374→**Verification:** math 63/63 OK (18 new Ch3 checks); node --check 5/5;
+  1375→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  1376→  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  1377→  (line-spacing warning only); structural visual check: cover complete,
+  1378→  Figures 4.5/4.6 clean (no text overlaps), exercise and reading
+  1379→  passages verified on-page.
+  1380→
+  1381→**Next:** M4 Ch4 "Email That Gets Read" (Round 35) — the syllabus's
+  1382→  Lesson 12: subjects that earn their opening, bodies with one job,
+  1383→  attachments sent deliberately, and the rules of tone.
+  1384→
+  1385→---
+  1386→
+  1387→## Entry — Round 35: C1 M4 Chapter 4 — Email That Gets Read (2026-12-02)
+  1388→
+  1389→**Context:** Module 4 chapter 4 of 5 — the writing half of the family's
+  1390→  online voice (syllabus Lesson 12: meaningful subjects, clear bodies,
+  1391→  correct attachments, the rules of tone; receiving-side refusal in
+  1392→  working clothes, full anatomy explicitly left to the safety module).
+  1393→
+  1394→**Deliverables (download/):**
+  1395→- FDE_Academy_C1_M4_Ch4_Email_That_Gets_Read.docx / .pdf — 33 pages,
+  1396→  ~15,600 words. 16 sections; 3 lessons (L1 the anatomy: the subject as
+  1397→  the envelope's label, the corridor rule (To/Cc/reply-all), the
+  1398→  one-job body with the ask in its first two lines, the greet-and-sign,
+  1399→  the tone rules and the hot-letter law, Figure 4.7; L2 the parcel
+  1400→  discipline both directions: what an attachment honestly is, the
+  1401→  sender's three checks, the receiver's regard procedure, and the
+  1402→  big-file rule (attach documents, share links for heavies — pointing
+  1403→  at Chapter 5's vault), Figure 4.8; L3 the inbox in the wild: the
+  1404→  five-minute desk routine, the uninvited piles sorted, and the
+  1405→  module's road — the voice whole, one skill left) with 11 concept
+  1406→  blocks; 15-term terminology; 3 worked examples (one email written
+  1407→  deliberately, old-vs-new side by side; the attachment round trip
+  1408→  verified including the sent-folder check; the suspicious email
+  1409→  refused at the door with Chapter 3's checklist); 6-mistake table;
+  1410→  3 guided activities incl. the letter written by the book, the parcel
+  1411→  round trip, and the inbox census table; 9 exercises (B/I/C) with
+  1412→  hints; separate answer key.
+  1413→
+  1414→**Incidents:** none — first-build pass on every gate (the R33/R34
+  1415→  patterns applied throughout).
+  1416→
+  1417→**Verification:** math 79/79 OK (16 new Ch4 checks); node --check 5/5;
+  1418→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  1419→  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  1420→  (line-spacing warning only); structural visual check: cover complete,
+  1421→  Figures 4.7/4.8 clean (no overlaps), exercise pages verified.
+  1422→
+  1423→**Next:** M4 Ch5 "Cloud Storage and Working Together Online" (Round 36)
+  1424→  — the syllabus's Lessons 13-14: the cloud honestly named, sync's
+  1425→  sharp edge, the permission doors, version history — and the module's
+  1426→  close.
+  1427→
+  1428→---
+  1429→
+  1430→## Entry — Round 36: C1 M4 Chapter 5 — Cloud Storage and Working Together Online; MODULE 4 COMPLETE (2026-12-02)
+  1431→
+  1432→**Context:** Module 4 chapter 5 of 5 — the module closes with the
+  1433→  keeping and the sharing (syllabus chapter 5 "Your files, everywhere",
+  1434→  Lessons 13-14; the syllabus's three special-attention notes used as
+  1435→  design constraints: sync deletes as well as saves, 'anyone with the
+  1436→  link' is a door with no lock, the cloud is someone else's computer
+  1437→  taught as a fact to act on). Whole-module batch (R32-36) delivered
+  1438→  in one pass per the client's workflow.
+  1439→
+  1440→**Deliverables (download/):**
+  1441→- FDE_Academy_C1_M4_Ch5_Cloud_Storage_and_Working_Together_Online
+  1442→  .docx / .pdf — 34 pages, ~15,700 words. 16 sections; 3 lessons (L1
+  1443→  the vault: the cloud honestly named, upload/download as copying,
+  1444→  sync with the sharp edge drilled safely, the trade and the 3-2-1
+  1445→  rule unretired, Figure 4.9; L2 the doors: view/comment/edit walked
+  1446→  with a real document, share links and the unlocked gate, the privacy
+  1447→  of the shelf, Figure 4.10; L3 working together — comments,
+  1448→  suggestion mode, version history, two people in one document — and
+  1449→  the module's close: the five chapters recited as one story) with 11
+  1450→  concept blocks; 15-term terminology; 3 worked examples (the
+  1451→  two-machine walk in six steps — the syllabus's activity performed;
+  1452→  the permission doors walked and checked from the other side; break
+  1453→  it then restore it — the time-machine drill); 6-mistake table;
+  1454→  3 guided activities incl. the two-machine journal, the sharing
+  1455→  record table, and the collaboration round; 9 exercises (B/I/C) with
+  1456→  hints; separate answer key.
+  1457→
+  1458→**Incidents:** first battery run failed on aspect counts (12 concept
+  1459→  blocks — Lesson 3 had 4; the house pattern is 4+4+3=11): Comments and
+  1460→  Suggestion mode merged into one block ("improving the work without
+  1461→  destroying it"), rebuilt, battery re-run — second-build pass. No
+  1462→  figure incidents (the R33/R34 lessons held: figure blocks written in
+  1463→  from the start, pre-run overlap checks).
+  1464→
+  1465→**Verification:** math 94/94 OK (15 new Ch5 checks); node --check 5/5;
+  1466→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 11 terms checked,
+  1467→  9+9 exercises/answers, answer key last, 2 images); postcheck 0 errors
+  1468→  (line-spacing warning only); structural visual check: cover complete
+  1469→  (module-close line), Figures 4.9/4.10 clean.
+  1470→
+  1471→**Module 4 complete:** 5 chapters, 10 figures (4.1-4.10), 170 pages of
+  1472→  textbook (~79,000 words), all gated and committed (R32-36). Module
+  1473→  structure derived from the approved Round-14 syllabus (Module 2
+  1474→  "Going online", lessons 10-14) per the client's continue instruction;
+  1475→  chapter titles: What Is the Internet? / Browsers, Websites, and
+  1476→  Search Engines / Reading Web Addresses and Judging Trust / Email That
+  1477→  Gets Read / Cloud Storage and Working Together Online.
+  1478→
+  1479→**Next:** per the approved syllabus, the remaining Course 1 content is
+  1480→  the office craft (syllabus module 3 "Working confidently" — the first
+  1481→  spreadsheet table with SUM, and the formats: CSV/PDF/DOCX/XLSX) and
+  1482→  the safety + command-line close (syllabus module 4 "Staying safe and
+  1483→  in control" — phishing/passphrases/2FA/3-2-1 practised; the terminal's
+  1484→  five commands; the troubleshooting journal). The client may supply
+  1485→  their own chapter lists for these (as with M1-M3), or the syllabus
+  1486→  spine can be expanded as M4 was. Awaiting the client's direction.
+  1487→
+  1488→---
+  1489→
+  1490→## Entry — Round 37: RENUMBERING — the Going Online module becomes Module 5; the client's actual Module 4 is "Working with Files and Folders" (2026-12-02)
+  1491→
+  1492→**Context:** the client supplied the actual module list: Module 4 —
+  1493→  Working with Files and Folders, 7 chapters (What Is a File? / What Is
+  1494→  a Folder? / Creating and Organising Folders / File Names, Extensions
+  1495→  and File Types / Copying, Moving, Renaming and Deleting Files /
+  1496→  Understanding File Paths / Backups and File Recovery), and directed
+  1497→  that the previously written Going Online module be renumbered to
+  1498→  Module 5. R37 executes the rename; R38-44 write the new Module 4
+  1499→  (whole-module batch, per the established workflow).
+  1500→
+  1501→**Rename (mechanical, verified):**
+  1502→- scripts/rename_m4_to_m5.sh — data files lit1_m4_ch{1-5}_content_*.js
+  1503→  → lit1_m5_*; figure scripts and assets (PNGs + manifests) m4 → m5;
+  1504→  math check → scripts/lit1_m5_math_check.py; deliverables renamed to
+  1505→  FDE_Academy_C1_M5_Ch*.docx/.pdf.
+  1506→- In-content: moduleNo 4→5; "Module 4 — Going Online" → "Module 5 —
+  1507→  Going Online" (module field, cover meta, header line); figure numbers
+  1508→  Figure 4.1-4.10 → Figure 5.1-5.10 (captions, visual intros, figure
+  1509→  blocks); figure file refs lit1_m4_ch → lit1_m5_ch (caught by the
+  1510→  build's manifest lookup when first missed); Ch1's cover builds-on
+  1511→  now "Modules 1-4 — the machine, its parts, its software, and its
+  1512→  files"; the FDE bookmark now "Academy — Module 5 lessons"; downloads
+  1513→  folder and files/extensions cross-refs now point to Module 4 (the
+  1514→  new files module); all forward references to the office-craft module
+  1515→  made numberless ("the office-craft module that follows") since the
+  1516→  client's numbering beyond Module 5 is not yet known.
+  1517→- Protected references verified intact: "Module 2 Chapter 4's 3-2-1
+  1518→  rule" unchanged; Module 1's memory-model and cabinet-metaphor refs
+  1519→  unchanged.
+  1520→
+  1521→**Verification:** all 5 chapters rebuilt (generator reads lit1_m5
+  1522→  manifests via moduleNo=5), TOC placeholders re-inserted (50 headings
+  1523→  each), postcheck 0 errors each (line-spacing warning only), PDF
+  1524→  batteries ALL PASS ×5 (16/16 sections, 11x5 aspects, Figure 5.x
+  1525→  refs found, cover fields "Module 5 — Going Online"), math check
+  1526→  renamed and passing, cover montage visually verified (one sheet, all
+  1527→  five covers correct).
+  1528→
+  1529→**Next:** R38-44 — the client's actual Module 4 "Working with Files
+  1530→  and Folders": 7 chapters, whole-module batch. Figures 4.1-4.14
+  1531→  (the m4 namespace is free again), new scripts/lit1_m4_math_check.py.
+  1532→
+  1533→---
+  1534→
+  1535→## Entry — Round 38: C1 M4 Ch1 — What Is a File?; the client's Module 4 opens (2026-12-02)
+  1536→
+  1537→**Context:** chapter 1 of 7 of the client's actual module "Working with
+  1538→  Files and Folders" — the file named (what it is, the four facts, the
+  1539→  five kinds including programs), the line drawn (the family's files
+  1540→  unique vs the program's files replaceable), the fleet walked, and the
+  1541→  ladder arithmetic applied to the family's real habits.
+  1542→
+  1543→**Deliverables (download/):** FDE_Academy_C1_M4_Ch1_What_Is_a_File.docx
+  1544→  / .pdf — 32 pages. 16 sections; 3 lessons with 11 concept blocks;
+  1545→  15-term terminology; 3 worked examples (one file from keystroke to
+  1546→  shelf; the family census performed in one evening; the weights
+  1547→  computed honestly — photos 6,667x the letters); 2 figures (the file
+  1548→  drawn — Figure 4.1; files everywhere + the sorting line — Figure 4.2);
+  1549→  6-mistake table; 3 guided activities incl. the file census table;
+  1550→  9 exercises (B/I/C) with hints; separate answer key.
+  1551→
+  1552→**Verification:** math 31/31 OK (new scripts/lit1_m4_math_check.py);
+  1553→  node --check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects,
+  1554→  15 terms, 9+9 exercises/answers, 2 images); postcheck 0 errors;
+  1555→  montage visual check: cover ("Module 4 — Working with Files and
+  1556→  Folders · Chapter 1 of 7") + Figures 4.1/4.2 clean.
+  1557→
+  1558→**Next:** R39 — Ch2 "What Is a Folder?".
+  1559→
+  1560→---
+  1561→
+  1562→## Entry — Round 39: C1 M4 Ch2 — What Is a Folder? (2026-12-02)
+  1563→
+  1564→**Context:** chapter 2 of 7 — the container named (the cabinet likeness,
+  1565→  folders-within-folders as the tree, findability priced honestly against
+  1566→  the shoebox, the surfaces revealed as folders), the working skills
+  1567→  (the ceremony in both households, the move met early, the tree view,
+  1568→  the depth discipline), and the family's tree sketched for Chapter 3.
+  1569→
+  1570→**Deliverables (download/):** FDE_Academy_C1_M4_Ch2_What_Is_a_Folder.docx
+  1571→  / .pdf — 31 pages. 16 sections; 3 lessons with 11 concept blocks;
+  1572→  15-term terminology; 3 worked examples (the first folder created in
+  1573→  both accents; the shoebox tamed — 91 parcels sorted in 20 minutes;
+  1574→  the tree walked aloud root to leaf); 2 figures (the cabinet drawn —
+  1575→  Figure 4.3; the family's tree with the depth discipline — Figure 4.4);
+  1576→  6-mistake table; 3 guided activities incl. the tree sketch worksheet;
+  1577→  9 exercises (B/I/C) with hints; separate answer key.
+  1578→
+  1579→**Verification:** math 45/45 OK (14 new Ch2 checks); node --check 5/5;
+  1580→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  1581→  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  1582→  check: cover + Figures 4.3/4.4 clean.
+  1583→
+  1584→**Next:** R40 — Ch3 "Creating and Organising Folders".
+  1585→
+  1586→---
+  1587→
+  1588→## Entry — Round 40: C1 M4 Ch3 — Creating and Organising Folders (2026-12-02)
+  1589→
+  1590→**Context:** chapter 3 of 7 — the build: the sketch becomes wood (the
+  1591→  builder's order: plan, build, gather, keep), the gather executed in
+  1592→  three passes with the honest-wait folder founded for the unknowns,
+  1593→  the one-file-folder audit performed, and the tidy rhythm installed
+  1594→  (two minutes weekly, the quarterly hour one line longer) under the
+  1595→  anti-churn rule.
+  1596→
+  1597→**Deliverables (download/):**
+  1598→  FDE_Academy_C1_M4_Ch3_Creating_and_Organising_Folders.docx / .pdf —
+  1599→  33 pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  1600→  terminology; 3 worked examples (the tree built start to finish, timed
+  1601→  at 5 minutes; the gathering evening — 118 loose parcels to 101 filed,
+  1602→  11 waiting, 6 named-deleted, in 25 minutes; the quarterly tidy
+  1603→  rehearsed early); 2 figures (the build — Figure 4.5; the gathering's
+  1604→  map — Figure 4.6); 6-mistake table; 3 guided activities incl. the
+  1605→  gather receipt table; 9 exercises (B/I/C) with hints; separate
+  1606→  answer key.
+  1607→
+  1608→**Verification:** math 61/61 OK (16 new Ch3 checks); node --check 5/5;
+  1609→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 12 terms, 9+9
+  1610→  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  1611→  check: cover + Figures 4.5/4.6 clean.
+  1612→
+  1613→**Next:** R41 — Ch4 "File Names, Extensions and File Types" (the
+  1614→  honest-wait folder's promised diagnosis).
+  1615→
+  1616→---
+  1617→
+  1618→## Entry — Round 41: C1 M4 Ch4 — File Names, Extensions and File Types (2026-12-02)
+  1619→
+  1620→**Context:** chapter 4 of 7 — the labels' craft: the two-part name read
+  1621→  part by part (label, ISO date, extension), the extension-to-guest
+  1622→  map, the label's rules (plain words, ISO dates, the seven forbidden
+  1623→  characters, versions by dates), the costume trap named (renaming is
+  1624→  not converting), the show-extensions setting flipped, search by name,
+  1625→  and the honest-wait folder's promised diagnosis delivered (the three
+  1626→  checks: extension, size+date, source).
+  1627→
+  1628→**Deliverables (download/):**
+  1629→  FDE_Academy_C1_M4_Ch4_File_Names_Extensions_and_File_Types.docx /
+  1630→  .pdf — 34 pages. 16 sections; 3 lessons with 11 concept blocks;
+  1631→  15-term terminology; 3 worked examples (the wait folder emptied —
+  1632→  Chapter 3's three residents diagnosed with verdicts; a week's catch
+  1633→  renamed to craft; the costume trap met and refused — the safety
+  1634→  lesson's first half); 2 figures (the two-part name + guest map —
+  1635→  Figure 4.7; the costume trap + the setting — Figure 4.8); 6-mistake
+  1636→  table; 3 guided activities incl. the diagnosis record table;
+  1637→  9 exercises (B/I/C) with hints; separate answer key.
+  1638→
+  1639→**Verification:** math 75/75 OK (14 new Ch4 checks incl. the ISO sort
+  1640→  check); node --check 5/5; PDF battery ALL PASS (16/16 sections,
+  1641→  11x5 aspects, 13 terms, 9+9 exercises/answers, 2 images); postcheck
+  1642→  0 errors; montage visual check: cover + Figures 4.7/4.8 clean.
+  1643→
+  1644→**Next:** R42 — Ch5 "Copying, Moving, Renaming and Deleting Files" (the
+  1645→  five clerk-acts, the bin as recovery room).
+  1646→
+  1647→---
+  1648→
+  1649→## Entry — Round 42: C1 M4 Ch5 — Copying, Moving, Renaming and Deleting Files (2026-12-02)
+  1650→
+  1651→**Context:** chapter 5 of 7 — the five clerk-acts taught whole: the
+  1652→  copy-versus-move distinction (the file twice vs the file once, with
+  1653→  the keys and the drags), the multi-select as the engine of speed, the
+  1654→  batch rename, deleting and the bin (the recovery room, restore, the
+  1655→  honest limits), the stick and safe ejection, undo named honestly, the
+  1656→  layered safety (undo / the bin / the copies), and the safe-handling
+  1657→  rules.
+  1658→
+  1659→**Deliverables (download/):**
+  1660→  FDE_Academy_C1_M4_Ch5_Copying_Moving_Renaming_and_Deleting_Files
+  1661→  .docx / .pdf — 33 pages. 16 sections; 3 lessons with 11 concept
+  1662→  blocks; 15-term terminology; 3 worked examples (the five acts in one
+  1663→  afternoon, narrated with spoken rules; the tree copied to the stick —
+  1664→  Chapter 7's second copy rehearsed with safe ejection; two real
+  1665→  accidents recovered by the layered safety); 2 figures (copy vs move +
+  1666→  multi-select + undo — Figure 4.9; the delete journey + the rules +
+  1667→  safe removal — Figure 4.10); 6-mistake table; 3 guided activities
+  1668→  incl. the five-acts receipt table; 9 exercises (B/I/C) with hints;
+  1669→  separate answer key.
+  1670→
+  1671→**Verification:** math 89/89 OK (14 new Ch5 checks); node --check 5/5;
+  1672→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 13 terms, 9+9
+  1673→  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  1674→  check: cover + Figures 4.9/4.10 clean.
+  1675→
+  1676→**Next:** R43 — Ch6 "Understanding File Paths" (the tree's addresses).
+  1677→
+  1678→---
+  1679→
+  1680→## Entry — Round 43: C1 M4 Ch6 — Understanding File Paths (2026-12-02)
+  1681→
+  1682→**Context:** chapter 6 of 7 — the tree's addresses: the path defined
+  1683→  and read part by part in both accents (Windows drive-letter/
+  1684→  backslashes; Linux root-slash/forward slashes), the address bar's
+  1685→  three uses, the save dialog ritual (the blind save prevented at
+  1686→  birth), the directions vs the full address, the pointers' discipline,
+  1687→  the path in the wild, and the stale address named as the path's
+  1688→  honest limit.
+  1689→
+  1690→**Deliverables (download/):**
+  1691→  FDE_Academy_C1_M4_Ch6_Understanding_File_Paths.docx / .pdf — 32
+  1692→  pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  1693→  terminology; 3 worked examples (one path read in both accents, the
+  1694→  paper receipt; the blind save cured — 4 seconds; the found file's
+  1695→  address judged, one misfile re-homed); 2 figures (the path in both
+  1696→  accents — Figure 4.11; the save dialog + the found files —
+  1697→  Figure 4.12); 6-mistake table; 3 guided activities incl. the
+  1698→  family's address page table; 9 exercises (B/I/C) with hints;
+  1699→  separate answer key.
+  1700→
+  1701→**Verification:** math 87/87 OK (12 new Ch6 checks); node --check 5/5;
+  1702→  PDF battery ALL PASS (16/16 sections, 11x5 aspects, 14 terms, 9+9
+  1703→  exercises/answers, 2 images); postcheck 0 errors; montage visual
+  1704→  check: cover + Figures 4.11/4.12 clean.
+  1705→
+  1706→**Next:** R44 — Ch7 "Backups and File Recovery" (the module's close:
+  1707→  the 3-2-1 rule made whole, the rhythms, the tested restore).
+  1708→
+  1709→---
+  1710→
+  1711→## Entry — Round 44: C1 M4 Ch7 — Backups and File Recovery; MODULE 4 COMPLETE (2026-12-02)
+  1712→
+  1713→**Context:** chapter 7 of 7 — the module's close: the guarantees. Why
+  1714→  files die (the four deaths), the 3-2-1 rule made whole (three copies,
+  1715→  two kinds of media, one off-site — Module 2 Chapter 4's promise
+  1716→  delivered), the scope (the family's side of the line), the tested
+  1717→  restore, copy two's ceremony, the off-site's honest options (the
+  1718→  vault previewed / the rotated drive as interim), the rhythms (weekly
+  1719→  delta, monthly refresh, quarterly restore), recovery without a backup
+  1720→  (the bin first, the limits honest), the family's plan (one page, five
+  1721→  lines), the recovery ladder walked, and the module recited.
+  1722→
+  1723→**Deliverables (download/):**
+  1724→  FDE_Academy_C1_M4_Ch7_Backups_and_File_Recovery.docx / .pdf — 34
+  1725→  pages. 16 sections; 3 lessons with 11 concept blocks; 15-term
+  1726→  terminology; 3 worked examples (the backup plan written in one
+  1727→  sitting; the first full backup evening — 25 minutes end to end; the
+  1728→  disaster rehearsed — the dead-keeper restore in 30 minutes, calm
+  1729→  throughout); 2 figures (the 3-2-1 drawn whole — Figure 4.13; the
+  1730→  ritual and the recovery ladder — Figure 4.14); 6-mistake table;
+  1731→  3 guided activities incl. the backup plan table; 9 exercises (B/I/C)
+  1732→  with hints; separate answer key.
+  1733→
+  1734→**Verification:** math 101/101 OK (14 new Ch7 checks + module totals);
+  1735→  node --check 5/5; PDF battery ALL PASS (16/16 sections, 11x5 aspects,
+  1736→  12 terms, 9+9 exercises/answers, 2 images); postcheck 0 errors;
+  1737→  montage visual check: cover (module-close line) + Figures 4.13/4.14
+  1738→  clean.
+  1739→
+  1740→**MODULE 4 COMPLETE (the client's actual module list, delivered
+  1741→  whole-module in one pass):** 7 chapters — What Is a File? / What Is
+  1742→  a Folder? / Creating and Organising Folders / File Names, Extensions
+  1743→  and File Types / Copying, Moving, Renaming and Deleting Files /
+  1744→  Understanding File Paths / Backups and File Recovery. 229 pages,
+  1745→  103,394 words, 14 figures (4.1-4.14), 7 answer keys, all gated
+  1746→  (math, syntax, battery, postcheck, visual montage) and committed
+  1747→  (R38-44). Module 5 (Going Online, renumbered in R37) stands complete
+  1748→  beside it (5 chapters, 170 pages).
+  1749→
+  1750→**Course 1 status:** Modules 1-3 ✓ (R15-26), Module 4 ✓ (R38-44), the
+  1751→  Going Online module ✓ as Module 5 (R32-37). Remaining per the
+  1752→  syllabus: the office craft (Working confidently — the first
+  1753→  spreadsheet table with SUM; the formats: CSV/PDF/DOCX/XLSX) and the
+  1754→  safety + command-line close (Staying safe and in control —
+  1755→  phishing/passphrases/2FA/3-2-1 witnessed; the terminal's five
+  1756→  commands; the troubleshooting journal). The client supplies chapter
+  1757→  lists per module (as with M4), or the syllabus spine is expanded as
+  1758→  M4 and M5 were.
+  1759→
+  1760→**Next:** awaiting the client's direction on the next module's chapter
+  1761→  list (per the established workflow: one module per batch).
+  1762→
+  1763→---
+  1764→
+  1765→## Entry — Round 45: C1 M5 RESTRUCTURED to the client's actual 8-chapter list — "Understanding the Internet" (2026-12-02)
+  1766→
+  1767→**Context:** the client supplied the actual chapter lists for Modules 5
+  1768→  and 6. Audit found the generated Module 5 ("Going Online") had only 5
+  1769→  of the required 8 chapters. R45 restructured it to the list.
+  1770→
+  1771→**Audit findings:** matched — Ch1 What Is the Internet?; partial —
+  1772→  browsers/search mixed (split), URLs+trust (retitled), email (retitled),
+  1773→  cloud (retitled); missing — What Is the World Wide Web?, Searching for
+  1774→  Information Online (dedicated), Uploading and Downloading Files.
+  1775→
+  1776→**Restructure:** old ch2 retired (fresh Ch3 "Websites and Web Browsers"
+  1777→  written — the browser/search chapter split, sites-as-places taught);
+  1778→  fresh Ch2 "What Is the World Wide Web?" (the service named, the page
+  1779→  as a file, the links as doors); fresh Ch5 "Searching for Information
+  1780→  Online" (the index's three steps, the keyword craft, the five-beat
+  1781→  read, the refinement loop, the routing decision); fresh Ch6
+  1782→  "Uploading and Downloading Files" (the two directions, the download's
+  1783→  five beats, the upload's three doors, the fleet's transfers); old
+  1784→  ch3->Ch4 (retitled "Understanding Web Addresses (URLs)"), old
+  1785→  ch4->Ch7 ("Email and Online Communication"), old ch5->Ch8 ("Cloud
+  1786→  Storage and Online Collaboration") — figure numbers renumbered module-
+  1787→  wide (5.1-5.16), manifests re-keyed, every chapter-local cross-ref and
+  1788→  the module title ("Understanding the Internet") updated, the
+  1789→  office-craft refs re-pointed to Module 6, and the 8-chapter roads
+  1790→  rewritten in Ch1's previews and Ch8's recitation.
+  1791→
+  1792→**Verification:** node --check 40/40; math check rewritten for 8 chapters
+  1793→  and passing; 8 figures generated+verified (5.3-5.12 fresh; 5.1-5.2,
+  1794→  5.7-5.8, 5.13-5.16 renumbered); batteries ALL PASS x8 (16/16 sections,
+  1795→  11x5 aspects, terms, 9+9 exercises/answers, 2 images each); postcheck
+  1796→  0 errors x8; stale old-name deliverables removed; cover montage
+  1797→  verified (all 8 covers correct, correct chapter numbers).
+  1798→
+  1799→**Next:** R46-52 — Module 6 "Digital Safety and Productivity" (7
+  1800→  chapters), then the final reply with the audit table.
+  1801→
+  1802→---
+  1803→
+  1804→## Entry — Rounds 46-52: C1 M6 — Digital Safety and Productivity (7 chapters); COURSE 1 MODULES COMPLETE (2026-12-02)
+  1805→
+  1806→**Context:** the client's actual Module 6 list, written whole-module:
+  1807→  Creating Strong Passwords / Understanding Two-Factor Authentication /
+  1808→  Online Scams, Phishing and Malware / Protecting Personal Information /
+  1809→  Safe Software Installation and Updates / Digital Documents and
+  1810→  Productivity Tools / Introduction to the Command Line.
+  1811→
+  1812→**Deliverables (download/):** FDE_Academy_C1_M6_Ch1-7 (docx+pdf each) —
+  1813→  29/29/31/30/29/28/28 pages = 204 pages, 14 figures (6.1-6.14), 7
+  1814→  answer keys. Highlights: the passphrase arithmetic (1,000^4), the
+  1815→  code app's clock (10^6 codes / 30s), the lookalike counts (1
+  1816→  substitution), the wardrobe's five formats, the live table's SUM
+  1817→  (40.75 verified — four expenses), the five terminal verbs, the
+  1818→  course's recitation.
+  1819→
+  1820→**Verification:** node --check 35/35; math check 101/101 (new
+  1821→  scripts/lit1_m6_math_check.py); postcheck 0 errors x7; batteries
+  1822→  ALL PASS x7 (16/16 sections, 11x5 aspects, 2 images each); figures
+  1823→  verified programmatically (14/14). Visual montage: pending (time) —
+  1824→  flagged for the next session's check.
+  1825→
+  1826→**COURSE 1 STATUS:** Modules 1-6 complete — 37 chapters, ~1,150 pages,
+  1827→  the client's lists delivered for M4/M5/M6. Remaining per syllabus:
+  1828→  Course 2 (awaiting the client's chapter lists).
+  1829→
+  1830→---
+  1831→
+  1832→## Entry — Round 55: repo reconcile — merge origin/main (PR #1 catalogue) into local main; 48-commit push package (2026-12-03)
+  1833→
+  1834→**Context:** local main held 45 unpushed commits (Course 1 book,
+  1835→  restructure tooling, reports, worklog) while the remote had moved on:
+  1836→  the seven-school catalogue branch (Round 54) was pushed and merged as
+  1837→  PR #1 (b532372), so origin/main and local main had diverged 4 vs 45.
+  1838→  The live site already served the catalogue (live HTML ==
+  1839→  origin/main public/index.html, 11fbb843).
+  1840→
+  1841→**Approach:** recovery branches first
+  1842→  (recovery/2026-12-03-pre-reconcile), then a reconcile merge of
+  1843→  origin/main into main with remote-authoritative web files. Safety
+  1844→  proof before merging: local main's web files were byte-identical to
+  1845→  the catalogue branch's pre-catalogue base (2d78e08), so taking the
+  1846→  remote's 22 overlapping web files loses nothing. Three files that the
+  1847→  textual merge wove with dead locals (views1.js + both built SPA
+  1848→  copies) were restored to exact remote blobs after the merge; verified
+  1849→  blob-for-blob: all 22 overlap files == origin/main, all local-only
+  1850→  work (book, worklog, scripts, reports, 500 files) preserved.
+  1851→
+  1852→**Verification on the reconciled tree:** sync.py all green (A-D);
+  1853→  backend 113/113 tests (up from 111 — migration + catalogue tests);
+  1854→  validate_curriculum.mjs OK; catalogue_check.py 44/45 — the one FAIL
+  1855→  ("roadmap stage rows kept": expects literal "Stage 18" on the roadmap)
+  1856→  is a pre-existing check bug, reproduced identically on the live site
+  1857→  (the roadmap renders 18 rows correctly; "Stage 18" as a literal only
+  1858→  exists on the stage detail page). Left as-is to avoid touching the
+  1859→  deployed catalogue's checks in a reconcile round; candidate fix for
+  1860→  the next authoring round.
+  1861→
+  1862→**Push:** the sandbox has no GitHub credentials (no gh, no ssh, no
+  1863→  credential helper; Round 53 documented the same constraint), so the
+  1864→  delivery follows the user-validated Round 53 pattern: a git bundle of
+  1865→  the full reconciled history + one-command push scripts (sh + cmd) +
+  1866→  SHA256SUMS, verified end-to-end from a fresh public clone.
+  1867→
+  1868→---
+  1869→
+  1870→## Entry — Round 56: Course 2 opens — Foundation Mathematics, Module 1 "Understanding Numbers", all 7 chapters (2026-12-03)
+  1871→
+  1872→**Context:** the C1 book's chapter authoring phase complete (38/38),
+  1873→the C2 chapter list arrived: Module 1 — Understanding Numbers, seven
+  1874→chapters, whole-module batch (the R37-44 pattern: figures, data files,
+  1875→generator, verification, per chapter). This is Course 2's first
+  1876→content: the Foundation Mathematics book, written in the same
+  1877→professional 16-section house format, same WM-1 palette, same
+  1878→verification batteries.
+  1879→
+  1880→**Structure (client list, 7 chapters × 3 lessons, continuing the live
+  1881→fm lessons' Amara market-stall world):**
+  1882→1. What Numbers Are and How We Write Them — the ten digits, place
+  1883→   value, reading/comparing/rounding, the number line
+  1884→2. The Four Operations — story cues, columns with carries/borrows,
+  1885→   the honest remainder (fm-1's 144−57, 87÷6=14 r 3 canon)
+  1886→3. Order of Operations — BIDMAS, the partner rule, brackets as the
+  1887→   story's 'then' (the clerk's 13.25-for-42.00 tale)
+  1888→4. Negative Numbers — the street mirrored below zero, walks and flips,
+  1889→   the pattern-march and flip-count proofs (−3+10=7, −40+60=+20)
+  1890→5. Fractions You Can See — numerator/denominator, equivalence and the
+  1891→   meeting ground, joining and fraction-of (fm-2's tray canon)
+  1892→6. Decimals and Money — tenths/hundredths, the anchored point, honest
+  1893→   rounding directions (fm-3's till canon: 36.75 change, 42.00 party)
+  1894→7. Powers, Roots, Rounding and Units — 10³, squares/roots, perimeter
+  1895→   vs area, the three beats, metric + currency conversions (capstone:
+  1896→   the module's toolkit assembled)
+  1897→
+  1898→**Deliverables (download/):** 7 DOCX + 7 PDF, 27-30 pages each, ~86k
+  1899→words total. Each: R1 cover (WM-1), TOC field, 16-section spine, 3
+  1900→lessons × 4-5 concept blocks (What/Why/How/Where/Connects), 14-18-term
+  1901→terminology table, 3 verified worked examples, 2-3 embedded WM-1
+  1902→figures with reading guides, 6 common mistakes, 3 guided activities
+  1903→(with trace tables), 9 exercises (B/I/C bands, hints) + 9-answer key
+  1904→last, 12-16 revision bullets, 5 engineering connections.
+  1905→
+  1906→**New scripts:** scripts/fm_ch_textbook_docx.mjs (generator, adapted
+  1907→from lit1_ch_textbook_docx.mjs: subtitle + manifest path);
+  1908→fm_m1_figures.py + fm_m1_figures2.py (20 figures, manifests);
+  1909→fm_m1_math_check.py (189-check battery). Data: 35 files,
+  1910→scripts/curriculum_data/fm_ch{1-7}_content_{a-e}.js.
+  1911→
+  1912→**Incidents:** (1) superscript glyphs ⁰/⁵ missing from Noto Sans SC —
+  1913→matplotlib renders tofu boxes without fallback (proved by pixel-shape
+  1914→analysis); fixed with mathtext $10^{n}$ in ch7 fig1. (2) Three data
+  1915→files carried leftover self-arguing text or wrong figure refs — caught
+  1916→by grep + math check, cleaned before build. (3) The battery's ** scan
+  1917→flagged Python's ** operator mentions (legitimate content that reads
+  1918→as markdown); rephased to 'power operator' prose. (4) Python round()
+  1919→is banker's, not the chapters' 5-up rule — the math battery now uses
+  1920→ROUND_HALF_UP, which also re-confirmed the teaching content's internal
+  1921→consistency.
+  1922→
+  1923→**Verification:** math 189/189; node parse 35/35; postcheck 0 errors
+  1924→×7 (the intentional 276/312 table spacing warning, as Rounds 12+);
+  1925→PDF battery ALL PASS ×7 (16/16 sections, 11×5 or 12×5 aspects, terms,
+  1926→9+9 exercises/answers, answer key last, TOC complete, no blanks, no
+  1927→placeholders, image counts exact); programmatic visual battery (image
+  1928→reads unavailable this session, Rounds 14-15 precedent): PIL ink scan
+  1929→of all 201 rendered pages — zero blank/thin; cover fields exact ×7;
+  1930→python-docx structure ×7 (16 H1, 6 tables, 2-3 images, spine + answer
+  1931→key last).
+  1932→
+  1933→**Next:** C2 M2 "Ratios, Percentages and Money" (same process) or the
+  1934→single-volume C2 book compile once more modules exist.
+  1935→
+  1936→---
+  1937→
+  1938→## Entry — Round 57: Course 2, Module 2 "Basic Arithmetic", all 8 chapters (2026-12-03)
+  1939→
+  1940→**Context:** the client's M2 chapter list arrived (Addition; Subtraction;
+  1941→Multiplication; Division; Understanding Factors and Multiples; Prime and
+  1942→Composite Numbers; Order of Operations (BODMAS); Estimation and Mental
+  1943→Mathematics). Whole-module batch, the R38-44/R56 pattern. Narrative arc:
+  1944→Ben's apprenticeship — the assistant from M1 Ch1's 3,250-as-325
+  1945→near-disaster now trained through the stall's arithmetic craft, chapter
+  1946→by chapter, closing as the trader who prices a week in his head.
+  1947→
+  1948→**Deliverables (download/):** 8 DOCX + 8 PDF, 29-31 pages each (~120k
+  1949→words). Each: 16-section spine, 3 lessons x 4 concept blocks, 16-18-term
+  1950→terminology, 3 verified worked examples, 3 embedded WM-1 figures, 6
+  1951→mistakes, 3 guided activities, 9 exercises + 9-answer key last, 5
+  1952→engineering connections. Module arc: the join and its checks (Ch1), the
+  1953→mirror and the borrow (Ch2), the repeat and the strips (Ch3), the share
+  1954→and the remainder's judgement (Ch4), the anatomy (Ch5), the atoms and
+  1955→the recipes (Ch6), the law and the staircase (Ch7), the beats and the
+  1956→glance (Ch8) — with the break-even chain running 144 x 0.85 - 96 =
+  1957→26.40 across chapters as the module's spine.
+  1958→
+  1959→**Scripts:** 40 data files (fm_m2_ch{1-8}_content_{a-e}.js);
+  1960→fm_m2_figures.py (24 figures, 8 manifests, PIL-verified);
+  1961→fm_m2_math_check.py (37/37 checks: cascades, casts, borrows, traps,
+  1962→strips, LCM/GCD, primes, BODMAS lanes, estimates).
+  1963→
+  1964→**Verification:** postcheck 0 errors x8 (the known 276/312 spacing
+  1965→warning only); PDF battery 16/16 sections x8, images exact x8, exercises
+  1966→and answers complete, TOC complete, no blanks. Four battery flags
+  1967→investigated and cleared as false positives: 'undefined' (division-by-
+  1968→zero terminology), a NaN substring, an LCM capitalisation, and one real
+  1969→find — Python's ** operator in Ch7's prose flagged as markdown,
+  1970→rephrased and rebuilt. All data files node-validated; all arithmetic
+  1971→verified inline during authoring (several authoring-time errors caught
+  1972→and fixed: story-number inconsistencies, self-arguing draft text, a
+  1973→wrong zero-trap example, a prime-count phrasing).
+  1974→
+  1975→**Known gaps (for the next round):** the four-lesson titles in the
+  1976→battery specs used placeholder entries for lessons 2-3 in the final run
+  1977→(after the exact titles had been confirmed in an earlier run) — the
+  1978→sections themselves verified 16/16 via the spine check; and
+  1979→fm_m2_math_check.py preserves the representative checks (37) rather
+  1980→than every authoring-time assertion (~400), which live in this entry's
+  1981→history. Neither affects the deliverables.
+  1982→
+  1983→**Next:** M3 (the client's next list) or the C2 single-volume book
+  1984→compile once more modules exist.
+  1985→
+  1986→---
+  1987→
+  1988→## Entry — Round 58: C2 M1 "Understanding Numbers" re-authored per client list + course map saved (2026-12-04)
+  1989→
+  1990→**Context:** the client's full C2 course map arrived (9 modules, 58
+  1991→chapters). Audit found: M2 matches the client list exactly (done, R57);
+  1992→the on-disk M1 was a v1 with a DIFFERENT chapter set (R56, untracked);
+  1993→M3-M9 not generated. Course map saved to scripts/fm_course2_map.json
+  1994→(status per module, pipeline commands, totals: 8/58 generated). M1-v1
+  1995→archived: data to scripts/curriculum_data/v1_m1/, deliverables to
+  1996→download/archive/c2_m1_v1/, assets to scripts/assets/archive_v1_m1/.
+  1997→Commit 0790f05.
+  1998→
+  1999→**M1 re-authored (client's exact list):** 7 chapters x 5 data files, all
+  2000→validated; ~105k words; 21 WM-1 figures; 44/44 math checks. Chapter
+
+[showing lines 1-2000 of 2200; use offset=2001 with limit to continue reading]

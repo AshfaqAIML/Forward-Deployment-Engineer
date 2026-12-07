@@ -1,0 +1,154 @@
+{
+  "course": "Foundation Mathematics",
+  "courseId": "Course 2 of 10 \u00b7 School A \u2014 Mathematics and Digital Foundations",
+  "purpose": "Build the mathematical knowledge required for algebra, programming, data science and AI.",
+  "savedFromClientBrief": "2026-12-04 (Round 58)",
+  "format": "16-section house format per chapter: 3 lessons x 4 concepts, 16-18 terms, 3 verified worked examples, 3 WM-1 figures, 6 mistakes, 3 guided activities, 9 exercises + 9-answer key, 5 engineering connections. Deliverables: DOCX+PDF per chapter in download/.",
+  "narrative": "Amara's market stall; Ben the apprentice (3,250-as-325 near-disaster, M1 Ch1; operations craft, M2; the number universe deepens M3+).",
+  "modules": [
+    {
+      "no": 1,
+      "title": "Understanding Numbers",
+      "chapters": [
+        "What Are Numbers?",
+        "Natural Numbers and Whole Numbers",
+        "Integers: Positive and Negative Numbers",
+        "Rational and Irrational Numbers",
+        "Real Numbers",
+        "Number Lines and Comparing Numbers",
+        "Place Value and Rounding"
+      ],
+      "status": "generated+verified (Round 58, commit a631810); 14 files in download/, 35 data files, 21 figures, 44/44 math checks; 11-concept variance on ch2/5/6/7 by design"
+    },
+    {
+      "no": 2,
+      "title": "Basic Arithmetic",
+      "chapters": [
+        "Addition",
+        "Subtraction",
+        "Multiplication",
+        "Division",
+        "Understanding Factors and Multiples",
+        "Prime and Composite Numbers",
+        "Order of Operations (BODMAS)",
+        "Estimation and Mental Mathematics"
+      ],
+      "status": "generated+verified (Round 57, commit 4368517); 16 files in download/, 40 data files, 24 figures, 37/37 math checks"
+    },
+    {
+      "no": 3,
+      "title": "Fractions",
+      "chapters": [
+        "What Is a Fraction?",
+        "Numerators and Denominators",
+        "Types of Fractions",
+        "Equivalent Fractions",
+        "Comparing Fractions",
+        "Adding and Subtracting Fractions",
+        "Multiplying and Dividing Fractions",
+        "Converting Fractions into Other Forms"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 4,
+      "title": "Decimals",
+      "chapters": [
+        "Understanding Decimal Numbers",
+        "Decimal Place Value",
+        "Comparing Decimals",
+        "Adding and Subtracting Decimals",
+        "Multiplying and Dividing Decimals",
+        "Converting Fractions and Decimals",
+        "Rounding Decimal Numbers"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 5,
+      "title": "Percentages",
+      "chapters": [
+        "What Is a Percentage?",
+        "Converting Fractions into Percentages",
+        "Converting Decimals into Percentages",
+        "Finding a Percentage of a Number",
+        "Percentage Increase and Decrease",
+        "Discounts, Profit and Loss",
+        "Percentage Change in Real-Life Problems"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 6,
+      "title": "Ratios and Proportions",
+      "chapters": [
+        "What Is a Ratio?",
+        "Writing and Simplifying Ratios",
+        "Comparing Ratios",
+        "Understanding Proportions",
+        "Direct Proportion",
+        "Inverse Proportion",
+        "Solving Real-Life Ratio Problems"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 7,
+      "title": "Powers and Roots",
+      "chapters": [
+        "Understanding Powers and Exponents",
+        "Multiplying Powers",
+        "Dividing Powers",
+        "Zero and Negative Exponents",
+        "Square Roots",
+        "Cube Roots",
+        "Scientific Notation"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 8,
+      "title": "Measurements and Units",
+      "chapters": [
+        "Understanding Units of Measurement",
+        "Length, Distance and Height",
+        "Mass and Weight",
+        "Time and Temperature",
+        "Area and Perimeter",
+        "Volume",
+        "Converting Measurement Units",
+        "Understanding Digital Storage Units: KB, MB, GB and TB"
+      ],
+      "status": "not generated"
+    },
+    {
+      "no": 9,
+      "title": "Mathematical Problem Solving",
+      "chapters": [
+        "Understanding Word Problems",
+        "Identifying Important Information",
+        "Choosing the Correct Mathematical Operation",
+        "Solving Multi-Step Problems",
+        "Checking and Estimating Answers",
+        "Applying Mathematics to Everyday Situations"
+      ],
+      "status": "not generated"
+    }
+  ],
+  "totals": {
+    "modules": 9,
+    "chapters": 58,
+    "generated": 15,
+    "remaining": 43
+  },
+  "pipeline": {
+    "data": "scripts/curriculum_data/fm_m{M}_ch{C}_content_{a-e}.js (5 parts/chapter)",
+    "generator": "scripts/fm_ch_textbook_docx.mjs <chNo> <data a-e> <out.docx> (reads assets/fm_m{M}_ch{C}_figs.json, MOD from meta.moduleNo)",
+    "toc": "python3 skills/docx/scripts/add_toc_placeholders.py <docx> --auto",
+    "pdf": "soffice --headless --convert-to pdf",
+    "postcheck": "python3 skills/docx/scripts/postcheck.py",
+    "battery": "python3 scripts/lit1_m1_verify.py <ch> <pdf> 3 '<spec>'",
+    "figures": "scripts/fm_m{M}_figures.py (WM-1 palette, PIL-verify, per-ch manifests)",
+    "mathcheck": "scripts/fm_m{M}_math_check.py"
+  }
+}

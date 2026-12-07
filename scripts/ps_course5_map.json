@@ -1,0 +1,101 @@
+{
+    "course": "Mathematical Problem Solving",
+    "courseId": "Course 5 of 10 \u00b7 School A \u2014 Mathematics and Digital Foundations",
+    "purpose": "Teach learners how to understand unfamiliar problems, choose suitable methods and check their answers.",
+    "savedFromClientBrief": "2026-12-05 (Round 61)",
+    "format": "16-section house format per chapter (3 lessons x 4 concepts, 14-18 terms, 3 verified worked examples, 3 WM-1 figures, 6 mistakes, 3 guided activities, 9 exercises + 9-answer key, 5 engineering connections). Deliverables: DOCX+PDF per chapter in download/.",
+    "narrative": "The stall learns to solve. The market becomes StallLine's pilot site, and problems arrive faster than methods: a cooler dies on the hottest Saturday, Rosa the delivery rider's notes bury the facts, Mr. Osei's van has a 300 kg limit. Ben \u2014 Course 3's planner, Course 4's reasoner \u2014 opens the PROBLEM BOOK: one page per problem, five lines (asked \u00b7 known \u00b7 unknown \u00b7 rules \u00b7 plan). Dee's gift is the FDE view: an engineer's day is problems nobody wrote a method for. Continuity: Amara the owner, Ben the planner, Dee the app-builder, Rosa the rider, Mr. Osei the market manager. Canon numbers: roll crate 24, bun tray 12, juice pack 6; Saturday stock 5/4/6 (120 rolls, 48 buns, 36 bottles); prices roll 1, bun 2, juice 3 coins; van limit 300 kg (crate 8 kg, tray 4 kg, pack 3 kg); Rosa's round 2.4 + 1.8 + 3.1 = 7.3 km; till float 40 coins.",
+    "pipeline": {
+        "generator": "scripts/ps_ch_textbook_docx.mjs <chNo> <data a-e> <out.docx> (reads assets/ps_m{M}_ch{C}_figs.json, MOD from meta.moduleNo)",
+        "toc": "python3 skills/docx/scripts/add_toc_placeholders.py <docx> --auto",
+        "pdf": "soffice --headless --convert-to pdf",
+        "postcheck": "python3 skills/docx/scripts/postcheck.py",
+        "battery": "python3 scripts/lit1_m1_verify.py <ch> <pdf> <figs> '<spec>'",
+        "figures": "scripts/ps_m{M}_figures.py (WM-1 palette, PIL-verify, per-ch manifests)",
+        "mathcheck": "scripts/ps_m{M}_math_check.py"
+    },
+    "note": "Client brief listed 6 modules, 39 chapters with exact chapter titles (kept verbatim). Figure captions run module-continuous with CLEAN start (ch1: 1.1-1.3, ch2: 1.4-1.6 ... ch6: 1.16-1.18) \u2014 no C4-M1 ch2 off-by-two.",
+    "modules": [
+        {
+            "no": 1,
+            "title": "Understanding Problems",
+            "chapters": [
+                "What Is a Problem?",
+                "Understanding What a Question Is Asking",
+                "Identifying Known and Unknown Information",
+                "Identifying Constraints",
+                "Breaking a Large Problem into Smaller Parts",
+                "Representing Problems with Words, Tables and Diagrams"
+            ],
+            "status": "generated+verified (Round 61): 12 files in download/, 30 data files, 18 figures, 97/97 arithmetic checks; battery 6/6, postcheck 0 errors x6"
+        },
+        {
+            "no": 2,
+            "title": "Basic Problem-Solving Strategies",
+            "chapters": [
+                "Choosing the Correct Mathematical Operation",
+                "Solving Problems Step by Step",
+                "Working Backwards",
+                "Drawing Diagrams",
+                "Making Tables",
+                "Using Estimation",
+                "Trying Simple Cases"
+            ],
+            "status": "generated+verified (Round 63): 14 files in download/, 35 data files, 21 figures, math check 669/669 (hand battery + expression scanner over all 35 files); battery 7/7, postcheck 0 errors x7"
+        },
+        {
+            "no": 3,
+            "title": "Patterns and Mathematical Reasoning",
+            "chapters": [
+                "What Is a Pattern?",
+                "Number Patterns",
+                "Understanding Sequences",
+                "Arithmetic Sequences",
+                "Geometric Sequences",
+                "Finding Missing Values",
+                "Recognizing Rules and Relationships"
+            ],
+            "status": "not generated"
+        },
+        {
+            "no": 4,
+            "title": "Logical and Structured Problem Solving",
+            "chapters": [
+                "Breaking Problems into Smaller Steps",
+                "Identifying Relationships",
+                "Comparing Possible Solutions",
+                "Making Decisions Using Conditions",
+                "Solving Problems with Multiple Constraints",
+                "Choosing an Efficient Solution"
+            ],
+            "status": "not generated"
+        },
+        {
+            "no": 5,
+            "title": "Checking and Improving Solutions",
+            "chapters": [
+                "Checking Mathematical Answers",
+                "Finding and Correcting Mistakes",
+                "Understanding Common Reasoning Errors",
+                "Estimating Before Calculating",
+                "Comparing Different Solution Methods",
+                "Explaining Why a Solution Works"
+            ],
+            "status": "not generated"
+        },
+        {
+            "no": 6,
+            "title": "Introduction to Mathematical Modelling",
+            "chapters": [
+                "What Is a Mathematical Model?",
+                "Turning Everyday Problems into Mathematics",
+                "Choosing Variables and Assumptions",
+                "Building Simple Mathematical Relationships",
+                "Solving a Model",
+                "Checking Whether the Model Makes Sense",
+                "Understanding the Limits of a Model"
+            ],
+            "status": "not generated"
+        }
+    ]
+}
