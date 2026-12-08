@@ -1,0 +1,885 @@
+diff --git a/download/fde-academy-backend/public/index.html b/download/fde-academy-backend/public/index.html
+index 0c47f89..e204fc8 100755
+--- a/download/fde-academy-backend/public/index.html
++++ b/download/fde-academy-backend/public/index.html
+@@ -217,6 +217,49 @@ input.f.err{border-color:var(--red-700)}
+ .hero p{color:#D6DBE1;max-width:60ch;font-size:clamp(15px,2.4vw,18px)}
+ .hero .chip{background:#2C3A4E;border-color:#55647A;color:#D6DBE1}
+ .notes-list .note{border-left:4px solid var(--amber-500);background:var(--amber-50);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:13.5px}
++/* ---------- auth (sign in / create account / forgot password) ---------- */
++.auth-shell{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);min-height:calc(100vh - 58px)}
++.auth-brand{background:linear-gradient(165deg,var(--ink-900) 0%,#24344A 62%,#1E3A5F 100%);color:#E9EDF2;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:16px}
++.auth-brand .ab-kicker{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber-500)}
++.auth-brand h2{font-size:clamp(22px,2.4vw,29px);font-weight:800;color:#fff;line-height:1.25}
++.auth-brand p{color:#C9D4E2;font-size:14.5px;max-width:44ch}
++.auth-brand ul{list-style:none;margin-top:4px;display:flex;flex-direction:column;gap:10px}
++.auth-brand li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#D6DBE1;line-height:1.5}
++.auth-brand li svg{flex:0 0 16px;margin-top:3px;color:var(--amber-500)}
++.auth-brand .ab-stats{margin-top:auto;display:flex;gap:28px;border-top:1px solid #3A4A61;padding-top:18px}
++.auth-brand .ab-stats b{display:block;color:#fff;font-size:21px}
++.auth-brand .ab-stats span{font-size:11.5px;color:#8FA3B8}
++.auth-main{display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4vw,48px) clamp(16px,4vw,56px)}
++.auth-card{width:100%;max-width:460px;margin:auto 0}
++.auth-card.wide{max-width:620px}
++.auth-mobile-brand{display:none;align-items:center;gap:10px;font-weight:800;color:var(--ink-900);font-size:17px;margin-bottom:10px;align-self:flex-start}
++@media (max-width:899px){.auth-shell{grid-template-columns:1fr;min-height:0}.auth-brand{display:none}.auth-mobile-brand{display:flex}}
++.pw-wrap{position:relative}
++.pw-wrap input{padding-right:48px}
++.pw-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--slate-500);padding:7px;border-radius:6px;display:flex;align-items:center}
++.pw-toggle:hover{color:var(--ink-900);background:var(--surface-2)}
++.req-list{list-style:none;margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
++.req-list li{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--slate-500)}
++.req-list li.ok{color:var(--teal-700)}
++.req-list li .tick-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);flex:0 0 16px;position:relative}
++.req-list li.ok .tick-dot{border-color:var(--teal-700);background:var(--teal-700)}
++.req-list li.ok .tick-dot::after{content:"";position:absolute;left:4px;top:1.5px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
++.pw-meter{height:6px;border-radius:var(--r-full);background:var(--surface-2);overflow:hidden;border:1px solid var(--line);margin-top:8px}
++.pw-meter i{display:block;height:100%;width:0;background:var(--line-strong);transition:width .25s,background .25s}
++.pw-meter-label{font-size:12px;color:var(--slate-500);margin-top:4px;min-height:18px}
++.sec-head{display:flex;gap:10px;align-items:center;margin:26px 0 4px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
++.sec-head:first-of-type{margin-top:14px}
++.sec-head .sec-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--slate-600)}
++.sec-head h2{font-size:16px;font-weight:700;color:var(--ink-900)}
++.sec-head .sec-note{margin-left:auto;font-size:12px;color:var(--slate-500);font-weight:500}
++.link-btn{background:none;border:none;color:var(--navy-800);cursor:pointer;font-size:inherit;font-family:inherit;padding:0;text-decoration:underline}
++.link-btn:hover{color:var(--ink-900)}
++.auth-alt{text-align:center;font-size:13.5px;color:var(--slate-600);margin-top:18px}
++.auth-card .btn{white-space:nowrap}
++.auth-card .row{flex-wrap:wrap}
++.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex:0 0 15px}
++@keyframes spin{to{transform:rotate(360deg)}}
++.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+ @media print{.topbar,.footer,.skip-link,.top-actions,.btn{display:none!important}body{background:#fff}}
+ </style>
+ </head>
+@@ -231,6 +274,7 @@ input.f.err{border-color:var(--red-700)}
+ /* ============ FDE Academy — core engine: store, router, icons, math & interactive components ============ */
+ "use strict";
+ const FDE = {};
++window.FDE = FDE;   /* the cloud bridge (second script) attaches FDE.cloud here */
+ 
+ /* ---------------- utilities ---------------- */
+ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+@@ -254,6 +298,8 @@ const ICON_PATHS = {
+   x: 'M6 6l12 12M18 6 6 18', alert: 'M12 3 2.5 20h19L12 3Zm0 6.5V14m0 3v.5',
+   play: 'M7 5.5v13l11-6.5-11-6.5Z', download: 'M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15',
+   lock: 'M6.5 10.5h11V20h-11v-9.5Zm2.5 0V8a3.5 3.5 0 0 1 7 0v2.5', star: 'm12 4 2.4 5 5.6.7-4 3.9 1 5.4-5-2.7-5 2.7 1-5.4-4-3.9 5.6-.7L12 4Z',
++  eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Zm9.5 3a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z',
++  eyeoff: 'M4 4l16 16M10.4 5.9A9.8 9.8 0 0 1 12 5.7c6 0 9.5 6.3 9.5 6.3a17.7 17.7 0 0 1-3.3 4M6.7 8.1C4.2 9.8 2.5 12 2.5 12S6 18.3 12 18.3c1.5 0 2.8-.4 4-1m-5.6-5.7a3 3 0 0 0 4.3-4.3',
+   bulb: 'M12 3a6.5 6.5 0 0 1 4 11.6c-.8.7-1.5 1.6-1.5 2.6V18h-5v-.8c0-1-.7-1.9-1.5-2.6A6.5 6.5 0 0 1 12 3Zm-2.5 18h5',
+   shield: 'M12 3 5 6v5.5c0 4.6 3 7.6 7 9.5 4-1.9 7-4.9 7-9.5V6l-7-3Z', calc: 'M6 3.5h12v17H6v-17Zm2.5 3.5h7M8.5 11h2.5M8.5 14.5h2.5M13 11h2.5M13 14.5h2.5',
+   db: 'M12 7.5c4.4 0 8-1.1 8-2.5s-3.6-2.5-8-2.5S4 3.6 4 5s3.6 2.5 8 2.5Zm8-2.5v14c0 1.4-3.6 2.5-8 2.5s-8-1.1-8-2.5V5m16 7c0 1.4-3.6 2.5-8 2.5S4 13.4 4 12',
+@@ -421,7 +467,8 @@ const MENU_ITEMS = [
+ ];
+ function renderChrome(path) {
+   const s = store.s;
+-  const initial = (s.profile.name || "?").slice(0, 1).toUpperCase();
++  const sessNow = cloudSess();
++  const initial = ((sessNow && sessNow.email) || s.profile.name || "?").slice(0, 1).toUpperCase();
+   $("#topbar").innerHTML = `
+     <button class="logo" data-nav="home" aria-label="FDE Academy home">${LOGO_GLYPH}
+       <span class="wm">FDE Academy<small>From Zero Knowledge to Real-World Engineering</small></span></button>
+@@ -441,15 +488,24 @@ function renderChrome(path) {
+   const ms = $("#mobile-search");
+   ms.addEventListener("keydown", e => { if (e.key === "Enter" && ms.value.trim()) { location.hash = "#/search/" + encodeURIComponent(ms.value.trim()); menu.classList.remove("open"); ms.value = ""; } });
+   const dd = document.createElement("div");
++  const oldDd = document.getElementById("user-dd");
++  if (oldDd) oldDd.remove();          /* renderChrome re-runs per route: never stack duplicate dropdowns */
+   dd.id = "user-dd"; dd.setAttribute("role", "menu");
+   dd.style.cssText = "position:absolute;right:16px;top:58px;background:#fff;border:2px solid var(--ink-900);border-radius:14px;padding:8px;min-width:230px;box-shadow:var(--sh-2);z-index:90;display:none";
++  const mstyle = "display:flex;gap:10px;align-items:center;width:100%;background:none;border:none;padding:10px;font-size:14px;cursor:pointer;border-radius:8px;text-align:left";
+   dd.innerHTML = `
+-    <div style="padding:8px 10px;font-size:12.5px;color:var(--slate-500)">${s.profile.name ? "Signed in locally as" : "Local demo account"}<br><b style="color:var(--ink-900);font-size:14px">${esc(s.profile.name || "Guest")}</b></div>
+-    ${MENU_ITEMS.map(([r, label, ic]) => `<button role="menuitem" data-nav="${r}" style="display:flex;gap:10px;align-items:center;width:100%;background:none;border:none;padding:10px;font-size:14px;cursor:pointer;border-radius:8px;text-align:left" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I(ic, 17)} ${label}</button>`).join("")}
++    <div style="padding:8px 10px;font-size:12.5px;color:var(--slate-500)">${sessNow ? "Cloud account" : s.profile.name ? "Local profile" : "Local demo account"}<br><b style="color:var(--ink-900);font-size:14px">${esc(sessNow ? sessNow.email : (s.profile.name || "Guest"))}</b></div>
++    ${MENU_ITEMS.map(([r, label, ic]) => `<button role="menuitem" data-nav="${r}" style="${mstyle}" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I(ic, 17)} ${label}</button>`).join("")}
+     <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px">
+-      <button role="menuitem" id="dd-signin" style="width:100%;background:none;border:none;padding:10px;font-size:14px;cursor:pointer;text-align:left;color:var(--amber-800);font-weight:600">${s.profile.name ? "Edit your profile" : "Create your free account"}</button>
++      ${sessNow
++        ? `<button role="menuitem" data-nav="profile" style="${mstyle}" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I("user", 17)} Your profile &amp; learning settings</button>
++           <button role="menuitem" id="dd-signout" style="${mstyle};color:var(--red-700);font-weight:600" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I("x", 17)} Sign out</button>`
++        : `<button role="menuitem" data-nav="signin" style="${mstyle}" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I("user", 17)} Sign in</button>
++           <button role="menuitem" data-nav="create-account" style="${mstyle};color:var(--amber-800);font-weight:600" onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='none'">${I("spark", 17)} Create your free account</button>`}
+     </div>`;
+   document.body.appendChild(dd);
++  const so = $("#dd-signout");
++  if (so) so.onclick = () => { if (window.FDE && FDE.cloud) FDE.cloud.signOut(); };
+   $("#avatar-btn").addEventListener("click", e => {
+     e.stopPropagation();
+     const open = dd.style.display === "block";
+@@ -3681,7 +3737,7 @@ route("", {
+         <h1 style="margin:14px 0 10px">FDE Academy</h1>
+         <p>From Zero Knowledge to Real-World Engineering. A seven-school, 18-stage guided path — organised as Schools, Courses, Modules, Chapters and Lessons — from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
+         <div class="row" style="margin-top:22px;flex-wrap:wrap">
+-          <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "signin"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
++          <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "create-account"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
+           <button class="btn" style="background:transparent;color:#E9EDF2;border-color:#8B95A1" data-nav="roadmap">Explore the 18-stage roadmap</button>
+         </div>
+         <p style="font-size:12.5px;color:#9AA3AD;margin-top:14px">No credit card · No placement test · Mathematics first, taught from zero · Progress stored locally in your browser</p>
+@@ -4569,22 +4625,517 @@ route("search/:q", {
+   },
+ });
+ 
+-/* ---------------- ACCOUNT (local demo profile) ---------------- */
++/* ============ AUTH — sign in, create account, forgot password, welcome, account hub ============
++ * Cloud accounts use the real backend (POST /api/v1/auth/* — see src/routes/auth.js).
++ * The bridge script at the end of this file owns token storage + refresh rotation
++ * and exposes FDE.cloud; these views render state and call that API. When the
++ * backend is unreachable, every screen says so honestly — no fake success states. */
++
++/* -- shared auth helpers -- */
++function cloudSess() {
++  try { const c = JSON.parse(localStorage.getItem("fde.cloud") || "null"); return (c && c.accessToken) ? c : null; }
++  catch (e) { return null; }
++}
++const PW_RULES = [
++  { id: "len", label: "At least 10 characters", test: p => p.length >= 10 },
++  { id: "letter", label: "At least one letter (a–z or A–Z)", test: p => /[a-zA-Z]/.test(p) },
++  { id: "digit", label: "At least one digit (0–9)", test: p => /[0-9]/.test(p) },
++];
++const pwPolicyOk = p => PW_RULES.every(r => r.test(p));
++const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
++function pwStrength(p) {
++  if (!p) return { n: 0, label: "", color: "" };
++  let pts = 0;
++  if (p.length >= 10) pts++;
++  if (p.length >= 14) pts++;
++  if (/[a-z]/.test(p) && /[A-Z]/.test(p)) pts++;
++  if (/[0-9]/.test(p)) pts++;
++  if (/[^a-zA-Z0-9]/.test(p)) pts++;
++  const lvl = pts <= 1 ? 1 : pts === 2 ? 2 : (pts === 3 || pts === 4) ? 3 : 4;
++  const labels = ["", "Weak", "Fair", "Good", "Strong"];
++  const colors = ["", "var(--red-700)", "var(--amber-500)", "var(--teal-700)", "var(--teal-700)"];
++  return { n: lvl, label: labels[lvl], color: colors[lvl] };
++}
++function setErr(id, msg) {
++  const f = $("#" + id), e = $("#" + id + "-err");
++  if (!f) return;
++  if (msg) { f.classList.add("err"); f.setAttribute("aria-invalid", "true"); if (e) { e.style.display = "block"; e.textContent = msg; } }
++  else { f.classList.remove("err"); f.removeAttribute("aria-invalid"); if (e) { e.style.display = "none"; e.textContent = ""; } }
++}
++function formErr(boxId, msg) {
++  const box = $("#" + boxId);
++  if (!box) return;
++  if (msg) { box.style.display = "block"; box.innerHTML = msg; }
++  else { box.style.display = "none"; box.innerHTML = ""; }
++}
++function busy(btn, on, text) {
++  if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.innerHTML = `<span class="spin" aria-hidden="true"></span> ${esc(text)}`; }
++  else { btn.disabled = false; btn.removeAttribute("aria-busy"); if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
++}
++function bindPwToggle(btnId, inputId) {
++  const b = $("#" + btnId), f = $("#" + inputId);
++  if (!b || !f) return;
++  b.addEventListener("click", () => {
++    const show = f.type === "password";
++    f.type = show ? "text" : "password";
++    b.setAttribute("aria-pressed", String(show));
++    b.setAttribute("aria-label", show ? "Hide password" : "Show password");
++    b.innerHTML = I(show ? "eyeoff" : "eye", 18);
++    f.focus();
++  });
++}
++function pwReqList(listId) {
++  return `<ul class="req-list" id="${listId}" aria-label="Password requirements">${PW_RULES.map(r =>
++    `<li id="${listId}-${r.id}"><span class="tick-dot" aria-hidden="true"></span>${r.label}</li>`).join("")}</ul>`;
++}
++function updatePwReq(listId, p) {
++  PW_RULES.forEach(r => { const li = $("#" + listId + "-" + r.id); if (li) li.classList.toggle("ok", r.test(p)); });
++}
++function updatePwMeter(meterId, labelId, p) {
++  const m = $("#" + meterId), l = $("#" + labelId), st = pwStrength(p);
++  if (m) { const bar = m.querySelector("i"); bar.style.width = (st.n * 25) + "%"; bar.style.background = st.color || "var(--line-strong)"; }
++  if (l) { l.textContent = p ? "Strength guide: " + st.label : ""; l.style.color = st.color || "var(--slate-500)"; }
++}
++const authOfflineMsg = `The FDE Academy server is not reachable right now, so cloud accounts are unavailable on this deployment. You can still learn with a local profile — your progress stays in this browser. <button class="link-btn" data-nav="profile">Use a local profile</button>`;
++function subjChips(containerId, selected) {
++  return `<div class="chiprow" id="${containerId}" role="group" aria-label="Preferred subjects">${SUBJECTS.map(s =>
++    `<button type="button" class="chip${selected && selected.includes(s.name) ? " on" : ""}" data-subj="${esc(s.name)}" aria-pressed="${!!(selected && selected.includes(s.name))}">${esc(s.name)}</button>`).join("")}</div>`;
++}
++function bindSubjChips(containerId, onChange) {
++  const box = $("#" + containerId);
++  if (!box) return;
++  box.addEventListener("click", e => {
++    const chip = e.target.closest("[data-subj]");
++    if (!chip) return;
++    const on = chip.classList.toggle("on");
++    chip.setAttribute("aria-pressed", String(on));
++    if (on && $$(".on", box).length > 10) {
++      chip.classList.remove("on"); chip.setAttribute("aria-pressed", "false");
++      toast("Up to 10 subjects — pick the ones you care about most", "err");
++      return;
++    }
++    if (onChange) onChange($$(".on", box).map(c => c.dataset.subj));
++  });
++}
++function authShell(kind, mainHtml) {
++  const brand = {
++    signin: {
++      kicker: "FDE Academy", h: "From zero knowledge to real-world engineering.",
++      p: "Sign in to continue your guided path — 18 stages from first principles to deployed, customer-facing projects.",
++      bullets: ["Your progress, streaks and quiz results, synced to your account", "Server-graded knowledge checks that only credit honest passes", "Print-edition library downloads for every book"],
++      stats: [["18", "learning stages"], ["7", "schools"], ["Free", "forever"]],
++    },
++    create: {
++      kicker: "FDE Academy", h: "Start free. Stay free.",
++      p: "A cloud account keeps your learning journey with you across devices. Creating one takes about a minute — email, password, done.",
++      bullets: ["No card, no trial, no dark patterns", "Your dashboard follows you to any browser", "Graded assessments recorded server-side"],
++      stats: [["~1 min", "to create"], ["0", "cost, ever"], ["1", "email needed"]],
++    },
++    forgot: { kicker: "Account recovery", h: "Reset your password.", p: "Enter the email you registered with. If the account exists, the server issues a single-use reset token.", bullets: [], stats: [] },
++  }[kind];
++  return `<div class="auth-shell">
++    <aside class="auth-brand">
++      <div class="ab-kicker">${brand.kicker}</div>
++      <h2>${brand.h}</h2>
++      <p>${brand.p}</p>
++      ${brand.bullets.length ? `<ul>${brand.bullets.map(b => `<li>${I("check", 16)}<span>${b}</span></li>`).join("")}</ul>` : ""}
++      ${brand.stats.length ? `<div class="ab-stats">${brand.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>` : ""}
++    </aside>
++    <section class="auth-main">
++      <div class="auth-mobile-brand">${LOGO_GLYPH}<span>FDE Academy</span></div>
++      ${mainHtml}
++    </section>
++  </div>`;
++}
++
++/* ---------------- SIGN IN ---------------- */
+ route("signin", {
++  title: () => "Sign in",
++  render() {
++    const sess = cloudSess();
++    if (sess) {
++      return authShell("signin", `<div class="auth-card card" style="padding:26px">
++        <h1 style="font-size:23px">You're already signed in</h1>
++        <p class="sub" style="margin-top:6px">Signed in as <b>${esc(sess.email)}</b> on this device.</p>
++        <div class="row" style="margin-top:14px">
++          <button class="btn primary" data-nav="dashboard">Go to your dashboard ${I("right", 15)}</button>
++          <button class="btn subtle" id="si-out">Sign out</button></div>
++        <p class="meta">Or manage your details from <button class="link-btn" data-nav="profile">your profile page</button>.</p>
++      </div>`);
++    }
++    return authShell("signin", `<div class="auth-card card" style="padding:26px">
++      <h1 style="font-size:clamp(22px,3vw,26px)">Welcome back</h1>
++      <p class="sub" style="margin-top:6px">Continue your learning journey with FDE Academy.</p>
++      <form id="si-form" novalidate>
++        <label class="flabel" for="si-email">Email</label>
++        <input class="f" id="si-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="si-email-err">
++        <div class="ferr" id="si-email-err" style="display:none"></div>
++        <div class="row spread" style="margin-top:12px">
++          <label class="flabel" for="si-pass" style="margin:0">Password</label>
++          <button type="button" class="link-btn" data-nav="forgot-password">Forgot password?</button></div>
++        <div class="pw-wrap" style="margin-top:6px">
++          <input class="f" id="si-pass" type="password" autocomplete="current-password" placeholder="Your password" required aria-describedby="si-pass-err" style="margin-top:0">
++          <button type="button" class="pw-toggle" id="si-toggle" aria-label="Show password" aria-pressed="false">${I("eye", 18)}</button></div>
++        <div class="ferr" id="si-pass-err" style="display:none"></div>
++        <div class="statebox err" id="si-form-err" style="display:none" role="alert"></div>
++        <button class="btn primary" id="si-submit" type="submit" style="width:100%;justify-content:center;margin-top:16px">Sign in</button>
++      </form>
++      <p class="auth-alt">New to FDE Academy? <button class="link-btn" data-nav="create-account">Create your account</button></p>
++      <p class="meta" style="text-align:center;margin-top:10px">Prefer to keep everything in this browser? <button class="link-btn" data-nav="profile">Use a local profile</button> — no account needed.</p>
++    </div>`);
++  },
++  mount() {
++    bindPwToggle("si-toggle", "si-pass");
++    const out = $("#si-out");
++    if (out) { out.onclick = () => { if (window.FDE && FDE.cloud) FDE.cloud.signOut(); }; return; }
++    const form = $("#si-form");
++    if (!form) return;
++    $("#si-email").focus();
++    form.addEventListener("submit", e => {
++      e.preventDefault();
++      const email = $("#si-email").value.trim(), pass = $("#si-pass").value;
++      let ok = true;
++      if (!EMAIL_RE.test(email)) { setErr("si-email", email ? "That doesn't look like a valid email address." : "Enter your email address."); ok = false; } else setErr("si-email");
++      if (!pass) { setErr("si-pass", "Enter your password."); ok = false; } else setErr("si-pass");
++      formErr("si-form-err");
++      if (!ok) { const first = $("#si-form .f.err"); if (first) first.focus(); return; }
++      if (!window.FDE || !FDE.cloud) { formErr("si-form-err", authOfflineMsg); return; }
++      const btn = $("#si-submit");
++      busy(btn, true, "Signing in…");
++      FDE.cloud.api("POST", "/auth/login", { email, password: pass }).then(res => {
++        if (res.ok) return res.json();
++        return res.json().then(body => { throw { status: res.status, msg: (body && body.error && body.error.message) || "" }; })
++          .catch(() => { throw { status: res.status, msg: "" }; });
++      }).then(tok => {
++        FDE.cloud.saveSession(tok, email);
++        if (!store.s.profile.name && tok.user && tok.user.displayName) { store.s.profile.name = tok.user.displayName; store.save(); }
++        toast("Signed in — welcome back");
++        renderChrome(location.hash);
++        nav("dashboard");
++      }).catch(err => {
++        busy(btn, false);
++        if (err && (err.status === 401 || err.status === 403)) {
++          formErr("si-form-err", esc(err.msg || "Email or password is incorrect"));
++          $("#si-pass").value = ""; $("#si-pass").focus();
++        } else if (err && err.status >= 500) {
++          formErr("si-form-err", esc(err.msg || "The server had a problem handling that — please try again in a moment."));
++        } else {
++          formErr("si-form-err", authOfflineMsg);
++        }
++      });
++    });
++  },
++});
++/* ---------------- CREATE ACCOUNT (four sections) ---------------- */
++route("create-account", {
++  title: () => "Create your account",
++  render() {
++    return authShell("create", `<div class="auth-card wide card" style="padding:26px">
++      <h1 style="font-size:clamp(22px,3vw,26px)">Create your account</h1>
++      <p class="sub" style="margin-top:6px">One free account for your whole journey — progress, graded checks and the print library.</p>
++      <form id="ca-form" novalidate>
++        <div class="sec-head"><span class="sec-n" aria-hidden="true">A</span><h2>Personal information</h2></div>
++        <label class="flabel" for="ca-name">Full name <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
++        <input class="f" id="ca-name" autocomplete="name" maxlength="60" placeholder="e.g. Maya Rahman" required aria-describedby="ca-name-err">
++        <div class="ferr" id="ca-name-err" style="display:none"></div>
++        <p class="meta" style="margin-top:4px">2 to 60 characters — this labels your dashboard and portfolio.</p>
++        <label class="flabel" for="ca-email">Email <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
++        <input class="f" id="ca-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="ca-email-err">
++        <div class="ferr" id="ca-email-err" style="display:none"></div>
++        <p class="meta" style="margin-top:4px">Used only for sign-in and password reset — never shared, never marketed to.</p>
++        <div class="sec-head"><span class="sec-n" aria-hidden="true">B</span><h2>Account security</h2></div>
++        <label class="flabel" for="ca-pass">Password <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
++        <div class="pw-wrap">
++          <input class="f" id="ca-pass" type="password" autocomplete="new-password" maxlength="200" placeholder="Create a password" required aria-describedby="ca-pass-err" style="margin-top:0">
++          <button type="button" class="pw-toggle" id="ca-toggle" aria-label="Show password" aria-pressed="false">${I("eye", 18)}</button></div>
++        <div class="ferr" id="ca-pass-err" style="display:none"></div>
++        <div class="pw-meter" id="ca-meter" aria-hidden="true"><i></i></div>
++        <div class="pw-meter-label" id="ca-meter-label" aria-live="polite"></div>
++        ${pwReqList("ca-reqs")}
++        <label class="flabel" for="ca-pass2">Confirm password <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
++        <div class="pw-wrap">
++          <input class="f" id="ca-pass2" type="password" autocomplete="new-password" maxlength="200" placeholder="Re-enter your password" required aria-describedby="ca-pass2-err" style="margin-top:0">
++          <button type="button" class="pw-toggle" id="ca-toggle2" aria-label="Show password" aria-pressed="false">${I("eye", 18)}</button></div>
++        <div class="ferr" id="ca-pass2-err" style="display:none"></div>
++        <div class="sec-head"><span class="sec-n" aria-hidden="true">C</span><h2>Terms &amp; privacy</h2></div>
++        <div class="row" style="align-items:flex-start;margin-top:10px">
++          <input type="checkbox" id="ca-terms" required aria-describedby="ca-terms-err" style="width:18px;height:18px;accent-color:var(--amber-700);margin-top:4px;flex:0 0 18px">
++          <label for="ca-terms" style="font-size:13.5px;line-height:1.55;cursor:pointer">I have read and agree to the <button type="button" class="link-btn" data-nav="terms">Terms of Use</button> and the <button type="button" class="link-btn" data-nav="privacy">Privacy Policy</button>.<span aria-hidden="true"> *</span></label></div>
++        <div class="ferr" id="ca-terms-err" style="display:none"></div>
++        <div class="sec-head"><span class="sec-n" aria-hidden="true">D</span><h2>Learning profile</h2><span class="sec-note">Optional — skip if you like</span></div>
++        <p class="meta" style="margin-top:6px">Tune your dashboard now or later — nothing here is required, and you can change it anytime from your profile.</p>
++        <label class="flabel" for="ca-goal">Weekly session goal</label>
++        <select class="f" id="ca-goal">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${n === 3 ? "selected" : ""}>${n} session${n > 1 ? "s" : ""} per week</option>`).join("")}</select>
++        <label class="flabel">Subjects you're most interested in <span class="sec-note" style="margin:0">(up to 10)</span></label>
++        ${subjChips("ca-subjects")}
++        <label class="flabel" for="ca-career">Career goal (optional)</label>
++        <input class="f" id="ca-career" maxlength="300" placeholder="e.g. Become a forward-deployed engineer">
++        <div class="statebox err" id="ca-form-err" style="display:none" role="alert"></div>
++        <button class="btn primary" id="ca-submit" type="submit" style="width:100%;justify-content:center;margin-top:18px">Create My Account</button>
++      </form>
++      <p class="auth-alt">Already have an account? <button class="link-btn" data-nav="signin">Sign in</button></p>
++      <p class="meta" style="text-align:center;margin-top:10px">Not ready for an account? <button class="link-btn" data-nav="profile">Use a local profile</button> — progress stays in this browser.</p>
++    </div>`);
++  },
++  mount() {
++    bindPwToggle("ca-toggle", "ca-pass");
++    bindPwToggle("ca-toggle2", "ca-pass2");
++    bindSubjChips("ca-subjects");
++    $("#ca-name").focus();
++    const pass = $("#ca-pass"), pass2 = $("#ca-pass2");
++    pass.addEventListener("input", () => { setErr("ca-pass"); updatePwReq("ca-reqs", pass.value); updatePwMeter("ca-meter", "ca-meter-label", pass.value); });
++    pass2.addEventListener("input", () => {
++      if (pass2.value && pass2.value !== pass.value) setErr("ca-pass2", "Passwords do not match yet.");
++      else if (pass2.value && pass2.value === pass.value) setErr("ca-pass2", "");
++      else setErr("ca-pass2");
++    });
++    const form = $("#ca-form");
++    form.addEventListener("submit", e => {
++      e.preventDefault();
++      const name = $("#ca-name").value.trim(), email = $("#ca-email").value.trim();
++      const goal = +$("#ca-goal").value, career = $("#ca-career").value.trim();
++      const subjects = $$("#ca-subjects .on").map(c => c.dataset.subj);
++      let ok = true;
++      if (name.length < 2 || name.length > 60) { setErr("ca-name", "Your name needs 2 to 60 characters."); ok = false; } else setErr("ca-name");
++      if (!EMAIL_RE.test(email)) { setErr("ca-email", email ? "That doesn't look like a valid email address." : "Enter your email address."); ok = false; } else setErr("ca-email");
++      if (!pwPolicyOk(pass.value)) { setErr("ca-pass", "Your password doesn't meet the requirements listed below yet."); ok = false; } else setErr("ca-pass");
++      if (pass2.value !== pass.value || !pass2.value) { setErr("ca-pass2", "Passwords do not match."); ok = false; } else setErr("ca-pass2");
++      if (!$("#ca-terms").checked) { setErr("ca-terms", "Please read and accept the Terms of Use and Privacy Policy to continue."); ok = false; } else setErr("ca-terms");
++      formErr("ca-form-err");
++      if (!ok) { const first = $("#ca-form .f.err") || $("#ca-terms"); if (first) first.focus(); return; }
++      if (!window.FDE || !FDE.cloud) { formErr("ca-form-err", authOfflineMsg); return; }
++      const btn = $("#ca-submit");
++      busy(btn, true, "Creating your account…");
++      FDE.cloud.api("POST", "/auth/register", { displayName: name, email, password: pass.value }).then(res => {
++        if (res.ok) return res.json();
++        return res.json().then(body => { throw { status: res.status, msg: (body && body.error && body.error.message) || "" }; })
++          .catch(() => { throw { status: res.status, msg: "" }; });
++      }).then(tok => {
++        FDE.cloud.saveSession(tok, email);
++        if (!store.s.profile.name) { store.s.profile.name = name; store.save(); }
++        /* Section D — optional learning profile, saved only when the learner touched it.
++         * Best-effort: the account already exists; failures never block the welcome. */
++        const touched = goal !== 3 || subjects.length || career;
++        const after = () => { toast("Account created — welcome to FDE Academy"); renderChrome(location.hash); nav("welcome"); };
++        if (!touched) { after(); return; }
++        FDE.cloud.api("PUT", "/me/preferences", { weeklyGoalSessions: goal, preferredSubjects: subjects, largeText: false, reducedMotion: false })
++          .catch(() => {})
++          .then(() => career
++            ? FDE.cloud.api("PUT", "/me/profile", { displayName: name, careerGoal: career }).catch(() => {})
++            : null)
++          .then(after, after);
++      }).catch(err => {
++        busy(btn, false);
++        if (err && err.status === 409) {
++          setErr("ca-email", "An account with this email already exists.");
++          formErr("ca-form-err", "That email is already registered. <button class=\"link-btn\" data-nav=\"signin\">Sign in instead</button>, or use a different email.");
++          $("#ca-email").focus();
++        } else if (err && (err.status === 400 || err.status === 422)) {
++          formErr("ca-form-err", esc(err.msg || "The server rejected some fields — please check your details."));
++        } else if (err && err.status >= 500) {
++          formErr("ca-form-err", esc(err.msg || "The server had a problem handling that — please try again in a moment."));
++        } else {
++          formErr("ca-form-err", authOfflineMsg);
++        }
++      });
++    });
++  },
++});
++/* ---------------- FORGOT PASSWORD (honest, two-step) ---------------- */
++route("forgot-password", {
++  title: () => "Reset your password",
++  render() {
++    return authShell("forgot", `<div class="auth-card card" style="padding:26px">
++      <h1 style="font-size:clamp(22px,3vw,26px)">Reset your password</h1>
++      <p class="sub" style="margin-top:6px">Step 1 — request a reset. Step 2 — set a new password with your single-use token.</p>
++      <div id="fp-zone">
++        <form id="fp-form" novalidate>
++          <label class="flabel" for="fp-email">Email</label>
++          <input class="f" id="fp-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="fp-email-err">
++          <div class="ferr" id="fp-email-err" style="display:none"></div>
++          <div class="statebox err" id="fp-form-err" style="display:none" role="alert"></div>
++          <button class="btn primary" id="fp-submit" type="submit" style="width:100%;justify-content:center;margin-top:14px">Send reset request</button>
++          <p class="meta" style="margin-top:10px">For your security, the server answers every request the same way whether or not the email is registered — no account-existence leak.</p>
++        </form>
++      </div>
++      <p class="auth-alt">Remembered it? <button class="link-btn" data-nav="signin">Back to sign in</button></p>
++    </div>`);
++  },
++  mount() {
++    const zone = $("#fp-zone");
++    const goStep2 = prefill => {
++      zone.innerHTML = `<form id="fp2-form" novalidate>
++        <label class="flabel" for="fp-token">Reset token</label>
++        <input class="f" id="fp-token" autocomplete="off" spellcheck="false" placeholder="Paste your reset token" value="${esc(prefill || "")}" required aria-describedby="fp-token-err">
++        <div class="ferr" id="fp-token-err" style="display:none"></div>
++        <p class="meta" style="margin-top:4px">Single-use and valid for 60 minutes after it is issued.</p>
++        <label class="flabel" for="fp-pass">New password</label>
++        <div class="pw-wrap">
++          <input class="f" id="fp-pass" type="password" autocomplete="new-password" maxlength="200" placeholder="Choose a new password" required aria-describedby="fp-pass-err" style="margin-top:0">
++          <button type="button" class="pw-toggle" id="fp-toggle" aria-label="Show password" aria-pressed="false">${I("eye", 18)}</button></div>
++        <div class="ferr" id="fp-pass-err" style="display:none"></div>
++        <div class="pw-meter" id="fp-meter" aria-hidden="true"><i></i></div>
++        <div class="pw-meter-label" id="fp-meter-label" aria-live="polite"></div>
++        ${pwReqList("fp-reqs")}
++        <label class="flabel" for="fp-pass2">Confirm new password</label>
++        <input class="f" id="fp-pass2" type="password" autocomplete="new-password" maxlength="200" placeholder="Re-enter the new password" required aria-describedby="fp-pass2-err">
++        <div class="ferr" id="fp-pass2-err" style="display:none"></div>
++        <div class="statebox err" id="fp2-form-err" style="display:none" role="alert"></div>
++        <button class="btn primary" id="fp2-submit" type="submit" style="width:100%;justify-content:center;margin-top:14px">Set new password</button>
++      </form>`;
++      bindPwToggle("fp-toggle", "fp-pass");
++      $("#fp-pass").addEventListener("input", () => { setErr("fp-pass"); updatePwReq("fp-reqs", $("#fp-pass").value); updatePwMeter("fp-meter", "fp-meter-label", $("#fp-pass").value); });
++      $("#fp-pass2").addEventListener("input", () => {
++        const p2 = $("#fp-pass2");
++        if (p2.value && p2.value !== $("#fp-pass").value) setErr("fp-pass2", "Passwords do not match yet.");
++        else setErr("fp-pass2");
++      });
++      $("#fp2-form").addEventListener("submit", e => {
++        e.preventDefault();
++        const token = $("#fp-token").value.trim(), np = $("#fp-pass").value, np2 = $("#fp-pass2").value;
++        let ok = true;
++        if (!token) { setErr("fp-token", "Paste the reset token."); ok = false; } else setErr("fp-token");
++        if (!pwPolicyOk(np)) { setErr("fp-pass", "Your password doesn't meet the requirements listed below yet."); ok = false; } else setErr("fp-pass");
++        if (np2 !== np || !np2) { setErr("fp-pass2", "Passwords do not match."); ok = false; } else setErr("fp-pass2");
++        formErr("fp2-form-err");
++        if (!ok) { const first = $("#fp2-form .f.err"); if (first) first.focus(); return; }
++        const btn = $("#fp2-submit");
++        busy(btn, true, "Updating password…");
++        FDE.cloud.api("POST", "/auth/password-reset/confirm", { token, newPassword: np }).then(res => {
++          if (res.ok) return res.json();
++          return res.json().then(body => { throw { status: res.status, msg: (body && body.error && body.error.message) || "" }; })
++            .catch(() => { throw { status: res.status, msg: "" }; });
++        }).then(body => {
++          zone.innerHTML = `<div class="statebox ok" role="status">${esc((body && body.message) || "Password updated. Sign in with your new password.")}</div>
++            <div class="row" style="margin-top:14px"><button class="btn primary" data-nav="signin">Go to sign in ${I("right", 15)}</button></div>
++            <p class="meta" style="margin-top:10px">For safety, every other session on this account was signed out when the password changed.</p>`;
++          toast("Password updated — sign in with your new password");
++        }).catch(err => {
++          busy(btn, false);
++          if (err && err.status >= 500) formErr("fp2-form-err", esc((err && err.msg) || "The server had a problem handling that — please try again in a moment."));
++          else if (err && (err.status === 400 || err.status === 422)) formErr("fp2-form-err", esc((err && err.msg) || "This reset token is invalid, expired or already used. Request a new one."));
++          else formErr("fp2-form-err", authOfflineMsg);
++        });
++      });
++      $("#fp-token").focus();
++    };
++    $("#fp-form").addEventListener("submit", e => {
++      e.preventDefault();
++      const email = $("#fp-email").value.trim();
++      let ok = true;
++      if (!EMAIL_RE.test(email)) { setErr("fp-email", email ? "That doesn't look like a valid email address." : "Enter your email address."); ok = false; } else setErr("fp-email");
++      formErr("fp-form-err");
++      if (!ok) { $("#fp-email").focus(); return; }
++      if (!window.FDE || !FDE.cloud) { formErr("fp-form-err", authOfflineMsg); return; }
++      const btn = $("#fp-submit");
++      busy(btn, true, "Sending request…");
++      FDE.cloud.api("POST", "/auth/password-reset/request", { email }).then(res => {
++        if (!res.ok) throw { status: res.status };
++        return res.json();
++      }).then(body => {
++        const devToken = body && body.devResetToken;
++        zone.innerHTML = `<div class="statebox ok" role="status">${esc((body && body.message) || "If an account exists for that email, a reset link has been sent.")}</div>
++          <div class="statebox info"><b>Before you wait for an email:</b> this deployment has no mail provider configured yet, so reset links cannot be delivered by email today — that is a pending backend task for the administrator (see docs/DEPLOYMENT.md in the repository). You can still complete the reset here with a token: issued by an administrator, or returned directly in development mode.</div>
++          ${devToken ? `<div class="statebox info" style="background:var(--amber-50);border-left-color:var(--amber-700);color:var(--amber-800)"><b>Development mode:</b> the backend returned this reset token directly: <code class="mathval" style="font-size:11px;word-break:break-all">${esc(devToken)}</code></div>` : ""}
++          <div class="row" style="margin-top:14px">
++            <button class="btn primary" id="fp-have">I have a reset token</button>
++            ${devToken ? `<button class="btn" id="fp-use">Use this token</button>` : ""}</div>`;
++        $("#fp-have").onclick = () => goStep2("");
++        const use = $("#fp-use");
++        if (use) use.onclick = () => goStep2(devToken);
++      }).catch(err => {
++        busy(btn, false);
++        if (err && err.status >= 500) formErr("fp-form-err", esc((err && err.msg) || "The server had a problem handling that — please try again in a moment."));
++        else formErr("fp-form-err", authOfflineMsg);
++      });
++    });
++    $("#fp-email").focus();
++  },
++});
++/* ---------------- WELCOME (post-registration, honest onboarding) ---------------- */
++route("welcome", {
++  title: () => "Welcome",
++  render() {
++    const sess = cloudSess();
++    if (!sess) return `<div class="wrap" style="max-width:640px;padding-top:40px">
++      <div class="card" style="padding:26px"><h1 style="font-size:22px">You're not signed in</h1>
++      <p class="sub" style="margin-top:6px">This welcome page is for newly created accounts. Sign in to see your dashboard.</p>
++      <div class="row" style="margin-top:12px"><button class="btn primary" data-nav="signin">Sign in</button>
++      <button class="btn" data-nav="home">Back to the homepage</button></div></div></div>`;
++    return `<div class="wrap" style="max-width:900px">
++    <div class="page-head"><h1>Welcome to FDE Academy<span id="wk-name"></span></h1>
++    <p class="lede">Your account is created and you're signed in. Here's how to make it yours.</p></div>
++    <div class="card" style="margin-bottom:16px"><h4>${I("user")} Your account</h4>
++      <p style="font-size:13.5px">Signed in as <b>${esc(sess.email)}</b> — your progress, graded quizzes and book downloads now sync to your account.</p>
++      <div class="row" style="margin-top:10px"><button class="btn primary" data-nav="dashboard">Open your dashboard ${I("right", 15)}</button>
++      <button class="btn subtle" id="wk-out">Sign out</button></div></div>
++    <div class="grid g3">
++      <div class="card click" data-nav="roadmap" role="link" tabindex="0"><h4>${I("target")} Follow the roadmap</h4><p>The 18-stage path from zero knowledge to real projects. Start at Stage 1 — or wherever you are.</p></div>
++      <div class="card click" data-nav="courses" role="link" tabindex="0"><h4>${I("grad")} Browse the courses</h4><p>Seven schools, from computer literacy to FDE practice. Every lesson ends with a knowledge check.</p></div>
++      <div class="card click" data-nav="profile" role="link" tabindex="0"><h4>${I("settings")} Set your learning profile</h4><p>Weekly goal, favourite subjects and your career goal — optional, and changeable anytime.</p></div>
++    </div>
++    <p class="meta" style="margin-top:18px">Your email is used only for sign-in and password reset — see the <button class="link-btn" data-nav="privacy">Privacy Policy</button>. This platform never asks you to verify it, and never shares it.</p>
++    </div>`;
++  },
++  mount() {
++    const out = $("#wk-out");
++    if (out) out.onclick = () => { if (window.FDE && FDE.cloud) FDE.cloud.signOut(); };
++    const sess = cloudSess();
++    if (sess && window.FDE && FDE.cloud) {
++      FDE.cloud.api("GET", "/auth/me").then(r => r.ok ? r.json() : null).then(me => {
++        if (!me) return;
++        try { const c = JSON.parse(localStorage.getItem("fde.cloud") || "{}"); c.displayName = me.displayName; localStorage.setItem("fde.cloud", JSON.stringify(c)); } catch (e) {}
++        const n = $("#wk-name"); if (n) n.textContent = ", " + me.displayName;
++        if (!store.s.profile.name) { store.s.profile.name = me.displayName; store.save(); renderChrome(location.hash); }
++      }).catch(() => {});
++    }
++  },
++});
++/* ---------------- ACCOUNT HUB (cloud account + local profile) ---------------- */
++route("profile", {
+   title: () => "Your account",
+   render() {
+     const s = store.s;
+-    return `<div class="wrap" style="max-width:640px">
+-    <div class="page-head"><h1>${s.profile.name ? "Your profile" : "Create your free account"}</h1>
+-    <p class="lede">This is a local demo account: your name and progress live in this browser only, with no server involved. Progress is real, exportable, and never sent anywhere.</p></div>
++    const sess = cloudSess();
++    const cloudCard = sess ? `
++    <div class="card" style="margin-bottom:16px">
++      <h4>${I("lock")} Cloud account — signed in</h4>
++      <p>Signed in as <b>${esc(sess.email)}</b>. Graded quizzes, lesson progress and print-edition downloads sync to your account.</p>
++      <div class="sec-head" style="margin-top:14px"><h2>Learning profile</h2><span class="sec-note">stored with your account</span></div>
++      <label class="flabel" for="cp-goal">Weekly session goal</label>
++      <select class="f" id="cp-goal">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">${n} session${n > 1 ? "s" : ""} per week</option>`).join("")}</select>
++      <label class="flabel">Preferred subjects <span class="sec-note" style="margin:0">(up to 10)</span></label>
++      <div id="cp-subjects-holder">${subjChips("cp-subjects")}</div>
++      <label class="flabel" for="cp-career">Career goal</label>
++      <input class="f" id="cp-career" maxlength="300" placeholder="e.g. Become a forward-deployed engineer">
++      <div class="row" style="margin-top:14px">
++        <button class="btn primary" id="cp-save">Save learning profile</button>
++        <button class="btn subtle" id="cp-out">Sign out</button></div>
++      <div class="statebox ok" id="cp-ok" style="display:none" role="status"></div>
++      <div class="statebox err" id="cp-err" style="display:none" role="alert"></div>
++      <p class="meta">Loading your saved profile…</p>
++    </div>` : `
++    <div class="card" style="margin-bottom:16px">
++      <h4>${I("lock")} Cloud account</h4>
++      <p>Create a free account to sync progress across devices, record graded quizzes on the server and download print editions. Your email and a scrypt-hashed password are all we store — see the <button class="link-btn" data-nav="privacy">Privacy Policy</button>.</p>
++      <div class="row" style="margin-top:10px">
++        <button class="btn primary" data-nav="create-account">Create your free account</button>
++        <button class="btn" data-nav="signin">Sign in</button></div>
++    </div>`;
++    return `<div class="wrap" style="max-width:720px">
++    <div class="page-head"><h1>Your account</h1>
++    <p class="lede">A cloud account syncs your progress to the server; a local profile keeps everything in this browser. Use either — or both.</p></div>
++    ${cloudCard}
+     <div class="card" style="margin-bottom:40px">
++      <h4>${I("user")} Local profile</h4>
++      <p>Labels your dashboard and portfolio. Lives in this browser only — never sent to any server.</p>
+       <label class="flabel" for="pf-name">Your name</label>
+-      <input class="f ${$("#pf-name") && ""}" id="pf-name" value="${esc(s.profile.name)}" maxlength="40" placeholder="e.g. Maya">
++      <input class="f" id="pf-name" value="${esc(s.profile.name)}" maxlength="40" placeholder="e.g. Maya">
+       <div class="ferr" id="pf-err" style="display:none"></div>
+-      <label class="flabel" for="pf-goal">Weekly session goal</label>
+-      <select class="f" id="pf-goal">${[1, 2, 3, 4, 5, 7].map(n => `<option value="${n}" ${s.profile.weeklyGoal === n ? "selected" : ""}>${n} session${n > 1 ? "s" : ""} per week</option>`).join("")}</select>
++      <label class="flabel" for="pf-goal">Weekly session goal (local)</label>
++      <select class="f" id="pf-goal">${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${s.profile.weeklyGoal === n ? "selected" : ""}>${n} session${n > 1 ? "s" : ""} per week</option>`).join("")}</select>
+       <div class="row" style="margin-top:16px">
+-        <button class="btn primary" id="pf-save">${s.profile.name ? "Save profile" : "Create account"} ${I("right", 15)}</button>
++        <button class="btn primary" id="pf-save">${s.profile.name ? "Save local profile" : "Create local profile"} ${I("right", 15)}</button>
+         ${s.profile.name ? `<button class="btn subtle" id="pf-reset">Reset all progress</button>` : ""}</div>
+       <p class="meta" style="margin-top:12px">Exploring first? Everything except your name works without an account — but completed lessons and streaks need one to attach to.</p>
+     </div></div>`;
+@@ -4598,11 +5149,112 @@ route("signin", {
+       store.s.profile.name = name; store.s.profile.weeklyGoal = +$("#pf-goal").value;
+       if (!store.s.profile.createdAt) store.s.profile.createdAt = Date.now();
+       store.touch(); store.save();
+-      toast("Profile saved — welcome" + (store.s.profile.createdAt === Date.now() ? " to FDE Academy" : " back"));
++      toast("Local profile saved — welcome" + (store.s.profile.createdAt === Date.now() ? " to FDE Academy" : " back"));
+       renderChrome(location.hash); nav("dashboard");
+     };
+     const rs = $("#pf-reset");
+     if (rs) rs.onclick = () => { store.reset(); toast("All local progress reset"); renderRoute(); };
++    /* cloud account management */
++    const sess = cloudSess();
++    if (!sess) return;
++    const out = $("#cp-out");
++    if (out) out.onclick = () => { if (window.FDE && FDE.cloud) FDE.cloud.signOut(); };
++    let savedSubjects = [];
++    const refresh = () => {
++      if (!window.FDE || !FDE.cloud) return;
++      FDE.cloud.api("GET", "/me/preferences").then(r => r.ok ? r.json() : null).then(prefs => {
++        if (!prefs) return;
++        if (prefs.weeklyGoalSessions) $("#cp-goal").value = String(prefs.weeklyGoalSessions);
++        savedSubjects = Array.isArray(prefs.preferredSubjects) ? prefs.preferredSubjects : [];
++        $("#cp-subjects-holder").innerHTML = subjChips("cp-subjects", savedSubjects);
++        bindSubjChips("cp-subjects");
++      }).catch(() => {});
++      FDE.cloud.api("GET", "/me/profile").then(r => r.ok ? r.json() : null).then(p => {
++        if (p && p.careerGoal) $("#cp-career").value = p.careerGoal;
++      }).catch(() => {});
++    };
++    refresh();
++    const save = $("#cp-save");
++    if (save) save.onclick = () => {
++      const goal = +$("#cp-goal").value;
++      const subjects = $$("#cp-subjects .on").map(c => c.dataset.subj);
++      const career = $("#cp-career").value.trim();
++      formErr("cp-err"); formErr("cp-ok");
++      const btn = save;
++      busy(btn, true, "Saving…");
++      FDE.cloud.api("PUT", "/me/preferences", { weeklyGoalSessions: goal, preferredSubjects: subjects, largeText: false, reducedMotion: false })
++        .then(r => { if (!r.ok) throw new Error("preferences"); return career ? FDE.cloud.api("PUT", "/me/profile", { displayName: store.s.profile.name || (sess.email || "").split("@")[0], careerGoal: career }) : null; })
++        .then(() => {
++          busy(btn, false);
++          formErr("cp-ok", "Learning profile saved.");
++          toast("Learning profile saved");
++        })
++        .catch(() => {
++          busy(btn, false);
++          formErr("cp-err", "Could not save your learning profile — the server is unreachable. Try again later.");
++        });
++    };
++  },
++});
++/* ---------------- TERMS & PRIVACY (real content, linked from registration) ---------------- */
++route("terms", {
++  title: () => "Terms of Use",
++  render() {
++    return `<div class="wrap prose" style="max-width:760px">
++    <div class="page-head"><h1>Terms of Use</h1>
++    <p class="lede">The plain-language rules for using FDE Academy. Last updated: 8 December 2026.</p></div>
++    <h2 class="h2" style="margin-top:18px">What FDE Academy is</h2>
++    <p>FDE Academy is a free educational platform that takes learners from zero computing knowledge to entry-level forward-deployed engineering through lessons, labs, assessments and projects. It is provided as-is, for learning.</p>
++    <h2 class="h2">Your accounts</h2>
++    <ul>
++      <li>You may create a cloud account with an email address and a password, or use a local profile that stays in your browser. Both are free.</li>
++      <li>Keep your password secret — you are responsible for activity on your account.</li>
++      <li>One account per person; give accurate information when you create it.</li>
++      <li>We may suspend accounts that abuse the platform — for example, attempts to disrupt the service or to game graded assessments at scale.</li>
++    </ul>
++    <h2 class="h2">Honest use of assessments</h2>
++    <p>Quizzes, tests and the mock exam exist to tell you what you actually know. Falsifying scores only cheats your own learning, but automated or scripted manipulation of graded assessments is not permitted.</p>
++    <h2 class="h2">Content</h2>
++    <p>The curriculum, lessons, books, glossary and figures are © FDE Academy. Your notes, bookmarks and project work remain yours. Downloading print editions for personal study is welcome; republishing the curriculum requires permission.</p>
++    <h2 class="h2">No warranty</h2>
++    <p>The platform is a free educational service, offered without warranty of availability or fitness for a particular purpose. This is a demo deployment: features may change and progress data may be reset.</p>
++    <h2 class="h2">Changes</h2>
++    <p>If these terms change, the "last updated" date above changes with them. Continuing to use the platform after an update means you accept the revised terms.</p>
++    <div class="row" style="margin-top:20px"><button class="btn" data-nav="create-account">Back to creating your account</button> <button class="btn subtle" data-nav="home">Home</button></div>
++    </div>`;
++  },
++});
++route("privacy", {
++  title: () => "Privacy Policy",
++  render() {
++    return `<div class="wrap prose" style="max-width:760px">
++    <div class="page-head"><h1>Privacy Policy</h1>
++    <p class="lede">What FDE Academy stores, where, and why. Last updated: 8 December 2026.</p></div>
++    <h2 class="h2" style="margin-top:18px">What stays in your browser</h2>
++    <p>If you learn without a cloud account, your name, progress, quiz attempts, notes and bookmarks are stored only in your browser's local storage. They are never sent to any server, and clearing your browser data removes them permanently.</p>
++    <h2 class="h2">What a cloud account stores</h2>
++    <p>Creating the optional free cloud account stores, in the platform's PostgreSQL database:</p>
++    <ul>
++      <li>Your email address — used for sign-in and password reset, nothing else.</li>
++      <li>Your display name.</li>
++      <li>Your password — stored only as a <b>scrypt hash</b> with a per-user salt. The plain text is never stored, logged or recoverable.</li>
++      <li>Your learning profile: weekly goal, preferred subjects, career goal.</li>
++      <li>Your recorded activity: quiz attempts, lesson completions, book-reading progress, project submissions, sign-in events.</li>
++    </ul>
++    <h2 class="h2">What we never do</h2>
++    <ul>
++      <li>No third-party trackers and no advertising.</li>
++      <li>No selling or sharing of your data with anyone.</li>
++      <li>No email marketing. (This deployment has no mail provider configured, so no emails are sent at all today.)</li>
++    </ul>
++    <h2 class="h2">Security measures</h2>
++    <p>Passwords are hashed with scrypt (per-user random salt, constant-time verification). Session and reset tokens are stored only as SHA-256 hashes, rotate on every use, and are revoked on logout and password change. Production traffic runs over HTTPS.</p>
++    <h2 class="h2">Deleting your data</h2>
++    <p><b>Local data:</b> use "Reset all progress" on your profile page, or clear site data in your browser. <b>Cloud account data:</b> contact the administrator — deletion removes your profile, preferences, progress and activity events.</p>
++    <h2 class="h2">Changes</h2>
++    <p>If this policy changes, the "last updated" date above changes with it.</p>
++    <div class="row" style="margin-top:20px"><button class="btn" data-nav="create-account">Back to creating your account</button> <button class="btn subtle" data-nav="home">Home</button></div>
++    </div>`;
+   },
+ });
+ 
+@@ -4839,9 +5491,9 @@ route("dashboard", {
+     const s = store.s;
+     if (!s.profile.name) {
+       return `<div class="wrap"><div class="page-head"><h1>Your dashboard</h1></div>
+-      <div class="empty" style="margin-bottom:20px"><b>Welcome to FDE Academy.</b><br>Your dashboard tracks verified progress, streaks and quiz results — all computed from your real activity in this browser.<br><br>
+-      <button class="btn primary" data-nav="signin">Create your free local account</button>
+-      <button class="btn" data-nav="roadmap">Or explore the roadmap first</button></div></div>`;
++      <div class="empty" style="margin-bottom:20px"><b>Welcome to FDE Academy.</b><br>Your dashboard tracks verified progress, streaks and quiz results — computed from your real activity.<br><br>
++      <button class="btn primary" data-nav="create-account">Create your free account</button>
++      <button class="btn" data-nav="profile">Or set up a local profile</button></div></div>`;
+     }
+     const pct = store.overallPct();
+     const st = store.streak();
+@@ -4889,7 +5541,7 @@ route("dashboard", {
+       <div>
+         <div class="card" style="margin-bottom:16px"><h4>${I("target")} This week's goal</h4>
+           <div class="bar"><i style="width:${goalPct}%"></i></div>
+-          <div class="meta">${weekDays.length} active day${weekDays.length === 1 ? "" : "s"} of your ${s.profile.weeklyGoal}-session goal <button class="btn small subtle" style="margin-left:8px" data-nav="signin">change</button></div></div>
++          <div class="meta">${weekDays.length} active day${weekDays.length === 1 ? "" : "s"} of your ${s.profile.weeklyGoal}-session goal <button class="btn small subtle" style="margin-left:8px" data-nav="profile">change</button></div></div>
+         <div class="card" style="margin-bottom:16px"><h4>${I("book")} Book reading progress</h4>
+           ${bookRows.length ? bookRows.map(r => `<div class="row" style="margin-bottom:10px"><div class="cover" style="width:36px;min-width:36px;height:48px;font-size:8.5px">${esc(r.b.title.split(" ")[0])}</div>
+           <div style="font-size:12px;flex:1"><b>${esc(r.b.title)}</b><br><span class="bar" style="margin-top:5px"><i style="width:${Math.round(100 * r.B.chapters.length / r.b.chapters.length)}%"></i></span><br>${r.B.chapters.length}/${r.b.chapters.length} chapters</div>
+@@ -5054,8 +5706,8 @@ route("admin", {
+     <div><b>Learn</b><button data-nav="roadmap">Learning roadmap</button><button data-nav="courses">Course library</button><button data-nav="maths">Maths studio</button><button data-nav="labs">Practical labs</button></div>
+     <div><b>Library</b><button data-nav="books">Book library</button><button data-nav="glossary">Glossary</button><button data-nav="assessments">Assessment centre</button></div>
+     <div><b>Community</b><button data-nav="projects">Project centre</button><button data-nav="career">Career centre</button><button data-nav="signin">Your account</button></div>
+-    <div><b>About</b><button data-nav="home">Home &amp; FAQ</button><button data-nav="admin">Admin console</button>
+-    <div class="fine">FDE Academy — From Zero Knowledge to Real-World Engineering.<br>This demo build stores all progress locally in your browser; student code runs in an isolated Web Worker; nothing is sent to any server.</div></div>
++    <div><b>About</b><button data-nav="home">Home &amp; FAQ</button><button data-nav="admin">Admin console</button><button data-nav="terms">Terms of Use</button><button data-nav="privacy">Privacy Policy</button></div>
++    <div class="fine">FDE Academy — From Zero Knowledge to Real-World Engineering.<br>Progress is stored locally in your browser; student code runs in an isolated Web Worker. With an optional free cloud account, progress also syncs to the FDE Academy server — see the <button data-nav="privacy" style="background:none;border:none;color:#8FA3B8;padding:0;font-size:12px;cursor:pointer;text-decoration:underline">Privacy Policy</button>.</div>
+   </div>`;
+   const labRoute = ROUTES.find(r => r.pattern === "lab/:id");
+   if (labRoute) labRoute.unmount = terminateWorker;
+@@ -5129,46 +5781,40 @@ route("admin", {
+     nav.appendChild(chip);
+   }).catch(function () {});
+ 
+-  /* ---- 2. account sync on the sign-in page ---- */
+-  function injectAccountFields() {
+-    var card = $("#pf-name") && $("#pf-name").closest(".card");
+-    if (!card || $("#pf-email")) return;
+-    var html = '<label class="flabel" for="pf-email">Email (optional \u00B7 cloud account)</label>' +
+-      '<input class="f" id="pf-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + (cloud && cloud.email ? cloud.email : "") + '">' +
+-      '<label class="flabel" for="pf-pass">Password (8+ characters)</label>' +
+-      '<input class="f" id="pf-pass" type="password" autocomplete="new-password" placeholder="Only needed to create or use a cloud account">' +
+-      '<p class="meta" id="fde-cloud-msg" style="margin:8px 0 0">' +
+-      (tokens() ? "Cloud account connected: graded quizzes and progress also save to the server." :
+-        "Leave these blank for a local-only account, or fill them to sync across devices.") + "</p>";
+-    var save = $("#pf-save");
+-    if (save) save.insertAdjacentHTML("beforebegin", html);
+-    var btn = $("#pf-save");
+-    if (btn && !btn.dataset.fdeCloud) {
+-      btn.dataset.fdeCloud = "1";
+-      btn.addEventListener("click", function () {
+-        var email = ($("#pf-email") || {}).value || "";
+-        var pass = ($("#pf-pass") || {}).value || "";
+-        var name = ($("#pf-name") || {}).value || "";
+-        var msg = $("#fde-cloud-msg");
+-        if (!email || !pass || !name) return;              // local-only account
+-        var display = { displayName: name, email: email.trim(), password: pass };
+-        api("POST", "/auth/register", display).then(function (res) {
+-          if (res.status === 409 || res.status === 400) return api("POST", "/auth/login", { email: email.trim(), password: pass });
+-          return res.json().then(function () { return api("POST", "/auth/login", { email: email.trim(), password: pass }); });
+-        }).then(function (res) {
+-          if (!res.ok) throw new Error("auth failed");
+-          return res.json();
+-        }).then(function (tok) {
+-          cloud = { accessToken: tok.accessToken, refreshToken: tok.refreshToken, email: email.trim() };
+-          localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
+-          if (msg) { msg.textContent = "Cloud account connected: graded quizzes and progress also save to the server."; msg.style.color = "var(--teal-700)"; }
+-          toast("Cloud account connected \u2014 progress will sync to the server");
+-        }).catch(function () {
+-          if (msg) { msg.textContent = "Cloud sign-in failed \u2014 your local account still works."; msg.style.color = "var(--red-700)"; }
+-        });
+-      });
+-    }
+-  }
++  /* ---- 2. public API for the auth views (FDE.cloud) ----
++   * The redesigned auth routes (#/signin, #/create-account, #/forgot-password,
++   * #/profile, #/welcome) render state and call these. Token storage, refresh
++   * rotation and logout stay here — one owner for the session. */
++  window.FDE.cloud = {
++    api: api,
++    session: tokens,
++    saveSession: function (tok, email) {
++      cloud = {
++        accessToken: tok.accessToken,
++        refreshToken: tok.refreshToken,
++        email: (tok.user && tok.user.email) || email || (cloud && cloud.email) || "",
++        displayName: (tok.user && tok.user.displayName) || "",
++      };
++      localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
++    },
++    signOut: function () {
++      var done = function () {
++        cloud = null;
++        try { localStorage.removeItem(CLOUD_KEY); } catch (e) {}
++        toast("Signed out \u2014 your local profile and progress remain in this browser");
++        try { window.renderChrome && window.renderChrome(location.hash); } catch (e) {}
++        try { window.renderRoute && window.renderRoute(); } catch (e) {}
++      };
++      var logoutReq = (tokens() && cloud.refreshToken)
++        ? fetch(API + "/auth/logout", {
++            method: "POST", headers: { "content-type": "application/json" },
++            body: JSON.stringify({ refreshToken: cloud.refreshToken }),
++          }).then(function () {}, function () {})
++        : Promise.resolve();
++      /* never let a slow network trap the user in a signed-in state */
++      Promise.race([logoutReq, new Promise(function (res) { setTimeout(res, 1500); })]).then(done);
++    },
++  };
+ 
+   /* ---- 3. real print-edition downloads (DOCX + PDF) ---- */
+   function saveBlob(filename, blob) {
+@@ -5311,10 +5957,10 @@ route("admin", {
+   /* ---- hooks: after each route render ---- */
+   window.addEventListener("hashchange", function () {
+     setTimeout(function () {
+-      injectAccountFields(); injectPdfButtons(); injectCloudCard();
++      injectPdfButtons(); injectCloudCard();
+     }, 50);
+   });
+-  setTimeout(function () { injectAccountFields(); injectPdfButtons(); injectCloudCard(); }, 80);
++  setTimeout(function () { injectPdfButtons(); injectCloudCard(); }, 80);
+ })();
+ 
+ </script>
