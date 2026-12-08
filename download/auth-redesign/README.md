@@ -7,13 +7,15 @@ This branch carries the **login & account creation UI/UX redesign** as a verifie
 | File | Purpose |
 |---|---|
 | `FDE_Academy_Auth_Redesign_Report.md` | Full report: Phase 1 findings, implementation, tests (all passing), security, accessibility, version control, limitations. |
-| `auth-redesign/auth-redesign.patch` | Unified git diff of `download/fde-academy-backend/public/index.html` against `main` (`57dc6c9`). Applies cleanly; result sha256 `38f7e930517444fc6fcc87537537cb64f90ed5b072e719212bb842e9c8b56fe3`. |
-| `auth-redesign/apply.sh` | One command: apply patch → sha256-verify → commit → push (Linux/macOS/Git-Bash). |
-| `auth-redesign/apply.cmd` | Same for Windows. |
+| `auth-redesign.patch` | Unified git diff of `download/fde-academy-backend/public/index.html` against `main` (`57dc6c9`). Applies cleanly; result sha256 `91d0384ddd8079ff44caec0d6cce498c95a44aca14606e7f60d61821820ebefc`. |
+| `apply.sh` | One command: apply patch → sha256-verify → commit → push (Linux/macOS/Git-Bash). |
+| `apply.cmd` | Same for Windows. |
 
 ## Why a patch?
 
-The redesign lives in one 518 KB single-file SPA — too large for the tooling used in the authoring sandbox to push directly, and this repo already uses sync packages (Rounds 55/62/64). The patch is byte-verified: after `git apply`, `sha256sum` of `public/index.html` must equal the value above or the script aborts without committing.
+The redesign lives in one 517 KB single-file SPA — too large for the tooling used in the authoring sandbox to push directly, and this repo already uses sync packages (Rounds 55/62/64). The patch is byte-verified: after `git apply`, `sha256sum` of `public/index.html` must equal the value above or the script aborts without committing.
+
+> Integrity note: the build was recreated deterministically after a sandbox recycle (every recorded edit replayed onto pristine `main`) and then **fully re-verified**: 113/113 backend tests, 13/13 browser tests against a real backend, VLM visual review. The checksum above is the re-verified build.
 
 ## Apply (from your clone root)
 

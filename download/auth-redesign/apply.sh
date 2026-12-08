@@ -3,7 +3,7 @@
 # Run from anywhere; it locates the repo root itself. Requires: git, sha256sum.
 set -euo pipefail
 cd "$(dirname "$0")/../.."   # repo root (this script lives in download/auth-redesign/)
-EXPECTED_SHA="38f7e930517444fc6fcc87537537cb64f90ed5b072e719212bb842e9c8b56fe3"
+EXPECTED_SHA="91d0384ddd8079ff44caec0d6cce498c95a44aca14606e7f60d61821820ebefc"
 FILE="download/fde-academy-backend/public/index.html"
 PATCH="download/auth-redesign/auth-redesign.patch"
 
@@ -27,7 +27,7 @@ echo "sha256 verified: $ACTUAL_SHA"
 
 echo "== 4/5 commit =="
 git add "$FILE"
-git commit -m "Auth UX redesign: sign-in, create-account, forgot-password, welcome, account hub, terms & privacy (patch 38f7e93)"
+git commit -m "Auth UX redesign: sign-in, create-account, forgot-password, welcome, account hub, terms & privacy (patch 91d0384)"
 
 echo "== 5/5 push =="
 git push origin feature/auth-ux-redesign
