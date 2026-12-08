@@ -1,13 +1,18 @@
 # FDE Academy — Auth Redesign Sync Package
 
-This branch carries the **login & account creation UI/UX redesign** as a verified patch, plus its report.
+This package (merged to `main` via **PR #4**, 2026-12-08) carries the **login & account creation UI/UX redesign** as a verified patch, plus its report.
+
+## Status
+
+- Package merged to `main` (`48cf669`). The branch `feature/auth-ux-redesign` was deleted after the merge (normal GitHub behaviour).
+- The redesign itself is **not applied yet**: `download/fde-academy-backend/public/index.html` on `main` is still the pre-redesign build (`cc2cf9e9…`). One command applies it — see below.
 
 ## What's here
 
 | File | Purpose |
 |---|---|
 | `FDE_Academy_Auth_Redesign_Report.md` | Full report: Phase 1 findings, implementation, tests (all passing), security, accessibility, version control, limitations. |
-| `auth-redesign.patch` | Unified git diff of `download/fde-academy-backend/public/index.html` against `main` (`57dc6c9`). Applies cleanly; result sha256 `91d0384ddd8079ff44caec0d6cce498c95a44aca14606e7f60d61821820ebefc`. |
+| `auth-redesign.patch` | Unified git diff of `download/fde-academy-backend/public/index.html` against the pre-redesign build. Applies cleanly on `main`; result sha256 `91d0384ddd8079ff44caec0d6cce498c95a44aca14606e7f60d61821820ebefc`. |
 | `apply.sh` | One command: apply patch → sha256-verify → commit → push (Linux/macOS/Git-Bash). |
 | `apply.cmd` | Same for Windows. |
 
@@ -21,11 +26,13 @@ The redesign lives in one 517 KB single-file SPA — too large for the tooling u
 
 ```bash
 git fetch origin
-git checkout feature/auth-ux-redesign
-bash download/auth-redesign/apply.sh      # Windows: download\auth-redesign\apply.cmd
+git checkout main && git reset --hard origin/main   # or use a fresh clone
+bash download/auth-redesign/apply.sh                # pushes branch feature/auth-redesign-apply, prints the PR link
+# Windows:          download\auth-redesign\apply.cmd
+# Straight to main: bash download/auth-redesign/apply.sh main
 ```
 
-Vercel then builds the branch preview automatically. Merge to `main` only after preview verification. Rollback point: `recovery/auth-redesign-baseline` (= main @ `57dc6c9`).
+The script fetches, applies the patch, sha256-verifies the result, commits and pushes. Safe to re-run: already-applied states are detected and exited cleanly. Default mode pushes `feature/auth-redesign-apply` — open the printed PR link and merge after checking the Vercel preview. Rollback point: `recovery/auth-redesign-baseline` (= main @ `57dc6c9`).
 
 ## Heads-up before testing sign-in on Vercel
 
