@@ -126,7 +126,7 @@ compiled as the 992-page single-volume Course 1 book.
 | Module | Chapters | Titles (ch1, ch2, …) |
 |---|---|---|
 | `m1` Getting to Know Computers | 5 ✓ | What Is a Computer? · Why Do We Use Computers? · How Does a Computer Work? · Input, Processing, Output and Storage · Different Types of Computers |
-| `m2` Understanding Computer Hardware | 6 ✓ | What Is Computer Hardware? · The CPU: The Brain of the Computer · Understanding RAM and Memory · Hard Drives, SSDs and Storage · Input Devices and Output Devices · Ports, Cables and Other Parts |
+| `m2` Understanding Computer Hardware | 6 ✓ | What Is Computer Hardware? · The CPU: The Brain of the Computer · Understanding RAM and Memory · Hard Drives, SSDs and Storage · Input Devices and Output Devices · Ports, Cables and Other Computer Parts |
 | `m3` Understanding Software | 5 ✓ | What Is Software? · System Software and Application Software · What Is an Operating System? · How Windows and Linux Work · Installing, Updating and Removing Applications |
 | `m4` Working with Files and Folders | 7 ✓ | What Is a File? · What Is a Folder? · Creating and Organising Folders · File Names, Extensions and File Types · Copying, Moving, Renaming and Deleting Files · Understanding File Paths · Backups and File Recovery |
 | `m5` Understanding the Internet | 8 ✓ | What Is the Internet? · What Is the World Wide Web? · Websites and Web Browsers · Understanding Web Addresses (URLs) · Searching for Information Online · Uploading and Downloading Files · Email and Online Communication · Cloud Storage and Online Collaboration |
@@ -337,3 +337,4 @@ fda-2, fda-3). School A: 3 of 45. Course A1: 3 of 25. Content generation is
 unit-by-unit under the revised Prompt 4 workflow (master-curriculum order,
 stop after each unit) — see `FDE_Programme_Progress.md` for the ledger and
 the next entry.
+
