@@ -616,7 +616,7 @@ index 0c47f89..e204fc8 100755
 +    </div>` : `
 +    <div class="card" style="margin-bottom:16px">
 +      <h4>${I("lock")} Cloud account</h4>
-++      <p>Create a free account to sync progress across devices, record graded quizzes on the server and download print editions. Your email and a scrypt-hashed password are all we store — see the <button class="link-btn" data-nav="privacy">Privacy Policy</button>.</p>
++      <p>Create a free account to sync progress across devices, record graded quizzes on the server and download print editions. Your email and a scrypt-hashed password are all we store — see the <button class="link-btn" data-nav="privacy">Privacy Policy</button>.</p>
 +      <div class="row" style="margin-top:10px">
 +        <button class="btn primary" data-nav="create-account">Create your free account</button>
 +        <button class="btn" data-nav="signin">Sign in</button></div>
