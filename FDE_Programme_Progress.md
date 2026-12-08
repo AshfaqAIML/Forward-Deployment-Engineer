@@ -138,6 +138,12 @@ exactly as the master curriculum specifies them.
   A–D green; catalogue_check 45/45; headless render of all three lesson pages
   green with no page errors; 113/113 backend tests; document editions (docx +
   PDF) for both units verified page-by-page. Progress record and TRACKING.md
-  updated; the whole A1-C01 chapter work committed and pushed to GitHub
-  (`AshfaqAIML/Forward-Deployment-Engineer`, main). Chapter A1-C01 complete.
-  Stopped — awaiting NEXT (next entry: A1-C02-L01).
+  updated. Delivery to GitHub: pushed directly in four commits — migrations
+  0012 + this record (b90fee34), TRACKING.md (8173ad0, byte-verified), and the
+  complete lesson texts `fda2_lesson.js`/`fda3_lesson.js` (ee8267f). The
+  remaining platform files (data1/6/9, views, checks, tests, rebuilt SPA,
+  seed with 37 lessons, document editions) are packaged byte-verified in
+  `download/FDE_GitHub_Sync_2026-12-08.zip` with one-command push scripts
+  (`push-to-github.cmd` / `.sh`) — run one of them from a clone of
+  `AshfaqAIML/Forward-Deployment-Engineer` to land them on main. Chapter
+  A1-C01 complete. Stopped — awaiting NEXT (next entry: A1-C02-L01).
