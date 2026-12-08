@@ -72,15 +72,15 @@ separately below.
 
 ---
 
-## 2. Programme status at a glance (2026-12-07)
+## 2. Programme status at a glance (2026-12-08)
 
 | | Count | Detail |
 |---|---|---|
 | Schools | 7 | s1–s7 (A–G) |
 | Courses in catalogue | 52 | 51 numbered (A1–G8) + Start Here |
 | Platform `published` | 6 | s1-c0, s1-c2, s1-c3, s1-c4, s1-c5, s1-c6 |
-| Platform `in progress` | 3 | s1-c1, s3-c2, s6-c5 |
-| Platform `planned` | 43 | of which 12 have no authored syllabus yet |
+| Platform `in progress` | 4 | s1-c1, s3-c2, s6-c5, fde_a1 (2026 track) |
+| Platform `planned` | 44 | of which 12 have no authored syllabus yet |
 | Book chapters generated (s1, courses 1–5) | **109** | C1 38/38 · C2 15/58 · C3 6/57 · C4 11/33 · C5 39/39 |
 | Book chapters remaining in opened courses | 116 | C2 43 · C3 51 · C4 22 |
 | Book courses not yet opened | 5 | s1-c6 … s1-c10 |
@@ -126,7 +126,7 @@ compiled as the 992-page single-volume Course 1 book.
 | Module | Chapters | Titles (ch1, ch2, …) |
 |---|---|---|
 | `m1` Getting to Know Computers | 5 ✓ | What Is a Computer? · Why Do We Use Computers? · How Does a Computer Work? · Input, Processing, Output and Storage · Different Types of Computers |
-| `m2` Understanding Computer Hardware | 6 ✓ | What Is Computer Hardware? · The CPU: The Brain of the Computer · Understanding RAM and Memory · Hard Drives, SSDs and Storage · Input Devices and Output Devices · Ports, Cables and Other Computer Parts |
+| `m2` Understanding Computer Hardware | 6 ✓ | What Is Computer Hardware? · The CPU: The Brain of the Computer · Understanding RAM and Memory · Hard Drives, SSDs and Storage · Input Devices and Output Devices · Ports, Cables and Other Parts |
 | `m3` Understanding Software | 5 ✓ | What Is Software? · System Software and Application Software · What Is an Operating System? · How Windows and Linux Work · Installing, Updating and Removing Applications |
 | `m4` Working with Files and Folders | 7 ✓ | What Is a File? · What Is a Folder? · Creating and Organising Folders · File Names, Extensions and File Types · Copying, Moving, Renaming and Deleting Files · Understanding File Paths · Backups and File Recovery |
 | `m5` Understanding the Internet | 8 ✓ | What Is the Internet? · What Is the World Wide Web? · Websites and Web Browsers · Understanding Web Addresses (URLs) · Searching for Information Online · Uploading and Downloading Files · Email and Online Communication · Cloud Storage and Online Collaboration |
@@ -219,7 +219,7 @@ rounds will expand; `pending` = syllabus awaiting approval.
 
 | Code | Catalogue | Course | Platform | Hours | Syllabus |
 |---|---|---|---|---|---|
-| `s2-c1` | B1 | Computational Thinking and Problem Solving | planned | 20 | m1 Decomposition and patterns (2ch) · m2 Algorithms on paper (2ch) |
+| `s2-c1` | B1 | Computational Thinking and Problem Solving | planned | 20 | m1 Decomposition and patterns (2ch) · m2 Algorithms on paper (2) |
 | `s2-c2` | B2 | Python Programming — Beginner to Advanced | planned | 85 | m1 Python from zero (2) · m2 Real little programs (2) · m3 Files and data (2) · m4 Automation (2) |
 | `s2-c3` | B3 | Object-Oriented Programming and Software Design | planned | — | pending |
 | `s2-c4` | B4 | Data Structures and Algorithms | planned | 30 | m1 Searching and sorting (2) · m2 Structures and cost (2) |
@@ -304,3 +304,36 @@ rounds will expand; `pending` = syllabus awaiting approval.
    (schools/courses registry), `scripts/web/data6-8.js` (platform syllabi),
    `scripts/{fm,al,lg,ps}_course*_map.json` (book course maps),
    `download/worklog.md` (round-by-round history).
+
+
+---
+
+## 6. The 2026 FDE programme track (new master curriculum)
+
+A second curriculum generation now runs alongside the 2025-26 foundation
+track: the **2026 FDE programme** (master curriculum v1.0, issued 04 December
+2026 — 18 schools, 42 courses, 109 modules, 288 chapters, 988 lessons,
+1,130 guided hours; source PDF `upload/FDE_Programme_Master_Curriculum_Architecture.pdf`,
+dataset `scripts/curriculum/`). Its authoritative progress record is
+**`FDE_Programme_Progress.md`** (project root) — read that first for the
+2026 track; this section maps it onto the platform.
+
+Platform mapping (DB stores school keys and stage phases as char(1); A-G
+belong to the 2025-26 track, so the 2026 track uses free letters):
+
+| Master curriculum | Platform |
+|---|---|
+| School A — FDE Orientation and Programme Foundations | school key `S`, stage `ps1` (number 19) |
+| Course A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model | course `fde_a1` (code-less, like `start`), in progress, syllabus live (25 lessons listed) |
+| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, planned, syllabus planned (20 lessons listed) |
+| Lesson A1-C01-L01 | platform lesson `fda-1` (90 min), quiz `quiz-fda-1` — generated, integrated, verified 2026-12-08 |
+| Lesson A1-C01-L02 | platform lesson `fda-2` (60 min), quiz `quiz-fda-2` — generated, integrated, verified 2026-12-08 |
+| Lesson A1-C01-L03 | platform lesson `fda-3` (30 min), quiz `quiz-fda-3` — generated, integrated, verified 2026-12-08; chapter A1-C01 complete (3 of 3 lessons) |
+| Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
+| Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
+
+Status: 3 of 988 programme lessons live (chapter A1-C01 complete: fda-1,
+fda-2, fda-3). School A: 3 of 45. Course A1: 3 of 25. Content generation is
+unit-by-unit under the revised Prompt 4 workflow (master-curriculum order,
+stop after each unit) — see `FDE_Programme_Progress.md` for the ledger and
+the next entry.
