@@ -104,20 +104,22 @@ Vercel preview (Phase 11): the branch deploys automatically once the patch is ap
 - `recovery/auth-redesign-baseline` — created from the baseline (rollback point).
 - `feature/auth-ux-redesign` — development branch; carries this report, `auth-redesign.patch` (unified diff; applies cleanly to `main`; result sha256-verified `91d0384d…`), `apply.sh` / `apply.cmd`, and the README.
 - Production (`main`) untouched — merge only after preview verification.
+- **Update (2026-12-08, post-merge):** PR #4 merged the sync package to `main` (`48cf669`); the `feature/auth-ux-redesign` branch was deleted in the merge, so the apply scripts were re-aimed at the post-merge state (they now apply on top of `origin/main` and push a fresh `feature/auth-redesign-apply` branch, or `main` directly with the `main` argument). `main`'s `public/index.html` remains the pre-redesign build until §7 is run.
 
 ## 7. How to land the change (one command)
 
 The authoring sandbox cannot push the 517 KB SPA through the GitHub API tooling (size limit), so the code travels as a **verified patch** — the same pattern as this repo's Round 55/62/64 syncs:
 
 ```bash
-# from your clone of Forward-Deployment-Engineer:
+# from your clone of Forward-Deployment-Engineer (any checkout of main):
 git fetch origin
-git checkout feature/auth-ux-redesign        # branch with patch + scripts
-bash download/auth-redesign/apply.sh         # applies, sha256-verifies, commits, pushes
-# Windows: download\auth-redesign\apply.cmd
+bash download/auth-redesign/apply.sh         # applies on main, sha256-verifies, commits,
+                                             # pushes feature/auth-redesign-apply, prints the PR link
+# Windows:          download\auth-redesign\apply.cmd
+# Straight to main: bash download/auth-redesign/apply.sh main
 ```
 
-Vercel then builds the preview for `feature/auth-ux-redesign` automatically (Project → Deployments). A full offline copy is also in `FDE_Academy_Auth_Redesign_Sync.zip` (this file's sibling in the sandbox download folder).
+Vercel then builds the preview for `feature/auth-redesign-apply` automatically (Project → Deployments). A full offline copy is also in `FDE_Academy_Auth_Redesign_Sync.zip` (this file's sibling in the sandbox download folder).
 
 ## 8. Remaining limitations & owner actions (honest list)
 
