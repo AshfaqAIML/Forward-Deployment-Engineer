@@ -31,7 +31,7 @@ test("recommendation follows curriculum order as lessons complete", async () => 
     const rec = await h.call("GET", "/api/v1/me/recommendation", { token: u.token });
     assert.equal(rec.json.lesson.code, "fm-3");
     assert.equal(rec.json.lessonsDone, 5);
-    assert.equal(rec.json.overallPct, Math.round(500 / 34));
+    assert.equal(rec.json.overallPct, Math.round(500 / 43));
     assert.ok(rec.json.reasons.some(r => r.factor === "cursor"));
     assert.ok(rec.json.reasons.some(r => r.factor === "stage"));
   } finally { await h.close(); }
@@ -115,7 +115,7 @@ test("completing everything ends with a completion recommendation", async () => 
     for (const stage of tree) for (const course of stage.courses)
       for (const mod of course.modules) for (const ch of mod.chapters)
         for (const l of ch.lessons) codes.push(l.code);
-    assert.equal(codes.length, 34);
+    assert.equal(codes.length, 43); // 34 foundation lessons + fda-1…9 (2026 programme)
     for (const code of codes) {
       const lesson = await h.call("GET", `/api/v1/catalog/lessons/${code}`, { token: u.token });
       if (lesson.status !== 200) continue;               // only seeded/published lessons
