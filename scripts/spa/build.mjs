@@ -130,7 +130,7 @@ function splitData1(data1) {
 }
 
 // ---------------------------------------------------------------- patched
-// The parts that changed for the 2026 programme travel as tiny unified
+// The four parts that changed for the 2026 programme travel as tiny unified
 // diffs (scripts/spa/patches/) against the legacy build — applied here with
 // `git apply` so the repository never has to carry the full files twice.
 function patchedSources(parts) {
