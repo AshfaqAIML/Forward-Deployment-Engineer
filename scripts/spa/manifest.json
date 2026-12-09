@@ -1,0 +1,112 @@
+{
+  "legacy": {
+    "sha": "dc716eac8efa62b427cd7000c523e58efa3911b7",
+    "path": "download/fde-academy-backend/public/index.html",
+    "expectedParts": 13,
+    "note": "The pre-2026 single-file SPA, pinned by commit. Its unchanged parts (core, data2-5, data7, data8, views2, views3, bridge, the old-track lessons inside data1) are extracted here; everything that changed for the 2026 programme ships as a committed source in scripts/spa/parts/."
+  },
+  "fdaFiles": [
+    {
+      "n": 1,
+      "file": "parts/fda1_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 2,
+      "file": "../fde_programme/fda2_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 3,
+      "file": "../fde_programme/fda3_lesson.js",
+      "suffix": "\n\n\n"
+    },
+    {
+      "n": 4,
+      "file": "../fde_programme/fda4_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 5,
+      "file": "../fde_programme/fda5_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 6,
+      "file": "../fde_programme/fda6_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 7,
+      "file": "../fde_programme/fda7_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 8,
+      "file": "../fde_programme/fda8_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 9,
+      "file": "../fde_programme/fda9_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 10,
+      "file": "../fde_programme/fda10_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 11,
+      "file": "../fde_programme/fda11_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 12,
+      "file": "../fde_programme/fda12_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 13,
+      "file": "../fde_programme/fda13_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 14,
+      "file": "../fde_programme/fda14_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 15,
+      "file": "../fde_programme/fda15_lesson.js",
+      "suffix": "\n"
+    }
+  ],
+  "fdaFilesNote": "The 2026-programme lesson texts, verbatim as authored. Files live in scripts/fde_programme/ (fda1 in parts/). The suffix preserves the exact blank-line separator that followed each lesson when it was integrated (byte-exact assembly); new lessons append with suffix \\n\\n.",
+  "chunkPlan": {
+    "01-core.js": "legacyPart:0",
+    "02-data1-catalogue.js": "patch:patches/data1-catalogue.patch",
+    "03-data1-start-math-lessons.js": "legacyData1Lessons",
+    "04-fda-01-02.js": "fdaPair:1-2",
+    "05-fda-03-04.js": "fdaPair:3-4",
+    "06-fda-05-06.js": "fdaPair:5-6",
+    "07-fda-07-08.js": "fdaPair:7-8",
+    "08-fda-09-10.js": "fdaPair:9-10",
+    "09-fda-11-12.js": "fdaPair:11-12",
+    "10-fda-13-14.js": "fdaPair:13-14",
+    "11-fda-15.js": "fdaPair:15",
+    "12-data2.js": "legacyPart:2",
+    "13-data3.js": "legacyPart:3",
+    "14-data4.js": "legacyPart:4",
+    "15-data5.js": "legacyPart:5",
+    "16-data6.js": "patch:patches/data6.patch",
+    "17-data7.js": "legacyPart:7",
+    "18-data8.js": "legacyPart:8",
+    "19-data9.js": "patch:patches/data9.patch",
+    "20-views1.js": "patch:patches/views1.patch",
+    "21-views2.js": "legacyPart:11",
+    "22-views3.js": "legacyPart:12",
+    "23-bridge.js": "legacyBridge"
+  },
+  "patchesNote": "The four parts that changed for the 2026 programme travel as unified diffs against the legacy build, applied with git apply -p1 (see build.mjs patchedSources). Regenerate a patch with: diff -u <legacy-extracted-part> scripts/web/<part>.js > scripts/spa/patches/<part>.patch (headers must keep the one-component a/b path shape)."
+}

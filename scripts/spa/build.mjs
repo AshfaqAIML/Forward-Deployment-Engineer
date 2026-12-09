@@ -1,0 +1,204 @@
+#!/usr/bin/env node
+// scripts/spa/build.mjs — assemble the split SPA deployment
+// (download/fde-academy-backend/public/index.html + public/app/*.js) from
+// committed sources plus the pinned legacy single-file SPA.
+//
+// Why: the SPA grew past the size that fits through the GitHub contents API
+// in one call, and the "sync zip + manual push" delivery kept drifting from
+// the repository. This build makes the repository itself the single source
+// of truth: every part is either a committed source file (scripts/spa/parts/
+// and scripts/fde_programme/) or provably-unchanged content extracted from
+// the pinned legacy build. CI (or anyone) can regenerate the deployment with
+// one command, byte-for-byte reproducibly.
+//
+// Run from the repo root:  node scripts/spa/build.mjs
+// Then serve download/fde-academy-backend/public/ (Vercel does this as-is).
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SPA_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(SPA_DIR, "../..");
+const PUB = path.join(ROOT, "download/fde-academy-backend/public");
+const APP = path.join(PUB, "app");
+
+const manifest = JSON.parse(fs.readFileSync(path.join(SPA_DIR, "manifest.json"), "utf8"));
+const read = p => fs.readFileSync(p, "utf8");
+const rstrip = s => s.replace(/\s+$/, "");
+
+// ---------------------------------------------------------------- legacy
+function legacyParts() {
+  const { sha, path: legacyPath, expectedParts } = manifest.legacy;
+  let html;
+  try {
+    html = execFileSync("git", ["show", `${sha}:${legacyPath}`],
+      { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+  } catch (err) {
+    throw new Error(`cannot read legacy SPA at ${sha} — clone with full history (fetch-depth: 0): ${err.message}`);
+  }
+  const styleEnd = html.indexOf("</style>");
+  const s1 = html.indexOf("<script>\n", styleEnd);
+  const e1 = html.indexOf("</script>", s1);
+  const s2 = html.indexOf("<script>\n", e1);
+  const e2 = html.indexOf("</script>", s2);
+  if (!(styleEnd > 0 && s1 > styleEnd && e1 > s1 && s2 > e1 && e2 > s2)) {
+    throw new Error("legacy script layout not found");
+  }
+  const bundle = html.slice(s1 + "<script>\n".length, e1);
+  const bridge = html.slice(s2 + "<script>\n".length, e2);
+
+  const SEP = "\n;\n";
+  const parts = bundle.split(SEP);
+  if (parts.length !== expectedParts) throw new Error(`legacy split gave ${parts.length} parts, expected ${expectedParts}`);
+  if (parts.join(SEP) !== bundle) throw new Error("legacy rejoin mismatch");
+  // the document skeleton (head + CSS + body markup): the shell reuses it
+  // verbatim; the script blocks are replaced by the chunk tags.
+  const head = html.slice(0, s1) + html.slice(e2 + "</script>".length);
+  return { parts, bridge, head };
+}
+
+// ---------------------------------------------------------------- data1
+function lessonStarts(src) {
+  const out = [];
+  const re = /^lesson\(\{/gm;
+  let m;
+  while ((m = re.exec(src))) out.push(m.index);
+  return out;
+}
+
+// Split data1 into: catalogue | old-track lessons (incl. the 2026 glue at
+// their tail) | fda lessons in consecutive pairs. Mirrors scripts/web/build.py.
+function splitData1(data1) {
+  const starts = lessonStarts(data1);
+  if (!starts.length) throw new Error("no lessons in assembled data1");
+  const firstLesson = starts[0];
+
+  const fdaRanges = [];
+  for (let i = 0; i < starts.length; i++) {
+    const end = i + 1 < starts.length ? starts[i + 1] : data1.length;
+    const m = /id: "fda-(\d+)"/.exec(data1.slice(starts[i], end));
+    if (m) fdaRanges.push({ start: starts[i], end, n: Number(m[1]) });
+  }
+  if (!fdaRanges.length) throw new Error("no fda lessons in assembled data1");
+  for (let i = 0; i < fdaRanges.length; i++) {
+    if (fdaRanges[i].n !== i + 1) throw new Error(`fda lessons out of order at index ${i}: fda-${fdaRanges[i].n}`);
+  }
+
+  const chunks = [
+    ["02-data1-catalogue.js", data1.slice(0, firstLesson)],
+    ["03-data1-start-math-lessons.js", data1.slice(firstLesson, fdaRanges[0].start)],
+  ];
+  let i = 0, no = 4;
+  while (i < fdaRanges.length) {
+    const pair = fdaRanges.slice(i, i + 2);
+    const start = pair[0].start, end = pair[pair.length - 1].end;
+    const name = pair.length === 2
+      ? `${String(no).padStart(2, "0")}-fda-${String(pair[0].n).padStart(2, "0")}-${String(pair[1].n).padStart(2, "0")}.js`
+      : `${String(no).padStart(2, "0")}-fda-${String(pair[0].n).padStart(2, "0")}.js`;
+    chunks.push([name, data1.slice(start, end)]);
+    i += 2;
+    no += 1;
+  }
+  return chunks;
+}
+
+// ---------------------------------------------------------------- patched
+// The four parts that changed for the 2026 programme travel as tiny unified
+// diffs (scripts/spa/patches/) against the legacy build — applied here with
+// `git apply` so the repository never has to carry the full files twice.
+function patchedSources(parts) {
+  const legacyData1 = parts[1];
+  const lStarts = lessonStarts(legacyData1);
+  if (!lStarts.length) throw new Error("no lessons in legacy data1");
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), "fde-spa-"));
+  const put = (name, content) => fs.writeFileSync(path.join(work, name), content);
+  put("data1-catalogue.js", legacyData1.slice(0, lStarts[0]));
+  put("data6.js", parts[6]);
+  put("data9.js", parts[9]);
+  put("views1.js", parts[10]);
+  const patchNames = ["data1-catalogue", "data6", "data9", "views1"];
+  try {
+    execFileSync("git", ["apply", "-p1", ...patchNames.map(p => path.join(SPA_DIR, "patches", p + ".patch"))],
+      { cwd: work, stdio: "pipe" });
+  } catch (err) {
+    throw new Error("patch application failed: " + String(err.stderr));
+  }
+  const out = {};
+  for (const p of patchNames) out[p] = fs.readFileSync(path.join(work, p + ".js"), "utf8");
+  fs.rmSync(work, { recursive: true, force: true });
+  return out;
+}
+
+// ---------------------------------------------------------------- main
+function main() {
+  const { parts, bridge, head } = legacyParts();
+  const fdaEntries = manifest.fdaFiles;
+  const patched = patchedSources(parts);
+
+  // data1 = catalogue source + legacy old-track lessons + 2026 glue + fda files
+  const catalogue = patched["data1-catalogue"];
+  const legacyData1 = parts[1];
+  const lStarts = lessonStarts(legacyData1);
+  if (!lStarts.length) throw new Error("no lessons in legacy data1");
+  const oldLessons = legacyData1.slice(lStarts[0]) + "\n";
+  const glue = read(path.join(SPA_DIR, "parts/2026-glue.js"));
+
+  let data1 = catalogue + oldLessons + glue;
+  for (const e of fdaEntries) {
+    data1 += rstrip(read(path.resolve(SPA_DIR, e.file))) + e.suffix;
+  }
+  const data1Chunks = splitData1(data1);
+
+  const chunks = [
+    ["01-core.js", parts[0]],
+    ...data1Chunks,
+    ["12-data2.js", parts[2]],
+    ["13-data3.js", parts[3]],
+    ["14-data4.js", parts[4]],
+    ["15-data5.js", parts[5]],
+    ["16-data6.js", patched["data6"]],
+    ["17-data7.js", parts[7]],
+    ["18-data8.js", parts[8]],
+    ["19-data9.js", patched["data9"]],
+    ["20-views1.js", patched["views1"]],
+    ["21-views2.js", parts[11]],
+    ["22-views3.js", parts[12]],
+    ["23-bridge.js", bridge],
+  ];
+
+  const names = chunks.map(c => c[0]);
+  const plan = Object.keys(manifest.chunkPlan);
+  if (JSON.stringify(names) !== JSON.stringify(plan)) {
+    throw new Error("chunk plan mismatch between manifest and built chunks:\nbuilt: " + names.join(", ") + "\nplan:  " + plan.join(", "));
+  }
+  if (JSON.stringify(names) !== JSON.stringify([...names].sort())) {
+    throw new Error("chunk numbering is not monotonic: " + names.join(", "));
+  }
+
+  // write + syntax-check every chunk
+  fs.mkdirSync(APP, { recursive: true });
+  for (const f of fs.readdirSync(APP)) fs.unlinkSync(path.join(APP, f));
+  for (const [name, content] of chunks) {
+    fs.writeFileSync(path.join(APP, name), rstrip(content) + "\n");
+    execFileSync("node", ["--check", path.join(APP, name)], { stdio: "pipe" });
+  }
+
+  // shell (document skeleton from the legacy build; the script blocks are
+  // replaced by the chunk tags)
+  if (!head.includes("</body>")) throw new Error("legacy head has no </body>");
+  const tags = names.map(f => `<script src="app/${f}"></script>`).join("\n");
+  const shell = head.replace("</body>", tags + "\n</body>");
+  fs.writeFileSync(path.join(PUB, "index.html"), shell);
+
+  // sanity
+  const fdaCount = (data1.match(/id: "fda-\d+"/g) || []).length;
+  if (fdaCount !== fdaEntries.length) throw new Error(`fda lesson count ${fdaCount} != manifest ${fdaEntries.length}`);
+  console.log("SPA deployment built:");
+  for (const [name, content] of chunks) console.log(`  app/${name.padEnd(34)} ${String(Math.floor(content.length / 1024)).padStart(4)} KB`);
+  console.log(`  public/index.html (shell) ${Math.floor(shell.length / 1024)} KB`);
+  console.log(`  fda lessons embedded: ${fdaCount} | chunks: ${chunks.length} | all syntax-checked`);
+}
+
+main();
