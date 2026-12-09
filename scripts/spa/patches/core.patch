@@ -1,0 +1,15 @@
+--- legacy/core.js
++++ new/core.js
+@@ -181,9 +181,9 @@
+ 
+ /* ---------------- chrome (topbar / mobile menu / footer) ---------------- */
+ const NAV_ITEMS = [
+-  ["home", "Home", "home"], ["roadmap", "Roadmap", "target"], ["courses", "Courses", "grad"],
+-  ["books", "Books", "book"], ["labs", "Labs", "flask"], ["projects", "Projects", "briefcase"],
+-  ["career", "Career", "trophy"],
++  ["home", "Home", "home"], ["courses", "Courses", "grad"], ["schools", "Schools", "book"],
++  ["roadmap", "Roadmap", "target"], ["books", "Books", "book"], ["labs", "Labs", "flask"],
++  ["projects", "Projects", "briefcase"], ["career", "Career", "trophy"],
+ ];
+ const MENU_ITEMS = [
+   ["dashboard", "Dashboard", "chart"], ["assessments", "Assessments", "check"], ["maths", "Maths studio", "calc"],

@@ -1,0 +1,11 @@
+--- legacy/views3.js
++++ new/views3.js
+@@ -442,7 +442,7 @@
+   store.load();
+   const foot = $("#footer");
+   foot.innerHTML = `<div class="wrap">
+-    <div><b>Learn</b><button data-nav="roadmap">Learning roadmap</button><button data-nav="courses">Course library</button><button data-nav="maths">Maths studio</button><button data-nav="labs">Practical labs</button></div>
++    <div><b>Learn</b><button data-nav="roadmap">Learning roadmap</button><button data-nav="courses">Course library</button><button data-nav="schools">Programme schools</button><button data-nav="maths">Maths studio</button><button data-nav="labs">Practical labs</button></div>
+     <div><b>Library</b><button data-nav="books">Book library</button><button data-nav="glossary">Glossary</button><button data-nav="assessments">Assessment centre</button></div>
+     <div><b>Community</b><button data-nav="projects">Project centre</button><button data-nav="career">Career centre</button><button data-nav="signin">Your account</button></div>
+     <div><b>About</b><button data-nav="home">Home &amp; FAQ</button><button data-nav="admin">Admin console</button>
