@@ -1,5 +1,5 @@
---- legacy/data1-catalogue.js	2026-12-09 09:30:33.331052127 +0000
-+++ new/data1-catalogue.js	2026-12-09 09:30:33.333052125 +0000
+--- legacy/data1-catalogue.js
++++ new/data1-catalogue.js
 @@ -21,6 +21,11 @@
    { id: "s16", n: 16, phase: "F", title: "Generative & Production AI", meta: "Assistants → RAG → agents → production · Projects P6.1–P6.2" },
    { id: "s17", n: 17, phase: "G", title: "Forward Deployed Engineering Practice", meta: "Discovery → demo → handover · Projects P7.1–P7.3" },
@@ -12,7 +12,7 @@
  ];
  /* The seven schools. A stage's phase letter IS its school: the database
     stores phase A–G on learning_stages, so the school grouping has a single
-@@ -53,8 +58,19 @@
+@@ -53,11 +58,29 @@
      blurb: "Machine learning and deep learning with honest evaluation, then the generative stack: LLMs, RAG, agents and production AI." },
    { key: "G", name: "Forward Deployed Engineering and Professional Practice", range: "Stages 17–18",
      purpose: "Teach learners how to understand customer problems, design suitable technical solutions, deliver working systems and support them in real environments.",
@@ -32,8 +32,19 @@
 +    blurb: "The new curriculum's entry school: the FDE role, the AI solutions industry, enterprise adoption, the programme roadmap and professional working practices." },
  ];
  const schoolOfStage = st => SCHOOLS.find(s => s.key === st.phase);
- const PHASES = Object.fromEntries(SCHOOLS.map(s => [s.key, `School ${s.key} — ${s.name}`]));
-@@ -363,6 +379,21 @@
+-const PHASES = Object.fromEntries(SCHOOLS.map(s => [s.key, `School ${s.key} — ${s.name}`]));
++/* Display labels for the catalogue groups, after the December 2026 restructure:
++   the 2025-26 foundation groups A-G are presented as COURSES (the platform's
++   standalone course library — see the Courses section), while "School" names
++   the 18 schools of the 2026 master curriculum (see the Schools section,
++   app/24-data-schools.js). The 2026 programme track group keeps its
++   master-curriculum identity as School A. */
++const groupLabel = sk => sk.key === "S" ? "School A (2026 programme)" : `Course ${sk.key}`;
++const PHASES = Object.fromEntries(SCHOOLS.map(s => [s.key, `${groupLabel(s)} — ${s.name}`]));
+ const stageById = id => STAGES.find(s => s.id === id);
+ 
+ /* Subject registry (mirrors the database subjects table). A subject is a
+@@ -363,6 +386,21 @@
      blurb: "Turning the work into offers: case studies, a portfolio a stranger can navigate, and honest interview practice.",
      prereq: "The FDE practice courses (in progress) — the capstone project runs alongside.",
      objectives: ["Write case studies that explain decisions, not just results", "Present a portfolio in five minutes", "Complete mock technical and behavioural interviews"] },

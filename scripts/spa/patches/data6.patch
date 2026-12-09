@@ -1,5 +1,14 @@
---- legacy/data6.js	2026-12-09 09:30:33.333052125 +0000
-+++ new/data6.js	2026-12-09 09:30:33.333052125 +0000
+--- legacy/data6.js	2026-12-09 12:10:54.555696055 +0000
++++ new/data6.js	2026-12-09 12:10:54.557696053 +0000
+@@ -23,7 +23,7 @@
+ });
+ 
+ syllabus({
+-  id: "lit1", status: "planned", hours: 57,
++  id: "lit1", status: "live", hours: 57,
+   note: "The complete textbook — 6 modules, 38 chapters, 114 lessons — is written and verified. Interactive lessons are being entered into the platform module by module.",
+   audience: "Absolute beginners who use a computer for browsing and messages but do not feel in control of it.",
+   outcomes: ["Understand what a computer is and how it works", "Name the hardware parts and what each one does", "Work confidently with software, files and folders", "Use the internet, email and cloud storage safely", "Protect accounts, data and personal information"],
 @@ -204,6 +204,60 @@
    modules: [],
  });
