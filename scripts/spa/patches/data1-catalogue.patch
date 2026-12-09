@@ -1,0 +1,58 @@
+--- legacy/data1-catalogue.js	2026-12-09 09:30:33.331052127 +0000
++++ new/data1-catalogue.js	2026-12-09 09:30:33.333052125 +0000
+@@ -21,6 +21,11 @@
+   { id: "s16", n: 16, phase: "F", title: "Generative & Production AI", meta: "Assistants → RAG → agents → production · Projects P6.1–P6.2" },
+   { id: "s17", n: 17, phase: "G", title: "Forward Deployed Engineering Practice", meta: "Discovery → demo → handover · Projects P7.1–P7.3" },
+   { id: "s18", n: 18, phase: "G", title: "Capstone & Career Launch", meta: "End-to-end capstone P7-4 · portfolio & interviews" },
++  /* The 2026 FDE programme track (master curriculum v1.0, issued 04 Dec 2026).
++     Stage ps1 carries the new programme's Stage S1; more stages (ps2-ps4)
++     are added as their first schools open. Presented as its own track — the
++     2025-26 foundation stages above remain untouched. */
++  { id: "ps1", n: 19, phase: "S", title: "2026 FDE Programme — S1: Orientation and Programme Foundations", meta: "New curriculum · School A open (A1, A2) · 45 guided hours · weeks 1-2 at the recommended pace" },
+ ];
+ /* The seven schools. A stage's phase letter IS its school: the database
+    stores phase A–G on learning_stages, so the school grouping has a single
+@@ -53,8 +58,19 @@
+     blurb: "Machine learning and deep learning with honest evaluation, then the generative stack: LLMs, RAG, agents and production AI." },
+   { key: "G", name: "Forward Deployed Engineering and Professional Practice", range: "Stages 17–18",
+     purpose: "Teach learners how to understand customer problems, design suitable technical solutions, deliver working systems and support them in real environments.",
+-    prepares: "The finish: every school converges into real engagements, delivery and a career.",
++    prepares: "Every school converges into real engagements, delivery and a career — and hands the graduate to the 2026 FDE programme track below.",
+     blurb: "The customer-facing craft that defines the role — discovery, scoping, demos, handover — and the end-to-end capstone." },
++  /* The 2026 FDE programme track (master curriculum v1.0): its School A is
++     Forward Deployed Engineering Orientation and Programme Foundations. The
++     2025-26 foundation schools A-G above stay exactly as they are.
++     Key mapping for the 18 new-curriculum schools (DB stores school keys as
++     char(1), and A-G are taken by the 2025-26 track): new schools A-G use
++     S,T,U,V,W,X,Y; new schools H-R use their real letters H-R, which are
++     free. Documented here so later rounds follow the same plan. */
++  { key: "S", name: "FDE Orientation and Programme Foundations", range: "2026 curriculum · Stage S1",
++    purpose: "Orient absolute beginners in the forward deployed engineer role, the AI solutions industry and the programme itself, and install the professional working practices customer-facing engineers rely on daily.",
++    prepares: "The 2026 FDE programme continues through its own 18 schools to capstone delivery, portfolio and career preparation; the 2025-26 foundation track above remains fully available.",
++    blurb: "The new curriculum's entry school: the FDE role, the AI solutions industry, enterprise adoption, the programme roadmap and professional working practices." },
+ ];
+ const schoolOfStage = st => SCHOOLS.find(s => s.key === st.phase);
+ const PHASES = Object.fromEntries(SCHOOLS.map(s => [s.key, `School ${s.key} — ${s.name}`]));
+@@ -363,6 +379,21 @@
+     blurb: "Turning the work into offers: case studies, a portfolio a stranger can navigate, and honest interview practice.",
+     prereq: "The FDE practice courses (in progress) — the capstone project runs alongside.",
+     objectives: ["Write case studies that explain decisions, not just results", "Present a portfolio in five minutes", "Complete mock technical and behavioural interviews"] },
++
++  /* ---------- 2026 FDE PROGRAMME — School P1 (new curriculum, master curriculum v1.0) ----------
++     Course records carry no catalogue code (like `start`): the 2025-26
++     catalogue A1-G8 stays locked at exactly 51 codes. Identifiers are the
++     curriculum's own: course A1 / A2, referenced as fde_a1 / fde_a2. */
++  { id: "fde_a1", code: null, stage: "ps1", school: "S", subjectKey: "fde", status: "in_progress", sort: 52,
++    title: "The Forward Deployed Engineer: Role, Industry and Delivery Model",
++    subject: "FDE Practice", difficulty: "Beginner",
++    blurb: "The programme's first course: the FDE role, its origins, a realistic working day, the AI solutions industry, enterprise adoption, the programme roadmap and a personal study system.",
++    prereq: "None — this is the first course of the 2026 FDE programme.",
++    objectives: ["Describe the FDE role, its origins and its core responsibilities", "Walk through a typical FDE working day and name the artefacts it produces", "Contrast FDE work with software engineering, data science and consulting work", "Map the AI solutions industry and its main player categories", "Describe enterprise AI adoption stages, barriers, buyer personas and user personas", "Explain the programme's structure, hours and assessment model", "Set up a personal study system and draft a personal learning plan"] },
++  { id: "fde_a2", code: null, stage: "ps1", school: "S", subjectKey: "fde", status: "planned", sort: 53,
++    title: "Professional Working Practices for Customer-Facing Engineers", subject: "FDE Practice", difficulty: "Beginner",
++    blurb: "Emails, status updates, meeting notes, READMEs and runbooks, consulting behaviours, remote teamwork, feedback and professional ethics — exercised on a running case study.",
++    prereq: "A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model (2026 programme).",
++    objectives: ["Write structured professional emails with a single clear ask", "Produce weekly status updates that non-technical stakeholders read and trust", "Capture meeting notes and publish minutes with owners and deadlines", "Write short READMEs, runbooks and decision records for handover", "Manage stakeholder expectations and hold difficult conversations", "Collaborate async in remote delivery teams using standard tools", "Give and receive structured feedback and apply professional ethics basics"] },
+ ];
+ 
+ const LESSONS = [];

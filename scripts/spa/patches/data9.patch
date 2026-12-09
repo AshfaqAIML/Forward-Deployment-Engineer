@@ -1,0 +1,13 @@
+--- legacy/data9.js	2026-12-09 09:31:19.991005544 +0000
++++ new/data9.js	2026-12-09 09:30:33.333052125 +0000
+@@ -37,6 +37,10 @@
+   ["sa1", "cloud1"], ["sa1", "de1"], ["sa1", "pev1"],
+   ["deploy1", "cloud1"], ["deploy1", "fde3"], ["pm1", "fde2"],
+   ["career1", "sa1"], ["career1", "fde3"],
++  /* 2026 FDE programme (new curriculum): A2 requires A1, per the master
++     curriculum's course prerequisite specification. Later courses join the
++     DAG as their schools open. */
++  ["fde_a2", "fde_a1"],
+ ];
+ DATA.coursePrereqs = COURSE_PREREQS;
+ DATA.prereqsOf = id => COURSE_PREREQS.filter(([, c]) => c === id).map(([course]) => course);

@@ -1,0 +1,46 @@
+--- legacy/views1.js	2026-12-09 09:30:33.333052125 +0000
++++ new/views1.js	2026-12-09 09:30:33.333052125 +0000
+@@ -58,8 +58,8 @@
+     </section>
+     <div class="wrap">
+       <section class="section">
+-        <div class="row spread"><div class="h2">Seven schools, one journey</div><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div>
+-        <p class="sub">The curriculum is organised into seven schools that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself.</p>
++        <div class="row spread"><div class="h2">Eight schools, two tracks</div><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div>
++        <p class="sub">The curriculum is organised into schools that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself. The 2026 FDE programme track adds the new master curriculum's entry school: orientation, industry context and professional working practices from week one.</p>
+         <div class="grid g3">
+           ${SCHOOLS.map(sk => {
+             const cs = COURSES.filter(c => c.school === sk.key);
+@@ -81,11 +81,11 @@
+         </div>
+       </section>
+       <section class="section">
+-        <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 18 stages</button></div>
+-        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
++        <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 19 stages</button></div>
++        <p class="sub">Nineteen stages across eight schools on two tracks — the 2025-26 foundation journey (18 stages, mathematics and computer confidence first) and the 2026 FDE programme (Stage S1 now open: orientation and professional working practices). Each stage carries prerequisites, lessons, books, projects and checkpoints. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
+         <div class="row" style="flex-wrap:wrap">
+           ${STAGES.slice(0, 9).map(st => `<button class="chip${st.n <= stageN ? " on" : ""}" data-nav="stage/${st.id}">Stage ${st.n} · ${st.title.split(":")[0].split("—")[0]}</button>`).join("")}
+-          <button class="chip" data-nav="roadmap">+ 9 more</button>
++          <button class="chip" data-nav="roadmap">+ 10 more</button>
+         </div>
+       </section>
+       <section class="section">
+@@ -139,7 +139,7 @@
+     const cur = store.currentStageId();
+     return `<div class="wrap">
+     <div class="page-head"><h1>Your learning roadmap</h1>
+-    <p class="lede">Seven schools, taken in order — each one prepares the next. Mathematics and computer confidence come first; programming starts early; then software, production, data and AI — and finally the customer-facing craft of forward deployed engineering itself. Under the schools sit the 18 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
++    <p class="lede">Two tracks, one academy. The 2025-26 foundation track runs in order through seven schools — mathematics and computer confidence first, then programming, software, production, data, AI and finally the customer-facing craft itself. The 2026 FDE programme track carries the new master curriculum: its Stage S1 (orientation and professional working practices) is open now. Under the schools sit the 19 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
+     <div class="split-r" style="margin:16px 0 40px">
+       <div class="card" style="padding:6px 20px">
+         ${SCHOOLS.map((sk, si) => {
+@@ -241,7 +241,7 @@
+     const opt = COURSES.filter(c => c.optional).length;
+     return `<div class="wrap">
+     <div class="page-head"><h1>Course library</h1>
+-    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
++    <p class="lede">The complete catalogue: eight schools on two tracks, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
+     <div class="split" style="margin-bottom:40px">
+       <div class="card">
+         <h4>${I("settings")} Filters</h4>
