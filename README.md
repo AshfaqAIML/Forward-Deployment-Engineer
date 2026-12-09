@@ -3,10 +3,10 @@
 ![Curriculum](https://img.shields.io/badge/curriculum-v1.0%20master%20architecture-blue)
 ![Scale](https://img.shields.io/badge/scale-18%20schools%20%C2%B7%2042%20courses%20%C2%B7%20988%20lessons-teal)
 ![Guided hours](https://img.shields.io/badge/guided%20hours-1%2C130%20over%2048%20weeks-orange)
-![Backend tests](https://img.shields.io/badge/backend%20tests-113%2F113%20passing-brightgreen)
+![Backend tests](https://img.shields.io/badge/backend%20tests-114%2F114%20passing-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Node.js%2022%20%C2%B7%20zero%20runtime%20deps-success)
 ![Database](https://img.shields.io/badge/database-PostgreSQL%2013%2B%20%7C%20embedded%20PGlite-336791)
-![Content progress](https://img.shields.io/badge/content%20progress-12%2F988%20lessons%20(4%20chapters%20live)-yellow)
+![Content progress](https://img.shields.io/badge/content%20progress-15%2F988%20lessons%20(5%20chapters%20live)-yellow)
 
 **A production-grade training platform and curriculum system that takes absolute beginners to job-ready Forward Deployed Engineers** — 18 schools, 42 courses, 109 modules, 288 chapters, 988 lessons and 1,130 guided hours of fully specified content, delivered through a self-contained web application with machine-verified knowledge checks, print-edition book production, and an audited content pipeline that pushes one verified chapter at a time.
 
@@ -22,13 +22,13 @@ Every deliverable in this repository follows one rule: **what you can open and s
 |---|---|
 | **Interactive SPA** — [`download/FDE_Academy_Frontend.html`](download/FDE_Academy_Frontend.html) (open directly in any browser; works fully offline, ~0.7 MB single file) | [`scripts/web/`](scripts/web/) — `core.js`, `data1–9.js` (lesson content), `views1–3.js`, `bridge.js`; assembled by `build.py` |
 | **Landing page** — [`download/FDE_Academy_Landing.html`](download/FDE_Academy_Landing.html) | [`scripts/web/head.html`](scripts/web/head.html) + views sources |
-| **Full stack locally** — `bash ops/deploy.sh` serves the API + SPA (PGlite, migrate, seed, publish) | [`download/fde-academy-backend/`](download/fde-academy-backend/) — `src/`, 12 migrations, `seed/content.json`, 113 tests, 12 ops docs |
+| **Full stack locally** — `bash ops/deploy.sh` serves the API + SPA (PGlite, migrate, seed, publish) | [`download/fde-academy-backend/`](download/fde-academy-backend/) — `src/`, 12 migrations, `seed/content.json`, 114 tests, 12 ops docs |
 | **Print editions** — 6 books + practical workbooks (DOCX/PDF) in [`download/`](download/) | [`download/fde-book-pipeline/`](download/fde-book-pipeline/) — `build.py`, `publish.py`, `pipeline/` |
 | **Course 1 complete book** — [`FDE-Academy-Course-1-Computer-Literacy/FDE_Academy_Course_1_Book_Computer_Literacy.pdf`](FDE-Academy-Course-1-Computer-Literacy/FDE_Academy_Course_1_Book_Computer_Literacy.pdf) (17 MB, 6 modules) | [`FDE-Academy-Course-1-Computer-Literacy/`](FDE-Academy-Course-1-Computer-Literacy/) — per-module chapter DOCX/PDF + `SHA256SUMS.txt` |
 | **Curriculum catalogue** — [`download/FDE_Academy_Curriculum_Catalogue.pdf`](download/FDE_Academy_Curriculum_Catalogue.pdf) | [`scripts/curriculum/`](scripts/curriculum/) — the structured dataset (`curriculum.json`, `courses/*.json`), byte-for-byte the source of the master PDF |
 | **Programme progress ledger** — [`FDE_Programme_Progress.md`](FDE_Programme_Progress.md) | same file — authoritative across sessions, read before continuing any round |
 | **Curriculum tracker** — [`TRACKING.md`](TRACKING.md) (`s/c/m/ch` code system, per-module production status) | same file |
-| **Generated lesson texts** — [`scripts/fde_programme/`](scripts/fde_programme/) (`fda2–fda12_lesson.js` live) | same files — pushed per chapter, then integrated into the SPA data parts and backend seed |
+| **Generated lesson texts** — [`scripts/fde_programme/`](scripts/fde_programme/) (`fda2–fda15_lesson.js` live) | same files — pushed per chapter, then integrated into the SPA data parts and backend seed |
 | **QA evidence** — [`audit/`](audit/) (findings JSON, E2E journey logs) | [`scripts/audit/`](scripts/audit/), `audit_site.py`, `audit_books.py` |
 
 ---
@@ -67,7 +67,7 @@ flowchart LR
         HTTP["HTTP API + static file serving<br/>serves the SPA from public/"]
         ADAPTER["One database adapter<br/>(PGlite | PostgreSQL switch)"]
         MIG["12 migrations<br/>50 tables + 5 views"]
-        SEED["seed/content.json<br/>canonical curriculum payload<br/>46 lessons + 46 quizzes seeded"]
+        SEED["seed/content.json<br/>canonical curriculum payload<br/>49 lessons + 49 quizzes seeded"]
         VERCEL["Vercel serverless entry<br/>api/ + vercel.json"]
     end
 
@@ -91,8 +91,8 @@ flowchart LR
 | Decision | Rationale |
 |---|---|
 | Zero runtime dependencies | The backend deploys to any Node host with `npm ci` touching only dev dependencies; nothing can break in production because of a transitive dependency. |
-| Single-file SPA | Learners can download one HTML file and study fully offline — a hard requirement for a self-paced academy. Canonical sources live in `scripts/web/`; the built artifact is never hand-edited. |
-| PGlite for dev/test | The 113-test suite runs real PostgreSQL semantics in-memory with no server, while production uses the same SQL against real PostgreSQL through the same adapter. |
+| Single-file SPA | Learners can download one HTML file and study fully offline — a hard requirement for a self-paced academy. Canonical sources live in `scripts/web/`; the built artifact is never hand-edited. The served split edition (`public/index.html` + `public/app/*.js`) is regenerated from sources by the in-repo build system, [`scripts/spa/`](scripts/spa/). |
+| PGlite for dev/test | The 114-test suite runs real PostgreSQL semantics in-memory with no server, while production uses the same SQL against real PostgreSQL through the same adapter. |
 | Seed as canonical payload | `seed/content.json` is the single source of curriculum data for the backend; the SPA carries an identical offline copy, and `sync.py` + `counts_db.mjs`/`counts_spa.mjs` prove the two never drift. |
 
 **Deployment targets:** any Node host (Render, Railway, Fly.io) or **Vercel directly from GitHub** — the tested serverless adapter (`api/` + `vercel.json`) is included. Exact runbooks: `download/fde-academy-backend/docs/DEPLOYMENT.md` §9b (hosted) and §9c (Vercel serverless).
@@ -355,7 +355,7 @@ flowchart TD
     GEN --> COV{"Machine coverage check<br/>every topic, subtopic, term, example,<br/>hands-on activity, objective, outcome?"}
     COV -- "gaps found" --> GEN
     COV -- "FULL COVERAGE" --> INT["Platform integration<br/>SPA data parts + backend seed<br/>lesson fda-N, quiz quiz-fda-N,<br/>simplerExample / nextChallenge enrichment"]
-    INT --> GATES["Verification gates<br/>113/113 backend tests · sync.py A–D green<br/>catalogue_check 45/45 · headless render,<br/>no page errors, non-blank screenshots"]
+    INT --> GATES["Verification gates<br/>114/114 backend tests · sync.py A–D green<br/>catalogue_check 45/45 · headless render,<br/>no page errors, non-blank screenshots"]
     GATES --> DOCS["Document editions<br/>DOCX + PDF per lesson, verified page-by-page"]
     DOCS --> PUSH["Commit & push<br/>staged commits to main"]
     GATES --> PUSH
@@ -413,10 +413,10 @@ Live status of 2026-master content generation (authoritative record: [`FDE_Progr
 | A1-C02 — A Day in the Life of a Forward Deployed Engineer | 3 | `fda-4` … `fda-6` | Complete — generated, integrated, verified |
 | A1-C03 — Deliverables and Adjacent Roles | 3 | `fda-7` … `fda-9` | Complete — generated, integrated, verified |
 | A1-C04 — Mapping the AI Solutions Industry | 3 | `fda-10` … `fda-12` | Complete — generated, integrated, verified |
-| A1-C05 — How Enterprises Adopt AI: Stages, Barriers and Value | 3 | `fda-13` … `fda-15` | Lesson texts generated and pushed; platform integration in progress |
+| A1-C05 — How Enterprises Adopt AI: Stages, Barriers and Value | 3 | `fda-13` … `fda-15` | Complete — generated, integrated, verified |
 | … 283 more chapters | 973 | — | Pending, in master-curriculum order |
 
-**Platform integration state:** 46 seeded lessons + 46 quizzes (34 foundation-track + 12 new-curriculum), SPA rebuilt at ~0.7 MB, 113/113 backend tests green, all four SPA integrity checks green, full syllabus-coverage verification passing for every delivered chapter.
+**Platform integration state:** 49 seeded lessons + 49 quizzes (34 foundation-track + 15 new-curriculum), SPA rebuilt (~0.75 MB; split deployment regenerated from sources by `scripts/spa/`), 114/114 backend tests green, all four SPA integrity checks green, full syllabus-coverage verification passing for every delivered chapter.
 
 ---
 
@@ -427,11 +427,12 @@ Live status of 2026-master content generation (authoritative record: [`FDE_Progr
 | [`FDE_Programme_Progress.md`](FDE_Programme_Progress.md) | **The progress record** for 2026-master content generation — read before any new round |
 | [`TRACKING.md`](TRACKING.md) | Curriculum tracker for the foundation track: the `s/c/m/ch` code system (schools `s1`–`s7`) with per-module production status |
 | [`FDE-Academy-Course-1-Computer-Literacy/`](FDE-Academy-Course-1-Computer-Literacy/) | Complete Course 1 package: the 12 MB book (DOCX/PDF), per-module chapter editions, `SHA256SUMS.txt` |
-| [`download/fde-academy-backend/`](download/fde-academy-backend/) | The deployable backend: `src/`, 12 migrations (50 tables + 5 views), `seed/content.json`, `test/` (113 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), Vercel serverless entry (`api/` + `vercel.json`) |
+| [`download/fde-academy-backend/`](download/fde-academy-backend/) | The deployable backend: `src/`, 12 migrations (50 tables + 5 views), `seed/content.json`, `test/` (114 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), Vercel serverless entry (`api/` + `vercel.json`) |
 | [`download/fde-book-pipeline/`](download/fde-book-pipeline/) | Book production pipeline: curriculum → print editions (`build.py`, `publish.py`, `pipeline/`, output in `dist/`) |
 | [`download/fde_projects/`](download/fde_projects/) | Project Handbook companion: datasets and per-level project source code |
 | [`download/fde_design/`](download/fde_design/) | Website design sources: wireframes, diagrams, embed assets |
 | [`scripts/web/`](scripts/web/) | Canonical SPA sources (`core.js`, `data1–9.js`, `views1–3.js`, `bridge.js`) + `build.py` + `sync.py` (4 drift checks) — see [`scripts/web/README.md`](scripts/web/README.md) |
+| [`scripts/spa/`](scripts/spa/) | Split-deployment build system: `manifest.json` + `build.mjs` assemble `public/index.html` + `public/app/*.js` byte-for-byte reproducibly from the pinned legacy build, the 2026 patches, the glue and the authored lesson texts — the deployment regenerates from sources on every push |
 | [`scripts/fde_programme/`](scripts/fde_programme/) | 2026-master chapter generation: lesson texts (`fda2_lesson.js` onward), coverage checkers, render checkers, seed updaters, per-chapter integration scripts |
 | [`scripts/curriculum/`](scripts/curriculum/) | The structured master-curriculum dataset (`curriculum.json`, `courses/*.json`, per-school builders) — byte-for-byte the source of the master PDF |
 | [`scripts/counts_db.mjs`](scripts/counts_db.mjs), [`scripts/counts_spa.mjs`](scripts/counts_spa.mjs) | Content-verification scripts (pristine-seed SQL counts vs the SPA's offline copy) |
@@ -447,7 +448,7 @@ Live status of 2026-master content generation (authoritative record: [`FDE_Progr
 ```bash
 cd download/fde-academy-backend
 npm ci              # installs dev dependencies only (PGlite etc.)
-npm test            # 113 tests; each file gets a pristine in-memory PostgreSQL
+npm test            # 114 tests; each file gets a pristine in-memory PostgreSQL
 bash ops/deploy.sh  # PGlite + migrate + seed + publish books, then serve
 ```
 
@@ -470,7 +471,7 @@ Every content round must pass all of these before it is marked complete:
 
 | Gate | Command / check | Expected |
 |---|---|---|
-| Backend suite | `FDE_DB=pglite npm test` | 113/113 (lesson/quiz counts asserted) |
+| Backend suite | `FDE_DB=pglite npm test` | 114/114 (lesson/quiz counts asserted) |
 | SPA ↔ sources drift | `python3 scripts/web/sync.py` | Checks A–D all green |
 | Catalogue integrity | `python3 scripts/web/catalogue_check.py` | 45/45 entries |
 | Content coverage | `scripts/fde_programme/coverage_check_cNN.py` | `FULL COVERAGE` |
