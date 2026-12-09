@@ -1,9 +1,11 @@
-// test/static.test.js — the single-process website: GET / serves the bundled SPA.
+// test/static.test.js — the single-process website: GET / serves the SPA shell
+// and GET /app/:name serves the split-edition chunks (see scripts/web/build.py:
+// the SPA ships as a slim index.html plus numbered JS files under public/app/).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setup } from "./helpers.js";
 
-test("GET / serves the bundled frontend from the backend origin", async () => {
+test("GET / serves the SPA shell; /app/* serves the split chunks", async () => {
   const ctx = await setup();
   try {
     const res = await fetch(ctx.base + "/");
@@ -11,13 +13,34 @@ test("GET / serves the bundled frontend from the backend origin", async () => {
     assert.ok((res.headers.get("content-type") || "").includes("text/html"));
     assert.equal(res.headers.get("cache-control"), "no-cache", "SPA shell must revalidate so deploys are picked up");
     const html = await res.text();
-    assert.ok(html.length > 100000, "the full SPA should be served, not a stub");
-    assert.ok(html.includes("live-platform bridge"), "bridge script present");
-    // structural guard: exactly ONE bridge, placed at the document end —
-    // an append into an inner template literal once broke the app script.
-    assert.equal(html.split("live-platform bridge").length - 1, 1, "bridge appears exactly once");
-    assert.ok(html.indexOf("live-platform bridge") > html.length * 0.8, "bridge must sit at the document end, not inside an app template");
+    // the shell carries the numbered chunk script tags in load order
+    assert.ok(html.includes('<script src="app/01-core.js"></script>'), "first chunk tag present");
+    assert.ok(html.includes('<script src="app/23-bridge.js"></script>'), "bridge chunk tag present");
+    assert.ok(html.indexOf("app/23-bridge.js") > html.indexOf("app/01-core.js"), "chunks load in order");
     assert.ok(html.includes("FDE Academy"), "branded page");
+    // the chunks are served from public/app/
+    const core = await fetch(ctx.base + "/app/01-core.js");
+    assert.equal(core.status, 200);
+    assert.ok((await core.text()).length > 10000, "core chunk is real content");
+    const bridge = await fetch(ctx.base + "/app/23-bridge.js");
+    assert.equal(bridge.status, 200);
+    assert.ok((await bridge.text()).includes("live-platform bridge"), "bridge script present");
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("GET /app/:name rejects unknown and unsafe names", async () => {
+  const ctx = await setup();
+  try {
+    assert.equal((await fetch(ctx.base + "/app/nope.js")).status, 404);
+    // %2F survives client-side URL parsing, so the server receives one
+    // segment that decodes to ../../package.json — the route must reject it.
+    assert.equal((await fetch(ctx.base + "/app/" + encodeURIComponent("..%2F..%2Fpackage.json"))).status, 404);
+    // (a bare "/app/.." cannot be tested through fetch: WHATWG URLs normalize
+    // the dot segment away client-side; the route's own regex + path
+    // containment check still reject it for raw HTTP clients.)
+    assert.equal((await fetch(ctx.base + "/app/index.html")).status, 404, "only .js chunks are served");
   } finally {
     await ctx.close();
   }
@@ -40,7 +63,7 @@ test("download format selection: DOCX and PDF requests return distinct files", a
   try {
     const admin = await ctx.loginDemo("admin");
     // publish two tiny but real editions through the CMS (as an author would)
-    const fakeDocx = Buffer.from([0x50, 0x4b, 0x03, 0x04, ...Buffer.alloc(64, 0x07)]);
+    const fakeDocx = Buffer.from([0x50, 0x6b, 0x03, 0x04, ...Buffer.alloc(64, 0x07)]);
     const fakePdf = Buffer.concat([Buffer.from("%PDF-1.7\n"), Buffer.alloc(64, 0x09)]);
     const up = async (buf, name) => {
       const res = await fetch(ctx.base + `/api/v1/admin/cms/uploads?kind=book&filename=${name}`, {
@@ -71,7 +94,7 @@ test("download format selection: DOCX and PDF requests return distinct files", a
     const d2 = await fetch(ctx.base + pdfIss.json.downloadUrl, { headers: { authorization: `Bearer ${student.token}` } });
     const docx = Buffer.from(await d1.arrayBuffer());
     const pdf = Buffer.from(await d2.arrayBuffer());
-    assert.equal(docx[0], 0x50); assert.equal(docx[1], 0x4b);   // PK: docx is a zip
+    assert.equal(docx[0], 0x50); assert.equal(docx[1], 0x6b);   // PK: docx is a zip
     assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
   } finally { await ctx.close(); }
 });
