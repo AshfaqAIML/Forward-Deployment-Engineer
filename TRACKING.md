@@ -335,12 +335,15 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A1-C03-L01 | platform lesson `fda-7` (60 min), quiz `quiz-fda-7` — generated, integrated, verified 2026-12-09 |
 | Lesson A1-C03-L02 | platform lesson `fda-8` (60 min), quiz `quiz-fda-8` — generated, integrated, verified 2026-12-09 |
 | Lesson A1-C03-L03 | platform lesson `fda-9` (60 min), quiz `quiz-fda-9` — generated, integrated, verified 2026-12-09; chapter A1-C03 complete (3 of 3 lessons) |
+| Lesson A1-C04-L01 | platform lesson `fda-10` (60 min), quiz `quiz-fda-10` — generated, integrated, verified 2026-12-09 (first lesson of Module A1-M02) |
+| Lesson A1-C04-L02 | platform lesson `fda-11` (60 min), quiz `quiz-fda-11` — generated, integrated, verified 2026-12-09 |
+| Lesson A1-C04-L03 | platform lesson `fda-12` (60 min), quiz `quiz-fda-12` — generated, integrated, verified 2026-12-09; chapter A1-C04 complete (3 of 3 lessons) |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 9 of 988 programme lessons live (chapters A1-C01, A1-C02 and A1-C03
-complete: fda-1 … fda-9; 43 lessons and 43 quizzes in the seed, 113/113
-backend tests). School A: 9 of 45. Course A1: 9 of 25. Content generation is
-chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
-order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A1-C04-L01).
+Status: 12 of 988 programme lessons live (chapters A1-C01, A1-C02, A1-C03 and
+A1-C04 complete: fda-1 … fda-12; 46 lessons and 46 quizzes in the seed,
+113/113 backend tests). School A: 12 of 45. Course A1: 12 of 25. Content
+generation is chapter-by-chapter under the revised Prompt 4 workflow
+(master-curriculum order, stop after each chapter) — see
+`FDE_Programme_Progress.md` for the ledger and the next entry (A1-C05-L01).
