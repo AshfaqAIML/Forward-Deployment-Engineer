@@ -151,8 +151,8 @@ exactly as the master curriculum specifies them.
 - **2026-12-08 — third execution (chapter A1-C02 round, GitHub landed directly).**
   Client instruction: "nxt chptr" — chapter A1-C02 (L01–L03) in one response,
   then commit and push to GitHub. All three lessons generated under the same
-  binding rules — every topic, concept, term, example and hands-on element of
-  their syllabus entries covered, machine-checked by `coverage_check_c02.py`:
+  binding rules — every topic, concept, term, example and hands-on element
+  of their syllabus entries covered, machine-checked by `coverage_check_c02.py`:
   FULL COVERAGE (lesson fields + all six chapter terms). Integrated as
   platform lessons `fda-4`/`fda-5`/`fda-6` (60 min each, seed positions 1–3
   in chapter A1-C02) with quizzes `quiz-fda-4/5/6`; tests updated to 40 seeded
@@ -239,16 +239,34 @@ exactly as the master curriculum specifies them.
   disk, SHA256SUMS, one-command push scripts); it supersedes all earlier zips.
   Progress record, TRACKING.md and the ledger updated. Chapter A1-C04
   complete. Stopped — awaiting NEXT (next entry: A1-C05-L01).
-- **2026-12-09 — sixth execution (chapter A1-C05 round + live-site root-cause fix).**
-  Client instruction: "next" — chapter A1-C05 (L01–L03), integrated, verified,
-  committed and pushed to GitHub. All three lesson texts (authored under the
-  binding rules — every topic, term, example and hands-on element of their
-  syllabus entries covered, verified by `coverage_check_c05.py`: FULL
-  COVERAGE) were landed as `fda13/14/15_lesson.js` (commits 3bf60dc, 975b9be,
-  dc716ea). This round completed the platform integration: SPA data part
-  rebuilt with all fifteen lessons (766 KB), backend seed at 49 lessons + 49
-  quizzes with full simplerExample/nextChallenge enrichment, tests updated
-  46→49 (500/49, 400/49 percentage assertions), 114/114 backend tests
+- **2026-12-09 — sixth execution (chapter A1-C05 round + professional README +
+  live-site root-cause fix).** Client instruction: "next" — chapter A1-C05
+  (L01–L03), integrated, verified, committed and pushed to GitHub; in the same
+  execution the client also requested the repository's professional README
+  (architecture, website schools, courses details, architecture pipeline, maps
+  and graphs, "keep the preview and code always visible on the one side").
+  All three lesson texts (authored under the binding rules — every topic,
+  term, example and hands-on element of their syllabus entries covered,
+  verified by `coverage_check_c05.py`: FULL COVERAGE, 57 field checks) were
+  landed as `fda13/14/15_lesson.js` (commits 3bf60dc, 975b9be, dc716ea), with
+  the checker itself pushed as commit 564f026 — all git blob hashes
+  byte-verified identical to the authored files. README delivered in two
+  steps: first the full professional document (commit 7a2dc41d — permanent
+  Preview ↔ Code side-by-side navigation table, system architecture Mermaid
+  diagram, the 2026 master curriculum architecture with code scheme and four
+  stages, all 18 schools, all 42 courses, per-school technology stack,
+  prerequisite dependency map, guided-hours xychart, stage distribution,
+  machine-verified content production pipeline, assessment architecture and
+  capstone rubric, progress status, repository map, quickstart, verification
+  gates, curriculum generations, workflow rules; arithmetic machine-verified:
+  1,130 h, 42 courses, stage shares), then a status refresh after the C05
+  integration landed (commit 9b0d031 — A1-C05 marked complete, badges at
+  15/988 lessons and 114/114 tests, seed 49 lessons + 49 quizzes, the
+  `scripts/spa/` build-system row). This round completed the platform
+  integration: SPA data part rebuilt with all fifteen lessons (766 KB),
+  backend seed at 49 lessons + 49 quizzes with full
+  simplerExample/nextChallenge enrichment, tests updated 46→49 (500/49,
+  400/49 percentage assertions), 114/114 backend tests
   (`FDE_DB=pglite npm test`), sync.py A–D green; catalogue_check 45/45;
   headless render of all three lesson pages + course page + courses page green
   (`lesson_render_check_c05.py`, also verified over http against the split
