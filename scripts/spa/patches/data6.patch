@@ -1,0 +1,63 @@
+--- legacy/data6.js	2026-12-09 09:30:33.333052125 +0000
++++ new/data6.js	2026-12-09 09:30:33.333052125 +0000
+@@ -204,6 +204,60 @@
+   modules: [],
+});
+
++
++/* ================= 2026 FDE PROGRAMME — School S (new curriculum, master curriculum v1.0) =================
++   Syllabi are the master curriculum's own structure, verbatim: titles, hours and ordering
++   from FDE_Programme_Master_Curriculum_Architecture.pdf (dataset: scripts/curriculum/).
++   fde_a1 carries real lessons (status live, course in_progress — the lesson-count contract
++   allows real <= listed); fde_a2 is planned with its authored structure, like lit1. */
++syllabus({
++  id: "fde_a1", status: "live", hours: 25,
++  note: "The 2026 FDE programme's first course (master curriculum A1: 3 modules, 8 chapters, 25 lessons). Interactive lessons are being entered one unit at a time under the revised content-generation workflow, starting at A1-C01-L01; the syllabus below is the complete approved structure from the master curriculum.",
++  audience: "This course introduces the forward deployed engineer as a professional role: where it came from, what its practitioners do all day, and how they deliver value at customer sites.",
++  outcomes: ["Learners can describe the FDE role, its origins and its core responsibilities", "Learners can walk through a typical FDE working day and name the artefacts it produces", "Learners can contrast FDE work with software engineering, data science and consulting work", "Learners can map the AI solutions industry and its main player categories", "Learners can describe enterprise AI adoption stages, barriers, buyer personas and user personas", "Learners can explain the programme's structure, hours and assessment model", "Learners can set up a personal study system and draft a personal learning plan"],
++  tools: ["Slack", "Notion or Obsidian", "Trello or GitHub Projects", "Google Workspace", "Markdown", "Zoom", "GitHub Pages"],
++  assessment: "A written assessment combining short-answer questions on the FDE role and industry landscape with submission of the personal learning plan, reviewed against the course outcomes.",
++  projects: [], prereqCodes: [],
++  modules: [
++    { title: "The Forward Deployed Engineer: Role, Origins and Delivery Model", chapters: [
++      { title: "Defining the Forward Deployed Engineer Role and Its Origins", lessons: [L("What Does a Forward Deployed Engineer Actually Do?", 90), L("From Field Engineering to Forward Deployment: Origins of the Role", 60), L("Where FDEs Sit: Org Charts, Teams and Triggering Conditions", 30)] },
++      { title: "A Day in the Life of a Forward Deployed Engineer", lessons: [L("Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning", 60), L("Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving", 60), L("Afternoon Demos, Handovers and the End-of-Day Status Report", 60)] },
++      { title: "FDE Deliverables and Adjacent Roles: SWE, Data Scientist and Consultant", lessons: [L("Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement", 60), L("FDE versus Software Engineer: Product Code versus Site Code", 60), L("FDE versus Data Scientist, ML Engineer and Implementation Consultant", 60)] }
++    ] },
++    { title: "The AI Solutions Industry and Enterprise Adoption Landscape", chapters: [
++      { title: "Mapping the AI Solutions Industry: Providers, Platforms and Services", lessons: [L("The Foundation Layer: Model Providers and GPU Infrastructure", 60), L("Platforms and SaaS: Applied AI Products for Business Users", 60), L("The Services Layer: Consultancies, Integrators and Managed Services", 60)] },
++      { title: "How Enterprises Adopt AI: Stages, Barriers and Value", lessons: [L("The Adoption Curve: Awareness, Pilot, Proof and Production Scale", 90), L("Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance", 60), L("Where Value Concentrates: Use Cases That Reach Production", 30)] },
++      { title: "Buyers, Users and Stakeholders in Enterprise AI Purchases", lessons: [L("Buyer Personas: Who Signs and What They Fear", 60), L("User Personas: The People Who Actually Touch the System", 60), L("Stakeholder Mapping for a Live Engagement", 60)] }
++    ] },
++    { title: "Programme Roadmap, Portfolio-First Learning and Personal Study System", chapters: [
++      { title: "The Programme Roadmap: Stages, Schools and Portfolio-First Learning", lessons: [L("Programme Architecture: Stages, Schools and the Hour Map", 60), L("Stage-by-Stage Tour: From Computing Foundations to Customer Delivery", 60), L("The Assessment Model: Quizzes, Assignments, Projects and Gates", 60), L("Portfolio-First Learning: Evidence over Certificates", 60)] },
++      { title: "Building a Personal Study System That Survives 48 Weeks", lessons: [L("The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish", 60), L("Your Learning Environment: Notes, Tasks and Reference Tracking", 60), L("Drafting the Personal Learning Plan", 60)] }
++    ] }
++  ]
++});
++
++syllabus({
++  id: "fde_a2", status: "planned", hours: 20,
++  note: "The 2026 FDE programme's second course (master curriculum A2: 2 modules, 6 chapters, 20 lessons). The syllabus below is the complete approved structure from the master curriculum; interactive lessons begin when Course A1's content round completes, per the curriculum's order.",
++  audience: "This course installs the working practices that customer-facing engineers rely on daily: writing clear emails, status updates and meeting notes; maintaining engineer-grade documentation; and behaving like a consultant inside delivery teams.",
++  outcomes: ["Learners can write structured professional emails with a single clear ask", "Learners can produce weekly status updates that non-technical stakeholders read and trust", "Learners can capture meeting notes and publish minutes with owners and deadlines", "Learners can write short READMEs, runbooks and decision records for handover", "Learners can manage stakeholder expectations and hold difficult conversations", "Learners can collaborate async in remote delivery teams using standard tools", "Learners can give and receive structured feedback and apply professional ethics basics"],
++  tools: ["Google Workspace", "Slack", "Zoom or Microsoft Teams", "Confluence or Notion", "Jira or Trello", "Markdown", "Loom"],
++  assessment: "A written exam on communication, consulting and ethics scenarios plus submission of the customer email pack and runbook, assessed against the course rubrics.",
++  projects: [], prereqCodes: ["fde_a1"],
++  modules: [
++    { title: "Engineering Communication and Documentation Fundamentals", chapters: [
++      { title: "Writing Emails and Status Updates That Customers Read", lessons: [L("Email Anatomy: Subject Lines, Opening Context and One Clear Ask", 60), L("The Weekly Status Update: Progress, Plan, Risks and Asks", 90), L("Tone, Register and Plain Language for Customer-Facing Engineers", 60), L("The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading", 30)] },
++      { title: "Meeting Preparation, Notes and Action-First Follow-Up", lessons: [L("Before the Meeting: Agendas, Roles and Desired Outcomes", 60), L("Live Note-Taking: Capturing Decisions, Actions and Open Questions", 60), L("Publishing Minutes and Chasing Action Items", 60), L("Async-First Collaboration: Channels, Threads and Time Zones", 60)] },
++      { title: "Engineer Documentation: Runbooks, READMEs and Knowledge Habits", lessons: [L("Documentation Types: READMEs, Runbooks, Decision Records", 60), L("Writing for Rereaders: Structure, Headings and Searchability", 90), L("The Documentation Habit: Personal Knowledge Bases and Team Norms", 30)] }
++    ] },
++    { title: "Consulting Mindset, Teamwork and Remote Collaboration", chapters: [
++      { title: "The Consulting Mindset: Expectations, Trust and Difficult Conversations", lessons: [L("Earning Trusted-Advisor Status: Consulting Behaviours That Work", 60), L("Expectation Management: Scope, Timelines and Bad News Early", 90), L("Saying No, Offering Alternatives and Escalating Well", 30)] },
++      { title: "Delivery Teams, Remote Collaboration and Time Management", lessons: [L("Roles on a Delivery Team: FDE, PM, SWE and Customer Counterparts", 60), L("Remote Collaboration Tools, Hybrid Meetings and Etiquette", 60), L("Time Management for Field Engineers: Calendars, Focus and Travel", 60)] },
++      { title: "Feedback, Ethics and Your First 90 Days", lessons: [L("Giving and Receiving Feedback: The SBI Model in Practice", 60), L("Professional Ethics: Data Privacy, Honesty and Scope Boundaries", 60), L("Your First 90 Days as a Junior FDE", 60)] }
++    ] }
++  ]
++});
++
+ /* ================= SCHOOL B — Programming and Computer Science ================= */
+ 
+ syllabus({
