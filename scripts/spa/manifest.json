@@ -83,6 +83,13 @@
     }
   ],
   "fdaFilesNote": "The 2026-programme lesson texts, verbatim as authored. Files live in scripts/fde_programme/ (fda1 in parts/). The suffix preserves the exact blank-line separator that followed each lesson when it was integrated (byte-exact assembly); new lessons append with suffix \\n\\n.",
+  "lit1Files": [
+    {
+      "file": "../../download/lit1_module1_lessons.js",
+      "suffix": "\n\n"
+    }
+  ],
+  "lit1FilesNote": "The lit1 (Computer Literacy) real lessons, verbatim as authored (li-1 ... li-15, Module 1 'Getting to Know Computers'). The source of record is download/lit1_module1_lessons.js (already in the repository); the build strips its instructional header comment and embeds the lessons before the 2026 glue, so chunk 03 carries them. The lit1 syllabus in data6 must carry status 'live' (load-time validator requires it).",
   "chunkPlan": {
     "01-core.js": "legacyPart:0",
     "02-data1-catalogue.js": "patch:patches/data1-catalogue.patch",

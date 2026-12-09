@@ -36,7 +36,15 @@ function legacyParts() {
     html = execFileSync("git", ["show", `${sha}:${legacyPath}`],
       { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
   } catch (err) {
-    throw new Error(`cannot read legacy SPA at ${sha} — clone with full history (fetch-depth: 0): ${err.message}`);
+    // Fallback: the pinned legacy build, committed verbatim so the deployment
+    // can be rebuilt even from a shallow clone (no git object needed). The file
+    // is a byte-for-byte copy of ${sha}:${legacyPath}.
+    const fallback = path.join(SPA_DIR, "legacy/index.html");
+    try {
+      html = fs.readFileSync(fallback, "utf8");
+    } catch (err2) {
+      throw new Error(`cannot read legacy SPA at ${sha} — clone with full history (fetch-depth: 0) or provide ${fallback}: ${err.message}`);
+    }
   }
   const styleEnd = html.indexOf("</style>");
   const s1 = html.indexOf("<script>\n", styleEnd);
@@ -145,7 +153,18 @@ function main() {
   const oldLessons = legacyData1.slice(lStarts[0]) + "\n";
   const glue = read(path.join(SPA_DIR, "parts/2026-glue.js"));
 
-  let data1 = catalogue + oldLessons + glue;
+  let data1 = catalogue + oldLessons;
+  for (const e of manifest.lit1Files || []) {
+    let lit1Src = read(path.resolve(SPA_DIR, e.file));
+    // the source-of-record file carries an instructional header comment before
+    // the first lesson() definition — strip one leading block comment so the
+    // build embeds the lessons verbatim (the repo file and the trimmed part
+    // file are equivalent after stripping).
+    const stripped = lit1Src.replace(/^\s*\/\*[\s\S]*?\*\/\s*/, "");
+    if (stripped === lit1Src) throw new Error(e.file + ": expected a leading block comment to strip");
+    data1 += rstrip(stripped) + (e.suffix ?? "\n\n");
+  }
+  data1 += glue;
   for (const e of fdaEntries) {
     data1 += rstrip(read(path.resolve(SPA_DIR, e.file))) + e.suffix;
   }
