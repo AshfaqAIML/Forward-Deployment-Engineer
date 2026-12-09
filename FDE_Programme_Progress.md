@@ -87,8 +87,8 @@ curriculum dataset, and continue from `Next entry`.
 | A1-C07-L03 | The Assessment Model: Quizzes, Assignments, Projects and Gates | 1.0 h | pending |
 | A1-C07-L04 | Portfolio-First Learning: Evidence over Certificates | 1.0 h | pending |
 | A1-C08-L01 | The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish | 1.0 h | pending |
-| A1-C08-L02 | Your Learning Environment: Notes, Tasks and Knowledge Base | 1.0 h | pending |
-| A1-C08-L03 | The Personal Learning Plan: Drafting Yours | 1.0 h | pending |
+| A1-C08-L02 | Your Learning Environment: Notes, Tasks and Reference Tracking | 1.0 h | pending |
+| A1-C08-L03 | Drafting the Personal Learning Plan | 1.0 h | pending |
 | A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | pending |
 | A2-C01-L02 | The Weekly Status Update: Progress, Plan, Risks and Asks | 1.5 h | pending |
 | A2-C01-L03 | Tone, Register and Plain Language for Customer-Facing Engineers | 1.0 h | pending |
@@ -97,7 +97,7 @@ curriculum dataset, and continue from `Next entry`.
 | A2-C02-L02 | Live Note-Taking: Capturing Decisions, Actions and Open Questions | 1.0 h | pending |
 | A2-C02-L03 | Publishing Minutes and Chasing Action Items | 1.0 h | pending |
 | A2-C02-L04 | Async-First Collaboration: Channels, Threads and Time Zones | 1.0 h | pending |
-| A2-C03-L01 | Documentation Types: READMEs, Runbooks and Decision Records | 1.0 h | pending |
+| A2-C03-L01 | Documentation Types: READMEs, Runbooks, Decision Records | 1.0 h | pending |
 | A2-C03-L02 | Writing for Rereaders: Structure, Headings and Searchability | 1.5 h | pending |
 | A2-C03-L03 | The Documentation Habit: Personal Knowledge Bases and Team Norms | 0.5 h | pending |
 | A2-C04-L01 | Earning Trusted-Advisor Status: Consulting Behaviours That Work | 1.0 h | pending |
