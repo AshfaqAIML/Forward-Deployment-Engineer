@@ -14,6 +14,7 @@
 // Run from the repo root:  node scripts/spa/build.mjs
 // Then serve download/fde-academy-backend/public/ (Vercel does this as-is).
 import { execFileSync } from "node:child_process";
+import zlib from "node:zlib";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -27,6 +28,22 @@ const APP = path.join(PUB, "app");
 const manifest = JSON.parse(fs.readFileSync(path.join(SPA_DIR, "manifest.json"), "utf8"));
 const read = p => fs.readFileSync(p, "utf8");
 const rstrip = s => s.replace(/\s+$/, "");
+/* The 18-school master-curriculum data (app/24-data-schools.js) is large
+   (~297 KB); it travels compressed, base64-encoded and split into pieces
+   (parts/schools-data.gz.b64.01 … .NN, each <= 20 KB) so the source stays
+   reviewable and no single file dominates the repository. Regenerate from
+   FDE_Programme_Master_Curriculum_Architecture.pdf with
+   scripts/spa/tools/build-schools-data.py. A plain-text parts/schools-data.js
+   wins if present (local development convenience). */
+const schoolsData = () => {
+  const plain = path.join(SPA_DIR, "parts/schools-data.js");
+  if (fs.existsSync(plain)) return read(plain);
+  const pieces = fs.readdirSync(path.join(SPA_DIR, "parts"))
+    .filter(f => /^schools-data\.gz\.b64\.\d+$/.test(f)).sort();
+  if (!pieces.length) throw new Error("no schools-data source in scripts/spa/parts/");
+  const b64 = pieces.map(f => read(path.join(SPA_DIR, "parts", f))).join("");
+  return zlib.gunzipSync(Buffer.from(b64.replace(/\s+/g, ""), "base64")).toString("utf8");
+};
 
 // ---------------------------------------------------------------- legacy
 function legacyParts() {
@@ -113,7 +130,7 @@ function splitData1(data1) {
 }
 
 // ---------------------------------------------------------------- patched
-// The four parts that changed for the 2026 programme travel as tiny unified
+// The parts that changed for the 2026 programme travel as tiny unified
 // diffs (scripts/spa/patches/) against the legacy build — applied here with
 // `git apply` so the repository never has to carry the full files twice.
 function patchedSources(parts) {
@@ -122,11 +139,13 @@ function patchedSources(parts) {
   if (!lStarts.length) throw new Error("no lessons in legacy data1");
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "fde-spa-"));
   const put = (name, content) => fs.writeFileSync(path.join(work, name), content);
+  put("core.js", parts[0]);
   put("data1-catalogue.js", legacyData1.slice(0, lStarts[0]));
   put("data6.js", parts[6]);
   put("data9.js", parts[9]);
   put("views1.js", parts[10]);
-  const patchNames = ["data1-catalogue", "data6", "data9", "views1"];
+  put("views3.js", parts[12]);
+  const patchNames = ["core", "data1-catalogue", "data6", "data9", "views1", "views3"];
   try {
     execFileSync("git", ["apply", "-p1", ...patchNames.map(p => path.join(SPA_DIR, "patches", p + ".patch"))],
       { cwd: work, stdio: "pipe" });
@@ -171,7 +190,7 @@ function main() {
   const data1Chunks = splitData1(data1);
 
   const chunks = [
-    ["01-core.js", parts[0]],
+    ["01-core.js", patched["core"]],
     ...data1Chunks,
     ["12-data2.js", parts[2]],
     ["13-data3.js", parts[3]],
@@ -183,8 +202,12 @@ function main() {
     ["19-data9.js", patched["data9"]],
     ["20-views1.js", patched["views1"]],
     ["21-views2.js", parts[11]],
-    ["22-views3.js", parts[12]],
+    ["22-views3.js", patched["views3"]],
     ["23-bridge.js", bridge],
+    /* The Schools section (December 2026 restructure): the 18 master-curriculum
+       schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
+    ["24-data-schools.js", schoolsData()],
+    ["25-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
   ];
 
   const names = chunks.map(c => c[0]);
