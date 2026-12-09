@@ -1,16 +1,33 @@
---- legacy/views1.js	2026-12-09 09:30:33.333052125 +0000
-+++ new/views1.js	2026-12-09 09:30:33.333052125 +0000
-@@ -58,8 +58,8 @@
+--- legacy/views1.js
++++ new/views1.js
+@@ -48,7 +48,7 @@
+       <div class="wrap">
+         <span class="chip">For absolute beginners — no computer science background needed</span>
+         <h1 style="margin:14px 0 10px">FDE Academy</h1>
+-        <p>From Zero Knowledge to Real-World Engineering. A seven-school, 18-stage guided path — organised as Schools, Courses, Modules, Chapters and Lessons — from first arithmetic and computer confidence to deployed, customer-facing engineering projects.</p>
++        <p>From Zero Knowledge to Real-World Engineering. A guided path organised as Courses, Modules, Chapters and Lessons — from first arithmetic and computer confidence to deployed, customer-facing engineering projects — mapped onto the 18-school master curriculum of the 2026 FDE programme.</p>
+         <div class="row" style="margin-top:22px;flex-wrap:wrap">
+           <button class="btn primary" data-nav="${s.profile.name ? "dashboard" : "signin"}">${s.profile.name ? "Continue learning — dashboard" : "Start learning free"} ${I("right", 16)}</button>
+           <button class="btn" style="background:transparent;color:#E9EDF2;border-color:#8B95A1" data-nav="roadmap">Explore the 18-stage roadmap</button>
+@@ -58,15 +58,15 @@
      </section>
      <div class="wrap">
        <section class="section">
 -        <div class="row spread"><div class="h2">Seven schools, one journey</div><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div>
 -        <p class="sub">The curriculum is organised into seven schools that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself.</p>
-+        <div class="row spread"><div class="h2">Eight schools, two tracks</div><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div>
-+        <p class="sub">The curriculum is organised into schools that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself. The 2026 FDE programme track adds the new master curriculum's entry school: orientation, industry context and professional working practices from week one.</p>
++        <div class="row spread"><div class="h2">Seven courses, two tracks</div><div class="row" style="gap:8px"><button class="btn small" data-nav="schools">The 18 programme schools</button><button class="btn small" data-nav="courses">Browse all ${COURSES.length} courses</button></div></div>
++        <p class="sub">The foundation track runs through seven courses that build on each other: digital foundations and mathematics first, programming early, then software, production, data, AI — and finally the customer-facing craft of forward deployed engineering itself. The 2026 FDE programme track adds the master curriculum's entry school: orientation, industry context and professional working practices from week one. The official programme structure — all 18 master-curriculum schools — lives in the Schools section.</p>
          <div class="grid g3">
            ${SCHOOLS.map(sk => {
              const cs = COURSES.filter(c => c.school === sk.key);
+             const pub = cs.filter(c => c.status === "published").length;
+             const prog = cs.filter(c => c.status === "in_progress").length;
+             return `<div class="card click" data-nav="courses" role="link" tabindex="0">
+-            <h4>${I("grad")} School ${sk.key} — ${esc(sk.name)}</h4><p>${esc(sk.purpose)}</p>
++            <h4>${I("grad")} ${esc(groupLabel(sk))} — ${esc(sk.name)}</h4><p>${esc(sk.purpose)}</p>
+             <div class="meta"><span class="chip">${esc(sk.range)}</span><span class="chip">${cs.length} courses</span>${pub ? `<span class="chip teal">${pub} published</span>` : ""}${prog ? `<span class="chip amber">${prog} in progress</span>` : ""}</div>
+           </div>`; }).join("")}
+         </div>
 @@ -81,11 +81,11 @@
          </div>
        </section>
@@ -18,7 +35,7 @@
 -        <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 18 stages</button></div>
 -        <p class="sub">Eighteen stages across seven schools, each with prerequisites, lessons, books, projects and checkpoints. Mathematics and computer confidence come first — everything after builds on them. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
 +        <div class="row spread"><div class="h2">Your beginner roadmap</div><button class="btn small" data-nav="roadmap">All 19 stages</button></div>
-+        <p class="sub">Nineteen stages across eight schools on two tracks — the 2025-26 foundation journey (18 stages, mathematics and computer confidence first) and the 2026 FDE programme (Stage S1 now open: orientation and professional working practices). Each stage carries prerequisites, lessons, books, projects and checkpoints. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
++        <p class="sub">Nineteen stages across two tracks — the 2025-26 foundation journey (18 stages, mathematics and computer confidence first) and the 2026 FDE programme (Stage S1 now open: orientation and professional working practices). Each stage carries prerequisites, lessons, books, projects and checkpoints. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p>
          <div class="row" style="flex-wrap:wrap">
            ${STAGES.slice(0, 9).map(st => `<button class="chip${st.n <= stageN ? " on" : ""}" data-nav="stage/${st.id}">Stage ${st.n} · ${st.title.split(":")[0].split("—")[0]}</button>`).join("")}
 -          <button class="chip" data-nav="roadmap">+ 9 more</button>
@@ -31,16 +48,64 @@
      return `<div class="wrap">
      <div class="page-head"><h1>Your learning roadmap</h1>
 -    <p class="lede">Seven schools, taken in order — each one prepares the next. Mathematics and computer confidence come first; programming starts early; then software, production, data and AI — and finally the customer-facing craft of forward deployed engineering itself. Under the schools sit the 18 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
-+    <p class="lede">Two tracks, one academy. The 2025-26 foundation track runs in order through seven schools — mathematics and computer confidence first, then programming, software, production, data, AI and finally the customer-facing craft itself. The 2026 FDE programme track carries the new master curriculum: its Stage S1 (orientation and professional working practices) is open now. Under the schools sit the 19 stages, and under them the courses, modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
++    <p class="lede">Two tracks, one academy. The 2025-26 foundation track runs in order through seven courses — mathematics and computer confidence first, then programming, software, production, data, AI and finally the customer-facing craft itself. The 2026 FDE programme track carries the new master curriculum: its Stage S1 (orientation and professional working practices) is open now. The 19 stages sit under the courses, and under them the modules, chapters and lessons. ${STATUS_SUMMARY()} — nothing is shown as finished before it is.</p></div>
      <div class="split-r" style="margin:16px 0 40px">
        <div class="card" style="padding:6px 20px">
          ${SCHOOLS.map((sk, si) => {
+@@ -147,9 +147,9 @@
+           const courses = COURSES.filter(c => c.school === sk.key);
+           const pub = courses.filter(c => c.status === "published").length;
+           const prog = courses.filter(c => c.status === "in_progress").length;
+-          return `<div style="margin:20px 0 6px"><div style="font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">${si + 1}. SCHOOL ${sk.key} — ${esc(sk.name.toUpperCase())} · ${esc(sk.range.toUpperCase())}</div>
++          return `<div style="margin:20px 0 6px"><div style="font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--slate-500)">${si + 1}. ${groupLabel(sk).toUpperCase()} — ${esc(sk.name.toUpperCase())} · ${esc(sk.range.toUpperCase())}</div>
+           <p class="sub" style="margin:4px 0 2px">${esc(sk.purpose)}</p>
+-          <p style="font-size:12px;color:var(--slate-500);margin:0 0 8px">${si < SCHOOLS.length - 1 ? "Prepares you for School " + SCHOOLS[si + 1].key + ": " + esc(sk.prepares) : "The finish: " + esc(sk.prepares)} <span style="white-space:nowrap">· ${courses.length} courses${pub ? ` · <span style="color:var(--teal-700);font-weight:700">${pub} published</span>` : ""}${prog ? ` · <span style="color:var(--amber-800);font-weight:700">${prog} in progress</span>` : ""}</span></p></div>
++          <p style="font-size:12px;color:var(--slate-500);margin:0 0 8px">${si < SCHOOLS.length - 1 ? "Prepares you for " + groupLabel(SCHOOLS[si + 1]) + ": " + esc(sk.prepares) : "The finish: " + esc(sk.prepares)} <span style="white-space:nowrap">· ${courses.length} courses${pub ? ` · <span style="color:var(--teal-700);font-weight:700">${pub} published</span>` : ""}${prog ? ` · <span style="color:var(--amber-800);font-weight:700">${prog} in progress</span>` : ""}</span></p></div>
+           ${stages.map(st => {
+             const state = store.stageState(st.id), prog2 = store.stageProgress(st.id);
+             const cls = state === "done" ? "done" : st.id === cur ? "current" : "locked";
+@@ -200,7 +200,7 @@
+     const availableCourses = stageCourses.filter(c => c.status === "published" || c.status === "in_progress");
+     const school = schoolOfStage(st);
+     return `<div class="wrap"><div class="breadcrumb"><button data-nav="roadmap">Roadmap</button> › Stage ${st.n}</div>
+-    <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. ${esc(school.name)} (School ${st.phase}).</p></div>
++    <div class="page-head"><h1>Stage ${st.n} — ${esc(st.title)}</h1><p class="lede">${esc(st.meta)}. ${esc(school.name)} (${esc(groupLabel(school))}).</p></div>
+     <div class="split-r" style="margin-bottom:40px"><div>
+       ${ls.length ? ls.map(l => { const L = store.lesson(l.id);
+         return `<div class="qrow"><span class="tick ${L.done ? "done" : ""}"></span><div><b>${esc(l.title)}</b><br><span style="font-size:12px;color:var(--slate-500)">${esc(l.module)} · ${l.minutes} min · knowledge check ${plural(l.quiz.length, "question")}</span></div>
 @@ -241,7 +241,7 @@
      const opt = COURSES.filter(c => c.optional).length;
      return `<div class="wrap">
      <div class="page-head"><h1>Course library</h1>
 -    <p class="lede">The complete catalogue: seven schools, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
-+    <p class="lede">The complete catalogue: eight schools on two tracks, ${COURSES.length} courses (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
++    <p class="lede">The complete catalogue: seven foundation courses (A–G) plus the 2026 programme's School A — ${COURSES.length} courses in total (${pub} published, ${prog} in progress, ${COURSES.length - pub - prog} planned). The official programme structure — the 18 master-curriculum schools — lives in the <button class="btn small" style="margin-left:4px" data-nav="schools">Schools</button> section. Published courses have complete, verified lessons; in-progress courses have real lessons with more on the way; planned courses are in the approved curriculum awaiting their authoring round. Nothing is shown as finished before it is.</p></div>
      <div class="split" style="margin-bottom:40px">
        <div class="card">
          <h4>${I("settings")} Filters</h4>
+@@ -255,7 +255,7 @@
+         ${SCHOOLS.filter(sk => list.some(c => c.school === sk.key)).map(sk => {
+           const cs = list.filter(c => c.school === sk.key);
+           return `<div style="margin-bottom:28px">
+-          <div class="row spread" style="margin-bottom:10px"><h4 style="margin:0">School ${sk.key} — ${esc(sk.name)}</h4><span class="meta">${esc(sk.range)} · ${cs.length} ${cs.length === 1 ? "course" : "courses"}</span></div>
++          <div class="row spread" style="margin-bottom:10px"><h4 style="margin:0">${esc(groupLabel(sk))} — ${esc(sk.name)}</h4><span class="meta">${esc(sk.range)} · ${cs.length} ${cs.length === 1 ? "course" : "courses"}</span></div>
+           <p class="sub" style="margin:0 0 10px">${esc(sk.purpose)}</p>
+           ${cs.map(c => {
+             const ls = DATA.lessonsOf(c.id); const done = ls.filter(l => store.lesson(l.id).done).length;
+@@ -267,7 +267,7 @@
+             <div class="meta"><span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span>${ls.length ? `<span class="chip teal">${plural(ls.length, "lesson")} live</span>` : `<span class="chip">${plural(DATA.syllabusOf(c.id).hours, "hour")} planned</span>`}</div>
+             ${ls.length ? `<div class="meta">Completed ${pct}% <span class="bar" style="width:140px;display:inline-block;vertical-align:middle;margin-left:8px"><i style="width:${pct}%"></i></span></div>` : ""}
+           </div>`; }).join("")}
+-          ${sk.key === "A" ? `<div class="card tint" style="padding:14px 18px"><h4>${I("book")} Companion resource — FDE Project Handbook</h4><p style="margin:0">Not a course: the academy's project handbook supports every school. It lives in the <button class="btn small" style="margin-left:6px" data-nav="books">book library</button>.</p></div>` : ""}
++          ${sk.key === "A" ? `<div class="card tint" style="padding:14px 18px"><h4>${I("book")} Companion resource — FDE Project Handbook</h4><p style="margin:0">Not a course: the academy's project handbook supports every course. It lives in the <button class="btn small" style="margin-left:6px" data-nav="books">book library</button>.</p></div>` : ""}
+         </div>`; }).join("")
+         || `<div class="empty"><b>No courses match those filters.</b><br>Try a different subject, difficulty or status combination.</div>`}
+       </div>
+@@ -315,7 +315,7 @@
+     return `<div class="wrap">
+     <div class="breadcrumb"><button data-nav="courses">Courses</button> › ${esc(c.title)}</div>
+     <div class="page-head"><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p>
+-      <div style="margin-top:10px">${c.code ? `<span class="chip">${esc(c.code)}</span>` : ""}${statusChips(c)}<span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">School ${c.school} — ${esc(school.name)}</span></div></div>
++      <div style="margin-top:10px">${c.code ? `<span class="chip">${esc(c.code)}</span>` : ""}${statusChips(c)}<span class="chip ${c.difficulty === "Beginner" ? "" : c.difficulty === "Advanced" ? "red" : "amber"}">${esc(c.difficulty)}</span><span class="chip">${esc(c.subject)}</span><span class="chip">Stage ${stageById(c.stage).n}</span><span class="chip">${esc(groupLabel(school))} — ${esc(school.name)}</span></div></div>
+     ${statusBox}
+     <div class="split-r" style="margin-bottom:40px">
+       <div>
