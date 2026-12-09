@@ -2,8 +2,8 @@
 +++ new/data6.js	2026-12-09 09:30:33.333052125 +0000
 @@ -204,6 +204,60 @@
    modules: [],
-});
-
+ });
+ 
 +
 +/* ================= 2026 FDE PROGRAMME — School S (new curriculum, master curriculum v1.0) =================
 +   Syllabi are the master curriculum's own structure, verbatim: titles, hours and ordering
