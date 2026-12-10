@@ -3199,7 +3199,11 @@
           {
             "position": 2,
             "title": "Building a Personal Study System That Survives 48 Weeks",
-            "lessonCodes": []
+            "lessonCodes": [
+              "fda-23",
+              "fda-24",
+              "fda-25"
+            ]
           }
         ]
       }
@@ -10887,6 +10891,474 @@
         }
       ],
       "position": 4
+    },
+    {
+      "code": "fda-23",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "Building a Personal Study System That Survives 48 Weeks",
+      "title": "The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish",
+      "minutes": 60,
+      "objectives": [
+        "Design the five-step weekly study loop — plan, learn, build, reflect, publish — and explain why a loop, not a list of intentions, carries a 48-week programme",
+        "Block the programme's roughly 24 weekly guided hours around real constraints such as a full-time job or caregiving duties",
+        "Keep a reflection log and run a weekly review that diagnoses and repairs failed study weeks instead of abandoning them",
+        "Publish learning evidence to the portfolio every week, installing the publishing habit the portfolio-first method requires"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The previous chapter ended with an orientation pack: the annotated programme map, the graduation letter, the assessment map and the portfolio teardown notes. This final chapter of Course A1 turns that map into motion — a personal operating system for 48 weeks. Its first lesson builds the study workflow, the weekly engine everything else runs on. Four terms run the lesson. A study loop is the five-step cycle that structures every study week: plan the week, learn the material, build the artefact, reflect in a log, publish the evidence. A time block is a named, reserved slot on the calendar with exactly one purpose — 'Learn: lesson A2-C01-L01', never just 'study'. A reflection log is the dated written record of each study week: what was planned, what actually happened, what broke, why, and what changes. And the weekly review is the fixed appointment that closes the loop and produces next week's plan. The through-line artefact is the lesson's submitted outcome: a personal weekly template with named time blocks for each loop step, ready to apply from week one. The objective, as the syllabus states it: learners will be able to design and run a five-step weekly study workflow."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: a 48-week programme is carried not by bursts of motivation but by a weekly loop — plan, learn, build, reflect, publish — given real, named hours on a real calendar, and repaired by a weekly review whenever life breaks it."
+        },
+        {
+          "t": "p",
+          "x": "First topic: the five-step weekly loop. The loop begins with Plan — a short session at the start of the week (Sunday evening or Monday morning) that chooses the week's lessons from the programme map and names the artefact the week will produce. Then Learn — the lesson work itself: reading, watching, working the examples, taking the knowledge checks. Third, Build — making the artefact while the learning is fresh: the hands-on activity, the chapter exercise, the next piece of an assignment. Fourth, Reflect — writing the reflection log: three or four honest sentences about what worked, what broke and what changes. Fifth, Publish — pushing the week's evidence somewhere public: a commit, a study-journal entry, a write-up, a demo. Why a loop and not a checklist? Because the loop feeds itself: Friday's reflection log is the input to Monday's plan, so every week improves the system that produces the next week. And why weekly? Because the week is the programme's unit of delivery — the stages are counted in weeks (12, 9, 17 and 10), the design pace is roughly 24 guided hours a week across 1,130 hours, and the working day you studied in lesson A1-C02-L02 scales up to exactly this rhythm. A study system that produces one honest loop per week is a study system that survives contact with real life."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: blocking 24 weekly hours around life constraints. Time blocking is the practice that converts the loop into calendar reality: every study hour gets a name and a place before the week starts, the same way an FDE's customer meetings get a place. The arithmetic first: 1,130 guided hours across 48 weeks is about 23.5 hours — call it 24. Now the honest part, because the syllabus topic says around life constraints, not instead of them: a full-time job takes 40 hours or more, caregiving duties keep their own schedule, commutes eat margins, and sleep is not a budget line. The template must fit the real calendar, not the ideal one — planning study around a full-time job or caregiving duties means counting the hours that genuinely exist: four weekday evenings of 2.5 hours (10), Friday evening 1.5, Saturday morning 5, Sunday morning 3, plus the Sunday review-and-plan hour — 21 honest hours — or early-morning blocks before the house wakes, if evenings are not yours to promise. Two rules protect the blocks once placed. First, a study block is an appointment with a customer — the customer being your own graduation letter — so it moves only for genuine emergencies, exactly as a customer meeting would. Second, blocks move, they are never silently deleted: when a block dies to a work dinner, it is rescheduled inside the same week or consciously dropped in the weekly review with a note — a deleted block is a broken promise the plan never learns from. And when the honest arithmetic cannot reach 24, the answer is a longer timeline, not a fictional schedule — the learning plan you will draft in this chapter's third lesson exists precisely to make that decision visible and deliberate."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: building artefacts while learning. Portfolio-first learning, from lesson A1-C07-L04, becomes concrete here as build discipline inside the loop. Every lesson in this programme ships with a hands-on activity; every chapter ships with exercises; every module closes with a laboratory and competencies; every course adds assignments — that ladder of artefacts is the syllabus itself, so the Build step is never a search for something to make. The rule is build during, not after: the artefact is made while the lesson is fresh, because the trade-offs you can defend today are half-forgotten in a month, and because a build that waits for 'after the course' is a build that never happens — the failure mode the teardown lesson called the portfolio assembled in week 44. Building while learning also enforces honesty: you cannot publish — the loop's fifth step — what does not run, so the artefact is a weekly test that the learning was real. Practically, Build gets the largest share of the week's hours and the most protected slots: Saturday mornings in the demonstration's template, because artefacts need runs of unbroken attention that weekday evenings rarely supply. Each week's build is one rung's raw material for the seventeen-project ladder; eighteen weeks of nothing-but-reading produces exactly nothing to show for it."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: reflection logs and weekly review. The reflection log is the loop's memory. Its format is deliberately small — a dated entry with four fields: planned (what the week promised), actual (what really happened), blocked (what broke and the root cause — over-scheduling, a life event, the wrong material at the wrong hour), and change (exactly one concrete adjustment for next week). Written in ten minutes at week's end, it is read at scale later: reread monthly, the entries become the evidence base for the checkpoint reviews this chapter's third lesson installs. The weekly review is the fixed 20-to-30-minute appointment — Sunday evening in the demonstration's template — that closes the loop: it answers three questions (kept, dropped, blocked), processes the study board's columns, fixes next week's blocks, and produces Monday's plan. Now the chapter's most practical scenario, the one the syllabus gives as its third example — a failed study week diagnosed and repaired in a reflection log. A week collapses: two evening blocks die, the artefact is not built. Treat the failed week exactly as an engineer treats an incident — diagnose before repairing. The log entry names what broke (the Tuesday and Thursday Learn blocks), the root cause (a work deadline imported an extra evening of customer fire-fighting — not 'I was lazy', which is a symptom, not a cause), and the change (one of the dead Learn blocks moves to a lunch slot, and the build gets a smaller Thursday slice so the artefact still lands by Sunday). Then the recovery rule: cut scope, not the week — recover the missed week without abandoning the programme by finishing the artefact at reduced scope and rolling the remainder into next week's plan, rather than declaring the week a write-off and letting one failed loop become two. The log only works when it is honest; a reflection log that says 'fine' every week is a diary, not an instrument."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: publishing evidence to the portfolio. The loop's last step is what turns study weeks into a career artefact. The publishing habit is simple and non-negotiable: every week closes with something public — the artefact committed to its repository with a readme line, the study-journal entry posted, the write-up drafted while the trade-offs are fresh, the two-minute demo recording when a project closes. The platform is the one the previous chapter named: GitHub Pages for the portfolio site, the same account hosting the code, so site, repositories and commit history present one continuous body of evidence — and steady weekly commits are themselves the proof of pace the portfolio teardown admired. Publish weekly beats publish perfectly: a small, honest artefact on the public internet this Sunday is worth more than a polished one that is always two weeks away. And the habit has a compounding effect the graduation letter made explicit: capability sentences collect evidence week by week, so by the time a stage-gate portfolio review inspects your work, the evidence is already standing there — inspected weekly, not assembled overnight. The loop is now complete, so watch it run once, end to end, on real programme work."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: run the full loop on one real School A assignment and publish the result to the portfolio. The assignment is Course A1's second: the Industry Map Poster — a one-page map of the AI solutions industry with named companies in at least five segments — chosen because it is real School A work, it is fed by chapters you have already studied, and it fits one week at reduced scope. Plan — Monday 20:00, 45 minutes: reread the assignment brief, choose the five segments (model providers, platforms and SaaS, consultancies and integrators, plus hardware infrastructure and open-source ecosystems), and write the artefact's definition of done: 'one-page poster, five segments, at least one named company per segment with a source, committed to the portfolio repository with a readme line'. Learn — Tuesday and Wednesday 19:00–21:00: the A1-C04 lesson notes supply the three-layer industry map and the segment definitions; the knowledge-check attempts flag the two segments needing more research; sources are captured as they are read, not from browser history later. Build — Thursday 19:00–21:00 plus Saturday 09:00–13:00: Thursday drafts the poster's structure (five boxes, one line of value per box); Saturday fills the named companies from the captured sources and produces the clean export. Reflect — Sunday 09:00–09:25: the log entry — planned 24 hours, actual 21; two evening Learn blocks died to a customer fire-drill at work; root cause: the week imported deadline stress that the template's contingency block should have absorbed; change: from next week the Friday-evening block is reserved as contingency, not counted as study. Publish — Sunday 09:30–10:00: the poster file committed to the portfolio repository with its readme line, the study-journal entry posted ('week of the industry map: five segments, five sources, one fire-drill'), the write-up stub created with the trade-off question the poster forced (why the open-source segment won the fifth slot over hardware). Loop closed: five steps, five named outputs, one published artefact, one honest log entry, one fix already feeding next Monday's plan."
+        },
+        {
+          "t": "table",
+          "caption": "The loop run on real work: one week, one School A assignment, five named blocks (the chapter's first example — a working weekly template: plan, learn, build, reflect, publish)",
+          "headers": [
+            "Loop step",
+            "Named time block",
+            "Calendar slot",
+            "Output that proves it ran"
+          ],
+          "rows": [
+            [
+              "Plan",
+              "Plan the week",
+              "Monday 20:00–20:45",
+              "The week's lesson list and the artefact's definition of done"
+            ],
+            [
+              "Learn",
+              "Learn the material",
+              "Tue–Wed 19:00–21:00",
+              "Lesson notes captured, knowledge checks attempted, sources bookmarked at read time"
+            ],
+            [
+              "Build",
+              "Build the artefact",
+              "Thu 19:00–21:00 + Sat 09:00–13:00",
+              "The Industry Map Poster drafted, then finished and exported"
+            ],
+            [
+              "Reflect",
+              "Reflect and review",
+              "Sun 09:00–09:25",
+              "The reflection-log entry: planned, actual, blocked, one change"
+            ],
+            [
+              "Publish",
+              "Publish the evidence",
+              "Sun 09:30–10:00",
+              "Poster committed with a readme line, journal entry posted, write-up stub created"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common study-system mistakes. (1) Motivation-first planning: scheduling around the week you wish you had — the loop goes on the real calendar or it does not go on at all. (2) The unnamed block: 'study' is not a step; a block without a loop-step name and a target lesson is a nap with a screen open. (3) Build-last: 'I will make the projects after I finish the courses' — the artefact ladder is weekly, and eighteen weeks of pure consumption produces nothing to inspect. (4) Skipping reflection on bad weeks: the log is most valuable exactly when the week failed — the failed week is data, and the week you skip the log is the week you most need it. (5) Publishing at the end: the portfolio assembled in week 44 has three projects and visible panic; the whole method is publish from week one. (6) Silently deleting missed blocks: a block that vanishes without a log entry teaches the plan nothing — move it, reschedule it, or consciously drop it in the weekly review, in writing."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: design a personal weekly template with named time blocks for each loop step. Take your real calendar — the one with the job, the caregiving duties, the commute and the sleep, not the ideal one — and place five block families on it. The template has six hard requirements. First, every one of the five loop steps has at least one named block (Plan, Learn, Build, Reflect, Publish — the names are the loop steps, the targets are next week's actual lesson codes). Second, the arithmetic is written down and reaches your honest weekly total, judged against the programme's design pace of roughly 24 guided hours — and if your real calendar cannot reach 24, the template says so openly and the learning plan (this chapter's third lesson) extends the timeline instead. Third, Build holds the largest share of hours and the most protected slots. Fourth, one contingency block exists that is not counted as study — it absorbs fire-drills so the loop does not. Fifth, the weekly review has a fixed recurring slot with its own name. Sixth, the template is ready to apply from week one — filled in for next week, not blank. The completed personal weekly template is this lesson's submitted outcome — a personal weekly template ready to apply from week one — and the first input the learning plan will embed in this chapter's third lesson."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Build your real weekly template: audit your actual calendar, name one time block for each of the five loop steps, and make the arithmetic reach your honest weekly study total.",
+          "hint": "Start from the real calendar: write down work hours, caregiving windows, commute and sleep first, and count what remains — a template for hours you do not have is calendar fiction. Name every block after its loop step and target ('Learn: next chapter's three lessons', not 'study'). Prefer several honest short blocks to two heroic long ones. If you cannot reach 24 hours, do not pad — write the real number and note what would have to change to reach 24; the learning plan will handle that decision honestly.",
+          "solution": "A model completion, taken against the demonstration's constraints — a full-time employee with evening caregiving duties. Monday 20:00–21:00 'Plan the week' (1 h): list the week's three lessons, write the artefact's definition of done. Tuesday–Thursday 20:30–23:00 'Learn the material' (3 × 2.5 = 7.5 h) + Friday 20:00–21:30 'Learn (spillover)' (1.5 h): the week's lessons, notes captured as they are read. Saturday 09:00–14:00 'Build the artefact' (5 h) and Sunday 09:00–12:00 'Build (finish)' (3 h): the artefact lands by Sunday noon, definition of done checked. Sunday 16:30–17:00 'Reflect and review' (0.5 h): the log entry — planned, actual, blocked, one change. Sunday 17:00–18:00 'Publish the evidence' (1 h): commit, journal entry, write-up stub. Sunday 18:00–19:00 'Review and plan' folds into the same sitting as Reflect in a light week. Arithmetic: 1 + 9 + 8 + 0.5 + 1 = 19.5 study hours, honestly short of the 24 design pace — so the template notes the decision openly: one hour of lunch-block study on Tuesday and Thursday (2) brings it to 21.5, and the remaining gap is absorbed by extending the stage timeline roughly one week in three, a decision the learning plan will state in writing rather than hide. Note the three tests the template passes: every block is named after a loop step; Build holds the largest protected share; and the contingency is visible (the Friday 'spillover' block absorbs fire-drills so the Saturday build survives)."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: the study loop is the weekly engine — plan the week, learn the material, build the artefact, reflect in the log, publish the evidence — and it is a loop because the reflection log feeds the next plan, so the system improves itself every week. Second: time blocking converts the loop into calendar reality — every hour named, placed and protected, on the real calendar, with the honest arithmetic judged against the design pace of roughly 24 guided hours a week. Third: blocks move, they are never silently deleted; when the honest calendar cannot reach 24, the answer is a longer timeline, not a fictional schedule. Fourth: build during, not after — every lesson's hands-on is a rung's raw material for the seventeen-project ladder, and the publish step makes the build honest because you cannot publish what does not run. Fifth: the reflection log plus the weekly review is the repair machinery — planned, actual, blocked, one change — and the failed week is diagnosed like an incident: root cause, one fix, cut scope not the week, recover without abandoning. Sixth: the publishing habit closes the loop — something public every week, from week one, because steady evidence beats late polish. The template you designed is the first half of the study system; the next lesson builds the place it lives."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: run the loop every week for the rest of the programme, starting with this school's own remaining work — Course A1's final assessment and Course A2's twenty lessons when they arrive — and run this week's loop on the template itself, so the first artefact your system produces is the system. Advanced applications, for the programme and the job: the loop is the FDE delivery cadence in miniature — the Monday plan is the stand-up and customer check-in of lesson A1-C02-L01, the midweek build is the integration and investigation work of A1-C02-L02, and the Friday status report of A1-C02-L03 is the reflect-and-publish step aimed at a customer — so the study loop is not preparation for the job's rhythm, it is the job's rhythm at learning pace; and the reflection log becomes the field engineer's site notes, the raw material for the status reports and decision records the role trades in. The next lesson equips the loop: the learning environment — a knowledge base for notes, a task board for work in flight, and reference tracking for sources — that carries all five steps without losing anything."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What are the five steps of the weekly study loop, and why is it designed as a loop rather than a checklist?",
+          "options": [
+            "Read, highlight, reread, memorise, cram — arranged as a loop because each exam cycle returns to the same chapters",
+            "Plan, learn, build, reflect, publish — arranged as a loop because the reflection log and weekly review feed the next week's plan, so every week improves the system that produces the next one",
+            "Plan, study, rest, repeat — arranged as a loop to avoid burnout over 48 weeks",
+            "Learn, build, publish — arranged as a loop because the artefacts repeat across the stages"
+          ],
+          "answerIdx": 1,
+          "explanation": "The five steps are plan the week, learn the material, build the artefact, reflect in a log, publish the evidence. The loop shape is the point: Friday's reflection entry (planned, actual, blocked, one change) is Monday's planning input, so the workflow self-corrects weekly — which is why the programme's own weeks, and the FDE's delivery cadence, run on exactly this rhythm.",
+          "simplerExample": "Reread the loop in one breath: plan the week on Monday, learn the lessons, build the artefact while the learning is fresh, reflect in the log (planned, actual, blocked, one change), publish something public — and notice the reflection entry is Monday's planning input, which is what makes it a loop.",
+          "nextChallenge": "Next challenge: map the FDE's delivery week from lessons A1-C02-L01 to A1-C02-L03 onto the loop — the Monday stand-up and check-ins are the Plan step, the midweek integration and investigation work is Learn-and-Build, and the Friday status report is Reflect-and-Publish aimed at a customer — then say in one sentence what that mapping proves about the study system."
+        },
+        {
+          "position": 2,
+          "prompt": "The programme's design pace is roughly 24 guided hours per week. Your real calendar — full-time job, caregiving duties, commute — cannot fit 24. What does time blocking require here?",
+          "options": [
+            "Schedule 24 hours anyway — motivation expands to fill the calendar",
+            "Cut sleep and caregiving first, because the programme's pace is a requirement",
+            "Drop the Build step to make room, since artefacts can be made after the courses end",
+            "Count the hours that genuinely exist, schedule those honestly, and let the learning plan extend the timeline deliberately rather than pretending the hours are there"
+          ],
+          "answerIdx": 3,
+          "explanation": "The template must fit the real calendar, not the ideal one. Planning around a full-time job or caregiving duties means honest arithmetic first — named blocks on hours that truly exist — and when the total falls short of 24, the answer is a longer timeline decided in writing by the learning plan, never a fictional schedule. Blocks move, they are never silently deleted; and scope is cut, not the week.",
+          "simplerExample": "Reread the arithmetic: 1,130 guided hours across 48 weeks is about 23.5 — call it 24 — and the honest template counts only hours that genuinely exist, with blocks that move but are never silently deleted.",
+          "nextChallenge": "Next challenge: a learner reaches 21.5 honest hours against the 24 design pace — compute what that does to stage one (270 hours ÷ 21.5 ≈ 12.6 weeks, so about 13), then say which document states that conclusion in week one so the plan never discovers it in week nine."
+        },
+        {
+          "position": 3,
+          "prompt": "A study week collapses: two evening Learn blocks die and the artefact is not built. According to the reflection-log protocol, what happens first?",
+          "options": [
+            "Diagnosis before repair — the log entry names what broke, the root cause (e.g. imported work stress, not 'laziness'), and exactly one concrete change, then the week is recovered by cutting scope, not abandoning it",
+            "The learner restarts the week from the beginning to rebuild momentum",
+            "Nothing — the week is declared a write-off and next week is planned as if nothing happened",
+            "The learner doubles the following week's hours to catch up, keeping the original deadline"
+          ],
+          "answerIdx": 0,
+          "explanation": "A failed study week is treated like an incident: diagnose (what broke, why, one fix — such as moving a dead Learn block to a lunch slot), then recover by finishing the artefact at reduced scope and rolling the remainder into next week's plan. One failed loop must not become two — recovering a missed week without abandoning the programme is the whole point of the log.",
+          "simplerExample": "Reread the failed-week protocol: diagnose before repairing — name what broke, find the root cause (imported work stress, not 'laziness'), make exactly one change, then cut scope, not the week.",
+          "nextChallenge": "Next challenge: write the actual log entry for a week whose Saturday build died to a family emergency — planned, actual, blocked, one change — and check your entry names a root cause rather than a symptom and ends with the artefact landing at reduced scope by Sunday."
+        }
+      ],
+      "position": 1
+    },
+    {
+      "code": "fda-24",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "Building a Personal Study System That Survives 48 Weeks",
+      "title": "Your Learning Environment: Notes, Tasks and Reference Tracking",
+      "minutes": 60,
+      "objectives": [
+        "Choose and configure a notes tool as a personal knowledge base that stays searchable across all 48 weeks",
+        "Run a kanban task board for study work in flight, with work-in-progress limits and honest definitions of done",
+        "Track sources and citations so every claim in a write-up stays verifiable by a stranger",
+        "Maintain the environment weekly — processing captures, archiving, backing up and versioning — so it compounds instead of rotting"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The previous lesson built the weekly loop — plan, learn, build, reflect, publish — but a loop needs a place to live: somewhere the Plan step's lists are kept, the Learn step's notes are captured, the Build step's tasks are tracked, and the Publish step's sources survive longer than a browser history. This lesson builds that place: the learning environment. Four terms run it. A knowledge base is one searchable place where notes accumulate and compound — the difference between 48 weeks of building understanding and 48 weeks of writing things down and losing them. A kanban board is a task board of columns — To do, Doing, Done — that makes work in flight visible and honest. A reference manager is the system that tracks sources and citations: every URL, its access date and what claim it supports. And versioning is the habit of keeping history — of notes, files and artefacts — so that nothing is ever lost to a mistake and every change is traceable. The chapter's own fifth term, spaced repetition, joins in the maintenance topic: rereading earlier notes on a schedule, because a knowledge base compounds only if it is revisited. The through-line artefact is a three-board study setup — notes, tasks, references — seeded with this week's real work. The objective, as the syllabus states it: learners will be able to configure a personal learning environment for notes, tasks and references."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: the study loop runs on three boards — a knowledge base that compounds through rereading, a task board that shows work in flight honestly, and a reference manager that keeps every claim traceable — and all three are kept alive by one weekly maintenance habit."
+        },
+        {
+          "t": "p",
+          "x": "First topic: choosing and configuring a notes tool. The programme names its own shortlist in Course A1's technology list — Notion or Obsidian — and the choice between them (or any similar tool) matters far less than what you demand of it. Three demands are non-negotiable. Search first: a note you cannot find does not exist, so the tool must find any note by any word in it, instantly. Plain text: notes live in Markdown — the basic writing syntax the course list includes — because plain text outlives every tool, exports cleanly, and renders on GitHub where your portfolio lives. Ownership: your notes must export — a knowledge base you cannot leave is a hostage, not a base. On configuration, the structure that survives 48 weeks mirrors the programme's own codes, because a code like A1-C08-L02 is an address, not a label: one top-level page per school (A, B, C…), one course page beneath it, and one entry per chapter with its lessons — written the first time as a heading plus the two or three sentences that mattered, not a transcript. Then the capture rule: during the Learn step, capture terms, examples and questions — selection beats completeness, because a knowledge base that contains everything answers nothing, and the three-sentence note you will actually reread is worth more than the page you never open. The programme's own structure gives you the discipline for free: every lesson already names its terms, its example and its hands-on; those are your capture targets."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: kanban boards for study tasks. A kanban board is the simplest honest picture of work in flight: cards (the tasks) flow left to right through To do, Doing and Done. The programme's tool list names Trello or GitHub Projects, and GitHub Projects has a quiet advantage — the board and the repositories live in the same account your portfolio will. The board serves the loop directly: the Plan step writes the week's cards (one per loop step's target: 'Learn: A1-C08-L02 and L03', 'Build: weekly template finalised'), the week's work moves them across, and the weekly review archives the Done column so every week starts clean. Two disciplines make the board tell the truth. The first is the definition of done on every card — a card names its finished state ('template saved, filled in for next week, committed'), because a card that reads 'work on template' can linger for weeks while feeling productive. The second is the work-in-progress limit: at most two cards in Doing at once — a board with eight cards in Doing is a queue lying about itself, and the backlog behind it is invisible until it collapses. The kanban discipline is the FDE discipline in miniature, as the role's own working week showed: tasks, in flight, done, visible to everyone — the same shape you will run on customer site work from stage four onward."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: tracking sources and citations. Every named company in your industry map, every statistic in your write-ups, every claim in your portfolio needs a source a stranger can open — the buyer personas of lesson A1-C06-L01 demanded audit-ready documentation, and portfolio readers run the same test on you: an unsourced claim is a guess wearing a suit. Reference management is the habit that makes sourcing effortless. The tool can be as simple as a Sources page per course in your knowledge base — a reference manager is defined by what it captures, not by what software it is: for each source, the URL, the access date, and one line on what the source supports ('Gartner-style market share figures — used for the platforms segment of the industry map'). The one rule that makes the system work: capture at read time, not later — browser history is not a reference manager, and a URL remembered as 'somewhere in last Tuesday's reading' is a citation you cannot defend in a write-up, a job interview or a customer meeting. The habit pays twice: write-ups gain credibility immediately, and the reference list itself becomes portfolio evidence — the audit-ready documentation instinct the CIO persona of the buyer lesson was buying."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: weekly maintenance of the environment. Every environment rots without maintenance: the capture inbox piles up, the Done column clogs, links die, sources scatter. The fix is a fixed 15-minute maintenance block inside the weekly review — the Reflect step, extended. Four moves, in order. Process the capture inbox: every unfiled note is filed into its chapter page or discarded deliberately — inbox zero, weekly, because the inbox is a waiting room, not an archive. Archive the Done column: last week's cards are this week's evidence for the reflection log, then they go. Fix what broke: dead links, misfiled notes, duplicate pages — one or two, not all. Schedule the reread — this is where the chapter's term spaced repetition enters the system. Spaced repetition is the practice of reviewing material at increasing intervals rather than once and never: five minutes with last week's terms before Monday's Learn block, last month's chapter page before a new module opens. It is why the knowledge base is a base and not a graveyard: notes compound only when revisited, and the spaced reread is what turns 48 weeks of capture into 48 weeks of retained vocabulary. The maintenance block is deliberately small — a maintenance habit that takes an hour will be skipped by week six, and a skipped maintenance block is how a study system quietly dies."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: backups and simple version habits. Versioning is keeping history: of files, of notes, of artefacts — so that a mistake costs a restore, not a re-do, and so that change itself is visible. The habit ladder has three rungs, climbed once and then automatic. Rung one: automatic cloud sync for the knowledge base — the tool's own sync, on. Rung two: a weekly export to open formats — Markdown files in a dated folder — because a backup inside the tool that failed is not a backup, and a backup you have never tested is a hope, not a backup: once a month, restore one file from the export and open it. Rung three: Git for artefacts — repositories for the projects, commits with honest messages, so the commit history becomes what the portfolio teardown admired: steady weekly evidence of pace, and the natural home of the versioning habit the whole chapter is teaching. The rule that binds the rungs: anything you would hate to lose gets a place where losing it is impossible — the artefacts are in Git, the notes are synced and exported, the sources are in the knowledge base, and the only copy of nothing is nothing. These habits cost minutes a week; the alternative costs weeks in month eight, at the worst possible time — the night before a stage gate."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: configure a three-board study setup and capture five notes from earlier lessons into it. The setup stands in an afternoon. Board one, the knowledge base, in Notion (or Obsidian): a top-level page per school, with School A's page carrying the course A1 structure — eight chapter entries, the eighth being this chapter, each entry titled by code. Board two, the task board, in Trello (or GitHub Projects): columns To do, Doing (WIP limit two), Done; seeded by this week's Plan step with five cards — 'Learn: A1-C08-L02 + L03', 'Build: three-board setup completed and seeded', 'Build: reflection log template created', 'Reflect: first weekly review held Sunday', 'Publish: study-journal entry — the study system stands'. Board three, the reference tracker: a Sources page per course, starting with School A's, holding the industry-research sources this programme's earlier chapters used. Then the five notes, captured from earlier lessons into the knowledge base, each in its chapter entry with the structure the capture rule demands — title with the unit code, the essence in one to three sentences, a link, tags. Note one, from A1-C01-L01: 'the FDE definition — engineers who ship value at customer sites; the movement is product-to-site'. Note two, from A1-C04-L01: 'the three-layer industry map — model providers at the foundation, platforms and SaaS above, services on top'. Note three, from A1-C05-L01: 'the adoption curve — awareness, pilot, proof, production; value concentrates at production'. Note four, from A1-C06-L01: 'buyer personas — who signs and what they fear; every one demanded evidence before commitment'. Note five, from A1-C07-L01: 'the hour map — 270 + 220 + 405 + 235 = 1,130 guided hours across 48 weeks, roughly 24 a week'. Each note is three sentences or fewer — selection over completeness — and each carries the lesson code as its address, so the next reread (spaced repetition, before module B opens) finds them in seconds. The demonstration closes with the maintenance block scheduled into Sunday's review: inbox zero, Done archived, two dead links fixed, reread slots placed."
+        },
+        {
+          "t": "table",
+          "caption": "The three-board study setup at a glance (the chapter's second example — a notes setup combining a knowledge base with a task board)",
+          "headers": [
+            "Board",
+            "Programme tool",
+            "What lives there",
+            "The habit that keeps it healthy"
+          ],
+          "rows": [
+            [
+              "Knowledge base",
+              "Notion or Obsidian (the course's own tool list)",
+              "Lesson notes, terms, examples, questions — filed by programme code",
+              "Capture with selection at read time; process the inbox to zero weekly; reread on a spaced schedule"
+            ],
+            [
+              "Task board (kanban)",
+              "Trello or GitHub Projects",
+              "The week's task cards across To do / Doing / Done",
+              "Definition of done on every card; at most two cards in Doing; archive Done in the weekly review"
+            ],
+            [
+              "Reference tracker",
+              "Sources page in the knowledge base (or a dedicated tool)",
+              "URLs, access dates, and what each source supports",
+              "Capture at read time, never from memory; merge and prune monthly"
+            ],
+            [
+              "Everything, underneath",
+              "Cloud sync + weekly export + Git for artefacts",
+              "Version history of notes, files and projects",
+              "Automatic sync on; test one restore a month; commit with honest messages"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common environment mistakes. (1) Tool-hopping: switching apps every few weeks — every migration costs time and loses history; choose against the three demands (search, plain text, export) once, then stop shopping. (2) The write-only knowledge base: capturing diligently and never rereading — without the spaced-reread schedule the base is a graveyard; a note revisited is worth ten notes filed. (3) Capture-everything: notes without selection become noise the search then surfaces at random; three honest sentences beat a page of transcription. (4) Doing-column flooding: eight cards in Doing with no work-in-progress limit is a queue lying about itself; two is the honest maximum for a study week. (5) Sources in browser history: links die, memory rewrites them, and a write-up claim without a capturable source is indefensible — capture at read time. (6) The untested backup: sync is on, export is configured, and no restore has ever been attempted — the failure is discovered on the night it matters; test one restore a month."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: create the notes, tasks and references setup and enter this week's study tasks into it. The setup has five requirements, all demonstrated above. First, the three boards stand: a knowledge base structured by the programme's codes, a kanban board with To do / Doing / Done and a work-in-progress limit of two, and a reference tracker with its first Sources page. Second, five real notes from earlier lessons are captured into the knowledge base — the demonstration's five will do, or five of your own choosing, each with the code-titled entry, the one-to-three-sentence essence, a link and tags. Third, this week's actual study tasks are on the board as cards, each with a definition of done — including the card for this very activity ('Build: three-board setup completed and seeded — done when all three boards stand and this week's cards are on them'). Fourth, the maintenance block exists: 15 minutes scheduled inside Sunday's weekly review, with the four moves named (inbox zero, archive Done, fix broken, schedule rereads). Fifth, the backup ladder is climbed once: sync on, one export made, one file restored and opened. The submitted outcome is the working environment itself: learners demonstrate a working environment seeded with programme tasks and notes — so keep the demonstration brief, because the environment, not the report about it, is the artefact."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Stand up the three-board environment, capture five programme notes from earlier lessons, and enter this week's study tasks as cards with definitions of done.",
+          "hint": "Resist configuring everything: the minimum honest setup is one knowledge base page per school with Course A1's chapters beneath it, a board with three columns and a two-card Doing limit, and one Sources page. When capturing the five notes, use the lessons' own architecture — each lesson names its terms, its example and its hands-on; take the terms and the one insight you would want in six months, not the transcript. For the cards, write the finished state ('setup stands, five notes in, this week's cards on the board') rather than the activity ('work on setup').",
+          "solution": "A model completion. Knowledge base (Notion or Obsidian): School A page created; Course A1 page beneath it with eight chapter entries by code; five notes captured — the FDE definition (A1-C01-L01), the three-layer industry map (A1-C04-L01), the adoption curve (A1-C05-L01), the buyer personas and their evidence demands (A1-C06-L01), the hour arithmetic 270+220+405+235 = 1,130 (A1-C07-L01) — each three sentences or fewer, tagged, with the lesson code in the title. Task board (Trello or GitHub Projects): columns To do / Doing / Done; WIP limit two written at the top of the Doing column; five cards seeded from this week's plan — 'Learn: chapter A1-C08 lessons 1–3' (done when: three knowledge checks attempted), 'Build: three-board setup' (done when: boards stand, five notes in, cards on the board — this card moves to Done at once), 'Build: weekly template finalised' (done when: saved, filled for next week, committed), 'Reflect: first weekly review held' (done when: Sunday log entry written: planned, actual, blocked, one change), 'Publish: study-journal entry — the study system stands' (done when: posted). Reference tracker: School A Sources page with the week's research URLs, access dates, and a one-line 'supports' note each. Backup ladder: sync on; first export to dated Markdown; one file restored and opened as the test. Maintenance: 15 minutes placed inside Sunday's review with its four moves listed. The whole build is about 90 minutes — and note what the environment already carries: next week's plan has a place to be written, next week's notes a place to land, and next week's evidence a place to be published from."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: the learning environment is three boards — a knowledge base for notes, a kanban board for tasks in flight, and a reference tracker for sources — and the loop from the previous lesson runs on all three. Second: a notes tool is chosen once, against three demands — instant search, plain text (Markdown), and clean export — then configured to the programme's own codes, because A1-C08-L02 is an address. Third: the kanban board tells the truth only with a definition of done on every card and at most two cards in Doing — a board with a clogged Doing column is a queue lying about itself. Fourth: reference management means every source captured at read time — URL, access date, what it supports — because unsourced claims fail the audit-ready test every portfolio reader and every CIO persona applies. Fifth: the environment survives on one 15-minute weekly maintenance block — inbox to zero, Done archived, broken links fixed, rereads scheduled — and spaced repetition is what turns the knowledge base from a graveyard into a compounding base. Sixth: versioning is the safety net under everything — sync on, weekly export to open formats, one tested restore a month, and Git for artefacts, so the commit history doubles as proof of pace. The loop and its environment are now both standing; one piece remains — the plan that binds them into the programme's next 48 weeks."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: run the rest of Course A1 and the whole programme on the three boards — the knowledge base accrues the vocabulary every later school assumes, and the Sources pages become the citation apparatus behind every write-up you publish. Advanced applications, for the programme and the job: the FDE's on-site toolkit is these same three boards wearing customer clothes — the knowledge base becomes the site knowledge base and the runbooks of lesson A1-C03-L01's deliverable types; the kanban discipline becomes the ticketing and task-tracking that site code ships on; and the reference habit becomes the audit-ready trail behind every claim in a status report, because on a customer site an unsourced 'the integration handles 5,000 records an hour' is a liability, not a sentence. The environment is also where the next course picks up: documentation writing is the backbone of Course A2, and its runbooks, decision records and searchable structure are exactly the habits this environment rehearses. The next lesson — Course A1's last — assembles the loop and the environment into the Personal Learning Plan: the document the final assessment collects."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What separates a personal knowledge base from a folder of notes, and what keeps it alive across 48 weeks?",
+          "options": [
+            "Its size — a knowledge base is simply any collection of more than a hundred notes",
+            "One searchable place, structured by the programme's own codes, filled with selected essentials rather than transcripts — kept alive by weekly inbox processing and spaced repetition, the scheduled rereading of earlier notes at increasing intervals",
+            "The software brand — only dedicated knowledge-base apps qualify, and personal files never do",
+            "Privacy — a knowledge base is by definition private and must never be exported"
+          ],
+          "answerIdx": 1,
+          "explanation": "A knowledge base is one searchable, export-friendly home (Notion or Obsidian from the course's own tool list) whose structure mirrors the programme's codes, so every note has an address. Two habits keep it alive: capture with selection (three honest sentences beat a page of transcription) and spaced repetition — notes compound only when reread, on a schedule, or the base becomes a write-only graveyard.",
+          "simplerExample": "Reread the three demands on a notes tool — instant search, plain text in Markdown, clean export — and the structure that uses the programme's own codes as addresses, so A1-C08-L02 is a place, not a label.",
+          "nextChallenge": "Next challenge: name the two habits that keep a knowledge base alive (the weekly inbox-zero processing and the spaced reread schedule), then say which one carries the chapter term spaced repetition — and what a knowledge base without them becomes (a write-only graveyard)."
+        },
+        {
+          "position": 2,
+          "prompt": "On a kanban study board, what do a card's definition of done and the work-in-progress limit actually protect against?",
+          "options": [
+            "Nothing in particular — they are styling conventions from manufacturing that look professional",
+            "Perfectionism — the definition of done stops cards from being polished forever",
+            "Self-deception — a card without a finished state named ('template saved, filled for next week, committed') can linger for weeks while feeling productive, and a Doing column without a two-card limit is a queue lying about its backlog",
+            "Tool costs — both features are only available on paid plans, so free users can ignore them"
+          ],
+          "answerIdx": 2,
+          "explanation": "The kanban board is the honesty mechanism of the study loop: the Plan step writes cards, the weekly review archives Done, and two disciplines keep it truthful — the definition of done names the finished state so 'work on the poster' cannot masquerade as progress, and the work-in-progress limit (at most two in Doing) keeps the real backlog visible instead of hidden behind a flooded column.",
+          "simplerExample": "Reread the two kanban disciplines: every card carries a definition of done — a finished state a stranger could check ('template saved, filled for next week, committed') — and at most two cards sit in Doing at once.",
+          "nextChallenge": "Next challenge: take one real card from your own board (or write one for this week's build) and rewrite its definition of done so it names the finished state rather than the activity — then explain to yourself why 'work on the poster' can linger for weeks while feeling productive."
+        },
+        {
+          "position": 3,
+          "prompt": "Why must sources be captured at read time, and what three things does every captured reference record?",
+          "options": [
+            "Because browsers auto-delete history weekly; every reference records the company name, its logo and its founding date",
+            "Because the tool requires it for syncing; every reference records the note's title, its tags and its word count",
+            "Because URLs remembered as 'somewhere in last Tuesday's reading' cannot be defended in a write-up or interview; every reference records the URL, the access date, and one line on what the source supports",
+            "Because citations are optional in the programme; every reference records only the author's opinion of the source"
+          ],
+          "answerIdx": 2,
+          "explanation": "Reference management is defined by what is captured, not by which software: the URL, the access date, and what the source supports. Capture happens at read time because browser history is not a reference manager — and the payoff is credibility: every buyer persona of lesson A1-C06-L01 demanded audit-ready documentation, so write-ups with sources are evidence, while unsourced claims are guesses wearing suits.",
+          "simplerExample": "Reread the reference rule: every captured source records the URL, the access date, and one line on what the source supports — captured at read time, because browser history is not a reference manager.",
+          "nextChallenge": "Next challenge: take one named company or claim from your industry map poster and write its reference entry in the three-part form — then say which buyer-persona demand from lesson A1-C06-L01 this habit satisfies (the CIO's audit-ready documentation)."
+        }
+      ],
+      "position": 2
+    },
+    {
+      "code": "fda-25",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "Building a Personal Study System That Survives 48 Weeks",
+      "title": "Drafting the Personal Learning Plan",
+      "minutes": 60,
+      "objectives": [
+        "State goals for each programme stage in SMART form, anchored in portfolio evidence rather than topics",
+        "Schedule the programme around real constraints — hours, caregiving, travel — with contingency and honest arithmetic",
+        "Set portfolio targets per stage and monthly checkpoint self-review dates with a fixed agenda",
+        "Revise the plan through structured peer critique and maintain it as a living document with a written change protocol"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "Course A1 closes here, and it closes by binding everything the module built into one document. The orientation pack of chapter A1-C07 gave you the annotated programme map, the graduation letter, the assessment map and the portfolio teardown notes; the previous two lessons gave you the weekly loop and the three-board learning environment. This lesson assembles them into the Personal Learning Plan — Course A1's third assignment, in the assignment's own words: a stage-by-stage study plan with weekly workflow, portfolio targets and checkpoint reviews. Four terms run the lesson. A learning plan is exactly that document: goals per stage, the weekly schedule that serves them, the portfolio targets that evidence them, and the checkpoint reviews that keep them honest — collected by the course's final assessment alongside its written questions. A SMART goal is one that is specific, measurable, achievable, relevant and time-bound — the form every stage goal takes. A checkpoint is a scheduled self-review date with a fixed agenda: monthly, on the calendar, not 'when I can'. And a living document is a plan maintained by revision rather than filed after week one — the chapter's final term, commitment device, closes the lesson: the scheduled peer critique and the published plan are what make it binding. The through-line artefact is the plan itself, critiqued and committed. The objective, as the syllabus states it: learners will be able to draft and maintain a personal learning plan for the programme."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: the learning plan is a living document — stage goals in SMART form, the real weekly schedule, portfolio targets per stage, monthly checkpoints on real dates — and it becomes binding through a commitment device: a peer critique held on a date, and a plan published where others can see it."
+        },
+        {
+          "t": "p",
+          "x": "First topic: stating goals for each programme stage. Goal setting starts from the graduation letter you wrote in lesson A1-C07-L02, because its four stage capability sentences are already stage goals in embryo: after stage one, write and manage real programs in the terminal and Git; after stage two, build a working system against data; after stage three, build, evaluate and deploy a grounded AI application; after stage four, run a complete customer engagement. The work of this topic is putting each sentence into SMART form. Specific and measurable mean the goal names its evidence, not its topic: 'learn Python' is a topic; 'by the end of stage one (week 12), a GitHub Pages portfolio carrying a study journal and at least three published foundation artefacts, each with a write-up' is a goal — measurable because a stranger can count the artefacts, and portfolio-first by construction because the measure is inspectable evidence, exactly the hiring signal the teardown lesson reverse-engineered. Achievable and relevant mean the goal fits the stage's own hours and courses (stage one is 270 hours across 12 weeks of Schools A–D), and time-bound means the date is on the goal itself. The test of a well-formed stage goal: it can be checked, not felt; if the goal cannot fail, it cannot guide."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: scheduling around real life constraints. The plan embeds the weekly template from the first lesson of this chapter — with its five named loop blocks and its honest arithmetic — because a learning plan without the schedule is a wish list. The constraints are named in the plan, not hidden from it: a full-time job with its 40-plus hours, caregiving duties and their unpredictable evenings, the commute, the travel weeks that arrive unannounced. The plan states the real weekly total the template reaches (the demonstration's model learner reaches 21.5 honest hours against the design pace of roughly 24) and draws the one conclusion that honest arithmetic allows: the timeline extends — a stage scheduled for 12 weeks at 24 hours takes about 13.5 at 21.5 — deliberately, in writing, in week one, instead of by quiet collapse in week nine. Two protections belong inside the schedule. Contingency: one block a week that is not counted as study, absorbing the fire-drills so the loop does not. And the travel rule: a plan for the predictable disruptions — the hotel-evening Learn block, the download-ahead rule for offline study — so that the disruption costs a block, not a month. The weekly review from the first lesson keeps the schedule true one week at a time; this plan keeps it true across 48 of them."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: portfolio targets per stage. Stage goals need inspectable evidence, and the portfolio targets name that evidence per stage, taken directly from the assessment map you annotated in lesson A1-C07-L03. Stage one: the seeded portfolio stands — GitHub Pages site, study journal running, at least three published foundation artefacts with write-ups, the commit history showing weeks of steady work; this is exactly what the stage-gate portfolio review inspects at the stage's end. Stage two: the working system — the full-stack application artefacts, the documented schema and API, the data pipeline, each with its write-up and one demo recording. Stage three: the deployed AI application — the grounded assistant with its evaluation table, monitoring, runbook and failure analysis, plus the AI-engineering projects that surround it. Stage four: the customer-facing package — the capstone engagement from discovery notes to demo day. Targets are counts and dates, never nouns alone: 'three write-ups by week 12', 'one demo recording per project from week 20', 'the runbook published before the stage-three gate'. The seventeen-project ladder gives the spine — the targets place each rung on a date — and the monthly checkpoints, next topic, are what keep the counts honest. A portfolio target is a stage goal made countable; without the target, the goal is a mood."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: monthly checkpoint self-reviews. The checkpoint is the learning plan's heartbeat: a self-review on a fixed calendar date — the first Sunday of each month, say — with a fixed agenda, lasting 30 to 45 minutes. Five items, in order. One: hours actual versus planned — the month's weekly reflection-log entries are reread and the real hours summed, because the entries are the evidence base (this is the reflection log used at the scale it was designed for: weekly entries, monthly self-reviews). Two: artefacts published versus targets — count what is public against the stage's portfolio targets; a shortfall is named, not explained away. Three: the system audit — did the loop run weekly, did the maintenance block run, did the three boards stay healthy; one broken habit is diagnosed like the first lesson's failed week: root cause, one change. Four: one decision for next month — one concrete adjustment, written as a dated change. Five: the plan itself is updated and its version noted — the checkpoint ends by editing the living document, which is what makes the document living. The programme's own architecture rehearses this habit deliberately: the stage-gate portfolio reviews of lesson A1-C07-L03 are checkpoints at stage scale, and the checkpoint's five-item agenda is the professional weekly review an FDE runs on a customer engagement — progress against plan, evidence against promise, one decision, documented."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: updating the plan when circumstances change. A 48-week plan meets reality, and the living document is defined by how it meets it. The change protocol has three parts. Triggers — named in advance, so the change is a rule firing rather than a mood: a month that lands below 60 percent of planned hours; a job change; a family circumstance; a stage gate that asks for a retake; two consecutive months below target on published artefacts. Revision rules — when a trigger fires, the plan revises scope and dates, never silently the goal: the timeline extends, the weekly total is restated, a stage's portfolio targets are re-dated — and the goal itself changes only in a full rewrite, with the original goal visible in the change log, not erased. The change log — a dated, one-line-per-entry record at the plan's foot: '12 October — caregiving hours doubled for six weeks; weekly total restated 21.5 → 16; stage-one target date moved two weeks; goal unchanged'. This is versioning from the environment lesson applied to plans, and it changes what the document is: a plan with a change log is a managed project with a history; a plan without one is a piece of stationery. The recovery rule from the first lesson holds at plan scale too: a missed month cuts scope, not the programme — the plan absorbs the bad month as a revision and keeps walking, which is the difference between a 48-week system and a nine-week enthusiasm."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: study one strong and one weak learning plan and identify the differences that matter most. Both are Imani's — a full-time support-team lead with caregiving duties; the weak one is her first draft, the strong one the revision after this chapter's critique protocol. The weak draft: goals as topics ('learn Python', 'get better at AI', 'be job-ready'), no measures anywhere; a schedule of 24 weekly hours written in one sitting and ignoring the caregiving mornings that take her evenings three nights a week; portfolio targets as one line — 'build the projects'; review cadence: 'I will review when I can'; no change protocol — and the plan died in week three, when a work deadline broke the schedule and nothing in the document said what to do next. The strong revision: stage goals in SMART form, four of them, each naming its evidence — 'by week 12, portfolio with study journal and three published foundation artefacts, each with a write-up'; 'by the end of stage two, the full-stack application artefacts with a documented schema, API and one demo recording'; and so on, one per stage. The schedule: 21.5 honest hours in named blocks (the template from the first lesson, embedded), a contingency block, and the timeline conclusion drawn — stage one runs about 13.5 weeks at this pace, stated in week one. Portfolio targets: counts and dates per stage, taken from the annotated assessment map. Checkpoints: the first Sunday of each month, the five-item agenda, first three dates already on the calendar. A change log with two entries — week six's caregiving surge handled by rule, not mood ('hours restated; target date moved two weeks; goal unchanged'). The differences that matter most, five of them: measurability (evidence-named goals versus topic goals — a goal that cannot fail cannot guide); constraint honesty (21.5 real hours versus 24 fictional ones); inspectable targets (counts and dates versus 'build projects'); review cadence (dated checkpoints with an agenda versus 'when I can', which is never); and the revision protocol (a change log that absorbs bad months versus a document with no answer to a broken week). Notice what is absent from the strong plan: inspiration. The strong plan is not more ambitious than the weak one — it is more honest, and the honesty is what makes it durable."
+        },
+        {
+          "t": "table",
+          "caption": "Strong plan versus weak plan: the five differences that matter most (the chapter's worked demonstration)",
+          "headers": [
+            "Difference",
+            "Strong plan (Imani, revised)",
+            "Weak plan (Imani, first draft)"
+          ],
+          "rows": [
+            [
+              "Stage goals",
+              "SMART — specific, measurable, evidence-named: 'by week 12, portfolio with three published artefacts and write-ups'",
+              "Topics without measures: 'learn Python', 'get better at AI'"
+            ],
+            [
+              "Weekly schedule",
+              "21.5 honest hours in named blocks, contingency included, timeline conclusion drawn in week one",
+              "24 imaginary hours that ignore the caregiving evenings"
+            ],
+            [
+              "Portfolio targets",
+              "Counts and dates per stage, taken from the annotated assessment map",
+              "'Build the projects' — a noun with no date"
+            ],
+            [
+              "Review cadence",
+              "Monthly checkpoints on real calendar dates, five-item fixed agenda",
+              "'I will review when I can' — which is never"
+            ],
+            [
+              "Change protocol",
+              "Named triggers, scope-and-dates revisions, a dated change log — the goal survives bad months",
+              "No protocol: one broken week and the plan is abandoned"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common planning mistakes. (1) The aspirational plan: goals without measures feel inspiring and guide nothing — if the goal cannot fail, it cannot steer. (2) Calendar fiction: 24 hours scheduled on a calendar that has never had them — honest arithmetic and an extended timeline beat a fictional pace every time. (3) The plan without checkpoints: an unreviewed plan is a dead document that has not fallen over yet; put the monthly dates on the calendar in week one. (4) All-or-nothing: one bad month read as 'I have failed the programme' — the change protocol exists precisely so a bad month costs a revision, not the goal. (5) The one-time artefact: a plan written for the assignment and never opened again — the final assessment asks for a maintained plan with checkpoint history, not a beautiful week-one PDF. (6) Skipping the critique: a plan no one else has read carries only your own blind spots — the scheduled peer critique is the commitment device that makes the plan real."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: draft the full personal learning plan and revise it after structured peer critique. The draft has five required parts, all demonstrated above. One: stage goals — four SMART goals, one per stage, each naming its portfolio evidence and date. Two: the schedule — the weekly template from this chapter's first lesson embedded in the plan, with the honest weekly total and its timeline conclusion stated. Three: portfolio targets — counts and dates per stage, consistent with the annotated assessment map from lesson A1-C07-L03. Four: checkpoints — monthly self-review dates on the calendar, the five-item agenda written into the plan, the first three dates placed. Five: the change protocol — triggers named, revision rules stated, an empty change log opened. Then the critique, which is half the activity: exchange plans with a peer — a study partner, a mentor, a community thread — and run the structured protocol, three questions in order: where could this plan fail? what is missing? what would you steal? Take the notes, make at least two revisions, and record them in the change log with dates. Finally, commit the plan: the critique held on a date and the plan published to the portfolio repository are the commitment devices — the plan is now binding because someone else has read it and the published copy makes quiet abandonment visible. The submitted outcome: a critiqued personal learning plan with monthly checkpoint dates — and this is simultaneously Course A1's third assignment, the document the final assessment collects alongside its short-answer questions."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Draft the complete personal learning plan — four SMART stage goals, the real weekly schedule, portfolio targets per stage, monthly checkpoints, the change protocol — and revise it after a structured peer critique.",
+          "hint": "Build the draft from what this module already made: the graduation letter's stage sentences become the stage goals (add the evidence and the date); the previous lesson's template becomes the schedule section (add the honest arithmetic and its timeline conclusion); the annotated assessment map becomes the portfolio targets; the checkpoint agenda is fixed — dates are what you add. For the critique, send the plan to one reader with the three questions, and insist on the failure question first — the reader who only praises you has wasted your week.",
+          "solution": "A model completion, taken against the demonstration's constraints (Imani, revised). Stage goals: (S1) 'By week 13, a GitHub Pages portfolio with a running study journal and three published foundation artefacts, each with a write-up and steady commit history'; (S2) 'By the end of stage two, the full-stack application artefacts — documented schema, API, pipeline — with one demo recording'; (S3) 'The deployed, evaluated grounded assistant with its runbook and failure analysis published before the stage-three gate'; (S4) 'The capstone engagement package from discovery notes to demo-day recording, defended against the published rubric.' Schedule: the 21.5-hour template embedded block by block, one contingency block, the conclusion drawn — 'stage one runs about 13.5 weeks at this pace; the plan states it in week one rather than discovering it in week nine.' Portfolio targets: three S1 artefacts by week 13; full-stack set with demo by the stage-two gate; the assistant plus evaluation write-up before the stage-three gate; capstone package at demo day. Checkpoints: first Sunday monthly, five-item agenda (hours from the reflection logs; artefacts versus targets; system audit; one decision; update and version), first three dates on the calendar. Change protocol: triggers named (a month below 60 percent of hours, a job change, a family circumstance, a gate retake); scope and dates revise, the goal only by full rewrite; change log opened. Critique: the peer (a fellow learner) ran the three questions — 'where could this fail?' (answer: no travel rule — added: hotel-evening Learn blocks and download-ahead); 'what is missing?' (answer: the stage-three target named two RAG artefacts where the ladder places one — revised to one deployed assistant plus its evaluation write-up, re-dated); 'what would you steal?' (answer: the visible commit-history target — already in). Two revisions made, both logged with dates. The plan is then published to the portfolio repository and the critique date held — the commitment devices standing. What the model shows: the plan is not more ambitious than Imani's weak draft — it is more honest, and that is exactly what makes it durable."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: the learning plan is Course A1's third assignment and the course's closing artefact — a stage-by-stage study plan with weekly workflow, portfolio targets and checkpoint reviews, collected by the final assessment alongside its written questions. Second: stage goals are SMART — specific, measurable, achievable, relevant, time-bound — and the measurable part means evidence named: artefacts a stranger can count, not topics a learner can feel. Third: the schedule embeds the real weekly template, names the real constraints (job, caregiving, travel), and draws the honest timeline conclusion in week one — a stage that needs 13.5 weeks at 21.5 hours is scheduled at 13.5 weeks, in writing. Fourth: portfolio targets are counts and dates per stage, consistent with the assessment map and the seventeen-project ladder — the stage-gate reviews inspect exactly these. Fifth: monthly checkpoints with the fixed five-item agenda — hours from the reflection logs, artefacts versus targets, the system audit, one decision, and the plan updated and versioned — are the plan's heartbeat; the stage-gate portfolio reviews are this same discipline at stage scale. Sixth: the plan is a living document with a change protocol — named triggers, scope-and-dates revisions, a dated change log — and it becomes binding through its commitment devices: a peer critique held on a date, and a published copy that makes quiet abandonment visible."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: submit the plan as Course A1's third assignment and run it — the first checkpoint is one month out, the first weekly review is this Sunday, and the stage-gate portfolio review at stage one's end inspects exactly what the plan targets. Advanced applications, for the programme and the job: the learning plan is an engagement plan in miniature — its five sections carry the same fields a forward deployed engineer writes for a customer engagement: scope (the goals), schedule (the calendar), deliverables (the portfolio targets), review cadence (the checkpoints — the weekly customer sync in miniature), and change management (the change log — the decision records that lesson A1-C03-L01 named among the role's deliverable types and that Course A2's documentation chapter returns to in depth); the checkpoint agenda is the weekly review a field engineer runs on site, and the change protocol is how a real engagement survives a missed milestone without a trust collapse. This lesson completes chapter A1-C08 and with it Course A1 — all twenty-five lessons of the programme's first course; the final assessment's short-answer questions on the role and industry landscape wait alongside the plan you just committed. School A continues next in Course A2, Professional Working Practices for Customer-Facing Engineers: email, status updates, meetings, documentation, consulting behaviours, teamwork, ethics — and the first ninety days of the job itself, where the weekly loop, the three-board environment and the living plan you built this week turn out to be the working method, unchanged."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What makes a stage goal in the learning plan well-formed?",
+          "options": [
+            "It names the topic to study, phrased ambitiously so it motivates: 'master Python', 'become an AI expert'",
+            "It is SMART — specific, measurable, achievable, relevant, time-bound — with the measurable part carried by named portfolio evidence: 'by week 12, a portfolio with three published artefacts and write-ups' is checkable; 'learn Python' is a mood",
+            "It covers as many skills as possible in one sentence, so nothing is left out",
+            "It avoids dates, so the goal cannot be failed and morale stays high"
+          ],
+          "answerIdx": 1,
+          "explanation": "Stage goals start from the graduation letter's capability sentences and are put into SMART form: specific and measurable mean the evidence is named — artefacts a stranger can count; achievable and relevant mean the goal fits the stage's hours and courses; time-bound means the date is on the goal. The test: a well-formed goal can be checked, not felt — if it cannot fail, it cannot guide.",
+          "simplerExample": "Reread the two goal forms side by side: 'learn Python' is a topic, while 'by week 12, a GitHub Pages portfolio with a study journal and three published foundation artefacts, each with a write-up' is a SMART goal — specific, measurable, achievable, relevant, time-bound, and checkable by a stranger.",
+          "nextChallenge": "Next challenge: take your own stage-one goal and rewrite it until it names its evidence and date — then apply the test from the lesson: if the goal cannot fail, it cannot guide."
+        },
+        {
+          "position": 2,
+          "prompt": "What happens at a monthly checkpoint self-review, in what order?",
+          "options": [
+            "A free-form reflection on how the month felt, followed by a decision to try harder next month",
+            "Only the quiz scores of the month are reviewed, and weak topics are scheduled for rereading",
+            "Five fixed items: hours actual versus planned (rereading the month's reflection-log entries), artefacts published versus portfolio targets, a system audit of the loop and boards, one written decision for next month, and the plan updated with its version noted",
+            "The plan is rewritten from scratch, because a living document must change completely every month"
+          ],
+          "answerIdx": 2,
+          "explanation": "The checkpoint is the plan's heartbeat: a fixed calendar date (the first Sunday of the month, say), 30–45 minutes, the five-item agenda in order — and it ends by editing the living document, which is what makes the document living. The reflection logs written weekly become the evidence base reread monthly, and the programme's stage-gate portfolio reviews rehearse this same discipline at stage scale.",
+          "simplerExample": "Reread the checkpoint agenda in order: hours actual versus planned (rereading the month's reflection-log entries), artefacts published versus targets, a system audit of the loop and boards, one written decision, and the plan updated with its version noted.",
+          "nextChallenge": "Next challenge: place your first three checkpoint dates on a real calendar (the first Sunday of each month, say), then name what the weekly reflection logs supply to agenda item one — and what the stage-gate portfolio reviews are at stage scale (the same discipline, one level up)."
+        },
+        {
+          "position": 3,
+          "prompt": "Why does the learning plan end with a commitment device — the scheduled peer critique and the published copy?",
+          "options": [
+            "Because the assignment's rubric awards points for social activity",
+            "Because a plan no one else has read carries only your own blind spots, and a plan that lives only on your disk can be quietly abandoned — the critique improves the draft, and the published copy makes abandonment visible, so the plan becomes binding",
+            "Because employers require learning plans to be public by law",
+            "Because peer critique replaces the monthly checkpoint reviews, saving time"
+          ],
+          "answerIdx": 1,
+          "explanation": "The critique protocol is half the hands-on work: three structured questions — where could this plan fail, what is missing, what would you steal — and at least two revisions logged. The published copy is the second commitment device: visibility converts quiet abandonment into a decision someone can notice. Note what the critique is not: praise — a reader who only compliments you has wasted the week.",
+          "simplerExample": "Reread the critique protocol: three questions in order — where could this plan fail, what is missing, what would you steal — and the two commitment devices: the critique held on a date, and the published copy that makes quiet abandonment visible.",
+          "nextChallenge": "Next challenge: state the change protocol's revision rule (a named trigger fires, scope and dates are revised, the goal only ever changes by full rewrite, every change logged with a date) — then check Imani's week-six entry against it: hours restated, target date moved two weeks, goal unchanged."
+        }
+      ],
+      "position": 3
     }
   ],
   "quizzes": [
@@ -13761,6 +14233,159 @@
           "explanation": "The exemplar's structure reproduced the graduation-letter arc from the previous lesson — capabilities with artefacts attached at every stage. The teardown's lesson is method, not talent: publish early, keep claims verifiable, pair every project with reasoning and a recording, and admit one failure per stage — the five patterns the hands-on teardown converts into instructions for your own portfolio, seeded in week one.",
           "simplerExample": "Reread the habit list: publish from week one (a seeded portfolio with a study journal and a first published artefact), finish visibly (assignment in a folder is homework; assignment in a repository with a readme is evidence), write the write-up while the work is fresh, demo on a schedule, keep the journal running.",
           "nextChallenge": "Next challenge: convert two of the five model teardown patterns into calendar commitments — when, in your actual week, each happens — then note how the orientation pack (map, letter, assessment map, teardown notes) feeds the Personal Learning Plan that Course A1's final assessment asks you to submit."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-23",
+      "kind": "lesson_check",
+      "lessonCode": "fda-23",
+      "title": "Knowledge check — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What are the five steps of the weekly study loop, and why is it designed as a loop rather than a checklist?",
+          "options": [
+            "Read, highlight, reread, memorise, cram — arranged as a loop because each exam cycle returns to the same chapters",
+            "Plan, learn, build, reflect, publish — arranged as a loop because the reflection log and weekly review feed the next week's plan, so every week improves the system that produces the next one",
+            "Plan, study, rest, repeat — arranged as a loop to avoid burnout over 48 weeks",
+            "Learn, build, publish — arranged as a loop because the artefacts repeat across the stages"
+          ],
+          "answerIdx": 1,
+          "explanation": "The five steps are plan the week, learn the material, build the artefact, reflect in a log, publish the evidence. The loop shape is the point: Friday's reflection entry (planned, actual, blocked, one change) is Monday's planning input, so the workflow self-corrects weekly — which is why the programme's own weeks, and the FDE's delivery cadence, run on exactly this rhythm.",
+          "simplerExample": "Reread the loop in one breath: plan the week on Monday, learn the lessons, build the artefact while the learning is fresh, reflect in the log (planned, actual, blocked, one change), publish something public — and notice the reflection entry is Monday's planning input, which is what makes it a loop.",
+          "nextChallenge": "Next challenge: map the FDE's delivery week from lessons A1-C02-L01 to A1-C02-L03 onto the loop — the Monday stand-up and check-ins are the Plan step, the midweek integration and investigation work is Learn-and-Build, and the Friday status report is Reflect-and-Publish aimed at a customer — then say in one sentence what that mapping proves about the study system."
+        },
+        {
+          "position": 2,
+          "prompt": "The programme's design pace is roughly 24 guided hours per week. Your real calendar — full-time job, caregiving duties, commute — cannot fit 24. What does time blocking require here?",
+          "options": [
+            "Schedule 24 hours anyway — motivation expands to fill the calendar",
+            "Cut sleep and caregiving first, because the programme's pace is a requirement",
+            "Drop the Build step to make room, since artefacts can be made after the courses end",
+            "Count the hours that genuinely exist, schedule those honestly, and let the learning plan extend the timeline deliberately rather than pretending the hours are there"
+          ],
+          "answerIdx": 3,
+          "explanation": "The template must fit the real calendar, not the ideal one. Planning around a full-time job or caregiving duties means honest arithmetic first — named blocks on hours that truly exist — and when the total falls short of 24, the answer is a longer timeline decided in writing by the learning plan, never a fictional schedule. Blocks move, they are never silently deleted; and scope is cut, not the week.",
+          "simplerExample": "Reread the arithmetic: 1,130 guided hours across 48 weeks is about 23.5 — call it 24 — and the honest template counts only hours that genuinely exist, with blocks that move but are never silently deleted.",
+          "nextChallenge": "Next challenge: a learner reaches 21.5 honest hours against the 24 design pace — compute what that does to stage one (270 hours ÷ 21.5 ≈ 12.6 weeks, so about 13), then say which document states that conclusion in week one so the plan never discovers it in week nine."
+        },
+        {
+          "position": 3,
+          "prompt": "A study week collapses: two evening Learn blocks die and the artefact is not built. According to the reflection-log protocol, what happens first?",
+          "options": [
+            "Diagnosis before repair — the log entry names what broke, the root cause (e.g. imported work stress, not 'laziness'), and exactly one concrete change, then the week is recovered by cutting scope, not abandoning it",
+            "The learner restarts the week from the beginning to rebuild momentum",
+            "Nothing — the week is declared a write-off and next week is planned as if nothing happened",
+            "The learner doubles the following week's hours to catch up, keeping the original deadline"
+          ],
+          "answerIdx": 0,
+          "explanation": "A failed study week is treated like an incident: diagnose (what broke, why, one fix — such as moving a dead Learn block to a lunch slot), then recover by finishing the artefact at reduced scope and rolling the remainder into next week's plan. One failed loop must not become two — recovering a missed week without abandoning the programme is the whole point of the log.",
+          "simplerExample": "Reread the failed-week protocol: diagnose before repairing — name what broke, find the root cause (imported work stress, not 'laziness'), make exactly one change, then cut scope, not the week.",
+          "nextChallenge": "Next challenge: write the actual log entry for a week whose Saturday build died to a family emergency — planned, actual, blocked, one change — and check your entry names a root cause rather than a symptom and ends with the artefact landing at reduced scope by Sunday."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-24",
+      "kind": "lesson_check",
+      "lessonCode": "fda-24",
+      "title": "Knowledge check — Your Learning Environment: Notes, Tasks and Reference Tracking",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What separates a personal knowledge base from a folder of notes, and what keeps it alive across 48 weeks?",
+          "options": [
+            "Its size — a knowledge base is simply any collection of more than a hundred notes",
+            "One searchable place, structured by the programme's own codes, filled with selected essentials rather than transcripts — kept alive by weekly inbox processing and spaced repetition, the scheduled rereading of earlier notes at increasing intervals",
+            "The software brand — only dedicated knowledge-base apps qualify, and personal files never do",
+            "Privacy — a knowledge base is by definition private and must never be exported"
+          ],
+          "answerIdx": 1,
+          "explanation": "A knowledge base is one searchable, export-friendly home (Notion or Obsidian from the course's own tool list) whose structure mirrors the programme's codes, so every note has an address. Two habits keep it alive: capture with selection (three honest sentences beat a page of transcription) and spaced repetition — notes compound only when reread, on a schedule, or the base becomes a write-only graveyard.",
+          "simplerExample": "Reread the three demands on a notes tool — instant search, plain text in Markdown, clean export — and the structure that uses the programme's own codes as addresses, so A1-C08-L02 is a place, not a label.",
+          "nextChallenge": "Next challenge: name the two habits that keep a knowledge base alive (the weekly inbox-zero processing and the spaced reread schedule), then say which one carries the chapter term spaced repetition — and what a knowledge base without them becomes (a write-only graveyard)."
+        },
+        {
+          "position": 2,
+          "prompt": "On a kanban study board, what do a card's definition of done and the work-in-progress limit actually protect against?",
+          "options": [
+            "Nothing in particular — they are styling conventions from manufacturing that look professional",
+            "Perfectionism — the definition of done stops cards from being polished forever",
+            "Self-deception — a card without a finished state named ('template saved, filled for next week, committed') can linger for weeks while feeling productive, and a Doing column without a two-card limit is a queue lying about its backlog",
+            "Tool costs — both features are only available on paid plans, so free users can ignore them"
+          ],
+          "answerIdx": 2,
+          "explanation": "The kanban board is the honesty mechanism of the study loop: the Plan step writes cards, the weekly review archives Done, and two disciplines keep it truthful — the definition of done names the finished state so 'work on the poster' cannot masquerade as progress, and the work-in-progress limit (at most two in Doing) keeps the real backlog visible instead of hidden behind a flooded column.",
+          "simplerExample": "Reread the two kanban disciplines: every card carries a definition of done — a finished state a stranger could check ('template saved, filled for next week, committed') — and at most two cards sit in Doing at once.",
+          "nextChallenge": "Next challenge: take one real card from your own board (or write one for this week's build) and rewrite its definition of done so it names the finished state rather than the activity — then explain to yourself why 'work on the poster' can linger for weeks while feeling productive."
+        },
+        {
+          "position": 3,
+          "prompt": "Why must sources be captured at read time, and what three things does every captured reference record?",
+          "options": [
+            "Because browsers auto-delete history weekly; every reference records the company name, its logo and its founding date",
+            "Because the tool requires it for syncing; every reference records the note's title, its tags and its word count",
+            "Because URLs remembered as 'somewhere in last Tuesday's reading' cannot be defended in a write-up or interview; every reference records the URL, the access date, and one line on what the source supports",
+            "Because citations are optional in the programme; every reference records only the author's opinion of the source"
+          ],
+          "answerIdx": 2,
+          "explanation": "Reference management is defined by what is captured, not by which software: the URL, the access date, and what the source supports. Capture happens at read time because browser history is not a reference manager — and the payoff is credibility: every buyer persona of lesson A1-C06-L01 demanded audit-ready documentation, so write-ups with sources are evidence, while unsourced claims are guesses wearing suits.",
+          "simplerExample": "Reread the reference rule: every captured source records the URL, the access date, and one line on what the source supports — captured at read time, because browser history is not a reference manager.",
+          "nextChallenge": "Next challenge: take one named company or claim from your industry map poster and write its reference entry in the three-part form — then say which buyer-persona demand from lesson A1-C06-L01 this habit satisfies (the CIO's audit-ready documentation)."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-25",
+      "kind": "lesson_check",
+      "lessonCode": "fda-25",
+      "title": "Knowledge check — Drafting the Personal Learning Plan",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What makes a stage goal in the learning plan well-formed?",
+          "options": [
+            "It names the topic to study, phrased ambitiously so it motivates: 'master Python', 'become an AI expert'",
+            "It is SMART — specific, measurable, achievable, relevant, time-bound — with the measurable part carried by named portfolio evidence: 'by week 12, a portfolio with three published artefacts and write-ups' is checkable; 'learn Python' is a mood",
+            "It covers as many skills as possible in one sentence, so nothing is left out",
+            "It avoids dates, so the goal cannot be failed and morale stays high"
+          ],
+          "answerIdx": 1,
+          "explanation": "Stage goals start from the graduation letter's capability sentences and are put into SMART form: specific and measurable mean the evidence is named — artefacts a stranger can count; achievable and relevant mean the goal fits the stage's hours and courses; time-bound means the date is on the goal. The test: a well-formed goal can be checked, not felt — if it cannot fail, it cannot guide.",
+          "simplerExample": "Reread the two goal forms side by side: 'learn Python' is a topic, while 'by week 12, a GitHub Pages portfolio with a study journal and three published foundation artefacts, each with a write-up' is a SMART goal — specific, measurable, achievable, relevant, time-bound, and checkable by a stranger.",
+          "nextChallenge": "Next challenge: take your own stage-one goal and rewrite it until it names its evidence and date — then apply the test from the lesson: if the goal cannot fail, it cannot guide."
+        },
+        {
+          "position": 2,
+          "prompt": "What happens at a monthly checkpoint self-review, in what order?",
+          "options": [
+            "A free-form reflection on how the month felt, followed by a decision to try harder next month",
+            "Only the quiz scores of the month are reviewed, and weak topics are scheduled for rereading",
+            "Five fixed items: hours actual versus planned (rereading the month's reflection-log entries), artefacts published versus portfolio targets, a system audit of the loop and boards, one written decision for next month, and the plan updated with its version noted",
+            "The plan is rewritten from scratch, because a living document must change completely every month"
+          ],
+          "answerIdx": 2,
+          "explanation": "The checkpoint is the plan's heartbeat: a fixed calendar date (the first Sunday of the month, say), 30–45 minutes, the five-item agenda in order — and it ends by editing the living document, which is what makes the document living. The reflection logs written weekly become the evidence base reread monthly, and the programme's stage-gate portfolio reviews rehearse this same discipline at stage scale.",
+          "simplerExample": "Reread the checkpoint agenda in order: hours actual versus planned (rereading the month's reflection-log entries), artefacts published versus targets, a system audit of the loop and boards, one written decision, and the plan updated with its version noted.",
+          "nextChallenge": "Next challenge: place your first three checkpoint dates on a real calendar (the first Sunday of each month, say), then name what the weekly reflection logs supply to agenda item one — and what the stage-gate portfolio reviews are at stage scale (the same discipline, one level up)."
+        },
+        {
+          "position": 3,
+          "prompt": "Why does the learning plan end with a commitment device — the scheduled peer critique and the published copy?",
+          "options": [
+            "Because the assignment's rubric awards points for social activity",
+            "Because a plan no one else has read carries only your own blind spots, and a plan that lives only on your disk can be quietly abandoned — the critique improves the draft, and the published copy makes abandonment visible, so the plan becomes binding",
+            "Because employers require learning plans to be public by law",
+            "Because peer critique replaces the monthly checkpoint reviews, saving time"
+          ],
+          "answerIdx": 1,
+          "explanation": "The critique protocol is half the hands-on work: three structured questions — where could this plan fail, what is missing, what would you steal — and at least two revisions logged. The published copy is the second commitment device: visibility converts quiet abandonment into a decision someone can notice. Note what the critique is not: praise — a reader who only compliments you has wasted the week.",
+          "simplerExample": "Reread the critique protocol: three questions in order — where could this plan fail, what is missing, what would you steal — and the two commitment devices: the critique held on a date, and the published copy that makes quiet abandonment visible.",
+          "nextChallenge": "Next challenge: state the change protocol's revision rule (a named trigger fires, scope and dates are revised, the goal only ever changes by full rewrite, every change logged with a date) — then check Imani's week-six entry against it: hours restated, target date moved two weeks, goal unchanged."
         }
       ]
     }

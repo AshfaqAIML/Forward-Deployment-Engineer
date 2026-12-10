@@ -120,3 +120,5 @@ lesson({
       why: "The exemplar's structure reproduced the graduation-letter arc from the previous lesson — capabilities with artefacts attached at every stage. The teardown's lesson is method, not talent: publish early, keep claims verifiable, pair every project with reasoning and a recording, and admit one failure per stage — the five patterns the hands-on teardown converts into instructions for your own portfolio, seeded in week one." },
   ],
 });
+
+/* ---------------- 2026 Programme: Course A1 — Module A1-M03, Chapter A1-C08, Lesson A1-C08-L01 ---------------- */

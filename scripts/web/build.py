@@ -86,20 +86,21 @@ def main():
 
     manifest = []  # (filename, content) — EXECUTION ORDER
 
-    # 1. core engine, 2-14. data1 (split: catalogue, foundation lessons, eleven
-    # fda pairs for the 22 authored lessons), 15-25. data2..data9, views, 26. bridge
-    # — numbering kept monotonic alongside scripts/spa/build.mjs (chapter A1-C07).
+    # 1. core engine, 2-16. data1 (split: catalogue, foundation lessons, twelve
+    # fda pairs plus the single fda-25 for the 25 authored lessons), 17-27.
+    # data2..data9, views, 28. bridge — numbering kept monotonic alongside
+    # scripts/spa/build.mjs (chapter A1-C08).
     manifest.append(("01-core.js", parts_src["core.js"]))
     for fname, content in split_data1(parts_src["data1.js"]):
         manifest.append((fname, content))
 
     simple = {
         "core.js": "01-core.js",
-        "data2.js": "15-data2.js", "data3.js": "16-data3.js", "data4.js": "17-data4.js",
-        "data5.js": "18-data5.js", "data6.js": "19-data6.js", "data7.js": "20-data7.js",
-        "data8.js": "21-data8.js", "data9.js": "22-data9.js",
-        "views1.js": "23-views1.js", "views2.js": "24-views2.js", "views3.js": "25-views3.js",
-        "bridge.js": "26-bridge.js",
+        "data2.js": "17-data2.js", "data3.js": "18-data3.js", "data4.js": "19-data4.js",
+        "data5.js": "20-data5.js", "data6.js": "21-data6.js", "data7.js": "22-data7.js",
+        "data8.js": "23-data8.js", "data9.js": "24-data9.js",
+        "views1.js": "25-views1.js", "views2.js": "26-views2.js", "views3.js": "27-views3.js",
+        "bridge.js": "28-bridge.js",
     }
     order = ["data2.js", "data3.js", "data4.js", "data5.js",
              "data6.js", "data7.js", "data8.js", "data9.js",
