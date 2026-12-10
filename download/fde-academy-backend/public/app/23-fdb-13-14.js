@@ -125,3 +125,5 @@ lesson({
       why: "To-whom: the stalled ticket was misrouted between two teams, but the consequence — the readout's evidence — was the sponsor's, so the escalation rode to Priya, whose standing named an owner in a day; escalating the security team's own management would have made two enemies and zero progress. When: after two chases or at the first threat to a milestone, whichever comes first. And the pre-brief — 'Marco and Sofia have seen this note' — is the no-surprises rule applied to the escalation itself: the email that ambushes its own colleagues burns the team to save the sender, and every future escalation from that sender gets read as a threat first and a request second." },
   ],
 });
+
+/* ---------------- 2026 Programme: Course A2 — Module A2-M02, Chapter A2-C05, Lesson A2-C05-L01 ---------------- */
