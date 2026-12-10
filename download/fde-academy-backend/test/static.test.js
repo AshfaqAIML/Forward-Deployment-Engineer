@@ -15,14 +15,14 @@ test("GET / serves the SPA shell; /app/* serves the split chunks", async () => {
     const html = await res.text();
     // the shell carries the numbered chunk script tags in load order
     assert.ok(html.includes('<script src="app/01-core.js"></script>'), "first chunk tag present");
-    assert.ok(html.includes('<script src="app/23-bridge.js"></script>'), "bridge chunk tag present");
-    assert.ok(html.indexOf("app/23-bridge.js") > html.indexOf("app/01-core.js"), "chunks load in order");
+    assert.ok(html.includes('<script src="app/24-bridge.js"></script>'), "bridge chunk tag present");
+    assert.ok(html.indexOf("app/24-bridge.js") > html.indexOf("app/01-core.js"), "chunks load in order");
     assert.ok(html.includes("FDE Academy"), "branded page");
     // the chunks are served from public/app/
     const core = await fetch(ctx.base + "/app/01-core.js");
     assert.equal(core.status, 200);
     assert.ok((await core.text()).length > 10000, "core chunk is real content");
-    const bridge = await fetch(ctx.base + "/app/23-bridge.js");
+    const bridge = await fetch(ctx.base + "/app/24-bridge.js");
     assert.equal(bridge.status, 200);
     assert.ok((await bridge.text()).includes("live-platform bridge"), "bridge script present");
   } finally {
@@ -63,7 +63,7 @@ test("download format selection: DOCX and PDF requests return distinct files", a
   try {
     const admin = await ctx.loginDemo("admin");
     // publish two tiny but real editions through the CMS (as an author would)
-    const fakeDocx = Buffer.from([0x50, 0x6b, 0x03, 0x04, ...Buffer.alloc(64, 0x07)]);
+    const fakeDocx = Buffer.from([0x50, 0x4b, 0x03, 0x04, ...Buffer.alloc(64, 0x07)]);
     const fakePdf = Buffer.concat([Buffer.from("%PDF-1.7\n"), Buffer.alloc(64, 0x09)]);
     const up = async (buf, name) => {
       const res = await fetch(ctx.base + `/api/v1/admin/cms/uploads?kind=book&filename=${name}`, {
@@ -94,7 +94,7 @@ test("download format selection: DOCX and PDF requests return distinct files", a
     const d2 = await fetch(ctx.base + pdfIss.json.downloadUrl, { headers: { authorization: `Bearer ${student.token}` } });
     const docx = Buffer.from(await d1.arrayBuffer());
     const pdf = Buffer.from(await d2.arrayBuffer());
-    assert.equal(docx[0], 0x50); assert.equal(docx[1], 0x6b);   // PK: docx is a zip
+    assert.equal(docx[0], 0x50); assert.equal(docx[1], 0x4b);   // PK: docx is a zip
     assert.equal(pdf.subarray(0, 4).toString(), "%PDF");
   } finally { await ctx.close(); }
 });

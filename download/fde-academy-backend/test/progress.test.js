@@ -20,8 +20,8 @@ test("dashboard progress is computed from recorded activity, never client claims
     await h.call("POST", `/api/v1/me/progress/lessons/${lessonId}/complete`, { token: u.token, body: {} });
     const prog = await h.call("GET", "/api/v1/me/progress", { token: u.token });
     assert.equal(prog.json.lessonsDone, 4);
-    assert.equal(prog.json.lessonsTotal, 46); // 34 foundation + fda-1…12 (2026 programme)
-    assert.equal(prog.json.overallPct, Math.round(400 / 46));
+    assert.equal(prog.json.lessonsTotal, 52); // 34 foundation + fda-1…18 (2026 programme)
+    assert.equal(prog.json.overallPct, Math.round(400 / 52));
     assert.equal(prog.json.currentStageNumber, 2);       // still stage 2 lessons left
     assert.equal(prog.json.recommendedLesson.code, "fm-2");
     assert.ok(prog.json.recentAttempts.length >= 1);

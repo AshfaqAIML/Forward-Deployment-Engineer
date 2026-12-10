@@ -31,7 +31,7 @@ test("the tree exposes the full structure with mathematics ordered first", async
         }
       }
     }
-    assert.equal(lessons, 46); // 34 foundation lessons + fda-1…12 (2026 programme)
+    assert.equal(lessons, 52); // 34 foundation lessons + fda-1…18 (2026 programme)
     // books and projects are attached to their stages
     const withBooks = tree.filter(s => s.books.length > 0);
     assert.ok(withBooks.length >= 2);

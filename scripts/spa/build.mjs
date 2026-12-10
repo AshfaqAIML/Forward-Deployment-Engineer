@@ -192,22 +192,25 @@ function main() {
   const chunks = [
     ["01-core.js", patched["core"]],
     ...data1Chunks,
-    ["12-data2.js", parts[2]],
-    ["13-data3.js", parts[3]],
-    ["14-data4.js", parts[4]],
-    ["15-data5.js", parts[5]],
-    ["16-data6.js", patched["data6"]],
-    ["17-data7.js", parts[7]],
-    ["18-data8.js", parts[8]],
-    ["19-data9.js", patched["data9"]],
-    ["20-views1.js", patched["views1"]],
-    ["21-views2.js", parts[11]],
-    ["22-views3.js", patched["views3"]],
-    ["23-bridge.js", bridge],
+    /* With 18 fda lessons the pairs fill chunks 04-12, so data2..views3 move to
+       13-23, the bridge to 24 and the Schools section to 25-26 (chapter A1-C06
+       round; keep this list and manifest.chunkPlan in lockstep). */
+    ["13-data2.js", parts[2]],
+    ["14-data3.js", parts[3]],
+    ["15-data4.js", parts[4]],
+    ["16-data5.js", parts[5]],
+    ["17-data6.js", patched["data6"]],
+    ["18-data7.js", parts[7]],
+    ["19-data8.js", parts[8]],
+    ["20-data9.js", patched["data9"]],
+    ["21-views1.js", patched["views1"]],
+    ["22-views2.js", parts[11]],
+    ["23-views3.js", patched["views3"]],
+    ["24-bridge.js", bridge],
     /* The Schools section (December 2026 restructure): the 18 master-curriculum
        schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
-    ["24-data-schools.js", schoolsData()],
-    ["25-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
+    ["25-data-schools.js", schoolsData()],
+    ["26-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
   ];
 
   const names = chunks.map(c => c[0]);
