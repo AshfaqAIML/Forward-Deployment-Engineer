@@ -3280,3 +3280,87 @@ Saying No, Offering Alternatives and Escalating Well) — opens module
 A2-M02, per `FDE_Programme_Progress.md` (next entry A2-C04-L01). After
 any chapter lands, re-run `python3 scripts/progress/progress_chart.py`
 and update the README badge/position line so the chart stays current.
+
+## Round 82 — Chapter A2-C04 (module A2-M02 opens) — 2026-12-10
+
+Client instruction: "next" — continue the chapter-by-chapter content
+generation from the progress ledger's next entry. Chapter A2-C04 — The
+Consulting Mindset: Expectations, Trust and Difficult Conversations (module
+A2-M02's first chapter, three lessons, 3.0 guided hours) authored,
+integrated, verified, committed and pushed.
+
+- **Lessons authored (fdb-12/13/14):** L01 Earning Trusted-Advisor
+  Status: Consulting Behaviours That Work (60 min — the trusted-advisor
+  ladder from vendor to partner; homework before every touch; ownership
+  end to end; candour; small promises always kept; the rubric: Vendor-Victor
+  2/10 vs Advisor-Amara 10/10); L02 Expectation Management: Scope,
+  Timelines and Bad News Early (90 min — implicit expectations made
+  explicit; honest buffers and the under-promise discipline; bad news
+  early with options; the five-part reset anatomy; same-day written
+  confirmation); L03 Saying No, Offering Alternatives and Escalating Well
+  (30 min — the no-with-alternatives pattern; the change-control redirect;
+  the four-part blameless escalation; escalation path and moment).
+- **Meridian week 10 (case-facts extension `A2C04` + Rafael Ortiz):** the
+  readout preview with Diane Kessler's office and the unrequested
+  competitive analysis (the nine-thousand-pack candour line — "she did
+  the CFO's job"); the Monday 09:15 retention discovery (decision log
+  30 days, CR-123 quoted ten working days — a two-week slip reported on
+  day one with two recovery options, the nightly export winning); the
+  misrouted data-access request SEC-2291 (44 hours stalled, the blameless
+  escalation answered within 48 hours — the syllabus's third example in
+  real time); the coffee-machine scope-creep request (the no-with-
+  alternatives reply, CR-124, the free favour converted into a paid change
+  order).
+- **Coverage:** `coverage_check_a2c04.py` FULL COVERAGE (65/65 — lesson
+  fields for all three units + all six chapter terms, three chapter
+  examples, applications and exercises distributed across the chapter).
+- **Integration:** `integrate_a2c04.py` (three authored files appended
+  verbatim to `scripts/web/data1.js`, 3429 lines); `update_seed_lessons_
+  a2c04.mjs` — seed at **73 lessons + 73 quizzes** (70→73; A2-M02's first
+  chapter registered in moduleChapters; full simplerExample/nextChallenge
+  enrichment); `patch_backend_tests_a2c04.py` (counts 70→73, percentage
+  assertions 500/73 and 400/73, static bridge chunk 34→35) — **114/114**
+  backend tests.
+- **Build system:** manifest fdbFiles 11→14 entries (suffix contract
+  re-tipped: fdb-11 now double-separated, fdb-14 the tail); chunkPlan
+  **36→37 chunks** — fourteen fdb lessons pair evenly into 17-23
+  (22-fdb-11-12 + 23-fdb-13-14; the singleton chunk is gone), pushing
+  data2..views3 to 24-34, the bridge to 35, Schools to 36-37; build.mjs
+  tail list + comment renumbered to match. schools-views.js School A
+  statebox: "…through its first four chapters (14 of 20 lessons)".
+- **Verification:** catalogue_check 45/45; sync.py A/C/D green (B
+  inherited-superseded as documented since Round 74); headless render
+  checks green on BOTH editions — single-file (1464 KB, 3 lessons + course
+  + courses pages) and the served 37-chunk split deployment (schools
+  pages, taught chips, four-chapter statebox, mcourse/A2 accordion with
+  module A2-M02 and chapter A2-C04); smoke_test_spa 21/21; document
+  editions (docx + pdf) for all three units — verify_pdf ALL CHECKS
+  PASSED.
+- **Chart:** `scripts/progress/progress_chart.py` re-run from the updated
+  ledger — 39/988 (3.9%) · School A 39/45 · 12 chapters · 4 complete
+  modules (A2-M02 open at 1 of 3) · 39 h; self-check assertions updated
+  (39 lessons, A2 14, 12 chapters); four-panel ink check clean, nothing
+  clipped; a copy exported to the workspace download folder
+  (`FDE_Programme_Progress_Chart.png`).
+- **README refreshed:** badge 39/988 · 12 chapters live; chapter table
+  gains the A2-C04 row (module A2-M02 opens), remaining row 276 chapters
+  / 949 lessons; position line 39/988 (3.9%) · 12 of 288 chapters · 4 of
+  109 modules complete · 39 of 1,130 h; platform-integration state 73+73
+  seed, 37-chunk split deployment.
+- **Delivery:** full-files commit and push to `main` (this round's
+  commits) — content commit (lessons, build system, deployment, seed,
+  tests, document editions, round tooling) + records commit (progress
+  record, TRACKING, worklog).
+
+### Status and next task
+
+Programme: 39 of 988 lessons live (3.9%); School A 39 of 45; Course A2
+14 of 20 — module A2-M01 complete, module A2-M02 open at chapter A2-C04
+of three. On the client's **NEXT**: chapter A2-C05 — Delivery Teams,
+Remote Collaboration and Time Management (three lessons: L01 Roles on a
+Delivery Team: FDE, PM, SWE and Customer Counterparts · L02 Remote
+Collaboration Tools, Hybrid Meetings and Etiquette · L03 Time Management
+for Field Engineers: Calendars, Focus and Travel) — chapter two of
+module A2-M02, per `FDE_Programme_Progress.md` (next entry A2-C05-L01).
+After any chapter lands, re-run `python3 scripts/progress/progress_chart.py`
+and update the README badge/position line so the chart stays current.

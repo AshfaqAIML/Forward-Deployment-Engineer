@@ -146,12 +146,12 @@ for course, ch, _ls, _h, date in completed:
     chapters_by_date[date].add((course, ch))
 
 # ── Sanity checks against the ledger's own snapshot ──
-assert n_done == 36, f"expected 36 completed lessons, parsed {n_done}"
-assert abs(done_hours_total - 36.0) < 1e-9, done_hours_total
+assert n_done == 39, f"expected 39 completed lessons, parsed {n_done}"
+assert abs(done_hours_total - 39.0) < 1e-9, done_hours_total
 assert total_lessons == 988 and total_chapters == 288, (total_lessons, total_chapters)
 assert total_modules == 109 and abs(total_hours - 1130.0) < 1e-9
-assert done_by_course["A1"] == 25 and done_by_course["A2"] == 11
-assert n_done_chapters == 11 and n_done_modules == 4
+assert done_by_course["A1"] == 25 and done_by_course["A2"] == 14
+assert n_done_chapters == 12 and n_done_modules == 4  # A2-M02 open (1 of 3 chapters), not yet complete
 
 school_a_total = sum(courses[c]["lessons"] for c in school_courses["A"])
 school_a_done = sum(done_by_course[c] for c in school_courses["A"])
@@ -306,7 +306,7 @@ handles = [Patch(facecolor=ACCENT_LIGHT, label="Lessons generated that day"),
            plt.Line2D([0], [0], color=ACCENT, lw=2.5, marker="o",
                       markerfacecolor="white", label="Cumulative total")]
 ax4.legend(handles=handles, loc="upper left", fontsize=9, ncol=1)
-ax4.set_title("Generation timeline — 36 lessons in three working days",
+ax4.set_title("Generation timeline — 39 lessons in three working days",
               loc="left", color=INK)
 
 # footer
