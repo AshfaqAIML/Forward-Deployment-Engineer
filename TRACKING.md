@@ -79,7 +79,7 @@ separately below.
 | Schools | 7 | s1–s7 (A–G) |
 | Courses in catalogue | 52 | 51 numbered (A1–G8) + Start Here |
 | Platform `published` | 6 | s1-c0, s1-c2, s1-c3, s1-c4, s1-c5, s1-c6 |
-| Platform `in progress` | 4 | s1-c1, s3-c2, s6-c5, fde_a1 (2026 track) |
+| Platform `in progress` | 5 | s1-c1, s3-c2, s6-c5, fde_a1, fde_a2 (2026 track) |
 | Platform `planned` | 44 | of which 12 have no authored syllabus yet |
 | Book chapters generated (s1, courses 1–5) | **109** | C1 38/38 · C2 15/58 · C3 6/57 · C4 11/33 · C5 39/39 |
 | Book chapters remaining in opened courses | 116 | C2 43 · C3 51 · C4 22 |
@@ -325,7 +325,7 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 |---|---|
 | School A — FDE Orientation and Programme Foundations | school key `S`, stage `ps1` (number 19) |
 | Course A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model | course `fde_a1` (code-less, like `start`), in progress, syllabus live (25 lessons listed) |
-| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, planned, syllabus planned (20 lessons listed) |
+| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, in progress, syllabus live (20 lessons listed, 4 authored — A2-C01) |
 | Lesson A1-C01-L01 | platform lesson `fda-1` (90 min), quiz `quiz-fda-1` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L02 | platform lesson `fda-2` (60 min), quiz `quiz-fda-2` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L03 | platform lesson `fda-3` (30 min), quiz `quiz-fda-3` — generated, integrated, verified 2026-12-08; chapter A1-C01 complete (3 of 3 lessons) |
@@ -351,15 +351,21 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A1-C08-L01 | platform lesson `fda-23` (60 min), quiz `quiz-fda-23` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C08-L02 | platform lesson `fda-24` (60 min), quiz `quiz-fda-24` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C08-L03 | platform lesson `fda-25` (60 min), quiz `quiz-fda-25` — generated, integrated, verified 2026-12-10; chapter A1-C08 complete (3 of 3) — module A1-M03 complete and Course A1 complete (25 of 25 — the programme's first finished course) |
+| Lesson A2-C01-L01 | platform lesson `fdb-1` (60 min), quiz `quiz-fdb-1` — generated, integrated, verified 2026-12-10 — Course A2 opens (first fdb-prefix lesson) |
+| Lesson A2-C01-L02 | platform lesson `fdb-2` (90 min), quiz `quiz-fdb-2` — generated, integrated, verified 2026-12-10 |
+| Lesson A2-C01-L03 | platform lesson `fdb-3` (60 min), quiz `quiz-fdb-3` — generated, integrated, verified 2026-12-10 |
+| Lesson A2-C01-L04 | platform lesson `fdb-4` (30 min), quiz `quiz-fdb-4` — generated, integrated, verified 2026-12-10; chapter A2-C01 complete (4 of 4) — Course A2 open at 4 of 20 |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 25 of 988 programme lessons live (chapters A1-C01 through A1-C08
-complete — Course A1 finished: fda-1 … fda-25; 59 lessons and
-59 quizzes in the seed, 114/114 backend tests; split deployment at 30
-chunks). School A: 25 of 45. Course A1: 25 of 25 — complete. Content
-generation is chapter-by-chapter under the revised Prompt 4 workflow
-(master-curriculum order, stop after each chapter) — see
-`FDE_Programme_Progress.md` for the ledger and the next entry (A2-C01-L01,
-which opens Course A2 — Professional Working Practices for Customer-Facing
-Engineers).
+Status: 29 of 988 programme lessons live (chapters A1-C01 through A1-C08
+and A2-C01 complete — Course A1 finished: fda-1 … fda-25; Course A2 open:
+fdb-1 … fdb-4 of 20; 63 lessons and 63 quizzes in the seed, 114/114 backend
+tests; split deployment at 32 chunks — the fdb course prefix joins fda in
+scripts/spa/build.mjs). School A: 29 of 45. Course A1: 25 of 25 — complete.
+Course A2: 4 of 20 — open, first chapter (A2-C01, Writing Emails and Status
+Updates That Customers Read) complete. Content generation is
+chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
+order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
+ledger and the next entry (A2-C02-L01 — Before the Meeting: Agendas, Roles
+and Desired Outcomes, which opens chapter A2-C02 of module A2-M01).

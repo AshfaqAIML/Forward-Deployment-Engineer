@@ -14,11 +14,11 @@ curriculum dataset, and continue from `Next entry`.
 | Website prompt source | `upload/FDE Website Content.pdf` — Prompts 1–11 (global instructions + content-creation prompt series) |
 | Initial content-generation entry | A1-C01-L01 (page 22 of the master curriculum PDF) |
 | Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) · A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h) · A1-C07-L02 — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery (1 h) · A1-C07-L03 — The Assessment Model: Quizzes, Assignments, Projects and Gates (1 h) · A1-C07-L04 — Portfolio-First Learning: Evidence over Certificates (1 h) · A1-C08-L01 — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish (1 h) · A1-C08-L02 — Your Learning Environment: Notes, Tasks and Reference Tracking (1 h) · A1-C08-L03 — Drafting the Personal Learning Plan (1 h) |
-| Current position | A1-C08-L03 — generated, integrated, verified (2026-12-10); **chapter A1-C08 complete (3 of 3 lessons) — module A1-M03 complete and Course A1 complete (25 of 25 lessons — the programme's first finished course)** |
-| Next entry | **A2-C01-L01 — Email Anatomy: Subject Lines, Opening Context and One Clear Ask (1 h)** |
-| Pending units | 963 of 988, in master-curriculum order: the remaining 20 School A lessons are all of Course A2 (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
-| Implementation status | Platform lessons `fda-1` … `fda-25`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 30 chunks since A1-C08); backend seed at 59 lessons + 59 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45; full syllabus-coverage verification passing for all eight chapters; document editions delivered for C01–C08 |
-| Progress snapshot | Programme: 25 of 988 lessons (2.5%). School A: 25 of 45. Course A1: 25 of 25 — **complete**. Modules A1-M01/M02/M03 complete. Chapters A1-C01 through A1-C08 complete. Next: Course A2 (20 lessons, A2-C01 onward). |
+| Current position | A2-C01-L04 — generated, integrated, verified (2026-12-10); **chapter A2-C01 complete (4 of 4 lessons) — Course A2 open on the platform (4 of 20)** |
+| Next entry | **A2-C02-L01 — Before the Meeting: Agendas, Roles and Desired Outcomes (1 h)** |
+| Pending units | 959 of 988, in master-curriculum order: the remaining 16 School A lessons are all of Course A2 (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
+| Implementation status | Platform lessons `fda-1` … `fda-25` + `fdb-1` … `fdb-4`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 32 chunks since A2-C01 — the fdb course prefix joins the fda prefix in the build); backend seed at 63 lessons + 63 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45 (honest counts 6 published · 5 in progress · 43 planned); full syllabus-coverage verification passing for all nine chapters (A1 C01–C08, A2 C01); document editions delivered for A1 C01–C08 and A2 C01; Courses-section fde_a2 flipped planned → in_progress, Schools section shows A1 complete + A2 taught |
+| Progress snapshot | Programme: 29 of 988 lessons (2.9%). School A: 29 of 45. Course A1: 25 of 25 — complete. Course A2: 4 of 20 — **open**, first chapter complete. Modules A1-M01/M02/M03 and A2-M01 (1 of 3 chapters) complete or open. Chapters A1-C01 through A1-C08 and A2-C01 complete. Next: A2-C02 onward. |
 
 ---
 
@@ -84,15 +84,19 @@ curriculum dataset, and continue from `Next entry`.
 | A1-C08-L01 | The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish | 1.0 h | generated, integrated, verified — platform lesson `fda-23`; quiz `quiz-fda-23` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A1-C08-L02 | Your Learning Environment: Notes, Tasks and Reference Tracking | 1.0 h | generated, integrated, verified — platform lesson `fda-24`; quiz `quiz-fda-24` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A1-C08-L03 | Drafting the Personal Learning Plan | 1.0 h | generated, integrated, verified — platform lesson `fda-25`; quiz `quiz-fda-25` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A1-C08 complete, module A1-M03 complete, Course A1 complete |
+| A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | generated, integrated, verified — platform lesson `fdb-1`; quiz `quiz-fdb-1` (3 questions); coverage_check_a2c01 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — Course A2 opens (first lesson of the 20-lesson course) |
+| A2-C01-L02 | The Weekly Status Update: Progress, Plan, Risks and Asks | 1.5 h | generated, integrated, verified — platform lesson `fdb-2`; quiz `quiz-fdb-2` (3 questions); coverage_check_a2c01 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A2-C01-L03 | Tone, Register and Plain Language for Customer-Facing Engineers | 1.0 h | generated, integrated, verified — platform lesson `fdb-3`; quiz `quiz-fdb-3` (3 questions); coverage_check_a2c01 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A2-C01-L04 | The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading | 0.5 h | generated, integrated, verified — platform lesson `fdb-4`; quiz `quiz-fdb-4` (3 questions); coverage_check_a2c01 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A2-C01 complete (4 of 4, the programme's second four-lesson chapter) |
 
-## Pending School A units (in order — 20 remaining, all Course A2)
+## Pending School A units (in order — 16 remaining, all Course A2)
 
 | Unit | Lesson title | Hours | Status |
 |---|---|---|---|
-| A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | pending (next chapter) |
-| A2-C01-L02 | The Weekly Status Update: Progress, Plan, Risks and Asks | 1.5 h | pending |
-| A2-C01-L03 | Tone, Register and Plain Language for Customer-Facing Engineers | 1.0 h | pending |
-| A2-C01-L04 | The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading | 0.5 h | pending |
+| A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | **done** — see ledger above |
+| A2-C01-L02 | The Weekly Status Update: Progress, Plan, Risks and Asks | 1.5 h | **done** — see ledger above |
+| A2-C01-L03 | Tone, Register and Plain Language for Customer-Facing Engineers | 1.0 h | **done** — see ledger above |
+| A2-C01-L04 | The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading | 0.5 h | **done** — see ledger above |
 | A2-C02-L01 | Before the Meeting: Agendas, Roles and Desired Outcomes | 1.0 h | pending |
 | A2-C02-L02 | Live Note-Taking: Capturing Decisions, Actions and Open Questions | 1.0 h | pending |
 | A2-C02-L03 | Publishing Minutes and Chasing Action Items | 1.0 h | pending |
@@ -371,3 +375,47 @@ exactly as the master curriculum specifies them.
   updated. Chapter A1-C08 complete — **module A1-M03 complete and Course A1
   complete (25 of 25 lessons — the programme's first finished course)**.
   Stopped — awaiting NEXT (next entry: A2-C01-L01).
+
+- **2026-12-10 — Round 78 (chapter A2-C01 round, Course A2 opens).** Client
+  instruction: "next" — chapter A2-C01 (L01–L04) in one response, integrated,
+  verified, committed and pushed to GitHub. All four lessons generated under
+  the binding rules — every topic, concept, term, example and hands-on
+  element of their syllabus entries covered, machine-checked by
+  `coverage_check_a2c01.py`: FULL COVERAGE (lesson fields + all six chapter
+  terms + the three chapter examples, applications and exercises across the
+  chapter). The course's running case study — Meridian Bank's document
+  automation pilot (12 weeks, Priya Raman the sponsor, Marco Delgado the busy
+  IT lead, Nadia Haddad the frontline reviewer, Wei Chen the PM; the R-07
+  sandbox rate-limit story supplies the chapter's demonstrations) — is
+  defined once in `a2_meridian_case_facts.py` and reused verbatim across the
+  four lessons. Integrated as platform lessons `fdb-1` (60 min), `fdb-2`
+  (90 min), `fdb-3` (60 min) and `fdb-4` (30 min) — the first `fdb`-prefix
+  course after `fda` — with quizzes `quiz-fdb-1`…`quiz-fdb-4` and full
+  simplerExample/nextChallenge enrichment; seed at 63 lessons + 63 quizzes
+  (moduleChapters entry for the new chapter filled; fde_a2 course record
+  flipped to in_progress in seed, catalogue and syllabus); tests updated to
+  63 (percentage assertions 500/63 and 400/63; rbac 10→11 and contentPublish
+  11→12 available-course counts) — 114/114 backend tests. Build system: the
+  SPA build gained the per-course lesson-prefix generalization (fd+prefix,
+  pairs never span courses), manifest `fdbFiles`, and chunk renumber 17-fdb-
+  01-02/18-fdb-03-04 pushing data2..views3 to 19-29, bridge to 30 and Schools
+  to 31-32 (32 chunks, 29 fd lessons embedded). data1-catalogue.patch carries
+  the fde_a2 in_progress flip (edited directly — the December-restructure
+  groupLabel changes live only in the patch, so regeneration from
+  scripts/web/data1.js would regress them; the new
+  `scripts/spa/tools/regen-patches.mjs` regenerates data6 only, with the
+  trap documented). data6.patch: fde_a2 syllabus planned → live, note
+  updated. schools-views.js: School A statebox now reads "A1 is complete on
+  the platform (25 lessons) and A2 is now being taught, from its first
+  chapter". Verification: catalogue_check 45/45 (honest counts line now
+  6 published · 5 in progress · 43 planned · 1 optional); sync.py A/C/D green
+  (B superseded as documented since Round 74); headless render of all four
+  lesson pages + fde_a2 course page + courses page green on BOTH the
+  single-file edition and the served split deployment (schools pages,
+  taught chips, mcourse/A2 accordion with the new chapter all verified
+  against the live backend server); smoke_test_spa 21/21; document editions
+  (docx + PDF) for all four units generated and verified page-by-page
+  (8–9 pages, no placeholders, no blank pages, `verify_pdf.py` ALL CHECKS
+  PASSED, the 40-word/150-word/90-word demonstration texts machine-counted
+  exact before embedding). Chapter A2-C01 complete — Course A2 open at
+  4 of 20. Stopped — awaiting NEXT (next entry: A2-C02-L01).
