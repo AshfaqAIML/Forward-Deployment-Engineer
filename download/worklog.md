@@ -3094,69 +3094,119 @@ and the Hour Map (L01) · Stage-by-Stage Tour (L02) · The Assessment Model
 (L03) · Portfolio-First Learning (L04) — module A1-M03 opens, per
 `FDE_Programme_Progress.md` (next entry A1-C07-L01).
 
-## Entry — Round 78: Course A2 opens — chapter A2-C01 "Writing Emails and Status Updates That Customers Read", all 4 lessons (2026-12-10)
+## Round 76 — Chapter A1-C07 (module A1-M03 opens; first four-lesson chapter) — 2026-12-10
 
-**Why:** Course A1 finished at Round 77 (25 of 25); the master-curriculum order
-continues with Course A2's first chapter (4 lessons: 60 + 90 + 60 + 30 minutes
-— the second four-lesson chapter in the programme). Client instruction: "next".
+Client instruction: "next". Executed the established chapter round for
+A1-C07 — Programme Roadmap, Portfolio-First Learning and Personal Study
+System, chapter 1: The Programme Roadmap: Stages, Schools and
+Portfolio-First Learning, all four lessons (the programme's first
+four-lesson chapter).
 
-**Work completed:**
-- Four lessons authored under the binding coverage rules (every topic, concept,
-  term, example and hands-on element verbatim-covered; `coverage_check_a2c01.py`
-  FULL COVERAGE — lesson fields, all six chapter terms, the three chapter
-  examples, applications and exercises across the chapter). Lesson ids fdb-1…
-  fdb-4 — the first fdb-prefix (Course A2) lessons; quizzes quiz-fdb-1…4 with
-  full simplerExample/nextChallenge enrichment.
-- The course's running case study defined once (`a2_meridian_case_facts.py`)
-  and reused verbatim: Meridian Bank's 12-week commercial-lending document
-  automation pilot — Priya Raman (sponsor), Marco Delgado (busy IT lead),
-  Nadia Haddad (frontline reviewer), Wei Chen (PM), Diane Kessler (CFO); the
-  R-07 sandbox rate-limit discovery supplies the chapter's demonstrations
-  (the 40-word instant-yes email, the W05 early-warning update Priya forwarded
-  to her division, the three-register integration update, and the 150→90-word
-  editing pass — every word-count claim machine-verified exact).
-- Build system generalization: `scripts/spa/build.mjs` now splits the 2026
-  programme lessons per course prefix (fd+prefix; a pair never spans courses),
-  manifest carries `fdbFiles`, chunks renumber 17-fdb-01-02 / 18-fdb-03-04 →
-  data2..views3 at 19-29, bridge at 30, Schools at 31-32 — 32 chunks, 29 fd
-  lessons embedded, all syntax-checked.
-- Status flips: fde_a2 catalogue planned → in_progress (patch edited directly
-  — regenerating data1-catalogue from scripts/web/data1.js would regress the
-  December-restructure groupLabel changes that live only in the patch; new
-  `scripts/spa/tools/regen-patches.mjs` regenerates data6 only, with the trap
-  documented); fde_a2 syllabus planned → live (data6.patch + web copy);
-  seed course record → in_progress; Schools section statebox: "A1 is complete
-  on the platform (25 lessons) and A2 is now being taught, from its first
-  chapter" — the taught badge's claim becomes true.
-- Seed at 63 lessons + 63 quizzes (moduleChapters entry for the new chapter
-  filled); backend tests patched 59→63 plus the two available-course count
-  assertions (rbac 10→11, contentPublish 11→12) — **114/114 pass**.
-- Verification: catalogue_check 45/45 (honest counts 6 published · 5 in
-  progress · 43 planned · 1 optional); sync.py A/C/D green (B superseded as
-  documented since Round 74); render checks green on BOTH editions —
-  single-file and the served split deployment against the live backend
-  server (schools pages, taught chips, mcourse/A2 accordion verified);
-  smoke_test_spa 21/21; four docx + four PDF editions verified page-by-page
-  (8–9 pages each, no blank pages, no placeholders).
+- Lessons authored `fda19/20/21/22_lesson.js` under the binding rules;
+  `coverage_check_c07.py` FULL COVERAGE (lesson fields for all four units,
+  six chapter terms, three chapter examples, three chapter applications,
+  four chapter exercises). Programme facts taught from the PDF v1.0
+  architecture only — stages/weeks/hours/schools, six-level assessment
+  model, capstone rubric and pass rule, seventeen-project ladder, the
+  42-course sequence. The pre-v1.0 draft's four-point rubric scale and
+  AI-use policy were deliberately not taught (not in the approved PDF).
+- One integration lesson learned and recorded: after
+  `update_seed_lessons_c07.mjs`, `apply_to_seed.mjs` must run to attach
+  the new codes to `moduleChapters`; without it the quiz insert carries a
+  NULL lesson_id and the pglite suite fails the `quizzes_check`
+  constraint (114/114 green after the fix; seed 52→56 lessons + quizzes).
+- Split deployment grew to 28 chunks (eleven fda pairs 04–14, data2..
+  views3 at 15–25, bridge 26, Schools 27–28); `scripts/web/build.py`'s
+  transient chunk map renumbered alongside; single-file edition 995 KB.
+  Tests patched to 56 (500/56, 400/56, bridge chunk 26). catalogue_check
+  45/45; sync.py A, C, D green (B inherited-superseded by Round 74
+  design). Render checks ALL GREEN over both editions (schools pages
+  gated to the split edition, which is where they live since Round 74;
+  school-A page shows the "Taught on the platform" chips — MCS_TAUGHT
+  needed no change, A1 has mapped to fde_a1 since Round 74).
+- Document editions: four docx + four pdf (8 pages each), verify_pdf
+  ALL CHECKS PASSED.
+- Delivery: full-files git push (see the commit after 51189c4) — lesson
+  texts, round tooling, build system (manifest + build.mjs + web build.py),
+  the 28-chunk deployment, the 56-lesson seed with its four patched test
+  files, the single-file edition, the eight document editions and the
+  records (FDE_Programme_Progress.md, TRACKING.md).
 
-**Files changed:** 4 new lesson sources (scripts/fde_programme/fdb1…4_lesson.js
-+ integration/seed/test/coverage/render/docgen tooling for the round),
-a2_meridian_case_facts.py, scripts/spa/{build.mjs,manifest.json,patches/data1-
-catalogue.patch,patches/data6.patch,parts/schools-views.js,tools/regen-patches.mjs},
-scripts/web/{data1.js,data6.js,build.py-rebuilt editions}, the 32-chunk
-deployment + single-file edition, the 63-lesson seed + 4 patched test files +
-2 count fixes, 8 document editions (4 docx + 4 pdf), records
-(FDE_Programme_Progress.md, TRACKING.md, this worklog).
+### Status and next task
 
-**Tests executed (actual results):** coverage_check_a2c01.py FULL COVERAGE;
-catalogue_check 45/45; sync.py A/C/D PASS; backend suite 114/114 exit 0;
-render checks PASS on both editions; smoke_test_spa 21/21; verify_pdf ALL
-CHECKS PASSED ×4; pixel sweep 0 blank pages.
+Programme: 22 of 988 lessons live (2.2%); School A 22 of 45; Course A1
+22 of 25; chapters A1-C01 through A1-C07 complete — **module A1-M03
+open**. On the client's **NEXT**: chapter A1-C08 — Building a Personal
+Study System That Survives 48 Weeks: The Weekly Study Workflow (L01) ·
+Your Learning Environment (L02) · Drafting the Personal Learning Plan
+(L03) — which completes Course A1, per `FDE_Programme_Progress.md`
+(next entry A1-C08-L01).
 
-**Programme status:** 29 of 988 lessons live (2.9%); School A 29 of 45;
-Course A1 25 of 25 complete; Course A2 4 of 20 — open, first chapter complete.
+## Round 80 — Chapter A2-C03 (module A2-M01 complete) — 2026-12-10
 
-**Exact next task:** chapter A2-C02 — Meeting Preparation, Notes and
-Action-First Follow-Up (L01 Before the Meeting: Agendas, Roles and Desired
-Outcomes · L02 Live Note-Taking · L03 Publishing Minutes and Chasing Action
-Items · L04 Async-First Collaboration) — per FDE_Programme_Progress.md.
+Client instruction: "next". Executed the established chapter round for
+A2-C03 — Engineer Documentation: Runbooks, READMEs and Knowledge Habits, all
+three lessons, closing module A2-M01 (Engineering Communication and
+Documentation Fundamentals).
+
+- Lessons authored `fdb9/10/11_lesson.js` under the binding rules (every
+  topic, concept, term, example and hands-on element of the syllabus
+  entries); `coverage_check_a2c03.py`: FULL COVERAGE (65/65 — lesson fields
+  for all three units, all six chapter terms, the three chapter examples,
+  applications and exercises). The case study runs UAT week 9: Priya's
+  handover line opens it ("act on without you in the room"); the 02:14
+  token-expiry stall (PLAT-2407) supplies the runbook arc — Peter Novak's
+  wall-of-text night (612 words, 'night batch stuff', recovery by phone at
+  02:58), the five-pass restructure (skeleton, step list, warnings,
+  placeholders and code blocks, search), the two-page-to-one-page cut, the
+  peer test passed cold by Wei Chen, and the solo 02:41 recovery when the
+  stall recurred; the README payoff lands Thursday (Sofia Reyes runs the
+  UAT pipeline on day one); DR-01/DR-02 prevent the preprocessing
+  relitigation in ninety seconds; L03 closes the module with the
+  documentation habit (capture-then-organise, four team norms, quarterly
+  prune, Friday 16:30 slot as a habit loop, the five-year-old wiki's
+  naming-discipline proof) and the commitment ritual. New facts recorded in
+  `a2_meridian_case_facts.py` (A2C03 section).
+- Platform integration: data1.js at 36 fd lessons (25 fda + 11 fdb);
+  backend seed at 70 lessons + 70 quizzes with full
+  simplerExample/nextChallenge enrichment (`update_seed_lessons_a2c03.mjs`,
+  moduleChapters A2-C03 filled); tests updated 67→70 (500/70, 400/70,
+  static bridge 32→34) — **114/114** backend tests (`FDE_DB=pglite npm test`,
+  after reinstalling the pglite dev dependency the sandbox recycle had
+  cleared).
+- Deployment: split deployment grows to **36 chunks** — fdbFiles re-tipped
+  to eleven entries (fdb-8 double separator, fdb-11 the tail), chunkPlan
+  gains 21-fdb-09-10 and 22-fdb-11, data2..views3 move to 23-33, bridge to
+  34, Schools to 35-36; build.mjs tail list renumbered;
+  schools-views.js statebox now reads A2 taught "through its first three
+  chapters (11 of 20 lessons)". Single-file edition rebuilt (1372 KB).
+  No patch changes this round.
+- Verification: catalogue_check 45/45; sync.py A, C, D green (B
+  inherited-superseded since Round 74); render checks green on BOTH the
+  single-file edition and the served split deployment (lesson pages, course
+  page with the new chapter, courses page, schools pages, taught chips,
+  three-chapter statebox, mcourse/A2 accordion); smoke_test_spa 21/21
+  (the one console error is the documented expected /api/v1/health 404).
+- Document editions: three docx + three pdf (9/10/8 pages) via
+  `prompt4_unit_a2c03.py`; `verify_a2c03_pdfs.sh` ALL CHECKS PASSED; the
+  visual sweep ran programmatically (ink-coverage per rendered page, text
+  layer placeholder scan, docx structural reopen: five H1 sections, quiz +
+  answer key + exercise present, tables intact).
+- Records: FDE_Programme_Progress.md (ledger rows, current position, next
+  entry A2-C04-L01, snapshot 36/988, Round 80 log), TRACKING.md §6 (three
+  lesson rows, status block), this entry.
+- Delivery: full-files git push (see the repo's round-80 commits) — lesson
+  texts, round tooling, build system (manifest + build.mjs), the 36-chunk
+  deployment, the 70-lesson seed with its four patched test files, the
+  single-file edition, the six document editions and the records.
+
+### Status and next task
+
+Programme: 36 of 988 lessons live (3.6%); School A 36 of 45; Course A2 11
+of 20 — **module A2-M01 complete**. On the client's **NEXT**: chapter
+A2-C04 — The Consulting Mindset: Expectations, Trust and Difficult
+Conversations, module 1 (three lessons: L01 Earning Trusted-Advisor
+Status · L02 Expectation Management · L03 Saying No, Offering Alternatives
+and Escalating Well) — opens module A2-M02, Consulting Mindset, Teamwork
+and Remote Collaboration, per `FDE_Programme_Progress.md` (next entry
+A2-C04-L01).

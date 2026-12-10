@@ -325,7 +325,7 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 |---|---|
 | School A — FDE Orientation and Programme Foundations | school key `S`, stage `ps1` (number 19) |
 | Course A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model | course `fde_a1` (code-less, like `start`), in progress, syllabus live (25 lessons listed) |
-| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, in progress, syllabus live (20 lessons listed, 8 authored — A2-C01 and A2-C02) |
+| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, in progress, syllabus live (20 lessons listed, 11 authored — A2-C01 through A2-C03) |
 | Lesson A1-C01-L01 | platform lesson `fda-1` (90 min), quiz `quiz-fda-1` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L02 | platform lesson `fda-2` (60 min), quiz `quiz-fda-2` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L03 | platform lesson `fda-3` (30 min), quiz `quiz-fda-3` — generated, integrated, verified 2026-12-08; chapter A1-C01 complete (3 of 3 lessons) |
@@ -359,18 +359,24 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A2-C02-L02 | platform lesson `fdb-6` (60 min), quiz `quiz-fdb-6` — generated, integrated, verified 2026-12-10 |
 | Lesson A2-C02-L03 | platform lesson `fdb-7` (60 min), quiz `quiz-fdb-7` — generated, integrated, verified 2026-12-10 |
 | Lesson A2-C02-L04 | platform lesson `fdb-8` (60 min), quiz `quiz-fdb-8` — generated, integrated, verified 2026-12-10; chapter A2-C02 complete (4 of 4) — Course A2 at 8 of 20 |
+| Lesson A2-C03-L01 | platform lesson `fdb-9` (60 min), quiz `quiz-fdb-9` — generated, integrated, verified 2026-12-10 — first lesson of the module's final chapter |
+| Lesson A2-C03-L02 | platform lesson `fdb-10` (90 min), quiz `quiz-fdb-10` — generated, integrated, verified 2026-12-10 |
+| Lesson A2-C03-L03 | platform lesson `fdb-11` (30 min), quiz `quiz-fdb-11` — generated, integrated, verified 2026-12-10; chapter A2-C03 complete (3 of 3) — module A2-M01 complete, Course A2 at 11 of 20 |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 33 of 988 programme lessons live (chapters A1-C01 through A1-C08,
-A2-C01 and A2-C02 complete — Course A1 finished: fda-1 … fda-25; Course A2
-open: fdb-1 … fdb-8 of 20; 67 lessons and 67 quizzes in the seed, 114/114 backend
-tests; split deployment at 34 chunks — two fdb pairs, fdb-5/6 and fdb-7/8, join
-the build at chunks 19-20). School A: 33 of 45. Course A1: 25 of 25 — complete.
-Course A2: 8 of 20 — open, first two chapters (A2-C01, Writing Emails and
-Status Updates That Customers Read; A2-C02, Meeting Preparation, Notes and
-Action-First Follow-Up) complete. Content generation is
+Status: 36 of 988 programme lessons live (chapters A1-C01 through A1-C08 and
+A2-C01 through A2-C03 complete — Course A1 finished: fda-1 … fda-25; Course A2
+open: fdb-1 … fdb-11 of 20; 70 lessons and 70 quizzes in the seed, 114/114 backend
+tests; split deployment at 36 chunks — the fdb batch 21-fdb-09-10 plus single
+22-fdb-11 join the build ahead of the bridge at 34). School A: 36 of 45.
+Course A1: 25 of 25 — complete. Course A2: 11 of 20 — open, first three
+chapters (A2-C01, Writing Emails and Status Updates That Customers Read;
+A2-C02, Meeting Preparation, Notes and Action-First Follow-Up; A2-C03,
+Engineer Documentation: Runbooks, READMEs and Knowledge Habits) complete —
+module A2-M01 complete. Content generation is
 chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
 order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A2-C03-L01 — Documentation Types: READMEs,
-Runbooks, Decision Records, which opens chapter A2-C03 of module A2-M01).
+ledger and the next entry (A2-C04-L01 — Earning Trusted-Advisor Status:
+Consulting Behaviours That Work, which opens chapter A2-C04 and module
+A2-M02, Consulting Mindset, Teamwork and Remote Collaboration).

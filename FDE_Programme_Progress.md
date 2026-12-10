@@ -13,12 +13,12 @@ curriculum dataset, and continue from `Next entry`.
 | Curriculum source | `upload/FDE_Programme_Master_Curriculum_Architecture.pdf` — v1.0, issued 04 December 2026 (18 schools · 42 courses · 109 modules · 288 chapters · 988 lessons · 1,130 guided hours). Structured dataset: `scripts/curriculum/` (byte-for-byte the source of the PDF — verified). |
 | Website prompt source | `upload/FDE Website Content.pdf` — Prompts 1–11 (global instructions + content-creation prompt series) |
 | Initial content-generation entry | A1-C01-L01 (page 22 of the master curriculum PDF) |
-| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) · A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h) · A1-C07-L02 — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery (1 h) · A1-C07-L03 — The Assessment Model: Quizzes, Assignments, Projects and Gates (1 h) · A1-C07-L04 — Portfolio-First Learning: Evidence over Certificates (1 h) · A1-C08-L01 — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish (1 h) · A1-C08-L02 — Your Learning Environment: Notes, Tasks and Reference Tracking (1 h) · A1-C08-L03 — Drafting the Personal Learning Plan (1 h) · A2-C01-L01 — Email Anatomy: Subject Lines, Opening Context and One Clear Ask (1 h) · A2-C01-L02 — The Weekly Status Update: Progress, Plan, Risks and Asks (1.5 h) · A2-C01-L03 — Tone, Register and Plain Language for Customer-Facing Engineers (1 h) · A2-C01-L04 — The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading (0.5 h) · A2-C02-L01 — Before the Meeting: Agendas, Roles and Desired Outcomes (1 h) · A2-C02-L02 — Live Note-Taking: Capturing Decisions, Actions and Open Questions (1 h) · A2-C02-L03 — Publishing Minutes and Chasing Action Items (1 h) · A2-C02-L04 — Async-First Collaboration: Channels, Threads and Time Zones (1 h) |
-| Current position | A2-C02-L04 — generated, integrated, verified (2026-12-10); **chapter A2-C02 complete (4 of 4 lessons) — Course A2 at 8 of 20, module A2-M01 two of three chapters done** |
-| Next entry | **A2-C03-L01 — Documentation Types: READMEs, Runbooks, Decision Records (1 h)** |
-| Pending units | 955 of 988, in master-curriculum order: the remaining 12 School A lessons are all of Course A2 (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
-| Implementation status | Platform lessons `fda-1` … `fda-25` + `fdb-1` … `fdb-8`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 34 chunks since A2-C02 — the fdb prefix's second pair batch); backend seed at 67 lessons + 67 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45 (honest counts 6 published · 5 in progress · 43 planned); full syllabus-coverage verification passing for all ten chapters (A1 C01–C08, A2 C01–C02); document editions delivered for A1 C01–C08 and A2 C01–C02; Courses-section fde_a2 in_progress, Schools section shows A1 complete + A2 taught (8 of 20, first two chapters) |
-| Progress snapshot | Programme: 33 of 988 lessons (3.3%). School A: 33 of 45. Course A1: 25 of 25 — complete. Course A2: 8 of 20 — first two chapters (A2-C01, A2-C02) complete. Modules A1-M01/M02/M03 complete; A2-M01 at 2 of 3 chapters. Chapters A1-C01 through A1-C08 and A2-C01, A2-C02 complete. Next: A2-C03 onward. |
+| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) · A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h) · A1-C07-L02 — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery (1 h) · A1-C07-L03 — The Assessment Model: Quizzes, Assignments, Projects and Gates (1 h) · A1-C07-L04 — Portfolio-First Learning: Evidence over Certificates (1 h) · A1-C08-L01 — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish (1 h) · A1-C08-L02 — Your Learning Environment: Notes, Tasks and Reference Tracking (1 h) · A1-C08-L03 — Drafting the Personal Learning Plan (1 h) · A2-C01-L01 — Email Anatomy: Subject Lines, Opening Context and One Clear Ask (1 h) · A2-C01-L02 — The Weekly Status Update: Progress, Plan, Risks and Asks (1.5 h) · A2-C01-L03 — Tone, Register and Plain Language for Customer-Facing Engineers (1 h) · A2-C01-L04 — The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading (0.5 h) · A2-C02-L01 — Before the Meeting: Agendas, Roles and Desired Outcomes (1 h) · A2-C02-L02 — Live Note-Taking: Capturing Decisions, Actions and Open Questions (1 h) · A2-C02-L03 — Publishing Minutes and Chasing Action Items (1 h) · A2-C02-L04 — Async-First Collaboration: Channels, Threads and Time Zones (1 h) · A2-C03-L01 — Documentation Types: READMEs, Runbooks, Decision Records (1 h) · A2-C03-L02 — Writing for Rereaders: Structure, Headings and Searchability (1.5 h) · A2-C03-L03 — The Documentation Habit: Personal Knowledge Bases and Team Norms (0.5 h) |
+| Current position | A2-C03-L03 — generated, integrated, verified (2026-12-10); **chapter A2-C03 complete (3 of 3 lessons) — module A2-M01 complete, Course A2 at 11 of 20** |
+| Next entry | **A2-C04-L01 — Earning Trusted-Advisor Status: Consulting Behaviours That Work (1 h)** |
+| Pending units | 952 of 988, in master-curriculum order: the remaining 9 School A lessons are all of Course A2 (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
+| Implementation status | Platform lessons `fda-1` … `fda-25` + `fdb-1` … `fdb-11`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 36 chunks since A2-C03 — the fdb prefix's third batch, the 9-10 pair plus the single fdb-11); backend seed at 70 lessons + 70 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45 (honest counts 6 published · 5 in progress · 43 planned); full syllabus-coverage verification passing for all eleven chapters (A1 C01–C08, A2 C01–C03); document editions delivered for A1 C01–C08 and A2 C01–C03; Courses-section fde_a2 in_progress, Schools section shows A1 complete + A2 taught (11 of 20, first three chapters) |
+| Progress snapshot | Programme: 36 of 988 lessons (3.6%). School A: 36 of 45. Course A1: 25 of 25 — complete. Course A2: 11 of 20 — first three chapters (A2-C01, A2-C02, A2-C03) complete. Modules A1-M01/M02/M03 and A2-M01 complete; A2-M02 not yet open. Chapters A1-C01 through A1-C08 and A2-C01 through A2-C03 complete. Next: A2-C04 onward (opens module A2-M02). |
 
 ---
 
@@ -92,6 +92,9 @@ curriculum dataset, and continue from `Next entry`.
 | A2-C02-L02 | Live Note-Taking: Capturing Decisions, Actions and Open Questions | 1.0 h | generated, integrated, verified — platform lesson `fdb-6`; quiz `quiz-fdb-6` (3 questions); coverage_check_a2c02 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A2-C02-L03 | Publishing Minutes and Chasing Action Items | 1.0 h | generated, integrated, verified — platform lesson `fdb-7`; quiz `quiz-fdb-7` (3 questions); coverage_check_a2c02 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A2-C02-L04 | Async-First Collaboration: Channels, Threads and Time Zones | 1.0 h | generated, integrated, verified — platform lesson `fdb-8`; quiz `quiz-fdb-8` (3 questions); coverage_check_a2c02 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A2-C02 complete (4 of 4) — Course A2 at 8 of 20 |
+| A2-C03-L01 | Documentation Types: READMEs, Runbooks, Decision Records | 1.0 h | generated, integrated, verified — platform lesson `fdb-9`; quiz `quiz-fdb-9` (3 questions); coverage_check_a2c03 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A2-C03 opens (first lesson of the module's final chapter) |
+| A2-C03-L02 | Writing for Rereaders: Structure, Headings and Searchability | 1.5 h | generated, integrated, verified — platform lesson `fdb-10`; quiz `quiz-fdb-10` (3 questions); coverage_check_a2c03 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A2-C03-L03 | The Documentation Habit: Personal Knowledge Bases and Team Norms | 0.5 h | generated, integrated, verified — platform lesson `fdb-11`; quiz `quiz-fdb-11` (3 questions); coverage_check_a2c03 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A2-C03 complete (3 of 3), module A2-M01 complete — Course A2 at 11 of 20 |
 
 ## Pending School A units (in order — 12 remaining, all Course A2)
 
@@ -105,9 +108,9 @@ curriculum dataset, and continue from `Next entry`.
 | A2-C02-L02 | Live Note-Taking: Capturing Decisions, Actions and Open Questions | 1.0 h | **done** — see ledger above |
 | A2-C02-L03 | Publishing Minutes and Chasing Action Items | 1.0 h | **done** — see ledger above |
 | A2-C02-L04 | Async-First Collaboration: Channels, Threads and Time Zones | 1.0 h | **done** — see ledger above |
-| A2-C03-L01 | Documentation Types: READMEs, Runbooks, Decision Records | 1.0 h | pending |
-| A2-C03-L02 | Writing for Rereaders: Structure, Headings and Searchability | 1.5 h | pending |
-| A2-C03-L03 | The Documentation Habit: Personal Knowledge Bases and Team Norms | 0.5 h | pending |
+| A2-C03-L01 | Documentation Types: READMEs, Runbooks, Decision Records | 1.0 h | **done** — see ledger above |
+| A2-C03-L02 | Writing for Rereaders: Structure, Headings and Searchability | 1.5 h | **done** — see ledger above |
+| A2-C03-L03 | The Documentation Habit: Personal Knowledge Bases and Team Norms | 0.5 h | **done** — see ledger above |
 | A2-C04-L01 | Earning Trusted-Advisor Status: Consulting Behaviours That Work | 1.0 h | pending |
 | A2-C04-L02 | Expectation Management: Scope, Timelines and Bad News Early | 1.5 h | pending |
 | A2-C04-L03 | Saying No, Offering Alternatives and Escalating Well | 0.5 h | pending |
@@ -483,3 +486,61 @@ exactly as the master curriculum specifies them.
   PDFs verify clean). Chapter A2-C02 complete — Course A2 at 8 of 20, module
   A2-M01 at two of three chapters. Stopped — awaiting NEXT (next entry:
   A2-C03-L01 — Documentation Types: READMEs, Runbooks, Decision Records).
+
+- **2026-12-10 — Round 80 (chapter A2-C03 round, module A2-M01 complete).** Client
+  instruction: "next" — chapter A2-C03 (L01–L03) in one response, integrated,
+  verified, committed and pushed to GitHub. All three lessons generated under
+  the binding rules — every topic, concept, term, example and hands-on
+  element of their syllabus entries covered, machine-checked by
+  `coverage_check_a2c03.py`: FULL COVERAGE (65/65 — lesson fields for all three
+  units + all six chapter terms, the three chapter examples, applications and
+  exercises across the chapter). The running case stays in UAT week 9: Priya's
+  kickoff line ("what I want in week twelve is a recommendation we can act on
+  without you in the room") opens the chapter as the handover motive; the
+  02:14 token-expiry stall (the platform session token lives four hours, the
+  evening check-in at about 22:15 puts the expiry mid-batch; vendor ticket
+  PLAT-2407) supplies the runbook drama — Peter Novak's failed wall-of-text
+  night (612-word email, 'night batch stuff', phone call to Marco, recovery
+  at 02:58), the five-pass restructure into the scannable two-page version and
+  the one-page cut (the peer test passed cold by Wei Chen, twenty-six
+  minutes, no questions), and the solo recovery at 02:41 when the stall
+  recurred Wednesday night; the README payoff lands Thursday when Sofia
+  Reyes, Marco's new engineer, runs the UAT pipeline on day one from the
+  uat-rig README while the vendor patch is verified; DR-01/DR-02 (written the
+  day of the R-08 checkpoint) prevent the preprocessing relitigation in
+  ninety seconds at the UAT kickoff. L03 closes the module with the
+  documentation habit — capture-then-organise, the four team norms, the
+  quarterly prune, the Friday 16:30 slot as a habit loop, the five-year-old
+  four-thousand-page wiki story with the naming-discipline proof, and the
+  commitment ritual. New case facts this round recorded in
+  `a2_meridian_case_facts.py` (A2C03 section). Integrated as platform
+  lessons `fdb-9` (60 min), `fdb-10` (90 min) and `fdb-11` (30 min) — seed
+  positions 1–3 in chapter A2-C03 of the fde_a2 moduleChapters group — with
+  quizzes `quiz-fdb-9/10/11` and full simplerExample/nextChallenge
+  enrichment; seed at 70 lessons + 70 quizzes (67→70; moduleChapters entry
+  filled; fde_a2 course record stays in_progress — no course-level flips this
+  round, so rbac/contentPublish counts unchanged); tests updated to 70
+  (percentage assertions 500/70 and 400/70; static bridge chunk 32→34) —
+  **114/114** backend tests. Build system: manifest fdbFiles grew to eleven
+  entries (suffix contract re-tipped: fdb-8 now carries the double separator,
+  fdb-11 the tail) and chunkPlan to **36 chunks** — the new fdb batch
+  21-fdb-09-10 plus single 22-fdb-11 push data2..views3 to 23-33, the bridge
+  to 34 and Schools to 35-36; build.mjs's tail list and comment renumbered to
+  match. schools-views.js: School A statebox now reads "A1 is complete on the
+  platform (25 lessons) and A2 is now being taught, through its first three
+  chapters (11 of 20 lessons)". No patch changes (data1-catalogue and data6
+  carry no A2-C03 deltas). Verification: catalogue_check 45/45 (honest counts
+  line unchanged — 6 published · 5 in progress · 43 planned); sync.py A/C/D
+  green (B superseded as documented since Round 74); headless render of all
+  three lesson pages + fde_a2 course page + courses page green on BOTH the
+  single-file edition (1372 KB) and the served split deployment (schools
+  pages, taught chips, the three-chapter statebox, mcourse/A2 accordion with
+  the new chapter all verified); smoke_test_spa 21/21; document editions
+  (docx + pdf) for all three units generated and verified (9/10/8 pages, all
+  five H1 sections, quiz + answer key + exercise present, no placeholders,
+  no blank pages — ink-coverage sweep and text-layer scan clean,
+  verify_pdf.py ALL CHECKS PASSED). Chapter A2-C03 complete — module A2-M01
+  complete, Course A2 at 11 of 20. Stopped — awaiting NEXT (next entry:
+  A2-C04-L01 — Earning Trusted-Advisor Status: Consulting Behaviours That
+  Work, which opens module A2-M02, Consulting Mindset, Teamwork and Remote
+  Collaboration).
