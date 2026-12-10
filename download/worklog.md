@@ -3210,3 +3210,73 @@ Status · L02 Expectation Management · L03 Saying No, Offering Alternatives
 and Escalating Well) — opens module A2-M02, Consulting Mindset, Teamwork
 and Remote Collaboration, per `FDE_Programme_Progress.md` (next entry
 A2-C04-L01).
+
+## Round 81 — Content-generation progress chart + README progress refresh (2026-12-10)
+
+Client instruction: create a chart/graph on the progress of the content
+generated/completed on the README file, then commit and push the whole
+code to GitHub. No lesson generation this round — a records/visualisation
+round only; the pipeline position is unchanged (36 of 988).
+
+### Work completed
+
+- **Progress chart (new):** `scripts/progress/progress_chart.py` renders
+  `scripts/progress/progress_chart.png` (3200x2300, 200 DPI, 386 KB) — a
+  four-panel dashboard:
+  1. Programme progress donut — 36 / 988 lessons (3.6%), with
+     chapters/modules/hours sub-stats (11 of 288 · 4 of 109 · 36 of 1,130);
+  2. School A course bars — A1 25/25 complete, A2 11/20 in progress, with
+     chapter separators, the A2 frontier tick at 11 and the next chapter
+     (A2-C04) named in the caption;
+  3. Programme scope — lessons by school, all 18 schools A–R (988 total)
+     with stage separators S1 A–D / S2 E–G / S3 H–N / S4 O–R and School
+     A's 36-done segment overlaid;
+  4. Generation timeline — daily output (6 / 9 / 21 lessons on
+     2026-12-08/09/10) with the cumulative line 6 → 15 → 36.
+- **Zero hardcoded progress numbers:** the script parses the
+  completed-ledger rows of `FDE_Programme_Progress.md` (unit code, hours,
+  verification date — the pending rows carry no date and never match) and
+  reads `scripts/curriculum/courses/*.json` for every total; sanity
+  assertions pin the result to the ledger snapshot (36 lessons, 36 h,
+  11 chapters, 4 modules, 988/288/109/1130, A1 25 + A2 11, School A
+  36/45). Re-run after every completed chapter to refresh the README
+  figure.
+- **Chart QA:** pixel checks (all four panels inked, nothing clipped at
+  the frame, Carlito font resolved) plus a vision-model visual audit —
+  zero overlapping labels, no clipping, all panel titles verified.
+- **README refreshed (was stale at 15/988 · 5 chapters):** badge now
+  36/988 · 11 chapters live; the progress-status table extended to all
+  eleven delivered chapters (A1-C01…C08 and A2-C01…C03) with the
+  master-dataset titles and `fda`/`fdb` platform-lesson ranges, plus a
+  position line (36/988 · School A 36/45 · next entry A2-C04-L01) and a
+  corrected platform-integration state (70 lessons + 70 quizzes
+  = 34 foundation + 36 new-curriculum, 36-chunk split deployment
+  ~1.7 MB, sync.py A/C/D green with B inherited-superseded since
+  Round 74); repository map gains the `scripts/progress/` row; the
+  curriculum-generations note now documents the per-course lesson-id
+  prefixes (`fda-N` A1, `fdb-N` A2). The chart is embedded in the
+  Progress status section via
+  `![Content-generation progress chart](scripts/progress/progress_chart.png)`.
+- **Verification:** chart numbers cross-checked against the seed
+  (`download/fde-academy-backend/seed/content.json`: 70 lessons + 70
+  quizzes), the curriculum dataset totals (42 courses · 109 modules ·
+  288 chapters · 988 lessons · 1,130 h) and the built split deployment
+  (36 chunks under `download/fde-academy-backend/public/app/`); a copy of
+  the figure also exported outside the repo to the workspace download
+  folder (`FDE_Programme_Progress_Chart.png`). No SPA, seed or backend
+  files touched — platform gates
+  unaffected by this round.
+- **Delivery:** full-files commit and push to `main` (this round's
+  commits) — chart generator, PNG, README refresh and this entry.
+
+### Status and next task
+
+Programme: 36 of 988 lessons live (3.6%); School A 36 of 45; Course A2
+11 of 20 — module A2-M01 complete. Position unchanged by this round.
+On the client's **NEXT**: chapter A2-C04 — The Consulting Mindset:
+Expectations, Trust and Difficult Conversations (three lessons: L01
+Earning Trusted-Advisor Status · L02 Expectation Management · L03
+Saying No, Offering Alternatives and Escalating Well) — opens module
+A2-M02, per `FDE_Programme_Progress.md` (next entry A2-C04-L01). After
+any chapter lands, re-run `python3 scripts/progress/progress_chart.py`
+and update the README badge/position line so the chart stays current.
