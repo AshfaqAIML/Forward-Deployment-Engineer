@@ -10,6 +10,22 @@ CAST = {
     "user": "Nadia Haddad (senior loan operations analyst — the frontline user persona)",
 }
 
+# ---- Chapter A2-C04 (Consulting Mindset) — added Round 82, week 10 of the pilot ----
+A2C04 = {
+    "time": "week 10 of the pilot — the second user-acceptance week and the run-up to the readout preview; 11 of the 30 machine-routed UAT packs completed during week 9 (the dry run's 2 plus 9 in live review), 19 remain; the 10 older-appraisal packs run manual-first per DR-02",
+    "preview": "the readout-preview call with the CFO's office — Thursday 15:00 of week 10, requested by Diane Kessler's office (Meridian's CFO, first named in chapter A2-C02); bank policy records all executive calls, so the preview becomes the chapter's analysable 'recorded customer call'",
+    "competitive": "the unrequested competitive analysis: the bank's vendor-selection scorecard is 18 months stale, so Imani refreshes it unprompted — the two losing vendors' current published pricing against the incumbent platform at Meridian's real volumes, plus the incumbent manual process — and takes it to the preview; the candour line: below about 9,000 packs a month the manual process is cheaper than any of the three platforms, and the readout will say so",
+    "retention": "the hidden dependency — the platform's decision log retains only 30 days; the week-9 UAT decision records age out mid-week-11, before the findings freeze (Monday of week 11), and the readout's traceability appendix needs the full trail; discovered Monday of week 10 at 09:15 while pulling preview evidence",
+    "cr123": "CR-123 (the vendor change request: extend decision-log retention to 90 days — needs the vendor's security review, quoted at 10 working days, i.e. a two-week slip if nothing else is done)",
+    "export_job": "the nightly export (recovery option a): a 20-minute scripted job, run by Marco's team from a page built to the chapter A2-C03 runbook structure, copying each day's decision log to the bank's own storage — the audit trail survives regardless of the vendor's queue",
+    "monday_call": "the Monday 11:00 call (convened the same day, 26 hours ahead of the standing Friday slot): bad news early — the slip revealed on day one with two recovery options; option (a) file CR-123 today AND run the nightly export (recommendation); option (b) rely on the vendor queue alone with zero margin; the reset lands and is confirmed in writing within the hour",
+    "access_request": "the stalled data-access request: the export job needs the platform's admin-export API scope on the bank's own UAT service account, and the vendor's portal routes that approval to Meridian's security team; Sofia files it Monday 14:00 and it sits 44 hours misrouted (the security team assumed the vendor owned it, the vendor assumed the bank) — until the blameless escalation",
+    "escalation": "the escalation that worked: Wednesday 10:30 of week 10, four parts (situation, consequence, what was tried, options with recommendation), owner pre-briefed (Marco and Sofia saw it first), riding to Priya as the sponsor; the security team's duty manager grants a two-week scoped approval Thursday 09:40 — within 48 hours — and the security team thanks Imani for the 'what we tried' section; relations intact",
+    "scope_creep": "the coffee-machine request: Rafael Ortiz, a relationship manager from the small-business lending desk (a colleague of Nadia's), asks Imani on Wednesday of week 10 whether the platform can 'just take' the desk's small-business renewal packs — 'a quick favour before the readout, then you'd have two desks in the story'",
+    "why_no": "why the answer is no: the pilot's charter is commercial lending; renewal packs differ in shape (S-corp returns, personal guarantees — different field mappings, nothing trained); a quick favour would run unvalidated on live customers",
+    "no_reply": "the no-with-alternatives reply (written Thursday morning): three alternatives — a 30-minute findings walkthrough for the desk after week 12, a one-page 'what a small-business extension would take' outline in the readout appendix, and the change-control route (CR-124, a scoped vendor feasibility quote, priced like CR-122's $4,800 preprocessing quote); Rafael's desk head takes the CR-124 route — the free favour becomes a paid change order",
+}
+
 # ---- Chapter A2-C03 (Engineer Documentation) — added Round 80, week 9 of the pilot ----
 A2C03 = {
     "time": "week 9 of the pilot — the user-acceptance weeks; the UAT kickoff ran Monday 10:00 (the agenda drafted in chapter A2-C02)",

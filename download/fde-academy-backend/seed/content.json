@@ -3251,7 +3251,11 @@
           {
             "position": 1,
             "title": "The Consulting Mindset: Expectations, Trust and Difficult Conversations",
-            "lessonCodes": []
+            "lessonCodes": [
+              "fdb-12",
+              "fdb-13",
+              "fdb-14"
+            ]
           },
           {
             "position": 2,
@@ -13060,6 +13064,473 @@
         }
       ],
       "position": 3
+    },
+    {
+      "code": "fdb-12",
+      "courseCode": "fde_a2",
+      "stageNumber": 19,
+      "moduleTitle": "Consulting Mindset, Teamwork and Remote Collaboration",
+      "chapterTitle": "The Consulting Mindset: Expectations, Trust and Difficult Conversations",
+      "title": "Earning Trusted-Advisor Status: Consulting Behaviours That Work",
+      "minutes": 60,
+      "objectives": [
+        "Explain the trusted-advisor ladder — from vendor to partner — and the behaviours that move an engineer up its rungs",
+        "Apply the homework rule: preparation before every customer touch, sized to the stakes of the meeting",
+        "Practise ownership — taking problems end to end rather than completing assigned tasks",
+        "Use candour professionally: telling customers what they need to hear, kindly and with evidence",
+        "Score two FDE personas against the trusted-advisor behaviours and draft three personal habits — the lesson's graded outcome, a personal consulting-behaviour plan"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "Module A2-M01 taught you to write: emails, updates, minutes, runbooks — the artefacts a customer reads. Module A2-M02 opens with a harder question: what makes a customer trust the person who wrote them? It is week 10 of the Meridian pilot, the second user-acceptance week, and the calendar has grown a new event: Thursday 15:00, the readout-preview call with the CFO's office — Diane Kessler's people, the senior reader with no shared history that chapter A2-C02's agenda discipline was already preparing for. Eleven of the thirty machine-routed packs are through live review; nineteen remain; the readout is a fortnight out. And this week the pilot's FDE, Imani Osei, does something nobody asked her to do — she refreshes the bank's eighteen-month-old vendor-selection scorecard, unprompted, with current pricing at Meridian's real volumes, and walks into the CFO's preview carrying it. This chapter is about the class of behaviour that act belongs to: the consulting behaviours that make a customer treat an engineer as a trusted advisor rather than a vendor. Four terms run this first lesson. The trusted advisor is the engineer the customer consults before the decision, not after the purchase — the one whose calls get taken in a crisis. Candour is telling the customer what they need to hear, kindly, with evidence — including when the honest answer costs you. Ownership is taking problems end to end: the issue is yours until it is somebody's deliberately, not merely when it is convenient. And preparedness — the homework habit — is arriving at every customer touch already knowing more about their situation than they expect you to. The consulting behaviours, the umbrella the syllabus names them by, are these four made repeatable. The objective, as the syllabus states it: learners will be able to describe and demonstrate core trusted-advisor behaviours. The outcome, and what this lesson is graded against: a personal consulting-behaviour plan — two FDE personas scored against the behaviours, and three concrete personal habits you commit to."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: customers do not grant advisor status to the most knowledgeable engineer — they grant it to the most reliable one, the one whose homework is done, whose candour costs her something, and whose small promises are always kept."
+        },
+        {
+          "t": "p",
+          "x": "First topic: the trusted-advisor ladder from vendor to partner. Picture a ladder with four rungs, and every commercial relationship standing on exactly one of them. The bottom rung is vendor: you sell a product; the customer buys it; the relationship is transactional and ends at the invoice — the customer's genuine question to a vendor is 'what does it cost and when can I have it'. The second rung is supplier: you deliver reliably, the customer returns, but you are still one of several interchangeable sources — replaceable on price, because nothing but convenience connects you. The third rung is trusted supplier: you deliver, you are pleasant to work with, and the customer extends you the benefit of the doubt on the rare bad day — most professional services plateau here, and it is a good living. The top rung is partner, the trusted advisor: the customer calls you into the room where the problem is still being defined, before the requirements exist, because your judgement has paid for itself too many times to check. What moves an engineer up the ladder is not tenure — plenty of decade-long arrangements are still stuck on the supplier rung — and it is not friendship, which is the most commonly confused impostor: the liked engineer is invited to the party; the trusted advisor is invited to the planning meeting. The currency that buys each rung is different. From vendor to supplier: reliability — you do what you said, on time, every time. From supplier to trusted supplier: the benefit of the doubt, earned through candour and small promises kept. From trusted supplier to partner: the customer has watched you tell them something that cost you money — an honest 'this feature will not do what you hope' — and watched you be right, and the conversation changes shape after that. At Meridian the ladder is visible in two people: the platform vendor's account manager, who is pleasant, responsive, and has never once said no — a textbook trusted supplier, plateaued; and Imani, whose Thursday preview will include a one-page comparison on which her own platform loses below nine thousand packs a month. You can guess which of the two will be in the week-twelve planning meeting, and the guess is the lesson."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: doing homework before every customer touch — the preparedness habit. The rule is absolute and its cost is trivial: no customer interaction happens without preparation proportional to its stakes. Every meeting gets its five minutes of review — the minutes of last time, the open actions, the numbers that moved since you last spoke. Every written artefact gets its context check — what does this reader already know, what did we promise them last time, what will they search for. Every call gets its one-page brief. The failure mode has a face: the engineer who opens the meeting with 'so, remind me where we were' — who asks the customer to do the preparation for the meeting about the customer's own project — and the face the customer makes back is the moment advisor status quietly leaves the room. Homework is what turns interactions into progress: the meeting that starts at minute two because both sides arrived current is a different instrument from the meeting that spends its first ten minutes reconstructing its own context. And homework is also where the unrequested competitive analysis came from — the deepest form of the habit. Preparing for the CFO's preview, Imani asked herself what the CFO's office will need in week twelve that nobody has yet prepared: the steering group's real decision is not 'did the pilot hit its numbers' but 'what do we do after the pilot — scale, hold, or walk' — and that decision needs current vendor pricing, at the bank's volumes, next to the incumbent manual process. The bank's procurement scorecard — the document that chose this platform — is eighteen months stale, priced against a different volume, and silent on the manual-process baseline. So she rebuilt it: an evening, one page, three columns at real volumes. Nobody asked. That is the whole point of preparedness at the advisor level: you are not preparing to answer the questions they asked — you are preparing the answers to the questions they are about to discover they should have asked. The syllabus demonstration works exactly this call, and it is coming later in the lesson."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: owning problems end to end — the ownership behaviour. There is a version of the engineer's job that is comfortable and useless: complete the assigned task, hand it over the wall, and if the wall is where it stalls, point at the wall. Ownership is its opposite, and it has a precise test: when a problem crosses your path, do you treat it as yours until it is deliberately somebody's, or do you treat it as yours only while it is convenient? The FDE's structural position makes this behaviour matter more than it does for almost any other engineering role: the FDE sits between two organisations, the vendor's product and the customer's operations, and almost every problem that arises in that gap belongs to no one by default — the vendor says 'that's your environment', the customer says 'that's your product', and the gap grows a problem that eats the engagement. The FDE who says 'I don't control that, but I'll get it answered by Friday' is doing the single highest-leverage thing the role exists to do. Ownership is not heroics, and it is emphatically not doing everyone else's job: it is keeping the problem moving — knowing who owns each piece, chasing the pieces, and refusing to let the problem become an orphan. This pilot has already run the behaviour twice without naming it. When the 02:14 token-expiry stall hit in week 9, the stall's cause belonged to the vendor and its fix belonged to Marco's team — but the runbook, the DR records and the vendor chase were Imani's because the pilot's health was hers; when CR-122's confirmation stalled in week 8, the confirmation was Marco's action, and the chase that unblocked it — offer of help included — was Imani's because the readout it blocked was hers to protect. The phrase the syllabus uses, reliability, lives here too: ownership made visible over time is reliability — the customer's observed experience that problems near you do not stall, decay, or fall between teams. And the opposite behaviour is equally observable: the engineer whose items always die at the boundary — 'I sent them the email' as a completion — trains the customer to route around her within a month."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: candour — telling customers what they need to hear. Candour is the behaviour with a personal cost, which is why it is the one that buys the most trust when it is demonstrated rather than claimed. The definition is exact: telling the customer the truth about their situation, including the parts that are unwelcome, kindly, with evidence, and early — bad news early is next lesson's whole subject, but candour is its raw material. Every consulting career generates the same three candour tests. The inconvenient fact: the customer's preferred plan has a flaw you can see and they cannot — 'the oldest appraisal scans will not clear 88 percent without preprocessing' was exactly this test at the week-8 checkpoint, and the option paper that said so plainly is why the checkpoint held. The unflattering comparison: the analysis whose honest conclusion disappoints you — Imani's refreshed scorecard says the platform loses to the manual process below nine thousand packs a month, and she is taking it to the CFO's office anyway, because the CFO needs the true curve to make the scale-hold-walk decision, and because the number that is bad for the vendor's volume story is good for the bank's planning. The declined revenue: the customer asks for something you could bill for and should not do — next lesson's coffee-machine request will be exactly this test, and the syllabus's scope-creep example is its answer. What candour is not: brutality, public correction, or volunteering your doubts without evidence — candour without kindness is just abrasion, and candour without evidence is just opinion. The professional form is precise: the unwelcome fact, stated plainly, with its basis, next to what you recommend about it. 'Below nine thousand packs a month, the manual process is cheaper — here is the page — and at your current volumes that means the honest case for scaling is the growth plan, not this quarter's savings.' That sentence is candour working: the customer hears something they did not want, from someone who visibly gained nothing by saying it, and recalibrates every other sentence that person says thereafter. That recalibration — the customer's private update from 'vendor, watch your words' to 'advisor, take notes' — is the entire product of this behaviour."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: small promises, always kept. This is the least glamorous behaviour and the most load-bearing, because trust is not built from grand commitments — it is built from a long series of tiny, boring, kept ones, and destroyed by a single broken one. The mechanics: every interaction generates micro-commitments — 'I'll send that this afternoon', 'I'll confirm by Friday', 'I'll ask the vendor and come back to you' — and the customer's trust ledger records every single one, silently. The engineer who says 'this afternoon' and delivers Tuesday next week has not committed a small sin; she has falsified data in the only instrument the customer uses to predict her future behaviour, and the customer's model of her updates itself downward from now on — every subsequent estimate gets mentally padded, every commitment gets chased, every silence gets interpreted as slippage. The working rules are three. One: promise precisely — 'by Thursday 17:00' builds trust; 'soon' builds nothing, because a promise without a date cannot be kept or broken, it can only dissolve. Two: promise small — the honest estimate of the conservative case, not the hopeful one, which is the under-promise discipline next lesson formalises as buffering. Three: when a promise is about to break, break it forward — tell the customer before the deadline, with the new date and the reason, while the promise is still technically alive; the message 'Thursday 17:00 is at risk, new date is Friday noon, here is why', sent Thursday morning, preserves more trust than a silent delivery Friday night, because the customer's model of you stays 'predicts honestly' rather than 'delivers eventually'. At Meridian the pattern is measurable: every one of Imani's updates since week 1 has carried dated asks and dated answers, and the effect is that her week-10 slip announcement — coming in the next lesson — lands on a reader whose model says 'when this person says Thursday, she means Thursday', which is why the word 'slip' costs a morning of schedule and not a season of trust. Small promises are the compound interest of consulting behaviours: individually worthless, collectively the entire asset."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: analyse a recorded customer call in which an FDE earns advisor status by preparing an unrequested competitive analysis. The call is the readout preview, Thursday 15:00 of week 10, and Meridian's bank policy records every executive call — so analyse it as recorded. The room: Priya Raman, Marco Delgado, Wei Chen, two analysts from Diane Kessler's office, and Imani. The agenda: preview the week-12 readout's shape — the numbers, the production recommendation, the ask. The call runs to plan for twenty minutes: accuracy at 90 percent on the live-review packs against the 88 percent target, handling time down to eleven minutes median, the manual-first path working as DR-02 designed. Then the senior analyst asks the question nobody had prepared for — 'before we take the production recommendation to Diane, we'll need to show the cost case against alternatives. What do you have?' — and Imani asks one question back: 'Against which alternatives?' The pause is the moment the call turns. 'We assumed you'd have the vendor list from procurement,' the analyst says, and Imani shares the page she had prepared unprompted: the refreshed scorecard — three columns, current published pricing, at the bank's real volumes, plus the manual-process baseline the original scorecard never carried. She walks it for four minutes, and then delivers the sentence the analysts did not expect from a vendor-side engineer: 'One thing before you take this forward — below about nine thousand packs a month, the manual process is cheaper than any of the three platforms, including ours. At current volumes, the honest case for scaling is the growth plan and the audit trail, not this quarter's savings. The readout will say so, with the curves.' Watch what happens in the next sixty seconds, because it is the whole lesson in one minute. The senior analyst puts down her pen. Priya says, half-laughing, 'you just did procurement's job for free.' And Marco — the customer's own engineer, with no horse in any race — says the sentence every FDE should frame: 'No — she did the CFO's job. That's the difference.' The call ends early, with the analysts asking Imani to co-present the cost section in week 12 — an engineer invited into the bank's own decision meeting, which is the partner rung of the ladder, reached in a single afternoon. Analyse it behaviour by behaviour and every rung of this lesson is visible: the homework (an evening's preparation nobody requested), the candour (the nine-thousand-pack line, delivered first, with evidence), the ownership (the alternatives question was not hers to answer — the gap between vendor and bank made it nobody's, so she took it), and the reliability underneath (forty updates of kept small promises are why 'I prepared this' was believed instantly). The recording is four minutes long and earns a status some engineers wait years for."
+        },
+        {
+          "t": "table",
+          "caption": "The two FDE personas scored against the trusted-advisor behaviours — the lesson's worked rubric (five behaviours, zero to two points each, ten points a perfect advisor)",
+          "headers": [
+            "Behaviour",
+            "Vendor-Victor (the agreeable engineer)",
+            "Advisor-Amara (the trusted one)",
+            "What the customer learns"
+          ],
+          "rows": [
+            [
+              "Preparedness (homework before every touch)",
+              "0/2 — opens meetings with 'so where were we'; asks the customer to reconstruct its own context",
+              "2/2 — arrives current, plus one unrequested page nobody asked for",
+              "Whose meeting minutes they can trust to move things forward"
+            ],
+            [
+              "Ownership (problems end to end)",
+              "1/2 — works hard inside his tasks; items die at team boundaries with 'I sent them the email'",
+              "2/2 — 'not my control, but it's mine until Friday' — problems near her do not stall or fall between teams",
+              "Who to route a problem to so it actually finishes"
+            ],
+            [
+              "Candour (what they need to hear)",
+              "0/2 — has never said no to the customer; agrees in the room, escalates silently afterwards",
+              "2/2 — the unwelcome fact first, with evidence, kindly: 'below 9,000 packs a month, manual is cheaper, including ours'",
+              "Whose estimates can be used without padding"
+            ],
+            [
+              "Reliability (small promises always kept)",
+              "1/2 — means well; 'this afternoon' means Tuesday",
+              "2/2 — promises precisely, delivers or breaks it forward before the deadline",
+              "Whose 'Thursday 17:00' can go straight into the calendar"
+            ],
+            [
+              "Advisor positioning (whose room they get called into)",
+              "0/2 — consulted after decisions, to execute them",
+              "2/2 — consulted before decisions — 'against which alternatives?' was the question that proved it",
+              "Vendor versus partner — the ladder made visible"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common trusted-advisor mistakes. (1) Confusing liked with trusted: the engineer who never disagrees is pleasant and stuck on the supplier rung — candour is the toll. (2) Homework theatre: preparing slides about yourself instead of preparation about the customer's situation — the test is whether your brief could embarrass them by knowing their business better than they said you would. (3) Ownership by heroics: taking every problem personally, working weekends, burning out — ownership is routing and chasing, not doing everyone's job yourself. (4) Candour without evidence: 'I don't think that will work' is an opinion; the version that builds trust is the fact, its basis and its recommendation. (5) Candour without kindness: public correction and brutal honesty are abrasion wearing candour's clothes — say the unwelcome thing privately, plainly, with the recommendation attached. (6) Grand promises: the dramatic commitment made to impress buys less trust than ten tiny ones kept — and one broken grand promise is a default on the whole ledger. (7) The unkept 'soon': a promise without a date cannot be kept, only dissolved — promise precisely or do not promise. (8) Waiting for status to be granted: advisor status is not tenure or a title — it is re-earned at every touch, and one quarter of Vendor-Victor behaviour resets the customer's model of you."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: score two FDE personas against the trusted-advisor behaviours and draft three personal habits. Part one, the scoring. Take the two personas from the rubric above — Vendor-Victor, the agreeable engineer who has never said no, and Advisor-Amara, who prepared the page nobody asked for — and score both against the five behaviours from the worked demonstration: preparedness, ownership, candour, reliability and advisor positioning. Use the zero-to-two scale and force yourself to justify each score with a specific observed behaviour, not a vibe — '1/2 on ownership because his items die at the boundary' is a score; 'seems uncommitted' is not. Then swap one behaviour you scored harshly: find the steelman for Victor's side — which behaviour could he fix first to climb the fastest, and why? (Answer worth having: reliability — kept small promises are the cheapest rung to move, and the customer's model updates within a fortnight.) Part two, the habits. Draft three personal habits, one per behaviour you scored yourself weakest on — the plan that closes this lesson. Each habit must have a cue, a routine and a check, in the habit-loop shape you already own from lesson A2-C03-L03: not 'I will be more prepared' but 'five minutes before every meeting, reread last time's minutes and the open actions — cue: calendar reminder 5 minutes prior; check: I can state our last decision unprompted'. Write the three habits down; they are the graded outcome, and lesson three of this chapter will ask for them back when it drafts your first-90-days plan."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Demonstrate core trusted-advisor behaviours: score the two personas, defend one score, and submit the personal consulting-behaviour plan with its three habits.",
+          "hint": "Score with behaviours, not impressions: each of the five rubric rows needs a specific observed action behind its number, and the steelman question — which behaviour should Victor fix first — has a defensible best answer in the economics of the ledger. For the habits, the trap is vagueness: a habit without a cue and a check is a resolution, and resolutions do not survive week two. Borrow the habit-loop shape from A2-C03-L03 deliberately — cue, routine, reward or check — and pick your three weakest behaviours honestly rather than three flattering ones.",
+          "solution": "A model completion, in the learner's own materials and one paragraph of proof. The scoring table: Victor 2/10 overall — 0 preparedness ('so where were we' in front of the customer's own project), 1 ownership (tasks completed, boundary items orphaned with 'I sent them the email'), 0 candour (agrees in the room, escalates silently; has never once said no), 1 reliability (means well; 'this afternoon' means Tuesday), 0 positioning (consulted after decisions to execute them); Amara 10/10 — the unrequested page, the taken gap, the nine-thousand-pack candour line, forty updates of dated promises, and the co-present invitation into the bank's own decision meeting. The steelman defended: Victor should fix reliability first — kept small promises are the cheapest behaviour to move, need no permission and no courage, and the customer's predictive model of him updates within a fortnight, buying him the credibility to attempt candour next. The three habits, each with cue, routine and check: one, the five-minute brief — cue: calendar reminder five minutes before every customer touch; routine: reread last meeting's minutes, the open actions and the numbers that moved; check: 'I can state our last decision unprompted' — scored against preparedness. Two, the boundary log — cue: closing any interaction that generated a handover; routine: log the item, its owner, its date, and my next chase; check: zero items older than three working days without a chase — scored against ownership. Three, the promise register — cue: any time I say a time out loud; routine: write the promise down before the sentence ends, deliver or break it forward before the deadline; check: a week where no promise dissolved silently — scored against reliability. Why this is the outcome: the syllabus asks for a personal consulting-behaviour plan with three concrete habits, and a plan of habits with cues and checks is a system rather than a mood — the same upgrade A2-C03-L03 gave documentation, applied to behaviour."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the five points to keep. First: the ladder runs vendor, supplier, trusted supplier, partner — and the currency of each climb is different: reliability buys the second rung, the benefit of the doubt buys the third, demonstrated candour buys the fourth. Second: homework before every customer touch, sized to the stakes — and its highest form is preparing the answers to the questions the customer has not yet discovered they should ask, which is what the unrequested competitive analysis was. Third: ownership is problems end to end — yours until deliberately somebody's — because the FDE sits in the gap between two organisations where every problem is an orphan by default. Fourth: candour is the unwelcome fact, first, kindly, with evidence and a recommendation — the nine-thousand-pack line lost the vendor a talking point and won the engineer a seat at the bank's decision table. Fifth: small promises, always kept — precise, conservative, and broken forward before the deadline if they must break — because the customer's trust is a predictive model of you, and the model updates on micro-commitments, not on grand ones."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: the five behaviours become the scoring rubric you apply to your own study practice this week — preparedness before your course meetings, small promises to your study peer kept exactly; the persona-scoring rubric is also your first self-review instrument at any job, and it works identically on interns and on directors. Advanced applications, for the job: advisor status is what converts a successful pilot into a successful production engagement — the week-12 readout will be decided partly on the numbers and partly on whether the bank's leadership believes the person presenting them, which is this lesson's whole subject; the buyer-persona work from A1-C06 told you what each stakeholder fears, and the trusted-advisor behaviours are how you become the person they stop fearing; and when scope creep arrives — as it does the moment a pilot looks healthy — advisor status is the standing that lets you say no and be thanked for it, which is precisely next lesson's opening scene. Next lesson stays inside the same week 10 and the same pilot: Monday morning, a hidden dependency appears that threatens the readout by two weeks, and the FDE has one working day, two recovery options and every reason to hope nobody notices — the discipline that answers it is expectation management: scope, timelines, and bad news early."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Why did Imani's unrequested competitive analysis earn advisor status rather than just gratitude?",
+          "options": [
+            "Because it was free work, and customers always reward free work with more influence",
+            "Because it was prepared, unprompted, to answer the decision the CFO's office was about to face — and it carried the candour line (below 9,000 packs a month, manual is cheaper, including ours) that cost the vendor a talking point and proved the engineer optimises for the bank",
+            "Because it was beautifully formatted, and executive audiences respond to polished one-pagers",
+            "Because the vendor's account manager had failed to prepare anything, making Imani look good by comparison"
+          ],
+          "answerIdx": 1,
+          "explanation": "The analysis worked because it stacked three behaviours at once: preparedness (an evening of homework nobody requested, answering the question the analysts had not yet discovered they needed to ask), ownership (the alternatives question sat in the gap between vendor and bank — nobody's job, so she took it) and candour (the unwelcome fact delivered first, with evidence, that the platform loses below 9,000 packs a month). Marco's line — 'she did the CFO's job' — names exactly why the co-present invitation followed: she optimised visibly for the bank's decision, not the vendor's story.",
+          "simplerExample": "Reread the ladder's currencies as the pilot lived them: reliability moved the vendor's account manager to trusted supplier — pleasant, responsive, never once said no — and there he plateaued; what moved Imani to the partner rung was demonstrated candour — the nine-thousand-pack line, delivered first, with evidence, at the exact moment the analysts could have punished it.",
+          "nextChallenge": "Next challenge: name your current rung on each relationship you care about — study peer, instructor, teammate, manager — and one observed behaviour that put you there; then pick the cheapest currency for the next rung (kept small promises beat grand gestures every time) and spend it deliberately this week."
+        },
+        {
+          "position": 2,
+          "prompt": "Which rung of the trusted-advisor ladder does the 'benefit of the doubt' buy, and what buys the rung above it?",
+          "options": [
+            "It buys the supplier rung; the rung above is bought by longevity — being present for years",
+            "It buys the trusted-supplier rung; the rung above — partner — is bought by demonstrated candour: the customer watches you tell them something that costs you, and watches you be right",
+            "It buys the vendor rung; the rung above is bought by pricing discounts",
+            "It buys the partner rung directly — benefit of the doubt is the definition of a trusted advisor"
+          ],
+          "answerIdx": 1,
+          "explanation": "Reliability moves you from vendor to supplier — you deliver on time, so you are worth returning to. The accumulated benefit of the doubt — pleasant, dependable, given grace on bad days — is the trusted-supplier rung, where most professional services plateau. The final rung, partner, is bought only by demonstrated candour: the customer has watched you say the thing that cost you money and be right about it, and after that the conversation moves from 'what do you sell' to 'what should we do' — the planning meeting instead of the party.",
+          "simplerExample": "Reread how the homework was sized, not just done: five minutes of review for a routine touch, an evening's unrequested page for the CFO's preview — preparedness is proportional to stakes, and the form the homework took (the refreshed scorecard) was chosen because it answered the question the room was about to discover, not the one it had asked.",
+          "nextChallenge": "Next challenge: for your next meeting of any kind, write the one question the room has not yet discovered it should ask — then bring the one-page answer; if the meeting ends without the question being asked, you have still learned its decision shape better than the minutes did."
+        },
+        {
+          "position": 3,
+          "prompt": "A promise you made for Thursday 17:00 is going to slip to Friday noon. What does 'break it forward' mean, and why does it preserve trust?",
+          "options": [
+            "Deliver early Friday morning without comment — the customer gets the work a few hours late, which is effectively on time",
+            "Work Thursday night to hit the deadline regardless — effort is what trust is made of",
+            "Tell the customer Thursday morning, before the deadline, with the new date and the reason — while the promise is still technically alive, so the customer's model of you stays 'predicts honestly' rather than 'delivers eventually'",
+            "Reframe the promise — explain that Thursday 17:00 was always an estimate and manage expectations downward for the future"
+          ],
+          "answerIdx": 2,
+          "explanation": "The customer's trust is a predictive model of your behaviour, and the model updates on promise events, not on delivery effort. A silent Friday delivery tells the model 'this person's Thursday means Friday' — every future estimate gets padded. A message sent Thursday morning — 'Thursday 17:00 is at risk, new date is Friday noon, here is why' — tells the model 'this person flags slippage before it happens', which is the property the customer actually needs. The promise breaks either way; breaking it forward is choosing which lesson the customer learns about you.",
+          "simplerExample": "Reread the promise ledger in action: forty updates of dated asks and dated answers meant that when week 10's slip arrived, 'slip' cost one morning of schedule and nothing else — because the room's model of the bringer said 'when she says Thursday, she means Thursday', and models like that are built from micro-commitments, one at a time.",
+          "nextChallenge": "Next challenge: for one week, log every micro-commitment you speak out loud — 'I'll send it this afternoon', 'by Friday' — and mark each kept, broken forward, or dissolved silently; the count of dissolved ones is the exact rate at which the people around you are learning to pad your estimates."
+        }
+      ],
+      "position": 1
+    },
+    {
+      "code": "fdb-13",
+      "courseCode": "fde_a2",
+      "stageNumber": 19,
+      "moduleTitle": "Consulting Mindset, Teamwork and Remote Collaboration",
+      "chapterTitle": "The Consulting Mindset: Expectations, Trust and Difficult Conversations",
+      "title": "Expectation Management: Scope, Timelines and Bad News Early",
+      "minutes": 90,
+      "objectives": [
+        "Make implicit expectations explicit — scope, timeline and quality stated in the open where they can be managed",
+        "Buffer estimates honestly: the under-promise discipline that prices uncertainty instead of hiding it",
+        "Deliver bad news early and with options — the bad-news-early principle applied to a slipped milestone",
+        "Reset a timeline without damaging trust — the two-option reset that turns a slip into a decision",
+        "Confirm agreements in writing: the follow-up note that makes a reset permanent — and run the slipped-milestone role-play twice, then write the confirmation email"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "It is Monday of week 10, 09:15, and the pilot's FDE, Imani Osei, is preparing the evidence pack for Thursday's readout preview with the CFO's office. She pulls the user-acceptance audit trail — every machine decision on every pack, the evidence the week-12 readout's traceability appendix will be built from — and the platform's admin console gives her a number she has never had a reason to see: the decision log retains thirty days. She counts backward on the calendar and the arithmetic is ugly. The week-9 UAT decisions — the dry run, the first nine live-review packs — began ageing the moment they were written, and they expire mid-week-11. The findings freeze is Monday of week 11. The readout's audit trail will have a hole in it exactly where the steering group will look — and the vendor's fix, a retention extension quoted through their security review, takes ten working days: two weeks. Without action today, the pilot's evidence, and with it the readout date, slips up to two weeks past the steering group's commitment. This is the lesson about that morning — the discipline that governs what happens in the ninety minutes between a discovery like that and the customer's next breath. It is called expectation management, and its first move is always expectation setting: putting what each side believes will happen into words before the calendar tests them. The chapter's whole argument is that most delivery failures are communication failures first: the schedule was survivable; the silence was not. The hidden dependency appears at 09:15, and everything that follows depends on what the FDE does with the next two hours. Five terms run the lesson. The expectation itself — what the customer believes will happen, by when, at what quality, whether or not it was ever said aloud. The buffer — the honest margin added to an estimate to price its uncertainty, rather than to flatter the listener. The reset — the deliberate, early renegotiation of an expectation the facts have outrun. Bad news early — the principle that the cost of bad news grows with its age, minute by minute, because every hour of delay is an hour the customer spent trusting a plan that was already false. And the written confirmation — the short note after every agreement that converts a shared room's understanding into a durable, checkable fact. The objective, as the syllabus states it: learners will be able to set, confirm and reset expectations professionally. The outcome, graded and practical: both rounds of the slipped-milestone role-play and a written expectation confirmation — the same artefacts, in fact, that Monday 09:15 is about to demand."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: bad news does not improve with age — it compounds — so deliver it the day you have it, with two options and a recommendation, because the customer forgives the slip and never forgives the silence that followed it."
+        },
+        {
+          "t": "p",
+          "x": "First topic: making implicit expectations explicit. The most dangerous expectations in any engagement are the ones never said aloud — the customer 'obviously' assumed the pilot covered the older appraisal packs; the vendor 'obviously' assumed go-live meant the pilot's scope; the sponsor 'obviously' expected the readout would include production costs — and nobody wrote any of it down until the collision. Every engagement runs on three expectations that must live in the open: scope (what is included, and — more importantly — what is not), timeline (which dates are commitments and which are targets) and quality (what number counts as done, measured how, on which sample). The professional habit is a standing discipline of explicitness: at the start of any piece of work, the three answers are stated in writing — 'this covers the 30 machine-routed packs; the 10 older-appraisal packs run manual-first per DR-02; the readout date of week 12 is the steering group's commitment, the findings freeze of Monday week 11 is ours; accuracy counts at pack level 92 percent and field level 88 on the older scans'. Notice how much of that sentence this pilot has already paid to make explicit: the R-08 checkpoint existed precisely because an implicit expectation — 'of course the platform reads every pack equally well' — met an explicit number that disagreed; the DR-01 record is the expectation, made explicit, and filed. The technique for surfacing the implicit is the expectation inventory: before any milestone, list every party's beliefs about scope, date and quality — including your own unstated ones — and mark each as said-aloud or assumed; every assumed row is a live grenade, and the inventory's whole purpose is to find them while they are still cheap to defuse. The stakeholder map from A1-C06-L03 supplies the parties; this topic supplies the discipline. And the discipline matters most exactly where it is hardest: the mid-engagement expectation, the one that formed quietly after kickoff — like the CFO's office's week-10 belief that the readout will 'obviously' carry the cost case, a belief Imani only learned about because she did the unrequested homework. Implicit expectations are not a failure of honesty; they are a failure of translation, and translation is the FDE's actual job title."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: buffering estimates honestly. An estimate is a distribution wearing a number, and the buffer is how the honest engineer prices that distribution. The mechanics first. Every estimate has three prices: the best case (everything works first time — a number with roughly a one-in-ten chance of being true), the expected case (the median of your actual experience) and the conservative case (what you would bet your own money on, which includes the known risks: the vendor's three-day change-request queue, the security review, the rate limit). The honest buffer quotes the conservative case, states the basis, and offers the upside if it lands — 'the retention extension is quoted at ten working days; we plan against fourteen and we will tell you the moment it lands early'. This is the under-promise discipline the chapter's terms list carries, and it is not pessimism — it is pricing. The customer who plans against fourteen and gets eleven is delighted; the customer who plans against seven and gets eleven has a slipped project, and the work was identical. Two rules keep the buffer honest rather than merely large. One: the buffer is stated, not smuggled — a hidden buffer is a lie with better manners, and the moment the customer discovers the padding, every future estimate gets mentally discounted by the size of the last discovered one, which is the exact opposite of the buffer's purpose. Two: the buffer shrinks with information, not with pressure — when the pressure of a senior frown cuts a ten-day estimate to six, the uncertainty has not changed, only the honesty, and the project has just been committed to the best case in public. The tell for a dishonest buffer is its roundness: 'two weeks' priced from evidence is a buffer; 'two weeks' priced from the fear of the room is a wish. The pilot's own numbers ran this topic live in week 8: CR-122's preprocessing quote was three working days for the vendor's desk, and Imani's Thursday update planned against five, said so, and the quote landed Friday — on the cushioned side of the stated basis, which is the only side anyone remembers. Buffering honestly is also the cheapest form of trust maintenance in this lesson, because a kept padded promise costs nothing and a broken flattering one costs the whole ledger — the small-promises economy of the previous lesson, applied to calendars."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: delivering bad news early and with options. The principle first, because its logic is the spine of the whole lesson: bad news ages badly because delay converts an information problem into a trust problem. The day you discover the slip, the slip costs one thing — schedule. Every day you delay telling, the same slip additionally costs the customer's plans (they built Thursday's commitments on your silence), your credibility (the question stops being 'what happened' and starts being 'what else are you sitting on') and the solution space (recovery options shrink as calendars fill — the two-week retention fix filed on day one is a decision; filed on day eight it is an emergency). So the discipline is brutal and simple: bad news travels the day it is found, and it travels with company. Never deliver a naked problem — the message that only says 'the audit trail expires' is a grenade handed over. Deliver the situation, its blast radius, the options with a recommendation and the ask: 'what we found, what it touches, here are the two ways through, we recommend the first, we need your yes today'. The options-with-recommendation form is what separates a consultant's bad news from a vendor's: the consultant arrives owning the problem's next step, the vendor arrives owning only its alibi. Watch the form hit the pilot, because this Monday morning is the demonstration the syllabus will role-play. At 09:15 Imani finds the retention number. By 09:40 she has verified it in the vendor's documentation and confirmed the ten-working-day quote for the extension. By 10:20 she has built both recovery options — the nightly export and the CR-123 filing — costed and ready. At 10:35 she emails Priya and Marco: 'Found an issue in the preview evidence that touches the readout's audit trail. Convening a 15-minute call at 11:00, I have two options with a recommendation — you will have my note by 13:00 either way.' The 11:00 call runs shorter than the call to arrange it. That is bad-news-early working — and it is also why milestone communication is a named skill rather than a byproduct of good news: the milestone message that carries a problem is a designed artefact, with an anatomy, and this lesson builds it."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: resetting timelines without damaging trust. A reset is not a confession and not a negotiation — it is a decision offered. The anatomy has five parts, and the Monday call runs them in order. The situation, plainly, with its evidence: 'the decision log retains thirty days; the week-9 records expire mid-week-11; the freeze is Monday week 11'. The blast radius, honestly bounded — what it touches and, just as importantly, what it does not: 'the readout's traceability appendix and potentially its date; the accuracy numbers themselves are unaffected — 90 percent live-review accuracy stands as measured'. The cause, briefly and blamelessly: 'a platform limitation we had no reason to surface until the evidence pull exposed it' — no vendor-thrown-under-bus, no self-flagellation, just the fact. The options, two, costed, with the recommendation first: option one — file CR-123 today, ten working days, lands two days before the freeze with zero margin, AND stand up a nightly export job: a twenty-minute scripted run by Marco's team, built to the runbook pattern from chapter A2-C03, copying each day's decision log to the bank's own storage — the audit trail survives regardless of the vendor's queue, the readout holds, and the bank keeps its own evidence forever; recommendation, because it costs an hour of work and removes the vendor's queue from the critical path entirely. Option two — rely on CR-123 alone, zero margin, and if anything else slips the readout moves a fortnight — the do-nothing-else option, priced honestly. Then the ask, dated: 'we need the go on the export script today to start tonight's run'. Notice what the anatomy never contains: hope ('maybe the vendor will expedite'), drama ('this is a disaster'), or the passive voice ('mistakes were made' — by whom?). And notice the deeper move the options form performs: the customer's question changes. A naked slip asks the room 'who is to blame and what do we do?' — a reset with options asks the room only 'which option?' — and a room answering the second question has already stopped asking the first. That is how a timeline moves without the trust moving: the date changes in public, by decision, with the whole cost shown — and the two-week worst case that started the morning has quietly become a Tuesday-morning footnote by lunch."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: confirming agreements in writing. The reset is not over when the call ends; it is over when the note lands. The written confirmation is a two-hundred-word discipline with a fixed skeleton: the decision, the dates, the owners and the next check-in — sent the same day, before memories begin their private edits. 'Confirmed on today's 11:00 call: we proceed with the export option. Marco's team stands up the nightly export tonight, runbook to follow on the wiki by Wednesday; I file CR-123 today for the permanent fix, quoted at ten working days; the readout date of week 12 holds, findings freeze holds Monday of week 11. I'll confirm the first export run by 09:00 tomorrow.' That note does four jobs at once. It fixes the record — every party's memory now defers to one document, which is the minutes discipline of chapter A2-C02 applied to decisions rather than meetings. It creates the owners-and-dates structure that next week's chase cadence hangs from — an action without a written owner is a wish. It converts the reset from an event into a baseline — Thursday's update will simply read 'export running night three of four', and the slip that opened the week has already become boring, which is the sound of trust surviving. And it protects the relationship asymmetrically in your favour: the engineer who writes the note frames every future disagreement, because in a he-said-she-said, the written record wins — a power used for honesty, since the note written the same day, covering everything said, is exactly what transparency looks like in writing. The professional rhythm that makes all of it stick: every verbal agreement gets its same-day note; every note gets its dated asks; every dated ask gets its Thursday-update echo — the weekly status update from lesson A2-C01-L02 is the standing channel that keeps written confirmations from dying in inboxes. And the failure modes to refuse: the note that says only the good half of the agreement (the readout holds) and not the cost half (on the strength of a night job that has not run yet) — a selective confirmation is a lie with a timestamp, and the room always eventually notices which half you wrote down."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: role-play the Monday call where the FDE reveals a slipped milestone and presents two recovery options — and the lesson runs it twice, because the syllabus's hands-on says twice, and the difference between round one and round two is the lesson inside the lesson. The setup, from the case file: Monday of week 10, the standing Friday call is four days away, and the discovery is 09:15. Round one — play it as the FDE, out loud, against a partner or a rubber duck, from the 09:40 mark: verification done, options built, the 10:35 note, the 11:00 call. The script's spine is the five-part anatomy: situation ('the decision log retains thirty days; the week-9 UAT records expire mid-week-11, before the findings freeze'), blast radius ('the readout's audit trail and, worst case, its date; accuracy numbers unaffected — 90 percent stands'), cause blamelessly ('a platform limit we had no reason to surface until this morning's evidence pull'), options with recommendation first ('file CR-123 today AND stand up the nightly export — an hour of work and the vendor's queue leaves our critical path; recommendation — or rely on the vendor queue alone with zero margin'), ask dated ('the go on the export script by 14:00 today to start tonight'). Round two — change one variable and run it again: this time your partner plays Priya asking the hostile version of every question ('why are we hearing this on week 10 of a twelve-week pilot', 'whose fault is the retention default', 'if the export is twenty minutes of work why is the readout at risk at all') — and the role-play's second round teaches what the first round only stated: that the reset survives hostility precisely because the options form has already moved the room's question from blame to choice, and that every hostile question is answerable from the anatomy's own parts ('we are hearing it today because it surfaced this morning and bad news travels the day it is found; the default is the platform's, the plan is ours; the readout was never at risk from the fix — only from the silence, and that risk is now zero'). Then the closer, written: the follow-up confirmation email, the same-hour note from topic five, sent by 13:00. Both rounds and the note are the graded outcome — and if you run the role-play honestly, out loud, twice, you will notice the second round takes half the time of the first. That acceleration is the actual skill: the anatomy is not a script to remember, it is a structure you now own."
+        },
+        {
+          "t": "table",
+          "caption": "The Monday call, dissected — the five-part reset anatomy against what each part does to the room (the lesson's worked demonstration)",
+          "headers": [
+            "Anatomy part",
+            "What Imani said, 11:00 Monday",
+            "What it does to the room"
+          ],
+          "rows": [
+            [
+              "Situation, with evidence",
+              "'The decision log retains 30 days. The week-9 UAT records age out mid-week-11 — before the freeze.'",
+              "Replaces rumour with fact; nobody has to guess how bad it is"
+            ],
+            [
+              "Blast radius, bounded",
+              "'It touches the audit trail and, worst case, the readout date. The accuracy numbers stand — 90 percent as measured.'",
+              "Sizes the problem honestly — including what it does NOT touch"
+            ],
+            [
+              "Cause, blameless",
+              "'A platform limit we had no reason to surface until this morning's evidence pull.'",
+              "Keeps the room on the problem, not on a defendant"
+            ],
+            [
+              "Options, recommendation first",
+              "'File CR-123 today AND run the nightly export — an hour of work, the vendor's queue leaves the critical path. Recommendation. Or rely on the vendor alone, zero margin.'",
+              "Moves the question from 'who is to blame' to 'which option' — the reset's whole trick"
+            ],
+            [
+              "Ask, dated",
+              "'The go on the export script by 14:00 today, to start tonight's run.'",
+              "Leaves the room with a decision made, not a feeling had"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common expectation-management mistakes. (1) The implicit expectation: the belief never said aloud — scope, date or quality — detonating at the milestone; inventory the assumptions before the milestone does. (2) The flattering estimate: quoting the best case to please the room — the customer plans against your fiction and you own the collision. (3) The smuggled buffer: padding you hid, discovered later — every future estimate gets discounted by its size. (4) Waiting for Friday: delivering bad news at the standing meeting instead of the day it was found — the delay converts schedule into trust. (5) The naked problem: 'there's an issue with the audit trail' with no options — you have handed the room a grenade instead of a decision. (6) Blame in the cause section: 'the vendor's default caused this' poisons the room the anatomy just calmed. (7) The reset without the note: the agreement that lives only in everyone's memory — private edits begin within the hour. (8) The selective confirmation: writing down only the good half of the agreement — a lie with a timestamp. (9) Managing the message instead of the expectation: softening the language while the date quietly moves — customers forgive slips and detect spin, and the spin is what they remember."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: run the slipped-milestone role-play twice and write the follow-up confirmation email. Round one: play Imani's Monday 11:00 call from the demonstration — situation, blast radius, blameless cause, two options with the recommendation first, the dated ask — out loud, against a partner if you have one and a timer if you do not; the target is five minutes, and the timer matters because a reset that takes twenty minutes is a briefing, not a reset. Round two: same call, but your partner plays the hostile questioner — 'why now', 'whose fault', 'why is this the first we hear' — and you answer every hostile question from the anatomy's own parts without ever getting defensive, because the anatomy was built so that no hostile question requires a new sentence, only a part you already said. Then the email: write the confirmation note as it should land by 13:00 the same day — the decision, the dates, the owners, the next check-in — two hundred words, every ask dated, and reread it once against the failure modes: does it carry both halves of the agreement, the cost half and the holds half? Both rounds and the email go into your course file: they are the graded outcome — both role-play rounds and a written expectation confirmation — and the role-play transcript is the artefact your peer or reviewer will score against the five-part anatomy. One honest warning from the case: the second round is the one that feels unnecessary and the one that matters — round one teaches the structure, round two is where you find out whether you own it or are merely reciting it, and the difference only shows under a hostile question."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Demonstrate the full expectation-reset cycle: run the slipped-milestone role-play twice — once straight, once under hostile questioning — and submit the same-day written confirmation.",
+          "hint": "Run both rounds out loud and time them — the five-part anatomy is a five-minute instrument, and its parts come in a fixed order for a reason: situation before blast radius, options before ask. For the hostile round, prepare for the three canonical attacks (why now, whose fault, why so late in the pilot) and notice that every answer is already inside the anatomy — the discipline is refusing to improvise a new sentence under pressure. For the email: decision, dates, owners, next check-in — and check it carries both halves of the agreement, the cost half and the holds half, because a selective confirmation is a lie with a timestamp.",
+          "solution": "A model completion, in the learner's own materials. Round one, five minutes: 'Two things this morning, one of them a clock. The platform's decision log retains thirty days — I found it at 09:15 pulling the preview evidence. The week-9 UAT records age out mid-week-11, before the findings freeze, and the readout's traceability appendix is built on them. The accuracy numbers are untouched — 90 percent live-review stands as measured. It's a platform default we had no reason to surface until this morning; no one dropped anything — it was simply never our question until today. Two ways through. Recommendation first: file CR-123 today for the permanent fix — ten working days, lands two days before the freeze — and, in parallel, stand up a nightly export: twenty minutes of scripted work, Marco's team runs it from a runbook page tonight, each day's log lands in the bank's own storage, and the vendor's queue leaves our critical path entirely — the readout holds on our work, not their calendar. Or: rely on CR-123 alone — zero margin, and anything else that slips moves the readout a fortnight. I need the go on the export script by 14:00 to start tonight.' Round two, hostile questions answered from the anatomy: 'Why now?' — 'Because it surfaced this morning and bad news travels the day it's found — you're hearing it at hour two, not week two.' 'Whose fault is the default?' — 'The platform's; the plan is ours, and you're looking at it.' 'Why is this the first we hear of retention at week ten?' — 'Because nothing until the readout depended on it — the first process that needed the trail was the readout's own evidence pull, and that process found it in an hour.' The confirmation email, sent by 13:00: 'Confirming today's 11:00 call. Decision: we proceed with the export option — Marco's team stands up the nightly export tonight (runbook page on the wiki by Wednesday; first run confirmed to you by 09:00 tomorrow); I file CR-123 today for the permanent 90-day retention (quoted ten working days; I'll confirm the vendor's acceptance by Thursday). Readout date of week 12 holds. Findings freeze holds Monday of week 11. Next check-in: Thursday's preview, 15:00.' Both rounds under five minutes, every hostile question answered without a new sentence, and the email carrying both halves — the cost half (a night job that has not run yet, a vendor queue we no longer depend on) and the holds half. Why this is the outcome: the syllabus asks for both role-play rounds and a written expectation confirmation, and the demonstration shows the full cycle — discover, verify, option, reset, confirm — which is the sequence every real slip will demand of you, usually at 09:15 on a Monday."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the five points to keep. First: make the implicit explicit — scope, timeline and quality, in writing, from every party's side; the expectation inventory before each milestone finds the grenades while they are cheap. Second: buffer honestly — quote the conservative case, state the basis, offer the upside; the buffer is pricing uncertainty, not flattering the room, and a hidden buffer is a lie with better manners. Third: bad news early and with options — the day you find it, never naked, always with a recommendation, because delay converts an information problem into a trust problem at a compounding rate. Fourth: the reset is a decision offered, not a confession — situation, blast radius, blameless cause, two options with the recommendation first, dated ask — and the options form moves the room from 'whose fault' to 'which option'. Fifth: confirm in writing, same day, both halves of the agreement — the note fixes the record, creates the owners, and turns the slip into next Thursday's boring one-liner."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: your study plan from A1-C08-L03 runs on exactly this discipline — buffer your week's study hours conservatively, tell your study peer the conservative number, and reset the plan out loud the day it breaks instead of silently skipping; the confirmation habit starts with your own course notes: every decision you make about your own workload gets one written line with a date. Advanced applications, for the job: every FDE engagement lives or dies on expectation management — it is the oldest story in the trade: the FDE who reported a two-week slip on day one and kept the account, and the one who reported the same slip three weeks later and lost it; the pilot's steering group will forgive week 10's retention scare precisely because it arrived on day one with options, and the same discovery arriving at the week-12 readout would have ended the account; the vendor's own change-request desk (the three-day and ten-day queues this pilot keeps meeting) is a standing lesson in why the FDE's estimates must price other organisations' calendars; and when you inherit a slipping project — as every FDE eventually does — the five-part reset is the instrument that recovers it, because the room forgives the slip and only ever remembers who brought the options. But Monday's story has a loose end, and it is this chapter's final lesson: the export option only works if the nightly export actually runs, and by Wednesday morning it is stalled behind a data-access request nobody owns — which is where the hardest consulting moves live: saying no, offering alternatives, and escalating without blame."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Why does bad news early beat bad news prepared-and-perfect?",
+          "options": [
+            "It does not — waiting until you have the full picture is more professional and avoids alarming the customer",
+            "Because the cost of bad news compounds with age: every silent day costs the customer's plans, your credibility and the shrinking solution space — a slip found Monday is a decision, the same slip found Friday is an emergency",
+            "Because customers prefer to hear bad news as soon as possible so they can begin assigning responsibility",
+            "Because early bad news is legally required by most vendor contracts"
+          ],
+          "answerIdx": 1,
+          "explanation": "Delay converts an information problem into a trust problem. The day it is found, the retention issue cost only schedule — CR-123 filed at 09:40 with a nightly export beside it was a solved problem by 11:00. A week later, the same issue would have cost the bank's planning (commitments built on silence), Imani's credibility ('what else is she sitting on') and the recovery options themselves (calendars fill; the ten-working-day queue started too late simply does not fit). The 11:00 call was shorter than the call to arrange it — that is what a same-day reset looks like.",
+          "simplerExample": "Reread the three prices of the CR-122 estimate: the vendor's desk said three working days (their best case), the median of real experience said four, and the conservative case — priced with the known queues — said five; Imani's Thursday update planned against five, said so, and the quote landed Friday, on the cushioned side of the stated basis, which is the only side anyone remembers.",
+          "nextChallenge": "Next challenge: take the next three estimates you give anyone — a task, a reply, a study session — and quote the conservative case out loud, with its basis ('vendor queue plus one day of margin'); notice how it feels to under-promise on purpose, and whether the upside, when it lands, feels like a gift or a loss."
+        },
+        {
+          "position": 2,
+          "prompt": "What is an honestly buffered estimate, and what makes a buffer dishonest?",
+          "options": [
+            "An honest buffer quotes the conservative case, states its basis, and offers the upside if the work lands early; a buffer becomes dishonest when it is hidden from the customer or shrunk under pressure — uncertainty does not respect a frown",
+            "An honest buffer is always exactly 50 percent of the estimate; dishonesty is any other percentage",
+            "Any buffer at all is dishonest — the right estimate is always the median case, because customers deserve the most likely number",
+            "An honest buffer is the largest number you can defend in writing; dishonesty is quoting a range instead of a single date"
+          ],
+          "answerIdx": 0,
+          "explanation": "CR-122's quote was three working days from the vendor; Imani planned against five, said so, and the quote landed Friday — the customer plans against the cushioned number and is delighted by the upside. A buffer smuggled in and later discovered is a lie with better manners: every future estimate gets discounted by the last discovered padding. And pressure-shrunk buffers are the worst of both worlds — the uncertainty has not changed, only the honesty, and the project is now publicly committed to the best case. The tell: a buffer priced from evidence has a basis; a buffer priced from the fear of the room has a round number.",
+          "simplerExample": "Reread the Monday timeline as an exercise in what delay would have cost: at 09:15 the slip cost only schedule; by Thursday it would have cost the bank's planning built on silence, the FDE's credibility ('what else is she sitting on'), and the recovery options themselves — CR-123 filed on day one is a decision, filed on day eight it is an emergency with a shrinking calendar.",
+          "nextChallenge": "Next challenge: recall the last piece of bad news you sat on — a late task, a broken commitment, a failing number — and write down what each day of delay added to its price; then set the rule for the next one: the message goes out the day the news is found, before the story finishes writing itself."
+        },
+        {
+          "position": 3,
+          "prompt": "Why does the options-with-recommendation form protect trust during a reset better than a plain admission of the slip?",
+          "options": [
+            "Because offering options distracts the customer from the size of the delay",
+            "Because options make the engineer look more competent, which is the real asset being protected",
+            "Because a room choosing between two options has stopped asking who is to blame — the decision offered changes the room's question from 'who' to 'which', and the date then moves by public decision with its full cost shown",
+            "Because admitting a slip plainly would create legal liability under the pilot's contract"
+          ],
+          "answerIdx": 2,
+          "explanation": "A naked slip ('the audit trail expires') hands the room a grenade — its only available questions are who is to blame and what do we do, and both damage the relationship. The five-part anatomy — situation, blast radius, blameless cause, two costed options with the recommendation first, dated ask — leaves the room only the question it can actually answer: which option. The date still moves, but it moves in public, by decision, with the whole cost on the table — and Monday's two-week worst case was a boring one-liner in Thursday's update by the end of the week. The trust never moved, which is the entire objective.",
+          "simplerExample": "Reread the reset's trick on the room: a naked slip asks 'who is to blame and what do we do', but the five-part anatomy — situation, blast radius, blameless cause, two costed options with the recommendation first, dated ask — asks only 'which option', and a room answering the second question has already stopped asking the first.",
+          "nextChallenge": "Next challenge: watch one real meeting this week for the question the room is actually asking — blame or choice — and notice how the form of the information brought to the table set that question before the discussion began; then design the next thing you bring as a decision offered, not a status reported."
+        }
+      ],
+      "position": 2
+    },
+    {
+      "code": "fdb-14",
+      "courseCode": "fde_a2",
+      "stageNumber": 19,
+      "moduleTitle": "Consulting Mindset, Teamwork and Remote Collaboration",
+      "chapterTitle": "The Consulting Mindset: Expectations, Trust and Difficult Conversations",
+      "title": "Saying No, Offering Alternatives and Escalating Well",
+      "minutes": 30,
+      "objectives": [
+        "Apply the no-with-alternatives pattern — decline the request, serve the need, keep the relationship",
+        "Redirect scope creep to change control: the path that converts a free favour into a priced, reviewable decision",
+        "Write a blameless escalation: situation, consequence, what was tried, options with a recommendation — and no villain",
+        "Choose the escalation path and the moment: to whom, when, and with whom pre-briefed",
+        "Leave with scripts you can adapt immediately — the lesson's graded outcome is one no-with-alternatives reply and one escalation email"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The chapter's final lesson is its shortest and its hardest, because it collects the two moves engineers most enjoy avoiding. It is Wednesday of week 10, and the pilot that has been running so well has just produced both of them in one morning. First: the export job — Monday's recovery option, the one that took the vendor's queue off the critical path — cannot start, because the platform's admin-export API scope needs a data-access approval that Meridian's own security team owns, and the request Sofia filed Monday at 14:00 has now sat forty-four hours with no owner: the security team assumed the vendor should carry it, the vendor assumed the bank, and the audit trail keeps ageing while nobody's queue holds the ticket. Second: at the coffee machine, Rafael Ortiz — a relationship manager from the small-business lending desk, a colleague of Nadia's — asks Imani whether the platform can 'just take' his desk's renewal packs: 'same documents, really — a quick favour before the readout, and then you'd have two desks in the story.' One situation needs an escalation, the other a no, and both need to land without souring a single relationship — the security team must end Wednesday as a partner, and Rafael must end it feeling served. Four terms run this compact lesson. Saying no is the discipline of declining the request without declining the person — and the alternative is the load-bearing half of the pattern, the thing you can do instead, stated with the same energy as the thing you cannot. Change control is the formal path a request takes when it deserves more than a hallway answer — scoped, costed, decided by the people who own the consequences. The blameless escalation is an email written to move a blocked thing, not a person — situation, consequence, what was tried, options with a recommendation, and no villain anywhere in it. And the sponsor — Priya Raman, in this pilot — is the escalation's destination: the person who owns the consequence and the standing to unblock it. The objective, as the syllabus states it: learners will be able to decline requests constructively and escalate problems blamelessly. The outcome, graded: one no-with-alternatives reply and one escalation email — scripts you can adapt on day one of any job."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: decline the request, never the requester — pair every no with a real alternative, and route every escalation at the blockage, never at a person, because the relationship you preserve this week is the one that answers your call next quarter."
+        },
+        {
+          "t": "p",
+          "x": "First topic: the no-with-alternatives pattern. The pattern's structure is four moves in fixed order. The clear no, first and unburied — 'that is not something I can take on inside this pilot' — because the yes-dressed-as-no ('let me see what I can do…') is the most expensive sentence in consulting: it converts a refusal into a broken promise, and the requester plans around a maybe. The reason, brief and structural, not personal — 'the pilot's charter is commercial-lending packs, and the renewal packs have different document shapes — S-corp returns, personal guarantees — field mappings we have not trained or validated' — a reason about the situation's structure, not about your workload or willingness. Then the alternatives — plural, real, delivered with the same energy as the refusal — because the need behind the request is usually legitimate even when the request is not. And the door left open: 'if you want to take it further, here is the route.' The reason the pattern works is that it separates the request from the need: Rafael's request (run our packs before the readout) was impossible; Rafael's need (his desk wants the same automation story the commercial desk is getting) was entirely servable. The engineer who only says no declines both; the engineer who says nothing declines both more slowly and with more resentment on both sides. The pattern's hardest discipline is the speed of the no — the answer lands within one working day, because a fast no is information the requester can plan with, while a slow no is a hole in their week. And its warmest discipline is the alternative being genuine: never offer an alternative you would not yourself be glad to receive — the token alternative offered to soften the no reads as condescension at exactly the range where trust matters most."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: redirecting scope creep to change control. Scope creep is any request that moves the boundary of what the engagement was chartered to do, and it arrives with perfect manners — as a favour, from a friendly person, at the worst possible moment. The coffee-machine request is the textbook: mid-pilot, pre-readout, one more desk, 'same documents, really'. The answer to scope creep is not the no itself — it is the redirect: the request leaves the hallway and enters change control, the formal path where it gets scoped, costed and decided by the people who own the consequences. At Meridian the machinery already exists and the pilot has already used it: CR-122 quoted the preprocessing step at $4,800 for the production recommendation — a change request, priced by the vendor, decided by the bank. The redirect sentence, verbatim from Imani's reply: 'this is worth doing properly — here is the route that makes it reviewable.' The route in Rafael's case, spelled out: his desk head sponsors a CR-124 — a scoped vendor feasibility quote for small-business renewal packs, priced the way CR-122 priced preprocessing — and if the number works, the request becomes a project with owners, dates and a validation plan, instead of a favour running unvalidated on live customers. Note what the redirect does for each party. For Rafael: his need gets a real path instead of a favour's promise. For the bank: the decision lands with the desk head who owns the budget, not with an engineer at a coffee machine. For the pilot: its charter holds, and the readout can honestly report scope discipline. And for the FDE: the redirect is the difference between being the obstacle ('she said no to small-business') and being the guide ('she showed us the route') — which is exactly how it played out, because Rafael's desk head took the CR-124 route on Friday, and the vendor's feasibility quote became the first artefact of what may be the bank's second engagement. That is the chapter's example made real: a scope-creep conversation that converted a free favour into a paid change order — with nobody having said anything harder than 'worth doing properly'."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: blameless escalation writing. The escalation exists because some things do not move on their own: the data-access request sat forty-four hours because two organisations each believed the other owned it, and no amount of polite chasing fixes a ticket that is nobody's. The escalation email has a fixed four-part anatomy, and every part points at the blockage, never at a person. One — the situation: the action, its owner, its age, and what you have already tried, dated: 'the admin-export scope request (filed by Sofia Monday 14:00, ref SEC-2291) is at hour forty-four; two chases sent, the offer to re-file under the vendor's channel declined on good grounds — the approval is the bank's to give.' Two — the consequence: what it blocks and by when, on the record: 'the nightly export cannot start; the week-9 decision records age out next week; the readout's traceability appendix is built on them.' Three — what you have already tried, which is the paragraph that buys the whole email its standing — an escalation that skips it reads as impatience, and one that includes it reads as due diligence: the security team's response was that the vendor should own it; the vendor's response was that the portal routes the approval to the bank; both replies are attached, dated. Four — options with a recommendation: '(a) name a single owner in the security team for pilot-scoped admin approvals — Marco suggests the duty desk; (b) I run the export manually from the vendor console nightly — works tonight, but leaves the bank without a repeatable procedure; recommendation: (a).' The blameless discipline is a wording discipline, and it is checkable: load, not people — 'the request was misrouted between queues', never 'your team lost it'; the owner is named for routing, never faulted for failing; and the misrouting is described as a structure that failed two teams at once, which is exactly what happened. The last move happens before the send, not after: the pre-brief — Marco and Sofia both saw the draft an hour before Priya did, told plainly: 'this is going to Priya at 10:30, with options'. An escalation that ambushes its own colleagues is a betrayal with a cc line; the pre-brief is what makes the escalation a tool the whole team can stand behind — and it is the same no-surprises rule this course has been teaching since lesson A2-C01-L02, applied to itself."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: choosing the escalation path and the moment. Two decisions govern every escalation: to whom, and when — and both have rules. The to-whom rule: escalate to the person who owns the consequence of the blockage, which is almost never the person who caused it. This pilot's stalled request is a bank-side ticket, but the consequence — the readout's evidence — is the sponsor's: so the escalation rides to Priya Raman, not to the security team's manager, and it is Priya's standing that converts the misrouted ticket into a named owner within a day. Escalating over the head of the consequence-owner, straight to the security team's leadership, would have made two enemies and zero progress — the person you bypass becomes the story, instead of the blockage. The when rule: escalate when the milestone is threatened, not when your patience is — this chapter's cadence from lesson A2-C02 formalised it: after two chases, or the moment the slip threatens a downstream date, whichever comes first; not sooner, because escalating on first contact undermines the owner in front of their own management, and not later, because a sponsor who learns a milestone slipped from the milestone itself has been ambushed by a calendar. Wednesday 10:30 was the moment: two chases sent, forty-four hours on the ticket, the ageing clock on the decision log giving the consequence a date. And the form rides in the channel the reader already trusts — this one went as a standalone email, flagged, rather than a Friday-update line, because the ageing clock gave it thirty-six hours of urgency; the weekly update remains the home for escalations that can wait four days. Watch the clock on what followed, because it is the syllabus's third example in real time: Priya forwards the email to the security team's duty manager at 10:41 with one line — 'naming this, not blaming anyone — can we get it an owner today?' — and the duty manager grants a two-week scoped admin-export approval Thursday at 09:40. Fifty-three hours, start to finish — within 48 hours of the send, the request that sat misrouted for two days had an owner, a scope and a validity window, the export ran that night, and the security team's duty manager ended the exchange by thanking Imani for the 'what we tried' section, because it let him grant approval without asking anyone a single question. Relations, both directions, intact — which is the only definition of an escalation that worked: an escalation that unblocked a stalled data-access request within 48 hours, and was thanked for existing."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: study the escalation email that freed a blocked data request in 48 hours without souring relations, and the no that preceded it by an hour — read as scripts, because this lesson's product is scripts. The email, sent Wednesday 10:30, reproduced with its four parts labelled: Subject — 'Decision-log export: the access request needs an owner today (readout evidence at risk)'. Situation — 'The nightly export from Monday's reset cannot start: the platform's admin-export scope needs a bank-side data-access approval, and the request (SEC-2291, filed by Sofia Reyes Monday 14:00) is at hour forty-four.' Consequence — 'The week-9 decision records age out next week; the readout's traceability appendix is built on them; every day of delay burns margin the reset deliberately created.' Tried — 'Two chases sent (Monday 15:10, Tuesday 09:30). The security team's view: the vendor should sponsor the approval. The vendor's view: the portal routes admin scopes to the bank. Both replies attached, dated — the ticket is genuinely nobody's, which is exactly why it needs a name.' Options — '(a) name a single owner for pilot-scoped admin approvals — the duty desk has the standing; (b) I run the export manually from the vendor console nightly — works tonight, but leaves the bank without a repeatable procedure. Recommendation: (a). Marco and Sofia have seen this note.' Now count what the email does not contain: no 'as per my previous message', no 'despite repeated attempts', no name in any sentence that carries a fault — the misrouting is a structure that failed, the owner is a route to a name, and the recommendation lands as a decision offered. The no-with-alternatives reply, sent Thursday 09:00 to Rafael, runs the same inspection: 'Rafael — the short answer is no, and here is the honest reason: the pilot's charter is commercial-lending packs, and your renewal packs have different document shapes — S-corp returns, personal guarantees — field mappings we have not trained or validated; running unvalidated automation on live customers is not a favour I can do you. Here is what I can do: after week 12, a 30-minute walkthrough of the findings for your desk; a one-page \"what a small-business extension would take\" outline in the readout appendix — you are named as the candidate extension; and if your desk wants it properly, the route is a CR-124 feasibility quote through your desk head — the same path that priced preprocessing at $4,800 — which turns this into a project with owners instead of a favour. Worth doing properly, and this is the route that makes it reviewable.' Both scripts end relationships stronger than the morning found them — the security team thanked the escalation, and Rafael's desk head filed CR-124 on Friday. That is the whole demonstration: the two hardest moves in consulting, both survivable, both scriptable, both done in under two hundred words each."
+        },
+        {
+          "t": "table",
+          "caption": "The two scripts, structurally — the no-with-alternatives pattern and the blameless escalation, move by move (the lesson's worked demonstration)",
+          "headers": [
+            "Move",
+            "No-with-alternatives (to Rafael)",
+            "Blameless escalation (to Priya)"
+          ],
+          "rows": [
+            [
+              "Opening",
+              "The clear no, first and unburied: 'the short answer is no'",
+              "The situation, dated: 'SEC-2291, filed Monday 14:00, hour forty-four'"
+            ],
+            [
+              "The blockage or reason",
+              "Structural, not personal: 'different document shapes — mappings we have not trained'",
+              "Genuinely nobody's, which is why it needs a name: 'both replies attached, dated'"
+            ],
+            [
+              "The load-bearing middle",
+              "Alternatives with the same energy as the no — walkthrough, appendix outline, the CR-124 route",
+              "What was tried — the paragraph that buys standing: two chases, the offer, the attachments"
+            ],
+            [
+              "The move that keeps the relationship",
+              "Worth doing properly, and here is the route that makes it reviewable",
+              "Options with a recommendation, and the pre-brief: 'Marco and Sofia have seen this note'"
+            ],
+            [
+              "The clock it runs on",
+              "One working day — a fast no is information; a slow no is a hole in someone's week",
+              "Two chases or a threatened milestone, whichever first — and to the consequence-owner, never the cause"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes in saying no and escalating. (1) The yes-dressed-as-no: 'let me see what I can do' converts a refusal into a broken promise — the most expensive sentence in consulting. (2) The naked no: declining without a reason or an alternative declines the need along with the request. (3) The token alternative: offered to soften the no, it reads as condescension — offer nothing you would not gladly receive. (4) Escalating on first contact: it undermines the owner in front of their own management and teaches the organisation you are impatient. (5) Escalating too late: the sponsor who learns a milestone slipped from the milestone itself has been ambushed by a calendar. (6) The blame email: 'despite repeated attempts' and 'as per my last message' are fault sentences wearing process clothes — load, not people. (7) Escalating the causer instead of the consequence-owner: the person who caused the blockage cannot unblock you; the person who owns the consequence can. (8) Skipping the pre-brief: an escalation that ambushes your own colleagues is a betrayal with a cc line. (9) The hallway scope decision: answering a scope-creep request on the spot — even with yes, especially with yes — makes the coffee machine the change-control board."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: draft a no-with-alternatives reply and a blameless escalation using the provided structures. First, the reply: take the coffee-machine request as it stands — 'same documents, really — a quick favour before the readout' — and write Rafael's answer in the four-move pattern: the unburied no, the structural reason, three genuine alternatives, the door left open. Two hundred words, one working day's turnaround, and one rule enforced without mercy: no alternative you would not personally be glad to receive. Then vary the case once, so the script generalises: rewrite the reply for the request you are most likely to actually receive — a teammate's 'quick favour' script review the night before your deadline — keeping the same four moves and noticing how the alternatives carry the need. Second, the escalation: take the stalled-request situation as it stood Wednesday 10:30 — forty-four hours, two chases, two organisations each pointing at the other, an ageing decision log — and write Priya's email in the four-part anatomy: situation dated, consequence with its clock, what-was-tried with attachments named, two options with a recommendation, the pre-brief line at the end. Then check it once against the blameless test, which is mechanical: highlight every sentence that assigns a fault to a person; the target is zero, and any highlighted sentence gets rewritten to point at the structure — 'the request was misrouted between queues' instead of 'the security team lost it'. Both drafts go to your course file: they are the graded outcome, and they are also, literally, the two scripts the chapter's title promised — adaptable on day one of any job."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Submit the two scripts: one no-with-alternatives reply to the out-of-scope request, and one blameless escalation that unblocks the stalled dependency.",
+          "hint": "For the reply: the no comes first and unburied, the reason is structural rather than personal, and the alternatives are plural and genuine — the token alternative is worse than none. For the escalation: the four parts in order, every date and hour real, the tried-paragraph carrying its attachments, the recommendation landing as a decision offered — and run the mechanical blameless test before you submit: every sentence that assigns fault to a person gets rewritten to point at the structure. The pre-brief line closes the email, not the relationship.",
+          "solution": "A model completion, in the learner's own materials. The no-with-alternatives reply: 'Rafael — the short answer is no, and the honest reason is structural: the pilot's charter is commercial-lending packs, and your renewal packs have different document shapes — S-corp returns, personal guarantees — field mappings we have neither trained nor validated, and unvalidated automation on live customers is not a favour anyone can do anyone. What I can do: a 30-minute findings walkthrough for your desk after week 12; a one-page \"what a small-business extension would take\" outline in the readout appendix, naming your desk as the candidate extension; and the proper route — a CR-124 feasibility quote through your desk head, priced the way the preprocessing step was ($4,800, CR-122), which turns this from a favour into a project with owners, dates and a validation plan. Worth doing properly — this is the route that makes it reviewable.' The blameless escalation: 'Subject: Decision-log export — the access request needs an owner today (readout evidence at risk). Situation: the nightly export from Monday's reset cannot start; the admin-export scope needs a bank-side approval, and SEC-2291 (filed by Sofia Reyes Monday 14:00) is at hour forty-four. Consequence: the week-9 decision records age out next week, and the readout's traceability appendix is built on them — every day of delay burns the margin the reset created. Tried: two chases (Monday 15:10, Tuesday 09:30); the security team's view is that the vendor should sponsor the approval, the vendor's portal routes it to the bank — both replies attached and dated; the ticket is genuinely nobody's, which is why it needs a name. Options: (a) name a single owner for pilot-scoped admin approvals — the duty desk has the standing; (b) I run the export manually from the vendor console nightly, which works tonight but leaves the bank without a repeatable procedure. Recommendation: (a). Marco and Sofia have seen this note.' Why this is the outcome: the reply declines the request in its first clause and serves the need in its next three sentences — the relationship ends the week stronger, as it actually did when the desk head filed CR-124; and the escalation passes the mechanical blameless test — zero fault sentences, a clock on the consequence, standing earned by the tried-paragraph, and a decision offered rather than a grievance aired — which is why its real-life counterpart was answered within 48 hours and thanked for existing."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the five points to keep. First: the no-with-alternatives pattern is four fixed moves — unburied no, structural reason, genuine alternatives, open door — and the alternative carries the need the request could not. Second: scope creep's answer is the redirect, not the no alone — 'worth doing properly, here is the route that makes it reviewable' moves the decision from the coffee machine to change control, where it belongs to the people who own its consequences. Third: the blameless escalation is situation, consequence, tried, options-with-recommendation — every sentence pointing at the blockage, never at a person, and the tried-paragraph is what buys the email its standing. Fourth: escalate to the consequence-owner, after two chases or at milestone threat, whichever first, with the pre-brief sent before the escalation itself — no surprises, the rule this course has taught since its first professional lesson. Fifth: both scripts run on clocks — the no inside one working day, because a fast no is information; the escalation the moment the milestone's margin is threatened, because a late one is an ambush. Chapter A2-C04 closes here: you can now earn advisor status, reset a timeline with the relationship intact, decline with alternatives and escalate without blame — the consulting behaviours of the title, all four practised against one fortnight of one pilot."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: your study week runs on these scripts — declining a 'quick call' the night before your study gate is a no-with-alternatives ('Thursday 16:30 instead?'), and raising a blocked assignment with your instructor is a miniature escalation with the same anatomy. Advanced applications, for the job: every FDE's inbox is a permanent exhibition of both cases — scope creep arrives the moment a pilot looks healthy, which is precisely why the pilot's charter, the change-request path and the two-option reset all exist; the blameless escalation is the FDE's most-used power tool, because the FDE structurally depends on two organisations, and anything crossing that boundary is nobody's by default — the 48-hour unblock is a normal Tuesday for the engineer who writes them well. The module continues next chapter with the machinery that keeps a delivery team humane: remote collaboration across time zones, async-first teamwork and the time management that survives a week of Mondays like this one — but notice what chapter A2-C04 has already given you: a personal consulting-behaviour plan, a five-part reset anatomy you have run twice out loud, and the two scripts that turn your hardest conversations into structures you own — declining an out-of-scope request while preserving the relationship, and escalating a stalled customer dependency without assigning blame."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Why is the alternative the load-bearing half of the no-with-alternatives pattern?",
+          "options": [
+            "Because alternatives soften the no, making it easier for the requester to hear",
+            "Because the need behind a request is usually legitimate even when the request is not — the alternative serves the need the request could not, so declining the request no longer declines the requester",
+            "Because offering at least one alternative is professionally expected etiquette in customer-facing roles",
+            "Because alternatives demonstrate the engineer's technical capability to the customer"
+          ],
+          "answerIdx": 1,
+          "explanation": "Rafael's request — run our renewal packs before the readout — was impossible inside the charter; his need — his desk wants the automation story too — was entirely servable: a findings walkthrough, the appendix outline, the CR-124 route. The naked no declines both the request and the need; the pattern declines only the request. That is why Rafael's desk head filed CR-124 on Friday instead of walking away offended: the relationship ended the week stronger than the coffee machine found it.",
+          "simplerExample": "Reread the no that kept the relationship: the request (run our renewal packs before the readout) was impossible, but the need (his desk wants the automation story too) was entirely servable — so the answer led with the unburied no, gave the structural reason, and spent its real energy on three genuine alternatives, ending with 'worth doing properly, and this is the route that makes it reviewable'.",
+          "nextChallenge": "Next challenge: identify the last request you answered with a bare yes or a bare no — and rewrite it now in the four-move pattern, giving the need behind the request one real alternative you would be glad to receive; notice what the rewrite does to the relationship's temperature."
+        },
+        {
+          "position": 2,
+          "prompt": "What does the 'tried' paragraph buy a blameless escalation, and what does omitting it cost?",
+          "options": [
+            "It buys nothing — it is optional background that lengthens the email",
+            "It buys the email its standing: escalation after documented chases reads as due diligence, while omitting it makes the same escalation read as impatience — the difference between the reader granting approval and the reader feeling ambushed",
+            "It provides legal cover for escalating issues owned by other departments",
+            "It proves the sender is technically qualified to judge whether the blockage is real"
+          ],
+          "answerIdx": 1,
+          "explanation": "The security team's duty manager ended the exchange by thanking Imani for the 'what we tried' section — because it let him grant the scoped approval without asking anyone a single question. The paragraph proved the escalation was nobody's shortcut: two chases dated, both organisations' replies attached, the misrouting visible as a structure that failed two teams at once. Without it, the identical request reads as a complaint that went over heads; with it, it reads as due diligence that arrived at the only person who could act — the consequence-owner, not the causer.",
+          "simplerExample": "Reread the redirect as the honest middle path: the coffee machine wanted a decision the coffee machine cannot make, so the request moved to change control — CR-124, scoped, priced, owned by the desk head who owns the budget — and by Friday the free favour had become a paid change order, with nobody having said anything harder than 'worth doing properly'.",
+          "nextChallenge": "Next challenge: find one scope-creep invitation in your current week — the 'quick favour' that crosses a boundary — and write the single redirect sentence that moves it to the route that makes it reviewable; say it out loud once before the situation arrives, because the hallway is a bad place to improvise."
+        },
+        {
+          "position": 3,
+          "prompt": "The escalation is ready for Priya. What are the two rules it must satisfy before it is sent?",
+          "options": [
+            "It must be sent to the security team's manager first, and approved by the FDE's own manager",
+            "It must go to the person who owns the consequence of the blockage (never merely whoever caused it), and the people it names — Marco and Sofia — must see it before the sponsor does: the pre-brief that keeps the escalation a tool instead of an ambush",
+            "It must wait for the standing Friday meeting, and it must be accompanied by a revised project plan",
+            "It must be drafted by the team collectively, and it must be sent from the project manager rather than the FDE"
+          ],
+          "answerIdx": 1,
+          "explanation": "To-whom: the stalled ticket was misrouted between two teams, but the consequence — the readout's evidence — was the sponsor's, so the escalation rode to Priya, whose standing named an owner in a day; escalating the security team's own management would have made two enemies and zero progress. When: after two chases or at the first threat to a milestone, whichever comes first. And the pre-brief — 'Marco and Sofia have seen this note' — is the no-surprises rule applied to the escalation itself: the email that ambushes its own colleagues burns the team to save the sender, and every future escalation from that sender gets read as a threat first and a request second.",
+          "simplerExample": "Reread what the tried-paragraph bought: two chases dated, both organisations' replies attached, the misrouting visible as a structure that failed two teams at once — the duty manager granted the scoped approval without asking anyone a single question, and ended by thanking the escalation, because due diligence reads differently from impatience even when it requests the same thing.",
+          "nextChallenge": "Next challenge: draft your standing escalation skeleton now — situation, consequence, tried, options with recommendation, pre-brief line — with the blanks unfilled; the next blocked thing will arrive without notice, and the anatomy works best when it is already on your disk."
+        }
+      ],
+      "position": 3
     }
   ],
   "quizzes": [
@@ -16648,6 +17119,159 @@
           "explanation": "The habit loop is cue, routine, reward. The cue must fire without you — that is why it is a recurring calendar entry, not an intention. The routine must be small enough to survive a bad week — thirty minutes, three fixed moves. And the reward must be felt, not assumed: within days you will search for something you already filed, find it in thirty seconds, and the loop closes on that feeling. Imani's Friday 16:30 slot produced the pilot's runbook, README and DR-01 in half-hour tranches — nobody at Meridian ever saw a documentation project, only a habit with a calendar line.",
           "simplerExample": "Reread the habit loop as it actually ran at Meridian: the cue was the recurring Friday 16:30 calendar entry, the routine was three fixed moves (empty the captures, update the owned, write one), and the reward was the pilot's runbook, README and DR-01 all produced in half-hour tranches — nobody at Meridian ever saw a documentation project, only a habit with a calendar line.",
           "nextChallenge": "Next challenge: name your slot's first four Fridays right now — date, time, the three-move routine — and pick the peer who will ask you about it in a month; the loop survives on the cue firing without you and on the reward you feel when your own search comes back answered, so give both a real start date this week."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fdb-12",
+      "kind": "lesson_check",
+      "lessonCode": "fdb-12",
+      "title": "Knowledge check — Earning Trusted-Advisor Status: Consulting Behaviours That Work",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Why did Imani's unrequested competitive analysis earn advisor status rather than just gratitude?",
+          "options": [
+            "Because it was free work, and customers always reward free work with more influence",
+            "Because it was prepared, unprompted, to answer the decision the CFO's office was about to face — and it carried the candour line (below 9,000 packs a month, manual is cheaper, including ours) that cost the vendor a talking point and proved the engineer optimises for the bank",
+            "Because it was beautifully formatted, and executive audiences respond to polished one-pagers",
+            "Because the vendor's account manager had failed to prepare anything, making Imani look good by comparison"
+          ],
+          "answerIdx": 1,
+          "explanation": "The analysis worked because it stacked three behaviours at once: preparedness (an evening of homework nobody requested, answering the question the analysts had not yet discovered they needed to ask), ownership (the alternatives question sat in the gap between vendor and bank — nobody's job, so she took it) and candour (the unwelcome fact delivered first, with evidence, that the platform loses below 9,000 packs a month). Marco's line — 'she did the CFO's job' — names exactly why the co-present invitation followed: she optimised visibly for the bank's decision, not the vendor's story.",
+          "simplerExample": "Reread the ladder's currencies as the pilot lived them: reliability moved the vendor's account manager to trusted supplier — pleasant, responsive, never once said no — and there he plateaued; what moved Imani to the partner rung was demonstrated candour — the nine-thousand-pack line, delivered first, with evidence, at the exact moment the analysts could have punished it.",
+          "nextChallenge": "Next challenge: name your current rung on each relationship you care about — study peer, instructor, teammate, manager — and one observed behaviour that put you there; then pick the cheapest currency for the next rung (kept small promises beat grand gestures every time) and spend it deliberately this week."
+        },
+        {
+          "position": 2,
+          "prompt": "Which rung of the trusted-advisor ladder does the 'benefit of the doubt' buy, and what buys the rung above it?",
+          "options": [
+            "It buys the supplier rung; the rung above is bought by longevity — being present for years",
+            "It buys the trusted-supplier rung; the rung above — partner — is bought by demonstrated candour: the customer watches you tell them something that costs you, and watches you be right",
+            "It buys the vendor rung; the rung above is bought by pricing discounts",
+            "It buys the partner rung directly — benefit of the doubt is the definition of a trusted advisor"
+          ],
+          "answerIdx": 1,
+          "explanation": "Reliability moves you from vendor to supplier — you deliver on time, so you are worth returning to. The accumulated benefit of the doubt — pleasant, dependable, given grace on bad days — is the trusted-supplier rung, where most professional services plateau. The final rung, partner, is bought only by demonstrated candour: the customer has watched you say the thing that cost you money and be right about it, and after that the conversation moves from 'what do you sell' to 'what should we do' — the planning meeting instead of the party.",
+          "simplerExample": "Reread how the homework was sized, not just done: five minutes of review for a routine touch, an evening's unrequested page for the CFO's preview — preparedness is proportional to stakes, and the form the homework took (the refreshed scorecard) was chosen because it answered the question the room was about to discover, not the one it had asked.",
+          "nextChallenge": "Next challenge: for your next meeting of any kind, write the one question the room has not yet discovered it should ask — then bring the one-page answer; if the meeting ends without the question being asked, you have still learned its decision shape better than the minutes did."
+        },
+        {
+          "position": 3,
+          "prompt": "A promise you made for Thursday 17:00 is going to slip to Friday noon. What does 'break it forward' mean, and why does it preserve trust?",
+          "options": [
+            "Deliver early Friday morning without comment — the customer gets the work a few hours late, which is effectively on time",
+            "Work Thursday night to hit the deadline regardless — effort is what trust is made of",
+            "Tell the customer Thursday morning, before the deadline, with the new date and the reason — while the promise is still technically alive, so the customer's model of you stays 'predicts honestly' rather than 'delivers eventually'",
+            "Reframe the promise — explain that Thursday 17:00 was always an estimate and manage expectations downward for the future"
+          ],
+          "answerIdx": 2,
+          "explanation": "The customer's trust is a predictive model of your behaviour, and the model updates on promise events, not on delivery effort. A silent Friday delivery tells the model 'this person's Thursday means Friday' — every future estimate gets padded. A message sent Thursday morning — 'Thursday 17:00 is at risk, new date is Friday noon, here is why' — tells the model 'this person flags slippage before it happens', which is the property the customer actually needs. The promise breaks either way; breaking it forward is choosing which lesson the customer learns about you.",
+          "simplerExample": "Reread the promise ledger in action: forty updates of dated asks and dated answers meant that when week 10's slip arrived, 'slip' cost one morning of schedule and nothing else — because the room's model of the bringer said 'when she says Thursday, she means Thursday', and models like that are built from micro-commitments, one at a time.",
+          "nextChallenge": "Next challenge: for one week, log every micro-commitment you speak out loud — 'I'll send it this afternoon', 'by Friday' — and mark each kept, broken forward, or dissolved silently; the count of dissolved ones is the exact rate at which the people around you are learning to pad your estimates."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fdb-13",
+      "kind": "lesson_check",
+      "lessonCode": "fdb-13",
+      "title": "Knowledge check — Expectation Management: Scope, Timelines and Bad News Early",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Why does bad news early beat bad news prepared-and-perfect?",
+          "options": [
+            "It does not — waiting until you have the full picture is more professional and avoids alarming the customer",
+            "Because the cost of bad news compounds with age: every silent day costs the customer's plans, your credibility and the shrinking solution space — a slip found Monday is a decision, the same slip found Friday is an emergency",
+            "Because customers prefer to hear bad news as soon as possible so they can begin assigning responsibility",
+            "Because early bad news is legally required by most vendor contracts"
+          ],
+          "answerIdx": 1,
+          "explanation": "Delay converts an information problem into a trust problem. The day it is found, the retention issue cost only schedule — CR-123 filed at 09:40 with a nightly export beside it was a solved problem by 11:00. A week later, the same issue would have cost the bank's planning (commitments built on silence), Imani's credibility ('what else is she sitting on') and the recovery options themselves (calendars fill; the ten-working-day queue started too late simply does not fit). The 11:00 call was shorter than the call to arrange it — that is what a same-day reset looks like.",
+          "simplerExample": "Reread the three prices of the CR-122 estimate: the vendor's desk said three working days (their best case), the median of real experience said four, and the conservative case — priced with the known queues — said five; Imani's Thursday update planned against five, said so, and the quote landed Friday, on the cushioned side of the stated basis, which is the only side anyone remembers.",
+          "nextChallenge": "Next challenge: take the next three estimates you give anyone — a task, a reply, a study session — and quote the conservative case out loud, with its basis ('vendor queue plus one day of margin'); notice how it feels to under-promise on purpose, and whether the upside, when it lands, feels like a gift or a loss."
+        },
+        {
+          "position": 2,
+          "prompt": "What is an honestly buffered estimate, and what makes a buffer dishonest?",
+          "options": [
+            "An honest buffer quotes the conservative case, states its basis, and offers the upside if the work lands early; a buffer becomes dishonest when it is hidden from the customer or shrunk under pressure — uncertainty does not respect a frown",
+            "An honest buffer is always exactly 50 percent of the estimate; dishonesty is any other percentage",
+            "Any buffer at all is dishonest — the right estimate is always the median case, because customers deserve the most likely number",
+            "An honest buffer is the largest number you can defend in writing; dishonesty is quoting a range instead of a single date"
+          ],
+          "answerIdx": 0,
+          "explanation": "CR-122's quote was three working days from the vendor; Imani planned against five, said so, and the quote landed Friday — the customer plans against the cushioned number and is delighted by the upside. A buffer smuggled in and later discovered is a lie with better manners: every future estimate gets discounted by the last discovered padding. And pressure-shrunk buffers are the worst of both worlds — the uncertainty has not changed, only the honesty, and the project is now publicly committed to the best case. The tell: a buffer priced from evidence has a basis; a buffer priced from the fear of the room has a round number.",
+          "simplerExample": "Reread the Monday timeline as an exercise in what delay would have cost: at 09:15 the slip cost only schedule; by Thursday it would have cost the bank's planning built on silence, the FDE's credibility ('what else is she sitting on'), and the recovery options themselves — CR-123 filed on day one is a decision, filed on day eight it is an emergency with a shrinking calendar.",
+          "nextChallenge": "Next challenge: recall the last piece of bad news you sat on — a late task, a broken commitment, a failing number — and write down what each day of delay added to its price; then set the rule for the next one: the message goes out the day the news is found, before the story finishes writing itself."
+        },
+        {
+          "position": 3,
+          "prompt": "Why does the options-with-recommendation form protect trust during a reset better than a plain admission of the slip?",
+          "options": [
+            "Because offering options distracts the customer from the size of the delay",
+            "Because options make the engineer look more competent, which is the real asset being protected",
+            "Because a room choosing between two options has stopped asking who is to blame — the decision offered changes the room's question from 'who' to 'which', and the date then moves by public decision with its full cost shown",
+            "Because admitting a slip plainly would create legal liability under the pilot's contract"
+          ],
+          "answerIdx": 2,
+          "explanation": "A naked slip ('the audit trail expires') hands the room a grenade — its only available questions are who is to blame and what do we do, and both damage the relationship. The five-part anatomy — situation, blast radius, blameless cause, two costed options with the recommendation first, dated ask — leaves the room only the question it can actually answer: which option. The date still moves, but it moves in public, by decision, with the whole cost on the table — and Monday's two-week worst case was a boring one-liner in Thursday's update by the end of the week. The trust never moved, which is the entire objective.",
+          "simplerExample": "Reread the reset's trick on the room: a naked slip asks 'who is to blame and what do we do', but the five-part anatomy — situation, blast radius, blameless cause, two costed options with the recommendation first, dated ask — asks only 'which option', and a room answering the second question has already stopped asking the first.",
+          "nextChallenge": "Next challenge: watch one real meeting this week for the question the room is actually asking — blame or choice — and notice how the form of the information brought to the table set that question before the discussion began; then design the next thing you bring as a decision offered, not a status reported."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fdb-14",
+      "kind": "lesson_check",
+      "lessonCode": "fdb-14",
+      "title": "Knowledge check — Saying No, Offering Alternatives and Escalating Well",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Why is the alternative the load-bearing half of the no-with-alternatives pattern?",
+          "options": [
+            "Because alternatives soften the no, making it easier for the requester to hear",
+            "Because the need behind a request is usually legitimate even when the request is not — the alternative serves the need the request could not, so declining the request no longer declines the requester",
+            "Because offering at least one alternative is professionally expected etiquette in customer-facing roles",
+            "Because alternatives demonstrate the engineer's technical capability to the customer"
+          ],
+          "answerIdx": 1,
+          "explanation": "Rafael's request — run our renewal packs before the readout — was impossible inside the charter; his need — his desk wants the automation story too — was entirely servable: a findings walkthrough, the appendix outline, the CR-124 route. The naked no declines both the request and the need; the pattern declines only the request. That is why Rafael's desk head filed CR-124 on Friday instead of walking away offended: the relationship ended the week stronger than the coffee machine found it.",
+          "simplerExample": "Reread the no that kept the relationship: the request (run our renewal packs before the readout) was impossible, but the need (his desk wants the automation story too) was entirely servable — so the answer led with the unburied no, gave the structural reason, and spent its real energy on three genuine alternatives, ending with 'worth doing properly, and this is the route that makes it reviewable'.",
+          "nextChallenge": "Next challenge: identify the last request you answered with a bare yes or a bare no — and rewrite it now in the four-move pattern, giving the need behind the request one real alternative you would be glad to receive; notice what the rewrite does to the relationship's temperature."
+        },
+        {
+          "position": 2,
+          "prompt": "What does the 'tried' paragraph buy a blameless escalation, and what does omitting it cost?",
+          "options": [
+            "It buys nothing — it is optional background that lengthens the email",
+            "It buys the email its standing: escalation after documented chases reads as due diligence, while omitting it makes the same escalation read as impatience — the difference between the reader granting approval and the reader feeling ambushed",
+            "It provides legal cover for escalating issues owned by other departments",
+            "It proves the sender is technically qualified to judge whether the blockage is real"
+          ],
+          "answerIdx": 1,
+          "explanation": "The security team's duty manager ended the exchange by thanking Imani for the 'what we tried' section — because it let him grant the scoped approval without asking anyone a single question. The paragraph proved the escalation was nobody's shortcut: two chases dated, both organisations' replies attached, the misrouting visible as a structure that failed two teams at once. Without it, the identical request reads as a complaint that went over heads; with it, it reads as due diligence that arrived at the only person who could act — the consequence-owner, not the causer.",
+          "simplerExample": "Reread the redirect as the honest middle path: the coffee machine wanted a decision the coffee machine cannot make, so the request moved to change control — CR-124, scoped, priced, owned by the desk head who owns the budget — and by Friday the free favour had become a paid change order, with nobody having said anything harder than 'worth doing properly'.",
+          "nextChallenge": "Next challenge: find one scope-creep invitation in your current week — the 'quick favour' that crosses a boundary — and write the single redirect sentence that moves it to the route that makes it reviewable; say it out loud once before the situation arrives, because the hallway is a bad place to improvise."
+        },
+        {
+          "position": 3,
+          "prompt": "The escalation is ready for Priya. What are the two rules it must satisfy before it is sent?",
+          "options": [
+            "It must be sent to the security team's manager first, and approved by the FDE's own manager",
+            "It must go to the person who owns the consequence of the blockage (never merely whoever caused it), and the people it names — Marco and Sofia — must see it before the sponsor does: the pre-brief that keeps the escalation a tool instead of an ambush",
+            "It must wait for the standing Friday meeting, and it must be accompanied by a revised project plan",
+            "It must be drafted by the team collectively, and it must be sent from the project manager rather than the FDE"
+          ],
+          "answerIdx": 1,
+          "explanation": "To-whom: the stalled ticket was misrouted between two teams, but the consequence — the readout's evidence — was the sponsor's, so the escalation rode to Priya, whose standing named an owner in a day; escalating the security team's own management would have made two enemies and zero progress. When: after two chases or at the first threat to a milestone, whichever comes first. And the pre-brief — 'Marco and Sofia have seen this note' — is the no-surprises rule applied to the escalation itself: the email that ambushes its own colleagues burns the team to save the sender, and every future escalation from that sender gets read as a threat first and a request second.",
+          "simplerExample": "Reread what the tried-paragraph bought: two chases dated, both organisations' replies attached, the misrouting visible as a structure that failed two teams at once — the duty manager granted the scoped approval without asking anyone a single question, and ended by thanking the escalation, because due diligence reads differently from impatience even when it requests the same thing.",
+          "nextChallenge": "Next challenge: draft your standing escalation skeleton now — situation, consequence, tried, options with recommendation, pre-brief line — with the blanks unfilled; the next blocked thing will arrive without notice, and the anatomy works best when it is already on your disk."
         }
       ]
     }
