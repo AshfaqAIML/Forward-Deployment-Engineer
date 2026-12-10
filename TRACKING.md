@@ -344,13 +344,17 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A1-C06-L01 | platform lesson `fda-16` (60 min), quiz `quiz-fda-16` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C06-L02 | platform lesson `fda-17` (60 min), quiz `quiz-fda-17` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C06-L03 | platform lesson `fda-18` (60 min), quiz `quiz-fda-18` — generated, integrated, verified 2026-12-10; chapter A1-C06 complete (3 of 3) — module A1-M02 complete |
+| Lesson A1-C07-L01 | platform lesson `fda-19` (60 min), quiz `quiz-fda-19` — generated, integrated, verified 2026-12-10 (first lesson of Module A1-M03) |
+| Lesson A1-C07-L02 | platform lesson `fda-20` (60 min), quiz `quiz-fda-20` — generated, integrated, verified 2026-12-10 |
+| Lesson A1-C07-L03 | platform lesson `fda-21` (60 min), quiz `quiz-fda-21` — generated, integrated, verified 2026-12-10 |
+| Lesson A1-C07-L04 | platform lesson `fda-22` (60 min), quiz `quiz-fda-22` — generated, integrated, verified 2026-12-10; chapter A1-C07 complete (4 of 4 — the programme's first four-lesson chapter) |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 18 of 988 programme lessons live (chapters A1-C01 through A1-C06
-complete — module A1-M02 closed with A1-C06: fda-1 … fda-18; 52 lessons and
-52 quizzes in the seed, 114/114 backend tests; split deployment at 26
-chunks). School A: 18 of 45. Course A1: 18 of 25. Content generation is
+Status: 22 of 988 programme lessons live (chapters A1-C01 through A1-C07
+complete — module A1-M03 opened with A1-C07: fda-1 … fda-22; 56 lessons and
+56 quizzes in the seed, 114/114 backend tests; split deployment at 28
+chunks). School A: 22 of 45. Course A1: 22 of 25. Content generation is
 chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
 order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A1-C07-L01, which opens module A1-M03).
+ledger and the next entry (A1-C08-L01, which closes Course A1).
