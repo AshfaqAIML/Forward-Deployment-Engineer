@@ -2306,3 +2306,790 @@ planning data and the restored origin files verified on GitHub afterwards).
 Vercel redeploys automatically from main. This addendum commit follows the
 push (Round 62c pattern). Token once more advised to be rotated/revoked
 (shared in chat).
+
+---
+
+## Entry — Round 65: Course 5 continues — Problem Solving M3 "Patterns and Mathematical Reasoning", all 7 chapters (2026-12-07)
+
+**Context:** the user's standing rule: continue the created courses in sequence, completing ONE
+full module per session. Round 63 finished C5-M2; this round took C5-M3 (7 chapters: pattern
+definition, number patterns, sequences, arithmetic, geometric, missing values, rules and
+relationships — exact client titles kept verbatim). The bridge M2-Ch7 planted ("the rule seen
+in small cases IS a pattern, and Module 3 is standing at the other end, holding the name")
+opens the module: the ladder's rules get names, tests and cards.
+
+**Design:** the module's running artefact is the PATTERN DECK — seven cards, one per chapter:
+pattern question (same/changes; core, step, boundary), step finder, position table,
+constant-step test, ratio test, neighbour walk, rule reader; Ch7 recites the deck in one breath
+(the diploma) and walks the bridge to M4 ("if the pattern holds, then..." — the if-then). The
+problem book's rules line completes in four wings (constraints, step rules, position rules,
+relationship rules). Canon kept: crates 24/8kg, trays 12/4kg, packs 6/3kg, prices 1/2/3, van
+300kg (37-crate wall), Rosa 3 coins/stop, float 40, rows of 4, M2-Ch7's row ladder returns as
+the arithmetic-sequence specimen. Cast unchanged (Amara, Ben, Dee, Rosa, Mr. Osei). New
+M3 canon: the stained ledger (seats 3 and 8 reading 24 and 84 -> card (0, 12)), the
+happy-customer rumour (1,2,4,...,1024), the napkin folds (128 at seven), the jug (12,6,3,1.5),
+the 30-strip (term rule: first term + one-step-less-than-seat × difference).
+
+**Verification:** ps_m3_math_check.py 1722/1722 — a hand battery for the module spine and all
+seven chapters PLUS the M2-style expression scanner over all 35 data files (1657 printed
+expressions). Scanner authoring-time catch: ch4's two-terms trick caption and concept gave the
+stained ledger's first term as 24 − 12 = 12 with card (12, 12) — wrong (the worked example and
+ch6 stain drill correctly walk 24 − 2 × 12 = 0, card (0, 12)); fixed in ch4_b concept, ch4_b/c/d
+figure captions and the ch4_fig2 drawing, then figures regenerated and the check re-run clean.
+21 WM-1 figures (ps_m3_figures.py), PIL-verified 1536x992, 7 manifests; figure captions
+module-continuous 3.1-3.21 with clean start. Battery 7/7 ALL PASS (16/16 sections, 3/3 images
+each; 29-32 pages, 13.7k-16.0k words); postcheck 0 errors x7 (the single warning is the house
+style's line-spacing mix, same as M1/M2). Delivered: 14 files in download/ (docx+pdf x7).
+
+**Not finished (next rounds):**
+1. C5-M4 Logical and Structured Problem Solving — the if-then bridge Ch7 planted; then M5-M6
+   (12ch) close the course.
+2. Debts: C4 M2-M5 (28ch); C3 M2-M8 (51ch); C2 cross-ref remap + M3-M9 (43ch), C2 book
+   compile.
+3. fm/al/lg/ps map status sync each round. Note: this round was authored with no unlogged
+   continuation found (M3 had zero files before this round, map said "not generated" — clean
+   slate, unlike M2's unlogged ch1-6).
+
+---
+
+## Entry — Round 66: Course 5 continues — Problem Solving M4 "Logical and Structured Problem Solving", all 6 chapters (2026-12-07)
+
+**Context:** the user's standing rule: continue the created courses in sequence, completing ONE
+full module per session. Round 65 finished C5-M3; this round took C5-M4 (6 chapters: breaking
+problems into steps, identifying relationships, comparing possible solutions, making decisions
+using conditions, solving problems with multiple constraints, choosing an efficient solution —
+exact client titles kept verbatim). The bridge M3-Ch7 planted ("if the pattern holds, then...") 
+opens the module: the if-then becomes a gate, and the module finishes the sentence, ELSE and all.
+
+**Design:** the module's running artefact is the FLOW PAGE — the problem book's plan line grown
+up, one element per chapter, complete at Ch6: step boxes (Ch1), priced tie lines (Ch2), route
+branches (Ch3), if-then gates (Ch4), the wall rail (Ch5) and the step-counter footer (Ch6),
+recited as the diploma in one breath ("walls refuse, boxes happen, ties hang, branches fork,
+gates decide, the counter prices") with the bridge planted to M5 (the honest inspector: "who
+checked, and what would catch it if the page were wrong?"). Canon kept: crates 24/8kg, trays
+12/4kg, packs 6/3kg, prices 1/2/3, van 300kg (37-crate wall 296; exact fit 33+6+4 = 264+24+12
+= 300; the 38th crate 304), Rosa 3 coins/stop (12 stops = 36; 16 stops = 48), float 40, shelf
+120, rows of 4. Cast unchanged (Amara, Ben, Dee, Rosa, Mr. Osei). New M4 canon: the restock
+chain (120 ÷ 24 = 5 crates, 5 × 8 = 40 kg), the festival order (2 crates + 3 trays + 4 packs =
+40 kg exact, 192 coins against the 200-coin purse, 8 coins change), Rosa's two roads (direct
+5.5 + 2.0 round trip = 7.5 vs bakery 2.4 + 1.8 + 3.1 = 7.3, won by 0.2), the route field
+(A 296 kg/888 rolls, B exact 792/72/24, C 75 trays/900 buns), the gate ledger (till under 10,
+shelf under 40, queue 6+, wall over 300), the step counter (counting 5 vs rule 1; wall check
+3 vs 39; the lazy route's year-bill 520 − 52 = 468 steps).
+
+**Verification:** ps_m4_math_check.py 499/499 — a hand battery for the module spine and all
+six chapters PLUS the M2/M3-style expression scanner over all 30 data files (412 printed
+expressions). Scanner authoring-time catches, fixed before build: ch6's comma-grouped
+"40 × 30 = 1,200" (the comma broke the parser: rewrote as 1200), ch3's solution-field proof
+("+crate = 304" context-mismatched with the exact fit — corrected to 300 + 8 = 308, +tray 304,
++pack 303), and several authoring-noise self-correction phrases ("...careful —") found and
+cleaned by grep across all 30 files before the build. 18 WM-1 figures (ps_m4_figures.py),
+PIL-verified 1536x992, 6 per-chapter manifests; figure captions module-continuous 4.1-4.18
+with clean start. Battery 6/6 ALL PASS (16/16 sections, 3/3 images each; 29-31 pages,
+12.9k-14.7k words, 84,166 words total); postcheck 0 errors x6 (the single warning is the
+house style's line-spacing mix, same as M1-M3). Visual sanity: covers, figure pages and
+answer-key pages rendered and pixel-checked 18/18 (ch1's final answer-tail page read
+back in text: normal ending, 130 words). Delivered: 12 files in download/ (docx+pdf x6).
+
+**GitHub state (end of round):** local main is 2 commits ahead of GitHub — Round 65
+(C5-M3, 82 files) and this round (C5-M4) remain unpushed. Binary-probe test on a scratch
+branch confirmed the GitHub API tooling stores content as literal UTF-8 text (blob SHA
+matched the base64-text blob, not the raw PNG blob), so docx/pdf/png deliverables cannot be
+synced through it; a real git push with credentials is still required. The probe branch
+z-sync-r65 was created and left content-identical to main (probe added then removed — user
+may delete the branch in one click); no partial text-only sync was attempted, to avoid
+forking main's history as in Round 64's reconcile.
+
+**Not finished (next rounds):**
+1. C5-M5 Checking and Improving Solutions — the honest-inspector bridge planted at Ch6's
+   diploma; then C5-M6 (7ch) closes the course.
+2. The GitHub push of Rounds 65+66 (needs user credentials — no stored GitHub credentials
+   in the sandbox, per Rounds 53/55/62/64; all text/binary files ready in the local repo).
+3. Debts: C4 M2-M5 (28ch); C3 M2-M8 (51ch); C2 cross-ref remap + M3-M9 (43ch), C2 book
+   compile. fm/al/lg/ps map status sync each round (done this round for ps).
+
+## Round 67 — C5-M5 "Checking and Improving Solutions" complete (6 chapters)
+
+**Scope:** Module 5 of Course 5 (Mathematical Problem Solving), per the master map, kept
+verbatim: Ch1 Checking Mathematical Answers, Ch2 Finding and Correcting Mistakes, Ch3
+Understanding Common Reasoning Errors, Ch4 Estimating Before Calculating, Ch5 Comparing
+Different Solution Methods, Ch6 Explaining Why a Solution Works. The module opens the
+morning after M4's diploma: the festival card is rewritten to 144 rolls, Ben orders "the
+usual" five crates, the flow page ticks every box and the shelf runs 24 rolls short — the
+page checked the WORK, nobody checked the NUMBERS — and the honest inspector (M4-Ch6's
+bridge) takes the book: the CHECK PAGE, growing one element per chapter (verdicts, ledger,
+trap deck, estimate box, method table, why line), recited at Ch6's diploma with the whole
+book's spine (READ, CHOSE, PATTERNED, STRUCTURED, CHECKED, MODEL waiting across the bridge
+to M6).
+
+**Module spine (all verified):** the festival near-miss (144 ÷ 24 = 6 vs the pasted
+5 × 24 = 120, short 24); the four roads back (reverse, second method, sense, anchor) and
+the independence rule (a check must be able to fail); the ledger night (true 63 + 96 + 72
+= 231 vs false 79 + 96 + 72 = 247, gap 16 = 79 − 63, family: copied wrong; test-the-middle
+halving — 2 × 2 × 2 × 2 × 2 × 2 = 64 covers a chain of 60 in about 6 tests; fix-forward
+and the five-line error ledger, no names); the trap deck (familiar answer, feels-right,
+one-example, pattern-forever, reversed if-then, round-number wish — each with antidote;
+the new supplier's crates 24/22 vs the pasted 2 × 24 = 48); the fences (estimate-first
+150 + 190 + 70 = 410 around exact 408; the three-line move; round toward the danger;
+37-crate wall rule: 37 × 8 = 296 under, 38 × 8 = 304 over, 300 ÷ 8 = 37.5); the method
+table (count/rule/break-apart, twice-earned; disagreement hunts, never averages —
+(120 + 144) ÷ 2 = 132 unfalsifiable; freshness: note vs sheet, 3 × 16 = 48 vs 3 × 15 = 45);
+the because-chain (why not who; the stranger test — the niece runs 168 ÷ 24 = 7; the
+counter-example test; named assumptions with sources and expiries; the general test —
+stories vs rules).
+
+**Verification:** ps_m5_math_check.py 628/628 — a hand canon battery for the module spine
+and all six chapters PLUS the expression scanner over all 30 data files (535 printed
+expressions). Scanner authoring-time catches, fixed before build: ch1's slip-example
+printed a false division ("48 ÷ 3 = 15" — rephrased to the true undo 15 × 3 = 45); ch2's
+stumbled-carry passage was internally muddled ("63 + 96 = 159 said as 159" — rewritten as
+the dropped carry 63 + 96 walked as 149, reverse 149 − 96 = 53); ch5's break-apart chain
+"8 × 4 = 8 × 2 + 8 × 2 = 16 + 16 = 32" tripped the chain-scanner's continuation rule
+(rewritten as 16 + 16 = 32); ch4's I2 long division with remainder printed as an equation
+(rewritten in words); a 138/140 crate-sum slip caught and fixed before build. Two JS syntax
+slips (unescaped double quotes; a stray quote in a key) caught by the parse gate and fixed.
+18 WM-1 figures (ps_m5_figures.py), PIL-verified 1536x992, 6 per-chapter manifests + summary;
+figure captions module-continuous 5.1-5.18 with clean start. Battery 6/6 ALL PASS (16/16
+sections, 3/3 images each; 31-34 pages, ~14.2k-16.1k words extracted per chapter); postcheck
+0 errors x6 (the single warning is the house style's line-spacing mix, same as M1-M4).
+Visual sanity: all 65 rendered pages pixel-checked non-blank; text-extraction checks clean
+(no placeholders; one false-positive "null" in ch3 is the legitimate code-review sentence
+about null returns).
+
+**Delivered:** 12 files in download/ (docx+pdf x6): FDE_Academy_C5_M5_Ch1..Ch6.
+
+**GitHub state (end of round):** local main is 4 commits ahead of GitHub (3 from Rounds
+65-66, already documented, + this round and one mid-round checkpoint) — push still blocked:
+no credentials in the sandbox (per Rounds 53/55/62/64), and the binary-probe conclusion
+stands (docx/pdf/png cannot sync through the API route). All text and binary files are
+ready in the local repo; a real git push with a user-provided PAT (or a local push by the
+user) fast-forwards GitHub main cleanly.
+
+**Not finished (next rounds):**
+1. C5-M6 Introduction to Mathematical Modelling (7ch) closes Course 5 — the bridge planted
+   at Ch6's diploma ("and now the numbers are ours to choose").
+2. The GitHub push of Rounds 65+66+67 (needs user credentials; all files ready locally).
+3. Debts: C4 M2-M5 (28ch); C3 M2-M8 (51ch); C2 cross-ref remap + M3-M9 (43ch), C2 book
+   compile. fm/al/lg/ps map status sync each round (done this round for ps).
+
+---
+
+## Entry — Round 68: GitHub sync — Rounds 65-67 committed and packaged for push (2026-12-07)
+
+**Why:** user asked to "commit and push then continue". Rounds 65-67 (C5-M3, C5-M4,
+C5-M5 — 38 deliverables, 95 data files, 77 figure files/manifests, 10 build/check
+scripts) were complete on disk but unpushed; GitHub main last moved at Round 64c
+(10bb5a40).
+
+**Commit attempt in the workspace repo:** full re-stage (git add -A, 1998 files)
+committed as 8e9864c on top of the platform snapshot head 183a0ce — and was rolled
+back by the platform's git autosave within minutes (main back at 183a0ce, reflog
+ends 2026-12-06 14:16, the commit object gone; every content file intact on disk,
+only .git rewound). Same failure mode Round 64 documented ("rebuild after mid-round
+sandbox recycle"); rule confirmed: never stage the push lineage in the workspace
+repo — build in an external clone.
+
+**Binary probe (re-test):** push_files through the GitHub API tooling still stores
+base64 as literal UTF-8 text — the probe blob came back SHA 2575823c (the
+base64-text blob; the raw 77-byte PNG hashes to 4cac1dc), same conclusion as Round
+66. Probe file removed from the z-sync-r65 scratch branch (user may delete the
+branch in one click — it carries 3 tiny probe commits, content-identical to main).
+
+**Build (Round 64 pattern, external clone):** fresh read-only clone of origin/main
+(10bb5a40); the workspace rsynced over it (no deletions; .env excluded per the
+standing security rule — it was never on GitHub and stays off it); git add -A.
+Delta vs origin: 220 files added (95 curriculum_data content JS, 77 assets figure
+files + manifests, 38 download deliverables docx+pdf, 10 ps_* build/check scripts),
+2 updated (worklog.md — a strict superset that already contains the Round 64c
+addendum text; ps_course5_map.json — the M3/M4/M5 status lines), 0 deleted. No
+merge needed this time: the platform head 183a0ce is already in origin's history
+(via Round 64's rebuild cf2fa77), so a single commit on top of 10bb5a40 gives a
+clean fast-forward, plus this round's package files (README, push scripts) and
+.gitignore lines staged on top.
+
+**Package:** fde-academy-round68-2026-12-07.bundle (origin/main..main), SHA256SUMS,
+one-command push scripts (.sh/.cmd, Round 64 flow: checksum → find-or-clone →
+fetch origin main → apply bundle → ff-only → verify head exactly → push), README.
+Bundle and SUMS kept out of git (Round 62b rule).
+
+**Push:** no stored GitHub credentials in the sandbox (checked again, same as
+Rounds 53/55/62/64 — env, gitconfig, credential files, gh CLI all absent). Two
+paths: (a) the user pastes a personal access token in chat (Round 62/64 precedent —
+used transiently over HTTPS, never stored, rotate afterwards) and the push runs
+immediately; (b) the user downloads the Round 68 package and runs
+push-to-github.sh/.cmd locally. A 68c addendum will record the completed push
+(Round 62c/64c pattern).
+
+**Next (Round 69):** C5-M6 Introduction to Mathematical Modelling (7 chapters:
+What Is a Mathematical Model? / Turning Everyday Problems into Mathematics /
+Choosing Variables and Assumptions / Building Simple Mathematical Relationships /
+Solving a Model / Checking Whether the Model Makes Sense / Understanding the Limits
+of a Model) — closes Course 5. Then the standing debts: C4 M2-M5 (28ch); C3 M2-M8
+(51ch); C2 cross-ref remap + M3-M9 (43ch), C2 book compile.
+
+### Addendum — Round 68b: both feature branches merged into main; package rebuilt (2026-12-07)
+
+**Branch merges (user request "merge the two branches created on my github into
+main"):** `z-sync-r65` was merged by the operator as PR #3 (merge commit
+efb03697, net content change: none — its probe commits add and remove the same
+file). `feature/schools-catalogue` (PR #2, open with a worklog conflict) was
+merged by the assistant: the branch's only unique commit added Round 11-54
+worklog entries already integrated on main via the Round 55 reconcile, so the
+worklog was restored on the branch to the exact merge-base blob (a8fc31d,
+byte-verified by SHA before and after the API push), making the merge
+conflict-free. Merge commit f50a40ee; main's worklog content is untouched (the
+only change is the file mode normalising 100755 → 100644).
+
+**Package rebuilt:** a mid-session sandbox recycle deleted the Round 68 bundle
+and SHA256SUMS (the README/push scripts survived). The package was rebuilt in a
+fresh external clone on top of the new main f50a40ee — same content set (220
+files added: 95 curriculum_data JS, 77 assets figures/manifests, 38 deliverables
+docx+pdf, 10 build/check scripts; plus the 3 package files; 3 updated: worklog,
+ps_course5_map.json, .gitignore), same one-command push flow. The ps_m6 files
+(Round 69 work in progress) are deliberately NOT in this package.
+
+## Entry — Round 69: Course 5 closes — Problem Solving M6 "Introduction to Mathematical Modelling", all 7 chapters (2026-12-07)
+
+**Why:** the client brief's Course 5 ends with Module 6 (7 chapters, titles verbatim); M6 was the last
+"not generated" module. Round 68's remaining work (23 of 35 content files) is completed this round.
+
+**Work completed:**
+- Wrote and verified the remaining 12 content files (ch5 d-e; ch6 a-e; ch7 a-e) in the 16-section
+  house format; total 35 files, ~95k words across the module, ~13.5k-19k words per chapter.
+- Chapter 6 (Checking Whether the Model Makes Sense): the sense stamp — the page's sixth element —
+  and the verdict; the day's own card (sold 168 / refused 7 / demand about 175), the comparison
+  line, the error's three homes, PASSED / PASSED WITH A NOTE / FAILED at a named joint, the
+  post-mortem walk, the stamp re-check, the mended page and the verdict ledger.
+- Chapter 7 (Understanding the Limits of a Model — the COURSE FINALE): the boundary card — the
+  seventh element — the witnessed range (0-6 streets), fluent nonsense at s = 10, the refusal
+  habit, the expiry audit and the re-check calendar, model decay and souvenirs; the diploma: the
+  completed model page recited (asks, dates, freezes, gears, ships, listens, refuses), the problem
+  book's four pages, and the bridge to Graphs & Networks, Probability & Statistics and Programming
+  (the catalogue's own prerequisite edges: ps → graphs/stat1/ct1/prog1).
+- Consistency pass on the whole module: one factual impossibility caught and repaired across all
+  five ch6/ch7 parts (sold cannot exceed baked — the day's card now reads 168 sold + 7 refused =
+  demand about 175; Rosa's card 108 sold + 9 refused = demand 117; takings 420 = 168 + 192 + 60);
+  one thinking artifact ("hmm") removed from ch5's C3 answer; two unescaped-quote parse errors
+  fixed (ch7a); the missing 'where' field restored to ch4c's trim concept.
+- Figures: scripts/ps_m6_figures.py — 21 WM-1 figures (module-continuous 6.1-6.21), PIL-verified
+  non-blank, per-chapter manifests + summary manifest.
+- Math check: scripts/ps_m6_math_check.py — 571/571 (90 canon checks + 481 scanned printed
+  expressions over all 35 files). Two M6 claim forms added to the scanner: '= about N'
+  approximations (tolerance 0.5) and division-with-remainder claims ('= N with M over',
+  '= N and M over', '= N trays remainder M', '= N crates and a half').
+- Builds: scripts/ps_build_m6.sh — all 7 chapters DOCX + TOC + PDF; battery 7/7 ALL PASS
+  (16/16 sections, 3 images each, cover/term/lesson checks); postcheck 0 errors x7 (the single
+  warning is the house line-spacing mix, same as M1-M5). One build-script spec transcription
+  error caught by the battery (ch1 L3 title) and fixed.
+- Visual verification (programmatic, no vision this session): all 7 PDFs page-by-page — no blank
+  pages, no placeholder strings, no duplicated pages, 3 embedded figures per chapter at 263 ppi.
+
+**Files changed:**
+- New: 12 content files (scripts/curriculum_data/ps_m6_ch5_content_d.js, _e.js;
+  ps_m6_ch6_content_a-e.js; ps_m6_ch7_content_a-e.js), scripts/ps_m6_figures.py,
+  scripts/ps_m6_math_check.py, scripts/ps_build_m6.sh, 21 figure PNGs + 7 figs.json + summary
+  manifest (scripts/assets/), 14 deliverables (download/FDE_Academy_C5_M6_Ch1-7_*.docx/.pdf).
+- Updated: scripts/curriculum_data/ps_m6_ch4_content_c.js (missing 'where' field),
+  scripts/ps_course5_map.json (M6 status), this worklog.
+
+**Tests executed (actual results):** ps_m6_math_check.py 571/571 exit 0; ps_m6_figures.py 21/21
+non-blank; ps_build_m6.sh battery 7/7 + postcheck 0 errors x7; page-by-page PDF sweep clean.
+
+**Course 5 status:** COMPLETE — six modules, 40 chapters, 80 deliverable files (docx+pdf),
+240 content data files, 126 figures. Standing debts unchanged: C4 M2-M5 (28ch); C3 M2-M8 (51ch);
+C2 cross-ref remap + M3-M9 (43ch) + book compile.
+
+**Exact next task:** the Round 69 push package (84 files added, 3 updated, on top of the
+Round 68 rebuild f6eb63c), then the client chooses the next course to open (C4 M2 "Applying
+Logical Reasoning" is the natural continuation; the bridge from C5's diploma also names
+Graphs, Statistics and Programming as unlocked courses).
+
+---
+
+## Entry — Round 70: single-branch consolidation verified + curriculum tracking system TRACKING.md (2026-12-07)
+
+**Why:** the user asked why there are 3 branches on GitHub, asked to merge them
+into a single main, and asked that the curriculum be tracked with short codes:
+schools s1,s2,s3…, courses c1,c2,c3,c4…, modules m1,m2,m3…, chapters ch1,ch2,ch3…
+
+**Branch state verified (nothing left to merge):** all three branch HEADs were
+checked against main's commit graph.
+- `main` (f50a40ee) — the primary branch; carries everything.
+- `feature/schools-catalogue` (6fd58e76) — created 2026-12-03 (Course 1 book,
+  seven-school catalogue, Round 54 worklog). Fully merged into main via PR #2
+  (merge commit f50a40ee, 2026-12-07): its unique content was already on main
+  through the Round 55 reconcile, and its worklog had been restored to the
+  exact merge-base blob (a8fc31d) beforehand, so the merge changed nothing.
+- `z-sync-r65` (76d2b643) — the Round 68 sync-probe branch. Fully merged into
+  main via PR #3 (merge commit efb03697, 2026-12-07); its only commits added
+  and removed the same probe file (net content change: none).
+
+Both side branches are ancestors of main — deleting the refs loses nothing.
+Ref deletion is not possible through the API route available this round (no
+ref-deletion capability, no PAT in the sandbox — same constraint as Rounds
+53/55/62/64), so the two merged refs still exist and should be deleted from
+the GitHub UI: the "Delete branch" button on PR #2 and PR #3, or the repo's
+Branches page. After that, main is the single branch.
+
+**TRACKING.md created (repo root):** the requested code system, one file that
+tracks the whole curriculum.
+- Codes: schools `s1`–`s7` (= Schools A–G), courses `c1, c2…` numbered within
+  each school, modules `m1…` within the course, chapters `ch1…` within the
+  module, lessons `l1…` within the chapter; full path `s1-c2-m3-ch5`.
+- Cross-referenced onto every existing identifier: catalogue codes A1–G8,
+  internal ids (`lit1`…), Stage 1–18, and the deliverable prefixes
+  (`FDE_Academy_C1_M2_Ch3` = `s1-c1-m2-ch3`); School A book courses 1–10 match
+  `s1-c1`…`s1-c10` exactly, with `s1-c0` = Start Here.
+- Full per-module/per-chapter tracking for the five opened book courses
+  (C1 38/38 done, C2 15/58, C3 6/57, C4 5/33, C5 39/39) with client-verbatim
+  chapter titles; platform statuses for all 52 catalogue courses; s2–s7
+  syllabus scope lines; update rules (codes immutable, statuses flip in the
+  same commit as the chapter deliverables).
+
+**Delivery split:** `TRACKING.md` and the README row landed on GitHub main
+directly this round (API commit 4f9f853, byte-verified by diff after the
+push). The worklog itself — Rounds 65-69 plus this Round 70 entry — stays in
+the local workspace and travels with the Round 69/70 push package, so the
+narrative lands together with the 84 files it describes (the API route cannot
+carry the binary deliverables, per the Round 68 probe). After that package
+push, local and GitHub worklogs are identical again.
+
+**README.md:** the repository map gains a TRACKING.md row pointing at the new
+index.
+
+**Files changed:** on GitHub main this round — `TRACKING.md` (new) and
+`README.md` (map row), API commit 4f9f853; in the local workspace —
+`download/worklog.md` (Rounds 65-69 + this entry), committed and ready for
+the Round 69/70 push package.
+
+**Verification:** branch ancestry checked in main's commit list (both side
+HEADs present as ancestors of f50a40ee); GitHub-vs-local diffs run on the
+worklog (only the Rounds 65-69 block differed), TRACKING.md and README
+(byte-identical after the push); chapter counts in TRACKING.md cross-checked
+against the course maps (scripts/{fm,al,lg,ps}_course*_map.json) and the
+download/ deliverables (C1 38, C2 15 current + 7 archived v1, C3 6, C4 5,
+C5 39 chapter DOCX).
+
+**Exact next task:** unchanged from Round 69 — the Round 69 push package
+(84 files added, 3 updated), then the client chooses the next unit (C4 M2
+"Applying Logical Reasoning" is the natural continuation). Housekeeping when
+convenient: delete the two merged branch refs from the GitHub UI.
+
+## Entry — Round 71: Course 4 continues — Logic M2 "Logical Operations", all 6 chapters (2026-12-07)
+
+**Why:** the client asked to continue content generation after the single-branch
+consolidation (Round 70; the two merged branch refs were deleted from the GitHub
+UI as instructed). TRACKING.md's queue named C4 M2 as the next unit: 6 chapters,
+client-verbatim titles, the module the M1 diploma handed off to ("the language
+is complete; the arithmetic begins").
+
+**M2 authored (client list, 6 chapters x 5 files, 30 data files, ~84k words):**
+the operations console lights up one tool per chapter, each taught by the
+four-case walk (the module's method) and diffed against the last tool (the
+course's comparison habit). Ch1 AND: the both-rule, the one-false rule, guards,
+the honest width (AND narrows: 2 of 4 → 1 of 4), the bridge to OR. Ch2 OR: the
+any-one rule, the rescue pattern, the payment gate, the both-true case SETTLED
+(inclusive OR: both is allowed — Chapter 1's standing question), OR widens.
+Ch3 NOT: the flip promoted to an operation (two-case table, precedence: NOT
+binds tightest), the coat NOT (p AND q), the trap sprung in public (the coat
+vs the double flip — they split at (T,F)/(F,T)), the mirror found by walk and
+filed ((NOT p) OR (NOT q); De Morgan previewed for M3), toggles (sold_out =
+NOT in_stock — the referee), base-first checking, the prose parse ('no card,
+no sale'). Ch4 XOR: exactly-one, the one-case duel with OR (they differ ONLY
+at both-true), the choice rules (refusal of plenty), the difference detector
+(then vs now), the both-true question as the disambiguator, parity stacks.
+Ch5 Combining: the precedence tower, parentheses as the override, compute
+inward (the universal method), flat vs nested computed at the split cases
+(M1's deferred question, paid), the runner rule as a tree, NAME·FIND·TRACE
+carried, writing from speech (say/split/bracket/compute), the sweep, the two
+traces (must-fire + must-not). Ch6 Boolean values: TRUE/FALSE as data (the
+type error), Boole 1854 visited, comparisons as Boolean producers (Course 2's
+bridge), statements become variables, flags and state, feature toggles,
+Shannon's switches (series ∧, parallel ∨, inverted ¬), the atlas rendered as
+Booleans (one rule run across a week), the belt audited (demand/fires/width
+x5), the sixth stamp OPERATED, the bridge to M3's truth tables.
+
+**Verification:** lg_m2_math_check.py 72/72 exit 0; lg_m2_figures.py 18/18
+WM-1 figures PIL-verified non-blank (one font-safety catch: U+2717 ballot-X
+missing from Noto Sans SC — replaced with plain text and figures regenerated
+before the build); lg_m2_validate.js structural battery 30/30 files (schema,
+aspect counts, figure refs own-chapter, captions module-continuous 2.1-2.18,
+answer refs 9/9, leak sweep); lg_build_m2.sh battery 6/6 ALL PASS (16/16
+sections, 3 embedded figures each, cover fields, TOC, answer-key-last) +
+postcheck 0 errors x6; page-by-page PDF sweep clean (no blank/duplicate
+pages, no placeholder strings, Figure 2.1-2.18 audit correct); pixel-profile
+calibration against known-good M1 pages (covers teal-on-cream as designed,
+text density in family). Authoring-time catches: one thinking artifact left
+in ch2a (self-correcting stumble in the diff paragraph) and one in ch2b
+(Wednesday's till values transposed) — both caught in review and fixed;
+one in ch5a's exercise solution (inline recomputation stumble) — rewritten
+with the correct split case; one worked example at 3 steps (house is 4) —
+split and completed; ch4 L1 initially written with one concept — completed
+to the house four.
+
+**Files changed:**
+- New: 30 content data files (scripts/curriculum_data/lg_m2_ch{1-6}_content_{a-e}.js),
+  scripts/lg_m2_figures.py, scripts/lg_m2_math_check.py, scripts/lg_build_m2.sh,
+  scripts/lg_m2_validate.js, scripts/lg_m2_pdf_sweep.py, 18 figure PNGs +
+  6 figs.json manifests (scripts/assets/), 12 deliverables
+  (download/FDE_Academy_C4_M2_Ch{1-6}_*.docx/.pdf, 189 pages total).
+- Updated: scripts/lg_course4_map.json (M2 status, totals 11/33 generated),
+  TRACKING.md (scoreboard 109 chapters, remaining 116, C4 m2 done, course
+  row m1+m2), this worklog.
+
+**Tests executed (actual results):** lg_m2_math_check.py 72/72 exit 0;
+lg_m2_figures.py 18/18 + PIL non-blank; lg_m2_validate.js ALL PASS;
+lg_build_m2.sh 6/6 (battery + postcheck); lg_m2_pdf_sweep.py ALL CLEAN.
+
+**Course 4 status:** 11 of 33 chapters (M1 5/5 + M2 6/6). Standing debts
+unchanged: C4 M3-M5 (22ch); C3 M2-M8 (51ch); C2 cross-ref remap + M3-M9
+(43ch) + book compile.
+
+**Exact next task:** the Round 71 push package (the API route carries text
+files only — the 30 content .js files, the 5 scripts, the map, TRACKING.md
+and this worklog; the 18 PNGs, 12 DOCX/PDFs and manifests wait for a
+credentialled push). Then the client chooses: C4 M3 "Truth Tables and
+Logical Equivalence" (the natural continuation — M2's walks, folded into
+tables; De Morgan named and proven) or one of the standing debts.
+
+
+---
+
+## Entry — Round 72: the revised content-generation workflow — Prompts 1-3 + the first 2026-curriculum unit A1-C01-L01 (2026-12-08)
+
+**Date:** 2026-12-08 · **Trigger:** the client's updated master instruction — the
+2026 master curriculum (FDE_Programme_Master_Curriculum_Architecture.pdf, v1.0,
+issued 04 December 2026) becomes the authoritative source for all educational
+content; Prompts 1-3 from FDE Website Content.pdf are implemented first, then the
+revised Prompt 4 generates one syllabus unit at a time, starting at A1-C01-L01
+(page 22), with a persistent progress record and a stop after each unit.
+
+### Work completed
+
+- **Prompt 1 — School A content audit** (`FDE_Programme_School_A_Content_Audit_Report.docx/pdf`, 7 pp): both
+  School As kept explicitly apart (old Mathematics A1-A10 vs new FDE-orientation A1/A2). All numbers
+  computed live from the data parts, the seed and the tracking records — nothing typed by hand.
+- **Prompt 2 — School A master curriculum architecture** (`FDE_Programme_School_A_Master_Curriculum_Architecture.docx/pdf`,
+  16 pp + `download/diagrams/FDE_School_A_Dependency_Map.svg/png`, project diagram style, Playwright-rendered):
+  complete A1/A2 architecture — profiles, module structures, chapter/lesson titles, learning order
+  (weeks 1-2), assessment requirements, FDE connections, dependency map. Hour-sum assertions verified.
+- **Prompt 3 — School A detailed syllabus catalogue** (`FDE_Programme_School_A_Detailed_Syllabus_Catalogue.docx/pdf`,
+  46 pp): every module, chapter and lesson specification verbatim from the curriculum dataset;
+  1,134/1,134 syllabus strings verified present.
+- **Prompt 4 (revised) — unit A1-C01-L01** "What Does a Forward Deployed Engineer Actually Do?" (1.5 h):
+  complete teaching content covering every topic and subtopic (what 'forward deployed' means in
+  practice; build/integrate/advise; where FDEs sit; first-person accounts), all terminology, the
+  demonstration (composite hospital-deployment interview, labelled as a teaching text), the hands-on
+  activity (two composite job postings, sorted into the three families), worked examples, common
+  mistakes, revision, exercises with progressive hints and a separate answer key, FDE connection,
+  3-question knowledge check with explanations. Two editions, identical wording (divergence-checked
+  programmatically): platform lesson `fda-1` and `FDE_Programme_A1_C01_L01_...docx/pdf` (8 pp).
+- **Platform integration of the 2026 track** (structure entry follows the December 3 catalogue-integration
+  pattern; all existing content untouched): school `S` + stage `ps1` (number 19) added; courses
+  `fde_a1` (in progress, syllabus live, 25 lessons listed, 1 real) and `fde_a2` (planned, full authored
+  structure); DAG edge fde_a2->fde_a1; migration `0012_school_2026` (relaxes the char(1) CHECKs for
+  key 'S' and stage 19 — additive only, down.sql restores); seed lesson `fda-1` + `quiz-fda-1` added
+  (the seeder builds quizzes from content.quizzes — a separate array; lesson ids must match
+  `^[a-z]+-\d+$`, hence fda-1 not fde_a1-1); apply_to_seed now resolves stage numbers via the STAGES
+  registry (ps1 -> 19, not parseInt of the id); views/landing copy updated honestly ("two tracks");
+  backend test count assertions updated to the new honest numbers (19 stages; 10 available courses;
+  35 lessons; 13 migrations).
+- **Persistent progress record**: `FDE_Programme_Progress.md` (project root) — the binding fields
+  (programme, sources, initial entry, completed, current position, next entry, pending, status),
+  workflow rules, unit ledger, round log. TRACKING.md gained §6 (the 2026 track platform mapping).
+
+### Files changed
+
+- New: `scripts/fde_programme/` (report_common.py, prompt1_audit.py, prompt2_master_architecture.py,
+  prompt3_syllabus_catalogue.py, prompt4_unit_a1c01l01.py, insert_syllabi.py, update_seed_lesson.mjs,
+  verify_pdf.py, spa_counts.json), `download/diagrams/FDE_School_A_Dependency_Map.svg/.png`,
+  5 deliverable documents (docx+pdf) in `download/`, `download/fde-academy-backend/migrations/0012_school_2026.up/down.sql`,
+  `FDE_Programme_Progress.md`.
+- Modified: `scripts/web/data1.js` (school S, stage ps1, courses fde_a1/fde_a2, lesson fda-1),
+  `scripts/web/data6.js` (two syllabi, verbatim from the dataset), `scripts/web/data9.js` (DAG edge),
+  `scripts/web/views1.js` (honest two-track copy), `scripts/web/apply_to_seed.mjs` (stage-number lookup),
+  `scripts/web/catalogue_check.py` (new honest counts + tolerant screenshots step),
+  `scripts/counts_db.mjs` (force pglite — a sandbox may export DATABASE_URL),
+  `download/FDE_Academy_Landing.html` (two-track copy), the built frontend artifacts,
+  `download/fde-academy-backend/seed/content.json` (+1 lesson, +1 quiz), backend tests
+  (curriculum, adaptive, progress, migrations, rbac, contentPublish — counts only),
+  `TRACKING.md`, this worklog.
+
+### Tests executed (actual results)
+
+- SPA load-time validator (inside apply_to_seed): PASS — 54 courses, 35 lessons; fde_a1 1 real <= 25 listed.
+- `python3 scripts/web/build.py` + `sync.py`: all four checks green (artifacts byte-identical).
+- `python3 scripts/web/catalogue_check.py`: 45/45. `visual_check.py`: no overflow, no unexpected errors.
+- Headless-Chromium render check of `#/lesson/fda-1`, `#/course/fde_a1`, `#/roadmap`: ALL PASSED.
+- Backend suite `FDE_DB=pglite npm test`: **113/113 pass, 0 fail** (the tests' designed in-memory
+  PGlite mode; this sandbox exports a DATABASE_URL, so FDE_DB=pglite is required — counts_db.mjs
+  patched the same way).
+- counts_db (pristine in-memory seed): schools 8, stages 19, courses 54, lessons 35, quizzes 41,
+  questions 142, books 6, glossary 56, projects 18.
+- Document verifications (verify_pdf.py + docx full-text checks): all PASS; unit document edition
+  diverges from the platform lesson by zero strings.
+
+### Status and next task
+
+School A of the 2026 programme: 1 of 45 lessons live; programme-wide 1 of 988. The workflow is
+armed: on the client's **NEXT**, generate A1-C01-L02 ("From Field Engineering to Forward Deployment:
+Origins of the Role", 1 h) per FDE_Programme_Progress.md. Standing debt from this round: the changes
+live only in the workspace — a GitHub reconcile + push round is due (main on GitHub is still at the
+Round 62 lineage; nothing from Rounds 63-72 has been pushed), and the lit1 module-1 lesson block
+remains unintegrated (pre-existing debt, unchanged).
+
+---
+
+## Entry — Round 73: chapter A1-C02 complete (fda-4/5/6) + GitHub reconcile — the 2026 programme lands on main (2026-12-08)
+
+**Date:** 2026-12-08 · **Trigger:** the client's "nxt chptr" — chapter A1-C02
+(A Day in the Life of a Forward Deployed Engineer, L01–L03) in one response,
+then commit and push to GitHub.
+
+### Work completed
+
+- **Chapter A1-C02 content** (all three lessons, master-curriculum verbatim
+  titles/hours/topics/terms; teaching case continuity with fda-3's Northbridge
+  AI: the pod deployed at Meridian Bank, a regional bank — both flagged as
+  teaching cases):
+  - `fda-4` A1-C02-L01 "Morning on Site" (60 min): 90-second stand-up formula;
+    the recorded-stand-up demonstration (data-access blocker, product-engineer
+    negotiation); the escalation ladder; customer check-in etiquette; the
+    three-line daily plan; the three example days; 3-question quiz.
+  - `fda-5` A1-C02-L02 "Midday Deep Work" (60 min): working session/deep work;
+    anatomy of an integration task; the mislabelled-column ticket walkthrough
+    (reproduce-scope-compare-trace-isolate); debugging with stakeholders
+    watching; pairing with customer engineers (Priya); the Friday double-count
+    practice issue; the later-course preview table; 3-question quiz.
+  - `fda-6` A1-C02-L03 "Afternoon Demos, Handovers and the End-of-Day Status
+    Report" (60 min): the 15-minute demo script; the five-part handover note
+    (Singapore podmate); the annotated end-of-day status email; risk flags
+    phrased properly; the hours-split table; the four-part rubric; the
+    five-sentence report exercise; 3-question quiz.
+- **Coverage machine-check** (`coverage_check_c02.py`): FULL COVERAGE — every
+  title, objective, outcome, concept, topic (word-ratio >=70%), term, example
+  element and hands-on element for all three units, plus all six chapter terms.
+- **Platform integration**: seed lessons fda-4/5/6 + quizzes (positions 1-3 in
+  chapter A1-C02, stageNumber 19); tests updated 37->40 lessons
+  (adaptive/curriculum/progress); SPA rebuilt; sync.py A-D green;
+  catalogue_check 45/45; headless render check of all three lesson pages +
+  the course page ("6 live") ALL GREEN, no page errors
+  (`lesson_render_check_c02.py`); backend suite **113/113** (fresh `npm ci`,
+  `FDE_DB=pglite`).
+- **Document editions** (docx + PDF, 8 pages each, identical wording with the
+  platform lessons, answer keys separate, placeholder-scan clean):
+  `FDE_Programme_A1_C02_L01/L02/L03_...docx/pdf`.
+- **GitHub delivery**: lesson texts pushed directly (9278f833 for fda-4,
+  7c1411f7 for fda-5/fda-6); ledger at 9f9a0ff6; tooling in two commits
+  (0ebdaad4 + dd603b99); progress record at ae5635c4, corrected to
+  dataset-exact pending titles at 2c567ee1 (three title defects fixed:
+  A1-C08-L02 Reference Tracking, A1-C08-L03 Drafting the Personal Learning
+  Plan, A2-C03-L01 Runbooks, Decision Records — pending table now verified 39
+  rows all dataset-exact); TRACKING.md at aa349ed3. The large platform files
+  (data1.js with 40 lessons, rebuilt SPA, seed, worklog, document editions)
+  ride in the rebuilt `FDE_GitHub_Sync_2026-12-08.zip` with one-command push
+  scripts (`push-to-github.cmd` / `.sh`).
+
+### Status and next task
+
+Programme: 6 of 988 lessons live (0.6%); School A 6 of 45; Course A1 6 of 25;
+chapters A1-C01 and A1-C02 complete. The workflow is now chapter-per-execution
+(client instruction; workflow rules 1 and 6 in the progress record amended).
+On the client's **NEXT**: chapter A1-C03 — Deliverable Types (L01), FDE versus
+Software Engineer (L02), FDE versus Data Scientist/ML Engineer/Implementation
+Consultant (L03) — per `FDE_Programme_Progress.md` (next entry A1-C03-L01).
+
+---
+
+## Entry — Round 74: Schools/Courses restructure — nav, 18-school section, Course A–G relabel (2026-12-09)
+
+**Date:** 2026-12-09 · **Trigger:** the client's instruction to add a Schools
+navigation section between Courses and Roadmap, reclassify the existing
+Schools A–G as Courses, and build the Schools section from
+FDE_Programme_Master_Curriculum_Architecture.pdf (treated as the authoritative
+source; nothing invented).
+
+### Work completed
+
+- **Navigation**: top nav and mobile burger menu order is now Home, Courses,
+  Schools, Roadmap, Books, Labs, Projects, Career — Schools sits between
+  Courses and Roadmap (`scripts/spa/patches/core.patch`).
+- **Courses section**: the seven 2025-26 foundation groups renamed
+  School A–G → **Course A–G** everywhere user-facing (home cards and copy,
+  roadmap blocks and "prepares you for" lines, stage pages, course-library
+  group headers and lede, course-detail chips, companion card) via a
+  `groupLabel()` helper in the catalogue; the 2026 programme track group keeps
+  its master-curriculum identity as "School A (2026 programme)". Internal
+  ids, routes, lesson ids, progress records and all learning content are
+  untouched.
+- **Schools section (new)**: `#/schools` — 18 schools grouped by the four
+  programme stages (S1 Foundations of Computing and Software Engineering ·
+  S2 Core Software, Data and Web Engineering · S3 AI Application Engineering
+  and Cloud Deployment · S4 Customer-Facing Engineering, Capstone and Career),
+  KPI strip (18 · 42 · 109 · 288 · 988 · 1,130 h) and a Schools-vs-Courses
+  explainer; `#/school/:code` (A–R) — landing page with description, stats,
+  courses, module map and stage adjacency; `#/mcourse/:code` — full module →
+  chapter → lesson accordion drill-down with codes, verbatim titles and
+  guided hours. Data: `app/24-data-schools.js` + views `app/25-views-schools.js`; the
+  source travels compressed, base64-encoded and split into reviewable pieces
+  (`scripts/spa/parts/schools-data.gz.b64.01–05`, deterministic gzip) with
+  the regeneration tool committed at
+  `scripts/spa/tools/build-schools-data.py`.
+  Cross-links: A1/A2 course pages link to the taught platform courses
+  (fde_a1/fde_a2); School A's page points to the open platform track.
+- **Curriculum data extraction**: generated from the PDF by a validated
+  parser (kept at `scripts/work/`): 18 schools, 42 courses, 109 modules,
+  288 chapters, 988 lessons, 1,130 hours — every title cross-checked against
+  the document's own table of contents, every school's counts against its
+  own stats table, wrapped-title and hyphen-wrap handling verified.
+- **Build pipeline repairs**: `data6.patch` corrected (lit1 syllabus status
+  "live" — the committed patch had drifted from the built file);
+  new patches `core.patch` and `views3.patch`; `build.mjs` + `manifest.json`
+  extended for chunks 24/25; the split deployment (public/index.html shell +
+  public/app/*.js, 25 chunks) committed to GitHub for the first time — this
+  is also what finally ships the 2026 programme platform content (fda
+  lessons, School S track, lit1 live lessons) that had previously existed
+  only in the workspace. `.github/workflows/build-spa.yml` activated (it was
+  designed but never committed) so source changes now rebuild the deployment
+  in CI; the workflow provides the byte-exact pinned
+  legacy build (verified identical to dc716ea; sha256-checked download of
+  the pinned file, so the build needs no git history).
+- **Verification**: full rebuild byte-reproduces the prior deployment before
+  the restructure (proving the only deltas are the intended ones); headless
+  browser click-through — deep links (#/schools, #/school/A, #/mcourse/A1,
+  including the late-registration fix for routes registered after boot),
+  accordion drill-down to individual lessons, Courses labels, roadmap labels,
+  stage page, taught lesson page (fda-1), taught course page, footer, mobile
+  burger menu, bad-code 404s — all green, no console errors; screenshots
+  visually checked.
+
+### Status and next task
+
+The deployed site's master-curriculum surface now matches the PDF exactly;
+Vercel redeploys automatically from main. Teaching content continues per
+FDE_Programme_Progress.md under the chapter-per-execution workflow.
+
+### Deployment addendum (same day, follow-up execution)
+
+The Round 74 push had been interrupted before the deployment itself was
+committed: the source patches, gz.b64 pieces and build system were on
+GitHub, but `download/fde-academy-backend/public/` still held the legacy
+monolithic SPA, and five `scripts/spa/parts/schools-data.gz.b64.*` pieces
+had been corrupted in transit (dropped characters — the GitHub hashes
+matched neither the SHA256SUMS manifest nor the local originals; the build
+failed with a gunzip "invalid code lengths set"). Fixed by re-pushing the
+SHA256SUMS-verified pieces via plain `git push` (guaranteed byte-exact),
+plus a `build.mjs` comment fix, the regeneration tool
+`scripts/spa/tools/build-schools-data.py`, and the first-ever commit of
+the split deployment (shell + 25 chunks) — GitHub commit `dd3a998`.
+
+Verification of the exact pushed bytes: `node scripts/spa/build.mjs` in a
+fresh clone reproduces all 25 chunks + shell byte-identical to the
+workspace-verified deployment; data walk 18/42/109/288/988/1,130 all
+green with every nested per-school/per-course count consistent;
+headless-browser click-through of the local build 21/22 (the one flag and
+the one 404 both investigated and benign). Vercel auto-deployed from main:
+all 25 `/app/*.js` files return 200; live-site click-through
+**17/17 green** (nav order, Courses relabel, Schools KPIs, school landing,
+module-to-lesson drill-down on an untaught course, roadmap labels, 404s).
+Tooling kept at `scripts/verify_schools_data.py`,
+`scripts/verify_production.py`, `scripts/compare_spa_trees.py`,
+`scripts/smoke_test_spa.py`.
+
+Not implemented, blocked: `.github/workflows/build-spa.yml` (the CI
+auto-build). The client PAT works for code but lacks the `workflow` scope
+GitHub requires for files under `.github/workflows/`, and the MCP GitHub
+integration has no access to this repository. The ready-to-push file lives
+at `scripts/spa-build/.github/workflows/build-spa.yml`; it needs either a
+PAT with `workflow` scope or a one-time manual paste in the GitHub UI
+(Actions tab → paste → commit). Until then, run
+`node scripts/spa/build.mjs` locally after source edits and push the
+result under `download/fde-academy-backend/public/`.
+
+Pre-existing, out of scope: `/api/v1/health` (the Vercel serverless
+function) returns 500 FUNCTION_INVOCATION_FAILED — this predates Round 74
+(the SPA's bridge detects it and runs the platform in offline mode, which
+is why the site works). Worth a dedicated debugging round.
+
+---
+
+## Entry — Round 75: chapter A1-C06 complete — the industry module closes, first full-files git push (2026-12-10)
+
+**Date:** 2026-12-10 · **Trigger:** the client's instruction "next" under the
+chapter-per-execution workflow — chapter A1-C06 (Buyers, Users and
+Stakeholders in Enterprise AI Purchases, L01–L03), integrated, verified,
+committed and pushed to GitHub.
+
+### Work completed
+
+- **Lessons authored** (`scripts/fde_programme/fda16/17/18_lesson.js`, ~3.6–4.1k
+  words each, the house block format): buyer personas (CIO and CTO concerns —
+  governance, security, spend; innovation leads and proof-seeking;
+  line-of-business VPs and workflow outcomes; procurement and legal reviewers;
+  procurement psychology; champion versus decision maker), user personas
+  (frontline knowledge workers and time pressure with the click arithmetic;
+  specialist users in legal, clinical and finance; the adoption versus
+  sabotage spectrum; designing for trust with explanations and overrides; the
+  middle manager as the hidden opponent), and the stakeholder-mapping lab
+  (five walks to eleven named Meridian Bank stakeholders; the
+  influence-interest grid with its two honest readings; RACI with the one-A
+  rule and C-before-I-after; communication cadences per tier; peer review of
+  maps — the module's close). Every syllabus field covered, machine-verified
+  by `coverage_check_c06.py`: FULL COVERAGE (lesson fields for all three
+  units + all six chapter terms, all three chapter examples, applications and
+  exercises). The chapter's through-line artefact is the Meridian Bank
+  stakeholder pack: buyer persona cards, the user persona card with its
+  two-sentence adoption pitch, and the full map with RACI and cadences.
+- **Platform integration**: `scripts/web/data1.js` at 18 fda lessons
+  (`integrate_c06.py`); backend seed at 52 lessons + 52 quizzes with full
+  simplerExample/nextChallenge enrichment (`update_seed_lessons_c06.mjs` +
+  `apply_to_seed.mjs`), including one erratum fix — quiz-fda-15's third
+  nextChallenge now quotes the next chapter's real title ("Buyers, Users and
+  Stakeholders in Enterprise AI Purchases"); backend tests updated 49→52
+  (500/52 and 400/52 percentage assertions) and static.test.js's bridge chunk
+  renumbered 23→24 — **114/114** backend tests (`FDE_DB=pglite npm test`).
+- **Deployment**: the split deployment grows to **26 chunks** — nine fda
+  pairs (04–12) push data2..views3 to 13–23, the bridge to 24 and the Schools
+  section to 25–26; `scripts/spa/manifest.json` (18 fdaFiles) and
+  `build.mjs` (renumbered tail) updated, rebuild verified byte-identical in a
+  fresh clone; `scripts/web/build.py`'s legacy split numbering kept monotonic
+  (13–24) so the single-file edition still builds (901 KB, 18 lessons).
+  `verify_c06_sources.py`: the web data1 and the deployed chunks carry the
+  same 18 fda lessons, identical in content. sync.py: A, C, D green — B fails
+  by inherited design (since Round 74 the deployed edition is owned by
+  `scripts/spa/build.mjs`, not `scripts/web/build.py`).
+- **Verification**: `coverage_check_c06.py` FULL COVERAGE; render checks
+  (`lesson_render_check_c06.py`) ALL GREEN over both the single-file edition
+  and the deployed 26-chunk shell — all three lesson pages, the course page's
+  new chapter card, the courses page, quizzes present, no page errors;
+  `smoke_test_spa.py` 21/21 on the new deployment (the single console error
+  remains the expected static-server 404 for /api/v1/health); catalogue_check
+  **45/45** after repairing one stale needle (the course view has listed live
+  lessons by plain title since the lit1 rounds — the old "Lesson 1 —"
+  expectation also failed against the pristine Round-74 production
+  deployment, so the check was wrong, not the view).
+- **Document editions** (the C05 editions that rode this round + the C06
+  editions): six docx + six pdf via `prompt4_unit_a1c05.py` /
+  `prompt4_unit_a1c06.py`, `verify_pdf.py` ALL CHECKS PASSED on all six
+  (page sweeps clean, specification tables and answer keys present, 6–9 pages
+  each); one transcription defect caught in the C06 generation (a leftover
+  "carried into this lesson (A1-C05)" label) and fixed before delivery.
+- **GitHub delivery — first full-files git push**: commit b468753 carries the
+  lesson texts, the round tooling, the updated build system, the rebuilt
+  26-chunk deployment, the 52-lesson seed with its tests, and the twelve
+  document editions — the sync-zip era ends because git push carries the
+  large files directly; the repo's backend is self-consistent again (seed 52
+  matches tests 52, whereas the pre-push repo carried a 46-lesson test
+  expectation over a 34-lesson seed). Records follow in the same round's
+  second commit. Not pushed (unchanged, still blocked): the CI workflow
+  file needs a workflow-scope token.
+
+### Status and next task
+
+Programme: 18 of 988 lessons live (1.8%); School A 18 of 45; Course A1 18 of
+25; chapters A1-C01 through A1-C06 complete — **module A1-M02 (The AI
+Solutions Industry and Enterprise Adoption Landscape) complete**. On the
+client's **NEXT**: chapter A1-C07 — Programme Architecture: Stages, Schools
+and the Hour Map (L01) · Stage-by-Stage Tour (L02) · The Assessment Model
+(L03) · Portfolio-First Learning (L04) — module A1-M03 opens, per
+`FDE_Programme_Progress.md` (next entry A1-C07-L01).

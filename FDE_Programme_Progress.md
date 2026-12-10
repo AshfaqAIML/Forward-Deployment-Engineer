@@ -13,12 +13,12 @@ curriculum dataset, and continue from `Next entry`.
 | Curriculum source | `upload/FDE_Programme_Master_Curriculum_Architecture.pdf` — v1.0, issued 04 December 2026 (18 schools · 42 courses · 109 modules · 288 chapters · 988 lessons · 1,130 guided hours). Structured dataset: `scripts/curriculum/` (byte-for-byte the source of the PDF — verified). |
 | Website prompt source | `upload/FDE Website Content.pdf` — Prompts 1–11 (global instructions + content-creation prompt series) |
 | Initial content-generation entry | A1-C01-L01 (page 22 of the master curriculum PDF) |
-| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) |
-| Current position | A1-C05-L03 — generated, integrated, verified (2026-12-09); **chapter A1-C05 complete (3 of 3 lessons)** |
-| Next entry | **A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h)** |
-| Pending units | 973 of 988, in master-curriculum order: the remaining 30 School A lessons (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
-| Implementation status | Platform lessons `fda-1` … `fda-15`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`); backend seed at 49 lessons + 49 quizzes (in the delivery zip, `FDE_GitHub_Sync_2026-12-09_v2.zip`) with 114/114 tests; sync.py A–D green; catalogue_check 45/45; full syllabus-coverage verification passing for all five chapters; document editions delivered for C01–C04, C05 pending |
-| Progress snapshot | Programme: 15 of 988 lessons (1.5%). School A: 15 of 45 lessons. Course A1: 15 of 25. Chapters A1-C01 through A1-C05: 3 of 3 each — complete. |
+| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) |
+| Current position | A1-C06-L03 — generated, integrated, verified (2026-12-10); **chapter A1-C06 complete (3 of 3 lessons) — module A1-M02 complete** |
+| Next entry | **A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h)** |
+| Pending units | 970 of 988, in master-curriculum order: the remaining 27 School A lessons (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
+| Implementation status | Platform lessons `fda-1` … `fda-18`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 26 chunks since A1-C06); backend seed at 52 lessons + 52 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45; full syllabus-coverage verification passing for all six chapters; document editions delivered for C01–C06 (C05 + C06 generated with the A1-C06 round) |
+| Progress snapshot | Programme: 18 of 988 lessons (1.8%). School A: 18 of 45. Course A1: 18 of 25. Chapters A1-C01 through A1-C06: 3 of 3 each — complete. |
 
 ---
 
@@ -71,18 +71,18 @@ curriculum dataset, and continue from `Next entry`.
 | A1-C04-L01 | The Foundation Layer: Model Providers and GPU Infrastructure | 1.0 h | generated, integrated, verified — platform lesson `fda-10` + docx/pdf edition; quiz `quiz-fda-10` (3 questions); full-coverage check passing; 2026-12-09 |
 | A1-C04-L02 | Platforms and SaaS: Applied AI Products for Business Users | 1.0 h | generated, integrated, verified — platform lesson `fda-11` + docx/pdf edition; quiz `quiz-fda-11` (3 questions); full-coverage check passing; 2026-12-09 |
 | A1-C04-L03 | The Services Layer: Consultancies, Integrators and Managed Services | 1.0 h | generated, integrated, verified — platform lesson `fda-12` + docx/pdf edition; quiz `quiz-fda-12` (3 questions); full-coverage check passing; 2026-12-09 |
-| A1-C05-L01 | The Adoption Curve: Awareness, Pilot, Proof and Production Scale | 1.5 h | generated, integrated, verified — platform lesson `fda-13`; quiz `quiz-fda-13` (3 questions); coverage_check_c05 FULL COVERAGE; document edition pending; 2026-12-09 |
-| A1-C05-L02 | Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance | 1.0 h | generated, integrated, verified — platform lesson `fda-14`; quiz `quiz-fda-14` (3 questions); coverage_check_c05 FULL COVERAGE; document edition pending; 2026-12-09 |
-| A1-C05-L03 | Where Value Concentrates: Use Cases That Reach Production | 0.5 h | generated, integrated, verified — platform lesson `fda-15`; quiz `quiz-fda-15` (3 questions); coverage_check_c05 FULL COVERAGE; document edition pending; 2026-12-09 |
+| A1-C05-L01 | The Adoption Curve: Awareness, Pilot, Proof and Production Scale | 1.5 h | generated, integrated, verified — platform lesson `fda-13`; quiz `quiz-fda-13` (3 questions); coverage_check_c05 FULL COVERAGE; document edition delivered with the A1-C06 round (docx + pdf); 2026-12-09 |
+| A1-C05-L02 | Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance | 1.0 h | generated, integrated, verified — platform lesson `fda-14`; quiz `quiz-fda-14` (3 questions); coverage_check_c05 FULL COVERAGE; document edition delivered with the A1-C06 round (docx + pdf); 2026-12-09 |
+| A1-C05-L03 | Where Value Concentrates: Use Cases That Reach Production | 0.5 h | generated, integrated, verified — platform lesson `fda-15`; quiz `quiz-fda-15` (3 questions); coverage_check_c05 FULL COVERAGE; document edition delivered with the A1-C06 round (docx + pdf); 2026-12-09 |
+| A1-C06-L01 | Buyer Personas: Who Signs and What They Fear | 1.0 h | generated, integrated, verified — platform lesson `fda-16`; quiz `quiz-fda-16` (3 questions); coverage_check_c06 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A1-C06-L02 | User Personas: The People Who Actually Touch the System | 1.0 h | generated, integrated, verified — platform lesson `fda-17`; quiz `quiz-fda-17` (3 questions); coverage_check_c06 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A1-C06-L03 | Stakeholder Mapping for a Live Engagement | 1.0 h | generated, integrated, verified — platform lesson `fda-18`; quiz `quiz-fda-18` (3 questions); coverage_check_c06 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 
-## Pending School A units (in order — 30 remaining)
+## Pending School A units (in order — 27 remaining)
 
 | Unit | Lesson title | Hours | Status |
 |---|---|---|---|
-| A1-C06-L01 | Buyer Personas: Who Signs and What They Fear | 1.0 h | pending (next chapter) |
-| A1-C06-L02 | User Personas: The People Who Actually Touch the System | 1.0 h | pending |
-| A1-C06-L03 | Stakeholder Mapping for a Live Engagement | 1.0 h | pending |
-| A1-C07-L01 | Programme Architecture: Stages, Schools and the Hour Map | 1.0 h | pending |
+| A1-C07-L01 | Programme Architecture: Stages, Schools and the Hour Map | 1.0 h | pending (next chapter) |
 | A1-C07-L02 | Stage-by-Stage Tour: From Computing Foundations to Customer Delivery | 1.0 h | pending |
 | A1-C07-L03 | The Assessment Model: Quizzes, Assignments, Projects and Gates | 1.0 h | pending |
 | A1-C07-L04 | Portfolio-First Learning: Evidence over Certificates | 1.0 h | pending |
@@ -289,3 +289,40 @@ exactly as the master curriculum specifies them.
   write" — the workflow then regenerates and commits the deployment on every
   source push, and Vercel deploys it. Document editions for C05 ride the next
   round. Stopped — awaiting NEXT (next entry: A1-C06-L01).
+- **2026-12-10 — seventh execution (chapter A1-C06 round; module A1-M02 closes;
+  first full-files git push).** Client instruction: "next" — chapter A1-C06
+  (L01–L03), integrated, verified, committed and pushed to GitHub. All three
+  lessons authored under the binding rules — every topic, concept, term,
+  example and hands-on element of their syllabus entries covered,
+  machine-verified by `coverage_check_c06.py`: FULL COVERAGE (lesson fields
+  for all three units + all six chapter terms, all three chapter examples,
+  all three chapter applications and all three chapter exercises; the chapter
+  through-line artefact is the Meridian Bank stakeholder pack: buyer persona
+  cards, the user persona card with its adoption pitch, and the full
+  eleven-stakeholder influence-interest map with RACI and communication
+  cadences). Integrated as platform lessons `fda-16`/`fda-17`/`fda-18`
+  (60 min each, seed positions 1–3 in chapter A1-C06) with quizzes
+  `quiz-fda-16/17/18` and full simplerExample/nextChallenge enrichment; one
+  erratum from the C05 round corrected in the seed (quiz-fda-15's
+  nextChallenge now quotes the chapter's real title). Tests updated to 52
+  seeded lessons and 52 quizzes (49→52, including the 500/52 and 400/52
+  percentage assertions and the static bridge chunk 23→24), 114/114 backend
+  tests (`FDE_DB=pglite npm test`). The split deployment grew to 26 chunks
+  (nine fda pairs 04–12 push data2..views3 to 13–23, bridge 24, Schools
+  25–26); the repo rebuild is byte-identical; `verify_c06_sources.py` shows
+  the web data1 and the deployed chunks carry the same 18 lessons. Render
+  checks ALL GREEN over both editions; smoke_test_spa 21/21; catalogue_check
+  45/45 after repairing one stale needle that also failed against the
+  pristine Round-74 production deployment (the check's "Lesson 1 —"
+  expectation predated the lit1 view change). Document editions for C05
+  (pending from the sixth execution) and C06: six docx + six pdf, verify_pdf
+  ALL CHECKS PASSED. GitHub delivery: **the first full-files git push**
+  (commit b468753) — lesson texts, round tooling, build system, the
+  26-chunk deployment, the 52-lesson seed with its tests, and the twelve
+  document editions all landed directly; the repo's backend is
+  self-consistent again (its tests previously expected 46 lessons over a
+  34-lesson seed); records in the round's second commit. sync.py A, C, D
+  green; B fails by inherited design (the deployed edition is owned by
+  `scripts/spa/build.mjs` since Round 74). Chapter A1-C06 complete —
+  **module A1-M02 complete**. Stopped — awaiting NEXT (next entry:
+  A1-C07-L01).
