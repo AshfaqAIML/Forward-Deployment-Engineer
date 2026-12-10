@@ -3364,3 +3364,93 @@ for Field Engineers: Calendars, Focus and Travel) — chapter two of
 module A2-M02, per `FDE_Programme_Progress.md` (next entry A2-C05-L01).
 After any chapter lands, re-run `python3 scripts/progress/progress_chart.py`
 and update the README badge/position line so the chart stays current.
+
+## Round 83 — Chapter A2-C05 (chapter two of module A2-M02) — 2026-12-10
+
+Client instruction: "next" — continue the chapter-by-chapter content
+generation from the progress ledger's next entry. Chapter A2-C05 — Delivery
+Teams, Remote Collaboration and Time Management (module A2-M02's second
+chapter, three lessons, 3.0 guided hours) authored, integrated, verified,
+committed and pushed.
+
+- **Lessons authored (fdb-15/16/17):** L01 Roles on a Delivery Team: FDE,
+  PM, SWE and Customer Counterparts (60 min — the five roles as five owned
+  consequences; customer-side incentives; RACI's one-per-row rule; the
+  one-page team charter, drafted before kickoff and reviewed by another
+  group); L02 Remote Collaboration Tools, Hybrid Meetings and Etiquette
+  (60 min — the five-layer stack matched to message half-life;
+  one-person-one-screen; documentation-first team memory; status rituals
+  with a safe 'blocked'; camera, mute and recording etiquette); L03 Time
+  Management for Field Engineers: Calendars, Focus and Travel (60 min —
+  three calendar colours; capped, named, rotated time-zone sacrifice;
+  travel weeks; the weekly review; saying no to protect focus).
+- **Meridian week 11 (case-facts extension `A2C05` + cast additions):** the
+  findings-consolidation week (freeze Monday 09:00; the readout week 12
+  Thursday 14:00); the CR-124 feasibility squad — Imani, Wei Chen (PM,
+  Singapore), Jonas Weber (vendor SWE, Berlin), Elena Vargas (solutions
+  architect, Chicago) and Rafael — convened by Alan Whitfield; the hybrid
+  kickoff (Tuesday 08:00, remote voices equal throughout, charter drafted
+  live); the Wednesday 08:15 RACI session surfacing two hidden dependencies
+  (the unowned field-mapping row — no Accountable owner anywhere; the
+  unnamed underwriting-platform integration, 15 working days' lead time);
+  the working-norms decision thread landed with its five-line summary;
+  Jonas's six-minute async video; and Imani's time-blocked 40-hour week —
+  two site visits, three customer calls, eight protected focus hours.
+- **Coverage:** `coverage_check_a2c05.py` FULL COVERAGE (66/66 — lesson
+  fields for all three units + all six chapter terms, three chapter
+  examples, applications and exercises distributed across the chapter).
+- **Integration:** `integrate_a2c05.py` (three authored files appended
+  verbatim to `scripts/web/data1.js`, 3621 lines); `update_seed_lessons_
+  a2c05.mjs` — seed at **76 lessons + 76 quizzes** (73→76; moduleChapters
+  A2-M02's second chapter registered; full simplerExample/nextChallenge
+  enrichment); `patch_backend_tests_a2c05.py` (counts 73→76, percentage
+  assertions 500/76 and 400/76, static bridge chunk 35→37) — **114/114**
+  backend tests.
+- **Build system:** manifest fdbFiles 14→17 entries (suffix contract
+  re-tipped: fdb-14 now double-separated, fdb-17 the tail); chunkPlan
+  **37→39 chunks** — the fifth fdb batch pairs 15-16 (24-fdb-15-16) and
+  carries the single 17 (25-fdb-17), pushing data2..views3 to 26-36, the
+  bridge to 37 and Schools to 38-39; build.mjs tail list + comment
+  renumbered to match. schools-views.js School A statebox: "…through its
+  first five chapters (17 of 20 lessons)".
+- **Verification:** coverage_check_a2c05 FULL COVERAGE (66/66);
+  catalogue_check 45/45; sync.py A/C/D green (B inherited-superseded as
+  documented since Round 74); headless render checks green on BOTH
+  editions — single-file (1558 KB, 3 lessons + course + courses pages) and
+  the served 39-chunk split deployment (schools pages, taught chips,
+  five-chapter statebox, mcourse/A2 accordion with module A2-M02 and
+  chapter A2-C05); smoke_test_spa 21/21; document editions (docx + pdf)
+  for all three units — verify_pdf ALL CHECKS PASSED.
+- **Chart:** `scripts/progress/progress_chart.py` re-run from the updated
+  ledger — 42/988 (4.3%) · School A 42/45 · 13 chapters · 4 complete
+  modules (A2-M02 open at 2 of 3); self-check assertions updated (42
+  lessons, A2 17, 13 chapters); **panel-2 annotations de-hardcoded**
+  (frontier tick, per-course labels, A2 caption and timeline title now all
+  derived — fixing the stale "11 / 20" label and "next chapter A2-C04"
+  caption that rounds 81-82 had left behind, plus a wrong module count);
+  four-panel ink check clean, nothing clipped; vision-model audit verified
+  all four titles, "17 / 20 — in progress", the corrected A2 caption
+  ("6 chapters · 2 modules · 20 guided hours · next chapter A2-C06") and
+  zero overlaps or artifacts.
+- **README refreshed:** badge 42/988 · 13 chapters live; chapter table
+  gains the A2-C05 row, remaining row 275 chapters / 946 lessons; position
+  line 42/988 (4.3%) · 13 of 288 chapters · 4 of 109 modules complete
+  (A2-M02 open at 2 of 3) · 42 of 1,130 h; platform-integration state
+  76+76 seed, 39-chunk split deployment (~1.9 MB).
+- **Delivery:** full-files commit and push to `main` (this round's
+  commits) — content commit (lessons, build system, deployment, seed,
+  tests, document editions, round tooling) + records commit (progress
+  record, TRACKING, README, chart, worklog).
+
+### Status and next task
+
+Programme: 42 of 988 lessons live (4.3%); School A 42 of 45; Course A2
+17 of 20 — module A2-M01 complete, module A2-M02 open at chapter A2-C05
+of three. On the client's **NEXT**: chapter A2-C06 — Feedback, Ethics and
+Your First 90 Days (three lessons: L01 Giving and Receiving Feedback: The
+SBI Model in Practice · L02 Professional Ethics: Data Privacy, Honesty
+and Scope Boundaries · L03 Your First 90 Days as a Junior FDE) — the
+module's final chapter, closing Course A2, per
+`FDE_Programme_Progress.md` (next entry A2-C06-L01). After any chapter
+lands, re-run `python3 scripts/progress/progress_chart.py` and update the
+README badge/position line so the chart stays current.

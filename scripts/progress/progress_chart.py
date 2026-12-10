@@ -146,12 +146,12 @@ for course, ch, _ls, _h, date in completed:
     chapters_by_date[date].add((course, ch))
 
 # ── Sanity checks against the ledger's own snapshot ──
-assert n_done == 39, f"expected 39 completed lessons, parsed {n_done}"
-assert abs(done_hours_total - 39.0) < 1e-9, done_hours_total
+assert n_done == 42, f"expected 42 completed lessons, parsed {n_done}"
+assert abs(done_hours_total - 42.0) < 1e-9, done_hours_total
 assert total_lessons == 988 and total_chapters == 288, (total_lessons, total_chapters)
 assert total_modules == 109 and abs(total_hours - 1130.0) < 1e-9
-assert done_by_course["A1"] == 25 and done_by_course["A2"] == 14
-assert n_done_chapters == 12 and n_done_modules == 4  # A2-M02 open (1 of 3 chapters), not yet complete
+assert done_by_course["A1"] == 25 and done_by_course["A2"] == 17
+assert n_done_chapters == 13 and n_done_modules == 4  # A2-M02 open (2 of 3 chapters), not yet complete
 
 school_a_total = sum(courses[c]["lessons"] for c in school_courses["A"])
 school_a_done = sum(done_by_course[c] for c in school_courses["A"])
@@ -218,21 +218,37 @@ ax2.barh(1, done_by_course["A1"], height=0.55, color=ACCENT, zorder=3)
 ax2.barh(0, courses["A2"]["lessons"], height=0.55, color=TRACK, zorder=2)
 ax2.barh(0, done_by_course["A2"], height=0.55, color=ACCENT, zorder=3)
 # chapter separators (white) inside the bars + a darker frontier tick on A2
-for x in (3, 6, 9, 12, 15, 18, 22):
+# (all derived: completed-chapter cumulative boundaries per course)
+def course_bounds(code):
+    sizes = [len(ch["lessons"]) for m in courses[code]["modules"] for ch in m["chapters"]]
+    out, run = [], 0
+    for sz in sizes[:-1]:
+        run += sz
+        out.append(run)
+    return out
+
+a1_done, a2_done = done_by_course["A1"], done_by_course["A2"]
+a2_next_n, run = None, 0
+for _m in courses["A2"]["modules"]:
+    for _ch in _m["chapters"]:
+        run += len(_ch["lessons"])
+        if run > a2_done and a2_next_n is None:
+            a2_next_n = _ch["n"]
+for x in [b for b in course_bounds("A1") if b < a1_done]:
     ax2.plot([x, x], [1 - 0.275, 1 + 0.275], color="white", lw=1.4, zorder=4)
-for x in (4, 8, 15, 18):
+for x in [b for b in course_bounds("A2") if b < a2_done]:
     ax2.plot([x, x], [0 - 0.275, 0 + 0.275], color="white", lw=1.4, zorder=4)
-ax2.plot([11, 11], [0 - 0.275, 0 + 0.275], color=INK, lw=1.8, zorder=5)
-ax2.text(25.5, 1, "25 / 25 — complete", va="center", ha="left",
+ax2.plot([a2_done, a2_done], [0 - 0.275, 0 + 0.275], color=INK, lw=1.8, zorder=5)
+ax2.text(25.5, 1, f"{a1_done} / 25 — complete", va="center", ha="left",
          fontsize=10, fontweight="bold", color=G900)
-ax2.text(20.5, 0, "11 / 20 — in progress", va="center", ha="left",
+ax2.text(20.5, 0, f"{a2_done} / 20 — in progress", va="center", ha="left",
          fontsize=10, fontweight="bold", color=G700)
 ax2.text(0.1, 0.58,
-         "8 chapters · 3 modules · 25 guided hours · platform lessons fda-1 … fda-25",
+         f"8 chapters · 3 modules · 25 guided hours · platform lessons fda-1 … fda-25",
          fontsize=8.5, color=G500, ha="left", va="center")
 ax2.text(0.1, -0.52,
-         "6 chapters · 3 modules · 20 guided hours · next chapter A2-C04 "
-         "(opens module A2-M02)",
+         f"{courses['A2']['chapters']} chapters · {len(courses['A2']['modules'])} modules · "
+         f"{courses['A2']['hours']:.0f} guided hours · next chapter A2-C{a2_next_n:02d}",
          fontsize=8.5, color=G500, ha="left", va="center")
 ax2.set_yticks([1, 0])
 ax2.set_yticklabels(["Course A1", "Course A2"], fontsize=10,
@@ -306,7 +322,7 @@ handles = [Patch(facecolor=ACCENT_LIGHT, label="Lessons generated that day"),
            plt.Line2D([0], [0], color=ACCENT, lw=2.5, marker="o",
                       markerfacecolor="white", label="Cumulative total")]
 ax4.legend(handles=handles, loc="upper left", fontsize=9, ncol=1)
-ax4.set_title("Generation timeline — 39 lessons in three working days",
+ax4.set_title(f"Generation timeline — {n_done} lessons in {len(dates)} working days",
               loc="left", color=INK)
 
 # footer

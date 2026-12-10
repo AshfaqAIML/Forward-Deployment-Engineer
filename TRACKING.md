@@ -365,24 +365,28 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A2-C04-L01 | platform lesson `fdb-12` (60 min), quiz `quiz-fdb-12` — generated, integrated, verified 2026-12-10 — module A2-M02 opens (first lesson of its first chapter) |
 | Lesson A2-C04-L02 | platform lesson `fdb-13` (90 min), quiz `quiz-fdb-13` — generated, integrated, verified 2026-12-10 |
 | Lesson A2-C04-L03 | platform lesson `fdb-14` (30 min), quiz `quiz-fdb-14` — generated, integrated, verified 2026-12-10; chapter A2-C04 complete (3 of 3) — module A2-M02 open at one of three chapters, Course A2 at 14 of 20 |
+| Lesson A2-C05-L01 | platform lesson `fdb-15` (60 min), quiz `quiz-fdb-15` — generated, integrated, verified 2026-12-10 — second chapter of module A2-M02 opens |
+| Lesson A2-C05-L02 | platform lesson `fdb-16` (60 min), quiz `quiz-fdb-16` — generated, integrated, verified 2026-12-10 |
+| Lesson A2-C05-L03 | platform lesson `fdb-17` (60 min), quiz `quiz-fdb-17` — generated, integrated, verified 2026-12-10; chapter A2-C05 complete (3 of 3) — module A2-M02 open at two of three chapters, Course A2 at 17 of 20 |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 39 of 988 programme lessons live (chapters A1-C01 through A1-C08 and
-A2-C01 through A2-C04 complete — Course A1 finished: fda-1 … fda-25; Course A2
-open: fdb-1 … fdb-14 of 20; 73 lessons and 73 quizzes in the seed, 114/114 backend
-tests; split deployment at 37 chunks — the even fourteen-lesson fdb course pairs
-into 17-23, with the new batch 22-fdb-11-12 plus 23-fdb-13-14 pushing the
-bridge to 35 and Schools to 36-37). School A: 39 of 45.
-Course A1: 25 of 25 — complete. Course A2: 14 of 20 — open, first four
+Status: 42 of 988 programme lessons live (chapters A1-C01 through A1-C08 and
+A2-C01 through A2-C05 complete — Course A1 finished: fda-1 … fda-25; Course A2
+open: fdb-1 … fdb-17 of 20; 76 lessons and 76 quizzes in the seed, 114/114 backend
+tests; split deployment at 39 chunks — the seventeen-lesson fdb course pairs
+into 17-24 with the single fdb-17 on 25, pushing the bridge to 37 and Schools
+to 38-39). School A: 42 of 45.
+Course A1: 25 of 25 — complete. Course A2: 17 of 20 — open, first five
 chapters (A2-C01, Writing Emails and Status Updates That Customers Read;
 A2-C02, Meeting Preparation, Notes and Action-First Follow-Up; A2-C03,
 Engineer Documentation: Runbooks, READMEs and Knowledge Habits; A2-C04,
-The Consulting Mindset: Expectations, Trust and Difficult Conversations)
-complete — module A2-M01 complete, module A2-M02 open at one of three
+The Consulting Mindset: Expectations, Trust and Difficult Conversations;
+A2-C05, Delivery Teams, Remote Collaboration and Time Management)
+complete — module A2-M01 complete, module A2-M02 open at two of three
 chapters. Content generation is
 chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
 order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A2-C05-L01 — Roles on a Delivery Team: FDE, PM,
-SWE and Customer Counterparts, chapter two of module A2-M02, Consulting
+ledger and the next entry (A2-C06-L01 — Giving and Receiving Feedback: The SBI
+Model in Practice, chapter three — the final chapter — of module A2-M02, Consulting
 Mindset, Teamwork and Remote Collaboration).
