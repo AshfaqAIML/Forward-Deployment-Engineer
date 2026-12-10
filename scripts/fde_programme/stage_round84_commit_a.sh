@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Stage the A2-C06 round's content + platform files into the fresh clone
+# (/home/z/my-project/repo), ready for the round's content commit (records
+# land in the second commit). Follows stage_round83_commit_a.sh.
+set -e
+W=/home/z/my-project
+R=$W/repo
+
+# 1. lesson texts (the repo's own source of record for the deployment)
+for f in fdb18_lesson.js fdb19_lesson.js fdb20_lesson.js; do
+  cp "$W/scripts/fde_programme/$f" "$R/scripts/fde_programme/$f"
+done
+
+# 2. round tooling (the repo carries every round's generation/verification scripts)
+for f in a2_meridian_case_facts.py integrate_a2c06.py coverage_check_a2c06.py \
+         update_seed_lessons_a2c06.mjs patch_backend_tests_a2c06.py \
+         lesson_render_check_a2c06.py prompt4_unit_a2c06.py \
+         verify_a2c06_pdfs.sh update_ledger_a2c06.py; do
+  cp "$W/scripts/fde_programme/$f" "$R/scripts/fde_programme/$f"
+done
+
+# 3. build system: 45 fd lessons (25 fda + 20 fdb), 40 chunks
+cp "$W/scripts/spa/manifest.json" "$R/scripts/spa/manifest.json"
+cp "$W/scripts/spa/build.mjs" "$R/scripts/spa/build.mjs"
+cp "$W/scripts/spa/parts/schools-views.js" "$R/scripts/spa/parts/schools-views.js"
+
+# 4. web sources: data1.js carries fda-1…25 + fdb-1…20
+cp "$W/scripts/web/data1.js" "$R/scripts/web/data1.js"
+
+# 5. the rebuilt deployment (shell + 40 chunks; replaces the 39-chunk tree)
+rm -rf "$R/download/fde-academy-backend/public/app"
+mkdir -p "$R/download/fde-academy-backend/public/app"
+cp "$W/download/fde-academy-backend/public/app/"*.js "$R/download/fde-academy-backend/public/app/"
+cp "$W/download/fde-academy-backend/public/index.html" "$R/download/fde-academy-backend/public/index.html"
+
+# 6. the single-file edition (rebuilt with all 45 fd lessons)
+cp "$W/download/FDE_Academy_Frontend.html" "$R/download/FDE_Academy_Frontend.html"
+
+# 7. backend: seed at 79 lessons + the patched test files
+cp "$W/download/fde-academy-backend/seed/content.json" "$R/download/fde-academy-backend/seed/content.json"
+for t in adaptive curriculum progress static; do
+  cp "$W/download/fde-academy-backend/test/$t.test.js" "$R/download/fde-academy-backend/test/$t.test.js"
+done
+
+# 8. document editions (A2-C06: three docx + three pdf)
+for f in "$W"/download/FDE_Programme_A2_C06_L0*.docx "$W"/download/FDE_Programme_A2_C06_L0*.pdf; do
+  cp "$f" "$R/download/"
+done
+
+cd "$R"
+git add -A
+echo "--- staged:"
+git status --short | head -80

@@ -3454,3 +3454,115 @@ module's final chapter, closing Course A2, per
 `FDE_Programme_Progress.md` (next entry A2-C06-L01). After any chapter
 lands, re-run `python3 scripts/progress/progress_chart.py` and update the
 README badge/position line so the chart stays current.
+
+## Round 84 — Chapter A2-C06 (the final chapter of module A2-M02 — Course A2 and School A complete) — 2026-12-10
+
+Client instruction: "next" — continue the chapter-by-chapter content
+generation from the progress ledger's next entry. Chapter A2-C06 —
+Feedback, Ethics and Your First 90 Days (module A2-M02's third and final
+chapter, three lessons, 3.0 guided hours) authored, integrated, verified,
+committed and pushed. Completing it closes module A2-M02, Course A2
+(20 of 20) and School A (45 of 45 — the programme's first finished
+school).
+
+- **Lessons authored (fdb-18/19/20):** L01 Giving and Receiving Feedback:
+  The SBI Model in Practice (60 min — Situation/Behaviour/Impact with the
+  recording test; feedback as calibration data, not verdict; the four-move
+  receiving protocol — notes, one clarifying question, thanks, the visible
+  act; the specific feedback request; observer scoring against a five-row
+  rubric, scored 0-2); L02 Professional Ethics: Data Privacy, Honesty and
+  Scope Boundaries (60 min — the four data classes and what may leave the
+  site; honest reporting in both directions, the candour line on page one;
+  IP on both sides of the table, the consent route; gifts and the minutes
+  test; raising concerns with the week-10 escalation anatomy); L03 Your
+  First 90 Days as a Junior FDE (60 min — days 1-30 listen, learn the
+  stack, earn small wins; days 31-60 own one workflow and one
+  relationship, declared in the team doc; days 61-90 deliver
+  independently and propose improvements as a page; the three kinds of
+  mentor; the school outcomes self-check).
+- **Meridian week 12 (case-facts extension `A2C06`):** the readout week —
+  the steering-group readout Thursday 14:00 (Imani co-presents the cost
+  section; the phased recommendation accepted, CR-124 approved as a paid
+  change order, the nightly export retained; the exit test passed — the
+  bank acts without the FDE in the room); the SBI exchange that resolved
+  Elena's late stand-up joins (Monday 08:09, Tuesday 08:11, Wednesday
+  08:08 — the twelve-minute one-to-one, the 07:58-or-flag-Monday
+  request, no hard feelings, joined at 07:56 thereafter); Wei Chen's SBI
+  on Imani's readout draft (the recommendation moved from page twelve to
+  page one); the CFO's per-analyst data request (Wednesday 16:30, names
+  attached, deadline tomorrow — the MSA's data schedule and the Works
+  Council agreement; the four-sentence reply and the no-names decile
+  view; the variance was a rota question); Jonas's template-library IP
+  case (written consent from both IP sides); the Miami summit gifts case
+  (the $100 cap, the minutes test, decline the setting and keep the
+  conversation); Imani's own first-90-days plan marked for what worked
+  (the night-operator shadowing, the one-page daily log, the admin's real
+  process map) and what was fantasy (reading the 4,000-page wiki end to
+  end, owning the claims workstream by week six); Sofia's projected
+  30-60-90 (the nightly export check and Peter; the runbook refresh and
+  the start-here index); the mentor map (Marco assigned, Imani informal,
+  Peter craft).
+- **Coverage:** `coverage_check_a2c06.py` FULL COVERAGE (67/67 — lesson
+  fields for all three units + all six chapter terms, three chapter
+  examples, applications and exercises distributed across the chapter).
+- **Integration:** `integrate_a2c06.py` (three authored files appended
+  verbatim to `scripts/web/data1.js`, 3814 lines);
+  `update_seed_lessons_a2c06.mjs` — seed at **79 lessons + 79 quizzes**
+  (76→79; moduleChapters A2-M02's third chapter registered; full
+  simplerExample/nextChallenge enrichment); `patch_backend_tests_a2c06.py`
+  (counts 76→79, percentage assertions 500/79 and 400/79, static bridge
+  chunk 37→38) — **114/114** backend tests.
+- **Build system:** manifest fdbFiles 17→20 entries (suffix contract
+  re-tipped: fdb-17 now double-separated, fdb-20 the tail); chunkPlan
+  **39→40 chunks** — the final fdb batch pairs 17-18
+  (25-fdb-17-18) and 19-20 (26-fdb-19-20), pushing data2..views3 to
+  27-37, the bridge to 38 and Schools to 39-40; build.mjs tail list +
+  comment renumbered to match. schools-views.js School A statebox: "A1 is
+  complete on the platform (25 lessons) and A2 is complete too (20 of 20
+  lessons, all six chapters)" — the school marked complete.
+- **Verification:** coverage_check_a2c06 FULL COVERAGE (67/67);
+  catalogue_check 45/45; sync.py A/C/D green (B inherited-superseded as
+  documented since Round 74); headless render checks green on BOTH
+  editions — single-file (1651 KB, 3 lessons + course + courses pages)
+  and the served 40-chunk split deployment (schools pages, taught chips,
+  the complete-school statebox, mcourse/A2 accordion with module A2-M02
+  and chapter A2-C06); smoke_test_spa 21/21; document editions (docx +
+  pdf) for all three units — verify_pdf ALL CHECKS PASSED.
+- **Chart:** `scripts/progress/progress_chart.py` re-run from the updated
+  ledger — 45/988 (4.6%) · School A 45/45 complete · 14 chapters · 5
+  complete modules; self-check assertions updated (45 lessons, A2 20,
+  14 chapters, 5 modules); the subtitle's next-entry now **parsed from
+  the ledger's Next entry field** (B1-C01-L01 — fixing the stale
+  hardcoded A2-C04-L01 subtitle rounds 81-83 had carried); panel 2's A2
+  label reads "20 / 20 — complete", the frontier tick retired with the
+  complete course, and the A2 caption derives the next course with no
+  completed lessons ("school complete — next: Course B1 (School B, 24
+  lessons)"); four-panel ink check clean; vision-model audit verified
+  the headline, both bar labels, both captions and the subtitle, zero
+  overlaps.
+- **README refreshed:** badge 45/988 · 14 chapters live; chapter table
+  gains the A2-C06 row (closing module, course and school), remaining
+  row 274 chapters / 943 lessons; position line 45/988 (4.6%) · 14 of
+  288 chapters · 5 of 109 modules complete · 45 of 1,130 h · School A
+  complete; platform-integration state 79+79 seed, 40-chunk split
+  deployment (~2.0 MB).
+- **Delivery:** full-files commit and push to `main` (this round's
+  commits) — content commit (lessons, build system, deployment, seed,
+  tests, document editions, round tooling) + records commit (progress
+  record, TRACKING, README, chart, worklog).
+
+### Status and next task
+
+Programme: 45 of 988 lessons live (4.6%); **School A complete at 45 of
+45 — the programme's first finished school**; Course A1 25 of 25,
+Course A2 20 of 20, all five School A modules complete. On the client's
+**NEXT**: Course B1 opens — How Computers, Operating Systems and the
+Internet Work (School B, 24 lessons, 30 guided hours; platform mapping
+per workflow rule 7: fresh lesson prefix `fdc`, school key `T`, course id
+`fde_b1`, stage ps2 opens with School B entering) — first entry
+B1-C01-L01 — What a Computer Actually Is: Input, Processing, Output
+(1.5 h), chapter one of module B1-M01, Computer Architecture, Data
+Representation and Operating Systems, per `FDE_Programme_Progress.md`.
+After any chapter lands, re-run `python3 scripts/progress/
+progress_chart.py` and update the README badge/position line so the chart
+stays current.

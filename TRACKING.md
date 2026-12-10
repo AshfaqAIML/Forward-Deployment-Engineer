@@ -324,8 +324,8 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Master curriculum | Platform |
 |---|---|
 | School A — FDE Orientation and Programme Foundations | school key `S`, stage `ps1` (number 19) |
-| Course A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model | course `fde_a1` (code-less, like `start`), in progress, syllabus live (25 lessons listed) |
-| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, in progress, syllabus live (20 lessons listed, 11 authored — A2-C01 through A2-C03) |
+| Course A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model | course `fde_a1` (code-less, like `start`), in progress, syllabus live (25 lessons listed, 25 authored — complete) |
+| Course A2 — Professional Working Practices for Customer-Facing Engineers | course `fde_a2`, in progress, syllabus live (20 lessons listed, 20 authored — complete, A2-C01 through A2-C06) |
 | Lesson A1-C01-L01 | platform lesson `fda-1` (90 min), quiz `quiz-fda-1` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L02 | platform lesson `fda-2` (60 min), quiz `quiz-fda-2` — generated, integrated, verified 2026-12-08 |
 | Lesson A1-C01-L03 | platform lesson `fda-3` (30 min), quiz `quiz-fda-3` — generated, integrated, verified 2026-12-08; chapter A1-C01 complete (3 of 3 lessons) |
@@ -368,25 +368,30 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A2-C05-L01 | platform lesson `fdb-15` (60 min), quiz `quiz-fdb-15` — generated, integrated, verified 2026-12-10 — second chapter of module A2-M02 opens |
 | Lesson A2-C05-L02 | platform lesson `fdb-16` (60 min), quiz `quiz-fdb-16` — generated, integrated, verified 2026-12-10 |
 | Lesson A2-C05-L03 | platform lesson `fdb-17` (60 min), quiz `quiz-fdb-17` — generated, integrated, verified 2026-12-10; chapter A2-C05 complete (3 of 3) — module A2-M02 open at two of three chapters, Course A2 at 17 of 20 |
+| Lesson A2-C06-L01 | platform lesson `fdb-18` (60 min), quiz `quiz-fdb-18` — generated, integrated, verified 2026-12-10 — the final chapter of module A2-M02 opens |
+| Lesson A2-C06-L02 | platform lesson `fdb-19` (60 min), quiz `quiz-fdb-19` — generated, integrated, verified 2026-12-10 |
+| Lesson A2-C06-L03 | platform lesson `fdb-20` (60 min), quiz `quiz-fdb-20` — generated, integrated, verified 2026-12-10; chapter A2-C06 complete (3 of 3) — module A2-M02 complete, Course A2 complete (20 of 20), School A complete (45 of 45) |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 42 of 988 programme lessons live (chapters A1-C01 through A1-C08 and
-A2-C01 through A2-C05 complete — Course A1 finished: fda-1 … fda-25; Course A2
-open: fdb-1 … fdb-17 of 20; 76 lessons and 76 quizzes in the seed, 114/114 backend
-tests; split deployment at 39 chunks — the seventeen-lesson fdb course pairs
-into 17-24 with the single fdb-17 on 25, pushing the bridge to 37 and Schools
-to 38-39). School A: 42 of 45.
-Course A1: 25 of 25 — complete. Course A2: 17 of 20 — open, first five
+Status: 45 of 988 programme lessons live (chapters A1-C01 through A1-C08 and
+A2-C01 through A2-C06 complete — Course A1 finished: fda-1 … fda-25; Course A2
+finished too: fdb-1 … fdb-20 of 20; 79 lessons and 79 quizzes in the seed,
+114/114 backend tests; split deployment at 40 chunks — the twenty-lesson fdb
+course pairs into 17-26, the final batch 25-fdb-17-18 and 26-fdb-19-20, pushing
+the bridge to 38 and Schools to 39-40). School A: 45 of 45 — complete, the
+programme's first finished school.
+Course A1: 25 of 25 — complete. Course A2: 20 of 20 — complete, all six
 chapters (A2-C01, Writing Emails and Status Updates That Customers Read;
 A2-C02, Meeting Preparation, Notes and Action-First Follow-Up; A2-C03,
 Engineer Documentation: Runbooks, READMEs and Knowledge Habits; A2-C04,
 The Consulting Mindset: Expectations, Trust and Difficult Conversations;
-A2-C05, Delivery Teams, Remote Collaboration and Time Management)
-complete — module A2-M01 complete, module A2-M02 open at two of three
-chapters. Content generation is
+A2-C05, Delivery Teams, Remote Collaboration and Time Management; A2-C06,
+Feedback, Ethics and Your First 90 Days) — modules A2-M01 and A2-M02 both
+complete. Content generation is
 chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
 order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A2-C06-L01 — Giving and Receiving Feedback: The SBI
-Model in Practice, chapter three — the final chapter — of module A2-M02, Consulting
-Mindset, Teamwork and Remote Collaboration).
+ledger and the next entry (B1-C01-L01 — What a Computer Actually Is: Input,
+Processing, Output, 1.5 h — Course B1 opens, How Computers, Operating Systems
+and the Internet Work, School B, 24 lessons, fresh prefix fdc, school key T,
+course id fde_b1).

@@ -146,12 +146,23 @@ for course, ch, _ls, _h, date in completed:
     chapters_by_date[date].add((course, ch))
 
 # ── Sanity checks against the ledger's own snapshot ──
-assert n_done == 42, f"expected 42 completed lessons, parsed {n_done}"
-assert abs(done_hours_total - 42.0) < 1e-9, done_hours_total
+assert n_done == 45, f"expected 45 completed lessons, parsed {n_done}"
+assert abs(done_hours_total - 45.0) < 1e-9, done_hours_total
 assert total_lessons == 988 and total_chapters == 288, (total_lessons, total_chapters)
 assert total_modules == 109 and abs(total_hours - 1130.0) < 1e-9
-assert done_by_course["A1"] == 25 and done_by_course["A2"] == 17
-assert n_done_chapters == 13 and n_done_modules == 4  # A2-M02 open (2 of 3 chapters), not yet complete
+assert done_by_course["A1"] == 25 and done_by_course["A2"] == 20
+assert n_done_chapters == 14 and n_done_modules == 5  # School A complete: A1 + A2, all five modules
+
+# the ledger's own Next entry field (the code before the first em-dash)
+next_entry = "?"
+with open(LEDGER, encoding="utf-8") as fh:
+    for line in fh:
+        if line.startswith("| Next entry |"):
+            inner = line.split("**", 2)
+            if len(inner) >= 2:
+                next_entry = inner[1].split(" — ")[0].strip()
+            break
+assert next_entry != "?", "Next entry not found in the ledger"
 
 school_a_total = sum(courses[c]["lessons"] for c in school_courses["A"])
 school_a_done = sum(done_by_course[c] for c in school_courses["A"])
@@ -175,7 +186,7 @@ fig.text(0.013, 0.941,
          f"2026 master curriculum · {n_done_chapters} of {total_chapters} chapters · "
          f"{n_done_modules} of {total_modules} modules · "
          f"{done_hours_total:.0f} of {total_hours:,} guided hours · "
-         f"as of {dates[-1]} · next entry A2-C04-L01",
+         f"as of {dates[-1]} · next entry {next_entry}",
          fontsize=11.5, color=G500, va="top")
 
 gs = gridspec.GridSpec(2, 2, figure=fig, height_ratios=[1.0, 1.12])
@@ -228,28 +239,42 @@ def course_bounds(code):
     return out
 
 a1_done, a2_done = done_by_course["A1"], done_by_course["A2"]
-a2_next_n, run = None, 0
-for _m in courses["A2"]["modules"]:
-    for _ch in _m["chapters"]:
-        run += len(_ch["lessons"])
-        if run > a2_done and a2_next_n is None:
-            a2_next_n = _ch["n"]
+a2_complete = a2_done >= courses["A2"]["lessons"]
+# the next course with no completed lessons (derived from the dataset)
+next_course = next((code for code in sorted(courses)
+                     if done_by_course.get(code, 0) == 0), None)
 for x in [b for b in course_bounds("A1") if b < a1_done]:
     ax2.plot([x, x], [1 - 0.275, 1 + 0.275], color="white", lw=1.4, zorder=4)
 for x in [b for b in course_bounds("A2") if b < a2_done]:
     ax2.plot([x, x], [0 - 0.275, 0 + 0.275], color="white", lw=1.4, zorder=4)
-ax2.plot([a2_done, a2_done], [0 - 0.275, 0 + 0.275], color=INK, lw=1.8, zorder=5)
+if not a2_complete:  # frontier tick: generation stands inside A2
+    ax2.plot([a2_done, a2_done], [0 - 0.275, 0 + 0.275], color=INK, lw=1.8, zorder=5)
 ax2.text(25.5, 1, f"{a1_done} / 25 — complete", va="center", ha="left",
          fontsize=10, fontweight="bold", color=G900)
-ax2.text(20.5, 0, f"{a2_done} / 20 — in progress", va="center", ha="left",
-         fontsize=10, fontweight="bold", color=G700)
+ax2.text(20.5, 0, f"{a2_done} / 20 — complete", va="center", ha="left",
+         fontsize=10, fontweight="bold", color=G900)
 ax2.text(0.1, 0.58,
          f"8 chapters · 3 modules · 25 guided hours · platform lessons fda-1 … fda-25",
          fontsize=8.5, color=G500, ha="left", va="center")
-ax2.text(0.1, -0.52,
-         f"{courses['A2']['chapters']} chapters · {len(courses['A2']['modules'])} modules · "
-         f"{courses['A2']['hours']:.0f} guided hours · next chapter A2-C{a2_next_n:02d}",
-         fontsize=8.5, color=G500, ha="left", va="center")
+if a2_complete:
+    next_txt = (f"school complete — next: Course {next_course} "
+                f"(School {courses[next_course]['school']}, "
+                f"{courses[next_course]['lessons']} lessons)") if next_course else "programme complete"
+    ax2.text(0.1, -0.52,
+             f"{courses['A2']['chapters']} chapters · {len(courses['A2']['modules'])} modules · "
+             f"{courses['A2']['hours']:.0f} guided hours · {next_txt}",
+             fontsize=8.5, color=G500, ha="left", va="center")
+else:
+    a2_next_n, run = None, 0
+    for _m in courses["A2"]["modules"]:
+        for _ch in _m["chapters"]:
+            run += len(_ch["lessons"])
+            if run > a2_done and a2_next_n is None:
+                a2_next_n = _ch["n"]
+    ax2.text(0.1, -0.52,
+             f"{courses['A2']['chapters']} chapters · {len(courses['A2']['modules'])} modules · "
+             f"{courses['A2']['hours']:.0f} guided hours · next chapter A2-C{a2_next_n:02d}",
+             fontsize=8.5, color=G500, ha="left", va="center")
 ax2.set_yticks([1, 0])
 ax2.set_yticklabels(["Course A1", "Course A2"], fontsize=10,
                     fontweight="bold", color=G700)
