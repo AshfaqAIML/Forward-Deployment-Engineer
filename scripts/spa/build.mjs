@@ -201,26 +201,26 @@ function main() {
     ["01-core.js", patched["core"]],
     ...data1Chunks,
     /* With 25 fda lessons the pairs fill chunks 04-15 and the single fda-25
-       takes 16; Course A2's seventeen lessons (fdb) pair into 17-24 with the
-       single fdb-17 taking 25, so data2..views3 move to 26-36, the bridge to
-       37 and the Schools section to 38-39 (chapter A2-C05 round; keep this
-       list and manifest.chunkPlan in lockstep). */
-    ["26-data2.js", parts[2]],
-    ["27-data3.js", parts[3]],
-    ["28-data4.js", parts[4]],
-    ["29-data5.js", parts[5]],
-    ["30-data6.js", patched["data6"]],
-    ["31-data7.js", parts[7]],
-    ["32-data8.js", parts[8]],
-    ["33-data9.js", patched["data9"]],
-    ["34-views1.js", patched["views1"]],
-    ["35-views2.js", parts[11]],
-    ["36-views3.js", patched["views3"]],
-    ["37-bridge.js", bridge],
+       takes 16; Course A2's twenty lessons (fdb) pair into 17-26 (the final
+       pair 19-20 closes Course A2 and School A), so data2..views3 move to
+       27-37, the bridge to 38 and the Schools section to 39-40 (chapter
+       A2-C06 round; keep this list and manifest.chunkPlan in lockstep). */
+    ["27-data2.js", parts[2]],
+    ["28-data3.js", parts[3]],
+    ["29-data4.js", parts[4]],
+    ["30-data5.js", parts[5]],
+    ["31-data6.js", patched["data6"]],
+    ["32-data7.js", parts[7]],
+    ["33-data8.js", parts[8]],
+    ["34-data9.js", patched["data9"]],
+    ["35-views1.js", patched["views1"]],
+    ["36-views2.js", parts[11]],
+    ["37-views3.js", patched["views3"]],
+    ["38-bridge.js", bridge],
     /* The Schools section (December 2026 restructure): the 18 master-curriculum
        schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
-    ["38-data-schools.js", schoolsData()],
-    ["39-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
+    ["39-data-schools.js", schoolsData()],
+    ["40-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
   ];
 
   const names = chunks.map(c => c[0]);
