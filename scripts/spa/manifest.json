@@ -151,6 +151,26 @@
     {
       "n": 4,
       "file": "../fde_programme/fdb4_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 5,
+      "file": "../fde_programme/fdb5_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 6,
+      "file": "../fde_programme/fdb6_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 7,
+      "file": "../fde_programme/fdb7_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 8,
+      "file": "../fde_programme/fdb8_lesson.js",
       "suffix": "\n"
     }
   ],
@@ -182,20 +202,22 @@
     "16-fda-25.js": "fdaPair:25",
     "17-fdb-01-02.js": "fdbPair:1-2",
     "18-fdb-03-04.js": "fdbPair:3-4",
-    "19-data2.js": "legacyPart:2",
-    "20-data3.js": "legacyPart:3",
-    "21-data4.js": "legacyPart:4",
-    "22-data5.js": "legacyPart:5",
-    "23-data6.js": "patch:patches/data6.patch",
-    "24-data7.js": "legacyPart:7",
-    "25-data8.js": "legacyPart:8",
-    "26-data9.js": "patch:patches/data9.patch",
-    "27-views1.js": "patch:patches/views1.patch",
-    "28-views2.js": "legacyPart:11",
-    "29-views3.js": "patch:patches/views3.patch",
-    "30-bridge.js": "legacyBridge",
-    "31-data-schools.js": "source:parts/schools-data.js",
-    "32-views-schools.js": "source:parts/schools-views.js"
+    "19-fdb-05-06.js": "fdbPair:5-6",
+    "20-fdb-07-08.js": "fdbPair:7-8",
+    "21-data2.js": "legacyPart:2",
+    "22-data3.js": "legacyPart:3",
+    "23-data4.js": "legacyPart:4",
+    "24-data5.js": "legacyPart:5",
+    "25-data6.js": "patch:patches/data6.patch",
+    "26-data7.js": "legacyPart:7",
+    "27-data8.js": "legacyPart:8",
+    "28-data9.js": "patch:patches/data9.patch",
+    "29-views1.js": "patch:patches/views1.patch",
+    "30-views2.js": "legacyPart:11",
+    "31-views3.js": "patch:patches/views3.patch",
+    "32-bridge.js": "legacyBridge",
+    "33-data-schools.js": "source:parts/schools-data.js",
+    "34-views-schools.js": "source:parts/schools-views.js"
   },
   "patchesNote": "The parts that diverge from the pinned legacy build travel as unified diffs against it, applied with git apply -p1 (see build.mjs patchedSources): core (top-nav order), data1-catalogue (group labels), data6 (2026 programme syllabi + lit1 live), data9, views1 (user-facing Course A-G labels) and views3 (footer link). The Schools section (schools-data.js, schools-views.js) is generated verbatim from FDE_Programme_Master_Curriculum_Architecture.pdf and ships as committed sources. Regenerate a patch with: diff -u <legacy-extracted-part> scripts/web/<part>.js > scripts/spa/patches/<part>.patch (headers must keep the one-component a/b path shape)."
 }

@@ -75,7 +75,7 @@ route("school/:code", {
     <p class="lede">${esc(s.description)}</p>
     <div style="margin-top:10px"><span class="chip">${esc(s.stage)} · ${esc(s.tag)}</span><span class="chip">${s.hours} guided hours</span><span class="chip">${s.counts.courses} courses</span><span class="chip">${s.counts.modules} modules</span><span class="chip">${s.counts.chapters} chapters</span><span class="chip">${s.counts.lessons} lessons</span>${stg ? `<span class="chip">Stage ${esc(stg.code)} — ${esc(stg.title)}</span>` : ""}</div></div>
 
-    ${s.code === "A" ? `<div class="statebox ok" style="margin:14px 0 0"><b>This school is open on the platform.</b> Its two courses (A1 and A2) are the 2026 programme's entry point — A1 is complete on the platform (25 lessons) and A2 is now being taught, from its first chapter. <button class="btn small" style="margin-left:6px" data-nav="courses">Open the course library</button></div>` : ""}
+    ${s.code === "A" ? `<div class="statebox ok" style="margin:14px 0 0"><b>This school is open on the platform.</b> Its two courses (A1 and A2) are the 2026 programme's entry point — A1 is complete on the platform (25 lessons) and A2 is now being taught, through its first two chapters (8 of 20 lessons). <button class="btn small" style="margin-left:6px" data-nav="courses">Open the course library</button></div>` : ""}
 
     <div class="split-r" style="margin:22px 0 40px">
       <div>

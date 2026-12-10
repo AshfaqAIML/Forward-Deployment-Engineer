@@ -118,3 +118,5 @@ lesson({
       why: "Most readers, most days, read the way they scroll — skimmability is writing that cooperates with that. The tools are bullets for genuinely parallel lists, bold for load-bearing dates, numbers and decisions only, and white space as stations between sections. The acceptance test is the skeleton: subject, bold spans and bullets must alone carry the story — and bold that marks everything marks nothing, which is why the message with four bold spans has four skimmable facts and the message where everything is bold has none." },
   ],
 });
+
+/* ---------------- 2026 Programme: Course A2 — Module A2-M01, Chapter A2-C02, Lesson A2-C02-L01 ---------------- */
