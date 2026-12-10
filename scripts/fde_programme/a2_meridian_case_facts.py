@@ -10,6 +10,25 @@ CAST = {
     "user": "Nadia Haddad (senior loan operations analyst — the frontline user persona)",
 }
 
+# ---- Chapter A2-C03 (Engineer Documentation) — added Round 80, week 9 of the pilot ----
+A2C03 = {
+    "time": "week 9 of the pilot — the user-acceptance weeks; the UAT kickoff ran Monday 10:00 (the agenda drafted in chapter A2-C02)",
+    "sponsor_ask": "Priya's kickoff line: 'what I want in week twelve is a recommendation we can act on without you in the room' — the sentence that opens the documentation chapter (handover is the FDE's exit test)",
+    "night_operator": "Peter Novak (Meridian's night-shift IT operator — watches the batch jobs overnight)",
+    "new_engineer": "Sofia Reyes (Marco's new engineer — joins the UAT rotation Thursday of week 9)",
+    "stall1": "the first unattended overnight UAT batch stalled at 02:14 on the night of Tuesday of week 9: the platform's session token expires after four hours, the validation runs had re-authenticated at shift changes, and the first run nobody watched crossed the boundary — the extraction queue halted mid-batch",
+    "wall_of_text": "the existing restart procedure was a 612-word email Marco wrote years ago for a different system, pasted into the wiki under the title 'night batch stuff' — Peter could not find the restart step under pressure; Marco talked him through by phone; the batch recovered at 02:58",
+    "vendor_ticket": "PLAT-2407 (the token-expiry stall — the vendor patch lands Thursday of week 9, verified by the quiet run)",
+    "stall2": "the same stall recurred Wednesday 02:20 — Peter walked the new one-page runbook alone and the batch recovered by 02:41",
+    "runbook_title": "batch-restart — nightly extraction queue (the one-page runbook: on the Meridian engineering wiki, one laminated copy at the night desk)",
+    "readme": "the uat-rig README (orientation and quick start — Sofia Reyes ran the day's pipeline on her first day from it)",
+    "dr1": "DR-01 (the R-08 decision record, written Monday of week 8, the day of the checkpoint — two paragraphs: the decision, hold twelve weeks with the appraisal-field target at 88 percent, and the reason, the readout date moves for no accuracy gain this quarter)",
+    "dr2": "DR-02 (the manual-first review path for the ten older-appraisal packs — the second checkpoint decision, recorded the same hour)",
+    "wiki": "Meridian's engineering wiki is five years old, four thousand pages, most of them stale",
+    "naming": "the naming discipline: an engineer who left Meridian two years ago titled every page by system and verb ('batch-restart', 'batch-pause', 'batch-resume') — his pages still surface first in wiki search five years on",
+    "weekly_slot": "the Friday 16:30 documentation slot (thirty minutes, recurring — cue, routine, reward)",
+}
+
 ENGAGEMENT = {
     "customer": "Meridian Bank, a mid-sized regional bank",
     "work": "commercial lending document automation pilot: an applied-AI document processing platform (the platforms layer of the industry map from A1-C04) reading commercial loan document packs — KYC forms, financial statements, collateral appraisals",

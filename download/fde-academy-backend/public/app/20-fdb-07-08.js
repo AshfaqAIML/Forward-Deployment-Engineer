@@ -125,3 +125,5 @@ lesson({
       why: "This is the chapter's third example happening live: the async update thread that replaced a weekly status call. The three questions said no decision, no single owner, serial updates — so the call's content moved into a weekly written sync that every party contributes to at the end of their own working day, and the loop still closes every 24 hours. The discipline includes the defence: what the call genuinely carried — relationship bandwidth — is named and rehomed to the quarterly business review rather than denied, which is what makes declining the meeting a service instead of a refusal." },
   ],
 });
+
+/* ---------------- 2026 Programme: Course A2 — Module A2-M01, Chapter A2-C03, Lesson A2-C03-L01 ---------------- */

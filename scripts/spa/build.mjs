@@ -201,26 +201,26 @@ function main() {
     ["01-core.js", patched["core"]],
     ...data1Chunks,
     /* With 25 fda lessons the pairs fill chunks 04-15 and the single fda-25
-       takes 16; Course A2's eight lessons (fdb) fill 17-20, so
-       data2..views3 move to 21-31, the bridge to 32 and the Schools section
-       to 33-34 (chapter A2-C02 round; keep this list and manifest.chunkPlan
+       takes 16; Course A2's eleven lessons (fdb) fill 17-22, so
+       data2..views3 move to 23-33, the bridge to 34 and the Schools section
+       to 35-36 (chapter A2-C03 round; keep this list and manifest.chunkPlan
        in lockstep). */
-    ["21-data2.js", parts[2]],
-    ["22-data3.js", parts[3]],
-    ["23-data4.js", parts[4]],
-    ["24-data5.js", parts[5]],
-    ["25-data6.js", patched["data6"]],
-    ["26-data7.js", parts[7]],
-    ["27-data8.js", parts[8]],
-    ["28-data9.js", patched["data9"]],
-    ["29-views1.js", patched["views1"]],
-    ["30-views2.js", parts[11]],
-    ["31-views3.js", patched["views3"]],
-    ["32-bridge.js", bridge],
+    ["23-data2.js", parts[2]],
+    ["24-data3.js", parts[3]],
+    ["25-data4.js", parts[4]],
+    ["26-data5.js", parts[5]],
+    ["27-data6.js", patched["data6"]],
+    ["28-data7.js", parts[7]],
+    ["29-data8.js", parts[8]],
+    ["30-data9.js", patched["data9"]],
+    ["31-views1.js", patched["views1"]],
+    ["32-views2.js", parts[11]],
+    ["33-views3.js", patched["views3"]],
+    ["34-bridge.js", bridge],
     /* The Schools section (December 2026 restructure): the 18 master-curriculum
        schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
-    ["33-data-schools.js", schoolsData()],
-    ["34-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
+    ["35-data-schools.js", schoolsData()],
+    ["36-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
   ];
 
   const names = chunks.map(c => c[0]);

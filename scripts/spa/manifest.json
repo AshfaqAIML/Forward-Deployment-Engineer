@@ -171,10 +171,25 @@
     {
       "n": 8,
       "file": "../fde_programme/fdb8_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 9,
+      "file": "../fde_programme/fdb9_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 10,
+      "file": "../fde_programme/fdb10_lesson.js",
+      "suffix": "\n\n"
+    },
+    {
+      "n": 11,
+      "file": "../fde_programme/fdb11_lesson.js",
       "suffix": "\n"
     }
   ],
-  "fdbFilesNote": "Course A2 (master curriculum A2) lesson texts, verbatim as authored \u2014 one prefix per course: fda = A1, fdb = A2 (see FDE_Programme_Progress.md workflow rule 7). Same suffix contract as fdaFiles; the final file carries the tail separator \\n.",
+  "fdbFilesNote": "Course A2 (master curriculum A2) lesson texts, verbatim as authored — one prefix per course: fda = A1, fdb = A2 (see FDE_Programme_Progress.md workflow rule 7). Same suffix contract as fdaFiles; the final file carries the tail separator \\n.",
   "fdaFilesNote": "The 2026-programme lesson texts, verbatim as authored. Files live in scripts/fde_programme/ (fda1 in parts/). The suffix preserves the exact blank-line separator that followed each lesson when it was integrated (byte-exact assembly); new lessons append with suffix \\n\\n.",
   "lit1Files": [
     {
@@ -204,20 +219,22 @@
     "18-fdb-03-04.js": "fdbPair:3-4",
     "19-fdb-05-06.js": "fdbPair:5-6",
     "20-fdb-07-08.js": "fdbPair:7-8",
-    "21-data2.js": "legacyPart:2",
-    "22-data3.js": "legacyPart:3",
-    "23-data4.js": "legacyPart:4",
-    "24-data5.js": "legacyPart:5",
-    "25-data6.js": "patch:patches/data6.patch",
-    "26-data7.js": "legacyPart:7",
-    "27-data8.js": "legacyPart:8",
-    "28-data9.js": "patch:patches/data9.patch",
-    "29-views1.js": "patch:patches/views1.patch",
-    "30-views2.js": "legacyPart:11",
-    "31-views3.js": "patch:patches/views3.patch",
-    "32-bridge.js": "legacyBridge",
-    "33-data-schools.js": "source:parts/schools-data.js",
-    "34-views-schools.js": "source:parts/schools-views.js"
+    "21-fdb-09-10.js": "fdbPair:9-10",
+    "22-fdb-11.js": "fdbPair:11",
+    "23-data2.js": "legacyPart:2",
+    "24-data3.js": "legacyPart:3",
+    "25-data4.js": "legacyPart:4",
+    "26-data5.js": "legacyPart:5",
+    "27-data6.js": "patch:patches/data6.patch",
+    "28-data7.js": "legacyPart:7",
+    "29-data8.js": "legacyPart:8",
+    "30-data9.js": "patch:patches/data9.patch",
+    "31-views1.js": "patch:patches/views1.patch",
+    "32-views2.js": "legacyPart:11",
+    "33-views3.js": "patch:patches/views3.patch",
+    "34-bridge.js": "legacyBridge",
+    "35-data-schools.js": "source:parts/schools-data.js",
+    "36-views-schools.js": "source:parts/schools-views.js"
   },
   "patchesNote": "The parts that diverge from the pinned legacy build travel as unified diffs against it, applied with git apply -p1 (see build.mjs patchedSources): core (top-nav order), data1-catalogue (group labels), data6 (2026 programme syllabi + lit1 live), data9, views1 (user-facing Course A-G labels) and views3 (footer link). The Schools section (schools-data.js, schools-views.js) is generated verbatim from FDE_Programme_Master_Curriculum_Architecture.pdf and ships as committed sources. Regenerate a patch with: diff -u <legacy-extracted-part> scripts/web/<part>.js > scripts/spa/patches/<part>.patch (headers must keep the one-component a/b path shape)."
 }
