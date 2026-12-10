@@ -237,8 +237,8 @@ syllabus({
 });
 
 syllabus({
-  id: "fde_a2", status: "planned", hours: 20,
-  note: "The 2026 FDE programme's second course (master curriculum A2: 2 modules, 6 chapters, 20 lessons). The syllabus below is the complete approved structure from the master curriculum; interactive lessons begin when Course A1's content round completes, per the curriculum's order.",
+  id: "fde_a2", status: "live", hours: 20,
+  note: "The 2026 FDE programme's second course (master curriculum A2: 2 modules, 6 chapters, 20 lessons). Interactive lessons are being entered one unit at a time, starting at A2-C01-L01; the syllabus below is the complete approved structure from the master curriculum.",
   audience: "This course installs the working practices that customer-facing engineers rely on daily: writing clear emails, status updates and meeting notes; maintaining engineer-grade documentation; and behaving like a consultant inside delivery teams.",
   outcomes: ["Learners can write structured professional emails with a single clear ask", "Learners can produce weekly status updates that non-technical stakeholders read and trust", "Learners can capture meeting notes and publish minutes with owners and deadlines", "Learners can write short READMEs, runbooks and decision records for handover", "Learners can manage stakeholder expectations and hold difficult conversations", "Learners can collaborate async in remote delivery teams using standard tools", "Learners can give and receive structured feedback and apply professional ethics basics"],
   tools: ["Google Workspace", "Slack", "Zoom or Microsoft Teams", "Confluence or Notion", "Jira or Trello", "Markdown", "Loom"],

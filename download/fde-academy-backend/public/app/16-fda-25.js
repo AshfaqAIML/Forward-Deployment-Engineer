@@ -59,3 +59,4 @@ lesson({
       why: "The critique protocol is half the hands-on work: three structured questions — where could this plan fail, what is missing, what would you steal — and at least two revisions logged. The published copy is the second commitment device: visibility converts quiet abandonment into a decision someone can notice. Note what the critique is not: praise — a reader who only compliments you has wasted the week." },
   ],
 });
+/* ---------------- 2026 Programme: Course A2 — Module A2-M01, Chapter A2-C01, Lesson A2-C01-L01 ---------------- */

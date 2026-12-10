@@ -396,7 +396,7 @@ const COURSES = [
     blurb: "The programme's first course: the FDE role, its origins, a realistic working day, the AI solutions industry, enterprise adoption, the programme roadmap and a personal study system.",
     prereq: "None — this is the first course of the 2026 FDE programme.",
     objectives: ["Describe the FDE role, its origins and its core responsibilities", "Walk through a typical FDE working day and name the artefacts it produces", "Contrast FDE work with software engineering, data science and consulting work", "Map the AI solutions industry and its main player categories", "Describe enterprise AI adoption stages, barriers, buyer personas and user personas", "Explain the programme's structure, hours and assessment model", "Set up a personal study system and draft a personal learning plan"] },
-  { id: "fde_a2", code: null, stage: "ps1", school: "S", subjectKey: "fde", status: "planned", sort: 53,
+  { id: "fde_a2", code: null, stage: "ps1", school: "S", subjectKey: "fde", status: "in_progress", sort: 53,
     title: "Professional Working Practices for Customer-Facing Engineers", subject: "FDE Practice", difficulty: "Beginner",
     blurb: "Emails, status updates, meeting notes, READMEs and runbooks, consulting behaviours, remote teamwork, feedback and professional ethics — exercised on a running case study.",
     prereq: "A1 — The Forward Deployed Engineer: Role, Industry and Delivery Model (2026 programme).",

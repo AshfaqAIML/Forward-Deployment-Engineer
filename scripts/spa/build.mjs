@@ -94,36 +94,42 @@ function lessonStarts(src) {
 }
 
 // Split data1 into: catalogue | old-track lessons (incl. the 2026 glue at
-// their tail) | fda lessons in consecutive pairs. Mirrors scripts/web/build.py.
+// their tail) | the 2026 programme lessons in consecutive pairs, per course
+// prefix (fda = Course A1, fdb = Course A2, …). A pair never spans two
+// courses. Mirrors scripts/web/build.py.
 function splitData1(data1) {
   const starts = lessonStarts(data1);
   if (!starts.length) throw new Error("no lessons in assembled data1");
   const firstLesson = starts[0];
 
-  const fdaRanges = [];
+  const fdRanges = [];
   for (let i = 0; i < starts.length; i++) {
     const end = i + 1 < starts.length ? starts[i + 1] : data1.length;
-    const m = /id: "fda-(\d+)"/.exec(data1.slice(starts[i], end));
-    if (m) fdaRanges.push({ start: starts[i], end, n: Number(m[1]) });
+    const m = /id: "fd([a-z]+)-(\d+)"/.exec(data1.slice(starts[i], end));
+    if (m) fdRanges.push({ start: starts[i], end, prefix: m[1], n: Number(m[2]) });
   }
-  if (!fdaRanges.length) throw new Error("no fda lessons in assembled data1");
-  for (let i = 0; i < fdaRanges.length; i++) {
-    if (fdaRanges[i].n !== i + 1) throw new Error(`fda lessons out of order at index ${i}: fda-${fdaRanges[i].n}`);
+  if (!fdRanges.length) throw new Error("no fd lessons in assembled data1");
+  // each course's lessons must be 1..N, in order
+  for (let i = 0; i < fdRanges.length; i++) {
+    const prev = i > 0 ? fdRanges[i - 1] : null;
+    const expected = prev && prev.prefix === fdRanges[i].prefix ? prev.n + 1 : 1;
+    if (fdRanges[i].n !== expected) throw new Error(`fd lessons out of order at index ${i}: fd${fdRanges[i].prefix}-${fdRanges[i].n} (expected ${expected})`);
   }
 
   const chunks = [
     ["02-data1-catalogue.js", data1.slice(0, firstLesson)],
-    ["03-data1-start-math-lessons.js", data1.slice(firstLesson, fdaRanges[0].start)],
+    ["03-data1-start-math-lessons.js", data1.slice(firstLesson, fdRanges[0].start)],
   ];
   let i = 0, no = 4;
-  while (i < fdaRanges.length) {
-    const pair = fdaRanges.slice(i, i + 2);
+  while (i < fdRanges.length) {
+    const pair = [fdRanges[i]];
+    if (i + 1 < fdRanges.length && fdRanges[i + 1].prefix === fdRanges[i].prefix) pair.push(fdRanges[i + 1]);
     const start = pair[0].start, end = pair[pair.length - 1].end;
     const name = pair.length === 2
-      ? `${String(no).padStart(2, "0")}-fda-${String(pair[0].n).padStart(2, "0")}-${String(pair[1].n).padStart(2, "0")}.js`
-      : `${String(no).padStart(2, "0")}-fda-${String(pair[0].n).padStart(2, "0")}.js`;
+      ? `${String(no).padStart(2, "0")}-fd${pair[0].prefix}-${String(pair[0].n).padStart(2, "0")}-${String(pair[1].n).padStart(2, "0")}.js`
+      : `${String(no).padStart(2, "0")}-fd${pair[0].prefix}-${String(pair[0].n).padStart(2, "0")}.js`;
     chunks.push([name, data1.slice(start, end)]);
-    i += 2;
+    i += pair.length;
     no += 1;
   }
   return chunks;
@@ -161,16 +167,18 @@ function patchedSources(parts) {
 // ---------------------------------------------------------------- main
 function main() {
   const { parts, bridge, head } = legacyParts();
-  const fdaEntries = manifest.fdaFiles;
   const patched = patchedSources(parts);
 
-  // data1 = catalogue source + legacy old-track lessons + 2026 glue + fda files
+  // data1 = catalogue source + legacy old-track lessons + 2026 glue + the
+  // 2026 programme lesson files, course by course (fda, fdb, …)
   const catalogue = patched["data1-catalogue"];
   const legacyData1 = parts[1];
   const lStarts = lessonStarts(legacyData1);
   if (!lStarts.length) throw new Error("no lessons in legacy data1");
   const oldLessons = legacyData1.slice(lStarts[0]) + "\n";
   const glue = read(path.join(SPA_DIR, "parts/2026-glue.js"));
+
+  const lessonFiles = [...(manifest.fdaFiles || []), ...(manifest.fdbFiles || [])];
 
   let data1 = catalogue + oldLessons;
   for (const e of manifest.lit1Files || []) {
@@ -184,7 +192,7 @@ function main() {
     data1 += rstrip(stripped) + (e.suffix ?? "\n\n");
   }
   data1 += glue;
-  for (const e of fdaEntries) {
+  for (const e of lessonFiles) {
     data1 += rstrip(read(path.resolve(SPA_DIR, e.file))) + e.suffix;
   }
   const data1Chunks = splitData1(data1);
@@ -193,25 +201,26 @@ function main() {
     ["01-core.js", patched["core"]],
     ...data1Chunks,
     /* With 25 fda lessons the pairs fill chunks 04-15 and the single fda-25
-       takes 16, so data2..views3 move to 17-27, the bridge to 28 and the
-       Schools section to 29-30 (chapter A1-C08 round; keep this list and
-       manifest.chunkPlan in lockstep). */
-    ["17-data2.js", parts[2]],
-    ["18-data3.js", parts[3]],
-    ["19-data4.js", parts[4]],
-    ["20-data5.js", parts[5]],
-    ["21-data6.js", patched["data6"]],
-    ["22-data7.js", parts[7]],
-    ["23-data8.js", parts[8]],
-    ["24-data9.js", patched["data9"]],
-    ["25-views1.js", patched["views1"]],
-    ["26-views2.js", parts[11]],
-    ["27-views3.js", patched["views3"]],
-    ["28-bridge.js", bridge],
+       takes 16; Course A2's first four lessons (fdb) fill 17-18, so
+       data2..views3 move to 19-29, the bridge to 30 and the Schools section
+       to 31-32 (chapter A2-C01 round; keep this list and manifest.chunkPlan
+       in lockstep). */
+    ["19-data2.js", parts[2]],
+    ["20-data3.js", parts[3]],
+    ["21-data4.js", parts[4]],
+    ["22-data5.js", parts[5]],
+    ["23-data6.js", patched["data6"]],
+    ["24-data7.js", parts[7]],
+    ["25-data8.js", parts[8]],
+    ["26-data9.js", patched["data9"]],
+    ["27-views1.js", patched["views1"]],
+    ["28-views2.js", parts[11]],
+    ["29-views3.js", patched["views3"]],
+    ["30-bridge.js", bridge],
     /* The Schools section (December 2026 restructure): the 18 master-curriculum
        schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
-    ["29-data-schools.js", schoolsData()],
-    ["30-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
+    ["31-data-schools.js", schoolsData()],
+    ["32-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
   ];
 
   const names = chunks.map(c => c[0]);
@@ -239,12 +248,12 @@ function main() {
   fs.writeFileSync(path.join(PUB, "index.html"), shell);
 
   // sanity
-  const fdaCount = (data1.match(/id: "fda-\d+"/g) || []).length;
-  if (fdaCount !== fdaEntries.length) throw new Error(`fda lesson count ${fdaCount} != manifest ${fdaEntries.length}`);
+  const fdCount = (data1.match(/id: "fd[a-z]+-\d+"/g) || []).length;
+  if (fdCount !== lessonFiles.length) throw new Error(`fd lesson count ${fdCount} != manifest ${lessonFiles.length}`);
   console.log("SPA deployment built:");
   for (const [name, content] of chunks) console.log(`  app/${name.padEnd(34)} ${String(Math.floor(content.length / 1024)).padStart(4)} KB`);
   console.log(`  public/index.html (shell) ${Math.floor(shell.length / 1024)} KB`);
-  console.log(`  fda lessons embedded: ${fdaCount} | chunks: ${chunks.length} | all syntax-checked`);
+  console.log(`  fd lessons embedded: ${fdCount} (${(manifest.fdaFiles || []).length} fda + ${(manifest.fdbFiles || []).length} fdb) | chunks: ${chunks.length} | all syntax-checked`);
 }
 
 main();

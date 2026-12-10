@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Assemble the FDE Academy frontend in two editions from the same sources:
 
-1. Split deployment (what the backend serves and Vercel deploys):
-     download/fde-academy-backend/public/index.html   — the shell (head + CSS + <script src> tags)
-     download/fde-academy-backend/public/app/*.js     — the JS parts as individual cacheable files
-   The chunk order in the shell MUST match the manifest below (classic scripts
-   execute in document order; top-level const/let declarations are shared
-   across script tags through the global lexical scope).
-
-2. Single-file edition (the offline/download artifact):
+1. Single-file edition (this script's live purpose):
      download/FDE_Academy_Frontend.html                — all parts inlined into one HTML file
+
+2. Split deployment (SUPERSEDED since Round 74 — kept only as the mirror that
+   scripts/web/sync.py check A verifies; do NOT deploy its output):
+     download/fde-academy-backend/public/index.html   — the shell
+     download/fde-academy-backend/public/app/*.js     — the JS parts
+   The deployed split edition is owned by scripts/spa/build.mjs, which builds
+   from the same web sources PLUS the scripts/spa/patches/ parts (the December
+   2026 restructure changes — groupLabel, the Schools section, the fd course
+   prefixes fda/fdb/…) that this script deliberately does not apply. Run
+   scripts/spa/build.mjs AFTER this script whenever the deployment must be
+   rebuilt; this script's split output is immediately replaced.
 
 data1.js (the largest part) is split further at top-level `lesson({` boundaries
 so every served file stays small enough to travel the GitHub contents API in a
 single call: catalogue block, foundation-lessons block, then the 2026-programme
-lessons in consecutive pairs.
+lessons in consecutive pairs (fda lessons only — the fdb course and later
+prefixes ride the single-file edition here and the build.mjs deployment).
 """
 import re
 import subprocess
