@@ -348,13 +348,18 @@ belong to the 2025-26 track, so the 2026 track uses free letters):
 | Lesson A1-C07-L02 | platform lesson `fda-20` (60 min), quiz `quiz-fda-20` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C07-L03 | platform lesson `fda-21` (60 min), quiz `quiz-fda-21` — generated, integrated, verified 2026-12-10 |
 | Lesson A1-C07-L04 | platform lesson `fda-22` (60 min), quiz `quiz-fda-22` — generated, integrated, verified 2026-12-10; chapter A1-C07 complete (4 of 4 — the programme's first four-lesson chapter) |
+| Lesson A1-C08-L01 | platform lesson `fda-23` (60 min), quiz `quiz-fda-23` — generated, integrated, verified 2026-12-10 |
+| Lesson A1-C08-L02 | platform lesson `fda-24` (60 min), quiz `quiz-fda-24` — generated, integrated, verified 2026-12-10 |
+| Lesson A1-C08-L03 | platform lesson `fda-25` (60 min), quiz `quiz-fda-25` — generated, integrated, verified 2026-12-10; chapter A1-C08 complete (3 of 3) — module A1-M03 complete and Course A1 complete (25 of 25 — the programme's first finished course) |
 | Prerequisite edge | `fde_a2` requires `fde_a1` (data9 DAG) |
 | Later schools | new A-G -> keys S,T,U,V,W,X,Y; new H-R -> their real letters (free); stages ps2-ps4 open as their first schools enter |
 
-Status: 22 of 988 programme lessons live (chapters A1-C01 through A1-C07
-complete — module A1-M03 opened with A1-C07: fda-1 … fda-22; 56 lessons and
-56 quizzes in the seed, 114/114 backend tests; split deployment at 28
-chunks). School A: 22 of 45. Course A1: 22 of 25. Content generation is
-chapter-by-chapter under the revised Prompt 4 workflow (master-curriculum
-order, stop after each chapter) — see `FDE_Programme_Progress.md` for the
-ledger and the next entry (A1-C08-L01, which closes Course A1).
+Status: 25 of 988 programme lessons live (chapters A1-C01 through A1-C08
+complete — Course A1 finished: fda-1 … fda-25; 59 lessons and
+59 quizzes in the seed, 114/114 backend tests; split deployment at 30
+chunks). School A: 25 of 45. Course A1: 25 of 25 — complete. Content
+generation is chapter-by-chapter under the revised Prompt 4 workflow
+(master-curriculum order, stop after each chapter) — see
+`FDE_Programme_Progress.md` for the ledger and the next entry (A2-C01-L01,
+which opens Course A2 — Professional Working Practices for Customer-Facing
+Engineers).

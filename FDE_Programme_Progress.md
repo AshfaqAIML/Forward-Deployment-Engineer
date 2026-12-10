@@ -13,12 +13,12 @@ curriculum dataset, and continue from `Next entry`.
 | Curriculum source | `upload/FDE_Programme_Master_Curriculum_Architecture.pdf` — v1.0, issued 04 December 2026 (18 schools · 42 courses · 109 modules · 288 chapters · 988 lessons · 1,130 guided hours). Structured dataset: `scripts/curriculum/` (byte-for-byte the source of the PDF — verified). |
 | Website prompt source | `upload/FDE Website Content.pdf` — Prompts 1–11 (global instructions + content-creation prompt series) |
 | Initial content-generation entry | A1-C01-L01 (page 22 of the master curriculum PDF) |
-| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) · A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h) · A1-C07-L02 — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery (1 h) · A1-C07-L03 — The Assessment Model: Quizzes, Assignments, Projects and Gates (1 h) · A1-C07-L04 — Portfolio-First Learning: Evidence over Certificates (1 h) |
-| Current position | A1-C07-L04 — generated, integrated, verified (2026-12-10); **chapter A1-C07 complete (4 of 4 lessons — the programme's first four-lesson chapter) — module A1-M03 open** |
-| Next entry | **A1-C08-L01 — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish (1 h)** |
-| Pending units | 966 of 988, in master-curriculum order: the remaining 23 School A lessons (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
-| Implementation status | Platform lessons `fda-1` … `fda-22`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 28 chunks since A1-C07); backend seed at 56 lessons + 56 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45; full syllabus-coverage verification passing for all seven chapters; document editions delivered for C01–C07 |
-| Progress snapshot | Programme: 22 of 988 lessons (2.2%). School A: 22 of 45. Course A1: 22 of 25. Chapters A1-C01 through A1-C06: 3 of 3 each — complete; A1-C07: 4 of 4 — complete. Remaining in Course A1: chapter A1-C08 (3 lessons). |
+| Completed units | A1-C01-L01 — What Does a Forward Deployed Engineer Actually Do? (1.5 h) · A1-C01-L02 — From Field Engineering to Forward Deployment: Origins of the Role (1 h) · A1-C01-L03 — Where FDEs Sit: Org Charts, Teams and Triggering Conditions (0.5 h) · A1-C02-L01 — Morning on Site: Stand-Ups, Customer Check-Ins and Daily Planning (1 h) · A1-C02-L02 — Midday Deep Work: Integration Tasks, Data Investigation and Problem Solving (1 h) · A1-C02-L03 — Afternoon Demos, Handovers and the End-of-Day Status Report (1 h) · A1-C03-L01 — Deliverable Types: Integrations, Configurations, Analyses, Runbooks and Enablement (1 h) · A1-C03-L02 — FDE versus Software Engineer: Product Code versus Site Code (1 h) · A1-C03-L03 — FDE versus Data Scientist, ML Engineer and Implementation Consultant (1 h) · A1-C04-L01 — The Foundation Layer: Model Providers and GPU Infrastructure (1 h) · A1-C04-L02 — Platforms and SaaS: Applied AI Products for Business Users (1 h) · A1-C04-L03 — The Services Layer: Consultancies, Integrators and Managed Services (1 h) · A1-C05-L01 — The Adoption Curve: Awareness, Pilot, Proof and Production Scale (1.5 h) · A1-C05-L02 — Why AI Pilots Stall: Data Readiness, Trust, Skills and Compliance (1 h) · A1-C05-L03 — Where Value Concentrates: Use Cases That Reach Production (0.5 h) · A1-C06-L01 — Buyer Personas: Who Signs and What They Fear (1 h) · A1-C06-L02 — User Personas: The People Who Actually Touch the System (1 h) · A1-C06-L03 — Stakeholder Mapping for a Live Engagement (1 h) · A1-C07-L01 — Programme Architecture: Stages, Schools and the Hour Map (1 h) · A1-C07-L02 — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery (1 h) · A1-C07-L03 — The Assessment Model: Quizzes, Assignments, Projects and Gates (1 h) · A1-C07-L04 — Portfolio-First Learning: Evidence over Certificates (1 h) · A1-C08-L01 — The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish (1 h) · A1-C08-L02 — Your Learning Environment: Notes, Tasks and Reference Tracking (1 h) · A1-C08-L03 — Drafting the Personal Learning Plan (1 h) |
+| Current position | A1-C08-L03 — generated, integrated, verified (2026-12-10); **chapter A1-C08 complete (3 of 3 lessons) — module A1-M03 complete and Course A1 complete (25 of 25 lessons — the programme's first finished course)** |
+| Next entry | **A2-C01-L01 — Email Anatomy: Subject Lines, Opening Context and One Clear Ask (1 h)** |
+| Pending units | 963 of 988, in master-curriculum order: the remaining 20 School A lessons are all of Course A2 (see ledger below), then every unit of Schools B–R in course order (B1 → B2 → B3 → C1 → … → R2), chapter numbers continuous within each course, lesson numbers continuous within each chapter |
+| Implementation status | Platform lessons `fda-1` … `fda-25`: SPA sources + CI build system live in-repo (`scripts/spa/`, byte-exact regeneration of `public/index.html` + `public/app/*.js`, 30 chunks since A1-C08); backend seed at 59 lessons + 59 quizzes in-repo with 114/114 tests; sync.py A green (B inherited-superseded: the deployed edition is owned by `scripts/spa/build.mjs` since Round 74); catalogue_check 45/45; full syllabus-coverage verification passing for all eight chapters; document editions delivered for C01–C08 |
+| Progress snapshot | Programme: 25 of 988 lessons (2.5%). School A: 25 of 45. Course A1: 25 of 25 — **complete**. Modules A1-M01/M02/M03 complete. Chapters A1-C01 through A1-C08 complete. Next: Course A2 (20 lessons, A2-C01 onward). |
 
 ---
 
@@ -81,15 +81,15 @@ curriculum dataset, and continue from `Next entry`.
 | A1-C07-L02 | Stage-by-Stage Tour: From Computing Foundations to Customer Delivery | 1.0 h | generated, integrated, verified — platform lesson `fda-20`; quiz `quiz-fda-20` (3 questions); coverage_check_c07 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A1-C07-L03 | The Assessment Model: Quizzes, Assignments, Projects and Gates | 1.0 h | generated, integrated, verified — platform lesson `fda-21`; quiz `quiz-fda-21` (3 questions); coverage_check_c07 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
 | A1-C07-L04 | Portfolio-First Learning: Evidence over Certificates | 1.0 h | generated, integrated, verified — platform lesson `fda-22`; quiz `quiz-fda-22` (3 questions); coverage_check_c07 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A1-C08-L01 | The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish | 1.0 h | generated, integrated, verified — platform lesson `fda-23`; quiz `quiz-fda-23` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A1-C08-L02 | Your Learning Environment: Notes, Tasks and Reference Tracking | 1.0 h | generated, integrated, verified — platform lesson `fda-24`; quiz `quiz-fda-24` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 |
+| A1-C08-L03 | Drafting the Personal Learning Plan | 1.0 h | generated, integrated, verified — platform lesson `fda-25`; quiz `quiz-fda-25` (3 questions); coverage_check_c08 FULL COVERAGE; document edition (docx + pdf); 2026-12-10 — chapter A1-C08 complete, module A1-M03 complete, Course A1 complete |
 
-## Pending School A units (in order — 23 remaining)
+## Pending School A units (in order — 20 remaining, all Course A2)
 
 | Unit | Lesson title | Hours | Status |
 |---|---|---|---|
-| A1-C08-L01 | The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish | 1.0 h | pending (next chapter) |
-| A1-C08-L02 | Your Learning Environment: Notes, Tasks and Reference Tracking | 1.0 h | pending |
-| A1-C08-L03 | Drafting the Personal Learning Plan | 1.0 h | pending |
-| A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | pending |
+| A2-C01-L01 | Email Anatomy: Subject Lines, Opening Context and One Clear Ask | 1.0 h | pending (next chapter) |
 | A2-C01-L02 | The Weekly Status Update: Progress, Plan, Risks and Asks | 1.5 h | pending |
 | A2-C01-L03 | Tone, Register and Plain Language for Customer-Facing Engineers | 1.0 h | pending |
 | A2-C01-L04 | The Editing Pass: Cutting Words, Formatting for Skimmers, Proofreading | 0.5 h | pending |
@@ -327,3 +327,47 @@ exactly as the master curriculum specifies them.
   **module A1-M02 complete**. Stopped — awaiting NEXT (next entry:
   A1-C07-L01).
 - **2026-12-10 — eighth execution (chapter A1-C07 round; module A1-M03 opens; first four-lesson chapter).** Client instruction: "next" — chapter A1-C07 (L01–L04, four lessons — the programme's first four-lesson chapter), integrated, verified, committed and pushed to GitHub. All four lessons authored under the binding rules — every topic, concept, term, example and hands-on element of their syllabus entries covered, machine-verified by `coverage_check_c07.py`: FULL COVERAGE (lesson fields for all four units + all six chapter terms, all three chapter examples, all three chapter applications and all four chapter exercises; the chapter's through-line artefact is the learner's personal orientation pack: the annotated programme map with twelve interest marks, the graduation letter with its capstone paragraph, the annotated assessment map for a sample course, and the portfolio teardown notes with five reusable patterns — the four inputs that A1-C08 turns into the Personal Learning Plan). Programme facts taught from the PDF v1.0's own architecture only (stages S1–S4 with titles, weeks 12/9/17/10, hours 270/220/405/235, schools A–D/E–G/H–N/O–R, pace ~24 h/wk, the six-level assessment model, the capstone rubric and pass rule, the seventeen-project ladder, the 42-course sequence with weeks; the four-point rubric scale and AI-use policy exist only in the pre-v1.0 draft and were deliberately not taught). Integrated as platform lessons `fda-19`/`fda-20`/`fda-21`/`fda-22` (60 min each, seed positions 1–4 in chapter A1-C07 of the new module A1-M03 group) with quizzes `quiz-fda-19/20/21/22` and full simplerExample/nextChallenge enrichment; tests updated to 56 seeded lessons and 56 quizzes (52→56, including the 500/56 and 400/56 percentage assertions and the static bridge chunk 24→26), 114/114 backend tests (`FDE_DB=pglite npm test`) — after one seed-side fix discovered by the suite: `update_seed_lessons_c07.mjs` must be followed by `apply_to_seed.mjs`, which attaches the new codes to `moduleChapters` (without it the quiz insert carries a NULL lesson_id and fails the `quizzes_check` constraint). The split deployment grew to 28 chunks (eleven fda pairs 04–14 push data2..views3 to 15–25, bridge 26, Schools 27–28); `scripts/web/build.py`'s transient chunk map renumbered alongside (its single-file edition rebuilt at 995 KB); the workspace-versus-repo chunk tree verified — 11 identical, 14 renamed-but-identical, chunk 12 differing only by fda-19's comment header at its tail (the standard chunk-boundary behaviour), 13/14 the new pairs. sync.py A, C, D green; B fails by inherited design (the deployed edition is owned by `scripts/spa/build.mjs` since Round 74). catalogue_check 45/45. Render checks ALL GREEN over both editions (`lesson_render_check_c07.py`: the single-file edition over file:// and the split deployment over http — course page with the new A1-M03 module group, all four lesson pages with quiz blocks, courses page, schools overview and the school-A page with its "Taught on the platform" chips; the Schools section is split-edition-only by design since Round 74, so its checks are gated on a served base URL); screenshots non-blank. MCS_TAUGHT needed no change — A1 has mapped to `fde_a1` since Round 74, so the new chapter shows taught automatically. Document editions: four docx + four pdf (8 pages each), `verify_pdf.py` ALL CHECKS PASSED, no placeholders, all five H1 sections present. Progress record and TRACKING updated. Chapter A1-C07 complete — **module A1-M03 open, Course A1 at 22 of 25 lessons**. Stopped — awaiting NEXT (next entry: A1-C08-L01).
+- **2026-12-10 — ninth execution (chapter A1-C08 round; Course A1 complete).**
+  Client instruction: "next" — chapter A1-C08 (L01–L03), integrated, verified,
+  committed and pushed to GitHub. All three lessons authored under the binding
+  rules — every topic, concept, term, example and hands-on element of their
+  syllabus entries covered, machine-verified by `coverage_check_c08.py`: FULL
+  COVERAGE (lesson fields for all three units + all six chapter terms — study
+  workflow, spaced repetition, time blocking, learning plan, reflection log,
+  commitment device — all three chapter examples, all three chapter
+  applications and all three chapter exercises; the chapter's through-line is
+  the study system itself: the personal weekly template with named time blocks
+  for the five loop steps, the three-board learning environment seeded with
+  programme notes and tasks, and the critiqued Personal Learning Plan with
+  monthly checkpoints — Course A1's third assignment, collected by the final
+  assessment). Integrated as platform lessons `fda-23`/`fda-24`/`fda-25`
+  (60 min each, seed positions 1–3 in chapter A1-C08) with quizzes
+  `quiz-fda-23/24/25` and full simplerExample/nextChallenge enrichment;
+  tests updated to 59 seeded lessons and 59 quizzes (56→59, including the
+  500/59 and 400/59 percentage assertions and the static bridge chunk
+  26→28), 114/114 backend tests (`FDE_DB=pglite npm test`). The split
+  deployment grew to 30 chunks (twelve fda pairs 04–15 plus the single fda-25
+  at 16 push data2..views3 to 17–27, bridge 28, Schools 29–30);
+  `scripts/web/build.py`'s chunk map renumbered alongside (its single-file
+  edition rebuilt at 1,067 KB); the rebuild verified against the last committed
+  deployment — 13 chunks byte-identical, 16 renamed or new, and one chunk
+  (14-fda-21-22.js) differing only by the standard chunk-boundary behaviour
+  (fda-23's comment header riding at its tail), the phenomenon documented in
+  the C07 round. sync.py A, C, D green; B fails by inherited design (the
+  deployed edition is owned by `scripts/spa/build.mjs` since Round 74).
+  catalogue_check 45/45. Render checks ALL GREEN over both editions
+  (`lesson_render_check_c08.py`: the single-file edition over file:// and the
+  split deployment over http — course page with the new A1-C08 chapter, all
+  three lesson pages with quiz blocks, courses page, schools overview, the
+  school-A page with its taught chips, and the #/mcourse/A1 accordion expanded
+  to module A1-M03 and chapter A1-C08 with its lesson rows; the Schools
+  section is split-edition-only by design since Round 74, so its checks are
+  gated on a served base URL); screenshots non-blank; all 30 chunks HTTP 200;
+  smoke_test_spa 21/21 (the one expected health-API 404 on a static server).
+  MCS_TAUGHT needed no change — A1 has mapped to `fde_a1` since Round 74, so
+  the new chapter shows taught automatically. Document editions: three docx +
+  three pdf (8 pages each), `verify_pdf.py` ALL CHECKS PASSED, no
+  placeholders, all five H1 sections present. Progress record and TRACKING
+  updated. Chapter A1-C08 complete — **module A1-M03 complete and Course A1
+  complete (25 of 25 lessons — the programme's first finished course)**.
+  Stopped — awaiting NEXT (next entry: A2-C01-L01).
