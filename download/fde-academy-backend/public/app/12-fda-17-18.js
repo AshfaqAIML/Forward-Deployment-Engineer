@@ -127,3 +127,5 @@ lesson({
       why: "A map is a set of claims about people, and claims made alone inherit their author's blind spots. The peer review asks who is missing, whose position is a guess, where the map disagrees with the org chart, and whether the RACI and cadence rules held — the four questions that keep a working document honest enough to run an engagement on." },
   ],
 });
+
+/* ---------------- 2026 Programme: Course A1 — Module A1-M03, Chapter A1-C07, Lesson A1-C07-L01 ---------------- */

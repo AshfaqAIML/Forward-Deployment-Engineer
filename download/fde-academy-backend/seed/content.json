@@ -3189,7 +3189,12 @@
           {
             "position": 1,
             "title": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
-            "lessonCodes": []
+            "lessonCodes": [
+              "fda-19",
+              "fda-20",
+              "fda-21",
+              "fda-22"
+            ]
           },
           {
             "position": 2,
@@ -10296,6 +10301,592 @@
         }
       ],
       "position": 3
+    },
+    {
+      "code": "fda-19",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
+      "title": "Programme Architecture: Stages, Schools and the Hour Map",
+      "minutes": 60,
+      "objectives": [
+        "Describe the programme's four stages, their missions, and the schools inside each stage",
+        "Explain how courses, modules, chapters and lessons stack into the full 18-school architecture, and read any unit code",
+        "Show how the 1,130 guided hours spread across the four stages and 48 weeks, and what that pace demands",
+        "Navigate the programme map to locate any course, its prerequisites and its neighbours — and annotate a personal copy of it"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "Modules one and two of this course built the outside view: what a forward deployed engineer does, the industry that employs them, and the people who buy and use enterprise AI. This closing module of Course A1 turns the lens inward, onto the programme you are actually standing in. Its first lesson is a tour from above — the programme's architecture, the word this lesson uses for the deliberate way 988 lessons, 288 chapters, 109 modules and 42 courses stack into four stages and 18 schools. The reason this lesson exists before the technical schools begin: learners who see the whole map make better daily choices and persist longer when individual courses feel hard — you can only pace yourself across 48 weeks if you know where you are. Three terms anchor everything: a stage is one of the four major phases of the programme, a band of weeks with its own mission; a school is a themed collection of courses inside a stage, labelled A through R; and a course is the numbered unit of study a learner enrols in — the thing with a syllabus, assignments and a final assessment. A fourth, the module, sits inside each course and groups its chapters. This chapter's through-line artefact is your personal orientation pack: an annotated programme map from this lesson, a graduation letter from the next, an annotated assessment map from the third, and portfolio teardown notes from the last — the four pieces that module three will stitch into your Personal Learning Plan, which is itself one of Course A1's three practical assignments. The objective, as the syllabus states it: learners will be able to describe the programme's structure and locate any course within it. The outcome is concrete: a personally annotated programme map."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: the programme is 1,130 guided hours across 48 weeks, organised as four stages that hold 18 schools, which hold 42 courses, which hold 109 modules, which hold 288 chapters, which hold 988 lessons — and every one of those levels has a code you can navigate."
+        },
+        {
+          "t": "p",
+          "x": "First topic: the four stages and their missions — the stage progression itself, the fixed order in which the stages unlock each other's work. A stage is the programme's largest unit of progression — a run of weeks with one mission, ending in a formal stage-gate review. Stage one, S1, is Foundations of Computing and Software Engineering: twelve weeks and 270 guided hours covering schools A through D. Its mission is absolute foundations — how computers, operating systems and the internet work, computational thinking, the Python programming language from zero, and Linux systems and Git-based team development. Stage two, S2, is Core Software, Data and Web Engineering: nine weeks and 220 hours across schools E, F and G — relational databases, SQL and PostgreSQL, data processing and ETL, frontend, backend and full-stack web development, then API engineering and enterprise system integration. Stage three, S3, is AI Application Engineering and Cloud Deployment: the programme's longest stage at seventeen weeks and 405 hours, spanning schools H through N — mathematics and statistics for machine learning, machine learning, deep learning and computer vision, generative AI and LLM engineering, embeddings, vector search and RAG, agents and workflow automation, cloud, Docker and CI/CD, and finally testing, security and production operations. Stage four, S4, is Customer-Facing Engineering, Capstone and Career: ten weeks and 235 hours across schools O, P, Q and R — customer discovery and requirements engineering, solution architecture and technical communication, industry-specific AI applications, and the end-to-end capstone with portfolio and career preparation. Stages S1 through S3 are compulsory for all learners; S4 carries the core customer-facing schools plus one elective specialisation — School I's computer vision course and School Q's industry studio may be taken as guided electives where your target market rewards them."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: the schools inside each stage — all eighteen, because this is the map you will navigate for a year. Stage one holds four schools: School A, Forward Deployed Engineering Orientation and Programme Foundations (45 hours, 2 courses — the school you are in now); School B, Computer Systems, Networks and Computational Thinking (75 hours, 3 courses); School C, Python Programming and Software Engineering (105 hours, 3 courses — the largest school in the programme); and School D, Linux Systems, Git and the Developer Toolchain (45 hours, 2 courses). Stage two holds three: School E, Databases, SQL and Data Engineering (80 hours, 3 courses); School F, Web Development: Frontend, Backend and Full-Stack Engineering (95 hours, 3 courses); and School G, API Engineering and Enterprise System Integration (45 hours, 2 courses). Stage three holds seven: School H, Mathematics, Statistics and Machine Learning Foundations (60 hours, 2 courses); School I, Deep Learning and Computer Vision (55 hours, 2 courses — a core-plus-specialisation school); School J, Generative AI and Large Language Model Engineering (50 hours, 2 courses); School K, Embeddings, Vector Databases and Retrieval-Augmented Generation (55 hours, 2 courses); School L, AI Agents, Tool Use and Workflow Automation (50 hours, 2 courses); School M, Cloud Computing, Docker and Deployment Engineering (70 hours, 3 courses); and School N, Testing, Security and Production Operations (65 hours, 3 courses). Stage four holds four: School O, Customer Discovery and Requirements Engineering (40 hours, 2 courses); School P, Solution Design, Architecture and Technical Communication (45 hours, 2 courses); School Q, Industry-Specific Enterprise AI Applications (50 hours, 2 courses — the other core-plus-specialisation school); and School R, Capstone Projects, Portfolio and Career Preparation (100 hours, 2 courses). Add the hours — 270 plus 220 plus 405 plus 235 — and you get 1,130, the programme's complete guided-hours total."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: courses, modules, chapters and lessons — the hierarchy below the school. A course is what you enrol in; the programme's recommended sequence lists all 42, from Course A1 in week 1 to Course R2 in week 48. Each course is divided into modules — titled groups of chapters that share one purpose. Each module holds chapters, each chapter holds lessons, and the lesson is the smallest unit: one guided sitting with a hands-on activity and a knowledge check. The counts stack like this: 42 courses contain 109 modules, which contain 288 chapters, which contain 988 lessons. Course A1 — the course you are finishing module two of — is itself the worked example: 3 modules (The Forward Deployed Engineer: Role, Origins and Delivery Model; The AI Solutions Industry and Enterprise Adoption Landscape; and Programme Roadmap, Portfolio-First Learning and Personal Study System), 8 chapters, and 25 lessons, for 25 guided hours. And every level has a stable code you can cite like an address. This very lesson is A1-C07-L01: course A1, chapter 07, lesson 01. The codes are deliberately stable identifiers — educational materials, repositories, assessments and progress records all reference them — so a phrase like 'the fda-19 lesson' and 'A1-C07-L01' both resolve to the same sitting you are doing right now. A school letter plus a course number gives course codes like B2, E3, K2; a chapter number runs continuously within its course; lesson numbers run continuously within their chapter."
+        },
+        {
+          "t": "table",
+          "caption": "The hour map: how the 1,130 guided hours spread across the four stages (weeks, hours and per-week pace, from the programme's own architecture)",
+          "headers": [
+            "Stage",
+            "Title",
+            "Weeks",
+            "Hours",
+            "Schools",
+            "Hours per week"
+          ],
+          "rows": [
+            [
+              "S1",
+              "Foundations of Computing and Software Engineering",
+              "12",
+              "270",
+              "A, B, C, D",
+              "22.5"
+            ],
+            [
+              "S2",
+              "Core Software, Data and Web Engineering",
+              "9",
+              "220",
+              "E, F, G",
+              "about 24.4"
+            ],
+            [
+              "S3",
+              "AI Application Engineering and Cloud Deployment",
+              "17",
+              "405",
+              "H, I, J, K, L, M, N",
+              "about 23.8"
+            ],
+            [
+              "S4",
+              "Customer-Facing Engineering, Capstone and Career",
+              "10",
+              "235",
+              "O, P, Q, R",
+              "23.5"
+            ],
+            [
+              "Total",
+              "Four stages, 48 weeks",
+              "48",
+              "1,130",
+              "18 schools, A–R",
+              "about 23.5"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: the hour distribution — how the 1,130 hours spread across 48 weeks — the hour map in the table above, read as a pace. The average is 1,130 divided by 48, about 23.5 guided hours a week; the recommended pace in the programme architecture is about 24 guided hours per week, full-time. No stage deviates far from that band — S1 runs at 22.5 hours a week, S2 at about 24.4, S3 at about 23.8, S4 at 23.5 — which is deliberate: an even pace is a sustainable pace. What varies is the mission and the length: stage three alone is 405 hours, roughly 36 percent of the entire programme, because AI application engineering is where the most schools and the most integration happen. The architecture also answers the part-time question honestly: a learner at 12 to 15 hours per week completes the same sequence in roughly eight to nine months longer — the map does not shrink, the weeks stretch. Two more readings of the table matter for planning. First, the biggest single school is C (105 hours, three courses including the three-week core language course), which is why weeks 6 through 10 of the recommended sequence are one continuous Python block. Second, the hour map tells you when you will be busiest: stage three's 17 weeks carry seven schools, so its course weeks are the densest of the programme. Guided hours, note carefully, means hours of structured learning — lessons, labs, assignments, projects — not the unstructured practice you will add on top; the map is honest about the floor, not the ceiling."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: walk the programme map and mark where Python, SQL and RAG each appear across the stages. Start with Python. It first appears inside School C in stage one: Course C1, Python Programming from Beginner to Intermediate, runs weeks 6 through 8 — the programme's core language course, the only course granted three weeks — then C2, Software Engineering with Python (OOP, design and code quality) in week 9, and C3, Data Structures, Algorithms and Problem Solving in Python, in week 10. But Python does not stop at the stage boundary: Course D1, Linux Systems and the Command Line for Engineers, runs alongside the C1 to C3 block for terminal fluency, and Python returns in stage two as the working language of Course E3, Data Processing and Engineering with Python, and again in F2, Backend Engineering with Python and FastAPI. Mark it, then move to SQL: it appears in School E, stage two, weeks 13 to 15 — E1, Relational Databases and SQL from First Principles; E2, PostgreSQL Engineering and Applied Data Modelling; E3, data processing with Python — a three-course run that turns the Python learner into a data engineer. Now RAG: retrieval-augmented generation appears in School K, stage three — Course K1, Embeddings, Semantic Search and Vector Databases, in week 28, and Course K2, Retrieval-Augmented Generation: Building Grounded AI Systems, in week 29, the flagship RAG build. Look at the spacing of your three marks and the map's first design principle shows itself: no skipped prerequisites. RAG arrives in week 29 only after embeddings (week 28), LLM engineering (J1 and J2, weeks 26 and 27), APIs (G1, week 20), SQL (week 13), Python (week 6) — each mark sits exactly on top of the marks it depends on, and nothing appears before the foundations it needs. That is why the programme can promise that every concept is taught before it is used."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes when reading the map. (1) Treating the four stages as equal blocks: they range from 9 to 17 weeks and 220 to 405 hours; the differences are the plan. (2) Confusing school codes with course codes: 'K' is a school (Embeddings, Vector Databases and RAG), 'K2' is a course inside it (Building Grounded AI Systems), and 'A1-C07-L01' is a lesson — read the shape of the code before you navigate. (3) Reading the 48 weeks as a deadline contract: the recommended pace is about 24 hours a week, but the architecture explicitly allows the part-time path, which stretches the same sequence by months — the order is fixed, the calendar is yours. (4) Skipping ahead to the exciting schools: the map's dependency principle means week-29 RAG collapses without week-6 Python; the schools you are tempted to skip are the ones the later marks sit on. (5) Counting guided hours as total hours: 1,130 is structured learning; your own practice, debugging and portfolio work run on top of it. (6) Navigating by title alone: two courses can sound similar (E3 and F2 both mention Python) — the code, the week and the school tell you what each one is actually for."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: annotate a printed programme map with three personal interest points per stage. Print or copy the full map — the four stages, their schools, and the 42-course sequence with its weeks — and work stage by stage. For each stage, mark exactly three personal interest points: things you genuinely want to reach, things you already know something about, and things you expect to find hard. Aim for variety: not three items from the same school. Beside each mark, write one line of why — 'RAG build in K2 because the industry map of module two put document automation near the top of value', or 'School D Git, because my version control is copy-paste folders'. The marks should be honest, not aspirational: a mark you cannot explain is decoration, and the point of this map is navigation, not wall art. Your annotated programme map is this lesson's submitted outcome; it becomes the first piece of the orientation pack that module three turns into a Personal Learning Plan, and the interest marks you plant today become the seeds of the stage-gate projects you will choose later. Keep the annotated map where you study — the next lesson's graduation letter, the assessment map and the portfolio teardown will all be written against it."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Complete the annotated programme map: choose three personal interest points in each of the four stages (twelve marks in all), each with a one-line reason, and at least one mark in each stage flagged as an expected difficulty rather than an attraction.",
+          "hint": "Work stage by stage rather than school by school. In S1, honest candidates are the things you have never touched — the terminal, Git, how the internet actually works — or the things you have half-touched, like Python from zero. In S2, mark where you think your first real project language will be (SQL or the web stack). In S3, mark the AI topics the industry chapters made concrete for you — embeddings, RAG, agents, deployment. In S4, mark the customer-facing work and the capstone direction you are already circling. For each expected difficulty, name what makes it hard in one clause.",
+          "solution": "A model completion, in the form the map itself should carry. Stage one marks: (1) 'C1, weeks 6-8 — never written code, want the three-week run'; (2) 'D2 Git — expected difficulty: version control vocabulary'; (3) 'B1 how computers work — curiosity from Lesson A1-C04's infrastructure layer'. Stage two: (1) 'E1 SQL from first principles — heard it named in every job ad in Lesson A1-C06's persona work'; (2) 'F3 full-stack — first thing I could show my family'; (3) 'E2 PostgreSQL — expected difficulty: data modelling choices'. Stage three: (1) 'K2 RAG build, week 29 — the flagship, my portfolio centrepiece candidate'; (2) 'M2 Docker — want deployable, not laptop-only, work'; (3) 'N3 production operations — expected difficulty: monitoring is a mindset, not a tool'. Stage four: (1) 'O1 customer discovery — the FDE differentiator from Lesson A1-C03'; (2) 'R1 capstone weeks 44-47 — the engagement I will demo'; (3) 'P2 technical communication — expected difficulty: writing for non-technical readers'. Note what the twelve marks already do: they sketch a capstone direction (a deployed RAG assistant, in this model), they name three difficulties a study plan must schedule around, and they give the learner a personal stake in every stage — which is exactly what the next lesson turns into a capability story."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: the programme has four stages with distinct missions — S1 foundations of computing and software engineering (12 weeks, 270 hours, schools A–D), S2 core software, data and web engineering (9 weeks, 220 hours, E–G), S3 AI application engineering and cloud deployment (17 weeks, 405 hours, H–N), S4 customer-facing engineering, capstone and career (10 weeks, 235 hours, O–R). Second: 18 schools sit inside those stages, A through R, each a themed course collection — the largest is School C at 105 hours, and two schools (I and Q) carry the specialisation track. Third: the hierarchy stacks 42 courses into 109 modules into 288 chapters into 988 lessons, and every level has a stable code — A1-C07-L01 is an address you can navigate. Fourth: the 1,130 guided hours spread as 270, 220, 405 and 235 across the four stages, roughly 23 to 24 hours a week at the recommended full-time pace; the part-time path adds about eight to nine months. Fifth: the map's dependency principle is visible in the demonstration walk — Python (S1, weeks 6–10), SQL (S2, weeks 13–15) and RAG (S3, weeks 28–29) each sit exactly on their prerequisites, which is how the programme keeps its no-skipped-prerequisites promise. Sixth: your annotated map — three interest points per stage, each with a reason — is the first artefact of the orientation pack and the seed of your Personal Learning Plan."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: explain the programme to family, employers or sponsors in plain language — four stages from computing foundations to customer delivery, about a year at full-time pace, ending in a portfolio-backed capstone — because you will be asked, and a clear answer is the cheapest credibility you will ever earn; and use the map to locate prerequisites when stuck, which is what the codes are for: when week 29's RAG build confuses you, the map sends you back to week 28 embeddings or week 20 APIs, not to generic despair. Advanced applications, for the programme and the job: planning capstone direction from the first weeks of study — the interest marks you planted today are the first input to that plan — and, later, reading unfamiliar training programmes, vendor certification tracks and customer team skill matrices with the same architecture eye: stages, themes, dependency ordering and honest hour accounting are how you will evaluate any learning claim an employer or customer makes. The next lesson walks the same map vertically instead of horizontally: stage by stage through your own growing capabilities, ending at the capstone and what job-ready actually means."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Which statement correctly describes the programme's structure and scale?",
+          "options": [
+            "Four stages hold 18 schools, which hold 42 courses; the courses stack into 109 modules, 288 chapters and 988 lessons, totalling 1,130 guided hours over 48 weeks",
+            "Four stages hold 42 schools, which hold 18 courses; the courses stack into 288 modules and 988 chapters, totalling 940 guided hours over 36 weeks",
+            "Twelve stages hold 18 schools and 109 courses, with 988 guided hours spread over 24 weeks",
+            "Four schools hold 42 courses, each course divided into four stages, totalling 1,130 guided hours over 48 weeks"
+          ],
+          "answerIdx": 0,
+          "explanation": "The hierarchy is the address system you navigate by: programme → stage → school → course → module → chapter → lesson. Four stages (S1–S4) contain 18 schools (A–R), which contain 42 courses, which contain 109 modules, 288 chapters and 988 lessons — 1,130 guided hours across the 48-week recommended sequence. Every number here is a navigation fact, not trivia: you will cite codes like A1-C07-L01 for the rest of the programme.",
+          "simplerExample": "Reread the ladder of counts: 4 stages hold 18 schools, which hold 42 courses, which hold 109 modules, 288 chapters and 988 lessons — and 1,130 guided hours over 48 weeks. Every level has a stable code, so A1-C07-L01 is an address, not a label.",
+          "nextChallenge": "Next challenge: locate three codes on the map unaided — the flagship RAG build course (K2, week 29, School K, stage three), the programme's core language course (C1, weeks 6–8, School C, stage one) and the capstone (R1, weeks 44–47, School R, stage four) — then say what each one's placement proves about the no-skipped-prerequisites design."
+        },
+        {
+          "position": 2,
+          "prompt": "How do the 1,130 guided hours distribute across the four stages, and what pace does that imply?",
+          "options": [
+            "Equally: about 282.5 hours per stage, roughly 24 hours a week throughout",
+            "S1 270 h (12 weeks), S2 220 h (9 weeks), S3 405 h (17 weeks), S4 235 h (10 weeks) — about 23-24 hours a week at the recommended full-time pace; stage three alone is roughly 36 percent of the programme",
+            "Stage one carries half the hours because foundations are longest; the remaining three stages share the rest equally",
+            "S1 405 h, S2 235 h, S3 220 h, S4 270 h — front-loaded so the programme gets harder to leave"
+          ],
+          "answerIdx": 1,
+          "explanation": "The hour map is 270 + 220 + 405 + 235 = 1,130. No stage is far from the ~23.5-hour weekly average — the pace is deliberately even — but the missions differ wildly, and stage three's 405 hours over 17 weeks make it the programme's centre of gravity, holding seven of the eighteen schools. A part-time learner at 12–15 hours a week walks the same order in roughly eight to nine more months.",
+          "simplerExample": "Reread the hour arithmetic: 270 + 220 + 405 + 235 = 1,130 hours, and 1,130 ÷ 48 is about 23.5 hours a week — no stage strays far from that band (22.5, 24.4, 23.8, 23.5), which is the even-pace design working as intended.",
+          "nextChallenge": "Next challenge: state which single stage holds roughly 36 percent of the programme's hours (stage three, 405 of 1,130) and which school is the largest (School C, 105 hours), then explain why the three-week Python block in weeks 6–8 is the foundation everything else stands on."
+        },
+        {
+          "position": 3,
+          "prompt": "In the demonstration walk, where do Python, SQL and RAG each appear on the programme map, and what does their placement show?",
+          "options": [
+            "Python, SQL and RAG all appear together in stage three, since all three are AI-era skills",
+            "Python in School C of stage one (courses C1–C3, weeks 6–10), SQL in School E of stage two (courses E1–E3, weeks 13–15), RAG in School K of stage three (courses K1–K2, weeks 28–29) — each mark sits on its prerequisites, showing the no-skipped-prerequisites design",
+            "Python and SQL start in stage one; RAG starts in stage four alongside the capstone",
+            "The three skills are electives available at any stage after the first month"
+          ],
+          "answerIdx": 1,
+          "explanation": "Python begins at C1 (the programme's three-week core language course) and keeps returning as the working language of E3 and F2; SQL is the stage-two E-school run; RAG is the week 28–29 flagship inside School K. The spacing is the architecture's proof of its first design principle — no skipped prerequisites: RAG arrives only after embeddings, LLM engineering, APIs, SQL and Python are already in place.",
+          "simplerExample": "Reread the demonstration walk's spacing: Python begins in stage one (C1–C3, weeks 6–10), SQL arrives in stage two (E1–E3, weeks 13–15), and RAG is staged three's flagship (K1–K2, weeks 28–29) — each mark sits on the prerequisites the earlier marks planted.",
+          "nextChallenge": "Next challenge: name the prerequisite chain under week-29 RAG in order — Python (week 6), SQL (week 13), APIs (G1, week 20), LLM engineering (J1–J2, weeks 26–27), embeddings and vector databases (K1, week 28) — then say in one sentence what would collapse first if the chain were skipped."
+        }
+      ],
+      "position": 1
+    },
+    {
+      "code": "fda-20",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
+      "title": "Stage-by-Stage Tour: From Computing Foundations to Customer Delivery",
+      "minutes": 60,
+      "objectives": [
+        "Describe what each of the four stages adds to the learner's capabilities, school by school",
+        "Explain what changes at a stage transition and why each stage feeds the one that follows",
+        "Define the capstone and trace the project journey that ends the programme",
+        "State what job-ready means at graduation in terms of demonstrable capabilities"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The previous lesson read the programme map horizontally — stages, schools, courses, codes, the arithmetic of 1,130 hours. This one travels the map vertically, down through the four stages in order, watching what happens to your capabilities as each one completes. Two new terms carry the lesson. A stage transition is the passage from one stage to the next — the moment the mission changes, the schools change, and the kind of work you can do changes with it; the programme marks each transition with a stage-gate review in which you present your stage projects and defend your engineering decisions. The lesson's two named concepts say exactly what to watch: stage transitions — what changes at each boundary — and capability growth — what you can do after each crossing that you could not do before it. And the capstone is the programme's final, complete customer-project — Course R1, weeks 44 to 47, in which you deliver an end-to-end solution for a simulated customer and defend it at a demo day — the single artefact the whole 1,130 hours builds toward. The lesson's through-line artefact is the second piece of your orientation pack: a letter from your own graduation, written now, describing what you can build after each stage — the capability story this lesson teaches you to tell. The objective, as the syllabus states it: learners will be able to explain what each programme stage adds to their capabilities. The outcome: a stage-by-stage capability summary in your own words."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: each stage ends by changing what you can do, not just what you know — foundations make you literate, data and web make you a builder, AI and cloud make you a deployer, and the customer-facing stage makes you deliverable to customers."
+        },
+        {
+          "t": "p",
+          "x": "Stage one: computing and software foundations — twelve weeks, 270 hours, schools A through D. Walk the schools in order and watch the capabilities stack. School A (this course and A2, Professional Working Practices) installs the professional context — the FDE role, the industry, the working habits, and the study system — so that every later skill has a customer context and a place to live. School B (B1 how computers, operating systems and the internet work; B2 computational thinking, logic and problem solving; B3 data formats, files and the enterprise software ecosystem) replaces everyday computer literacy with actual understanding: what happens when a program runs, why data has formats, how machines and networks carry the work. School C is the largest school in the programme (105 hours): C1 takes Python from zero across three weeks, C2 adds software engineering with Python — object-oriented programming, design and code quality — and C3 adds data structures, algorithms and problem solving. School D (D1 Linux systems and the command line; D2 Git, GitHub and collaborative development workflows) makes the terminal and version control normal instead of frightening. What you can do after stage one, in one sentence: read and write real programs, work comfortably in a terminal, manage your work in Git and GitHub, and explain what happens when those programs run on machines and travel over networks — an absolute-beginner-to-engineering-literate transition, which is exactly the stage's mission."
+        },
+        {
+          "t": "p",
+          "x": "The first stage transition — from foundations to core engineering — is the moment the programme's promise starts to feel real, and it deserves a slow sentence. Before it: you can write and manage programs. After it (twelve weeks later, at the stage-two gate): you can build working software systems against data. What changes is the noun: program becomes system. Stage two — nine weeks, 220 hours, schools E, F, G — builds the professional engineering core. School E (E1 relational databases and SQL from first principles; E2 PostgreSQL engineering and applied data modelling; E3 data processing and engineering with Python) teaches you to design a schema and query production data honestly. School F (F1 frontend engineering with HTML, CSS, JavaScript and modern interfaces; F2 backend engineering with Python and FastAPI; F3 full-stack application development) joins interface to server to database into complete applications. School G (G1 API engineering: design, documentation and consumption; G2 enterprise system integration and middleware patterns) extends your work outward — the APIs that connect systems and the integration patterns enterprises actually run, the material that module one's deliverable types made concrete. After stage two you can, in one sentence: design a relational schema, expose it through a documented and secured REST API with a component-based web frontend, load data through a repeatable pipeline, and connect systems that were never built for each other — the full-stack-plus-data capability an FDE assembles at customer sites."
+        },
+        {
+          "t": "p",
+          "x": "The second stage transition — from core engineering to AI engineering — changes what your systems can do. Stage three is the longest and heaviest passage: seventeen weeks, 405 hours, seven schools, H through N. School H (H1 mathematics and statistics for machine learning; H2 machine learning foundations with scikit-learn) gives the maths its working role. School I (deep learning foundations with PyTorch; computer vision and applied deep learning) goes deeper — and here the map reminds you of the elective thread: I2 can serve as a guided specialisation where your target market rewards vision work. School J (J1 generative AI foundations and the LLM technology stack; J2 prompt engineering, structured outputs and LLM application patterns) is the generative core. School K (K1 embeddings, semantic search and vector databases; K2 retrieval-augmented generation: building grounded AI systems — the flagship RAG build) turns language models into grounded systems. School L (AI agents, function calling and tool-using systems; agentic workflows, multi-agent orchestration and automation) makes the systems act. School M (cloud computing foundations and architecture; Docker containerisation and cloud deployment; CI/CD pipelines and MLOps foundations) takes the work off your laptop and onto public infrastructure. School N (software testing, quality assurance and AI system evaluation; application security, privacy and responsible AI; production operations: monitoring, observability and debugging) makes what you built observable, secure and honest about its own quality. After stage three you can — in the architecture's own framing — build, evaluate and deploy a grounded AI application, for example a retrieval-augmented assistant with citations, with automated tests, monitoring and a documented runbook. That single sentence is the capability employers call AI engineering."
+        },
+        {
+          "t": "p",
+          "x": "The third stage transition — from AI engineering to customer-facing engineering — changes who the work is for. Stage four: ten weeks, 235 hours, schools O, P, Q, R. School O (O1 customer discovery and stakeholder engagement; O2 requirements engineering and solution scoping) is where the listening skills of module one become a method. School P (P1 solution architecture and system design; P2 technical communication, documentation and client presentation) is where the deliverables of A1-C03 become repeatable practice. School Q (Q1 industry AI solution patterns and vertical playbooks; Q2 specialisation studio: building an industry AI solution — the elective specialisation where you choose one vertical) connects the pattern to an industry. And School R is the finish: R1, the capstone project — end-to-end customer solution delivery, weeks 44 to 47, full-time focus — and R2, portfolio, career preparation and FDE interview mastery, week 48. The capstone deserves its own careful definition: a complete, production-grade solution built for a simulated customer, from discovery through design, implementation, evaluation, deployment and documentation, presented at a demo day and assessed against a published rubric — five dimensions: discovery and scoping (15%), solution architecture (15%), implementation quality (35%), quality and security (15%), delivery and communication (20%). It is not a final exam; it is a final engagement, the programme's proof that you can run the whole arc an FDE runs. After stage four — after the programme — you can run a discovery conversation, turn findings into a scoped and cost-conscious design, deliver and demo the deployed solution, and present a portfolio that evidences every stage behind it."
+        },
+        {
+          "t": "p",
+          "x": "Fifth topic: what job-ready means at graduation — a phrase the programme uses precisely, not as marketing. Job-ready here means entry-level FDE capability demonstrated rather than claimed, and the architecture lists what that literally is: translate a customer's business problem into precise technical requirements and a scoped solution; build, test and maintain software applications end to end in Python and JavaScript/TypeScript; design relational databases and write production SQL; build and consume REST APIs and integrate enterprise systems; apply classical machine learning, deep learning and generative AI to real business workflows; engineer LLM applications — prompt design, structured outputs, embeddings, vector search and RAG; build agentic workflows with tool use, orchestration and human-in-the-loop controls; deploy to the cloud with Docker, CI/CD and TLS; test, evaluate and secure applications, including AI-specific evaluation and responsible-AI practice; monitor, debug and operate deployed systems; and communicate decisions to technical and non-technical audiences while delivering a complete customer solution as a capstone. Read that list again as an employer reads it: every clause is an inspectable capability backed by a portfolio artefact, not a certificate claim. That is the standard the seventeen graded projects accumulate toward, and it is why the programme can call its graduates job-ready: the claim and the evidence ship together."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: follow one fictional learner's progress note from each stage to see the growth arc end to end. Meet Priya, a career switcher from customer-operations management — your stand-in for this walk. Her stage-one note, week 12: 'I wrote a program today and it felt like mine. C3 gave me a small data-cleaning problem; I reached for the right structure without being told to. I live in the terminal now — I check branches before I write, not after. B1 finally explained what actually happens when I hit save. I could not build anything a customer would pay for yet, and that is fine: I know what I do not know, and the map says the next stage is exactly the next things.' Her stage-two note, week 21: 'The noun changed from program to system. I shipped an app this week — a schema I designed, an API with real endpoints and documentation, a frontend a person can actually use, data loaded through a pipeline I can re-run. G2 showed me why the customer's systems resist connection: integration is not glue, it is design. When the API misbehaved I traced it through logs instead of guessing. My stage-gate walkthrough went fine — I defended the schema normalisation choice and the trade-off behind it, and the reviewer's pushback made the defence better.' Her stage-three note, week 37: 'I built, evaluated and deployed a grounded assistant this month — RAG with citations, tests that fail when it degrades, monitoring that tells me it is alive, a runbook a stranger could follow. N1 taught me evaluation is the part everyone skips and the part customers notice first. I can put this on the internet and stand behind it. The electives question is real now: my target market is document operations, so I am taking the Q2 studio, not the vision specialisation.' Her stage-four note, week 48: 'It is done. Discovery with a simulated bank, a scoped design I defended, the build, the evaluation, the deployment, the demo day — I ran the whole arc an FDE runs, and the portfolio shows every stage of it. The interview prep felt like revision, not new material: they asked for evidence, and I had evidence.' Four notes, one arc — each stage ends with a new sentence the learner could honestly say, and each sentence is the next one's foundation."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes when thinking in stages. (1) Treating the stages as separate subjects: stage-two SQL exists because stage-three RAG needs data discipline; the transitions are build-on, not switch-to — a learner who 'finished' Python at week 10 loses it by week 28. (2) Judging progress by weeks instead of capabilities: reaching week 21 means nothing until you can say the week-21 sentence — 'I can build working software systems against data' — so measure what you can do, not where you are. (3) Treating the capstone as a distant event: it is scoped from week one by your interest marks and project choices, and planning capstone direction from the first weeks is one of the programme's named applications — the learner who first thinks about the customer in week 44 has already lost four weeks of discovery. (4) Expecting linear ease: stage three is 405 hours because integration is where difficulty concentrates; the pace evenness is deliberate, not accidental. (5) Reading 'job-ready' as 'finished': it means entry-level — the capability to do the work under supervision, with evidence — not senior mastery, and saying so plainly is itself a job-interview skill. (6) Skipping the stage-gate reviews as formalities: they are rehearsals for exactly the defence conversations customers run."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: write a letter from graduation describing what the learner can build after each stage. Address it to a real reader — yourself in week one, a family member who asks what you are doing with your year, or an employer deciding whether to back you — and write it in the future perfect the demonstration modelled: it is graduation day, week 48, and you are looking back. Give the letter four paragraphs, one per stage, each anchored to one honest capability sentence (what you can build, not what you studied), each naming one artefact that proves it — the week-21 full-stack app, the week-37 deployed RAG assistant, the week-47 capstone. Include a fifth, closing paragraph on what the capstone became — the programme's chapter exercise asks exactly this: a paragraph on what your capstone might become, written now, as a direction rather than a promise. Use the letter's reader as the difficulty dial: family gets plain language, an employer gets the capability list in stage order. The letter is the second piece of your orientation pack — the annotated map says where you are going, this letter says who arrives — and it becomes the capability summary the syllabus's outcome names — learners draft a stage-by-stage capability summary in their own words — your words, written now, for who you will be."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Draft the graduation letter: four stage paragraphs, each with one honest capability sentence and one proving artefact, plus a closing paragraph on what the capstone might become.",
+          "hint": "Steady yourself with the stage sentences first: after S1 you can write and manage real programs, in the terminal, in Git; after S2 you can build a working system — schema, API, frontend, pipeline; after S3 you can build, evaluate and deploy a grounded AI application with tests, monitoring and a runbook; after S4 you have run discovery through demo day. For each, pick the artefact you would actually show — the one a stranger can click, read or watch. For the capstone paragraph, use your stage-three interest marks as the direction: the best capstone candidates are the things you circled weeks ago, not new ideas invented at week 44.",
+          "solution": "A model completion. 'Dear week-one me, I am writing from week 48. Stage one: I can sit at a terminal, write and manage real programs, and use Git the way teams do — my proof is a data-cleaning program with tests, plus a repository whose history shows weeks of honest commits. Stage two: I can build a working system against data — I designed the schema, exposed a documented API, built the frontend, loaded the pipeline — my proof is the full-stack app from week 21, live and usable by a stranger. Stage three: I can build, evaluate and deploy a grounded AI application — RAG with citations, tests, monitoring, runbook — my proof is the week-37 assistant running on public infrastructure, not my laptop. Stage four: I ran discovery to demo day on a simulated customer engagement — my proof is the capstone: the scoped brief, the design with its trade-offs documented, the deployed solution, the demo-day recording. The capstone became what my week-one map marks hinted at: a document-operations assistant for a simulated regional bank — discovery interviews, a scoped RAG design, evaluation results the customer can challenge, deployment and monitoring, and a handover pack. I chose it because module two's industry map kept pointing at document automation, and by week 44 I had everything the map promised would be in place. Your only job in week one is to keep going. — me.' Note the letter's three tests: every capability sentence is verifiable, every artefact is inspectable, and the capstone paragraph is a direction with reasons, not a wish."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: stage one (S1, 12 weeks, 270 hours, schools A–D) makes you engineering-literate — Python from zero, the terminal, Git, and an actual understanding of machines, networks and computational thinking. Second: stage two (S2, 9 weeks, 220 hours, E–G) makes you a builder of systems — schema, SQL, PostgreSQL, full-stack web applications, APIs and enterprise integration patterns. Third: stage three (S3, 17 weeks, 405 hours, H–N) makes you an AI application engineer — maths for ML, classical and deep learning, LLM engineering, RAG, agents, cloud, Docker, CI/CD, testing, security and production operations. Fourth: stage four (S4, 10 weeks, 235 hours, O–R) makes you customer-facing — discovery, requirements, solution design, technical communication, an industry specialisation, the capstone in weeks 44–47 and the portfolio-and-career course in week 48. Fifth: a stage transition changes what you can do, not just what you know — program becomes system becomes deployed AI system becomes delivered customer engagement — and the capstone (R1, assessed on five dimensions with implementation quality at 35%) is the engagement that proves it. Sixth: job-ready means entry-level FDE capability with evidence — the architecture's capability list, each clause backed by a portfolio artefact, which is the standard the whole design serves."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: explain to anyone — family, an employer, a sponsor — what your year of study actually produces, stage by stage, in capability sentences rather than course titles; and use the stage sentences as your own progress instrument during the programme — a weekly glance at 'can I say this yet?' beats a calendar of completed lessons. Advanced applications, for the programme and the job: planning capstone direction from the first weeks, exactly as the graduation letter's capstone paragraph practises — on real engagements the same skill is scoping the demo before the pilot starts; and on the job, the stage map is your answer to 'how did you learn this?' in interviews, told as a growth arc with artefacts. The four stage notes you just studied are also a template for your own stage-gate walkthroughs, where you will defend engineering decisions to a reviewer. The next lesson turns from what you will build to how you will be judged: the assessment model, from lesson checks to progression gates and the capstone rubric."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What does each programme stage add to the learner's capabilities, in order?",
+          "options": [
+            "S1: theory of computation; S2: database administration; S3: prompt writing; S4: project management",
+            "S1: engineering literacy — Python, terminal, Git, how machines and networks work; S2: building working systems — schema, SQL, APIs, full-stack apps; S3: AI application engineering — ML, LLMs, RAG, agents, cloud deployment, operations; S4: customer-facing delivery — discovery, design, communication, the capstone",
+            "S1: all programming languages; S2: all databases; S3: all AI models; S4: all customer work",
+            "S1: soft skills only; S2: programming; S3: cloud; S4: the capstone"
+          ],
+          "answerIdx": 1,
+          "explanation": "Each stage ends with a new honest capability sentence: after S1 you can write and manage real programs; after S2 you can build working software systems against data; after S3 you can build, evaluate and deploy a grounded AI application with tests, monitoring and a runbook; after S4 you have run a complete customer engagement through demo day. The nouns grow — program, system, deployed system, engagement — which is the growth arc the stage-gate reviews verify.",
+          "simplerExample": "Reread the four stage sentences: after S1 you can write and manage real programs, in the terminal, in Git; after S2 you can build a working system — schema, API, frontend, pipeline; after S3 you can build, evaluate and deploy a grounded AI application with tests, monitoring and a runbook; after S4 you have run discovery through demo day.",
+          "nextChallenge": "Next challenge: write your own one-sentence version of what changes at each stage transition — program, system, deployed system, customer engagement — then check each sentence names an artefact a stranger could inspect, not a topic you studied."
+        },
+        {
+          "position": 2,
+          "prompt": "What is the capstone, and how is it assessed?",
+          "options": [
+            "A written final exam covering all 42 courses, graded pass or fail",
+            "Course R1, weeks 44–47: an end-to-end customer solution built for a simulated customer — discovery through deployment — defended at a demo day against a five-dimension rubric: discovery and scoping 15%, solution architecture 15%, implementation quality 35%, quality and security 15%, delivery and communication 20%",
+            "A group research paper on the AI industry, presented in week 48",
+            "An optional elective available after stage two for learners who want extra credit"
+          ],
+          "answerIdx": 1,
+          "explanation": "The capstone is the programme's final engagement, not its final exam: a complete, production-grade solution delivered for a simulated customer and presented at demo day. The rubric's weights tell you where the programme believes delivery value lives — implementation quality at 35%, delivery and communication at 20% — and the programme passes with a complete capstone (at least 60% overall, no dimension below 40%), a portfolio of the seventeen projects, and a stage-gate record signed off across all four stages.",
+          "simplerExample": "Reread the capstone definition: Course R1, weeks 44–47 — an end-to-end customer solution for a simulated customer, defended at a demo day against the published five-dimension rubric (discovery and scoping 15%, solution architecture 15%, implementation quality 35%, quality and security 15%, delivery and communication 20%).",
+          "nextChallenge": "Next challenge: from the rubric's weights, say which two dimensions together carry 55 percent (implementation quality plus delivery and communication) and what that tells you about what the programme believes makes an FDE employable — then note the pass rule: at least 60 percent overall with no dimension below 40."
+        },
+        {
+          "position": 3,
+          "prompt": "What changes at a stage transition, and why do learners need to see transitions in advance?",
+          "options": [
+            "Nothing but the course codes — the work is continuous and identical in kind",
+            "The pace slows so learners can rest between stages; transitions are holidays",
+            "The mission and the kind of work change — program becomes system becomes deployed AI system becomes customer engagement — and each stage feeds the next, so knowing the transitions helps learners pace themselves, keep earlier skills alive, and plan the capstone direction from the first weeks",
+            "The assessment stops and only projects continue; quizzes exist only in stage one"
+          ],
+          "answerIdx": 2,
+          "explanation": "A stage transition is a change of mission: S1's programs become S2's systems, S2's systems become S3's deployed AI applications, S3's applications become S4's customer engagements. Because each stage builds on the last, learners who see the transitions in advance pace themselves, keep earlier skills in use instead of 'finishing' them, and choose projects that point toward the capstone — one of the programme's named applications is exactly that: planning capstone direction from the first weeks of study.",
+          "simplerExample": "Reread the job-ready list's shape: eleven capabilities, each phrased as an inspectable verb — translate, build, design, deploy, evaluate, monitor, communicate — and each backed by a portfolio artefact rather than a certificate claim.",
+          "nextChallenge": "Next challenge: pick any three clauses from the capability list and name the artefact that would evidence each (for example, 'engineer LLM applications' is evidenced by the week-37 deployed RAG assistant with its evaluation table and runbook), then check your own annotated map for where those artefacts get built."
+        }
+      ],
+      "position": 2
+    },
+    {
+      "code": "fda-21",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
+      "title": "The Assessment Model: Quizzes, Assignments, Projects and Gates",
+      "minutes": 60,
+      "objectives": [
+        "Describe the six levels of assessment in the programme structure and the instrument each level carries",
+        "Explain how final assessments differ from lesson knowledge checks in format, stakes and purpose",
+        "State what each progression gate requires and how the retake path works after a failed final assessment",
+        "Explain why honest work is structural, not merely moral, in a portfolio-based programme"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The tour so far covered where you are going; this lesson covers how you will be judged on the way. The programme's assessment philosophy is stated in its own architecture in three words: continuous, practical, cumulative — assessment is not an event at the end of a course but an instrument at every level of the structure, and each level's instrument feeds the one above it. Four terms run the lesson. A final assessment is the closing assessment of a course — a project, a presentation or a written exam (or a combination), confirming the course's outcomes. A progression gate is the stage-level review that decides whether you move from one stage to the next: a stage-gate portfolio review in which you present your stage projects and defend your engineering decisions. A rubric is a published scoring instrument — a named list of dimensions with weights — against which work is judged; the programme's flagship rubric scores the capstone. And a retake is the programme's remedy of record: retaking a module after a failed final assessment — the chapter's own gate scenario, which this lesson works in full. The lesson's three concepts run in order through its topics — assessment types, progression gates, academic honesty. The through-line artefact is the third piece of your orientation pack: an annotated assessment map for one sample course, which is also this lesson's submitted outcome. The objective, as the syllabus states it: learners will be able to explain the assessment model and what each progression gate requires. The lesson removes mystery from grading — because an assessment model you understand is an assessment model you can plan around."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: assessment in this programme is continuous, practical and cumulative — six levels, each with its own instrument, from lesson knowledge checks up to the demo-day capstone — and progression belongs to evidence you can present and defend, not to time served."
+        },
+        {
+          "t": "p",
+          "x": "First topic: where assessments appear in the structure — six levels, one instrument each, each level testing what the level below it assembled. At the lesson level: a hands-on activity plus knowledge checks inside the lesson — immediate practice and immediate feedback, which is why every lesson you have taken in this course ends with a quiz like this one. At the chapter level: chapter exercises, two to four per chapter, spanning the chapter's lessons — they confirm integrated understanding, that the lessons combine into one working idea. At the module level: a practical laboratory or activity set plus a module competencies checklist — confirming applied skill, that you can do, not just recall. At the course level: two to four practical assignments plus a final assessment (project, presentation or written exam) — confirming the course's stated outcomes. At the stage level: the stage-gate portfolio review — you present your stage projects and defend your engineering decisions; the gate makes the progression decision. At the programme level: the capstone delivery, its documentation package and the demo day — the job-readiness evidence itself. Read the six levels as one ladder of accumulation: the knowledge checks inside lessons are cheap and frequent; the final assessments are expensive and decisive; the capstone is the whole portfolio defending itself at once. Nothing at any level is a surprise format — the structure tells you in advance where every judgement will come from."
+        },
+        {
+          "t": "table",
+          "caption": "The six assessment levels (the programme's own architecture, Part I, section 8)",
+          "headers": [
+            "Level",
+            "Instrument",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Lesson",
+              "Hands-on activity and knowledge checks inside the lesson",
+              "Immediate practice and feedback"
+            ],
+            [
+              "Chapter",
+              "Chapter exercises (2–4 per chapter) spanning the chapter's lessons",
+              "Confirm integrated understanding"
+            ],
+            [
+              "Module",
+              "Practical laboratory / activity set and module competencies checklist",
+              "Confirm applied skill"
+            ],
+            [
+              "Course",
+              "2–4 practical assignments plus a final assessment (project, presentation or written exam)",
+              "Confirm course outcomes"
+            ],
+            [
+              "Stage",
+              "Stage-gate portfolio review: the learner presents stage projects and defends engineering decisions",
+              "Progression decision"
+            ],
+            [
+              "Programme",
+              "Capstone delivery, documentation package and demo day (rubric-published)",
+              "Job-readiness evidence"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Second topic: how final assessments differ from quizzes — because learners who have only known school exams habitually misread the difference. A lesson knowledge check is formative: short, frequent, low-stakes, designed for the moment of learning — it tells you whether today's idea landed while there is still time to go back, and a wrong answer costs you one minute of review. A final assessment is summative: it closes the course, confirms its outcomes, and feeds the portfolio that the stage gates and the job market will inspect. The formats differ accordingly. The knowledge check is a handful of questions with immediate feedback. The final assessment is one of three shapes — a project (working software or a deliverable artefact), a presentation, or a written exam — chosen by the course to match what the course actually taught; the architecture leaves the format to the course because a Python course's outcomes are buildable and a programme-fundamentals course's outcomes are partly written. Course A1, the worked example this lesson returns to below, uses the combination shape: a written assessment combining short-answer questions on the FDE role and the industry landscape with submission of the personal learning plan, reviewed against the course outcomes. The stakes differ too: the quiz retakes in a minute; the failed final assessment triggers the module retake path. And the purpose differs most of all — quizzes protect learning while it is forming; final assessments certify what learning has formed, in a form a stranger can inspect."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: progression gates and the retake policy. The progression gate is the stage's exit interview: a stage-gate portfolio review in which you present the stage's projects and defend the engineering decisions inside them. Presenting is not narrating — the reviewer will pick a design choice and ask why, will ask what you would do differently, will probe whether the artefacts are yours in the way that only a defence can test. That is the progression decision the gate makes, and its logic is the programme's assessment philosophy in miniature: evidence, not seat time. Now the retake policy, which the chapter's own example states plainly: retaking a module after a failed final assessment. The scenario runs like this. A learner — call him Daniel, mid-stage-two — fails the final assessment of a data-engineering module: the submitted pipeline does not run end to end, and the rubric's bar is a working artefact, not a nearly-working one. The failure is a fact, not a verdict: the module is retaken. What retaking means follows from everything the assessment model is: the module's laboratories and activity set are re-done, the competencies checklist is re-evidenced, and the final assessment is re-submitted — because the gate that eventually matters will review the artefact that works and the decisions you can defend, and the record must reflect what you can actually do. Two features of the policy deserve emphasis. First, a retake is a scheduled event, not a disgrace: the programme's cumulative design assumes some modules will need a second pass, and the honest learner plans for the possibility in the weekly schedule rather than hiding from it. Second, the gate does not accept promises: the re-submitted work must clear the same bar as the original, which is why the retake path is the model's quality guarantee rather than its loophole — the gate never signs off what the learner cannot defend."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: honest work in a portfolio-based programme — academic honesty, the syllabus's term for it — and why it is structural rather than merely moral. Start with the programme's pass rule, stated in its architecture: a learner passes with a complete capstone (at least 60% overall with no dimension below 40%), a portfolio of the seventeen projects, and a stage-gate record signed off across all four stages. Notice what the credential literally is: not a transcript of scores, but a portfolio of inspectable artefacts plus a record of defended decisions. Every piece of that credential is public-facing evidence — the portfolio exists to be shown to employers, the capstone exists to be demoed, the stage-gate record certifies that you stood in front of reviewers and answered for your choices. That structure makes dishonesty self-defeating in a way certificate programmes never manage: a claim you cannot defend fails exactly where the programme's own assessment is designed to test it — at the stage-gate walkthrough, where reviewers probe whether the artefacts are yours, and at the interview table, where the same probing is called a hiring process. A submitted project you did not build buys one stage-gate conversation of survival and then collapses; the artefact's author always shows under questioning. So the practical honesty rules of this programme follow from its structure: submit only work you can explain and modify on demand; let the record reflect what you can actually do — including failures retaken and cleared — because the portfolio's value is its inspectability; and treat every assignment as a future employer's interview question in advance. The programme that grades you on evidence cannot afford your embellishments, and neither can you."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: read one course syllabus and mark every assessment with its weight and format. The sample file is Course A1 — this course, whose syllabus you are two-thirds through. Read it as an assessment hunter, marking every place a judgement occurs. Course level: three practical assignments — the Role Analysis Brief (a two-page description of the FDE role including a day-in-the-life narrative and deliverable examples), the Industry Map Poster (a one-page map of the AI solutions industry with named companies in at least five segments), and the Personal Learning Plan (a stage-by-stage study plan with weekly workflow, portfolio targets and checkpoint reviews) — plus the final assessment: a written assessment combining short-answer questions on the FDE role and the industry landscape with submission of the personal learning plan, reviewed against the course outcomes. Chapter level: every chapter carries its own exercises — chapter A1-C01's included role-and-adjacency analysis, A1-C05's ranked use cases, this chapter's four exercises, from map annotation to portfolio teardown. Module level: each module closes with its laboratory and competencies checklist; module three's guided activities are the programme-map tour, the portfolio teardown, the study-workflow design studio and the learning-plan drafting workshop. Lesson level: every lesson's hands-on activity and knowledge check — twenty-five of them in this course alone. Now arrange the marks by the six levels and the course's assessment map stands complete: 25 lessons' checks feeding the chapter exercises, the exercises feeding the module checkpoints, the module checkpoints feeding three assignments and one final — and the whole course, in turn, is one piece of the stage-one gate. One reading of the weights and formats shows the shape of the course's own priorities: the assignments and final assessment carry the course decision, but they are built from — and cannot be crammed for — the 25 lesson-level practice rounds beneath them."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes about assessment. (1) Treating the quiz as the real assessment: knowledge checks are formative — cheap, frequent, forgiving; the portfolio-facing artefacts are what the gates inspect, so do not optimise the needle and neglect the record. (2) Discovering the assessments at week N: the syllabus is published in advance and the model is uniform — an annotated assessment map built in week one of any course is the cheapest study tool the programme offers. (3) Cramming for finals: final assessments confirm accumulated outcomes; a project cannot be crammed the night before because it is the nights before. (4) Treating a failed final assessment as the end: the retake path — retaking the module, re-evidencing the checklist, re-submitting — is the published remedy; what the programme never offers is a pass for attendance or a waiver of the bar. (5) Practising for the walkthrough as a performance: the stage-gate review tests authorship and reasoning, not rehearsal — a memorised defence collapses on the first follow-up question, an owned one survives them. (6) Polishing the portfolio at the end: seventeen projects are 'anchored' one per stage-growth-point in the architecture; evidence accretes or it does not exist."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: complete an assessment-finding exercise on a sample course file and list the gate requirements. Take a course syllabus — Course A1's, following the demonstration, or any course's syllabus in the programme map you printed last lesson — and work through it with a marker: every knowledge check, every chapter exercise, the module laboratory and competencies checklist, the two-to-four assignments, the final assessment with its format and what it submits. Then, beside the course column, write the gate requirements: what the stage-gate review at this course's stage boundary will ask you to present (the stage's projects) and defend (the engineering decisions inside them), and what the programme-level pass rule demands overall — the complete capstone at 60 percent with no dimension below 40, the seventeen-project portfolio, the stage-gate record signed off across all four stages. The submitted outcome of this lesson is the annotated assessment map: one page, six levels, the sample course's instruments marked with formats, and the gate requirements listed where you will see them when you plan your weeks. It becomes the third piece of the orientation pack — the map told you where you are going, the letter said who arrives, and the assessment map says how the journey will be judged."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Build the annotated assessment map for Course A1: mark every assessment in the course by level and format, then list what the stage-one progression gate and the programme-level pass rule require.",
+          "hint": "Use the six levels as your map's rows: lesson, chapter, module, course, stage, programme. At the course level, Course A1's syllabus names three practical assignments and one final assessment — list each with its format. For the gate: a stage-gate portfolio review means presenting the stage's projects and defending engineering decisions. For the programme: the pass rule has three parts — capstone threshold, portfolio, and stage-gate record.",
+          "solution": "A model completion. Lesson level: 25 lessons, each with a hands-on activity and a knowledge check — immediate feedback, no weight in the course decision, but they are the practice the higher levels draw on. Chapter level: chapter exercises in all 8 chapters (2–4 each) — A1's include the Role Analysis feeding the first assignment, the use-case ranking of chapter five, and this chapter's map annotation, letter, assessment map and teardown notes. Module level: three modules, each closing with a laboratory/activity set and a competencies checklist — module three's are the programme-map tour, portfolio teardown, workflow design studio and learning-plan workshop. Course level: three assignments — the Role Analysis Brief (two pages, written), the Industry Map Poster (one page, visual) and the Personal Learning Plan (stage-by-stage plan, written) — plus the final assessment: a written assessment combining short-answer questions with submission of the personal learning plan. Stage level: the S1 stage-gate portfolio review — present the stage's projects (including A1's assignments) and defend the engineering decisions in them. Programme level: capstone at demo day scored on the published rubric, at least 60% overall with no dimension below 40%; a portfolio of the seventeen projects; a stage-gate record signed off across all four stages. What the map itself teaches: Course A1's decision rests on three assignments and one final, all four of which are built from — and inseparable from — the 25 lesson-level rounds beneath them; and the course, in turn, is one input to a gate that reviews evidence, not effort."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: assessment is continuous, practical and cumulative, and it appears at six levels — lesson (hands-on activity and knowledge checks), chapter (2–4 exercises), module (laboratory and competencies checklist), course (2–4 assignments plus a final assessment), stage (the stage-gate portfolio review), programme (capstone delivery, documentation package and demo day). Second: a quiz is formative — immediate, low-stakes, protective of learning; a final assessment is summative — it closes a course as a project, a presentation or a written exam (or a combination, as in Course A1's written-plus-plan format). Third: the progression gate is a portfolio review with a defence — you present the stage's projects and answer for your engineering decisions; the gate decides progression on evidence. Fourth: the retake policy is the chapter's named scenario: retaking a module after a failed final assessment — re-doing the work, re-evidencing the checklist, re-submitting against the same bar, because the gate never signs off what you cannot defend. Fifth: the pass rule is three-part — a complete capstone (at least 60% overall, no dimension below 40%), the seventeen-project portfolio, and the stage-gate record signed off across all four stages. Sixth: honesty is structural in a portfolio-based programme — the credential is inspectable evidence, so work you cannot explain fails where the programme is designed to catch it: the stage-gate walkthrough and the interview that follows graduation."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: read any course syllabus in the programme and know instantly where its judgements live and in what format — then plan your weeks around the assessment map instead of discovering deadlines; and use the six-level model to decode any training scheme, vendor certification or customer upskilling programme you meet later, because 'where are the checkpoints and what do they inspect?' is always the first honest question. Advanced applications, for the programme and the job: the stage-gate walkthrough is a rehearsal for every customer demo, steering-committee review and incident post-mortem of the FDE career — presenting work and defending decisions under questioning is the job's weekly rhythm, and the retake discipline (re-do the work, keep the bar, keep the record honest) is exactly how production incidents are remediated; and the assessment map habit — instrument the journey before walking it — scales to engagement planning: a discovery-phase FDE maps a customer's approval gates the same way this lesson mapped the programme's. The next lesson turns to the evidence itself: portfolio-first learning, why the programme ties every course to public, inspectable artefacts, and how to reverse-engineer the portfolios that win offers."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "At which levels does assessment appear in the programme's structure, and with what instruments?",
+          "options": [
+            "Only two levels: quizzes during courses and one final exam at the end of the programme",
+            "Six levels — lesson (hands-on activity and knowledge checks), chapter (2–4 exercises), module (laboratory and competencies checklist), course (2–4 assignments plus a final assessment), stage (stage-gate portfolio review), programme (capstone delivery, documentation package and demo day)",
+            "Four levels — one per stage, each ending in a written exam",
+            "Three levels — quizzes, group projects and a capstone defence, with no stage-level review"
+          ],
+          "answerIdx": 1,
+          "explanation": "The architecture's assessment table is one ladder of accumulation: cheap frequent checks at the lesson level confirm each sitting; chapter exercises confirm integrated understanding; module laboratories confirm applied skill; course assignments and finals confirm course outcomes; the stage-gate review makes the progression decision; and the capstone with its documentation package and demo day provides the job-readiness evidence. Continuous, practical, cumulative — one instrument per level, nothing at any level a surprise.",
+          "simplerExample": "Reread the six levels as one ladder: lesson (hands-on activity and knowledge checks), chapter (2–4 exercises), module (laboratory and competencies checklist), course (2–4 assignments plus a final assessment), stage (the stage-gate portfolio review), programme (capstone, documentation package, demo day) — continuous, practical, cumulative.",
+          "nextChallenge": "Next challenge: place Course A1's own instruments on the ladder — 25 lesson checks, eight chapters' exercises, three module checkpoints, three assignments plus one written-with-plan final — then say which single instrument decides the course (the final assessment) and which one decides the stage (the portfolio review)."
+        },
+        {
+          "position": 2,
+          "prompt": "How do final assessments differ from lesson knowledge checks?",
+          "options": [
+            "They do not differ — both are quizzes with the same stakes and format",
+            "Final assessments are easier because they come after the quizzes have prepared the learner",
+            "A knowledge check is formative — short, frequent, low-stakes, immediate feedback that protects learning while it forms; a final assessment is summative — it closes the course as a project, presentation or written exam (or a combination), confirms the course's outcomes, and feeds the portfolio the gates inspect",
+            "Knowledge checks are graded and recorded; final assessments are practice only"
+          ],
+          "answerIdx": 2,
+          "explanation": "The difference is format, stakes and purpose. Quizzes are formative: a wrong answer costs a minute of review and tells you what to re-read. Finals are summative: the format is chosen to match the course's outcomes (Course A1 combines short-answer questions with submission of the personal learning plan), the result feeds the portfolio, and a failure triggers the module retake path rather than a minute of review.",
+          "simplerExample": "Reread the formative-versus-summative split: the knowledge check is short, frequent and low-stakes — a wrong answer costs a minute of review; the final assessment closes the course as a project, presentation or written exam and feeds the portfolio the gates inspect.",
+          "nextChallenge": "Next challenge: name Course A1's final-assessment format from its syllabus (a written assessment combining short-answer questions with submission of the personal learning plan) and explain why that combination matches what this course teaches — knowledge claims plus a working artefact."
+        },
+        {
+          "position": 3,
+          "prompt": "What does a progression gate require, and what happens after a failed final assessment?",
+          "options": [
+            "The gate requires a minimum attendance record; a failed final assessment ends the programme",
+            "The gate requires a fee and a renewal application; failed assessments are bought back",
+            "The gate is a stage-gate portfolio review: you present the stage's projects and defend your engineering decisions; after a failed final assessment the module is retaken — work re-done, checklist re-evidenced, final assessment re-submitted against the same bar, because the gate signs off only what you can present and defend",
+            "The gate requires only the capstone demo; module failures are waived if the learner passes the next module"
+          ],
+          "answerIdx": 2,
+          "explanation": "The progression decision belongs to evidence, not seat time: the stage-gate review presents the stage's projects and probes the decisions inside them. The retake path — the chapter's own gate scenario — keeps the programme's bar intact: a failed final assessment means retaking the module, because the portfolio, the signed-off stage-gate record and the job market will all inspect what you can actually do.",
+          "simplerExample": "Reread the gate scenario: Daniel fails the data-engineering module's final assessment because the pipeline does not run end to end — the module is retaken, the checklist re-evidenced, the final re-submitted against the same bar, because the gate signs off only what the learner can present and defend.",
+          "nextChallenge": "Next challenge: state the programme-level pass rule in three parts (a complete capstone — at least 60 percent overall, no dimension below 40; the seventeen-project portfolio; the stage-gate record signed off across all four stages) and explain why honesty is structural rather than moral — the credential is inspectable evidence, so unownable work fails exactly where it is tested."
+        }
+      ],
+      "position": 3
+    },
+    {
+      "code": "fda-22",
+      "courseCode": "fde_a1",
+      "stageNumber": 19,
+      "moduleTitle": "Programme Roadmap, Portfolio-First Learning and Personal Study System",
+      "chapterTitle": "The Programme Roadmap: Stages, Schools and Portfolio-First Learning",
+      "title": "Portfolio-First Learning: Evidence over Certificates",
+      "minutes": 60,
+      "objectives": [
+        "Explain portfolio-first learning and why engineering hiring rewards inspectable evidence over certificates",
+        "Name the portfolio artefact types — projects, write-ups and demos — and the role GitHub Pages plays in publishing them",
+        "Reverse-engineer exemplar portfolios: structure, habits and the signals they send to hiring readers",
+        "Apply portfolio-first habits during coursework so every course leaves behind public, inspectable evidence"
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "The previous lesson ended at the assessment model's top rung — a credential made of inspectable artefacts. This closing lesson of the chapter names that design principle outright: portfolio-first learning, the method by which every course in the programme contributes public, inspectable evidence of ability, so that the artefacts and the learning grow together instead of the artefacts being assembled in a panic at the end. Four terms run the lesson. A portfolio is the public collection of that evidence — in engineering, typically a personal website plus a code repository a stranger can browse. An artefact is one inspectable piece of ability: a working project, a write-up, a demo. A write-up is the short reflection post that accompanies a project — what was built, the decisions and trade-offs, what failed and what was learned — the artefact that turns code into engineering evidence. And GitHub Pages is the free static-site publishing service the programme names as its portfolio-publishing tool: a GitHub account, a repository and a switch — and the portfolio is on the public internet. The through-line artefact is the fourth and final piece of your orientation pack: teardown notes on one exemplar portfolio, with five reusable patterns — which is also this lesson's submitted outcome: learners produce teardown notes with five patterns to adopt in their own portfolio — in your case, five patterns aimed at the portfolio you seed this week. The objective, as the syllabus states it: learners will be able to explain portfolio-first learning and identify strong portfolio patterns."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "The one sentence to carry with you: portfolio-first means every course leaves behind public, inspectable evidence — seventeen graded projects with write-ups and demos — because in engineering hiring the question is never what you were taught but what you can show."
+        },
+        {
+          "t": "p",
+          "x": "First topic: why portfolios beat certificates in engineering hiring. Begin with what a certificate signals: attendance and a passed test — claims about exposure. Begin with what an artefact signals: a specific thing that exists, that runs, that a stranger can open, read and judge. Hiring for engineering roles is evidence work because the job itself is evidence work — an FDE's week is spent demonstrating: pilots that run on the customer's data, demos that show the system working, metrics that show it keeping its promises. The buyer personas of lesson A1-C06-L01 should return to mind here: every one of them asked for evidence before commitment — the innovation lead's working pilot, the operations VP's baseline and movement, the CIO's audit-ready documentation. Hiring managers run the same logic on candidates: the phrase 'I have experience with RAG' answers nothing; a repository with a grounded assistant, its evaluation results and a write-up on the retrieval trade-offs answers nearly everything. This is the concept the syllabus calls hiring signals: the cues a hiring reader gathers from what you show — deployed work signals delivery ability, write-ups signal engineering judgement, honest failure notes signal maturity. Certificates answer the recruiter's first filter, occasionally; portfolios answer the interview's every question, repeatedly. And there is a second, quieter reason: a certificate says the learning happened to you; a portfolio says the work happened through you — and employers are hiring the second thing."
+        },
+        {
+          "t": "p",
+          "x": "Second topic: portfolio artefact types — projects, write-ups and demos, the three-form evidence set this programme builds. A project is the working artefact itself: the repository with the code, the data pipeline, the application. A strong project artefact is runnable by a stranger — a readme that says what it is, how to start it, what it does; dependencies declared; no laptops-only excuses. A write-up is the reflection post beside the project: what problem it solves, the two or three real decisions and their trade-offs, what broke and how it was found, what would be done differently — written for the reader who wants to know how you think, not just what you shipped. The write-up is what separates a portfolio from a gallery: code shows the result; the write-up shows the engineer. A demo is the artefact in motion: a short recorded walkthrough — the screen, the click path, the outcome — the closest thing a website visitor gets to a live demonstration, and the artefact an FDE will produce weekly for customers from the first pilot onward. GitHub Pages is where the set lives: a portfolio site on a subdomain, built from the same GitHub account that hosts the code, so the site, the repositories and the commit history present one continuous body of evidence — and because the programme lists GitHub Pages among Course A1's own tools, the publishing platform is part of the curriculum, not an extra. The three forms answer the three questions every hiring reader asks: can you build it (project), can you reason about it (write-up), can you show it working (demo)."
+        },
+        {
+          "t": "p",
+          "x": "Third topic: reverse-engineering three exemplar portfolios — the syllabus's method for learning the patterns from the real thing. The technique is a teardown: open a portfolio, read it the way a hiring reader would — about page first, then two or three project cards, then one write-up end to end — and write down what worked, what confused you and what you would steal. Three exemplars, three different lessons. Exemplar one: a career-switcher's FDE-track portfolio — the strongest of the three, and worth a full walkthrough in this lesson's demonstration — with an about page that names the transition plainly, a study journal, and a stage-by-stage accumulation of artefacts: small tested programs and Git fluency first, then a full-stack app with a real schema, then a deployed RAG assistant with evaluation results, monitoring and a runbook, and finally the capstone engagement. Exemplar two: a new-graduate software engineer's portfolio — the discovery here is discipline: only four projects, each with a one-line claim, a repository link, a two-paragraph write-up and a recorded demo; nothing unfinished is visible, and the about page reads like a person you could sit next to. Its weakness is instructive too: no write-up ever mentions a failure, which reads as either luck or concealment, and the reader suspects the second. Exemplar three: a data analyst's portfolio — the discovery is the evidence pattern: every project leads with a business question and closes with a measured answer, each chart carries one sentence of interpretation, and the write-ups cite their data sources. Its weakness: no deployed application and no demo — for an FDE role, the missing third artefact form would be a rejection reason, which is exactly the kind of judgement a teardown teaches you to make about your own portfolio."
+        },
+        {
+          "t": "p",
+          "x": "Fourth topic: portfolio-first habits during coursework — the daily practice that makes the method real. The programme's architecture states the anchor: seventeen graded projects build the portfolio, each scoped so it can be completed with the skills taught up to that point, and each adding one more dimension of professional realism — code review, client briefs, evaluation, deployment — until the capstone replicates a complete customer engagement from discovery to demo day. That ladder only accumulates if the habits hold, so the habits are the curriculum: publish from week one — the programme's stated expectation for Course A1 is a seeded portfolio with a study journal and a first published artefact, not a portfolio deferred to week 44; finish visibly — every finished assignment is committed to its repository with a readme, because an assignment in a folder is homework, while an assignment in a repository with a readme is evidence; write the write-up while the work is fresh — the trade-offs you can defend today are half-forgotten in a month, and the write-up is also a stage-gate walkthrough rehearsal; demo on a schedule — a two-minute recording at each project's close, the same muscle the demo day and every customer demo will use; and keep the study journal running — the reflection habit that gives the write-ups their honesty. Then the connective habit that binds the whole orientation pack: the annotated map's interest marks, the graduation letter's capability sentences and the assessment map's checkpoints are themselves portfolio raw material — evidence of professional habits before the technical evidence is deep. The through-line of module three completes here: map, letter, assessment map and teardown notes are the four inputs module three's next chapter turns into the Personal Learning Plan — Course A1's third assignment, due with the final assessment."
+        },
+        {
+          "t": "p",
+          "x": "Now the syllabus's own demonstration, worked in full: the teardown of an exemplar junior portfolio showing projects, reflection posts and a clear about page — exemplar one, the career-switcher graduate of this very programme, showing what was added at each stage (the chapter's own example: an exemplar graduate portfolio showing what was added at each stage). Open it as the hiring reader. The about page: three sentences — who (a career switcher from customer-operations into AI engineering), what (an FDE-track graduate, programme completed), where (the portfolio, the repositories, a contact link) — plus a one-paragraph story that names the switch without apologising for it; no certificate wall, no skill-percentile bars, one link to the study journal. Stage-one section: not a gallery — evidence of fluency: three small projects, each with tests and a readme, commit histories that show weeks of steady work rather than one panicked weekend, one write-up honestly titled 'What I got wrong about Git branches'. Stage-two section: the full-stack app — schema design, a documented API, a usable frontend, a repeatable data pipeline — with the write-up's centrepiece being a trade-off the learner actually argued about (why the schema was normalised one step less than textbook). Stage-three section: the flagship — the deployed RAG assistant: public URL, evaluation results in a table, monitoring screenshots, the runbook as its own artefact, a two-minute demo recording, and a write-up that walks the retrieval design and reports where it failed and what the failure cost. Stage-four section: the capstone engagement — the simulated customer's brief, the discovery notes, the scoped design, the delivered solution, the demo-day recording. Read as one page, the portfolio tells the exact story the graduation letter told — capabilities with artefacts attached at every stage. Now the teardown's list: what this portfolio teaches is not talent but method — publish early, keep the claims verifiable, pair every project with reasoning and a recording, admit one failure per stage. That method is what the hands-on work now makes yours."
+        },
+        {
+          "t": "table",
+          "caption": "The teardown at a glance: the exemplar graduate portfolio, read stage by stage (chapter example: what was added at each stage)",
+          "headers": [
+            "Stage section",
+            "Artefacts added",
+            "Signals sent"
+          ],
+          "rows": [
+            [
+              "S1 — foundations",
+              "Three small tested programs; terminal and Git fluency evidence; steady commit histories; one honest 'what I got wrong' write-up",
+              "Real habits, real beginners' honesty; the learner can be trusted with basics"
+            ],
+            [
+              "S2 — core engineering",
+              "Full-stack app: schema, documented API, frontend, pipeline; write-up on the schema trade-off",
+              "Can build working systems against data and argue the design"
+            ],
+            [
+              "S3 — AI engineering",
+              "Deployed RAG assistant: public URL, evaluation table, monitoring screenshots, runbook, demo recording, failure analysis",
+              "Can deliver and stand behind production-shaped AI work"
+            ],
+            [
+              "S4 — customer delivery",
+              "Capstone engagement: customer brief, discovery notes, scoped design, delivered solution, demo-day recording",
+              "Has run the full FDE arc, not just the technical half"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common portfolio mistakes. (1) The tutorial clone: a portfolio of follow-along projects proves you can follow, not that you can build — every project needs one decision you made yourself and can defend. (2) Code without write-ups: repositories of silence — the hiring reader skims, shrugs and leaves; the write-up is where the engineer is visible. (3) The certificate-first page: a wall of course-completion badges with no artefacts inverts the portfolio-first principle — move evidence up, certificates down, or better, out. (4) The abandoned-repo look: last commit eleven months ago reads as a dead portfolio; the study journal and steady histories fix this without new projects. (5) Demos that are screenshots: static images prove nothing runs; the two-minute recording is the minimum viable demo. (6) Waiting for the finish line: portfolios assembled in week 44 have three projects and visible panic; the programme's ladder — one dimension of realism at a time — only works if the publishing habit starts now, in week one, with the first published artefact."
+        },
+        {
+          "t": "p",
+          "x": "Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: write teardown notes on one exemplar portfolio and list five reusable patterns. Choose one real junior portfolio — a career-switcher's, a new graduate's, a data analyst's, anyone roughly one step ahead of where you will be at graduation — and read it as this lesson modelled: about page first, then two or three project cards, then one write-up end to end, then the overall structure. The teardown notes have three required parts: the structure map (what sections exist, in what order, what sits on the front page); the evidence audit (for each artefact: which of the three forms it takes — project, write-up, demo — and whether it is actually inspectable, or merely claimed); and the pattern list — exactly five patterns you will adopt, each phrased as an instruction to yourself ('every project gets a two-paragraph write-up before it counts as done'), not as praise ('nice layout'). Be as hard-nosed as the hiring reader: a portfolio you admire but cannot convert into five instructions for yourself is an afternoon's entertainment, not a teardown. The completed teardown notes are the fourth piece of the orientation pack and this lesson's submitted outcome — and they double as the design brief for the portfolio you seed this week."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Complete the teardown: pick an exemplar junior portfolio, map its structure, audit its evidence, and extract exactly five reusable patterns phrased as instructions to yourself.",
+          "hint": "Start from the three artefact forms when auditing: for every project card ask — is the repository link there and runnable, is there a write-up that shows reasoning, is there a demo that shows motion? Look for what is missing as hard as what is there: the data-analyst exemplar in this lesson lost an FDE job race on the missing third form. For patterns, prefer structure and habits over aesthetics — layout is taste, method is transferable; and phrase each one so that following it in week six is as easy as in week one.",
+          "solution": "A model completion, taken against the career-switcher exemplar of the demonstration. Structure map: one page, about section first with the three sentences and the switch named plainly; four stage sections; study journal linked once; contact link visible without scrolling; no certificates section anywhere on the front page. Evidence audit: nine artefacts total — three small S1 programs (projects yes, write-ups one, demos no: acceptable at that level); the S2 full-stack app (project, write-up, demo all present); the S3 RAG assistant (all three forms plus evaluation table and runbook — the strongest card); the capstone (project, write-up, demo-day recording); study journal (the connective tissue). Two weaknesses found: the S1 projects lack demos — fine, they are fluency evidence — and one write-up buries its best trade-off in the last paragraph, a reminder that hiring readers skim front-loaded. Five reusable patterns, phrased as instructions: (1) 'Name the switch on the about page in three sentences — who I was, what I can do now, what is on this site.' (2) 'No project counts as done until repository, readme and write-up exist; the demo recording closes the big ones.' (3) 'One honest failure note per stage section — the readers who matter trust the portfolio that admits a mistake.' (4) 'Front-load every write-up: decision, trade-off, result in the first paragraph; the defence details go below.' (5) 'Publish in week one and let the commit history be the proof of pace — the portfolio grows with me, not after me.' Note how the five patterns, followed literally, would have produced the exemplar you just tore down — that is the test of a real teardown."
+        },
+        {
+          "t": "p",
+          "x": "Revision — the six points to keep. First: portfolio-first learning means every course contributes public, inspectable evidence — the artefacts accumulate with the learning, and the programme anchors that accumulation in seventeen graded projects that grow one dimension of professional realism at a time until the capstone. Second: portfolios beat certificates because engineering hiring is evidence work — the same buyer-persona logic (pilot before contract, results before belief) that governs enterprise AI purchases governs hiring decisions. Third: the evidence set has three forms — project (runnable work), write-up (visible reasoning, trade-offs and honest failure notes) and demo (the artefact in motion) — published on GitHub Pages from the same account that hosts the code. Fourth: teardown is the learning method — read exemplar portfolios as a hiring reader, audit what is present, missing and claimed, and convert admiration into five self-instructions. Fifth: the habits are publish from week one (a seeded portfolio with a study journal and a first published artefact), finish visibly, write the write-up while the work is fresh, demo on a schedule, and keep the journal running. Sixth: this lesson completes the orientation pack — annotated map, graduation letter, assessment map, teardown notes — the four inputs to the Personal Learning Plan that Course A1's final assessment asks you to submit."
+        },
+        {
+          "t": "p",
+          "x": "The FDE connection — where this material is used after today. Basic applications, already within reach: seed your own portfolio this week — the GitHub account, the Pages site, the study journal, the first published artefact — because week one is when the programme's own expectation places it; and use the teardown method on any portfolio or project page you meet from now on, including your own after every stage. Advanced applications, for the programme and the job: planning capstone direction from the first weeks — the interest marks on your map and the patterns on your teardown list are the capstone's earliest design inputs; and on the job, the three artefact forms are the FDE's weekly currency — pilots are projects, the weekly status email and decision records are write-ups, customer demos are demos — so the portfolio habit is not preparation for the job, it is the job, practised at learning pace. The next chapter closes Course A1 by making the study system itself the subject: the weekly workflow, the learning environment, and the Personal Learning Plan that assembles everything this module has built."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What is portfolio-first learning, and why does the programme adopt it?",
+          "options": [
+            "A method where certificates are collected first and projects are added after graduation, because employers filter on credentials",
+            "A method in which every course contributes public, inspectable evidence of ability — seventeen graded projects with write-ups and demos — because engineering hiring rewards what a stranger can open, read and judge, and the artefacts must grow with the learning rather than be assembled at the end",
+            "A method of keeping all work private until an employer asks to see it, to protect intellectual property",
+            "A method of listing course names and hours completed on a single-page CV"
+          ],
+          "answerIdx": 1,
+          "explanation": "Portfolio-first inverts the usual order: instead of learning first and proving later, the evidence accretes with the coursework — which is also why the programme's project ladder adds one dimension of realism per step and expects a seeded portfolio with a study journal from week one. The buyer-persona logic of this module explains why: every enterprise buyer asked for evidence before commitment, and so does every hiring manager.",
+          "simplerExample": "Reread the evidence logic: a certificate signals attendance and a passed test; an artefact signals a specific thing that exists, runs and can be judged — and hiring runs the same buyer-persona logic as enterprise AI purchases, where every persona demanded evidence before commitment.",
+          "nextChallenge": "Next challenge: for each of the three artefact forms (project, write-up, demo), say which hiring question it answers — can you build it, can you reason about it, can you show it working — then name the publishing service the programme uses to put all three on the public internet (GitHub Pages, from the same account that hosts the code)."
+        },
+        {
+          "position": 2,
+          "prompt": "What are the three portfolio artefact types, and what does each one prove?",
+          "options": [
+            "Diplomas, references and work samples — proving attendance, reputation and effort",
+            "Projects, write-ups and demos — the project proves you can build it (runnable work), the write-up proves you can reason about it (decisions, trade-offs, honest failure notes), the demo proves you can show it working (the artefact in motion)",
+            "Code, comments and commits — proving syntax knowledge, documentation skills and activity",
+            "Wireframes, mockups and mood boards — proving design sensibility"
+          ],
+          "answerIdx": 1,
+          "explanation": "The three forms answer the hiring reader's three questions in order: can you build it, can you think about it, can you show it. GitHub Pages publishes the set from the same account that hosts the code — site, repositories and commit history presenting one continuous body of evidence. The data-analyst exemplar in the lesson failed the FDE test on exactly the missing form: no deployed application, no demo.",
+          "simplerExample": "Reread the exemplar's structure: an about page naming the switch in three sentences, four stage sections mirroring the programme's growth arc, nine artefacts each paired with reasoning, one honest failure note per stage, and no certificate wall anywhere on the front page.",
+          "nextChallenge": "Next challenge: run the evidence audit on the data-analyst exemplar — business questions, measured answers, sourced charts, but no deployed application and no demo — and say in one sentence why that missing third form is a rejection reason for an FDE role specifically."
+        },
+        {
+          "position": 3,
+          "prompt": "In the teardown of the exemplar graduate portfolio, what did the stage-by-stage sections demonstrate?",
+          "options": [
+            "That portfolios should hide early-stage work to appear more professional",
+            "That certificates earned at each stage should be displayed prominently alongside project work",
+            "That each programme stage left visible, stage-appropriate evidence — small tested programs and Git fluency after S1, a full-stack app with a schema trade-off write-up after S2, a deployed RAG assistant with evaluation, monitoring and a runbook after S3, and the complete customer capstone after S4 — which is the portfolio mirroring the programme's growth arc",
+            "That only the capstone matters and the earlier stages should be compressed into one line"
+          ],
+          "answerIdx": 2,
+          "explanation": "The exemplar's structure reproduced the graduation-letter arc from the previous lesson — capabilities with artefacts attached at every stage. The teardown's lesson is method, not talent: publish early, keep claims verifiable, pair every project with reasoning and a recording, and admit one failure per stage — the five patterns the hands-on teardown converts into instructions for your own portfolio, seeded in week one.",
+          "simplerExample": "Reread the habit list: publish from week one (a seeded portfolio with a study journal and a first published artefact), finish visibly (assignment in a folder is homework; assignment in a repository with a readme is evidence), write the write-up while the work is fresh, demo on a schedule, keep the journal running.",
+          "nextChallenge": "Next challenge: convert two of the five model teardown patterns into calendar commitments — when, in your actual week, each happens — then note how the orientation pack (map, letter, assessment map, teardown notes) feeds the Personal Learning Plan that Course A1's final assessment asks you to submit."
+        }
+      ],
+      "position": 4
     }
   ],
   "quizzes": [
@@ -12966,6 +13557,210 @@
           "explanation": "A map is a set of claims about people, and claims made alone inherit their author's blind spots. The peer review asks who is missing, whose position is a guess, where the map disagrees with the org chart, and whether the RACI and cadence rules held — the four questions that keep a working document honest enough to run an engagement on.",
           "simplerExample": "Reread the two RACI rules: exactly one Accountable per task — when two are accountable neither is — and Consulted is before while Informed is after; the difference is timing, not politeness, and the customer owns outcomes while the vendor does the work.",
           "nextChallenge": "Next challenge: from the five Meridian tasks, name each Accountable in order — the operations VP for the sample and criteria, the operations manager for training, the VP again for the weekly review, the CIO for the contract close, and the CIO for go/no-go — and say in one sentence why the FDE is Responsible for almost everything and Accountable for nothing on the customer's side."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-19",
+      "kind": "lesson_check",
+      "lessonCode": "fda-19",
+      "title": "Knowledge check — Programme Architecture: Stages, Schools and the Hour Map",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Which statement correctly describes the programme's structure and scale?",
+          "options": [
+            "Four stages hold 18 schools, which hold 42 courses; the courses stack into 109 modules, 288 chapters and 988 lessons, totalling 1,130 guided hours over 48 weeks",
+            "Four stages hold 42 schools, which hold 18 courses; the courses stack into 288 modules and 988 chapters, totalling 940 guided hours over 36 weeks",
+            "Twelve stages hold 18 schools and 109 courses, with 988 guided hours spread over 24 weeks",
+            "Four schools hold 42 courses, each course divided into four stages, totalling 1,130 guided hours over 48 weeks"
+          ],
+          "answerIdx": 0,
+          "explanation": "The hierarchy is the address system you navigate by: programme → stage → school → course → module → chapter → lesson. Four stages (S1–S4) contain 18 schools (A–R), which contain 42 courses, which contain 109 modules, 288 chapters and 988 lessons — 1,130 guided hours across the 48-week recommended sequence. Every number here is a navigation fact, not trivia: you will cite codes like A1-C07-L01 for the rest of the programme.",
+          "simplerExample": "Reread the ladder of counts: 4 stages hold 18 schools, which hold 42 courses, which hold 109 modules, 288 chapters and 988 lessons — and 1,130 guided hours over 48 weeks. Every level has a stable code, so A1-C07-L01 is an address, not a label.",
+          "nextChallenge": "Next challenge: locate three codes on the map unaided — the flagship RAG build course (K2, week 29, School K, stage three), the programme's core language course (C1, weeks 6–8, School C, stage one) and the capstone (R1, weeks 44–47, School R, stage four) — then say what each one's placement proves about the no-skipped-prerequisites design."
+        },
+        {
+          "position": 2,
+          "prompt": "How do the 1,130 guided hours distribute across the four stages, and what pace does that imply?",
+          "options": [
+            "Equally: about 282.5 hours per stage, roughly 24 hours a week throughout",
+            "S1 270 h (12 weeks), S2 220 h (9 weeks), S3 405 h (17 weeks), S4 235 h (10 weeks) — about 23-24 hours a week at the recommended full-time pace; stage three alone is roughly 36 percent of the programme",
+            "Stage one carries half the hours because foundations are longest; the remaining three stages share the rest equally",
+            "S1 405 h, S2 235 h, S3 220 h, S4 270 h — front-loaded so the programme gets harder to leave"
+          ],
+          "answerIdx": 1,
+          "explanation": "The hour map is 270 + 220 + 405 + 235 = 1,130. No stage is far from the ~23.5-hour weekly average — the pace is deliberately even — but the missions differ wildly, and stage three's 405 hours over 17 weeks make it the programme's centre of gravity, holding seven of the eighteen schools. A part-time learner at 12–15 hours a week walks the same order in roughly eight to nine more months.",
+          "simplerExample": "Reread the hour arithmetic: 270 + 220 + 405 + 235 = 1,130 hours, and 1,130 ÷ 48 is about 23.5 hours a week — no stage strays far from that band (22.5, 24.4, 23.8, 23.5), which is the even-pace design working as intended.",
+          "nextChallenge": "Next challenge: state which single stage holds roughly 36 percent of the programme's hours (stage three, 405 of 1,130) and which school is the largest (School C, 105 hours), then explain why the three-week Python block in weeks 6–8 is the foundation everything else stands on."
+        },
+        {
+          "position": 3,
+          "prompt": "In the demonstration walk, where do Python, SQL and RAG each appear on the programme map, and what does their placement show?",
+          "options": [
+            "Python, SQL and RAG all appear together in stage three, since all three are AI-era skills",
+            "Python in School C of stage one (courses C1–C3, weeks 6–10), SQL in School E of stage two (courses E1–E3, weeks 13–15), RAG in School K of stage three (courses K1–K2, weeks 28–29) — each mark sits on its prerequisites, showing the no-skipped-prerequisites design",
+            "Python and SQL start in stage one; RAG starts in stage four alongside the capstone",
+            "The three skills are electives available at any stage after the first month"
+          ],
+          "answerIdx": 1,
+          "explanation": "Python begins at C1 (the programme's three-week core language course) and keeps returning as the working language of E3 and F2; SQL is the stage-two E-school run; RAG is the week 28–29 flagship inside School K. The spacing is the architecture's proof of its first design principle — no skipped prerequisites: RAG arrives only after embeddings, LLM engineering, APIs, SQL and Python are already in place.",
+          "simplerExample": "Reread the demonstration walk's spacing: Python begins in stage one (C1–C3, weeks 6–10), SQL arrives in stage two (E1–E3, weeks 13–15), and RAG is staged three's flagship (K1–K2, weeks 28–29) — each mark sits on the prerequisites the earlier marks planted.",
+          "nextChallenge": "Next challenge: name the prerequisite chain under week-29 RAG in order — Python (week 6), SQL (week 13), APIs (G1, week 20), LLM engineering (J1–J2, weeks 26–27), embeddings and vector databases (K1, week 28) — then say in one sentence what would collapse first if the chain were skipped."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-20",
+      "kind": "lesson_check",
+      "lessonCode": "fda-20",
+      "title": "Knowledge check — Stage-by-Stage Tour: From Computing Foundations to Customer Delivery",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What does each programme stage add to the learner's capabilities, in order?",
+          "options": [
+            "S1: theory of computation; S2: database administration; S3: prompt writing; S4: project management",
+            "S1: engineering literacy — Python, terminal, Git, how machines and networks work; S2: building working systems — schema, SQL, APIs, full-stack apps; S3: AI application engineering — ML, LLMs, RAG, agents, cloud deployment, operations; S4: customer-facing delivery — discovery, design, communication, the capstone",
+            "S1: all programming languages; S2: all databases; S3: all AI models; S4: all customer work",
+            "S1: soft skills only; S2: programming; S3: cloud; S4: the capstone"
+          ],
+          "answerIdx": 1,
+          "explanation": "Each stage ends with a new honest capability sentence: after S1 you can write and manage real programs; after S2 you can build working software systems against data; after S3 you can build, evaluate and deploy a grounded AI application with tests, monitoring and a runbook; after S4 you have run a complete customer engagement through demo day. The nouns grow — program, system, deployed system, engagement — which is the growth arc the stage-gate reviews verify.",
+          "simplerExample": "Reread the four stage sentences: after S1 you can write and manage real programs, in the terminal, in Git; after S2 you can build a working system — schema, API, frontend, pipeline; after S3 you can build, evaluate and deploy a grounded AI application with tests, monitoring and a runbook; after S4 you have run discovery through demo day.",
+          "nextChallenge": "Next challenge: write your own one-sentence version of what changes at each stage transition — program, system, deployed system, customer engagement — then check each sentence names an artefact a stranger could inspect, not a topic you studied."
+        },
+        {
+          "position": 2,
+          "prompt": "What is the capstone, and how is it assessed?",
+          "options": [
+            "A written final exam covering all 42 courses, graded pass or fail",
+            "Course R1, weeks 44–47: an end-to-end customer solution built for a simulated customer — discovery through deployment — defended at a demo day against a five-dimension rubric: discovery and scoping 15%, solution architecture 15%, implementation quality 35%, quality and security 15%, delivery and communication 20%",
+            "A group research paper on the AI industry, presented in week 48",
+            "An optional elective available after stage two for learners who want extra credit"
+          ],
+          "answerIdx": 1,
+          "explanation": "The capstone is the programme's final engagement, not its final exam: a complete, production-grade solution delivered for a simulated customer and presented at demo day. The rubric's weights tell you where the programme believes delivery value lives — implementation quality at 35%, delivery and communication at 20% — and the programme passes with a complete capstone (at least 60% overall, no dimension below 40%), a portfolio of the seventeen projects, and a stage-gate record signed off across all four stages.",
+          "simplerExample": "Reread the capstone definition: Course R1, weeks 44–47 — an end-to-end customer solution for a simulated customer, defended at a demo day against the published five-dimension rubric (discovery and scoping 15%, solution architecture 15%, implementation quality 35%, quality and security 15%, delivery and communication 20%).",
+          "nextChallenge": "Next challenge: from the rubric's weights, say which two dimensions together carry 55 percent (implementation quality plus delivery and communication) and what that tells you about what the programme believes makes an FDE employable — then note the pass rule: at least 60 percent overall with no dimension below 40."
+        },
+        {
+          "position": 3,
+          "prompt": "What changes at a stage transition, and why do learners need to see transitions in advance?",
+          "options": [
+            "Nothing but the course codes — the work is continuous and identical in kind",
+            "The pace slows so learners can rest between stages; transitions are holidays",
+            "The mission and the kind of work change — program becomes system becomes deployed AI system becomes customer engagement — and each stage feeds the next, so knowing the transitions helps learners pace themselves, keep earlier skills alive, and plan the capstone direction from the first weeks",
+            "The assessment stops and only projects continue; quizzes exist only in stage one"
+          ],
+          "answerIdx": 2,
+          "explanation": "A stage transition is a change of mission: S1's programs become S2's systems, S2's systems become S3's deployed AI applications, S3's applications become S4's customer engagements. Because each stage builds on the last, learners who see the transitions in advance pace themselves, keep earlier skills in use instead of 'finishing' them, and choose projects that point toward the capstone — one of the programme's named applications is exactly that: planning capstone direction from the first weeks of study.",
+          "simplerExample": "Reread the job-ready list's shape: eleven capabilities, each phrased as an inspectable verb — translate, build, design, deploy, evaluate, monitor, communicate — and each backed by a portfolio artefact rather than a certificate claim.",
+          "nextChallenge": "Next challenge: pick any three clauses from the capability list and name the artefact that would evidence each (for example, 'engineer LLM applications' is evidenced by the week-37 deployed RAG assistant with its evaluation table and runbook), then check your own annotated map for where those artefacts get built."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-21",
+      "kind": "lesson_check",
+      "lessonCode": "fda-21",
+      "title": "Knowledge check — The Assessment Model: Quizzes, Assignments, Projects and Gates",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "At which levels does assessment appear in the programme's structure, and with what instruments?",
+          "options": [
+            "Only two levels: quizzes during courses and one final exam at the end of the programme",
+            "Six levels — lesson (hands-on activity and knowledge checks), chapter (2–4 exercises), module (laboratory and competencies checklist), course (2–4 assignments plus a final assessment), stage (stage-gate portfolio review), programme (capstone delivery, documentation package and demo day)",
+            "Four levels — one per stage, each ending in a written exam",
+            "Three levels — quizzes, group projects and a capstone defence, with no stage-level review"
+          ],
+          "answerIdx": 1,
+          "explanation": "The architecture's assessment table is one ladder of accumulation: cheap frequent checks at the lesson level confirm each sitting; chapter exercises confirm integrated understanding; module laboratories confirm applied skill; course assignments and finals confirm course outcomes; the stage-gate review makes the progression decision; and the capstone with its documentation package and demo day provides the job-readiness evidence. Continuous, practical, cumulative — one instrument per level, nothing at any level a surprise.",
+          "simplerExample": "Reread the six levels as one ladder: lesson (hands-on activity and knowledge checks), chapter (2–4 exercises), module (laboratory and competencies checklist), course (2–4 assignments plus a final assessment), stage (the stage-gate portfolio review), programme (capstone, documentation package, demo day) — continuous, practical, cumulative.",
+          "nextChallenge": "Next challenge: place Course A1's own instruments on the ladder — 25 lesson checks, eight chapters' exercises, three module checkpoints, three assignments plus one written-with-plan final — then say which single instrument decides the course (the final assessment) and which one decides the stage (the portfolio review)."
+        },
+        {
+          "position": 2,
+          "prompt": "How do final assessments differ from lesson knowledge checks?",
+          "options": [
+            "They do not differ — both are quizzes with the same stakes and format",
+            "Final assessments are easier because they come after the quizzes have prepared the learner",
+            "A knowledge check is formative — short, frequent, low-stakes, immediate feedback that protects learning while it forms; a final assessment is summative — it closes the course as a project, presentation or written exam (or a combination), confirms the course's outcomes, and feeds the portfolio the gates inspect",
+            "Knowledge checks are graded and recorded; final assessments are practice only"
+          ],
+          "answerIdx": 2,
+          "explanation": "The difference is format, stakes and purpose. Quizzes are formative: a wrong answer costs a minute of review and tells you what to re-read. Finals are summative: the format is chosen to match the course's outcomes (Course A1 combines short-answer questions with submission of the personal learning plan), the result feeds the portfolio, and a failure triggers the module retake path rather than a minute of review.",
+          "simplerExample": "Reread the formative-versus-summative split: the knowledge check is short, frequent and low-stakes — a wrong answer costs a minute of review; the final assessment closes the course as a project, presentation or written exam and feeds the portfolio the gates inspect.",
+          "nextChallenge": "Next challenge: name Course A1's final-assessment format from its syllabus (a written assessment combining short-answer questions with submission of the personal learning plan) and explain why that combination matches what this course teaches — knowledge claims plus a working artefact."
+        },
+        {
+          "position": 3,
+          "prompt": "What does a progression gate require, and what happens after a failed final assessment?",
+          "options": [
+            "The gate requires a minimum attendance record; a failed final assessment ends the programme",
+            "The gate requires a fee and a renewal application; failed assessments are bought back",
+            "The gate is a stage-gate portfolio review: you present the stage's projects and defend your engineering decisions; after a failed final assessment the module is retaken — work re-done, checklist re-evidenced, final assessment re-submitted against the same bar, because the gate signs off only what you can present and defend",
+            "The gate requires only the capstone demo; module failures are waived if the learner passes the next module"
+          ],
+          "answerIdx": 2,
+          "explanation": "The progression decision belongs to evidence, not seat time: the stage-gate review presents the stage's projects and probes the decisions inside them. The retake path — the chapter's own gate scenario — keeps the programme's bar intact: a failed final assessment means retaking the module, because the portfolio, the signed-off stage-gate record and the job market will all inspect what you can actually do.",
+          "simplerExample": "Reread the gate scenario: Daniel fails the data-engineering module's final assessment because the pipeline does not run end to end — the module is retaken, the checklist re-evidenced, the final re-submitted against the same bar, because the gate signs off only what the learner can present and defend.",
+          "nextChallenge": "Next challenge: state the programme-level pass rule in three parts (a complete capstone — at least 60 percent overall, no dimension below 40; the seventeen-project portfolio; the stage-gate record signed off across all four stages) and explain why honesty is structural rather than moral — the credential is inspectable evidence, so unownable work fails exactly where it is tested."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fda-22",
+      "kind": "lesson_check",
+      "lessonCode": "fda-22",
+      "title": "Knowledge check — Portfolio-First Learning: Evidence over Certificates",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What is portfolio-first learning, and why does the programme adopt it?",
+          "options": [
+            "A method where certificates are collected first and projects are added after graduation, because employers filter on credentials",
+            "A method in which every course contributes public, inspectable evidence of ability — seventeen graded projects with write-ups and demos — because engineering hiring rewards what a stranger can open, read and judge, and the artefacts must grow with the learning rather than be assembled at the end",
+            "A method of keeping all work private until an employer asks to see it, to protect intellectual property",
+            "A method of listing course names and hours completed on a single-page CV"
+          ],
+          "answerIdx": 1,
+          "explanation": "Portfolio-first inverts the usual order: instead of learning first and proving later, the evidence accretes with the coursework — which is also why the programme's project ladder adds one dimension of realism per step and expects a seeded portfolio with a study journal from week one. The buyer-persona logic of this module explains why: every enterprise buyer asked for evidence before commitment, and so does every hiring manager.",
+          "simplerExample": "Reread the evidence logic: a certificate signals attendance and a passed test; an artefact signals a specific thing that exists, runs and can be judged — and hiring runs the same buyer-persona logic as enterprise AI purchases, where every persona demanded evidence before commitment.",
+          "nextChallenge": "Next challenge: for each of the three artefact forms (project, write-up, demo), say which hiring question it answers — can you build it, can you reason about it, can you show it working — then name the publishing service the programme uses to put all three on the public internet (GitHub Pages, from the same account that hosts the code)."
+        },
+        {
+          "position": 2,
+          "prompt": "What are the three portfolio artefact types, and what does each one prove?",
+          "options": [
+            "Diplomas, references and work samples — proving attendance, reputation and effort",
+            "Projects, write-ups and demos — the project proves you can build it (runnable work), the write-up proves you can reason about it (decisions, trade-offs, honest failure notes), the demo proves you can show it working (the artefact in motion)",
+            "Code, comments and commits — proving syntax knowledge, documentation skills and activity",
+            "Wireframes, mockups and mood boards — proving design sensibility"
+          ],
+          "answerIdx": 1,
+          "explanation": "The three forms answer the hiring reader's three questions in order: can you build it, can you think about it, can you show it. GitHub Pages publishes the set from the same account that hosts the code — site, repositories and commit history presenting one continuous body of evidence. The data-analyst exemplar in the lesson failed the FDE test on exactly the missing form: no deployed application, no demo.",
+          "simplerExample": "Reread the exemplar's structure: an about page naming the switch in three sentences, four stage sections mirroring the programme's growth arc, nine artefacts each paired with reasoning, one honest failure note per stage, and no certificate wall anywhere on the front page.",
+          "nextChallenge": "Next challenge: run the evidence audit on the data-analyst exemplar — business questions, measured answers, sourced charts, but no deployed application and no demo — and say in one sentence why that missing third form is a rejection reason for an FDE role specifically."
+        },
+        {
+          "position": 3,
+          "prompt": "In the teardown of the exemplar graduate portfolio, what did the stage-by-stage sections demonstrate?",
+          "options": [
+            "That portfolios should hide early-stage work to appear more professional",
+            "That certificates earned at each stage should be displayed prominently alongside project work",
+            "That each programme stage left visible, stage-appropriate evidence — small tested programs and Git fluency after S1, a full-stack app with a schema trade-off write-up after S2, a deployed RAG assistant with evaluation, monitoring and a runbook after S3, and the complete customer capstone after S4 — which is the portfolio mirroring the programme's growth arc",
+            "That only the capstone matters and the earlier stages should be compressed into one line"
+          ],
+          "answerIdx": 2,
+          "explanation": "The exemplar's structure reproduced the graduation-letter arc from the previous lesson — capabilities with artefacts attached at every stage. The teardown's lesson is method, not talent: publish early, keep claims verifiable, pair every project with reasoning and a recording, and admit one failure per stage — the five patterns the hands-on teardown converts into instructions for your own portfolio, seeded in week one.",
+          "simplerExample": "Reread the habit list: publish from week one (a seeded portfolio with a study journal and a first published artefact), finish visibly (assignment in a folder is homework; assignment in a repository with a readme is evidence), write the write-up while the work is fresh, demo on a schedule, keep the journal running.",
+          "nextChallenge": "Next challenge: convert two of the five model teardown patterns into calendar commitments — when, in your actual week, each happens — then note how the orientation pack (map, letter, assessment map, teardown notes) feeds the Personal Learning Plan that Course A1's final assessment asks you to submit."
         }
       ]
     }
