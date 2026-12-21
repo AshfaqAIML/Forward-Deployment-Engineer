@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -35,6 +35,19 @@ jobs:
 
       - name: Rebuild the split SPA deployment
         run: node scripts/spa/build.mjs
+
+      - name: Commit regenerated SPA deployment when sources changed
+        shell: bash
+        run: |
+          if git diff --quiet -- download/fde-academy-backend/public/index.html download/fde-academy-backend/public/app; then
+            echo "Committed public bundle matches source."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -- download/fde-academy-backend/public/index.html download/fde-academy-backend/public/app
+            git commit -m "build: regenerate split SPA deployment from sources"
+            git push origin HEAD:main
+          fi
 
       - name: Confirm committed deployment is reproducible
         run: git diff --exit-code -- download/fde-academy-backend/public/index.html download/fde-academy-backend/public/app
