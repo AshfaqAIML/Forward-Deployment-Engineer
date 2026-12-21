@@ -252,7 +252,7 @@ function main() {
   console.log("SPA deployment built:");
   for (const [name, content] of chunks) console.log(`  app/${name.padEnd(34)} ${String(Math.floor(content.length / 1024)).padStart(4)} KB`);
   console.log(`  public/index.html (shell) ${Math.floor(shell.length / 1024)} KB`);
-  console.log(`  fd lessons embedded: ${fdCount} (${(manifest.fdaFiles || []).length} fda + ${(manifest.fdbFiles || []).length} fdb) | chunks: ${chunks.length} | all syntax-checked`);
+  console.log(`  fd lessons embedded: ${fdCount} (${(manifest.fdaFiles || []).length} fda + ${(manifest.fdbFiles || []).length} fdb + ${(manifest.fdcFiles || []).length} fdc) | chunks: ${chunks.length} | all syntax-checked`);
 }
 
 main();
