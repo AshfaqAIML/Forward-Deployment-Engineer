@@ -13,7 +13,7 @@
  DATA.coursePrereqs = COURSE_PREREQS;
  DATA.prereqsOf = id => COURSE_PREREQS.filter(([, c]) => c === id).map(([course]) => course);
 
-@@ -124,7 +125,9 @@
+@@ -124,7 +129,9 @@
    /* stage/school consistency */
    for (const c of COURSES) {
      const st = STAGES.find(s => s.id === c.stage);
