@@ -20,7 +20,7 @@
 
 The validation workflow rebuilds the split SPA from its checked-in sources, reconciles the generated public bundle, syntax-checks every generated JavaScript chunk, installs backend dependencies, runs the backend tests against PGlite, and starts the public SPA in headless Chrome.
 
-Successful Actions run: [50738102669](https://github.com/AshfaqAIML/Forward-Deployment-Engineer/actions/runs/50738102669)
+Successful Actions runs: [50738102669](https://github.com/AshfaqAIML/Forward-Deployment-Engineer/actions/runs/50738102669) and [50738760535](https://github.com/AshfaqAIML/Forward-Deployment-Engineer/actions/runs/50738760535)
 
 Recorded outcomes for that run:
 - SPA rebuild succeeded; 48 interactive course lessons embedded (25 A1 + 20 A2 + 3 B1), with 42 output chunks.
@@ -29,7 +29,7 @@ Recorded outcomes for that run:
 - Backend suite: 115 tests passed, 0 failed.
 - Headless Chrome SPA smoke test passed.
 
-A subsequent workflow-only commit restricts automatic bundle commits to pushes on `main`; its confirmation run is tracked separately in GitHub Actions.
+The workflow-only follow-up restricts automatic bundle commits to pushes on `main`. Confirmation run 50738760535 also completed successfully, including the full backend suite and browser smoke test.
 
 ## Release boundary
 
