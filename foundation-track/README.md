@@ -2,7 +2,7 @@
 
 The 2025–26 **foundation track**: School A — Mathematics and Digital
 Foundations, Courses 1–10, built from the approved website content
-specification (see `upload/FDE Website Content.pdf` at the workspace root) and
+specification (FDE Website Content PDF, issued with the client brief) and
 tracked by [`TRACKING.md`](../TRACKING.md) under the `s1-cN-mN-chN` code
 system. The 2026 master programme lives separately in
 [`curriculum/`](../curriculum/).
