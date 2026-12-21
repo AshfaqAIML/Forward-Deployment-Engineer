@@ -8,6 +8,17 @@
 +     curriculum's course prerequisite specification. Later courses join the
 +     DAG as their schools open. */
 +  ["fde_a2", "fde_a1"],
+  ["fde_b1", "fde_a2"],
  ];
  DATA.coursePrereqs = COURSE_PREREQS;
  DATA.prereqsOf = id => COURSE_PREREQS.filter(([, c]) => c === id).map(([course]) => course);
+
+@@ -124,7 +125,9 @@
+   /* stage/school consistency */
+   for (const c of COURSES) {
+     const st = STAGES.find(s => s.id === c.stage);
+-    if (st && st.phase !== c.school) errs.push(c.id + ": school " + c.school + " != stage phase " + st.phase);
++    const assignedSchool = c.schoolKey || (st && st.phase);
++    if (st && assignedSchool !== c.school) errs.push(c.id + ": school " + c.school + " != assigned school " + assignedSchool);
++    if (c.schoolKey && !SCHOOLS.some(s => s.key === c.schoolKey)) errs.push(c.id + ": unknown curriculum school " + c.schoolKey);
+   }
