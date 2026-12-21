@@ -1,0 +1,106 @@
+// Course 5 (ps) — Module 5 Chapter 6 content, part C: Lesson 3
+// (the why line, the diploma, and the bridge to modelling)
+// + worked examples.
+
+module.exports = {
+
+  lessons: [
+    {
+      no: 3,
+      title: "Lesson 3 — The why line, the diploma, and the bridge to modelling",
+      paras: [
+        "The module's last element joins the page, and the module closes. This lesson hangs the WHY LINE on the check page as its sixth and final element, recites the diploma — the whole page in one breath, and the whole book behind it — and walks the bridge Module 4 promised: out of worded problems and toward mathematical modelling, where the numbers stop being given and start being chosen.",
+      ],
+      concepts: [
+        {
+          term: "The why line — the check page's sixth element",
+          what: "THE WHY LINE is the because-chain's permanent home: the chain, distilled to the lines a stranger can walk, hung as the check page's sixth and final element — beneath the verdicts, the ledger, the deck, the box and the table. Its form is deliberately small: GIVENS (with sources and expiries), RULES (with stamps), the STEP in one line, the END-CHECK in one word. '144 on the card (re-read at six) · crates hold 24 (Osei's line, all season) · 144 ÷ 24 = 6 crates · load 6 × 8 = 48 inside the 300 wall · shelf counts 144 by nine.' Four clauses, one line, a stranger runs the morning.",
+          why: "Because the module's five elements watch numbers, and the sixth watches UNDERSTANDING: verdicts catch wrong answers, the ledger buries mistakes, the deck names habits, the box forecasts sizes, the table compares roads — and the why line hands ownership over. A check page with all six elements is the whole module in one page: it catches its answers' errors, remembers its mistakes, names its traps, fences its sizes, compares its roads, and explains its solutions — checked, corrected, improved, and understood, which is the module's title, earned.",
+          where: "The check page, sixth element; every problem book entry worth inheriting; every design document in Dee's world, wearing its professional name.",
+          connects: "The check page's spine (now complete: verdicts, ledger, deck, box, table, why line — six elements, six chapters, one page); the because-chain (the line is the chain, distilled); the recite (the line's owner-length form — the stranger gets the line, the owner keeps the recite).",
+          how: "Write the wall rule's why line, distilled: 'crates ride at 8 kilograms (scale, this season) · the wall reads 300 (painted tailgate) · at most 300 ÷ 8 = 37.5, so at most 37 whole crates · tested: 37 × 8 = 296 under, 38 × 8 = 304 over · expiry: new crate weight, new van, repaint.' Five clauses, two named stones, one test, one expiry — and any driver who can read can run the yard's oldest rule without meeting its author.",
+        },
+        {
+          term: "The diploma — the check page in one breath",
+          what: "THE DIPLOMA is the module's graduation recite, the way Module 4's diploma was the flow page's: the check page's six elements, said in one breath, with their offices named — VERDICTS CATCH, THE LEDGER REMEMBERS, THE DECK NAMES, THE BOX FORECASTS, THE TABLE COMPARES, THE WHY LINE HANDS OVER. Behind the six elements stand the six chapters that built them: checking answers, finding and correcting mistakes, reasoning errors, estimating before calculating, comparing methods, explaining why. One breath, one page, one module — and a solver who can recite it under pressure owns it, which is the test of all six.",
+          why: "Because the recite is the compression that survives the rush, as every module has taught since the plan line: pages teach, recites run. The diploma's six clauses are also the module's table of contents told as a single sentence — which means a graduate who recites it cannot forget what the module contained, only what some chapter detailed. And its last clause points forward, deliberately: the why line HANDS OVER — to the stranger, to the next owner, and to the next module, which is standing at the bridge.",
+          where: "The problem book's last page of the module; every graduation recite in this book's tradition; the closing paragraph of every good design document.",
+          connects: "Module 4's diploma (the flow page's version — boxes, ties, branches, gates, walls, counter); the six elements' chapters (each one clause); the bridge (next concept — the diploma's last word, expanded).",
+          how: "Recite it once, slowly, then once at speed — VERDICTS CATCH: every answer walks a road back and earns a written word. THE LEDGER REMEMBERS: date, finding, family, fix, prevention — no names. THE DECK NAMES: six traps, six antidotes, read on Sundays. THE BOX FORECASTS: estimate first, calculate second, compare third. THE TABLE COMPARES: different roads to one answer, and disagreements hunted, never averaged. THE WHY LINE HANDS OVER: givens, rules, steps, end-check — said so a stranger can run them. One breath, six offices, one module — and the diploma line beneath: checked, corrected, improved, understood.",
+        },
+        {
+          term: "The bridge to modelling — numbers stop being given",
+          what: "THE BRIDGE TO MODELLING is Module 4's promise, now walked: every problem in five modules has been WORDED — the numbers given, the question asked, the rules stamped on cards. Module 6 faces the world beyond worded problems: the situations nobody has worded yet, where the first job is CHOOSING the numbers and the assumptions — which details matter, which to ignore, what to measure, how wrong to be. That craft is mathematical modelling, and it is what everything so far was FOR: reading problems, splitting them, patterning them, structuring them, checking them — and now building honest, checked, explainable little worlds out of them.",
+          why: "Because modelling is where the FDE's whole working life actually happens: the customer does not arrive with a worded problem; they arrive with a mess — a stall that might overflow, a queue that might grow, a price that might not hold — and the engineer's first act is the because-chain run in reverse: which givens matter, which rules apply, what can be assumed, what must be measured. A modeller with this module's habits is dangerous in the best sense: their assumptions are named, their rules are tested, their answers are fenced, compared and explained — a stranger can run their model, which is the FDE's definition of done.",
+          where: "Every real problem that arrives unworded: queues, stocks, prices, schedules, capacities; every simulation, forecast and optimisation in Dee's world; Module 6's seven chapters, waiting across the bridge.",
+          connects: "The check page (the modeller's quality control, carried across); named assumptions (modelling's raw material — chosen on purpose instead of inherited); the general test (a model IS an explanation that survives changed numbers — the two crafts are one craft, wearing different coats).",
+          how: "Stand on the bridge honestly, one foot on each side: WORDED SIDE — 'the card says 144; crates hold 24; order 6 crates' (numbers given, question asked, checked and explained — done). WORLD SIDE — 'next festival: how many rolls SHOULD we bake for?' (no card yet; the crowd is a guess, the weather is a fog, the price is a choice). The second question is modelling: the answer must CHOOSE its givens (last year's crowd, this year's reach), name its assumptions (weather holds, prices flat), fence its answer (at least, at most), and explain itself — every skill on this side was built on the other one, which is why the bridge is safe to cross.",
+        },
+        {
+          term: "The whole book's spine — read, pattern, structure, check, model",
+          what: "THE WHOLE BOOK'S SPINE, recited at the bridge: Module 1 READ problems (asked, known, unknown, rules); Module 2 CHOSE methods (operations, steps, backwards, tables, diagrams, estimation, simple cases); Module 3 PATTERNED the world (rules, decks, honest tests, tested ranges); Module 4 STRUCTURED the work (steps, chains, routes, gates, walls, counters); Module 5 CHECKED the answers (verdicts, ledgers, traps, fences, tables, why lines); and Module 6 will MODEL the world (assumptions, variables, relationships, limits). Five verbs earned, one verb waiting — and the FDE's working life, in one sentence: read the mess, choose the tools, pattern what repeats, structure the work, check everything, and build the little world the customer can run.",
+          why: "Because a course that never recites its own spine teaches fragments, and fragments fade — the modules were built as one bridge, and the diploma is where the learner sees it whole. The spine also explains the modules' order as engineering rather than accident: you cannot check what you have not structured, you cannot structure what you have not read, and you cannot model — Module 6's craft — until answers can be checked and explained, because a model is only ever a very large, very honest answer, and unchecked models are the most expensive artefacts in the working world.",
+          where: "The problem book's final page of the course; the FDE's working method, named; every graduating learner's recite, forever after.",
+          connects: "Every module's artefacts (parts page, strategies, pattern deck, flow page, check page — and Module 6's model book, waiting); the diploma (the spine's Module 5 verse); the FDE's working life (the spine as a job description: the modules ARE the method).",
+          how: "Recite the spine with one artefact per verb, from memory: READ — the parts page, the fresh card; CHOSE — the operation chooser and the seven strategies; PATTERNED — the pattern deck, the honest test, the tested range; STRUCTURED — the flow page, boxes to counter; CHECKED — the check page, verdicts to why lines; MODEL — the model book, opening next. Six verbs, six artefacts, one professional: and the last line of the recite belongs to the bridge — 'and now the numbers are ours to choose' — which is Module 6's first sentence, waiting.",
+        },
+      ],
+      figure: {
+        file: "ps_m5_ch6_fig3_diploma.png",
+        caption: "Figure 5.18 — The diploma and the bridge: the left panel shows the check page complete — six elements in a column with their offices as labels (VERDICTS CATCH, THE LEDGER REMEMBERS, THE DECK NAMES, THE BOX FORECASTS, THE TABLE COMPARES, THE WHY LINE HANDS OVER) and the diploma line beneath, stamped CHECKED, CORRECTED, IMPROVED, UNDERSTOOD; the right panel shows the bridge — the worded-problem shore (the card, the crate, the wall, all given and checked) connected by a drawn bridge to the modelling shore, where a fog-covered question reads 'how many rolls SHOULD we bake?' with named assumptions floating above it (crowd, weather, price, each with a source and an expiry); across the bottom, the whole book's spine in six verbs: READ, CHOSE, PATTERNED, STRUCTURED, CHECKED, MODEL — the last verb waiting on the far shore.",
+        reading: [
+          "Reading the picture: the left column is the module entire — six elements, six chapters, one page — and the diploma line beneath is the module's title, finally earned rather than merely promised.",
+          "Read the bridge's two shores carefully: the worded side is lit (everything given, checked, explained); the modelling side is fog (the question asks SHOULD, not IS) — and the bridge's boards are the six elements, which is why the crossing is safe.",
+          "Read the spine's last verb as the picture's only unfinished thing: MODEL stands on the far shore, waiting — and the course's next sentence, 'and now the numbers are ours to choose', is written across the bridge's far railing.",
+        ],
+      },
+      exercise: {
+        title: "Exercise — Recite, hang, and stand on the bridge",
+        task: "Part one: recite the diploma from memory — six clauses, six offices, one breath — then check yourself against the chapter and mark any office you gave the wrong verb. Part two: hang the why line for the stall's float rule on your own page, in the four-clause form, with sources and expiries named. Part three: stand on the bridge — take the festival question 'how many rolls should we bake for next festival?', and write the modelling side's first three sentences: which givens matter, which are named assumptions, and which fences the answer must land between.",
+        hint: "Part one: catch, remember, name, forecast, compare, hand over. Part two: the float runs at 40 — why does the rule exist, what is its source, when does it expire? Part three: last year's card is a given IF dated; the crowd is an assumption; the answer wants a floor (sell-outs are costly) and a wall (waste is costly) — and the honest answer is a range, fenced.",
+        solution: [
+          "The diploma: VERDICTS CATCH, THE LEDGER REMEMBERS, THE DECK NAMES, THE BOX FORECASTS, THE TABLE COMPARES, THE WHY LINE HANDS OVER — checked, corrected, improved, understood. Any office given the wrong verb is a chapter worth rereading tonight, which is the honest use of the recite: it is not a performance, it is a self-check with six questions in it.",
+          "The float's why line: 'the float runs at 40 coins (source: the bank routine, wound to 40 by design, tested at every opening) · because mornings break big notes and the 40 covers about an hour of change before the first bank run · the till counts it before the shutters rise (point fence — exactly 40, both wall and floor) · expiry: if big-note mornings thin out, or the bank run moves, the reason expires and the number is re-chosen.' Four clauses, one named reason, one expiry — and a stranger can now run the float, and a colleague can now IMPROVE it, which is the point of saying why.",
+          "On the bridge, three honest sentences: GIVENS — 'last festival's card said 144 sold by nine; this festival's reach (three streets of new posters) is not a given yet — it is an assumption: crowd larger, source: the posters' pull last spring, expiry: the first week's counts.' ASSUMPTIONS — 'weather holds (source: the season; expiry: the forecast each festival eve); prices stay flat (source: the card; expiry: the flour bill).' FENCES — 'the answer lands between the stock-out floor (at least 144 — the crowd is not smaller) and the waste wall (at most about 170, two crates' grace, because day-old rolls sell at half and the waste wall is real).' A range with fences, assumptions with expiries, givens with dates — and the question 'how many SHOULD we bake' has become a checked, explainable answer: about 144 to 170, chosen, named, fenced — a first model, built on this module's every habit, and the next module's whole subject.",
+        ],
+      },
+    },
+  ],
+
+  workedExamples: [
+    {
+      title: "Worked example 1 — The helper's first Saturday, handed over",
+      setup: "Amara's niece's second weekend: she will run the crate order alone, with the problem book beside her. Build the full handover — chain, recite, named assumptions, stranger test — and grade the result.",
+      steps: [
+        "THE CHAIN, written on the pad's back page: 'the card says 144 rolls, fresh at six (source: last year's festival crowd, re-read at the eve; expiry: every festival eve) · crates hold 24 (source: Mr. Osei's line, counted all season; expiry: new supplier, new line, first short pack) · so the order is 144 ÷ 24 = 6 crates · the load rides at 6 × 8 = 48 kilograms (source: the scale, this season), inside the 300 wall (source: the painted tailgate) · end-check: the shelf counts 144 by nine.'",
+        "THE RECITE, for her own rush hours: '144 on the card, 24 a crate, six crates; eight a kilogram, 48 on the load, 300 the wall; shelf counts 144 by nine.' One breath, and only for the owner who has the chain behind it.",
+        "THE NAMED ASSUMPTIONS, in the three-part format: the card's 144 (last year's crowd, expiry each festival eve); the crate's 24 (Osei's line, expiry on supplier or line change); the crate's 8 kilograms (the scale, expiry on new stock); the wall's 300 (the tailgate, expiry on repaint or new van). Four stones, four sources, four expiries — the maintenance schedule IS the handover.",
+        "THE STRANGER TEST, run on her own number: 'so if the card said 192, it would be 192 ÷ 24 = 8 crates, riding at 8 × 8 = 64 kilograms — still far inside the wall?' The chain answers, the numbers hold, and the test passes on a Sunday the pad's author spent at the coast.",
+        "THE GRADE: level three, held — the order is computed (Module 2), checked (this module's first chapter), and understood (this chapter): a stranger runs the morning with the pad and the reasons, and the market owns a system whose worst day is one expiry away from a named re-check instead of a silent wrong morning. That is what explaining is FOR.",
+      ],
+    },
+    {
+      title: "Worked example 2 — The change explained, at the counter",
+      setup: "Festival rush, and the niece is on the till alone: goods worth 37 coins, paid with a 100-coin note. Build her the smallest explanation in the book — the change, understood — and show the two tests passing in one line each.",
+      steps: [
+        "THE CHAIN, counter-length: 'the goods read 37, the note reads 100 · the change is whatever rebuilds the note: 100 − 37 = 63 · the chain's rule is the reverse road: 63 + 37 = 100 — back at the note, whatever the goods cost.' Three clauses, one rule, and the rule is the check.",
+        "WHY THE REVERSE ROAD IS AN EXPLANATION, not just a check: the sentence 'the change is whatever makes the sum true' hands the niece the WHOLE craft — she can now make change for any goods on any note, because the rule never mentioned 37 or 63; it mentioned the STRUCTURE (goods + change = note). One sentence, and every future customer is covered by a rule that cost one sentence to say.",
+        "THE STRANGER TEST, passing in one line: a customer asks for change of a 50-note on goods worth 24 — and the niece, who was handed 37 and 63 twenty minutes ago, says 50 − 24 = 26, undoes it aloud (26 + 24 = 50), and hands it over. She has never seen this customer's numbers; she owns the rule anyway.",
+        "THE COUNTER-EXAMPLE TEST, one strike: 'what if the goods read 110, more than the note?' — the chain does not break; it refuses, honestly: the change would be 100 − 110, below zero — no such coins — and the question was wrong, not the arithmetic. The strike names a hidden assumption (goods not exceeding the note) and the counter says so, which is the honest answer on every till in the world: the rule holds where its coins exist.",
+        "THE WHY LINE, distilled: 'goods 37, note 100 · change = note − goods: 100 − 37 = 63 · check: 63 + 37 = 100 · holds wherever the goods sit under the note.' Four clauses, and the niece's till is checked, explained and safe — the whole module at counter speed.",
+      ],
+    },
+    {
+      title: "Worked example 3 — Thirty-seven crates, explained to the yard",
+      setup: "The yard's oldest rule says at most 37 crates per run. A new driver asks why — and the answer must survive their own numbers, their own strikes, and their own Saturday. Build the explanation end to end.",
+      steps: [
+        "THE CHAIN, from stones to rule: 'crates ride at 8 kilograms (source: the scale, this season) · the wall reads 300 (source: the painted tailgate) · the load must sit at or under 300: 300 ÷ 8 = 37.5, so at most 37 whole crates · tested on both sides: 37 × 8 = 296, under; 38 × 8 = 304, over by 304 − 300 = 4.'",
+        "THE STRANGER'S NUMBER, run forward: 'so with crates at 12 kilograms, the max would be 300 ÷ 12 = 25 crates?' — yes, and 25 × 12 = 300, the exact fit, and the driver now owns the yard's rule for every crate weight in the world. The rule was never about thirty-seven; it was about kilograms under a wall, and the number 37 was just this season's clothing.",
+        "THE THREE STRIKES, survived: 'crates at 9 kilograms' — at most 33, because 33 × 9 = 297 under and 34 × 9 = 306 over: stone one named (crate weight). 'The wall repainted at 280' — at most 35, because 280 ÷ 8 = 35, exact: stone two named (the wall's number). 'Crates at 6 kilograms' — at most 50, because 300 ÷ 6 = 50: the rule's SHAPE holds through every strike, and the shape is the answer: at most = wall ÷ weight.",
+        "THE WHY LINE, hung in the yard: 'at most wall ÷ crate-weight crates per run · this season: 300 ÷ 8 = 37.5, so 37 · stones: the scale (expiry: new stock), the tailgate (expiry: repaint, new van) · hold to the lower side of any exact fit.' One line, and the rule outlives its author, its driver and its van — which is what the sixth element is for.",
+        "THE DIPLOMA, one breath over the yard: verdicts catch, the ledger remembers, the deck names, the box forecasts, the table compares, the why line hands over — and the new driver, holding a rule they have already run on three numbers of their own, walks back to the van owning the yard. That is the module's promise kept: checked, corrected, improved, understood — and handed over, which is the last word of both the page and the module.",
+      ],
+    },
+  ],
+
+};
