@@ -1,4 +1,3 @@
-/* ---------------- 2026 Programme: Course B1 — Module B1-M01, Chapter B1-C01, Lesson B1-C01-L03 ---------------- */
 lesson({
   id: "fdc-3", course: "fde_b1", stage: "ps1",
   module: "Computer Architecture, Data Representation and Operating Systems",

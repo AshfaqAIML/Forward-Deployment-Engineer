@@ -25,7 +25,7 @@ const STAGES = [
      Stage ps1 carries the new programme's Stage S1; more stages (ps2-ps4)
      are added as their first schools open. Presented as its own track — the
      2025-26 foundation stages above remain untouched. */
-  { id: "ps1", n: 19, phase: "S", title: "2026 FDE Programme — S1: Orientation and Programme Foundations", meta: "2026 curriculum · School A complete (45 h); School B Course B1 in progress · Stage S1" },
+  { id: "ps1", n: 19, phase: "S", title: "2026 FDE Programme — S1: Orientation and Programme Foundations", meta: "2026 curriculum · School A complete (45 h); School B Course B1 now in progress · Stage S1" },
 ];
 /* The seven schools. A stage's phase letter IS its school: the database
    stores phase A–G on learning_stages, so the school grouping has a single
