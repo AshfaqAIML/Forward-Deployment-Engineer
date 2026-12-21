@@ -31,7 +31,11 @@ test("the tree exposes the full structure with mathematics ordered first", async
         }
       }
     }
-    assert.equal(lessons, 79); // 34 foundation lessons + fda-1…25 + fdb-1…20 (2026 programme)
+    assert.equal(lessons, 82); // 34 foundation lessons + fda-1…25 + fdb-1…20 + fdc-1…3 (2026 programme)
+    const b1 = tree.flatMap(stage => stage.courses).find(course => course.code === "fde_b1");
+    assert.ok(b1, "School B Course B1 is available in the curriculum tree");
+    assert.deepEqual(b1.modules[0].chapters[0].lessons.map(lesson => lesson.code), ["fdc-1", "fdc-2", "fdc-3"]);
+    assert.ok(b1.modules[0].chapters[0].lessons.every(lesson => lesson.quizId));
     // books and projects are attached to their stages
     const withBooks = tree.filter(s => s.books.length > 0);
     assert.ok(withBooks.length >= 2);
