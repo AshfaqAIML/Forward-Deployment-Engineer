@@ -37,6 +37,7 @@ jobs:
         run: node scripts/spa/build.mjs
 
       - name: Commit regenerated SPA deployment when sources changed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           if git diff --quiet -- download/fde-academy-backend/public/index.html download/fde-academy-backend/public/app; then
