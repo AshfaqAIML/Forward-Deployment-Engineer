@@ -100,6 +100,6 @@ test("catalog serves the full structure: modules -> chapters -> lessons", async 
     const stage = await h.call("GET", "/api/v1/catalog/stages/2");
     assert.equal(stage.status, 200);
     const stages = await h.call("GET", "/api/v1/catalog/stages");
-    assert.equal(stages.json.stages.length, 18);
+    assert.equal(stages.json.stages.length, 19);
   } finally { await h.close(); }
 });

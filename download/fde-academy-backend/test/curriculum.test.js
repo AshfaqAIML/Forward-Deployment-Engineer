@@ -10,7 +10,7 @@ test("the tree exposes the full structure with mathematics ordered first", async
     const r = await h.call("GET", "/api/v1/curriculum/tree");
     assert.equal(r.status, 200);
     const tree = r.json.tree;
-    assert.equal(tree.length, 19); // 18 foundation stages + ps1 (2026 FDE programme, School P1)
+    assert.equal(tree.length, 19); // 18 foundation stages + Stage S1 (2026 FDE programme)
     // stage 1 = Start here, stage 2 begins the mathematics curriculum
     assert.equal(tree[0].courses.length, 2);            // start-here + lit1 (in progress -> visible)
     const stage2 = tree[1];
