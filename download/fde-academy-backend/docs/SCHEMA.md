@@ -25,7 +25,7 @@ Entity-relationship overview: `docs/ER.png`.
 | Table | Notes |
 | --- | --- |
 | `subjects` | `key` unique ('mathematics', 'programming', …) |
-| `learning_stages` | `stage_number 1–18` unique, `phase A–G` — the roadmap backbone |
+| `learning_stages` | `stage_number 1–19 currently` unique, `phases A–G (legacy) and S (2026 track)` — the roadmap backbone |
 | `courses` | `code` unique; FK subject + stage; `difficulty` enum; `objectives jsonb`; status + `published_at` |
 | `course_prerequisites` | self-relation (course_id, prerequisite_course_id) |
 | `modules` | unique (course, position) |
@@ -33,6 +33,20 @@ Entity-relationship overview: `docs/ER.png`.
 | `lessons` | `code` unique ('fm-1'); FK course/chapter + denormalised `stage_id`; `content jsonb`; `version`; unique (chapter, position) |
 | `lesson_prerequisites` | self-relation on lessons |
 | `learning_resources` | links/videos attached to lessons or books (`url` must be http(s)) |
+
+
+## School catalogue and track mapping (0011–0013)
+
+- `schools.key` is a single uppercase letter (A–Z). The original foundation
+  catalogue keeps A–G. In the 2026 curriculum, Schools A–G map to S–Y
+  respectively; Schools H–R use their own letters.
+- `courses.school_key` is the exact curriculum-school membership. It is
+  deliberately distinct from `learning_stages.phase` on the 2026 track:
+  phase S identifies the programme track/stage family, and multiple schools
+  can share a stage. The migration trigger preserves strict equality for
+  legacy phases A–G; for phase S, the school foreign key validates membership.
+- The 2026 stage phase does not rename or overwrite any of the original A–G
+  foundation schools.
 
 ## Book library (0003)
 | Table | Notes |

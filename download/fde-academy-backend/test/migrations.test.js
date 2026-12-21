@@ -27,7 +27,7 @@ test("migrations apply, are idempotent, and create the full schema", async () =>
   pgl = new PGlite();
   const db = makeDb();
   const up = await migrate(db, "up");
-  assert.equal(up.applied.length, 12);
+  assert.equal(up.applied.length, 13);
   const again = await migrate(db, "up");
   assert.equal(again.applied.length, 0, "already-applied migrations must be skipped");
   const t = await db.query(
@@ -46,9 +46,9 @@ test("migrations revert cleanly and can be re-applied", async () => {
   assert.equal(up.applied.length, 2);
   // revert EVERYTHING then re-apply everything:
   const downAll = await migrate(db, "down", 99);
-  assert.equal(downAll.reverted.length, 12);
+  assert.equal(downAll.reverted.length, 13);
   const upAll = await migrate(db, "up");
-  assert.equal(upAll.applied.length, 12);
+  assert.equal(upAll.applied.length, 13);
 });
 
 test("tampering with an applied migration is detected", async () => {
@@ -72,7 +72,49 @@ test("status lists applied and pending migrations", async () => {
   await migrate(db, "up", 3);
   const mid = await migrate(db, "status");
   assert.equal(mid.filter(r => r.applied).length, 3);
-  assert.equal(mid.filter(r => !r.applied).length, 9);
+  assert.equal(mid.filter(r => !r.applied).length, 10);
+});
+
+
+test("2026 school keys are independent of the shared track phase", async () => {
+  pgl = new PGlite();
+  const db = makeDb();
+  await migrate(db, "up");
+
+  await db.query(`
+    INSERT INTO schools (key, name, purpose, position) VALUES
+      ('A', 'Legacy School A', 'Legacy foundation track', 0),
+      ('S', '2026 School A', 'New curriculum school A', 7),
+      ('T', '2026 School B', 'New curriculum school B', 8)
+  `);
+  const subject = (await db.query(
+    `INSERT INTO subjects (key, name) VALUES ('test-subject', 'Test subject') RETURNING id`
+  )).rows[0].id;
+  const newStage = (await db.query(
+    `INSERT INTO learning_stages (stage_number, phase, title)
+     VALUES (19, 'S', '2026 programme stage') RETURNING id`
+  )).rows[0].id;
+  const legacyStage = (await db.query(
+    `INSERT INTO learning_stages (stage_number, phase, title)
+     VALUES (1, 'A', 'Legacy stage') RETURNING id`
+  )).rows[0].id;
+
+  // School T belongs to a course delivered under the shared 2026 phase S.
+  await db.query(
+    `INSERT INTO courses (code, title, subject_id, stage_id, difficulty, school_key)
+     VALUES ('new-track-b', '2026 School B course', $1, $2, 'Beginner', 'T')`,
+    [subject, newStage]
+  );
+
+  // The original foundation track still requires its school to match phase.
+  await assert.rejects(
+    () => db.query(
+      `INSERT INTO courses (code, title, subject_id, stage_id, difficulty, school_key)
+       VALUES ('legacy-mismatch', 'Invalid legacy course', $1, $2, 'Beginner', 'T')`,
+      [subject, legacyStage]
+    ),
+    /does not match its stage phase/
+  );
 });
 
 test("driver resolution: DATABASE_URL selects pg, otherwise pglite", () => {
