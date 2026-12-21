@@ -6,7 +6,7 @@
 ![Backend tests](https://img.shields.io/badge/backend%20tests-114%2F114%20passing-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Node.js%2022%20%C2%B7%20zero%20runtime%20deps-success)
 ![Database](https://img.shields.io/badge/database-PostgreSQL%2013%2B%20%7C%20embedded%20PGlite-336791)
-![Content progress](https://img.shields.io/badge/content%20progress-45%2F988%20lessons%20(14%20chapters%20live)-yellow)
+![Content progress](https://img.shields.io/badge/content%20progress-48%2F988%20lessons%20(15%20chapters%20live)-yellow)
 
 **A production-grade training platform and curriculum system that takes absolute beginners to job-ready Forward Deployed Engineers** — 18 schools, 42 courses, 109 modules, 288 chapters, 988 lessons and 1,130 guided hours of fully specified content, delivered through a self-contained web application with machine-verified knowledge checks, print-edition book production, and an audited content pipeline that pushes one verified chapter at a time.
 
@@ -442,8 +442,8 @@ Live status of 2026-master content generation (authoritative record: [`FDE_Progr
 |---|---|
 | [`FDE_Programme_Progress.md`](FDE_Programme_Progress.md) | **The progress record** for 2026-master content generation — read before any new round |
 | [`TRACKING.md`](TRACKING.md) | Curriculum tracker for the foundation track: the `s/c/m/ch` code system (schools `s1`–`s7`) with per-module production status |
-| [`curriculum/`](curriculum/) | **The 2026 master curriculum tree** — 18 Schools · 42 Courses · 109 Modules · 288 Chapters; one folder per unit with an index README; lesson editions land in their chapter folder (School A complete: 45 lessons) |
-| [`foundation-track/`](foundation-track/) | **The 2025–26 foundation track** — School A (Mathematics and Digital Foundations), Courses 1–10 with module folders; Course 1 complete package, Course 2–5 published editions, programme books |
+| [`curriculum/`](curriculum/) | **The 2026 master curriculum tree** — 18 Schools · 42 Courses · 109 Modules · 288 Chapters; navigate School → Course → Module → Chapter → Lesson, every index README links down one level and every produced lesson ships its full text as `.md` in the chapter folder (School A complete: 45 lessons + B1-C01: 3) |
+| [`foundation-track/`](foundation-track/) | **The 2025–26 foundation track** — School A (Mathematics and Digital Foundations), Courses 1–10 with module folders; every published chapter (109 of Courses 1–5) carries its full lesson text as `.md` next to the DOCX/PDF editions, linked from the module README |
 | [`foundation-track/Course_01_Computer_Literacy_and_Digital_Fundamentals/`](foundation-track/Course_01_Computer_Literacy_and_Digital_Fundamentals/) | Complete Course 1 package: the 12 MB book (DOCX/PDF), per-module chapter editions, `SHA256SUMS.txt` |
 | [`download/fde-academy-backend/`](download/fde-academy-backend/) | The deployable backend: `src/`, 12 migrations (50 tables + 5 views), `seed/content.json`, `test/` (114 tests), `ops/deploy.sh`, `docs/` (12 documents incl. ARCHITECTURE, API, SCHEMA, SECURITY, DEPLOYMENT), Vercel serverless entry (`api/` + `vercel.json`) |
 | [`download/fde-book-pipeline/`](download/fde-book-pipeline/) | Book production pipeline: curriculum → print editions (`build.py`, `publish.py`, `pipeline/`, output in `dist/`) |

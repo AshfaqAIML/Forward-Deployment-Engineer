@@ -752,3 +752,57 @@ exactly as the master curriculum specifies them.
   its first chapter complete. **Programme progress: 48/988 lessons; 940
   lessons remain.** Stopped — awaiting NEXT (next entry: B1-C02-L01 —
   Counting in Binary: How Two Digits Represent Any Number, 1 h).
+- **2026-12-21 — repository navigation round (GitHub reading experience).**
+  Client instruction: the GitHub tree must offer real navigation from school →
+  course → module → chapter → lesson, with the leaf being the actual content
+  as a Markdown file. Work completed, purely additive on top of the
+  restructure head (`ebaf6eb`):
+
+  - **Lesson texts (`.md`) for every produced lesson** — 48 files: A1 L01–L25,
+    A2 L01–L20, B1-C01 L01–L03, rendered from the authoritative SPA lesson
+    payloads (`scripts/fde_programme/fda*/fdb*/fdc*_lesson.js` → the deployed
+    data parts), NOT from `seed/content.json` (the seed carries `[object
+    Object]` artefacts where template-literal glossary terms were inlined;
+    the SPA sources are clean — the three A1-C01 files from the restructure
+    were regenerated from the clean source and renamed to the uniform
+    `FDE_<course>_C<cc>_L<ll>_<Title>.md` convention, 80-char safe).
+  - **Chapter texts (`.md`) for every published foundation-track chapter** —
+    109 files: Course 1 (38), Course 2 M1–M2 (15), Course 3 M1 (6), Course 4
+    M1–M2 (11), Course 5 (39), rendered from the 16-section house-format
+    sources in `scripts/curriculum_data/` (parts a–e merged per chapter;
+    objectives, familiar, lessons with terms/figures/exercises, terminology,
+    worked examples, visual learning, practical application, common
+    mistakes, guided practice, exercises, revision, engineering connection,
+    answer key). Figures embed from `scripts/assets/` by relative path —
+    all 109 chapters verified figure-complete.
+  - **Missing content sources landed** — the Round 68/69 curriculum_data
+    files that never reached GitHub (ps M3–M6, lg M2: 160 JS files) and
+    their 130 figure assets, copied from the workspace; the repo now carries
+    the complete source set (587 data files, 461 assets).
+  - **Navigation wiring** — all 15 produced-chapter READMEs in `curriculum/`
+    now link every lesson row to its `.md` (platform ids filled; B1-C01
+    refreshed from stale "Pending" to its true complete state, editions
+    delivered separately per `download/fde-chapters/B1-C01/`); all 68
+    foundation-track module READMEs link every published chapter to its
+    `.md`; root README table and content-progress badge updated (48/988
+    lessons, 15 chapters live — matching this ledger). Chapter README
+    editions lists gained the `.md` entries; 11 chapters keep older-titled
+    DOCX/PDF editions beside current-titled `.md` (md follows the module
+    README titles, the authority).
+  - **Generators kept in-repo** — `scripts/gen_navigation_md/` (SPA lesson
+    extractor, lesson renderer, chapter renderer, README wiring, navigation
+    verifier) so the whole surface is reproducible.
+
+  Verification: navigation verifier green — 696 Markdown files checked, zero
+  broken links or images; chain school → course → module → chapter → lesson
+  walkable for every produced unit; 109/109 published foundation chapters
+  linked; 48/48 lessons linked; 0 missing figures; 0 `[object Object]`
+  strings; `download/fde-academy-backend/` untouched (no CI/Vercel surface
+  changed). Tests: not applicable (no runtime code changed).
+
+  Files changed: 450 added (48 lesson md, 109 chapter md, 160 curriculum_data
+  JS, 130 figure assets, 3 generator scripts + extractor + their README), 86
+  modified (15 chapter READMEs incl. B1-C01, 68 module READMEs, root README,
+  this worklog) and 2 renamed (the regenerated A1-C01-L01/L02 md files).
+  Stopped — awaiting NEXT (next content entry unchanged: B1-C02-L01 —
+  Counting in Binary: How Two Digits Represent Any Number, 1 h).
