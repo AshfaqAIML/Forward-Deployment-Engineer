@@ -25,7 +25,7 @@ const STAGES = [
      Stage ps1 carries the new programme's Stage S1; more stages (ps2-ps4)
      are added as their first schools open. Presented as its own track — the
      2025-26 foundation stages above remain untouched. */
-  { id: "ps1", n: 19, phase: "S", title: "2026 FDE Programme — S1: Orientation and Programme Foundations", meta: "New curriculum · School A open (A1, A2) · 45 guided hours · weeks 1-2 at the recommended pace" },
+  { id: "ps1", n: 19, phase: "S", title: "2026 FDE Programme — S1: Orientation and Programme Foundations", meta: "2026 curriculum · School A complete (45 h); School B Course B1 in progress · Stage S1" },
 ];
 /* The seven schools. A stage's phase letter IS its school: the database
    stores phase A–G on learning_stages, so the school grouping has a single
@@ -71,6 +71,10 @@ const SCHOOLS = [
     purpose: "Orient absolute beginners in the forward deployed engineer role, the AI solutions industry and the programme itself, and install the professional working practices customer-facing engineers rely on daily.",
     prepares: "The 2026 FDE programme continues through its own 18 schools to capstone delivery, portfolio and career preparation; the 2025-26 foundation track above remains fully available.",
     blurb: "The new curriculum's entry school: the FDE role, the AI solutions industry, enterprise adoption, the programme roadmap and professional working practices." },
+  { key: "T", name: "Computer Systems, Networks and Computational Thinking", range: "2026 curriculum · Stage S1",
+    purpose: "Build the machine, operating-system, network and computational-thinking foundations that later technical schools assume.",
+    prepares: "Prepares learners for programming, software engineering, data and AI by establishing a working model of computers, networks and structured problem solving.",
+    blurb: "The second school of the 2026 FDE curriculum: computer architecture, data representation, operating systems, networks, the web and software delivery." },
 ];
 const schoolOfStage = st => SCHOOLS.find(s => s.key === st.phase);
 /* Display labels for the catalogue groups, after the December 2026 restructure:
@@ -79,7 +83,7 @@ const schoolOfStage = st => SCHOOLS.find(s => s.key === st.phase);
    the 18 schools of the 2026 master curriculum (see the Schools section,
    app/24-data-schools.js). The 2026 programme track group keeps its
    master-curriculum identity as School A. */
-const groupLabel = sk => sk.key === "S" ? "School A (2026 programme)" : `Course ${sk.key}`;
+const groupLabel = sk => sk.key === "S" ? "School A (2026 programme)" : sk.key === "T" ? "School B (2026 programme)" : `Course ${sk.key}`;
 const PHASES = Object.fromEntries(SCHOOLS.map(s => [s.key, `${groupLabel(s)} — ${s.name}`]));
 const stageById = id => STAGES.find(s => s.id === id);
 
