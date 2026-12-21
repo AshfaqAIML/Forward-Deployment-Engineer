@@ -10,7 +10,7 @@
 
 /* The two master-curriculum courses that are already taught on the platform
    (the 2026 programme track). Maps course code → platform course id. */
-const MCS_TAUGHT = { A1: "fde_a1", A2: "fde_a2" };
+const MCS_TAUGHT = { A1: "fde_a1", A2: "fde_a2", B1: "fde_b1" };
 
 const fmtH = h => (h % 1 === 0 ? String(h) : h.toFixed(1)) + " h";
 
