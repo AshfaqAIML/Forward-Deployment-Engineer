@@ -9,7 +9,7 @@
 +     DAG as their schools open. */
 +  ["fde_a2", "fde_a1"],
 +  ["fde_b1", "fde_a2"],
-+];
++ ];
  DATA.coursePrereqs = COURSE_PREREQS;
  DATA.prereqsOf = id => COURSE_PREREQS.filter(([, c]) => c === id).map(([course]) => course);
 @@ -111,5 +116,7 @@
