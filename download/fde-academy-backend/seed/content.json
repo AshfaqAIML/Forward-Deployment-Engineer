@@ -174,7 +174,7 @@
       "number": 19,
       "phase": "S",
       "title": "2026 FDE Programme — S1: Orientation and Programme Foundations",
-      "meta": "New curriculum · School A open (A1, A2) · 45 guided hours · weeks 1-2 at the recommended pace"
+      "meta": "2026 FDE programme · School A complete (45 h); School B Course B1 in progress · Stage S1"
     }
   ],
   "courses": [
@@ -1223,6 +1223,30 @@
       "availability": "in_progress",
       "optional": false,
       "schoolKey": "S"
+    },
+    {
+      "code": "fde_b1",
+      "title": "How Computers, Operating Systems and the Internet Work",
+      "subjectKey": "fde",
+      "stageNumber": 19,
+      "difficulty": "Beginner",
+      "blurb": "This course gives absolute beginners a complete, first-principles mental model of the machines they will work on for the rest of their careers. Learners study computer hardware (CPU, memory, storage), binary and hexadecimal data representation, and what operating systems actually do. The second third explains networks: packets, IP addresses, DNS, HTTP, browsers, TLS, latency and bandwidth, ending with where APIs live. The final third follows software from source code to running program: compilers versus interpreters, packages, dependencies, runtimes, and the SaaS, on-premise and cloud delivery models. Every concept is anchored in observable behaviour — the Task Manager, browser developer tools and hex viewers make the invisible visible.",
+      "objectives": [
+        "Learners can explain how a CPU executes instructions and how memory tiers differ in speed and purpose",
+        "Learners can convert between decimal, binary and hexadecimal and explain how bits encode text and media",
+        "Learners can describe what an operating system manages and distinguish programs, processes and virtual machines",
+        "Learners can trace a URL from DNS resolution through IP routing and HTTP to a rendered page",
+        "Learners can interpret HTTP status codes, headers and TLS indicators in browser developer tools",
+        "Learners can distinguish compiled, interpreted and packaged software and explain dependency conflicts",
+        "Learners can compare SaaS, on-premise and cloud delivery models against customer constraints"
+      ],
+      "prereqNote": "Learners should have completed A1 and A2. No prior technical knowledge is assumed for this course; every concept is taught from first principles.",
+      "sortOrder": 54,
+      "status": "in_progress",
+      "catalogueCode": null,
+      "availability": "in_progress",
+      "optional": false,
+      "schoolKey": "T"
     }
   ],
   "coursePrereqs": [
@@ -1517,6 +1541,10 @@
     [
       "fde_a2",
       "fde_a1"
+    ],
+    [
+      "fde_b1",
+      "fde_a2"
     ]
   ],
   "moduleChapters": {
@@ -3274,6 +3302,70 @@
               "fdb-19",
               "fdb-20"
             ]
+          }
+        ]
+      }
+    ],
+    "fde_b1": [
+      {
+        "position": 1,
+        "title": "Computer Architecture, Data Representation and Operating Systems",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "The Machine Underneath: CPUs, Memory and Storage",
+            "lessonCodes": [
+              "fdc-1",
+              "fdc-2",
+              "fdc-3"
+            ]
+          },
+          {
+            "position": 2,
+            "title": "Bits, Bytes and Number Systems: How Computers Represent Everything",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "What an Operating System Actually Does",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 2,
+        "title": "Networks, the Internet and the Web Platform",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "How Data Travels: Packets, Addresses and Routing",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "HTTP, the Web Platform and How Browsers Work",
+            "lessonCodes": []
+          },
+          {
+            "position": 3,
+            "title": "TLS, Latency and the Realities of Network Performance",
+            "lessonCodes": []
+          }
+        ]
+      },
+      {
+        "position": 3,
+        "title": "How Software Is Built, Packaged and Run",
+        "chapters": [
+          {
+            "position": 1,
+            "title": "From Source Code to Running Program",
+            "lessonCodes": []
+          },
+          {
+            "position": 2,
+            "title": "Packages, Installers and the Software Delivery Models",
+            "lessonCodes": []
           }
         ]
       }
@@ -14473,6 +14565,540 @@
         }
       ],
       "position": 3
+    },
+    {
+      "code": "fdc-1",
+      "courseCode": "fde_b1",
+      "stageNumber": 19,
+      "moduleTitle": "Computer Architecture, Data Representation and Operating Systems",
+      "chapterTitle": "The Machine Underneath: CPUs, Memory and Storage",
+      "title": "What a Computer Actually Is: Input, Processing, Output",
+      "minutes": 90,
+      "objectives": [
+        "Describe a computer as an input-processing-output machine whose behaviour is directed by stored instructions.",
+        "Distinguish input, processing, storage and output in a familiar computing task.",
+        "Explain the separate responsibilities of hardware and software.",
+        "Explain why stored instructions allow one general-purpose machine to perform many tasks."
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "Imagine typing a short message and pressing Save. The keyboard sends information into the computer. An application interprets the key events, updates the working document and asks the operating system to save the file. The screen displays the result. This ordinary action uses input, processing, storage and output. A useful first model is Input → Processing → Output, with storage supporting the process."
+        },
+        {
+          "t": "p",
+          "x": "A computer is a programmable machine that represents information in a form its components can handle and carries out instructions. It does not understand human intention. Its behaviour follows instructions, data, configuration and the physical capabilities of its components."
+        },
+        {
+          "t": "table",
+          "caption": "The four functional roles in a computer system",
+          "headers": [
+            "Function",
+            "Meaning",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Input",
+              "Information or commands entering a system",
+              "Keyboard events, mouse clicks, microphone audio, camera images, sensor readings, network requests"
+            ],
+            [
+              "Processing",
+              "Operations performed on data by following instructions",
+              "Arithmetic, comparisons, validation, sorting and image compression"
+            ],
+            [
+              "Storage",
+              "Keeping instructions or data available",
+              "RAM for active work; SSD or HDD for persistent files"
+            ],
+            [
+              "Output",
+              "Information leaving the system for a person or another component",
+              "Display pixels, sound, printed pages, saved files and API responses"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Input devices provide signals or data; they do not decide what those signals mean to an application. A keyboard supplies a key event, while software decides whether that event inserts a character, triggers a shortcut or is ignored. Input can also arrive from a file, scanner, sensor, network connection or another program."
+        },
+        {
+          "t": "p",
+          "x": "Processing means carrying out operations on data. The central processing unit (CPU) executes machine instructions for general-purpose work. A graphics processor or other specialised component may handle particular workloads. Simple checks, such as testing whether a form field is empty, are processing just as much as a large numerical calculation."
+        },
+        {
+          "t": "p",
+          "x": "Storage has different timescales. A running program uses working memory for instructions and data it needs quickly. Files and installed applications are kept in persistent storage so they remain available after power is removed. In technical conversations, do not use RAM and storage as though they were the same thing: RAM is working memory; an SSD or hard drive is persistent storage."
+        },
+        {
+          "t": "p",
+          "x": "Output is not limited to a screen. A display presents pixels, speakers produce sound, a printer creates a physical copy, and a server can send a structured response to an API client without showing a graphical interface."
+        },
+        {
+          "t": "p",
+          "x": "Hardware is the physical equipment: CPU, memory chips, storage devices, keyboard, display and network interface. Software is the collection of programs and instructions that direct the hardware. Hardware supplies physical capabilities; software applies rules and arranges those capabilities into useful behaviour. The operating system manages shared resources, while an application performs a user's task."
+        },
+        {
+          "t": "p",
+          "x": "The stored-program concept is the idea that program instructions are stored in memory in a form the machine can fetch and execute. Data is also represented in memory. A laptop can run a spreadsheet in the morning and a browser in the afternoon without replacing its CPU, keyboard or RAM; the programs and data loaded into the machine change. This is a useful first model, not a claim that every modern computer has an identical internal architecture."
+        },
+        {
+          "t": "callout",
+          "style": "info",
+          "x": "Troubleshooting habit: replace “the computer got it wrong” with specific questions. What input arrived? Which instructions or configuration were applied? What data was processed? Where was it stored? What output was produced? Which layer might have failed?"
+        },
+        {
+          "t": "p",
+          "x": "Safe demonstration: on a spare computer with work saved and a recovery input method available, predict what happens when the mouse and keyboard are disconnected. The screen may continue showing information and the CPU and storage may keep operating, but those devices no longer provide their usual input events. Reconnect them and explain the observation using the four functions. Do not disconnect devices from an active system containing unsaved work."
+        },
+        {
+          "t": "table",
+          "caption": "Worked example: saving a document",
+          "headers": [
+            "Step",
+            "What happens",
+            "Main role"
+          ],
+          "rows": [
+            [
+              "1. Press a key",
+              "The keyboard produces an input event",
+              "Input"
+            ],
+            [
+              "2. Interpret the event",
+              "The application maps the event to a character or command",
+              "Processing"
+            ],
+            [
+              "3. Update the document",
+              "The application changes its working data",
+              "Processing and working memory"
+            ],
+            [
+              "4. Press Save",
+              "The application asks the operating system to write the file",
+              "Processing / storage request"
+            ],
+            [
+              "5. Write the file",
+              "The storage device records the file data",
+              "Persistent storage"
+            ],
+            [
+              "6. Show confirmation",
+              "The application displays a saved state or message",
+              "Output"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "For an FDE, this model creates a practical discovery checklist. Ask whether a customer enters information through a browser, scanner or batch file; where it is processed; whether it is held in RAM, a local file, a database or cloud storage; and where the result appears. When a customer says a save failed, establish whether the application accepted the input, processed the request, reached persistent storage and reported the result accurately."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes: calling RAM and storage the same thing; assuming output always means a screen; treating hardware as if it decides business meaning; assuming a stored-program machine always executes correct instructions; and treating the four functions as four separate boxes present in every real computer."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Draw a laptop as a four-part system. Label input, processing, storage and output, then add arrows for typing and saving a short document. Under the diagram, explain why the same physical laptop can run different applications.",
+          "hint": "Label the information flow, not just the physical components. Identify which part supplies the key event, which software interprets it, where working information is held, where the file is saved and how the result is shown.",
+          "solution": "A strong diagram shows a keyboard or other source sending an input event; the application and CPU processing it; working data in RAM; the operating system and storage device writing a persistent file; and the display or another interface presenting the result. The same laptop can run different applications because software instructions and data change while the underlying hardware remains available."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Which statement best describes the input-processing-output model?",
+          "options": [
+            "A computer only accepts keyboard input and displays screen output",
+            "A computer receives information, applies instructions to it and produces a result, with storage supporting the work",
+            "A computer stores every result permanently before processing begins",
+            "A computer decides what a user intends before executing a task"
+          ],
+          "answerIdx": 1,
+          "explanation": "The model describes functional roles. Input supplies information, processing follows instructions, output presents or sends a result, and storage supports working and persistent information."
+        },
+        {
+          "position": 2,
+          "prompt": "What is the stored-program concept?",
+          "options": [
+            "Every application is permanently wired into the CPU",
+            "Program instructions are stored in memory so a machine can fetch and execute them",
+            "All files must remain in RAM after shutdown",
+            "The operating system stores a copy of every user action"
+          ],
+          "answerIdx": 1,
+          "explanation": "Stored instructions let one general-purpose machine perform different tasks by loading different programs and data."
+        },
+        {
+          "position": 3,
+          "prompt": "A server returns JSON to another service but has no user-facing screen. Which function is the response?",
+          "options": [
+            "Input",
+            "Processing",
+            "Storage",
+            "Output"
+          ],
+          "answerIdx": 3,
+          "explanation": "Output can be a network response or data sent to another component; it does not have to be visual."
+        }
+      ],
+      "position": 1
+    },
+    {
+      "code": "fdc-2",
+      "courseCode": "fde_b1",
+      "stageNumber": 19,
+      "moduleTitle": "Computer Architecture, Data Representation and Operating Systems",
+      "chapterTitle": "The Machine Underneath: CPUs, Memory and Storage",
+      "title": "Inside the CPU: The Fetch-Decode-Execute Cycle",
+      "minutes": 90,
+      "objectives": [
+        "Trace an instruction through fetch, decode and execute.",
+        "Explain what the program counter and registers hold.",
+        "Describe the roles of the arithmetic logic unit, clock speed and processor cores.",
+        "Use observable workload evidence to avoid assuming that a faster CPU fixes every slowdown."
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "A program is not completed in one mysterious action. The CPU works through instructions. A simplified model of this repeating process is the fetch-decode-execute cycle: the processor fetches an instruction, decodes what it requests and executes the operation. The result is made available to later instructions, and the cycle continues."
+        },
+        {
+          "t": "p",
+          "x": "The program counter (PC) is a CPU register that holds an address identifying the next instruction to fetch. Think of it as a bookmark in the instruction sequence. It does not contain the whole program or the result of the current calculation. A normal sequential instruction advances the PC; a jump or branch can direct it to a different address."
+        },
+        {
+          "t": "table",
+          "caption": "The simplified instruction cycle",
+          "headers": [
+            "Stage",
+            "What the CPU does",
+            "Question it answers"
+          ],
+          "rows": [
+            [
+              "Fetch",
+              "Use the program counter to locate and obtain the next instruction",
+              "Which instruction comes next?"
+            ],
+            [
+              "Decode",
+              "Interpret the instruction's encoded operation and required values",
+              "What work is requested?"
+            ],
+            [
+              "Execute",
+              "Perform arithmetic, comparison, movement or memory access",
+              "What result or state change is produced?"
+            ],
+            [
+              "Continue",
+              "Make the result available and identify the next instruction",
+              "Where does execution go next?"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "During fetch, the CPU uses the PC to locate the next instruction in the memory system. During decode, control logic interprets the instruction's representation and determines the requested operation and resources. During execute, the processor performs the operation. An arithmetic logic unit (ALU) may handle arithmetic or logical operations; other instructions may move data, access memory or change the PC."
+        },
+        {
+          "t": "p",
+          "x": "Registers are tiny, very fast storage locations inside the CPU. They hold values needed immediately, such as operands, addresses, counters and intermediate results. They are not a general-purpose file store and are not the same thing as RAM."
+        },
+        {
+          "t": "p",
+          "x": "The following instruction names are invented for teaching and are not commands for a real processor: LOAD R1, 4; ADD R1, 3; STORE R1, 100. Start with the PC at instruction 1. Fetch the card named by the PC, explain its meaning, perform the action and advance the PC. The final state is R1 = 7 and memory location 100 = 7."
+        },
+        {
+          "t": "table",
+          "caption": "Worked three-instruction trace",
+          "headers": [
+            "Step",
+            "PC before fetch",
+            "Instruction",
+            "Action",
+            "R1 after execution",
+            "Memory[100]"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "LOAD R1, 4",
+              "Put 4 into R1",
+              "4",
+              "unchanged"
+            ],
+            [
+              "2",
+              "2",
+              "ADD R1, 3",
+              "Add 3 to R1",
+              "7",
+              "unchanged"
+            ],
+            [
+              "3",
+              "3",
+              "STORE R1, 100",
+              "Copy R1 to memory address 100",
+              "7",
+              "7"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Real processors use more complex instruction formats and often overlap work. Pipelining allows stages of different instructions to be in progress at the same time. Multiple cores can execute instruction streams concurrently. These techniques change performance and timing, but the fetch-decode-execute model remains a useful explanation of what an instruction asks the CPU to do."
+        },
+        {
+          "t": "p",
+          "x": "Clock speed is commonly expressed in gigahertz (GHz). It describes a clock rate, not a direct measure of useful application work per second. Processors differ in the work completed per cycle, supported instructions, cache, power limits and ability to change frequency. A core is an execution unit within a processor. More cores can help software that divides work into concurrent tasks, but a single-threaded task may rely mainly on one core."
+        },
+        {
+          "t": "p",
+          "x": "A larger GHz number or a greater core count does not guarantee that every application becomes proportionally faster. If a task waits for storage or lacks enough memory, adding CPU cores may change little. The useful question is: what workload is running, and which resource is limiting it?"
+        },
+        {
+          "t": "p",
+          "x": "Observe CPU, memory and disk activity in Windows Task Manager or macOS Activity Monitor while the machine is idle and while it performs a chosen task. Record readings over time rather than relying on one snapshot. Sustained high CPU use may indicate computation is limiting progress; low CPU use with high disk activity may suggest the processor is waiting for storage. Background tasks and scheduling can influence every observation."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes: believing the PC stores a calculation result; treating registers as RAM; assuming one clock tick equals one completed instruction; assuming more cores always make software faster; and confusing high-level Python or C code with the machine instructions eventually executed by the CPU."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Hand-trace this five-instruction teaching program. Start with R1 = 0, R2 = 0 and memory[200] = 0: (1) LOAD R1, 6; (2) LOAD R2, 2; (3) ADD R1, R2; (4) MULTIPLY R1, 2; (5) STORE R1, 200. Record PC, instruction, action, R1, R2 and memory[200] after every step.",
+          "hint": "Update only the values changed by each instruction. LOAD changes a register, ADD updates R1 using R2, MULTIPLY changes R1, and STORE copies R1 to memory. The PC advances to the next instruction in this simple sequence.",
+          "solution": "After step 1: R1=6, R2=0, memory[200]=0. After step 2: R1=6, R2=2, memory[200]=0. After step 3: R1=8, R2=2, memory[200]=0. After step 4: R1=16, R2=2, memory[200]=0. After step 5: R1=16, R2=2, memory[200]=16. The final stored result is 16."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "What does the program counter normally identify?",
+          "options": [
+            "The value of the latest arithmetic result",
+            "The address of the next instruction to fetch",
+            "The amount of RAM currently free",
+            "The number of CPU cores"
+          ],
+          "answerIdx": 1,
+          "explanation": "The PC points to the next instruction address. It is not the whole program or the current calculation result."
+        },
+        {
+          "position": 2,
+          "prompt": "Which CPU component commonly performs arithmetic and logical operations?",
+          "options": [
+            "Hard drive controller",
+            "Display adapter",
+            "Arithmetic logic unit (ALU)",
+            "Program counter"
+          ],
+          "answerIdx": 2,
+          "explanation": "The ALU performs arithmetic and logical operations as part of instruction execution."
+        },
+        {
+          "position": 3,
+          "prompt": "A customer says an application is slow. CPU use is low while disk activity remains high during file loading. What is the best first conclusion?",
+          "options": [
+            "The CPU definitely needs replacing",
+            "The workload may be waiting on storage; collect process and disk evidence before recommending an upgrade",
+            "The program counter is broken",
+            "More CPU cores will guarantee a fix"
+          ],
+          "answerIdx": 1,
+          "explanation": "The measurements suggest a possible disk bottleneck, but they are not conclusive alone. Identify the process and workload and gather evidence before recommending hardware."
+        }
+      ],
+      "position": 2
+    },
+    {
+      "code": "fdc-3",
+      "courseCode": "fde_b1",
+      "stageNumber": 19,
+      "moduleTitle": "Computer Architecture, Data Representation and Operating Systems",
+      "chapterTitle": "The Machine Underneath: CPUs, Memory and Storage",
+      "title": "From Registers to Hard Drives: The Memory Hierarchy",
+      "minutes": 60,
+      "objectives": [
+        "Order registers, cache, RAM and persistent storage by typical speed and capacity.",
+        "Distinguish volatile working memory from persistent storage.",
+        "Explain cache hits, cache misses, latency, bandwidth and paging at an introductory level.",
+        "Classify workloads as CPU-bound, memory-bound or disk-bound using observable evidence."
+      ],
+      "content": [
+        {
+          "t": "p",
+          "x": "A computer has several kinds of memory because no single technology is simultaneously the fastest, largest and cheapest. The memory hierarchy balances speed, capacity and cost. The simplified order used here is registers, cache, RAM and persistent storage. The ranking is a teaching model; particular architectures and devices vary."
+        },
+        {
+          "t": "table",
+          "caption": "The four main tiers of the memory hierarchy",
+          "headers": [
+            "Tier",
+            "Typical location / technology",
+            "Relative speed",
+            "Typical capacity",
+            "Power-off persistence"
+          ],
+          "rows": [
+            [
+              "Registers",
+              "Inside a CPU core",
+              "Fastest in this comparison",
+              "Tiny",
+              "No"
+            ],
+            [
+              "Cache",
+              "On or very close to the CPU; commonly SRAM",
+              "Very fast",
+              "Small",
+              "No"
+            ],
+            [
+              "RAM",
+              "Main memory; commonly DRAM",
+              "Fast, but slower than cache",
+              "Larger than cache",
+              "Usually no"
+            ],
+            [
+              "Persistent storage",
+              "SSD flash or HDD magnetic media",
+              "Slower than RAM for ordinary access",
+              "Large",
+              "Yes, subject to device health and correct writes"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Registers are tiny storage locations inside the CPU. They hold values needed immediately by instructions: operands, addresses, counters and intermediate results. They have very limited capacity compared with RAM, but access is extremely fast because they are part of the processor."
+        },
+        {
+          "t": "p",
+          "x": "A cache is a small, fast memory that keeps copies of data or instructions the processor may need again. When requested data is found, it is a cache hit. When it is not found, it is a cache miss and the system obtains the data from a lower level. A miss does not mean data is lost; it means the requested copy was not in that cache at that moment. Cache benefits from locality: recently used data or nearby addresses are often needed again."
+        },
+        {
+          "t": "p",
+          "x": "Random access memory (RAM) is the main working memory used by running programs and the operating system. It holds instructions and data active tasks need. Ordinary system RAM is usually volatile: its contents are not retained when power is removed. RAM capacity affects how much active work can remain readily available."
+        },
+        {
+          "t": "p",
+          "x": "When physical memory pressure becomes high, an operating system may reclaim memory, compress it or move less-active pages to a storage-backed paging area. The exact mechanism differs by operating system. Because storage is slower than RAM, heavy paging can make a system feel much slower. Do not assume every slowdown is caused by insufficient RAM; measure the workload."
+        },
+        {
+          "t": "p",
+          "x": "Persistent storage keeps information when power is removed. A solid-state drive (SSD) stores data in flash memory and has no spinning disks. A hard disk drive (HDD) stores data on rotating magnetic media. SSDs generally provide lower access latency for many random-access workloads. HDDs can offer large capacities at lower cost per unit in some use cases. Actual results depend on the device, interface, controller and workload."
+        },
+        {
+          "t": "p",
+          "x": "Persistent storage is not simply slower RAM. Programs load or map information through the operating system and memory system, and operating systems may cache file data. The distinction between working memory and durable storage remains important when diagnosing customer systems."
+        },
+        {
+          "t": "p",
+          "x": "Latency is the delay before a requested operation begins to deliver useful data. Bandwidth is the amount of data transferred per unit of time once transfer is under way. A device can offer high sequential bandwidth but higher latency for many small random requests. Copying one large file and opening thousands of small files can therefore stress storage differently."
+        },
+        {
+          "t": "p",
+          "x": "A cold-start and repeated-access demonstration can illustrate caching. Time the first opening of a modest application or spreadsheet, close it, then time the second opening. The second may be faster because some data is already in RAM or an operating-system cache. This is not proof of a particular CPU cache level: application state, background activity, network conditions and other factors can influence the result."
+        },
+        {
+          "t": "table",
+          "caption": "Diagnosing common workload constraints",
+          "headers": [
+            "Workload class",
+            "Possible evidence",
+            "Example"
+          ],
+          "rows": [
+            [
+              "CPU-bound",
+              "Sustained high CPU use while memory pressure and disk activity remain comparatively low",
+              "Video encoding or numerical computation"
+            ],
+            [
+              "Memory-bound",
+              "High memory pressure, frequent paging, or a working set larger than available memory",
+              "Several large applications open together"
+            ],
+            [
+              "Disk-bound",
+              "The task waits for storage; disk activity is high and CPU use may be comparatively low",
+              "Loading thousands of small project files"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "These labels describe constraints, not permanent identities. The same application can be CPU-bound while calculating, memory-bound while handling a large working set and disk-bound while loading or saving. High disk utilisation or high CPU use alone does not prove the root cause; identify which process is active and compare the evidence with the workload."
+        },
+        {
+          "t": "p",
+          "x": "For an on-premise AI document-processing service, ask which model will run, how much data it processes, how many users or documents arrive at peak times, what must remain in memory, and what latency or throughput the customer needs. More RAM may help when the active model and data exceed available working memory. A faster CPU may help when computation is the constraint. A faster SSD may help when loading model files or documents dominates. A GPU may matter when the workload is designed to use one. No single upgrade is a universal fix."
+        },
+        {
+          "t": "callout",
+          "style": "warn",
+          "x": "Common mistakes: calling storage slower RAM; assuming a cache holds everything recently used; treating RAM volatility as a defect; assuming a fixed RAM amount always causes slowness; confusing latency with bandwidth; and buying a faster CPU before diagnosing the bottleneck."
+        },
+        {
+          "t": "exercise",
+          "prompt": "Create a ranked table comparing registers, cache, RAM and persistent storage by relative speed, typical capacity, cost per bit and power-off persistence. Then diagnose: (1) video export keeps one CPU core near full utilisation while memory use is modest and disk activity low; (2) several large applications make a laptop unresponsive while memory pressure is high and paging is active; (3) a project with thousands of small files opens slowly while disk activity is high and CPU use is low. For each, name a likely bottleneck and one alternative explanation to rule out.",
+          "hint": "Treat the evidence as clues, not proof. For each scenario, state which resource appears constrained, what you would measure next, and one competing explanation. Capacity and speed trade-offs should be described qualitatively unless you have device-specific measurements.",
+          "solution": "The normal teaching order is registers (fastest, tiniest), cache (very fast, small), RAM (larger working memory, volatile) and persistent storage (large, slower for ordinary access, retains data without power). Scenario 1 is likely CPU-bound; check whether the application is single-threaded or using hardware acceleration and whether the task is progressing. Scenario 2 is likely memory-bound; confirm which processes use memory and whether paging is sustained rather than assuming RAM capacity alone explains it. Scenario 3 is likely disk-bound; inspect the process, file access pattern, storage health and whether antivirus or network storage adds delay. Each diagnosis remains provisional until measured."
+        }
+      ],
+      "quiz": [
+        {
+          "position": 1,
+          "prompt": "Which memory tier is normally the smallest and closest to CPU instruction execution?",
+          "options": [
+            "Persistent storage",
+            "RAM",
+            "Registers",
+            "HDD"
+          ],
+          "answerIdx": 2,
+          "explanation": "Registers are tiny storage locations inside the CPU and hold values needed immediately."
+        },
+        {
+          "position": 2,
+          "prompt": "What does a cache miss mean?",
+          "options": [
+            "The requested data has been permanently deleted",
+            "The requested copy is not in that cache, so the system must obtain it from a lower level",
+            "The CPU has stopped executing instructions",
+            "RAM has become persistent"
+          ],
+          "answerIdx": 1,
+          "explanation": "A cache miss is a normal event. It means the requested copy was not found in that cache; it does not mean the data has been lost."
+        },
+        {
+          "position": 3,
+          "prompt": "A laptop slows sharply when many large applications are open; memory pressure is high and paging is active. Which bottleneck is most plausible?",
+          "options": [
+            "Memory-bound",
+            "CPU-bound in all cases",
+            "Network-bound",
+            "Display-bound"
+          ],
+          "answerIdx": 0,
+          "explanation": "High memory pressure with active paging is evidence consistent with a memory constraint. Process-level measurements and workload context are still needed."
+        }
+      ],
+      "position": 3
     }
   ],
   "quizzes": [
@@ -18522,6 +19148,141 @@
           "nextChallenge": "Next challenge: make one specific mentor ask this week — not 'any advice?' but one question, one person, fifteen minutes ('how do you open your readout?'), and close the loop afterwards with what you did; the return mentors actually want is the reported result."
         }
       ]
+    },
+    {
+      "code": "quiz-fdc-1",
+      "kind": "lesson_check",
+      "lessonCode": "fdc-1",
+      "title": "Knowledge check — What a Computer Actually Is: Input, Processing, Output",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Which statement best describes the input-processing-output model?",
+          "options": [
+            "A computer only accepts keyboard input and displays screen output",
+            "A computer receives information, applies instructions to it and produces a result, with storage supporting the work",
+            "A computer stores every result permanently before processing begins",
+            "A computer decides what a user intends before executing a task"
+          ],
+          "answerIdx": 1,
+          "explanation": "The model describes functional roles. Input supplies information, processing follows instructions, output presents or sends a result, and storage supports working and persistent information."
+        },
+        {
+          "position": 2,
+          "prompt": "What is the stored-program concept?",
+          "options": [
+            "Every application is permanently wired into the CPU",
+            "Program instructions are stored in memory so a machine can fetch and execute them",
+            "All files must remain in RAM after shutdown",
+            "The operating system stores a copy of every user action"
+          ],
+          "answerIdx": 1,
+          "explanation": "Stored instructions let one general-purpose machine perform different tasks by loading different programs and data."
+        },
+        {
+          "position": 3,
+          "prompt": "A server returns JSON to another service but has no user-facing screen. Which function is the response?",
+          "options": [
+            "Input",
+            "Processing",
+            "Storage",
+            "Output"
+          ],
+          "answerIdx": 3,
+          "explanation": "Output can be a network response or data sent to another component; it does not have to be visual."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fdc-2",
+      "kind": "lesson_check",
+      "lessonCode": "fdc-2",
+      "title": "Knowledge check — Inside the CPU: The Fetch-Decode-Execute Cycle",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "What does the program counter normally identify?",
+          "options": [
+            "The value of the latest arithmetic result",
+            "The address of the next instruction to fetch",
+            "The amount of RAM currently free",
+            "The number of CPU cores"
+          ],
+          "answerIdx": 1,
+          "explanation": "The PC points to the next instruction address. It is not the whole program or the current calculation result."
+        },
+        {
+          "position": 2,
+          "prompt": "Which CPU component commonly performs arithmetic and logical operations?",
+          "options": [
+            "Hard drive controller",
+            "Display adapter",
+            "Arithmetic logic unit (ALU)",
+            "Program counter"
+          ],
+          "answerIdx": 2,
+          "explanation": "The ALU performs arithmetic and logical operations as part of instruction execution."
+        },
+        {
+          "position": 3,
+          "prompt": "A customer says an application is slow. CPU use is low while disk activity remains high during file loading. What is the best first conclusion?",
+          "options": [
+            "The CPU definitely needs replacing",
+            "The workload may be waiting on storage; collect process and disk evidence before recommending an upgrade",
+            "The program counter is broken",
+            "More CPU cores will guarantee a fix"
+          ],
+          "answerIdx": 1,
+          "explanation": "The measurements suggest a possible disk bottleneck, but they are not conclusive alone. Identify the process and workload and gather evidence before recommending hardware."
+        }
+      ]
+    },
+    {
+      "code": "quiz-fdc-3",
+      "kind": "lesson_check",
+      "lessonCode": "fdc-3",
+      "title": "Knowledge check — From Registers to Hard Drives: The Memory Hierarchy",
+      "passPct": 70,
+      "questions": [
+        {
+          "position": 1,
+          "prompt": "Which memory tier is normally the smallest and closest to CPU instruction execution?",
+          "options": [
+            "Persistent storage",
+            "RAM",
+            "Registers",
+            "HDD"
+          ],
+          "answerIdx": 2,
+          "explanation": "Registers are tiny storage locations inside the CPU and hold values needed immediately."
+        },
+        {
+          "position": 2,
+          "prompt": "What does a cache miss mean?",
+          "options": [
+            "The requested data has been permanently deleted",
+            "The requested copy is not in that cache, so the system must obtain it from a lower level",
+            "The CPU has stopped executing instructions",
+            "RAM has become persistent"
+          ],
+          "answerIdx": 1,
+          "explanation": "A cache miss is a normal event. It means the requested copy was not found in that cache; it does not mean the data has been lost."
+        },
+        {
+          "position": 3,
+          "prompt": "A laptop slows sharply when many large applications are open; memory pressure is high and paging is active. Which bottleneck is most plausible?",
+          "options": [
+            "Memory-bound",
+            "CPU-bound in all cases",
+            "Network-bound",
+            "Display-bound"
+          ],
+          "answerIdx": 0,
+          "explanation": "High memory pressure with active paging is evidence consistent with a memory constraint. Process-level measurements and workload context are still needed."
+        }
+      ]
     }
   ],
   "books": [
@@ -21129,6 +21890,12 @@
       "name": "FDE Orientation and Programme Foundations",
       "purpose": "Orient absolute beginners in the forward deployed engineer role, the AI solutions industry and the programme itself, and install the professional working practices customer-facing engineers rely on daily.",
       "position": 7
+    },
+    {
+      "key": "T",
+      "name": "Computer Systems, Networks and Computational Thinking",
+      "purpose": "This school builds the mental model that every later school silently assumes; without it, learners can only memorise commands instead of reasoning about systems, performance and errors. It also installs the structured problem-solving habits that make programming languages learnable. Nothing later in the programme makes sense unless these foundations are solid.",
+      "position": 8
     }
   ]
 }
