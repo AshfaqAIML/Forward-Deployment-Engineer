@@ -8,12 +8,15 @@ This chapter turns learning theory into a personal operating system. Learners de
 
 | Code | Lesson | Hours | Platform id |
 |---|---|---|---|
-| A1-C08-L01 | The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish | 1 h | fda-23 |
-| A1-C08-L02 | Your Learning Environment: Notes, Tasks and Reference Tracking | 1 h | fda-24 |
-| A1-C08-L03 | Drafting the Personal Learning Plan | 1 h | fda-25 |
+| A1-C08-L01 | [The Weekly Study Workflow: Plan, Learn, Build, Reflect, Publish](FDE_A1_C08_L01_The_Weekly_Study_Workflow_Plan_Learn_Build_Reflect_Publish.md) | 1 h | fda-23 |
+| A1-C08-L02 | [Your Learning Environment: Notes, Tasks and Reference Tracking](FDE_A1_C08_L02_Your_Learning_Environment_Notes_Tasks_and_Reference_Tracking.md) | 1 h | fda-24 |
+| A1-C08-L03 | [Drafting the Personal Learning Plan](FDE_A1_C08_L03_Drafting_the_Personal_Learning_Plan.md) | 1 h | fda-25 |
 
 ## Editions in this folder
 
+- `FDE_A1_C08_L01_The_Weekly_Study_Workflow_Plan_Learn_Build_Reflect_Publish.md`
+- `FDE_A1_C08_L02_Your_Learning_Environment_Notes_Tasks_and_Reference_Tracking.md`
+- `FDE_A1_C08_L03_Drafting_the_Personal_Learning_Plan.md`
 - `FDE_Programme_A1_C08_L01_The_Weekly_Study_Workflow_Plan_Learn_Build_Reflect_Publish.docx`
 - `FDE_Programme_A1_C08_L01_The_Weekly_Study_Workflow_Plan_Learn_Build_Reflect_Publish.pdf`
 - `FDE_Programme_A1_C08_L02_Your_Learning_Environment_Notes_Tasks_and_Reference_Tracking.docx`

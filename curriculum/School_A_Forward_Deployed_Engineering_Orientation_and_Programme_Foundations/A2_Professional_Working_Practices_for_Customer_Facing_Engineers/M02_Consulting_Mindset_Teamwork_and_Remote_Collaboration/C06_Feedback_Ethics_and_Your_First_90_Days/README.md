@@ -8,12 +8,15 @@ The final chapter covers the human finish of professional practice: giving and r
 
 | Code | Lesson | Hours | Platform id |
 |---|---|---|---|
-| A2-C06-L01 | Giving and Receiving Feedback: The SBI Model in Practice | 1 h | fdb-18 |
-| A2-C06-L02 | Professional Ethics: Data Privacy, Honesty and Scope Boundaries | 1 h | fdb-19 |
-| A2-C06-L03 | Your First 90 Days as a Junior FDE | 1 h | fdb-20 |
+| A2-C06-L01 | [Giving and Receiving Feedback: The SBI Model in Practice](FDE_A2_C06_L01_Giving_and_Receiving_Feedback_The_SBI_Model_in_Practice.md) | 1 h | fdb-18 |
+| A2-C06-L02 | [Professional Ethics: Data Privacy, Honesty and Scope Boundaries](FDE_A2_C06_L02_Professional_Ethics_Data_Privacy_Honesty_and_Scope_Boundaries.md) | 1 h | fdb-19 |
+| A2-C06-L03 | [Your First 90 Days as a Junior FDE](FDE_A2_C06_L03_Your_First_90_Days_as_a_Junior_FDE.md) | 1 h | fdb-20 |
 
 ## Editions in this folder
 
+- `FDE_A2_C06_L01_Giving_and_Receiving_Feedback_The_SBI_Model_in_Practice.md`
+- `FDE_A2_C06_L02_Professional_Ethics_Data_Privacy_Honesty_and_Scope_Boundaries.md`
+- `FDE_A2_C06_L03_Your_First_90_Days_as_a_Junior_FDE.md`
 - `FDE_Programme_A2_C06_L01_Giving_and_Receiving_Feedback_The_SBI_Model_in_Practice.docx`
 - `FDE_Programme_A2_C06_L01_Giving_and_Receiving_Feedback_The_SBI_Model_in_Practice.pdf`
 - `FDE_Programme_A2_C06_L02_Professional_Ethics_Data_Privacy_Honesty_and_Scope_Boundaries.docx`

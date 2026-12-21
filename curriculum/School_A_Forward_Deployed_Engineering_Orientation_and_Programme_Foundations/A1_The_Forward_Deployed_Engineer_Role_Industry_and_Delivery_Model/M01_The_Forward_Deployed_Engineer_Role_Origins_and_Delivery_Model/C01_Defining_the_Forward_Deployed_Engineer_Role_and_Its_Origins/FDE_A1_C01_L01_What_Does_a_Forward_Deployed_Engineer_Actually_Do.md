@@ -74,7 +74,7 @@ Where FDEs sit — the last topic, and the one that decides whether a company st
 | The FDE (this role) | One customer at a time, on the product's behalf | Working integrations, configurations, runbooks, enablement | The customer's problem is solved in production, and the product learned something |
 | Professional services / consulting | One customer at a time, product-agnostic | Advice, studies, bespoke projects | The customer is satisfied with the engagement |
 
-> **⚠ Common mistakes** — Common mistakes about this role — learn them now, because they cost real engagements later. (1) An FDE is not tech support: support answers tickets about the product; an FDE changes systems and builds at the customer. (2) An FDE is not a sales engineer: sales engineers demonstrate; FDEs deliver working software and stay accountable for it. (3) An FDE is not a coder who happens to travel: the advising half is engineering work, and on many days it is the harder half. (4) 'Forward deployed' is not military jargon — it comes from the field-engineering tradition you met at the top of this lesson. Each confusion is understandable — the role is new enough that most people have never met one.
+> **⚠ Common mistakes about this role** — Common mistakes about this role — learn them now, because they cost real engagements later. (1) An FDE is not tech support: support answers tickets about the product; an FDE changes systems and builds at the customer. (2) An FDE is not a sales engineer: sales engineers demonstrate; FDEs deliver working software and stay accountable for it. (3) An FDE is not a coder who happens to travel: the advising half is engineering work, and on many days it is the harder half. (4) 'Forward deployed' is not military jargon — it comes from the field-engineering tradition you met at the top of this lesson. Each confusion is understandable — the role is new enough that most people have never met one.
 
 Practical activity — the hands-on work for this lesson, exactly as the syllabus specifies it: highlight responsibilities in two job postings and sort them into building, integrating and advising. Below are two composite postings, written for this lesson from published FDE role advertisements (teaching texts, not real companies' words):
 
@@ -131,5 +131,3 @@ The FDE connection — where this knowledge is used after this lesson. Basic app
    D. Nowhere in particular — the title is decorative
 
 *Answer: C. One foot in the product, one at the customer: carrying the customer's reality inward and the product's honest capabilities outward.*
-
-

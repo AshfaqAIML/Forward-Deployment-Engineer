@@ -122,5 +122,3 @@ The FDE connection — where this map is used after this lesson. Basic applicati
    D. A support ticket backlog grows
 
 *Answer: B. 'Prove it on our data, then we sign' is the classic pre-sales trigger — a proof of value that only customer-site engineering can run.*
-
-

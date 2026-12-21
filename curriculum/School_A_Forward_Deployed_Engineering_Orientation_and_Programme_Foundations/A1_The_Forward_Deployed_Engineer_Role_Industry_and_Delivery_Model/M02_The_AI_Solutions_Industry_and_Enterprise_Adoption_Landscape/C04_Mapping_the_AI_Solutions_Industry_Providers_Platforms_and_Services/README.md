@@ -8,12 +8,15 @@ This chapter segments the AI industry into model providers, platform and SaaS ve
 
 | Code | Lesson | Hours | Platform id |
 |---|---|---|---|
-| A1-C04-L01 | The Foundation Layer: Model Providers and GPU Infrastructure | 1 h | fda-10 |
-| A1-C04-L02 | Platforms and SaaS: Applied AI Products for Business Users | 1 h | fda-11 |
-| A1-C04-L03 | The Services Layer: Consultancies, Integrators and Managed Services | 1 h | fda-12 |
+| A1-C04-L01 | [The Foundation Layer: Model Providers and GPU Infrastructure](FDE_A1_C04_L01_The_Foundation_Layer_Model_Providers_and_GPU_Infrastructure.md) | 1 h | fda-10 |
+| A1-C04-L02 | [Platforms and SaaS: Applied AI Products for Business Users](FDE_A1_C04_L02_Platforms_and_SaaS_Applied_AI_Products_for_Business_Users.md) | 1 h | fda-11 |
+| A1-C04-L03 | [The Services Layer: Consultancies, Integrators and Managed Services](FDE_A1_C04_L03_The_Services_Layer_Consultancies_Integrators_and_Managed_Servi_.md) | 1 h | fda-12 |
 
 ## Editions in this folder
 
+- `FDE_A1_C04_L01_The_Foundation_Layer_Model_Providers_and_GPU_Infrastructure.md`
+- `FDE_A1_C04_L02_Platforms_and_SaaS_Applied_AI_Products_for_Business_Users.md`
+- `FDE_A1_C04_L03_The_Services_Layer_Consultancies_Integrators_and_Managed_Servi_.md`
 - `FDE_Programme_A1_C04_L01_The_Foundation_Layer_Model_Providers_and_GPU_Infrastructure.docx`
 - `FDE_Programme_A1_C04_L01_The_Foundation_Layer_Model_Providers_and_GPU_Infrastructure.pdf`
 - `FDE_Programme_A1_C04_L02_Platforms_and_SaaS_Applied_AI_Products_for_Business_Users.docx`

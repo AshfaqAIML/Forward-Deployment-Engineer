@@ -8,16 +8,17 @@ This chapter establishes a working definition of the forward deployed engineer a
 
 | Code | Lesson | Hours | Platform id |
 |---|---|---|---|
-| A1-C01-L01 | What Does a Forward Deployed Engineer Actually Do? | 1.5 h | fda-1 |
-| A1-C01-L02 | From Field Engineering to Forward Deployment: Origins of the Role | 1 h | fda-2 |
-| A1-C01-L03 | Where FDEs Sit: Org Charts, Teams and Triggering Conditions | 0.5 h | fda-3 |
+| A1-C01-L01 | [What Does a Forward Deployed Engineer Actually Do?](FDE_A1_C01_L01_What_Does_a_Forward_Deployed_Engineer_Actually_Do.md) | 1.5 h | fda-1 |
+| A1-C01-L02 | [From Field Engineering to Forward Deployment: Origins of the Role](FDE_A1_C01_L02_From_Field_Engineering_to_Forward_Deployment_Origins_of_the_Ro_.md) | 1 h | fda-2 |
+| A1-C01-L03 | [Where FDEs Sit: Org Charts, Teams and Triggering Conditions](FDE_A1_C01_L03_Where_FDEs_Sit_Org_Charts_Teams_and_Triggering_Conditions.md) | 0.5 h | fda-3 |
 
 ## Editions in this folder
 
+- `FDE_A1_C01_L01_What_Does_a_Forward_Deployed_Engineer_Actually_Do.md`
+- `FDE_A1_C01_L02_From_Field_Engineering_to_Forward_Deployment_Origins_of_the_Ro_.md`
+- `FDE_A1_C01_L03_Where_FDEs_Sit_Org_Charts_Teams_and_Triggering_Conditions.md`
 - `FDE_A1_C01_Defining_the_FDE_Role_L01-L03.docx`
 - `FDE_A1_C01_Defining_the_FDE_Role_L01-L03.pdf`
-- `FDE_A1_C01_L01_What_Does_a_Forward_Deployed_Engineer_Actually_Do_.md`
-- `FDE_A1_C01_L02_From_Field_Engineering_to_Forward_Deployment_Origins_of_the_.md`
 - `FDE_A1_C01_L03_Where_FDEs_Sit_Org_Charts_Teams_and_Triggering_Conditions.md`
 - `FDE_Programme_A1_C01_L01_What_Does_a_Forward_Deployed_Engineer_Actually_Do.docx`
 - `FDE_Programme_A1_C01_L01_What_Does_a_Forward_Deployed_Engineer_Actually_Do.pdf`

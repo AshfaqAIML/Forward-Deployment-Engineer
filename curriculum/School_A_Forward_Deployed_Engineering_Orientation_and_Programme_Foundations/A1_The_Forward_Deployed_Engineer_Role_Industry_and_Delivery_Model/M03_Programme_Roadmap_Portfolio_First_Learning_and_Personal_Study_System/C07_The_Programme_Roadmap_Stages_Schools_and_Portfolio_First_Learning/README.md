@@ -8,13 +8,17 @@ This chapter walks through the programme architecture: four stages from computin
 
 | Code | Lesson | Hours | Platform id |
 |---|---|---|---|
-| A1-C07-L01 | Programme Architecture: Stages, Schools and the Hour Map | 1 h | fda-19 |
-| A1-C07-L02 | Stage-by-Stage Tour: From Computing Foundations to Customer Delivery | 1 h | fda-20 |
-| A1-C07-L03 | The Assessment Model: Quizzes, Assignments, Projects and Gates | 1 h | fda-21 |
-| A1-C07-L04 | Portfolio-First Learning: Evidence over Certificates | 1 h | fda-22 |
+| A1-C07-L01 | [Programme Architecture: Stages, Schools and the Hour Map](FDE_A1_C07_L01_Programme_Architecture_Stages_Schools_and_the_Hour_Map.md) | 1 h | fda-19 |
+| A1-C07-L02 | [Stage-by-Stage Tour: From Computing Foundations to Customer Delivery](FDE_A1_C07_L02_Stage_by_Stage_Tour_From_Computing_Foundations_to_Customer_Del_.md) | 1 h | fda-20 |
+| A1-C07-L03 | [The Assessment Model: Quizzes, Assignments, Projects and Gates](FDE_A1_C07_L03_The_Assessment_Model_Quizzes_Assignments_Projects_and_Gates.md) | 1 h | fda-21 |
+| A1-C07-L04 | [Portfolio-First Learning: Evidence over Certificates](FDE_A1_C07_L04_Portfolio_First_Learning_Evidence_over_Certificates.md) | 1 h | fda-22 |
 
 ## Editions in this folder
 
+- `FDE_A1_C07_L01_Programme_Architecture_Stages_Schools_and_the_Hour_Map.md`
+- `FDE_A1_C07_L02_Stage_by_Stage_Tour_From_Computing_Foundations_to_Customer_Del_.md`
+- `FDE_A1_C07_L03_The_Assessment_Model_Quizzes_Assignments_Projects_and_Gates.md`
+- `FDE_A1_C07_L04_Portfolio_First_Learning_Evidence_over_Certificates.md`
 - `FDE_Programme_A1_C07_L01_Programme_Architecture_Stages_Schools_and_the_Hour_Map.docx`
 - `FDE_Programme_A1_C07_L01_Programme_Architecture_Stages_Schools_and_the_Hour_Map.pdf`
 - `FDE_Programme_A1_C07_L02_Stage_by_Stage_Tour_From_Computing_Foundations_to_Customer_Delivery.docx`
