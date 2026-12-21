@@ -1,0 +1,71 @@
+name: FDE curriculum validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/spa/**"
+      - "scripts/fde_programme/**"
+      - "download/fde-academy-backend/**"
+      - ".github/workflows/fde-validation.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: download/fde-academy-backend/package-lock.json
+
+      - name: Rebuild the split SPA deployment
+        run: node scripts/spa/build.mjs
+
+      - name: Confirm committed deployment is reproducible
+        run: git diff --exit-code -- download/fde-academy-backend/public/index.html download/fde-academy-backend/public/app
+
+      - name: Check JavaScript syntax in generated chunks
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find download/fde-academy-backend/public/app -type f -name '*.js' -print0)
+
+      - name: Install backend test dependencies
+        run: npm ci --prefix download/fde-academy-backend
+
+      - name: Run backend test suite against PGlite
+        run: npm test --prefix download/fde-academy-backend
+        env:
+          FDE_DB: pglite
+
+      - name: Set up headless Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Smoke-test the deployed SPA in a browser
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --directory download/fde-academy-backend/public >/tmp/fde-spa-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/tmp/fde-index.html; then
+              break
+            fi
+            sleep 1
+          done
+          test -s /tmp/fde-index.html
+          timeout 30s google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8765/ >/tmp/fde-browser-dom.html
+          grep -Eiq 'FDE Academy|Forward Deployed Engineer' /tmp/fde-browser-dom.html
