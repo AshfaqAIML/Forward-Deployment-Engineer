@@ -15,4 +15,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch6 | Equations with Variables on Both Sides | pending |
 | ch7 | Solving Equations from Word Problems | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M3_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M3_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

@@ -15,4 +15,4 @@ Course [FDE Project Handbook](../README.md) · tracker code `s1-c10-m5` ·
 | ch6 | Preparing a Simple Project Report | pending |
 | ch7 | Presenting Work Clearly | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C10_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C10_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

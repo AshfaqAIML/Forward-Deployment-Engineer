@@ -16,4 +16,4 @@ Course [FDE Project Handbook](../README.md) · tracker code `s1-c10-m4` ·
 | ch7 | Comparing Two Sets of Data | pending |
 | ch8 | A Simple Mathematical Optimisation Exercise | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C10_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C10_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

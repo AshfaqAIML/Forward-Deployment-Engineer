@@ -16,4 +16,4 @@ Course [Probability and Statistics](../README.md) · tracker code `s1-c7-m4` ·
 | ch7 | Understanding Outliers | pending |
 | ch8 | Comparing Data Distributions | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C7_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C7_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

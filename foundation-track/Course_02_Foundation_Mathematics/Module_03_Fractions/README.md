@@ -16,4 +16,4 @@ Course [Foundation Mathematics](../README.md) · tracker code `s1-c2-m3` ·
 | ch7 | Multiplying and Dividing Fractions | pending |
 | ch8 | Converting Fractions into Other Forms | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C2_M3_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C2_M3_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

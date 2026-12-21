@@ -15,4 +15,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m6` ·
 | ch6 | What Is a Linear Transformation? | pending |
 | ch7 | Geometric Understanding of Transformations | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M6_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M6_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

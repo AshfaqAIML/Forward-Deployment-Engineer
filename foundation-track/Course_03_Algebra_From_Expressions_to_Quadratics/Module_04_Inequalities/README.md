@@ -14,4 +14,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch5 | Representing Inequalities on a Number Line | pending |
 | ch6 | Real-Life Uses of Inequalities | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

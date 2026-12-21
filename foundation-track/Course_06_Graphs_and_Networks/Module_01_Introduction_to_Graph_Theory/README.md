@@ -14,4 +14,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m1` ·
 | ch5 | Neighbours and Connected Vertices | pending |
 | ch6 | Real-Life Examples of Graphs | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M1_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M1_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

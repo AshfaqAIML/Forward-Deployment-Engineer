@@ -15,4 +15,4 @@ Course [Foundation Mathematics](../README.md) · tracker code `s1-c2-m4` ·
 | ch6 | Converting Fractions and Decimals | pending |
 | ch7 | Rounding Decimal Numbers | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C2_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C2_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

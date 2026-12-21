@@ -15,4 +15,4 @@ Course [Probability and Statistics](../README.md) · tracker code `s1-c7-m5` ·
 | ch6 | Complementary Events | pending |
 | ch7 | Experimental and Theoretical Probability | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C7_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C7_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

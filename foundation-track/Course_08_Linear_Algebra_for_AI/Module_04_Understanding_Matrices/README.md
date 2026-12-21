@@ -15,4 +15,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m4` ·
 | ch6 | Identity and Zero Matrices | pending |
 | ch7 | Special Types of Matrices | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

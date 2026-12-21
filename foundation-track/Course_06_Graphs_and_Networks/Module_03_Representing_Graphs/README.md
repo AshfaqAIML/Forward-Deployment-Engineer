@@ -13,4 +13,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m3` ·
 | ch4 | Comparing Different Representations | pending |
 | ch5 | Choosing a Suitable Graph Representation | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M3_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M3_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

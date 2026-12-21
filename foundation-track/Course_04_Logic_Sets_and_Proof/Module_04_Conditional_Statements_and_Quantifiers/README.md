@@ -15,4 +15,4 @@ Course [Logic, Sets and Proof](../README.md) · tracker code `s1-c4-m4` ·
 | ch6 | Existential Quantifiers | pending |
 | ch7 | Negating Statements with Quantifiers | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C4_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C4_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

@@ -14,4 +14,4 @@ Course [FDE Project Handbook](../README.md) · tracker code `s1-c10-m1` ·
 | ch5 | Identifying Constraints | pending |
 | ch6 | Breaking Problems into Smaller Tasks | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C10_M1_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C10_M1_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

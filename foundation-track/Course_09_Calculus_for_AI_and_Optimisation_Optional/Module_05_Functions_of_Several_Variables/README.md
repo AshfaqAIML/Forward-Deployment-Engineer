@@ -14,4 +14,4 @@ Course [Calculus for AI and Optimisation (Optional)](../README.md) · tracker co
 | ch5 | Gradient Vectors | pending |
 | ch6 | Reading Simple Gradient Examples | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C9_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C9_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

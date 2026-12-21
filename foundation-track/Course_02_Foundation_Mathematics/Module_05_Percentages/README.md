@@ -15,4 +15,4 @@ Course [Foundation Mathematics](../README.md) · tracker code `s1-c2-m5` ·
 | ch6 | Discounts, Profit and Loss | pending |
 | ch7 | Percentage Change in Real-Life Problems | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C2_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C2_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

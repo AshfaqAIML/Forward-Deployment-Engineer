@@ -16,4 +16,4 @@ Course [Probability and Statistics](../README.md) · tracker code `s1-c7-m6` ·
 | ch7 | Conditional Probability | pending |
 | ch8 | Introduction to Bayes' Theorem | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C7_M6_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C7_M6_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

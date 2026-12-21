@@ -17,4 +17,4 @@ Course [Logic, Sets and Proof](../README.md) · tracker code `s1-c4-m5` ·
 | ch8 | Venn Diagrams | pending |
 | ch9 | Cartesian Products | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C4_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C4_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

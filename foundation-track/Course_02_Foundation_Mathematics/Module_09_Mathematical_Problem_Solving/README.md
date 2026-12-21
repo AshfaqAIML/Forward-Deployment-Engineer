@@ -14,4 +14,4 @@ Course [Foundation Mathematics](../README.md) · tracker code `s1-c2-m9` ·
 | ch5 | Checking and Estimating Answers | pending |
 | ch6 | Applying Mathematics to Everyday Situations | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C2_M9_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C2_M9_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

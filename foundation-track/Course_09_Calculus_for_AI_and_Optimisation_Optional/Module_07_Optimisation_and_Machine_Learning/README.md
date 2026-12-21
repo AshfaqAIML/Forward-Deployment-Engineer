@@ -15,4 +15,4 @@ Course [Calculus for AI and Optimisation (Optional)](../README.md) · tracker co
 | ch6 | Learning Rate and Step Size | pending |
 | ch7 | How Optimisation Helps Train Machine Learning Models | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C9_M7_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C9_M7_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

@@ -13,4 +13,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m1` ·
 | ch4 | Understanding Coordinates | pending |
 | ch5 | Introduction to Mathematical Notation | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M1_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M1_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

@@ -14,4 +14,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m3` ·
 | ch5 | The Angle Between Vectors | pending |
 | ch6 | Understanding Vector Distance | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M3_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M3_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

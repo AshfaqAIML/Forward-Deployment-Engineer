@@ -16,4 +16,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch7 | Dividing Simple Expressions | pending |
 | ch8 | The Distributive Property | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M2_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M2_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

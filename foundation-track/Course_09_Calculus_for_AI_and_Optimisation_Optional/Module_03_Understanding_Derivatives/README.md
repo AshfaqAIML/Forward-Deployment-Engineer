@@ -14,4 +14,4 @@ Course [Calculus for AI and Optimisation (Optional)](../README.md) · tracker co
 | ch5 | Finding Simple Derivatives | pending |
 | ch6 | Applications of Derivatives | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C9_M3_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C9_M3_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

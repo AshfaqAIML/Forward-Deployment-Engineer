@@ -17,4 +17,4 @@ Course [Probability and Statistics](../README.md) · tracker code `s1-c7-m8` ·
 | ch8 | Correlation Is Not Causation | pending |
 | ch9 | Introduction to Statistical Inference | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C7_M8_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C7_M8_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

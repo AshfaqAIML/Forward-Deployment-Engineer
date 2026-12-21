@@ -15,4 +15,4 @@ Course [Probability and Statistics](../README.md) · tracker code `s1-c7-m1` ·
 | ch6 | Discrete and Continuous Data | pending |
 | ch7 | Collecting and Organising Data | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C7_M1_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C7_M1_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

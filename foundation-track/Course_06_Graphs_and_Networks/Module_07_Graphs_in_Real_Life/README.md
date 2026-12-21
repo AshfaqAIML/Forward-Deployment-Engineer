@@ -14,4 +14,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m7` ·
 | ch5 | Solving Simple Network Problems | pending |
 | ch6 | Introduction to Graph-Based Computing Problems | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M7_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M7_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

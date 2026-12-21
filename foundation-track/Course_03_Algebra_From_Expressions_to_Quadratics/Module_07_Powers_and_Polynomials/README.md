@@ -14,4 +14,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch5 | Multiplying Polynomials | pending |
 | ch6 | Factorising Simple Expressions | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M7_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M7_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

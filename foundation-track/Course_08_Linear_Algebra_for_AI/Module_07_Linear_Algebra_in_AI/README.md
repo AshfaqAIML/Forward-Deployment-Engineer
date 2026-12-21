@@ -15,4 +15,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m7` ·
 | ch6 | Introduction to Matrix Operations in Machine Learning | pending |
 | ch7 | How Neural Networks Use Vectors and Matrices | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M7_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M7_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

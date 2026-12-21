@@ -14,4 +14,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m4` ·
 | ch5 | Components of a Graph | pending |
 | ch6 | Finding Routes Between Vertices | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M4_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M4_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

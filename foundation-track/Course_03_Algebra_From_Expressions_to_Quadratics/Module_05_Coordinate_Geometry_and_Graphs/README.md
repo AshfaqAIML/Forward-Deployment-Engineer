@@ -15,4 +15,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch6 | Slope and Intercepts | pending |
 | ch7 | Graphing Linear Equations | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

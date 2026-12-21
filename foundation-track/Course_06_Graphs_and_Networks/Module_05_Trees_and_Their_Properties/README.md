@@ -15,4 +15,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m5` ·
 | ch6 | Spanning Trees | pending |
 | ch7 | Practical Uses of Trees | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M5_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M5_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

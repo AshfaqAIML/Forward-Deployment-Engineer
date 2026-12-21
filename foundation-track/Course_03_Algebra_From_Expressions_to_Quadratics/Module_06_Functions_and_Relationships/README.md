@@ -15,4 +15,4 @@ Course [Algebra: From Expressions to Quadratics](../README.md) · tracker code `
 | ch6 | Linear Functions | pending |
 | ch7 | Understanding Different Types of Relationships | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C3_M6_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C3_M6_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

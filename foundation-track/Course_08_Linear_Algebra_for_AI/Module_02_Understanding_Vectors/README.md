@@ -15,4 +15,4 @@ Course [Linear Algebra for AI](../README.md) · tracker code `s1-c8-m2` ·
 | ch6 | Direction of a Vector | pending |
 | ch7 | Understanding Vector Components | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C8_M2_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C8_M2_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

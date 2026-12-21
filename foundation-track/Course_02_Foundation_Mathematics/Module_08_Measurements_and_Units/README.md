@@ -16,4 +16,4 @@ Course [Foundation Mathematics](../README.md) · tracker code `s1-c2-m8` ·
 | ch7 | Converting Measurement Units | pending |
 | ch8 | Understanding Digital Storage Units: KB, MB, GB and TB | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C2_M8_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C2_M8_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.

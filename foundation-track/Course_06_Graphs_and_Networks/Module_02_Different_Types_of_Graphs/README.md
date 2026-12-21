@@ -15,4 +15,4 @@ Course [Graphs and Networks](../README.md) · tracker code `s1-c6-m2` ·
 | ch6 | Complete Graphs | pending |
 | ch7 | Bipartite Graphs | pending |
 
-Chapter editions land in this folder as `FDE_Academy_C6_M2_Ch<N>_<Title>.docx` / `.pdf`.
+Chapter editions land in this folder as `FDE_Academy_C6_M2_Ch<N>_<Title>.md` (lesson text), `.docx` and `.pdf`.
