@@ -11,16 +11,21 @@
 | B1-C01-L02 | Inside the CPU: The Fetch-Decode-Execute Cycle | 1.5 hours |
 | B1-C01-L03 | From Registers to Hard Drives: The Memory Hierarchy | 1 hour |
 
-## Files in this directory
+## Repository contents
 
-- learner-manuscript.md — canonical learner-facing chapter.
-- source-register.md — source mapping, access dates and limitations.
-- assets/figure-01-computer-system-overview.svg — input, processing, storage and output.
-- assets/figure-02-fetch-decode-execute.svg — CPU instruction cycle.
-- assets/figure-03-memory-hierarchy.svg — registers through persistent storage.
+- `source-register.md` — source mapping, curriculum authority, attribution and limitations.
+- `assets/figure-01-computer-system-overview.svg` — input, processing, storage and output.
+- `assets/figure-02-fetch-decode-execute.svg` — CPU instruction cycle.
+- `assets/figure-03-memory-hierarchy.svg` — registers through persistent storage.
 
-The learner-facing Markdown is accompanied by separately generated DOCX and PDF editions in the conversation deliverables. Instructor answers and marking guidance are kept outside this public repository.
+The canonical interactive platform lessons are maintained in:
 
-## Rebuild local document editions
+- `scripts/fde_programme/fdc1_lesson.js`
+- `scripts/fde_programme/fdc2_lesson.js`
+- `scripts/fde_programme/fdc3_lesson.js`
 
-The local editorial package contains build_package.py. Run it from the package directory to regenerate the DOCX and PDF outputs. The SVG files are retained as editable source figures.
+The learner manuscript is delivered separately as Markdown, DOCX and PDF files. Those editorial document files are not stored in this repository directory. The instructor answer key and marking guidance are intentionally kept out of the public repository.
+
+## Scope and status
+
+This is the first chapter of Course B1. It establishes the computer-system model, CPU instruction cycle and memory hierarchy. The approved syllabus remains the authority for exact sequence and learning outcomes; see `scripts/curriculum/courses/B1.json`.
