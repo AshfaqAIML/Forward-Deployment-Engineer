@@ -806,3 +806,46 @@ exactly as the master curriculum specifies them.
   this worklog) and 2 renamed (the regenerated A1-C01-L01/L02 md files).
   Stopped — awaiting NEXT (next content entry unchanged: B1-C02-L01 —
   Counting in Binary: How Two Digits Represent Any Number, 1 h).
+
+- **2026-12-22 — platform reader layout round (content view UX).** The
+  user reported it on the lesson reader and suspected (correctly) that it
+  ran site-wide: the reading column was capped at ~74ch (~590px) inside a
+  1200px stage, so content sat in a narrow strip that ran far down the
+  page with a large dead gap before the option panels (chapter navigation,
+  progress, notes) — and on narrower screens the panels stacked below the
+  entire lesson.
+  - **`scripts/spa/parts/layout.css`** (new, injected into the shell by
+    `build.mjs`): stage widened to 1320px; split columns rebalanced
+    (`minmax(0,1fr) 300px` / `280px minmax(0,1fr)`); no ch-cap inside
+    splits; body type up to 16px/1.78; option panels sticky beside the
+    content while it scrolls; single-column restatement of the 1023px
+    breakpoint (the later-in-stylesheet rules would otherwise keep the
+    grid two-column on small screens) using `minmax(0,1fr)` so wide
+    tables scroll inside their own boxes instead of stretching the page.
+  - **`scripts/spa/parts/ui-options.js`** (new chunk `app/43-ui-options.js`):
+    a Show ⇄ Hide options button, fixed bottom-right, present only on
+    pages that actually have option panels (MutationObserver on #app);
+    one click collapses every split to a single full-width column, the
+    choice persists in `localStorage` (`fde.readerOpts`) across visits.
+  - Rebuilt with `node scripts/spa/build.mjs`: 43 chunks, all
+    syntax-checked; deterministic — only `public/index.html` (+72 lines)
+    and the new `43-ui-options.js` changed against the committed build.
+  - Verification (agent-browser, local static serve of
+    `download/fde-academy-backend/public`): at 1440x900 on `#/lesson/fda-1`
+    the reading column is 912px with the panels 28px away at 300px,
+    sticky at top 76px; hide → full-width 1240px, reload keeps it; at
+    390x844 a 362px single column with the panels stacked below the
+    content and no horizontal scroll. Routes spot-checked: lesson readers
+    (fda-1, fdc-1), course pages, course library (280px filters + 932px
+    list), roadmap, dashboard, books, `#/mcourse/B1` — the button appears
+    exactly where panels exist and nowhere else. Lesson quizzes, notes and
+    bookmarks untouched.
+  - Note: the live deployment at forward-deployment-engineer.vercel.app
+    still serves the pre-B1-C01 build (40 chunks); this round travels to
+    production only when the project is deployed (its Vercel link is
+    currently disconnected from GitHub).
+  Files changed: 2 added source parts (`layout.css`, `ui-options.js`),
+  `build.mjs` (inject + chunk 43), `manifest.json` (chunkPlan), rebuilt
+  `public/index.html`, new `public/app/43-ui-options.js`, this ledger.
+  Stopped — awaiting NEXT (next content entry unchanged: B1-C02-L01 —
+  Counting in Binary: How Two Digits Represent Any Number, 1 h).

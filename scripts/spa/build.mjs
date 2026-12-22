@@ -220,6 +220,10 @@ function main() {
        schools from FDE_Programme_Master_Curriculum_Architecture.pdf. */
     ["41-data-schools.js", schoolsData()],
     ["42-views-schools.js", read(path.join(SPA_DIR, "parts/schools-views.js"))],
+    /* The reader options control (December 2026 layout fix): one persistent
+       Show/Hide options button on every page that has option panels. The
+       matching CSS travels in parts/layout.css, injected into the shell. */
+    ["43-ui-options.js", read(path.join(SPA_DIR, "parts/ui-options.js"))],
   ];
 
   const names = chunks.map(c => c[0]);
@@ -240,10 +244,15 @@ function main() {
   }
 
   // shell (document skeleton from the legacy build; the script blocks are
-  // replaced by the chunk tags)
+  // replaced by the chunk tags). The December 2026 reader layout fix rides in
+  // as extra CSS injected at the end of the shell's single <style> block, so
+  // the committed parts/layout.css stays the source of truth.
   if (!head.includes("</body>")) throw new Error("legacy head has no </body>");
+  const layoutCss = read(path.join(SPA_DIR, "parts/layout.css"));
+  const styledHead = head.replace("</style>",
+    "\n/* ===== reader layout + option panels (December 2026) — scripts/spa/parts/layout.css ===== */\n" + layoutCss + "\n</style>");
   const tags = names.map(f => `<script src="app/${f}"></script>`).join("\n");
-  const shell = head.replace("</body>", tags + "\n</body>");
+  const shell = styledHead.replace("</body>", tags + "\n</body>");
   fs.writeFileSync(path.join(PUB, "index.html"), shell);
 
   // sanity

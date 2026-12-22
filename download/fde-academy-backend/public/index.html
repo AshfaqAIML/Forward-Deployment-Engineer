@@ -218,6 +218,82 @@ input.f.err{border-color:var(--red-700)}
 .hero .chip{background:#2C3A4E;border-color:#55647A;color:#D6DBE1}
 .notes-list .note{border-left:4px solid var(--amber-500);background:var(--amber-50);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:13.5px}
 @media print{.topbar,.footer,.skip-link,.top-actions,.btn{display:none!important}body{background:#fff}}
+
+/* ===== reader layout + option panels (December 2026) — scripts/spa/parts/layout.css ===== */
+/* ====================================================================
+   Reader layout upgrade (December 2026) — fixes the content view.
+   Problem: the reading column was capped at ~74ch inside a 1200px stage,
+   so lesson and chapter content sat in a narrow strip that ran far down
+   the page, with a large dead gap before the option panels (chapter
+   navigation, progress, notes), which stacked below the content on
+   smaller screens.
+   Fix:
+   - a wider stage and full-width reading columns inside every split;
+   - the option panels sit directly beside the content and stay sticky
+     while the content scrolls;
+   - body.opts-hidden (toggled by the Show/Hide options button,
+     app/43-ui-options.js) collapses every split to one full-width
+     column, so the content uses the whole page when the options are
+     not needed.
+   Source of truth: scripts/spa/parts/layout.css, injected into the
+   shell <style> by scripts/spa/build.mjs.
+   ==================================================================== */
+
+/* 1. Wider stage — more room for content, shorter pages */
+.wrap { max-width: 1320px; }
+
+/* 2. Content/options split: content takes the space, options stay close */
+.split-r { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+.split { grid-template-columns: 280px minmax(0, 1fr); gap: 28px; }
+
+/* 3. Option panels: sticky beside the content while it scrolls */
+.split-r > * + *,
+.split > :first-child:not(:only-child) {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 4. Reading columns use the space the split gives them (no 74ch squeeze),
+      slightly larger type so wide lines stay comfortable */
+.split .prose, .split-r .prose { max-width: none; }
+.prose p { font-size: 16px; line-height: 1.78; }
+
+/* 5. Hidden state: one button toggles body.opts-hidden on every split page */
+body.opts-hidden .split-r > * + * { display: none; }
+body.opts-hidden .split-r { grid-template-columns: minmax(0, 1fr); }
+body.opts-hidden .split > :first-child:not(:only-child) { display: none; }
+body.opts-hidden .split { grid-template-columns: minmax(0, 1fr); }
+
+/* 6. The toggle button (fixed, thumb-reachable, survives route renders) */
+.opts-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 110;
+  box-shadow: var(--sh-2);
+  border-radius: var(--r-full);
+  padding: 10px 18px;
+}
+
+/* 7. Stacked (single-column) layouts: panels flow below the content,
+      no stickiness, natural height. This re-states the legacy breakpoint
+      because the rules above travel later in the stylesheet and would
+      otherwise keep the two-column grid alive on small screens. */
+@media (max-width: 1023px) {
+  .split, .split-r { grid-template-columns: minmax(0, 1fr); }
+  .split-r > * + *,
+  .split > :first-child:not(:only-child) {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  body.opts-hidden .split-r,
+  body.opts-hidden .split { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -270,5 +346,6 @@ input.f.err{border-color:var(--red-700)}
 <script src="app/40-bridge.js"></script>
 <script src="app/41-data-schools.js"></script>
 <script src="app/42-views-schools.js"></script>
+<script src="app/43-ui-options.js"></script>
 </body>
 </html>
